@@ -184,15 +184,15 @@ const vertragStand = (v) => {
  *  en vigueur ce jour-là. Le Nachweis jetait ce nombre et allait rechercher le
  *  taux ailleurs, sans date. Il le garde désormais : l'heure et le taux qui la
  *  paie voyagent ensemble, du même moteur, comme à la porte de la paie. */
-const ZUSCHLAG_SPALTE = { Nachtzuschlag: "nz", Sonntagszuschlag: "sz", Feiertagszuschlag: "fz" };
-
+const ZUSCHLAG_SPALTE = { Nachtzuschlag: "nz", Sonntagszuschlag: "sz", Feiertagszuschlag: "fz" }; const SPALTE_TYP = (g) => (!g ? null : g.typ === "nacht" ? "nz" : g.typ === "feiertag" ? "fz" : g.typ === "tag" && (g.tage || []).includes(6) ? "sz" : null);   // AUDIT L-M3 (C1, 06.11.2026) : la colonne se lit au NOM standard, sinon au TYP de la règle (Lohnart, puis nom) quand aucune règle active ne porte le nom standard de cette colonne ; tout le reste va à « sonst » — compté au total, jamais jeté
+const spalteFuer = (sd, r) => { if (r.typ === UEZ_TYP) return "uez"; if (ZUSCHLAG_SPALTE[r.name]) return ZUSCHLAG_SPALTE[r.name]; const regeln = (((sd && sd.zuschlaege) || ZUSCHLAG_DEF).regeln || []); const g = regeln.find((x) => x && x.lohnart != null && x.lohnart === r.lohnart) || regeln.find((x) => x && x.name === r.name); const t = SPALTE_TYP(g); return t && !regeln.some((x) => x && x.aktiv && ZUSCHLAG_SPALTE[x.name] === t) ? t : "sonst"; };
 function zuschlagStunden(sd, e, date) {
   const zu = zuschlaegeFuer(sd, e, date, 1);
-  const out = { uez: 0, nz: 0, sz: 0, fz: 0, teile: [] };
+  const out = { uez: 0, nz: 0, sz: 0, fz: 0, sonst: 0, teile: [] };
   for (const r of zu.list || []) {
     // Les règles configurables portent un TYP : nacht → NZ ; tag(dimanche)
     // → SZ ; feiertag → FZ. Une règle Samstag n'a pas de colonne au template.
-    const spalte = r.typ === UEZ_TYP ? "uez" : ZUSCHLAG_SPALTE[r.name];   // K3-ZUSCHLAG-SAETZE : le ÜZ saisi par le Lohnmanager remplit la colonne ÜZ du gabarit
+    const spalte = spalteFuer(sd, r);   // K3-ZUSCHLAG-SAETZE : le ÜZ saisi par le Lohnmanager remplit la colonne ÜZ du gabarit
     if (!spalte) continue;
     out[spalte] += r.h;
     out.teile.push({ spalte, prozent: prozentSatz(r.proz), h: r.h, ...(r.eurProStunde != null ? { eurProStunde: r.eurProStunde } : {}) });   // ORDRE PAIE n°3 — le gabarit LNW/PDF lit CE taux ; K1-LOHN-ZUSCHLAG : ou ce montant €/h
@@ -329,7 +329,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
         && vmaRegelAm(sd, d).modus === "auszahlung",
       aufIst, ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
     });
-  }
+  } { const jeTag = new Map(); for (const z of zeilen) if (z.art === "einsatz") { const l = jeTag.get(z.datum) || []; l.push(z); jeTag.set(z.datum, l); } for (const [tag, l] of jeTag) { if (l.length < 2) continue; const satz = vmaVertragErlaubt(ma, sd, tag) ? vmaTagesSatz(l.reduce((s, z) => s + (+z.netMin || 0), 0), vma) : 0; l.forEach((z, i) => { z.vma = i === 0 ? satz : 0; z.vmaZahlt = i === 0 && satz > 0 && vmaRegelAm(sd, tag).modus === "auszahlung"; }); } }   // 06.11.2026 · AUDIT L-M4 (C2) : un VMA par JOUR CIVIL (§ 9 Abs. 4a EStG) — les minutes nettes des Einsätze du même jour s'additionnent avant le seuil, un seul VMA, porté par la première ligne du jour (comme berechneLohnMonat) ; un jour à une ligne ne change pas
   // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------
   for (const k of kategorien) {
     const z = zeitKategorie(k.kuerzel);
@@ -553,7 +553,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // son POURCENTAGE celui de la version en vigueur LE JOUR de cette Schicht
   // (BEFUND LNS-N02). Un mois à cheval sur deux versions garde donc les deux,
   // chacune avec ses heures et son euro — `versionen` ci-dessous.
-  const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map() };
+  const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map(), sonst: new Map() };   // L-M3 : « sonst » = les règles sans colonne du gabarit
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const satz = ma.id ? zuschlagBasisAm(sd, ma.id, z.datum, rateFor(sd, ma.id, z.als, z.datum)) : grundsatz;   // LN-ABGLEICH 04.11.2026 : la base d'une heure majorée est le GRUNDLOHN du jour (Lohnnachweise de la maison : NZ 25 % de 16 € = 4 €, quel que soit le code), la même que la paie (`lib/lohn.js#zuschlagBasisAm`)
@@ -565,8 +565,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       zuschlagVersionen[t.spalte].set(schluessel, v);
     }
   }
-  for (const key of ["uez", "nz", "sz", "fz"]) {
-    const stunden = R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
+  for (const key of ["uez", "nz", "sz", "fz", ...(zuschlagVersionen.sonst.size ? ["sonst"] : [])]) {   // L-M3 : « sonst » seulement quand une règle y tombe — un mois sans elle rend l'octet d'hier
+    const stunden = key === "sonst" ? R2([...zuschlagVersionen.sonst.values()].reduce((s, v) => s + v.stunden, 0)) : R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
     // 06.09.2026 — DÉCISION 39 : L'ORDRE DES VERSIONS EST CELUI DU CALENDRIER.
     //  Tant qu'UNE seule ligne s'imprimait, l'ordre de cette liste ne se
     //  voyait nulle part et un tri par pourcentage suffisait. Le jour où

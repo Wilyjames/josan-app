@@ -837,7 +837,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  l'Excel la posent depuis 16 h (décision 27), et chacun refait sa ligne
   //  « Summe » sur les seules lignes qu'il emporte.
   // ============================================================
-  const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
+  const istFreiFuerExport = (name, A = null) => istFreigegeben(freigaben, mk, maIdVon(name), A);   // L-M8 : une Freigabe périmée (Brutto changé) ne sort pas « freigegeben »
 
   // ============================================================
   //  16.10.2026 · BUGS-947 (S165-6) — LES TROIS PORTES CSV PORTENT LE MÊME
@@ -1226,7 +1226,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
                       sd={sd} konstatOffen={konstatJeName[namensSchluessel(A.name)] || 0} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
                       austritt={austrittsDatum(sd, A.name)}
-                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
+                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name), A)}
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)}

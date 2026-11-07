@@ -163,10 +163,17 @@ export const freigabeSchluessel = (monat, mitarbeiterId) =>
 
 /** Lecture PURE (l'écran l'utilise sur la liste qu'il a déjà) : cet homme
  *  est-il libéré sur ce mois ? */
-export const istFreigegeben = (liste, monat, mitarbeiterId) => {
+export const istFreigegeben = (liste, monat, mitarbeiterId, zeile = null) => {
   const f = (liste || {})[freigabeSchluessel(monat, mitarbeiterId)];
-  return !!(f && f.status === FREIGEGEBEN);
+  return !!(f && f.status === FREIGEGEBEN) && !freigabeVeraltet(f, zeile);
 };
+// 06.11.2026 · AUDIT L-M8 (ECR-3) : UNE FREIGABE LIBÈRE UN MONTANT. Elle garde le Brutto qu'elle a libéré
+// (`brutto`, au centime) ; quand la ligne recalculée du mois (`zeile`, celle de berechneLohnMonat) dit un autre
+// Brutto, la Freigabe est PÉRIMÉE : la ligne ne sort plus comme « freigegeben » et une nouvelle Freigabe est
+// possible. Une Freigabe d'avant cette règle (sans `brutto`) ou une lecture sans ligne : rien ne change.
+const centime = (x) => Math.round(Number(((+x || 0) * 100).toPrecision(15)));
+export const freigabeVeraltet = (f, zeile) => !!(f && f.status === FREIGEGEBEN && f.brutto != null && zeile && zeile.brutto != null
+  && centime(zeile.brutto) !== centime(f.brutto));
 
 // ============================================================
 //  05.09.2026 · S24 — « UNE FREIGABE ACCORDÉE AVEC LE CADENAS AFFICHÉ »
@@ -591,13 +598,15 @@ const _lohnRepositoryRoh = {
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
-    if (alt && alt.status === FREIGEGEBEN) throw new Error(tt("Der Lohn ist bereits freigegeben"));
+    const zeileJetzt = ((lohnRes && lohnRes.rows) || []).find((A) => A && (A.maId === clean(mitarbeiterId) || (name && gleicherName(A.name, name)))) || null;   // L-M8
+    if (alt && alt.status === FREIGEGEBEN && !freigabeVeraltet(alt, zeileJetzt)) throw new Error(tt("Der Lohn ist bereits freigegeben"));
     const rec = {
       monat: clean(monat), mitarbeiterId: clean(mitarbeiterId),
       name: clean(name) || (alt && alt.name) || "",
       status: FREIGEGEBEN,
       freigegebenVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeTs: new Date().toISOString(),
+      ...(zeileJetzt && zeileJetzt.brutto != null ? { brutto: centime(zeileJetzt.brutto) / 100 } : {}),   // L-M8 : le montant libéré
       // Une reprise PASSÉE reste au dossier : la ligne raconte son histoire.
       freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,

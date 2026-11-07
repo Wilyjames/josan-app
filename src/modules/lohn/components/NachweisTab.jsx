@@ -429,7 +429,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
                       <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? tt("im Grundlohn") : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn */
                   })}
-                  {["uez", "nz", "sz", "fz"].map((k) => {
+                  {["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])].map((k) => {   /* L-M3 : « SONST » = les règles sans colonne du gabarit, comptées au total */
                     const x = n.lohnkosten.zuschlaege[k];
                     return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {zuschlagSatzLabel(x).replace(/%$/, " %")}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td>
