@@ -808,3 +808,10 @@
 - 6 rouges prod passés de B.dispo à B.ma3 (coord/hotfix-rouges-prod). B.dispo finit Stunden v5.
 - B.ma3 : t-2 ACCEPTÉ (C.rel-dt) ; t-1 corrigé (contraste sombre) et renvoyé ; démo Schichten M-1 corrigé (705c23486f), M-2 attend le jeton L1454 (relancé).
 - B.ma2 : t-2 Umfragen + t-1b en relecture ; Krank RETIRÉ (Wilfrid) ; t-3 vocaux en cours.
+
+## 21:06Z
+- L1454 accordé (y76m) → B.ma3 : démo M-2 d'abord, puis les 6 rouges (coord/hotfix-rouges-prod).
+- B.ma2 t-2+t-1b : ACCEPTÉ par C.rel-dt (mb7j) ; partie droits → C.aud-droits ; t-3 vocaux en cours.
+- B.trig RENDU 4c9183886b → attend C.rel-trig.
+- B.dispo Stunden v5 afe4ce8e4 (repose sur a19e46998) ; attend le jeton 79bx de A (L19609/L21221) ; relancé.
+- B.k4 : k4-1 Für dich, Team MA, trous du Plan.
