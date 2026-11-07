@@ -95,7 +95,8 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
 
   it("le tiroir se ferme au choix d'une entrée, au voile et à la touche Échap", () => {
     // (1) une entrée choisie : `go()` rend le verdict, puis on referme
-    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(id\)\)setMenuOpen\(false\);\}\}/);
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toMatch(/onClick=\{\(\)=>\{if\(go\(zk\?zentraleZiel\(zk\.glieder,zaehler,id\):id\)\)setMenuOpen\(false\);\}\}/);
     // (2) le voile
     expect(APP).toMatch(/className="side-ov side-schleier no-print"[\s\S]{0,80}onClick=\{\(\)=>setMenuOpen\(false\)\}/);
     // (3) Échap — et le corps qui ne défile plus derrière

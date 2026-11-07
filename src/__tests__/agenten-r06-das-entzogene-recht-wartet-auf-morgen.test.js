@@ -364,7 +364,8 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(APP).toContain("const allow=sitzung.menu;");
     expect(APP).toContain("const view=sitzung.ansicht;");
     // (1) le menu latéral traverse enfin `go()`.
-    expect(APP).toContain("onClick={()=>{if(go(id))setMenuOpen(false);}}");
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toContain("onClick={()=>{if(go(zk?zentraleZiel(zk.glieder,zaehler,id):id))setMenuOpen(false);}}");
     expect(APP).not.toContain("onClick={()=>{setView(id);setMenuOpen(false);}}");
     // (3) l'état ne porte plus que le CHOIX de l'onglet.
     expect(APP).toContain("const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));");

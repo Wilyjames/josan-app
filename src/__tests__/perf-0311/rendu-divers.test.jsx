@@ -68,7 +68,8 @@ describe("PERF 03.11 · GemerkterTeil (menu)", () => {
     expect(APP).toContain("const go=menueGoStabil;const zugeklappt=istGruppeZu(menueGeraet,grp);");
     expect(APP).toContain("const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);");
     expect(APP).toContain("    return false;};menueGo.current=go;");
-    expect(APP).toContain("onClick={()=>{if(go(id))setMenuOpen(false);}}");
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toContain("onClick={()=>{if(go(zk?zentraleZiel(zk.glieder,zaehler,id):id))setMenuOpen(false);}}");
   });
 });
 

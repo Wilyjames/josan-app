@@ -108,7 +108,7 @@ function wachenSchreiben(speicher, liste) {
  *  c'est la même doctrine que la clé d'un candidat de l'Unterkunft. */
 export const wacheSchluessel = (w) => {
   const o = w || {};
-  const ziel = o.ziel && typeof o.ziel === "object" ? o.ziel : {};
+  const ziel = o.ziel && typeof o.ziel === "object" ? o.ziel : (txt(o.ziel) ? { ziel: txt(o.ziel) } : {});
   const teile = Object.keys(ziel).sort().map((k) => `${k}=${txt(ziel[k])}`);
   return [txt(o.art), ...teile].join("|");
 };
@@ -121,7 +121,11 @@ export const wacheSchluessel = (w) => {
 export function wacheNeu({ text = "", art = "", ziel = null, sprache = "de", jetzt = null } = {}) {
   const a = txt(art);
   if (!a) return null;
-  const z = ziel && typeof ziel === "object" ? { ...ziel } : {};
+  //  AUDIT-2 S5 (07.11) : un `ziel` CHAÎNE (« Hanau ») devenait `{}`, et la
+  //  veille « LN Hanau » prenait l'id de « LN Köln » (`ln|`) : la seconde
+  //  avalait la première. Une chaîne reste ce qu'elle dit.
+  const z = ziel && typeof ziel === "object" ? { ...ziel }
+    : (txt(ziel) ? { ziel: txt(ziel) } : {});
   const w = {
     id: "", text: txt(text), art: a, ziel: z,
     sprache: txt(sprache) || "de",
