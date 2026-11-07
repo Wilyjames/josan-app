@@ -94,3 +94,14 @@ create trigger trg_18_gf03_koordination_zuweisen
   for each row
   when (new.key in ('state:koordination', 'demo:state:koordination'))
   execute function public.app_state_gf03_zuweisen();
+
+-- TRAIN 25 (07.11.2026, A.t24 f77i) : la Probe des Wachen (LOT B, dokumente_wache_probe)
+-- porte une copie des déclencheurs de app_state ; elle suit trg_18_gf03 (comme 20261107100000),
+-- sinon dokumente_probe_paritaet() dit « fehlt/zuviel ».
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;

@@ -81,3 +81,35 @@ create trigger trg_18_pj02_nachtrag_schreiben
   for each row
   when (new.key in ('state:nachtraege', 'demo:state:nachtraege'))
   execute function public.app_state_pj02_nachtrag_schreiben();
+
+-- TRAIN 25 (07.11.2026, A.t24 f77i) — LA MATRICE SUIT LE CODE (PJ-01). Les gestes Nachtrag du
+-- repository projekte passent sous torWache("nachtrag") ; ils écrivent ces cinq clés. La matrice
+-- dérivée du code (bugs947 l15 josan-v2-001 ⑥) les porte sous 'nachtrag', le semis les ajoute.
+-- Aucun élargissement par défaut : le standard de 'nachtrag' (master, chefin, projektmanager,
+-- roles.js) est inclus dans celui de 'projekte', déjà semé sur ces clés.
+insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
+  ('state:akten', 'nachtrag'),
+  ('state:dokumentationen', 'nachtrag'),
+  ('state:kundenkataloge', 'nachtrag'),
+  ('state:nachtraege', 'nachtrag'),
+  ('state:projekte', 'nachtrag')
+on conflict (grundschluessel, bereich) do nothing;
+
+do $do$
+begin
+  if to_regclass('public.app_state_bereich_standard') is not null then
+    insert into public.app_state_bereich_standard (bereich, drole)
+    select 'nachtrag', d from unnest(array['master', 'chefin', 'projektmanager']) d
+    on conflict do nothing;
+  end if;
+end
+$do$;
+
+-- La Probe des Wachen (LOT B) suit trg_18_pj02 (comme 20261107100000).
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;
