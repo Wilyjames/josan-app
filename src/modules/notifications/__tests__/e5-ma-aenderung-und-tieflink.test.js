@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { bestaetigteDerSchicht } from "../../einsatzsteuerung/personen.js";
 import { schichtAenderungsPlan } from "../../verlauf/schichtZeit.js";
-import { maZielTab, MA_TABS } from "../maZiel.js";
+import { maZielTab, MA_TABS, MA_LEISTE } from "../maZiel.js";
 
 const EINS = [
   { id: "e1", block: 0, tag: 2, pi: 0, name: "Berta Muster", maId: "m1" },   // a confirmé
@@ -53,6 +53,13 @@ describe("E5 · le lien profond de la cloche du Mitarbeiter", () => {
     expect(app).toContain("onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));");
     const barre = app.match(/\[\["heute",tt\("Heute"\)[\s\S]*?\]\]\.map/)[0];
     const ids = [...barre.matchAll(/\["([a-z]+)",tt\(/g)].map((m) => m[1]);
-    expect(ids).toEqual([...MA_TABS]);
+    // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, demande de A 9gga) — la barre v22 est
+    // Heute · Plan · Stunden · Team · Tank · Material : « tank » est entré, « antr » et « profil » sont sortis de la
+    // BARRE sans cesser d'être des écrans. Le banc compare donc la BARRE à MA_LEISTE, exige que MA_TABS commence par
+    // elle, et que chaque cible de MA_TABS ait un rendu dans App.jsx (aucun onglet fantôme → pas d'écran vide).
+    expect(ids).toEqual([...MA_LEISTE]);
+    expect(MA_TABS.slice(0, MA_LEISTE.length)).toEqual([...MA_LEISTE]);
+    for (const t of MA_TABS) expect(app, "écran de l'onglet " + t).toContain('tab==="' + t + '"');
+    expect(maZielTab({ tab: "tank" })).toBe("tank");   // contre-preuve du défaut : un avis Tank n'atterrit plus sur « Heute »
   });
 });
