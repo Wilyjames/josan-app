@@ -3,12 +3,12 @@
 Dernière mise à jour : 06.11, ~19:10 (Berlin).
 
 ## Prod
-- PROD = coord/hotfix-accueil bfc4d101c / index-Dr8HZhw2.js (07.11 ~17:25Z) : TRAIN 26 déployé (5 migrations, K3 ct26 10/10). Plus tôt aujourd'hui : train 25 ; hotfix design team-alle-offen, ma-v19 (2a/2b/2d/2d-bis/2e), ma-checkin-ns (c)+(g) avec la fonction Edge push-dispatch déployée sur accord Wilfrid, team_reaktionen, T2-a étape 3. Reste : team_gruppen 203200 ; R3 koord (train 27). 030100 reste hors prod.
+- PROD = coord/hotfix-accueil 52b8e99e5 / index-BlNwI3fN.js (07.11 ~18:40Z) : train 26 (bfc4d101c, K3 ct26 10/10), puis hotfix design team-3css (écran Team v39 + Alle côté Dispo). Plus tôt : train 25 et les hotfix design (team-alle-offen, ma-v19, ma-checkin-ns c+g avec push-dispatch, team_reaktionen, T2-a e3). Reste : team_gruppen 203200 (RENDU 08ab7a17f, en relecture ; ordre Wilfrid : déployer dès ACCEPTÉ ; K3 ctd v7 prêt) ; R3 koord (train 27). 030100 reste hors prod.
 - ORDRES WILFRID 14:40Z : chaque design passe en hotfix dès qu'il est ACCEPTÉ ; tous les designs doivent être responsive (condition d'acceptation). B.design a un compte test en prod (règle levée pour elle seule).
 - TRAIN 27 : à ouvrir sur la base bfc4d101c (R3 koord + lots à venir).
 - TRAIN 26 en file : ANC1 fc740eeb3, kv-droits 656c46b32, notif-audit2 80d30c328 + notif-mineurs 54142669a (120200) ACCEPTÉS ; gf a21aec857 RÉSERVÉ ; R3 koord chez A.rel-droits.
 - Suite du 07.11 : 05:47Z hotfix Schicht visible (220b6a87b) → 07:5xZ TRAIN 24 (k3/deploy-t24d 39f14f7cc, 33 migrations staging puis prod, Notschalter erinnerung_server aus→an, contrôles K3 39/39) → Plan senden copie (0ecc9f0af + 20261107138000) → logo statique (95a8ff9bf) → team-chat phase 1 (1636d2d35).
-- Retours arrière : f2a838958 / index-DAd2ZNzO.js ; 774373f68 / index-BRO9WDfj.js ; ce40e5344 / index-ELOfVZSB.js ; e811a0745 / index-CVL03v5U.js ; 06dcb1acc / index-D7E7jO6M.js ; 0e3789982 / index-DBt8hdRQ.js ; 98b2f5e33 / index-DiuB-O4v.js ; fa50f0de3 / index-CI1yk5ba.js ; a9295e063 / index-DbE0wg8W.js ; 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
+- Retours arrière : bfc4d101c / index-Dr8HZhw2.js ; f2a838958 / index-DAd2ZNzO.js ; 774373f68 / index-BRO9WDfj.js ; ce40e5344 / index-ELOfVZSB.js ; e811a0745 / index-CVL03v5U.js ; 06dcb1acc / index-D7E7jO6M.js ; 0e3789982 / index-DBt8hdRQ.js ; 98b2f5e33 / index-DiuB-O4v.js ; fa50f0de3 / index-CI1yk5ba.js ; a9295e063 / index-DbE0wg8W.js ; 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
 - Rappels MA serveur RALLUMÉS (décision Wilfrid), premier passage 08.11 07:23 Berlin, 1 cloche estimée.
 - En cours : train 25 (A.t24, k3/deploy-t25) ; vague 1-2 du plan d'origine LAUF 4 (B) ; team-chat phase 2 (T2-a lancé ; 4 questions chez Wilfrid).
 
