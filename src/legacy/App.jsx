@@ -20009,7 +20009,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={nurLesen?null:(z)=>{if(!z)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -21429,7 +21429,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
         la bonne, et la redoubler ferait deux règles pour un seul fait. */}
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>
     {seg==="team"?(
-      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
     ):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";

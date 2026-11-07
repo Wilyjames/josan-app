@@ -85,7 +85,10 @@ ${D} .antr-item{border-bottom-color:var(--linie)}
 ${S} .chat-abt{border-radius:22px}
 /* 07.11.2026 · T2-a : « Einreichen » (v13-4) en tête de l'écran Team, le fil en plein écran (v13-5). */
 ${S} .chat-einreichen{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-${S} .chat-einreichen>.btn-prim{min-height:44px;border-radius:999px}
+${S} .chat-team-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+${S} .chat-team-titel{font-size:var(--fs-lg);margin-right:auto}
+${S} .chat-team-kopf>.btn-prim,${S} .chat-team-kopf>.btn-ghost{min-height:44px;border-radius:999px}
+${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
 ${S} .chat-einreichen-gruppe{margin-top:8px}
 ${S} .chat-vollbild{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;background:var(--flaeche);overflow:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 ${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}

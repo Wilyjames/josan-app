@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { einreichenHaeufig, einreichenNachAbteilung, einreichenZiel } from "../einreichen.js";
 
-export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, offenAnfang = false }) {
+export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, onMeineAntraege = null, offenAnfang = false }) {
   const [offen, setOffen] = useState(offenAnfang);
   const [seite, setSeite] = useState("haeufig");
   const knopf = (e) => {
@@ -22,8 +22,15 @@ export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, 
   };
   return (
     <div className="chat-einreichen">
-      <button type="button" className="btn-prim" data-anker="ma-einreichen" aria-expanded={offen}
-        disabled={nurLesen} onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>
+      {/* E4 (maquette MA v6) : l'en-tête de Team porte le ＋ Einreichen ; MJ-A2 : et « Meine Anträge »,
+          la seule entrée visible vers la liste, le statut et les Stellungnahmen (onglet caché « antr »). */}
+      <div className="chat-team-kopf" data-anker="ma-team.kopf">
+        <b className="chat-team-titel">{tt("Team")}</b>
+        {onMeineAntraege && <button type="button" className="btn-ghost sm" data-anker="ma-meine-antraege"
+          onClick={onMeineAntraege}>📋 {tt("Meine Anträge")}</button>}
+        <button type="button" className="btn-prim" data-anker="ma-einreichen" aria-expanded={offen}
+          disabled={nurLesen} onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>
+      </div>
       {offen && (
         <div className="chat-abt" role="dialog" aria-label={tt("Einreichen")} data-anker="ma-einreichen.blatt">
           <div className="seg2 wide">

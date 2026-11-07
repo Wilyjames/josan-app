@@ -32,6 +32,7 @@ vi.mock("../hooks.js", async () => {
 
 const { EINREICHEN, einreichenHaeufig, einreichenNachAbteilung, einreichenZiel } = await import("../einreichen.js");
 const { CHAT_ABTEILUNGEN, abteilungKonvId } = await import("../logic.js");
+const { EINREICHEN_ZIEL, TEAM_DISPOSITION } = await import("../einreichenZiel.js");
 const { default: MaEinreichen } = await import("../components/MaEinreichen.jsx");
 const { default: MaChatSchichten, ChatFil } = await import("../components/MaChatSchichten.jsx");
 
@@ -52,14 +53,16 @@ describe("T2-a · écran Team MA", () => {
     expect(z[19795]).toContain('data-anker="ma-avatar"');
     expect(z[19795]).toContain('onClick={()=>setTab("profil")}');
     expect(z[20004]).toContain('onBeleg={()=>{setTab("tank");}}');
-    expect(z[20011]).toContain("einreichen={nurLesen?null:(z)=>{if(!z)return;if(z.modal)return setModal(z.modal);");
+    // MJ-A2 : « Meine Anträge » ({tab:"antr"}) marche aussi en vue empruntée ; les dépôts, non.
+    expect(z[20011]).toContain('einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);');
     expect(z[20011]).toContain('setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()})');
     expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege key={tab} nur={tab==="tank"?"kraftstoff":null}');
     expect(z[20022]).toContain('oeffne={tab==="tank"?null:antrOeffne}');
     expect(z.some((l) => l.includes('{tab==="profil"&&<MaProfil'))).toBe(true);
     expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
     expect(z[21384]).toContain("einreichen=null,viewAs,nurLesen=false}){");
-    expect(z[21431]).toContain("einreichen={einreichen}/>");
+    // E2 : « disposition » ouvre le segment Disposition de MaChat, avec son topic
+    expect(z[21431]).toContain('einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>');
     expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){");
     expect(z[21473]).toContain("const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b);");
     const { MA_ADRESS_TABS, maAdresseLesen } = await import("../../../lib/navigation/adresse.js");
@@ -68,25 +71,24 @@ describe("T2-a · écran Team MA", () => {
     expect(maAdresseLesen("/ma/antr")).toBe("antr");
   });
 
-  it("② routage v16 : chaque entrée va à une Abteilung existante", () => {
-    const ids = new Set(CHAT_ABTEILUNGEN.map((a) => a.id));
-    for (const e of EINREICHEN) expect(ids.has(e.abteilung), e.id).toBe(true);
-    const ziel = (id) => einreichenZiel(EINREICHEN.find((e) => e.id === id)).id;
-    expect(["urlaub", "krank", "gespraech", "sonstiges"].map(ziel)).toEqual(Array(4).fill("verwaltung"));
-    expect(ziel("vorschuss")).toBe("lohn");
-    expect(ziel("material")).toBe("material");
-    expect(ziel("problem")).toBe("einsatzleitung");
-    expect(ziel("tausch")).toBe("einsatzleitung");
-    expect(ziel("ln")).toBe("ln");
-    expect(ziel("tankbeleg")).toBe("kraftstoff");
+  it("② MJ-D1 : une seule table — EINREICHEN croise EINREICHEN_ZIEL clé par clé, dans les deux sens", () => {
+    expect(EINREICHEN.map((e) => e.id).sort()).toEqual(Object.keys(EINREICHEN_ZIEL).sort());
+    const ids = new Set([TEAM_DISPOSITION, ...CHAT_ABTEILUNGEN.map((a) => a.id)]);
+    for (const e of EINREICHEN) {
+      expect(e.abteilung, e.id).toBeUndefined();   // aucune copie locale de la cible
+      expect(einreichenZiel(e).id, e.id).toBe(EINREICHEN_ZIEL[e.id]);
+      expect(ids.has(einreichenZiel(e).id), e.id).toBe(true);
+    }
     expect(einreichenZiel(EINREICHEN.find((e) => e.id === "problem")).label).toBe("Disposition");
+    expect(einreichenZiel(EINREICHEN.find((e) => e.id === "schicht_tausch")).id).toBe(TEAM_DISPOSITION);
     // 64mu : ni Kraftstoff-Anfrage ni Material-QR dans Team
     const texte = EINREICHEN.map((e) => e.id + " " + e.label).join(" ");
     expect(texte).not.toMatch(/anfrage|qr|ausgabe|rueckgabe|rückgabe/i);
-    // Häufig ⊂ EINREICHEN, Nach Abteilung couvre toutes les entrées une fois
-    expect(einreichenHaeufig().length).toBeGreaterThan(3);
-    const alle = einreichenNachAbteilung().flatMap((g) => g.eintraege.map((e) => e.id));
-    expect(alle.sort()).toEqual(EINREICHEN.map((e) => e.id).sort());
+    // E1 : Häufig dans l'ordre v6 ; Nach Abteilung couvre tout, Disposition d'abord
+    expect(einreichenHaeufig().map((e) => e.id)).toEqual(["ln", "tankbeleg", "krank", "urlaub"]);
+    const gruppen = einreichenNachAbteilung();
+    expect(gruppen[0].abteilung.id).toBe(TEAM_DISPOSITION);
+    expect(gruppen.flatMap((g) => g.eintraege.map((e) => e.id)).sort()).toEqual(EINREICHEN.map((e) => e.id).sort());
   });
 
   it("② l'écran Team montre « Einreichen » ; la feuille a « Häufig » et « Nach Abteilung »", () => {
@@ -131,18 +133,43 @@ describe("T2-a · écran Team MA", () => {
     expect(f("krank")).toEqual({ modal: "krank" });
     expect(f("gespraech")).toEqual({ modal: "gespraech" });
     expect(f("sonstiges")).toEqual({ modal: "sonstige" });
-    expect(f("tausch")).toEqual({ bereich: "tausch" });
+    expect(f("schicht_tausch")).toEqual({ bereich: "tausch" });
     expect(f("vorschuss")).toEqual({ bereich: "vorschuss" });
     expect(f("ln")).toEqual({ bereich: "ln" });
     // le Tankbeleg et le reste vont au fil (Anfrage existante, 64mu)
     expect(f("tankbeleg")).toBeUndefined();
-    expect(f("problem")).toBeUndefined();
+    expect(f("problem")).toEqual({ faden: TEAM_DISPOSITION, topic: "problem" });   // E2
     const src = lies("../components/MaChatSchichten.jsx");
     expect(src).toContain("if (einreichen && eintrag && eintrag.formular) { einreichen(eintrag.formular); return; }");
   });
 
+  it("⑧ MJ-A2 + E4 : l'en-tête de Team porte « Meine Anträge » et ＋ Einreichen", () => {
+    const seen = [];
+    const html = renderToStaticMarkup(<MaChatSchichten data={DATA} name="Testa Muster" me={{ id: "ma-x" }} einreichen={(z) => seen.push(z)} />);
+    expect(html).toContain('data-anker="ma-team.kopf"');
+    expect(html).toContain('data-anker="ma-meine-antraege"');
+    expect(html).toContain("Meine Anträge");
+    expect(html.indexOf('data-anker="ma-team.kopf"')).toBeLessThan(html.indexOf('data-anker="ma-einreichen"'));
+    // en vue empruntée aussi : lire ses Anträge reste permis
+    const vue = renderToStaticMarkup(<MaChatSchichten data={DATA} name="Testa Muster" me={{ id: "ma-x" }} nurLesen einreichen={() => {}} />);
+    expect(vue).toMatch(/data-anker="ma-meine-antraege"(?![^>]*disabled)/);
+    const src = lies("../components/MaChatSchichten.jsx");
+    expect(src).toContain('onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null}');
+  });
+
+  it("⑨ E3 : le trombone propose Dokument, Kamera, Galerie (fermé au départ)", () => {
+    const aktiv = { art: "abteilung", konvId: "a_lohn_testa-muster", abteilung: CHAT_ABTEILUNGEN[1], archiviert: false };
+    const html = renderToStaticMarkup(<ChatFil aktiv={aktiv} data={DATA} name="Testa Muster" michId="ma-x" tt={(s) => s} onZurueck={() => {}} onDirekt={() => {}} />);
+    expect(html).toMatch(/data-anker="ma-chat.anhaengen"[^>]*aria-expanded="false"/);
+    expect(html).not.toContain("ma-chat.anhaengen.kamera");
+    const src = lies("../components/MaChatSchichten.jsx");
+    for (const a of ["dokument", "kamera", "galerie"]) expect(src).toContain(`data-anker="ma-chat.anhaengen.${a}"`);
+    expect(src).toContain('el.accept = art === "dokument" ? "application/pdf" : "image/*";');
+    expect(src).toContain('if (art === "kamera") el.setAttribute("capture", "environment"); else el.removeAttribute("capture");');
+  });
+
   it("⑥ aucun chemin d'écriture neuf", () => {
-    for (const f of ["../einreichen.js", "../components/MaEinreichen.jsx"]) {
+    for (const f of ["../einreichen.js", "../einreichenZiel.js", "../components/MaEinreichen.jsx"]) {
       const src = lies(f);
       expect(src, f).not.toMatch(/repository|supabase|sSet|sGet|localStorage|\.rpc\(|fetch\(/);
     }

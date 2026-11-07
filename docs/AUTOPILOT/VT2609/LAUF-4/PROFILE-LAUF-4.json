@@ -12944,9 +12944,9 @@
     },
     {
      "view": "chat",
-     "label": "Chat",
+     "label": "Team",
      "gruppe": "MA-TABBAR",
-     "komponente": "MaChat (avec MaChatSchichten pour le segment Schichten et MaAnschlaege pour le Schwarzes Brett)",
+     "komponente": "MaChat (onglet « Team » : MaChatSchichten avec MaEinreichen — « Einreichen » Häufig / Nach Abteilung, « Meine Anträge » — pour le segment Schichten, et MaAnschlaege)",
      "datei": "src/legacy/App.jsx (MaChat ligne 20771) ; src/modules/chat/components/MaChatSchichten.jsx ; src/modules/anschlaege/components/MaAnschlaege.jsx",
      "renderZeile": "src/legacy/App.jsx:19515",
      "funktionell": true,
@@ -13026,6 +13026,92 @@
      ]
     },
     {
+     "view": "tank",
+     "label": "Tank",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaAntraege avec nur=\"kraftstoff\" : KraftstoffBereich (Neue Anfrage, Meine Anfragen, solde, Belege, VerbrauchMeineWoche)",
+     "datei": "src/legacy/App.jsx (MaAntraege, montage commun antr/tank) ; src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:20023",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "was": "Neue Kraftstoff-Anfrage (Stepper 5 étapes, Schicht du jour proposée ou motif hors planning de la liste fermée) : KraftstoffAnfrage.jsx:377"
+      },
+      {
+       "tor": "kraftstoffRepository.tuevAbweisen",
+       "was": "Procès-verbal du refus d'un véhicule sans TÜV valable, cloche au Fuhrpark : KraftstoffAnfrage.jsx:262"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "was": "Tankbeleg einreichen (photo, montant) : MeineAnfragen.jsx:413 (BelegUpload)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegErgaenzen",
+       "was": "Tankbeleg nachreichen, un second ticket ne remplace jamais le premier : MeineAnfragen.jsx:454"
+      },
+      {
+       "tor": "kraftstoffRepository.chatSenden",
+       "was": "Répondre dans le fil du Tankbeleg : MeineAnfragen.jsx:419 → TransaktionsChat.jsx:45"
+      }
+     ],
+     "nurLesen": "Solde et Belege Kraftstoff (Meine Anfragen), ligne « Meine Woche » (estimation, décaissé, reste, hors planning). Brouillon Kraftstoff gardé sur l'appareil (KraftstoffAnfrage.jsx:74).",
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551)"
+      },
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : onglet « Neue Anfrage » `disabled={nurLesen}` src/modules/kraftstoff/components/KraftstoffBereich.jsx:29"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : « Beleg fehlt » sans upload src/modules/kraftstoff/components/MeineAnfragen.jsx:414"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/34",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/12"
+     ]
+    },
+    {
      "view": "material",
      "label": "Material",
      "gruppe": "MA-TABBAR",
@@ -13096,16 +13182,18 @@
       "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/20",
       "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
      ]
-    },
+    }
+   ],
+   "ohneMenue": [
     {
      "view": "antr",
      "label": "Anträge",
-     "gruppe": "MA-TABBAR",
+     "gruppe": "MA-OHNE-REITER",
      "komponente": "MaAntraege (avec AntragModal, KraftstoffBereich, MaSonstigeAntraege, SakraLnBereich, MaStellungnahme, MaNkErklaerungen)",
      "datei": "src/legacy/App.jsx (MaAntraege ligne 20853, AntragModal 21301, submit 19160) ; src/modules/kraftstoff/components/KraftstoffBereich.jsx ; src/modules/antraege/components/MaSonstigeAntraege.jsx ; src/modules/ln/components/SakraLnBereich.jsx ; src/modules/notation/components/MaStellungnahme.jsx ; src/modules/audit/components/MaNkErklaerungen.jsx",
      "renderZeile": "src/legacy/App.jsx:19526",
      "funktionell": true,
-     "befund": "",
+     "befund": "07.11 T2-a v20 : sorti de la barre ; écran et adresse /ma/antr gardés. Entrée visible : « Meine Anträge » en tête de Team (data-anker ma-meine-antraege) ; notifications tab:\"antr\".",
      "kannSchreiben": [
       {
        "tor": "abwesenheitTor.erfassen",
@@ -13326,12 +13414,12 @@
     {
      "view": "profil",
      "label": "Profil",
-     "gruppe": "MA-TABBAR",
+     "gruppe": "MA-OHNE-REITER",
      "komponente": "MaProfil (avec MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel, PushOptIn)",
      "datei": "src/legacy/App.jsx (MaProfil ligne 20944, MaFahrzeugPanel 19775, MaUnterkunftPanel 19590, MaFahrgemeinschaftPanel 19653) ; src/modules/notifications/components/PushOptIn.jsx ; src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
      "renderZeile": "src/legacy/App.jsx:19548",
      "funktionell": true,
-     "befund": "",
+     "befund": "07.11 T2-a v20 : sorti de la barre ; écran et adresse /ma/profil gardés. Entrée visible : l'avatar de l'en-tête (data-anker ma-avatar).",
      "kannSchreiben": [
       {
        "tor": "fuhrparkRepository.protokollAnlegen",
@@ -13430,7 +13518,6 @@
      ]
     }
    ],
-   "ohneMenue": [],
    "tore": {
     "offen": 0,
     "zu": 20,

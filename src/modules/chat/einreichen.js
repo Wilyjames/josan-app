@@ -10,7 +10,7 @@
 //    Urlaub, Krank, Gespräch, Sonstiges → Verwaltung
 //    Vorschuss                          → Lohnbuchhaltung
 //    Material anfordern (info seule)    → Materialwirtschaft
-//    Problem, Schicht-Tausch            → Disposition (le fil Einsatzleitung)
+//    Problem, Schicht-Tausch            → Disposition (le fil Disposition du MA)
 //    LN                                 → LN-Management
 //    Tankbeleg (à une Anfrage existante)→ Kraftstoff
 //  « Ich bin da » / « Vor Ort » passent par le Check-in existant (onglet
@@ -22,41 +22,51 @@
 //  quand l'écran reçoit `einreichen` (jeton App.jsx J4) ; sans lui, le fil
 //  d'Abteilung avec son début de message. Rien n'est copié.
 //
+//  MJ-D1 (C.rel-dt 8d6a, décision B) : la CIBLE de chaque entrée n'est plus
+//  écrite ici. Elle se lit dans LA table de T2-b, `einreichenZiel.js`
+//  (EINREICHEN_ZIEL, mêmes clés : schicht_tausch, problem → disposition).
+//  Ce fichier ne garde que l'ordre, l'icône, le mot et le formulaire.
+//  « disposition » = le fil Disposition du MA (segment Dispo de MaChat).
+//
 //  Lecture pure : aucun import d'écran, aucun stockage.
 // ============================================================
 import { CHAT_ABTEILUNGEN } from "./logic.js";
+import { EINREICHEN_ZIEL, TEAM_DISPOSITION, einreichenAbteilung } from "./einreichenZiel.js";
 
+// L'ordre de la page « Nach Abteilung » suit la maquette MA v6 : Disposition d'abord.
 export const EINREICHEN = [
-  { id: "urlaub", label: "Urlaub", ikone: "🏖", abteilung: "verwaltung", vorlage: "Urlaubsantrag: ", formular: { modal: "urlaub" } },
-  { id: "krank", label: "Krankmeldung", ikone: "🤒", abteilung: "verwaltung", vorlage: "Krankmeldung: ", formular: { modal: "krank" } },
-  { id: "gespraech", label: "Gespräch", ikone: "💬", abteilung: "verwaltung", vorlage: "Ich möchte ein Gespräch: ", formular: { modal: "gespraech" } },
-  { id: "sonstiges", label: "Sonstiges", ikone: "📝", abteilung: "verwaltung", vorlage: "", formular: { modal: "sonstige" } },
-  { id: "vorschuss", label: "Vorschuss", ikone: "💶", abteilung: "lohn", vorlage: "Vorschuss: ", formular: { bereich: "vorschuss" } },
-  { id: "material", label: "Material anfordern", ikone: "📦", abteilung: "material", vorlage: "Material (zur Info): " },
-  { id: "problem", label: "Problem melden", ikone: "⚠", abteilung: "einsatzleitung", vorlage: "Problem: " },
-  { id: "tausch", label: "Schicht-Tausch", ikone: "🔁", abteilung: "einsatzleitung", vorlage: "Schicht-Tausch: ", formular: { bereich: "tausch" } },
-  { id: "ln", label: "Leistungsnachweis", ikone: "📑", abteilung: "ln", vorlage: "Leistungsnachweis: ", formular: { bereich: "ln" } },
-  { id: "tankbeleg", label: "Tankbeleg", ikone: "⛽", abteilung: "kraftstoff", vorlage: "Tankbeleg zur Anfrage: " },
+  { id: "problem", label: "Problem melden", ikone: "⚠", vorlage: "Problem: ", formular: { faden: TEAM_DISPOSITION, topic: "problem" } },
+  { id: "schicht_tausch", label: "Schicht-Tausch", ikone: "🔁", vorlage: "Schicht-Tausch: ", formular: { bereich: "tausch" } },
+  { id: "urlaub", label: "Urlaub", ikone: "🏖", vorlage: "Urlaubsantrag: ", formular: { modal: "urlaub" } },
+  { id: "krank", label: "Krankmeldung", ikone: "🤒", vorlage: "Krankmeldung: ", formular: { modal: "krank" } },
+  { id: "gespraech", label: "Gespräch", ikone: "💬", vorlage: "Ich möchte ein Gespräch: ", formular: { modal: "gespraech" } },
+  { id: "sonstiges", label: "Sonstiges", ikone: "📝", vorlage: "", formular: { modal: "sonstige" } },
+  { id: "vorschuss", label: "Vorschuss", ikone: "💶", vorlage: "Vorschuss: ", formular: { bereich: "vorschuss" } },
+  { id: "ln", label: "Leistungsnachweis", ikone: "📑", vorlage: "Leistungsnachweis: ", formular: { bereich: "ln" } },
+  { id: "tankbeleg", label: "Tankbeleg", ikone: "⛽", vorlage: "Tankbeleg zur Anfrage: " },
+  { id: "material", label: "Material anfordern", ikone: "📦", vorlage: "Material (zur Info): " },
 ];
 
-/** Les entrées « Häufig », dans l'ordre du prototype v16. */
-export const EINREICHEN_HAEUFIG = ["krank", "urlaub", "problem", "tankbeleg", "ln", "vorschuss"];
+/** « Häufig », dans l'ordre de la maquette MA v6 (E1) : LN, Tankbeleg, Krank, Urlaub. */
+export const EINREICHEN_HAEUFIG = ["ln", "tankbeleg", "krank", "urlaub"];
 
-/** Le libellé d'Abteilung que l'homme lit. « einsatzleitung » se lit
- *  « Disposition » ici : c'est l'adresse du bureau qui le planifie. */
+export const DISPOSITION_ZIEL = Object.freeze({ id: TEAM_DISPOSITION, label: "Disposition", ikone: "🗓" });
+
+/** L'Abteilung qui reçoit l'entrée, lue dans EINREICHEN_ZIEL (source unique). */
 export function einreichenZiel(eintrag) {
-  const a = CHAT_ABTEILUNGEN.find((x) => x.id === (eintrag && eintrag.abteilung)) || null;
-  if (!a) return null;
-  return a.id === "einsatzleitung" ? { ...a, label: "Disposition" } : a;
+  const id = einreichenAbteilung(eintrag && eintrag.id);
+  if (!id) return null;
+  if (id === TEAM_DISPOSITION) return DISPOSITION_ZIEL;
+  return CHAT_ABTEILUNGEN.find((x) => x.id === id) || null;
 }
 
-/** Les entrées groupées par Abteilung, dans l'ordre de CHAT_ABTEILUNGEN ;
- *  une Abteilung sans entrée n'apparaît pas. */
+/** Les entrées groupées par Abteilung : Disposition, puis l'ordre de CHAT_ABTEILUNGEN. */
 export function einreichenNachAbteilung() {
+  const ziele = [DISPOSITION_ZIEL, ...CHAT_ABTEILUNGEN];
   const out = [];
-  for (const a of CHAT_ABTEILUNGEN) {
-    const eintraege = EINREICHEN.filter((e) => e.abteilung === a.id);
-    if (eintraege.length) out.push({ abteilung: einreichenZiel(eintraege[0]), eintraege });
+  for (const z of ziele) {
+    const eintraege = EINREICHEN.filter((e) => EINREICHEN_ZIEL[e.id] === z.id);
+    if (eintraege.length) out.push({ abteilung: z, eintraege });
   }
   return out;
 }
