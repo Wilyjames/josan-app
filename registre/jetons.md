@@ -75,3 +75,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 20:39Z · A → B.dispo (xh7c) : App.jsx L20011 (montage MaStunden, ajout onUrlaub), modification sur place, 22520, HOTFIX.
 - 07.11 20:55Z · A → B.dispo (mzcc) : App.jsx L21235, L21243-L21256 (variables mortes → commentaires), sur place, 22520. tvta/xh7c retirés par B.dispo. « Urlaub beantragen » : option (b), porte de NAVIGATION nommée vers l'onglet Anträge (pas de set* dans Stunden, n303 ⑳ intact) ; jeton L20011 reste à B.dispo pour cela.
 - 07.11 20:59Z · A → B.ma3 (6x27) : App.jsx L1454 (démo seule : setWaStateS(S.wa||{}) en fin de ligne), sur place, 22520.
+- 07.11 21:09Z · A → B.dispo (79bx) : App.jsx L19609 (porte zuUrlaubImAntrag) + L21221 (signature MaStunden, onZuUrlaub), sur place, 22520.
