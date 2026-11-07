@@ -103,3 +103,22 @@ plus mes bancs r1/r2/d1/d2 : **120 fichiers, 1413/1413 verts**.
 | PJ-03, PJ-04 | OUVERTS (mineurs, non pris) |
 
 Migrations 20261108209800 et 20261108209810 : relues, acceptées, à poser par A (staging avant prod).
+
+## AVIS sur coord/gf-projekte-t25b @ a21aec857 (train 25, 07.11 ~12:45Z) — RÉSERVÉ (2 points droits SQL)
+
+1. **209800, « règle a tombe » : la règle b ne suffit pas.** b ne compare que `besitzerRolle`. Or `todoFehler` (koordination/logic.js:152)
+   admet une tâche confiée à une seule PERSONNE (`besitzerId`, sans rôle), et `darfAufgabeMelden` la traite comme telle.
+   - p1 (serveur) : une session qm pose une tâche NEUVE `{quelle: selbst, besitzerId: <EL>}` → elle passe (règle a l'attrapait).
+   - p2 (serveur ET client) : une session qm donne un `besitzerId` à une tâche sans porteur → elle passe.
+   Bancs : `bancs/gf03-t25b-server-p1-p2.test.js` (2 ROUGES), `bancs/gf03-t25b-client-p1-p2.test.js` (p2 ROUGE).
+   Recette : l'exemption « sans porteur » demande que besitzerRolle, besitzerId ET besitzerName soient tous vides (le smoke W4 ⑦
+   `{id, titel}` passe encore). La règle b compare le triplet (besitzerRolle, besitzerId, besitzerName). Côté client, même comparaison.
+2. **209810, semis de la matrice : élargissement conditionnel.** `app_state_matrix_urteil` (20261028030000:1343) accorde l'écriture
+   si l'utilisateur tient UN des domaines de la clé. Semer `nachtrag` sur state:projekte, kundenkataloge, akten et dokumentationen
+   donne ces clés à tout porteur de `schreiben.nachtrag`, même sans `schreiben.projekte`. C'est l'inverse de PJ-01 : projet et catalogue
+   restent sous `projekte`, et aucun geste `nachtrag` du repository n'écrit ces quatre clés (nachtragErfassen, Status et Aendern
+   n'écrivent que state:nachtraege). Avec le standard, personne n'y gagne. Avec une matrice réglée (role_permissions de prod ≠ chaîne,
+   audit-droits), un tel profil y gagnerait. Recette : ne semer que (state:nachtraege, nachtrag), et corriger plutôt la dérivation
+   de josan-v2-001 ⑥ (la torWache `je` par méthode). Mesure facultative par A, en agrégé : nombre de rôles qui tiennent
+   schreiben.nachtrag sans schreiben.projekte.
+3. Les 22 rouges `rechte/*` sont préexistants (identiques sur 3f225ddd3 et 2a0505a37, d'après B.kosten) : signalés, hors de ce lot.
