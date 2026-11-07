@@ -46,3 +46,6 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 08:06Z · A → B.css : App.jsx L3036 + styles.js L94 (hotfix logo statique, ordre Wilfrid), remplacements purs, invariants 22520/21440, base coord/hotfix-accueil.
 - 07.11 08:06Z · A → B.paie : App.jsx L11197-11198 (lohn-mineurs, Lohn au jour civil), remplacements purs, 22520.
 - 07.11 08:16Z · A → B.dispo : App.jsx L19915 (team-chat phase 2 T2-a, UI seule), remplacement pur, 22520.
+- 07.11 09:00Z · A → B.anc2 : App.jsx 22 lignes data-anker/data-id/data-wert seulement (6436, 11164, 13817, 15291, 15292, 15300, 15301, 15314, 15380, 15635, 15690, 15701, 15713, 15725, 15863, 15898, 15929, 17445, 19350, 19374, 20162, 20173), base 39f14f7cc, 22520.
+- 07.11 09:00Z · A → B.dispo : App.jsx T2-a v20 L19915, L19796, L20005, L20012, L20023, L21385, L21432, L21467, L21474, remplacements purs, 22520.
+- Libérés (déployés) : team-chat phase 1 (388, 3459, 3500, 6136-6139, 18135) ; logo (3036 + styles 94).
