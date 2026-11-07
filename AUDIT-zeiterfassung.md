@@ -248,3 +248,23 @@ l'ordre EXT-20 (« il doit écrire les entrées des MA qui étaient au chantier 
 
 **Audit du domaine terminé** (1 B, 5 M, 5 m). Relève du bus pour les RENDUS de B : je rejoue
 chaque correctif sur mes bancs et j'envoie le VERDICT à B et A.
+
+## FIN — bilan de clôture (07.11, nouvelle prod coord/hotfix-accueil c97397817)
+
+Tous les correctifs ont leur verdict. **Aucun n'est dans c97397817** (vérifié par contenu : `istTagVersatz`,
+`vorschlagGeaendert`, `istUnentschieden`, `krankGeplantWirkung`, `ZEILE_EINSATZ_SPEICHER` absents ;
+migrations 137500/137600 absentes). Seule la doctrine H2 (rejeu garé, ZF-02) y est déjà, venue du train 23.
+
+| Constat | Gravité | Verdict | Tête acceptée | Dans c97397817 |
+|---|---|---|---|---|
+| ZF-06 (+bis, ZF-06-g) | Bloquant / Majeur droits | ACCEPTÉ | coord/r1-reindex 3db0f0162 + migr. 137500 **puis** 137600 | non |
+| ZF-01 | Majeur paie | ACCEPTÉ (réserve ZF-01-r) | coord/zf01 a53fed10e | non |
+| ZF-02 | Majeur | ACCEPTÉ sous H2 | prod train 23 (H2) + 3db0f0162 | H2 oui |
+| ZF-03 | Majeur paie | ACCEPTÉ | coord/zf01-suite ec38d1cfd | non |
+| ZF-04 | Majeur paie | ACCEPTÉ | coord/zf01-suite de80c9e58 + coord/zf01-t24r 9e668f057 | non |
+| ZF-05 | Majeur | ACCEPTÉ | coord/zf01-suite ec38d1cfd | non |
+| ZF-01-r | Mineur | ouvert, accepté en l'état | — | — |
+| ZF-m1…m5 | Mineurs | ouverts, non attribués | — | — |
+
+Ouvert côté pose : A (train suivant). Ouvert côté correction : les Mineurs (B, non attribués) et la réserve
+« geste senden d'une case garée » (ZF-02) non rejouée. Rien n'attend ma relecture.
