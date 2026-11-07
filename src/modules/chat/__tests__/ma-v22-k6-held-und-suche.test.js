@@ -10,6 +10,21 @@ describe("ma-v22-k6 · héros et recherche", () => {
     expect(heutigeSchicht([s[0]], heute)).toBeNull();
     expect(heutigeSchicht([], heute)).toBeNull();
   });
+  it("les gardes du geste existant : une Schicht annulée n'a pas de héros ; un autre jour non plus", () => {
+    const heute = new Date("2026-11-07T10:00:00Z");
+    const d = new Date("2026-11-07T00:00:00");
+    expect(heutigeSchicht([{ id: "x", datum: d, status: "Storniert" }], heute)).toBeNull();
+    expect(heutigeSchicht([{ id: "y", datum: new Date("2026-11-08T00:00:00") }], heute)).toBeNull();
+    expect(heutigeSchicht([{ id: "z", datum: d, status: "" }], heute)?.id).toBe("z");
+  });
+  it("lecture seule : « Ich bin da » est désarmé et ne réécrit rien (source)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/MaTeamHeld.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/disabled=\{nurLesen \|\| busy\}/);
+    expect(src).toMatch(/if \(nurLesen \|\| !ref \|\| busy\) return;/);
+    expect(src).toMatch(/sa\.checkinBuchen/);
+    expect(src).toMatch(/statusMelden\(\{ ref, status: "vorort"/);
+  });
   it("BS-Nr extraite, sinon le libellé tel quel", () => {
     expect(bsKurz("BS-014 Nordring")).toBe("BS-014");
     expect(bsKurz("bs 7 Hafen")).toBe("BS-7");
