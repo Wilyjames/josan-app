@@ -40,7 +40,7 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   return (
     <div className="dt-tab-rahmen">
     <TeamPushHinweis toast={toast} />
-    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={false} /></Suspense>
+    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
       onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
