@@ -787,3 +787,4 @@
 - B.ma3 : t-2 = pastilles à initiales ; t-1 = puces en lecture seule.
 - B.ma2 : RENDU t-1 statut 64177f48e (migration 220000) ; t-2 sondages en cours.
 - 20:31Z B.ma3 : RENDU t-2 pastilles initiales 6fb6174a0d à C.rel-dt ; responsive navigateur 14 tailles à rejouer (demandé) ; puis démo Schichten, puis t-1.
+- 20:36Z B.ma3 : démo Schichten dev b6473047c3 (coord/demo-schichten-dev) livrée, diffusée à B.k4, B.dispo et A. B.ma3 rejoue le responsive 14 tailles de t-1 et t-2. B.k4 : k4-1 MaFuerDich eb5f134e9. 6 rouges vitest en prod confiés à B.dispo.
