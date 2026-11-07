@@ -1509,9 +1509,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:2004)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:2028)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
-   "torOrt": "src/modules/koordination/repository.js:2004",
+   "torOrt": "src/modules/koordination/repository.js:2028",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
     "anlageId": "file-vt2609-tankbelege-kw48",
@@ -1547,7 +1547,7 @@
      "porte": "koordinationRepository.berichtAnlageEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1596,9 +1596,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1993)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:2017)",
    "tor": "koordinationRepository.berichtArchivieren",
-   "torOrt": "src/modules/koordination/repository.js:1993",
+   "torOrt": "src/modules/koordination/repository.js:2017",
    "eingabe": {
     "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "rolle": "teamleiter",
@@ -1632,7 +1632,7 @@
      "porte": "koordinationRepository.berichtArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1657,7 +1657,7 @@
     "anker": [
      "chefin-bericht-archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:994 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-archivieren",
@@ -1681,9 +1681,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1998)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:2022)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1998",
+   "torOrt": "src/modules/koordination/repository.js:2022",
    "eingabe": {
     "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "akteur": "Marco Lenz",
@@ -1718,7 +1718,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1560",
+     "zeile": "src/modules/koordination/repository.js:1584",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1767,9 +1767,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:2020)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:2044)",
    "tor": "koordinationRepository.berichtLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:2020",
+   "torOrt": "src/modules/koordination/repository.js:2044",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -1802,7 +1802,7 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1827,7 +1827,7 @@
     "anker": [
      "koordination.koordination.bericht-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:995 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1003 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
@@ -1850,9 +1850,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1991)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:2015)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1991",
+   "torOrt": "src/modules/koordination/repository.js:2015",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -1894,7 +1894,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1943,9 +1943,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1997)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:2021)",
    "tor": "koordinationRepository.berichtStatusSetzen",
-   "torOrt": "src/modules/koordination/repository.js:1997",
+   "torOrt": "src/modules/koordination/repository.js:2021",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Lohn »>",
     "status": "in_bearbeitung",
@@ -1981,7 +1981,7 @@
      "porte": "koordinationRepository.berichtStatusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2030,9 +2030,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1994)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:2018)",
    "tor": "koordinationRepository.berichtWiederherstellen",
-   "torOrt": "src/modules/koordination/repository.js:1994",
+   "torOrt": "src/modules/koordination/repository.js:2018",
    "eingabe": {
     "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "grund": "Bericht ist noch in Bearbeitung",
@@ -2067,7 +2067,7 @@
      "porte": "koordinationRepository.berichtWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2092,7 +2092,7 @@
     "anker": [
      "chefin-bericht-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1031 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1039 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-wiederherstellen",
@@ -2116,9 +2116,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:2018)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:2042)",
    "tor": "koordinationRepository.entscheidungAblehnen",
-   "torOrt": "src/modules/koordination/repository.js:2018",
+   "torOrt": "src/modules/koordination/repository.js:2042",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -2158,7 +2158,7 @@
      "porte": "koordinationRepository.entscheidungAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2200,9 +2200,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:2019)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:2043)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:2019",
+   "torOrt": "src/modules/koordination/repository.js:2043",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
@@ -2237,7 +2237,7 @@
      "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2282,9 +2282,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:2009)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:2033)",
    "tor": "koordinationRepository.entscheidungSchliessen",
-   "torOrt": "src/modules/koordination/repository.js:2009",
+   "torOrt": "src/modules/koordination/repository.js:2033",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -2325,7 +2325,7 @@
      "porte": "koordinationRepository.entscheidungSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2370,9 +2370,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:2016)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:2040)",
    "tor": "koordinationRepository.entscheidungVertagen",
-   "torOrt": "src/modules/koordination/repository.js:2016",
+   "torOrt": "src/modules/koordination/repository.js:2040",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
@@ -2414,7 +2414,7 @@
      "porte": "koordinationRepository.entscheidungVertagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2459,9 +2459,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:2010)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:2034)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:2010",
+   "torOrt": "src/modules/koordination/repository.js:2034",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
@@ -2496,7 +2496,7 @@
      "porte": "koordinationRepository.entscheidungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2541,9 +2541,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1985)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:2009)",
    "tor": "koordinationRepository.todoLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1985",
+   "torOrt": "src/modules/koordination/repository.js:2009",
    "eingabe": {
     "id": "<id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)>",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -2577,7 +2577,7 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2625,9 +2625,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:2007)",
    "tor": "koordinationRepository.todoNachricht",
-   "torOrt": "src/modules/koordination/repository.js:1983",
+   "torOrt": "src/modules/koordination/repository.js:2007",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "von": "teamleiter",
@@ -2662,7 +2662,7 @@
      "porte": "koordinationRepository.todoNachricht",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2710,9 +2710,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1978)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:2002)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1978",
+   "torOrt": "src/modules/koordination/repository.js:2002",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung), posée par todoSpeichern>",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -2746,7 +2746,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2795,9 +2795,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1979)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:2003)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1979",
+   "torOrt": "src/modules/koordination/repository.js:2003",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung), posée par todoSpeichern>",
     "basis": {
@@ -2830,7 +2830,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2879,9 +2879,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1981)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:2005)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
-   "torOrt": "src/modules/koordination/repository.js:1981",
+   "torOrt": "src/modules/koordination/repository.js:2005",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "chefin",
@@ -2916,7 +2916,7 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2965,9 +2965,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1982)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:2006)",
    "tor": "koordinationRepository.todoPruefungAufheben",
-   "torOrt": "src/modules/koordination/repository.js:1982",
+   "torOrt": "src/modules/koordination/repository.js:2006",
    "eingabe": {
     "id": "<id de la tâche « LN abgelehnt: VT2609-B04 » (Einsatzleitung)>",
     "titel": "Bestätigung von M04 ausstehend",
@@ -3003,7 +3003,7 @@
      "porte": "koordinationRepository.todoPruefungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3052,9 +3052,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1976)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:2000)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1976",
+   "torOrt": "src/modules/koordination/repository.js:2000",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -3097,7 +3097,7 @@
      "porte": "koordinationRepository.todoSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3146,9 +3146,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1977)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:2001)",
    "tor": "koordinationRepository.todoStatus",
-   "torOrt": "src/modules/koordination/repository.js:1977",
+   "torOrt": "src/modules/koordination/repository.js:2001",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erledigt",
@@ -3183,7 +3183,7 @@
      "porte": "koordinationRepository.todoStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3234,9 +3234,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1988)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:2012)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1988",
+   "torOrt": "src/modules/koordination/repository.js:2012",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -3271,7 +3271,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3319,9 +3319,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1989)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:2013)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1989",
+   "torOrt": "src/modules/koordination/repository.js:2013",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -3357,7 +3357,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2031",
+     "zeile": "src/modules/koordination/repository.js:2055",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
