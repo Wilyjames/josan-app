@@ -3649,6 +3649,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m06",
+     "ref": {
+      "maId": "m06"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterlage_angefordert"
@@ -3967,6 +3970,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_nicht_durchgefuehrt",
@@ -8864,6 +8870,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -11738,6 +11747,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_gesendet"
@@ -13536,6 +13548,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_angefordert"
@@ -30320,6 +30335,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_anfrage",
@@ -31540,6 +31558,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -37034,6 +37055,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "einsatz_freigabe_neu_offen"

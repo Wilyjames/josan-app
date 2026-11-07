@@ -1003,6 +1003,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "m01-jonas-weber",
+     "ref": {
+      "maId": "m01-jonas-weber"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "chat_nachricht",
@@ -7826,6 +7829,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_anfrage"
@@ -8515,6 +8521,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_panne",
@@ -8523,6 +8532,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_panne",
@@ -10460,6 +10472,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_aufrechnung"
@@ -10787,6 +10802,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -11143,6 +11161,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_nachricht"
@@ -11529,6 +11550,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "m01-jonas-weber",
+     "ref": {
+      "maId": "m01-jonas-weber"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_doppelt_freigegeben",
@@ -11859,6 +11883,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -12207,6 +12234,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -12557,6 +12587,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -20135,6 +20168,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_entschieden"
@@ -20799,6 +20835,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_offen"
@@ -20806,6 +20845,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_offen"
@@ -27158,6 +27200,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_zugewiesen"
@@ -27861,6 +27906,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m11",
+     "ref": {
+      "maId": "m11"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_beendet"
@@ -40794,6 +40842,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_bewegung_storno"
@@ -41205,6 +41256,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "m01-jonas-weber",
+     "ref": {
+      "maId": "m01-jonas-weber"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_doppelt_verworfen",
@@ -41556,6 +41610,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -41774,6 +41831,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -42118,6 +42178,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -42781,6 +42844,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m13",
+     "ref": {
+      "maId": "m13"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_abgelehnt"
@@ -43251,6 +43317,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_akzeptanz_zurueck"
@@ -43727,6 +43796,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_entkoppelt"
@@ -46528,7 +46600,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|notationRepository.stellungnahmeLoeschen#kontrolle"
    },
    "text": "Bettina Rau : la Stellungnahme supprimée avec les malus qu'elle avait posés et les cloches qu'elle avait envoyées (notationRepository.stellungnahmeLoeschen), passage du geste",
    "rezept": {
@@ -47713,6 +47786,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_zugewiesen"
@@ -48132,6 +48208,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m11",
+     "ref": {
+      "maId": "m11"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_zugewiesen"
