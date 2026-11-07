@@ -241,13 +241,6 @@ const kv = {
   async todoSpeichern(t) {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
-    // GF-03 (07.11.2026, relecture C.aud-gf) : une Aufgabe DONNÉE ne vient pas d'un profil qui propose
-    // (Wortlaut 287). On juge le profil de SESSION (verlaufAkteur().drole, comme torWache), jamais un champ
-    // fourni par l'appelant ; hors session, rien n'est jugé. La QM peut reprendre un fait de SA file.
-    const _sitzungGf03 = verlaufAkteur();
-    const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
-    if (t && t.quelle === "zugewiesen" && _droleGf03 && !darfAufgabeZuweisen(_droleGf03) && t.besitzerRolle !== _droleGf03)
-      throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
     // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce
@@ -256,6 +249,23 @@ const kv = {
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    // GF-03 (07.11.2026, relectures C.aud-gf r1/r2 puis d1/d2) : le profil qui propose (qm, Wortlaut 287)
+    // ne pose pas de tâche chez un autre service. On juge le profil de SESSION (verlaufAkteur().drole, comme
+    // torWache), jamais un champ fourni par l'appelant ; hors session, rien n'est jugé. Est refusée, pour
+    // ce profil, une tâche dont le besitzerRolle qui en RÉSULTE n'est pas le sien et qui
+    //   - est NOUVELLE ou change de besitzerRolle, quelle que soit `quelle` (d1, d2) ;
+    //   - ou DEVIENT « zugewiesen ».
+    // L'édition sans changement de besitzerRolle et les tâches de la QM elle-même passent (r2).
+    const _sitzungGf03 = verlaufAkteur();
+    const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
+    if (_droleGf03 && !darfAufgabeZuweisen(_droleGf03)) {
+      const besitzerNachher = t.besitzerRolle;   // todoFehler l exige toujours
+      const quelleNachher = t.quelle !== undefined ? t.quelle : (bisher ? bisher.quelle : undefined);
+      const neuOderUmgehaengt = !bisher || besitzerNachher !== bisher.besitzerRolle;
+      const wirdZugewiesen = quelleNachher === "zugewiesen" && (!bisher || bisher.quelle !== "zugewiesen");
+      if (besitzerNachher !== _droleGf03 && (neuOderUmgehaengt || wirdZugewiesen))
+        throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
+    }
     // 27.10.2026 · R3.3 (Inhaber-Entscheid) — une correction ne fait pas
     // sortir une tâche close de son état final : seul `todoStatus` le peut,
     // par le Wiederöffnen (motif, GF/Administrator).

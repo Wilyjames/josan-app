@@ -35,4 +35,22 @@ describe("GF-03 — todoSpeichern refuse l'ordre du qm", () => {
     expect(t.filter((x) => x.quelle === "zugewiesen").length).toBe(2);
     expect(t.filter((x) => x.quelle === "selbst").length).toBe(1);
   });
+  it("session qm : corrige le titre d'une tâche donnée par la chefin sans changer le besitzerRolle → passe", async () => {
+    setVerlaufAkteur({ drole: "chefin", name: "Chefin (erfunden)" });
+    const t = await K.todoSpeichern(aufgabe({ zugewiesenVon: "chefin" }));
+    setVerlaufAkteur({ drole: "qm", name: "" });
+    await K.todoSpeichern({ ...t, titel: "Prüfen korrigiert 2 (erfunden)" });
+    setVerlaufAkteur(null);
+    const x = ((await K.uebersicht()).todos || []).find((y) => y.id === t.id);
+    expect(x.besitzerRolle).toBe("lohn");
+    expect(x.titel).toBe("Prüfen korrigiert 2 (erfunden)");
+  });
+  it("session qm : une tâche selbst de lohn qu'elle fait DEVENIR zugewiesen (même besitzerRolle) → refusé", async () => {
+    setVerlaufAkteur({ drole: "lohn", name: "" });
+    const t = await K.todoSpeichern({ besitzerRolle: "lohn", titel: "Eigene (erfunden)", prioritaet: "info", quelle: "selbst" });
+    setVerlaufAkteur({ drole: "qm", name: "" });
+    await expect(K.todoSpeichern({ ...t, quelle: "zugewiesen", zugewiesenVon: "qm" })).rejects.toThrow(/Qualitätsmanager/);
+    setVerlaufAkteur(null);
+    expect(((await K.uebersicht()).todos || []).find((y) => y.id === t.id).quelle).toBe("selbst");
+  });
 });

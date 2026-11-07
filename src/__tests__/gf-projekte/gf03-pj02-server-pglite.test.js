@@ -1,3 +1,4 @@
+// RELECTURE delta GF-03 : le banc serveur de B (src/__tests__/gf-projekte/) + le bloc « RELECTURE C.aud-gf » (d1, d2) — 2 ROUGES, 9 verts.
 // ============================================================
 //  GF-PROJEKTE · 07.11.2026 (B.kosten) — les deux gardes serveur sous un vrai
 //  Postgres (PGlite, toutes les migrations).
@@ -72,6 +73,26 @@ describe("GF-03 · le qm propose, il n'assigne pas — au serveur", () => {
     expect(await fehler(patchAls("chefin", KK, S([fait, ordre])))).toBeNull();
     expect(await fehler(patchAls("qm", KK, S([fait, { ...ordre, titel: "AUDIT korrigiert" }])))).toBeNull();
     expect((await lesen(db, KK)).value.todos.length).toBe(2);
+  });
+});
+
+describe("RELECTURE C.aud-gf (delta a5248df63) — deux chemins que 209800 ne juge pas", () => {
+  it("d1 · qm pose une tâche quelle « selbst » chez l'einsatzleiter → refusé", async () => {
+    await setzen(db, KK, S([]));
+    const r = await fehler(patchAls("qm", KK, S([todo("d1", { besitzerRolle: "einsatzleiter", quelle: "selbst" })])));
+    expect(r, "le serveur a laissé le qm poser une tâche chez l'EL").not.toBeNull();
+  });
+  it("d2 · qm réattribue à l'einsatzleiter un fait de SA file (déjà zugewiesen) → refusé", async () => {
+    const fait = todo("d2", { besitzerRolle: "qm", quelle: "zugewiesen", zugewiesenVon: "qm" });
+    await setzen(db, KK, S([fait]));
+    const r = await fehler(patchAls("qm", KK, S([{ ...fait, besitzerRolle: "einsatzleiter" }])));
+    expect(r, "le serveur a laissé le qm réattribuer").not.toBeNull();
+  });
+  it("d1b (B.kosten) · qm pose une tâche NEUVE sans besitzerRolle → refusé (règle a, que b ne couvre pas)", async () => {
+    await setzen(db, KK, S([]));
+    const r = await fehler(patchAls("qm", KK, S([todo("d1b", { quelle: "selbst" })])));
+    expect(r, "le serveur a laissé passer une tâche sans destinataire").not.toBeNull();
+    expect(r.code, r.message).toBe("42501");
   });
 });
 
