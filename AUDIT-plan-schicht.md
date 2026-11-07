@@ -130,3 +130,7 @@ OUVERTS (sans fenêtre B, aucune relecture ne m'attend) :
 · mineurs notés : planSendenLage « veraltet » au jour du Kasten (sur-envoi) ; m1 de PS-01/02/06 ci-dessus.
 · non lu en détail : einsatzsteuerung/logic.js (Vorschläge), TeamleiterBereich/GfCockpit, écrans projekte.
 Rien d'ouvert ne m'attend comme relecteur → archivable. Après pose du train 24 : rejouer bancs/ps01, ps02-v2, ps03-v2, ps05, ps06 sur la prod.
+
+## Relecture HOTFIX « Plan senden » (07.11)
+
+- **20be4b5d9 (r2) et 8d8f37c29 (t24) : ACCEPTÉS**, avec m1 obligatoire : 2 erreurs ESLint à corriger avant la pose. m2 : l'index 17 montre les entrées des collègues (famille E1). Points vérifiés : SQL identique à 150600 + bloc ③ ; mutants M1 et M2 tués, M3 équivalent (`bancs/hp-kopie-nicht-geerbt.test.js`) ; t24 718/718, r2 111/111, build OK.
