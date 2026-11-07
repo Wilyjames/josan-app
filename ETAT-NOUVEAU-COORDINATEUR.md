@@ -3,8 +3,10 @@
 Dernière mise à jour : 06.11, ~19:10 (Berlin).
 
 ## Prod
-- PROD = 0da52d588 / index-CQvIsAM2.js (t21), revérifiée par curl (staging, josan-cockpit.de, www). Retour arrière : 78c7a3e0d / index-BColqOPm.js.
-- Aucune migration posée le 06.11.
+- PROD = coord/hotfix-accueil 220b6a87b / index-C6ZscgFX.js (07.11 05:47Z), curl OK sur staging, josan-cockpit.de, www. Retour arrière : c97397817 / index-xWhH2Ysg.js.
+- Contenu 07.11 : hotfix zwilling (f05ae3cac), cascade garde state:wa (73a9fa44e), dispoteam fusionné (ec72fab80, 5 migrations posées staging puis prod), hotfix Schicht envoyée toujours visible + nurLesenIds (822355e74), bancs carte/56 déclencheurs (400fc6dd0), libellés Verlauf (995516040).
+- Réparation données 07.11 : KW45 state:wa restauré (scripts/v10/reparatur/20261107-kw45-wa-wiederherstellen.sql), staging puis prod, 0 notification.
+- En cours : correction racine Plan senden (B.r1, coord/hotfix-plansenden-copie) ; train 24 (A.t24, RENDU 4 ; porte A1 BLOQUANT droits) ; mesure prod A6 audit-droits à faire.
 
 ## Données de prod écrites (nouveau coordinateur)
 | Outil | Heure (UTC) | Photo | Résultat |
