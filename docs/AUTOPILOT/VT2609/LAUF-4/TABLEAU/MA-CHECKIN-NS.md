@@ -48,4 +48,7 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 
 - 07.11 ~15:10 — RENDU bus q5i6 à C.aud-droits. INFO B 52df : prod **ce40e5344** fusionnée dans la branche ; merge-tree ce40e5344 + g / + c / + branche EXIT=0 ; bancs sur la fusion 74 fichiers / 1110 verts (droits-fuites et pglite compris) ; responsive rejoué avec z-index : 30 mesures, 0 défaut, z effectif des boutons du lot = 0 (< 50) partout.
 
-**EN MAIN** · rien : complément du RENDU envoyé. Attendre le verdict de C.aud-droits.
+- 07.11 ~15:30 — VERDICT C.aud-droits km7h : (g) 104c87e70b ACCEPTÉ ; (c) À REPRENDRE (début de Schicht fourni par le client). Repris : tête **(c) ab7469d338 sur ce40e5344** — Schicht, début (datum + von, Berlin) et Baustelle pris du PLAN, p_start/p_baustelle ignorés, référence sans Schicht au plan pour ce MA refusée, stornée/Ausfall refusée. Banc ma-checkin-status-pglite 10 verts (dont le scénario de C avec la Schicht au plan : ~120′ lues). Le banc de C TEL QU'ÉCRIT (aucune Schicht au plan) lève « Schicht nicht im Plan » : c'est le refus demandé par le même verdict ; décision : le refus prime, scénario rejoué avec la Schicht posée.
+- Portes 0/0, ESLint 0, build 0, bancs 66 / 1005 (droits-fuites compris), responsive 30 / 0 défaut, z = 0.
+
+**EN MAIN** · rien : RENDU (c) repris envoyé à C.aud-droits. Attendre le verdict.
