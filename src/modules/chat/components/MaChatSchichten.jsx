@@ -328,7 +328,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
               <button key={x.id} type="button" className="chat-abt-karte" data-anker={"ma-team.neu.bst." + x.id}
                 onClick={() => { setNeuOffen(false); oeffneGruppe(x); }}>
                 <span className="cak-ic" aria-hidden="true">🏗</span>
-                <span className="cak-txt"><b>{x.baustelle}</b><small>{x.zeitraumLabel}</small></span>
+                <span className="cak-txt"><b>{x.baustelle}</b><small title={x.zeitraumLabel}>{x.zeitraumLabel}</small></span>
               </button>
             ))}
           </div>
