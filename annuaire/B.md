@@ -58,7 +58,7 @@ B.kvdroits ARCHIVÉE 08:06Z (kv-droits-a10 08b9ed71f ACCEPTÉ par C.aud-droits).
 | B.didem (ARCHIVÉE 09:20Z : D-IDEM fini, T1 ecce39426 + T2 861f16cf5 ACCEPTÉS ; App.jsx déjà muni de clientRequestId, aucun jeton) | session_013TyqLJqtivrBc5vZyik9Hz | D-IDEM forme (a) : 12 portes + Büro + 4 fiches K4 | coord/l4-didem-t24 | C.rel-didem | 20261108209000-209699 |
 B.dispo : T2-a ACCORDÉ (jeton L19915), coord/team-chat-t2a depuis 50fb3c38f, C.rel-dt.
 | B.anc2 (Opus, vague 2, 08:46Z) | session_013TyqLGr4adVUWmfcHERbot | ANC2 : App.jsx seul (jeton A) | coord/l4-anc2-t24 | C.rel-anc1 | 20261108206700-207299 |
-| B.anc3 (Opus, vague 2, 08:46Z) | session_013TyqLGKR7225jGaWg7x58K | ANC3 : modules (Fahrgemeinschaft…Abwesenheiten) | coord/l4-anc3-t24 | C.rel-anc1 | 20261108207300-207999 |
+| B.anc3 (ARCHIVÉE 09:21Z : ANC3 fini, 27b9538c3 ACCEPTÉ ; delta motifs fa5fcd75b chez C.rel-anc1, désarchiver si rejet) | session_013TyqLGKR7225jGaWg7x58K | ANC3 : modules (Fahrgemeinschaft…Abwesenheiten) | coord/l4-anc3-t24 | C.rel-anc1 | 20261108207300-207999 |
 Sous-plage kosten (GF-03, à confirmer par A) : 20261108209800-209849. ANC1 : 206000-206699. CET-S1..S3 → relecteur C.rel-cets (C lbsn).
 | B.t2droits (Opus, 09:18Z) | session_013TyqLEQwg6ue6hra7gbT1W | team-chat T2-b, T2-f, T2-i (droits) | coord/team-chat-t2-droits (depuis a9295e063) | C.aud-droits + C.rel-dt | 20261108202000-202999 |
 | B.t2k (Opus, 09:18Z) | session_013TyqLJ1VPz3UkyF6wXjjBh | team-chat T2-k (Anforderungen) + T2-n (Aufgaben depuis Team) | coord/team-chat-t2-serveur (depuis a9295e063) | C.rel-dt + C.aud-droits | 20261108203000-203999 |
