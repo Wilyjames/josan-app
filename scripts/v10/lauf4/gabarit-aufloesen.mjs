@@ -35,6 +35,7 @@
 // ============================================================
 import { kraftstoffRepository, FUELREQ_KEY } from "../../../src/modules/kraftstoff/repository.js";
 import { sGet } from "../../../src/lib/storage.js";
+import { istGenehmigt } from "../../../src/modules/kraftstoff/logic.js";
 import { lohnKlaerungRepository, LOHN_KLAERUNG_STATUS } from "../../../src/modules/lohn/klaerung.js";
 import { zeitbefundRepository } from "../../../src/modules/zeitbefund/repository.js";
 import { ABRECHNUNG_ART } from "../../../src/modules/zeitbefund/abrechnung.js";
@@ -240,7 +241,11 @@ const KRAFTSTOFF = {
       ablehnen: [(a) => a.status === "eingereicht", `${KS}:1532`],
       anfrageWiederOeffnen: [(a) => a.status === "abgelehnt", `${KS}:1599`],
       freigabeKorrigieren: [(a) => a.status === "angenommen", `${KS} (freigabeKorrigieren)`],
-      rueckzahlungAnfordern: [(a) => a.status === "angenommen", `${KS} (rueckzahlungAnfordern)`],
+      // 07.11.2026 (M4, INS-RESOLVEUR-RUECKZAHLUNG-GENEHMIGT) — l'écran offre
+      //  « Rückzahlung anfordern » dès que l'argent est parti (`istGenehmigt`,
+      //  kraftstoff/logic.js rueckzahlungsFaelle), pas au seul « angenommen » :
+      //  l'Anfrage nr 5 de M09 est « beleg_erhalten » au 28.11.
+      rueckzahlungAnfordern: [(a) => istGenehmigt(a.status), "src/modules/kraftstoff/logic.js (rueckzahlungsFaelle : istGenehmigt)"],
     },
   },
   transaktionId: {
@@ -264,7 +269,11 @@ const KRAFTSTOFF = {
   },
   bewegungId: {
     sammlung: "bewegungen", was: "Buchung", lesen: null,
-    zustand: { bewegungStornieren: [(b) => !b.storniert && !b.storniertAm && b.grund === "vorschuss_fehlend", `${KS}:2130 (« Nur eine Buchung „fehlendes Geld“ »)`] },
+    // 07.11.2026 (M4, INS-RESOLVEUR-BEWEGUNG-GRUND) — la porte n'accepte que
+    //  « storno_vorschuss » (bewegungStornieren, « Nur eine Buchung „fehlendes
+    //  Geld“ ») et c'est ce que vorschussFehlend écrit ; « vorschuss_fehlend »
+    //  n'est écrit nulle part : la garde ne trouvait jamais de candidat.
+    zustand: { bewegungStornieren: [(b) => !b.storniert && !b.storniertAm && b.grund === "storno_vorschuss", `${KS} (bewegungStornieren : « Nur eine Buchung „fehlendes Geld“ »)`] },
   },
   verlustId: {
     sammlung: "belegverluste", was: "Belegverlust", lesen: "lesenUeberTx",

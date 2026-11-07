@@ -62,6 +62,18 @@ export const ortDatei = (x) => {
 };
 
 export const veilleVon = (tag) => plusTage(tag, -1);
+
+/** « refus introuvable dans la source » : la fiche n'a pas cité la phrase du
+ *  refus, et ce qui se juge est que le refus PARLE de ce que l'essai éprouve.
+ *  07.11.2026 (M4, D-MOTIF-FANTOME-MOIS-CLOS) — l'essai se lit dans l'id du
+ *  geste : un |monat-zu| éprouve le MOIS CLOS (« Monat … ist geschlossen »),
+ *  et le refus du mois clos est le bon refus ; tout autre essai garde la règle
+ *  du 05.11 (le refus parle du motif). */
+export function refusSansPhrasePasst(gesteId, motif) {
+  const m = String(motif || "");
+  if (/\|monat-zu\|/.test(String(gesteId || ""))) return /geschlossen|abgeschlossen|Monatsabschluss/i.test(m);
+  return /grund|begründ|begruend|motif|reason|warum/i.test(m);
+}
 export const beweisDatei = (aus, tag) => join(aus, `BEWEIS-BANC-${tag}.jsonl`);
 export const schnappschussDatei = (aus, tag) => join(aus, `SCHNAPPSCHUSS-BANC-${tag}.json`);
 
@@ -341,8 +353,10 @@ export async function gesteSpielen(geste, { tag } = {}) {
     //  Le comparer mot à mot rougissait tout refus réel (51 gestes). Pour un
     //  essai sans motif, ce qui se juge est que le refus PARLE du motif.
     if (/^refus introuvable dans la source/.test(String(geste.erwartet.motif || ""))) {
-      if (!/grund|begründ|begruend|motif|reason|warum/i.test(String(ergebnis.motif || "")))
-        return fertig("FAIL", `refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « ${ergebnis.motif} »`, rest);
+      if (!refusSansPhrasePasst(geste.id, ergebnis.motif))
+        return fertig("FAIL", /\|monat-zu\|/.test(String(geste.id || ""))
+          ? `refus attendu sur le mois clos, obtenu un refus qui n'en parle pas : « ${ergebnis.motif} »`
+          : `refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « ${ergebnis.motif} »`, rest);
     } else {
     const v = motifVergleich(geste.erwartet.motif, ergebnis.motif);
     if (v.normalisiert.length) rest.motifNormalisiert = v.normalisiert;
