@@ -86,7 +86,7 @@ describe("m8 · les autres cloches de paie n'adressent plus la chefin (lecture d
   // bouclent encore sur ["dispo:chefin", "dispo:lohn"]. Fichier hors de ce
   // volet (un autre agent y travaille) : correctif décrit dans le rendu
   // fix-notif-pdf.md. Ôter le `.skip` quand il est posé.
-  it.skip("lohn/buero.js : la clôture Büro ne sonne plus chez la chefin", () => {
+  it("lohn/buero.js : la clôture Büro ne sonne plus chez la chefin", () => {
     expect(src("../../buero.js")).not.toMatch(/["']dispo:chefin["']/);
   });
 });
