@@ -76,6 +76,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-checkin-ns (B.ckns) | (g) 104c87e70b / (c) d2bccb4961 | **(g) ACCEPTÉ ; (c) À REPRENDRE (mineur)** | (g) Nicht stören : chacun le sien, la lage en service_role seul. (c) La lecture est bornée par schreiben.plan (admin, EL, GF). Mais la ponctualité lue par l'Einsatzleitung se calcule sur un p_start fourni par le client : forgeable, banc rouge (« 0′ »). Correctif : prendre le début de la Schicht dans le plan. |
 | A6 (mesure prod par A) | — | **NON EXPOSÉ** | En prod, aucun profil GF ni Administrator n'est relié à une fiche (requête K3 86ebd6781). Le correctif 135100 est parti avec le train 24. |
 | ma-checkin-ns (c) reprise (B.ckns) | ab7469d338 | **ACCEPTÉ** | La Schicht, le début et la Baustelle viennent du plan ; p_start et p_baustelle sont ignorés ; une référence sans Schicht est refusée. Mon banc repris : 120′ lus et « BS vom Plan ». 199/199. Responsive rejoué : 30 mesures, de 320 à 1920, 0 défaut. |
+| team-reaktionen, étape 4 (B.dispo) | 4eaf776e9 | **ACCEPTÉ** | Réutilise la porte du fil (schreibbar pour poser, lesbar pour lire), sans règle neuve. Mon mutant « lesen sans lesbar » est tué. Fusion avec la prod 775ac7f8b7 : 566/566. Responsive rejoué : 8 tailles de 320 à 1440, 0 rouge. Remarques : écran Dispo non mesuré ; fil archivé et message retiré verrouillés seulement à l'écran. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
