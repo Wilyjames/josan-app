@@ -326,7 +326,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // signal visible d'absences PAYÉES.
 // 04.11.2026 · AUD-D16-G5-012 : la fonction vit dans ../lohnMonatQuelle.js (la sous-vue
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
-export { kategorienJeMaBauer, MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
+export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
