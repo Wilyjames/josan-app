@@ -55,3 +55,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - Libérés 09:37Z : B.css 5587 (eec7b1f00), B.anc2 22 lignes (f58844754).
 - Libérés 11:13Z : B.dispo T2-a L19915, L19796, L20005, L20012, L20023, L21385, L21432, L21467, L21474 (déployés fa50f0de3).
 - 07.11 11:13Z · A → B.dispo : App.jsx L21987, L22021, L22022, L22023, L22027, L22032, L22033, L22035, L22055, L22062, L22082 (T2-a étape 3, AntragModal v31/v13), remplacements purs, 22520, base fa50f0de3 ; relecteur C.rel-dt ; JosanWahl L22020 reste.
+- 07.11 11:37Z · A → B.dispo : App.jsx L593 (import antragZiel, T2-a étape 3 E1), remplacement pur, 22520, base fa50f0de3.
+- 07.11 11:37Z · A → B.dispo : numéro de migration 20261108203100_team_reaktionen (étape 4), relecteur C.aud-droits ; pose par A après l'étape 3, staging puis prod.
