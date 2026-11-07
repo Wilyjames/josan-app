@@ -444,10 +444,10 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         <div className="kf-lt-akt no-print">
           {modus === null && <>
             {a.status === "abgelehnt" && wiederOeffnen &&
-              <button className="btn-ghost sm" data-anker="kraftstoff-wieder-oeffnen" data-id={a.id} onClick={() => setModus("revision")}>
+              <button className="btn-ghost sm" onClick={() => setModus("revision")}>
                 ↩ {tt("Entscheidung zurücknehmen")}</button>}
             {a.status === "angenommen" && korrigieren &&
-              <button className="btn-ghost sm" data-anker="kraftstoff-freigabe-korrigieren" data-id={a.id} onClick={() => { revStandRef.current = freigabeStand(a); setModus("revision"); }}>
+              <button className="btn-ghost sm" onClick={() => { revStandRef.current = freigabeStand(a); setModus("revision"); }}>
                 ✎ {tt("Freigegeben")} — {tt("Korrigieren")}</button>}
           </>}
           {modus === "revision" && <div className="kf-lt-form">

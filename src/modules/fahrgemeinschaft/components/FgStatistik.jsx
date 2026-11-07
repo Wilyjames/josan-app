@@ -179,7 +179,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                 {/* Le geste vit dans la rangée d'actions de la maison, jamais
                     au milieu des faits qu'il modifie. */}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 10 }}>
-                  {darfIchSchreiben ? <button className="btn-ghost sm" data-anker="fg-regeln" data-wert="aendern" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button> : <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span>}
+                  {darfIchSchreiben ? <button className="btn-ghost sm" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button> : <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span>}
                 </div>
               </>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
@@ -213,7 +213,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   </JosanWahl></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim fp-einst-btn" data-anker="fg-regeln" data-wert="speichern" onClick={speichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

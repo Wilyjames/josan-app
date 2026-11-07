@@ -198,11 +198,11 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+          <button className="btn-ghost sm" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
           <ZahlFeld className="inp kf-betrag" min="0" geld
@@ -354,7 +354,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
         </button>
         {darfVerlust && !verlustAn &&
-          <button className="btn-ghost sm" data-anker="kraftstoff-belegverlust" data-wert="melden" data-id={a.beleg && a.beleg.id} disabled={busy} onClick={() => setVerlustAn(true)}
+          <button className="btn-ghost sm" disabled={busy} onClick={() => setVerlustAn(true)}
             title={tt("§4.3: einmal pro Monat und Mitarbeiter, nur durch den Kraftstoff-Manager, mit Grund")}>
             🚫 {tt("Beleg verloren")}
           </button>}
@@ -364,7 +364,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           <label className="lbl grow">{tt("Grund des Verlusts")}
             <textarea className="inp ta" rows={3} value={verlustGrund}
               onChange={(e) => setVerlustGrund(e.target.value)} /></label>
-          <button className="bst-ok" data-anker="kraftstoff-belegverlust" data-wert="erfassen" data-id={a.beleg && a.beleg.id} disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
+          <button className="bst-ok" disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
             ✓ {tt("Verlust erfassen")}
           </button>
           <button className="btn-ghost sm" disabled={busy}
@@ -574,7 +574,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
           </button>
           <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
-            <input type="checkbox" data-anker="kraftstoff-aufrechnung" data-id={s.maId} checked={s.aufrechnung}
+            <input type="checkbox" checked={s.aufrechnung}
               disabled={!darfRevidieren || lohnLaeuft(s.maId)}
               onChange={async (e) => {
                 const an = e.target.checked;
@@ -604,7 +604,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
               // le KV sans verrou : deux clics au meme instant passaient tous
               // les deux. Le droit se juge comme ailleurs sur cet ecran, et le
               // bouton se tait pendant que la demande court.
-              : <button className="btn-ghost sm" data-anker="kraftstoff-lohnabzug-vorschlagen" data-id={s.maId} disabled={!darfRevidieren || lohnLaeuft(s.maId)}
+              : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnLaeuft(s.maId)}
                   title={!darfRevidieren ? tt("Keine Berechtigung") : ""}
                   onClick={async () => {
                     if (lohnLaeuft(s.maId)) return;

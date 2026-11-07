@@ -1494,7 +1494,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             donc exactement la même autorité que la porte, calcul
                             pour calcul — une seule règle, deux lecteurs. */}
                         {(admin || darfStorno) && b.typ === "ausgabe" && !b.storniert &&
-                          <button className="linkbtn no-print" data-anker="material-storno-position" data-id={b.id} title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
+                          <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
                             onClick={async()=>{
                               const stand=stornoStand(artikelStand(artById.get(b.artikelId), bewegungen), b, bewegungen); // 27.10.2026 · audit n°1 — le chantier vu par CETTE sortie, comme la porte
                               const k=Object.keys(stand.jeBaustelle).find((x)=>normName(x)===normName(b.baustelle));

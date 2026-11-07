@@ -162,7 +162,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           ouvrir une seconde). Un `<select>` ne porte pas de `::before` : il vit
           donc dans une cellule qui, elle, peut en porter un. */}
       <div className="ki-wahl-z" data-lbl={tt("Wirkung")}>
-        <JosanWahl className="inp ki-wahl" value={gestellt} data-anker="statistiker-kostenmodell-aendern" data-id={z.kategorie} disabled={busy || !darf}
+        <JosanWahl className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
           aria-label={tt("Wirkung")}
           onChange={(e) => aendern(e.target.value, e.target)}>
           {KOSTEN_WIRKUNG.map((w) => (

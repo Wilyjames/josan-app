@@ -434,7 +434,7 @@ export default function BerichtLeser({
           : (
             <ul className="blr-anl-l">
               {anlagen.map((a) => (
-                <li key={a.id} data-anker="bericht-leser-anlage" data-anlage-id={a.dateiId}>
+                <li key={a.id} data-anker="bericht-leser-anlage">
                   <DateiLink dateiId={a.dateiId} name={a.dateiName} />
                   {anlageGroesse(a.groesse) ? <span className="blr-anl-g">{anlageGroesse(a.groesse)}</span> : null}
                   {a.nachgereicht && (
@@ -448,7 +448,7 @@ export default function BerichtLeser({
                       geste — c'est la seule absence qui se justifie. */}
                   {onAnlageEntfernen && (
                     <button type="button" className="btn-ghost sm"
-                      data-anker="bericht-leser-anlage-entfernen" data-anlage-id={a.dateiId}
+                      data-anker="bericht-leser-anlage-entfernen"
                       disabled={!darfEntfernen} title={entfernenRefus ? tt(entfernenRefus) : ""}
                       onClick={() => onAnlageEntfernen(b, a)}>
                       {tt("Anhang entfernen")}
