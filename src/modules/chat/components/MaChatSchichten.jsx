@@ -1,5 +1,4 @@
-// ============================================================
-//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
+// =====================================================//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
 //
 //  Remplace le regroupement par KALENDERWOCHE (« ne fait pas sens ») par un
 //  regroupement par SCHICHT : l'onglet Chat liste les SCHICHTEN du Mitarbeiter ;
@@ -31,6 +30,8 @@ import ChatAnhang from "./ChatAnhang.jsx";
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import { MaTeamHeld, TeamSuche } from "./MaTeamHeld.jsx";
 import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
+=======
+import MaGesendet from "./MaGesendet.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 
@@ -737,6 +738,7 @@ function fmtZeit(ts) {
 // il appelle cette même porte avec `fuerDich`. Les crochets de l'écran des Schichten ne sont jamais
 // montés pour ce segment (un wrapper, pas un `if` dans le composant : l'ordre des hooks ne bouge pas).
 export default function MaChatSchichten(props) {
+  if (props.gesendet) return <MaGesendet name={props.name} tt={props.tt} />;
   if (props.fuerDich) {
     const { einreichen, toast, nurLesen } = props;
     return <MaFuerDich onZiel={(z) => einreichen && einreichen({ tab: z })} toast={toast} nurLesen={nurLesen} />;
