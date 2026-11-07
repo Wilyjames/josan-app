@@ -118,7 +118,8 @@ describe("lot A et ④ . la semaine, le defalque et le reste", () => {
     ];
     const anna = wochenVerbrauch({ ...basis, anfragen }).zeilen.find((z) => z.maId === "ma-1");
     expect(anna.ausgezahlt).toBe(20);
-    expect(anna.rest).toBe(4);
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1) : la defalque 416/419 s appelle restSchaetzung ; `rest` = Geld - Beleg (decision Inhaber, bus yjad).
+    expect(anna.restSchaetzung).toBe(4);
     expect(anna.ausserhalb).toMatchObject({ werkstatt: 15, summe: 15 });
     expect(anna.ueberSchwelle).toBe(false);
   });
@@ -127,14 +128,15 @@ describe("lot A et ④ . la semaine, le defalque et le reste", () => {
     const anfragen = [{ id: "a1", maId: "ma-1", name: "Anna Fahrer", status: "angenommen", schichtId: "KW41-2026_0_0_0", betragFreigegeben: 30 }];
     const w = wochenVerbrauch({ ...basis, anfragen });
     const anna = w.zeilen.find((z) => z.maId === "ma-1");
-    expect(anna.rest).toBe(-6);
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1) : la defalque 416/419 s appelle restSchaetzung ; `rest` = Geld - Beleg (decision Inhaber, bus yjad).
+    expect(anna.restSchaetzung).toBe(-6);
     expect(anna.abweichungPz).toBe(25);
     expect(anna.ueberSchwelle).toBe(true);
     expect(w.zeilen[0].maId).toBe("ma-1");
     expect(verbrauchAlarme([w])).toHaveLength(1);
     // seuil releve a 30 % : plus d alerte, le reste negatif se voit toujours
     const w30 = wochenVerbrauch({ ...basis, anfragen, schwelleProzent: 30 });
-    expect(w30.zeilen.find((z) => z.maId === "ma-1")).toMatchObject({ ueberSchwelle: false, rest: -6 });
+    expect(w30.zeilen.find((z) => z.maId === "ma-1")).toMatchObject({ ueberSchwelle: false, restSchaetzung: -6 }); // verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd
   });
 
   it("estimation incomplete : ni reste ni alerte, le motif reste", () => {

@@ -64,9 +64,20 @@ export function Schaetzung({ s }) {
   );
 }
 
+// La defalque 416 ③ / 419 ④ (Schaetzung - Ausgezahlt), sous son propre libelle
+// (verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd). Le negatif se voit.
+export function RestSchaetzung({ z }) {
+  if (z.restSchaetzung == null) return <span className="kfv-leer">—</span>;
+  return <b className={"tnum" + (z.restSchaetzung < 0 ? " kfv-neg" : "")}>{euro(z.restSchaetzung)}</b>;
+}
+
+// Decision Inhaber (lot kraftstoff-rest) : Rest = somme (ausgezahlt - Tankbeleg)
+// des Anfragen payees ; une payee sans Beleg se dit « Tankbeleg fehlt », hors somme.
 export function Rest({ z }) {
-  if (z.rest == null) return <span className="kfv-leer">—</span>;
-  return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
+  const ohne = (z.restOhneBeleg || []).length;
+  const fehlt = ohne ? <span className="kfv-offen" data-anker="kfv-rest-beleg-fehlt">{`${ohne} × ${tt("Tankbeleg fehlt")}`}</span> : null;
+  if (z.rest == null) return <span><span className="kfv-leer">—</span>{fehlt}</span>;
+  return <span><b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>{fehlt}</span>;
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
@@ -166,6 +177,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                   {w.tage.map((iso, i) => <th key={iso} scope="col" className="kfv-tag">{tt(DAYS_S[i])}</th>)}
                   <th scope="col">{tt("Ausgezahlt (Schicht)")}</th>
                   <th scope="col" className="kfv-aus" title={tt("Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat")}>{tt("Ausgezahlt (ohne Auto)")}</th>
+                  <th scope="col">{tt("Schätzung − Ausgezahlt")}</th>
                   <th scope="col">{tt("Rest")}</th>
                   <th scope="col">{tt("Abweichung")}</th>
                   {FAHRT_MOTIVE.map((m) => <th key={m.id} scope="col" className="kfv-aus">{tt(m.wort)}</th>)}
@@ -183,6 +195,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                         {!t.fahrten ? "" : (t.eur == null ? "?" : euro(t.eur))}</td>))}
                     <td className="tnum">{euro(z.ausgezahlt)}{z.ohnePlan && <span className="kfv-offen">{tt("ohne Fahrt im Plan")}</span>}</td>
                     <td className="kfv-aus tnum">{z.ohneAuto ? euro(z.ohneAuto) : ""}</td>
+                    <td><RestSchaetzung z={z} /></td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
                       {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
