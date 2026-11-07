@@ -7,14 +7,14 @@
 | C.aud-plan | session_01XpNVG5cHh3QpNF64E8WcEJ | Plan senden (m1 lint ACCEPTÉ 7d75bc801/0ecc9f0af) + PLAN-MINEURS 778378012 | coord/audit-plan-schicht |
 | C.rel-lohn | session_01XpNVG3RFN1aNsS3GcNzdAB | relecture paie lohn-mineurs f60869b84 (B.paie) ; lohn-ouverts retirée | coord/preuves-lohn-ouverts |
 | C.rel-t25 | session_01XpNVG75HCAdZ6CxHozcwRz | relecture refusion train 25 (B.t25, 11 branches -t25) | coord/preuves-t25 |
-| C.rel-css | session_01XpNVG2vid4YRfZKi1Ktur3 | hotfix-logo ACCEPTÉ ; prochain : refonte-reste (B.r1) | coord/preuves-css-mobile |
+| C.rel-css | session_01XpNVG2vid4YRfZKi1Ktur3 | css-mobile m2 eec7b1f00 (B.css) ; logo + refonte-reste ACCEPTÉS | coord/preuves-css-mobile |
 | C.rel-k4 | session_01XpNVG3QTkEoTT14Eh2hyBq | vague 1 : K4 kontrollen | coord/preuves-k4 |
 | C.rel-k12 | session_01XpNVG3H7yQAexdMomKvfNG | vague 1 : K12 registres | coord/preuves-k12 |
 | C.rel-cet | session_01XpNVG6B7ei7wpigL5RSeUw | vague 1 : CET + CET-S1..S3 | coord/preuves-cet |
 | C.rel-anc1 | session_01XpNVG6Awy85mCyProV8186 | vague 1 : ANC1 (+ANC2/3) | coord/preuves-anc1 |
 | C.rel-k2 | session_01XpNVG32FFxJ5h3z32HmNqU | vague 1 : K2 banc | coord/preuves-k2 |
 | C.rel-m4 | session_01XpNVG61EKWLH9qCvyRBwaZ | M4 juge et tri (B.m4, coord/l4-m4-t24) | coord/preuves-m4 |
-| C.rel-didem | session_01XpNVG3zimARSC8Sxk4854U | D-IDEM idempotence, argent (B.didem, coord/l4-didem-t24) | coord/preuves-didem |
+| C.rel-didem | session_01XpNVG3zimARSC8Sxk4854U | D-IDEM idempotence, argent (B.didem) + rueckzahlung-garde (B.notation) | coord/preuves-didem |
 | C.rel-cets | session_01XpNVG7N5EWsBc4et1W2Yfr | CET-S1/S2/S3 (gabarits ; C.rel-cet garde CET) | coord/preuves-cets |
 | C.rel-dt | session_01XpNVG5bKAJ9LwaogRntaQd | team-chat : UI B.dispo (T2-a…) + principal B.t2k (T2-k, T2-n) | coord/preuves-dt-final |
 | C.aud-droits | session_01XpNVG6xpF3p7Fopa6VfPCV | team-chat phase 2 : principal B.t2droits (T2-b/f/i), second B.t2k | coord/preuves-t2droits |
