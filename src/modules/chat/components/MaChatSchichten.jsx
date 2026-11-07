@@ -1,4 +1,5 @@
-// =====================================================//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
+// ============================================================
+//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
 //
 //  Remplace le regroupement par KALENDERWOCHE (« ne fait pas sens ») par un
 //  regroupement par SCHICHT : l'onglet Chat liste les SCHICHTEN du Mitarbeiter ;
@@ -30,7 +31,6 @@ import ChatAnhang from "./ChatAnhang.jsx";
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import { MaTeamHeld, TeamSuche } from "./MaTeamHeld.jsx";
 import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
-=======
 import MaGesendet from "./MaGesendet.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
