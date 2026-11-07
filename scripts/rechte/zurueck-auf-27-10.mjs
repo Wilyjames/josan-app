@@ -205,9 +205,7 @@ const gleich = (a, b) => stabil(a) === stabil(b);
 export const WEISSLISTE_FZ = Object.freeze(["id", "kennzeichen", "name", "typ", "verbrauch", "tuevBis", "status", "adac", "adacNummer", "adacBis", "sitze", "deletedAt", "createdAt"]);
 const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest.fremd_felder; return { ...rest, fremd: "voll", fremd_ohne: ["mitarbeiterId"] }; };
 
-export const KV_DROITS = Object.freeze(["state:unterkunft", "state:hinweise",
-  // KV-DROITS A10 (20261108100300) : idem, six clés de plus — la fin du balayage KV, pas une projection C1.b.
-  "state:chatindex", "state:fileindex", "state:notifstatus", "state:nichtkonformitaeten", "state:dokumentregister", "state:dokumentregister_zeiger"]);
+export const KV_DROITS = Object.freeze(["state:unterkunft", "state:hinweise"]);
 // ln-l123 L-2 (20261107192600) : Kanal SAKRA, LN-Klärung, LN-Anfragen — une part MA posée après le Stichtag, pas une projection C1.b.
 export const LN_L123 = Object.freeze(["state:sakrakanal", "state:lnklaerung", "state:lnanfragen"]);
 // notation-brett (20261107132600) : Schwarzes Brett, Anschläge et leurs lectures — une part MA posée après le Stichtag, pas une projection C1.b.

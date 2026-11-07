@@ -16,7 +16,6 @@ export const KVD = {
   PROJ: "20261108100000_kv_droits_projektionen.sql",
   REGELN: "20261108100100_kv_droits_schreibregeln.sql",
   A11: "20261108100200_kv_droits_schreibmatrix_a11.sql",
-  BALAYAGE: "20261108100300_kv_droits_balayage_lesen.sql",
 };
 export const ROT = process.env.KVD_ROT === "1";
 

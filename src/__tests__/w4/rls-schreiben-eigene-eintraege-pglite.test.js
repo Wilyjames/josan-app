@@ -255,10 +255,7 @@ describe("cloche, journal, chat", () => {
   it("state:notifstatus : son espace ; chez un autre seulement l'oubli", async () => {
     await setzen(db, "state:notifstatus", { "ma:bert-b": { n1: { g: "t" } }, "dispo:chefin": { n2: { g: "t" } } });
     ok(await aendern(db, "anna", "state:notifstatus", (s) => ({ ...s, "ma:anna-a": { n3: { g: "t" } } })));
-    // KV-DROITS A10 (07.11.2026, 20261108100300) : la MA ne lit plus que SA sous-carte — l'espace d'autrui
-    // n'est plus dans sa part ; son écriture le laisse intact (l'« oubli » chez autrui ne passe plus par elle).
-    ok(await aendern(db, "anna", "state:notifstatus", (s) => { expect(Object.keys(s)).toEqual(["ma:anna-a"]); return s; }));
-    expect(Object.keys((await lesen(db, "state:notifstatus")).value).sort()).toEqual(["dispo:chefin", "ma:anna-a", "ma:bert-b"]);
+    ok(await aendern(db, "anna", "state:notifstatus", (s) => { delete s["dispo:chefin"].n2; return s; }));
     nein(await aendern(db, "anna", "state:notifstatus", (s) => ({ ...s, "ma:bert-b": { n1: { g: "t", b: "t" } } })));
   });
   it("state:notifv2 : émettre ; retirer ceux de ses gestes ; pas les autres", async () => {
@@ -345,9 +342,8 @@ describe("state:nichtkonformitaeten (correction phase 2)", () => {
     ok(await aendern(db, "anna", K, (l) => [...l, { id: "NK-2", erfasstVon: "Anna Arndt", erfasstRolle: "mitarbeiter" }]));
     ok(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
       erklaerungen: n.erklaerungen.map((e) => (e.maId === "anna-a" ? { ...e, antwort: "Stau", antwortAm: "t" } : e)) }))));
-    // KV-DROITS A10 (20261108100300) : la question de Bert n'est plus dans sa part — elle la FORGE (même id) : refusée.
     nein(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
-      erklaerungen: [...n.erklaerungen, { id: "NK-1-E02", name: "Bert Brandt", maId: "bert-b", antwort: "x" }] }))));
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "bert-b" ? { ...e, antwort: "x" } : e)) }))));
     nein(await aendern(db, "anna", K, (l) => l.map((n) => ({ ...n, bewertung: "gering" }))));
   });
 });
@@ -360,16 +356,15 @@ describe("garde-fous généraux", () => {
   it("la version ne saute pas (CAS de tous les postes)", async () => {
     // DROITS-FUITES B1 (06.11.2026) : state:verf est cachée au MA (part « ma ») ; la garde se prouve
     // sur une clé qu'il lit et écrit encore.
-    // KV-DROITS A10 (07.11.2026) : state:notifstatus aussi (part « ma ») — state:notifv2, lue et écrite.
-    if (!(await lesen(db, "state:notifv2"))) await setzen(db, "state:notifv2", []);
-    const vor = await lesen(db, "state:notifv2");
+    if (!(await lesen(db, "state:notifstatus"))) await setzen(db, "state:notifstatus", {});
+    const vor = await lesen(db, "state:notifstatus");
     let fehler = null;
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: U.anna, role: "authenticated" })]);
     await db.exec("set role authenticated");
-    try { await db.query("update public.app_state set version = 999999 where key = 'state:notifv2'"); } catch (e) { fehler = e; }
+    try { await db.query("update public.app_state set version = 999999 where key = 'state:notifstatus'"); } catch (e) { fehler = e; }
     finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
     expect(fehler && fehler.code).toBe("42501");
-    expect((await lesen(db, "state:notifv2")).version).toBe(vor.version);
+    expect((await lesen(db, "state:notifstatus")).version).toBe(vor.version);
   });
   it("leviers : la règle éteinte, puis la garde entière", async () => {
     await q("update public.app_state_ma_schreibregel set scharf = false where muster = 'state:qualis'");
