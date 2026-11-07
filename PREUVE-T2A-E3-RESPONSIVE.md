@@ -1,0 +1,10 @@
+# PREUVE — T2-a étape 3 2d93e2d27 · contrôle responsive (ordre Wilfrid, C 16t3) : **REJETÉ**
+Remplace l'ACCEPTÉ de PREUVE-T2A-E3.md (5d50044e3), qui était donné sous condition de ce contrôle.
+Mesure : Playwright, Vite local sur la tête, `/ma/chat?dev=ma&mid=fabian-nack` (démo), largeurs 320/375/414/768/1024/1440. Écrans : Team, feuille « Einreichen », AntragModal urlaub/krank/gespraech/sonstiges, feuille « Neue Nachricht ». Sondes : responsive/resp.mjs et verif.mjs.
+- Défilement horizontal : 0 partout. Texte coupé ou débordant : 0. Barre du bas visible : ok partout. Bouton flottant visible : ok partout.
+- Formulaires (AntragModal) : tous les boutons sont atteignables, à toutes les largeurs. Vorschuss passe par l'onglet Anträge (bereich), pas par une modale : c'est voulu.
+- Feuilles « Einreichen » et « Neue Nachricht » : toutes les entrées sont cliquables après défilement. Les « inatteignables » de la première sonde venaient du défilement animé ; ils disparaissent après correction.
+## MAJEURS
+- **MJ-R1 — le bouton flottant « Neue Nachricht » recouvre le bouton J (josan-knopf) sur téléphone.** Il s'agit de `.chat-fab` (maPremium.js, neuf dans 6a8c0fae0), placé `right:16px; bottom:76px+safe; z-index:55`. Le J est à z-index 35, presque au même endroit. Mesure au centre du J sur l'onglet Team : à 320, 375 et 414, le clic tombe sur `ma-team.neu` ; à 768 il tombe sur le J. Sur l'onglet Plan, il tombe sur le J. Le J est donc inatteignable sur l'onglet Team au téléphone. Captures : 320-fab-sur-J.png, 375-fab-sur-J.png ; mesures : verif.txt.
+- **MJ-R2 — le bouton flottant passe au-dessus des modales.** `.chat-fab` est à z-index 55, `.modal-bg` à 50 (styles.js:878). Avec un AntragModal ouvert, le ✎ reste par-dessus et mord « Abbrechen » à 320. Il reste aussi cliquable derrière la modale. Capture : 320-fab-sur-modale.png.
+Piste (au choix de B.dispo) : z-index du FAB sous celui de .modal-bg (≤ 49) et au-dessus du contenu. Puis décaler le FAB au-dessus du J (bottom + ~60 px), ou fondre les deux ; et un banc qui épingle « le centre du J frappe le J » sur Team à 320, 375 et 414.

@@ -1,0 +1,8 @@
+320 {"tag":"plan","j":{"l":260,"t":520,"r":308,"b":568,"z":"35","d":"flex"},"fab":null,"hitAuCentreDuJ":"josan-knopf"}
+320 {"tag":"team","j":{"l":260,"t":520,"r":308,"b":568,"z":"35","d":"flex"},"fab":{"l":248,"t":508,"r":304,"b":564,"z":"55","d":"block"},"hitAuCentreDuJ":"ma-team.neu"}
+375 {"tag":"plan","j":{"l":315,"t":692,"r":363,"b":740,"z":"35","d":"flex"},"fab":null,"hitAuCentreDuJ":"josan-knopf"}
+375 {"tag":"team","j":{"l":315,"t":692,"r":363,"b":740,"z":"35","d":"flex"},"fab":{"l":303,"t":680,"r":359,"b":736,"z":"55","d":"block"},"hitAuCentreDuJ":"ma-team.neu"}
+414 {"tag":"plan","j":{"l":354,"t":776,"r":402,"b":824,"z":"35","d":"flex"},"fab":null,"hitAuCentreDuJ":"josan-knopf"}
+414 {"tag":"team","j":{"l":354,"t":776,"r":402,"b":824,"z":"35","d":"flex"},"fab":{"l":342,"t":764,"r":398,"b":820,"z":"55","d":"block"},"hitAuCentreDuJ":"ma-team.neu"}
+768 {"tag":"plan","j":{"l":696,"t":952,"r":752,"b":1008,"z":"35","d":"flex"},"fab":null,"hitAuCentreDuJ":"josan-knopf"}
+768 {"tag":"team","j":{"l":696,"t":952,"r":752,"b":1008,"z":"35","d":"flex"},"fab":{"l":696,"t":892,"r":752,"b":948,"z":"55","d":"block"},"hitAuCentreDuJ":"josan-knopf"}
