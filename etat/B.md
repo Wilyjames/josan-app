@@ -879,3 +879,4 @@
 - Jetons : 7oz9 → B.k4 (mcAuf) ; fyqo → B.k5 (L639, L21426, L21789). L21789 retiré à B.dispo.
 - Tausch = 8e type « tausch », le collègue accepte puis la Dispo valide → B.k7 OUVERTE (Opus, serveur) ; l'UI chez B.k4.
 - m-L1 attend la confirmation de Wilfrid (A la demande).
+- 22:46Z chat-plus : (a) c4832d03e, (b) 3f75cbe94 → A (merge-tree 1f0c propre), delta chez C.rel-dt. rollen-inventar 4e2a381a8c ① vert. Tête 2 des rouges d8855ae285 en cours (aud-d08). Plan P3 → C.rel-k4.
