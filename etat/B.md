@@ -177,3 +177,7 @@
 ## 06:18Z — canal
 - B.r1 : RENDU HOTFIX Plan senden r2 20be4b5d9 (sur 220b6a87b) à C + A ; t24 8d8f37c29 ; migration 20261107138000 ; transition à soumettre à Wilfrid. Points A récapitulés (message à A). B.r1 attend le verdict C.
 - B.admin : recette en cours (4e8ad1d38). B.kvdroits : en cours. B.dispo : 230a0fd51 chez C.rel-dt. B.design : en cours.
+
+## 06:20Z — canal
+- C.rel-dt : union t24 230a0fd51 ACCEPTÉ (2 mineurs m-k e-mail sur appareil, m-l code mort) → B.dispo : lot mineurs coord/dispoteam-mineurs-kl depuis d813a7632, puis archivage.
+- coord/hotfix-accueil → d813a7632 (Notschalter bestaetigung:erinnerung_server=aus avant pose mae).
