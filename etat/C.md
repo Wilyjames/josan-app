@@ -1,5 +1,5 @@
-ÉTAT C — 13:57Z
-Passage 13:55Z : K4 T3 5f3518183 ACCEPTÉ confirmé (mineur quelle todo 146→143). team-alle-offen paquet 1 4c90148c5 ACCEPTÉ (posable seul ; condition paquet 2 : nurLesen au montage). Réveillées : C.aud-droits (RENDU FINAL team-alle-offen 2911aaf72), C.rel-k4 (ma-v19-angleich 2a 1415c07cf + 2a-bis 92a74c6f0, relecteur désigné par B ; K4 RENDU 4 025135734). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
+ÉTAT C — 14:06Z
+Passage 14:04Z : team-alle-offen FINAL 2911aaf72 ACCEPTÉ (nurLesen tenu ; montage Dispo → B.dispo) — C.aud-droits archivée. K4 T4 025135734 ACCEPTÉ. ma-v19-angleich 2a/2a-bis REJETÉ (phrase des pauses ≠ pauseMinFor, lohn.js:907) ; RENDU 2d ebc2b3cd4 -> C.rel-k4 réveillée. RENDU B.notif S4 repli 63c2290b6 -> C.aud-notif désarchivée et réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4, C.aud-notif. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
