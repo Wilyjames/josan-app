@@ -25,7 +25,7 @@ import {
   gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, gesehenLesen, gesehenMerken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -585,9 +585,9 @@ const nichts = () => {};
 // 06.11.2026 · Die Quellen eines Verweises : `data` (App, schon geladen) und der
 // Cache von Fuhrpark und Dokumentregister — gelesen, nie abgefragt.
 const ausCache = (key, feld) => { try { const d = queryClient.getQueryData(key); return feld ? (d && Array.isArray(d[feld]) ? d[feld] : null) : (Array.isArray(d) ? d : null); } catch { return null; } };
-const GESEHEN_KEY = "josan.dispoteam.reaktionen.gesehen";
-function reaktionenGesehenLesen() { try { const l = JSON.parse(localStorage.getItem(GESEHEN_KEY) || "[]"); return new Set(Array.isArray(l) ? l : []); } catch { return new Set(); } }
-function reaktionenGesehenMerken(set) { try { localStorage.setItem(GESEHEN_KEY, JSON.stringify([...set].slice(-500))); } catch { /* privates Fenster */ } }
+//  07.11.2026 · m-k : le magasin des marques vues vit dans modern.js (gesehenLesen/gesehenMerken), sans e-mail.
+const reaktionenGesehenLesen = () => gesehenLesen();
+const reaktionenGesehenMerken = (set) => gesehenMerken(set);
 
 /** 06.11 · Teil 4.3 : mein Status — NUR mein Eintrag in state:dispoprofiles (setDispoProfiles). */
 function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {

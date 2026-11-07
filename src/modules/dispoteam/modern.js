@@ -248,7 +248,42 @@ export function meineReaktionen(m, ich) {
 //  nicht geöffnet habe. Gesehen merkt sich NUR dieses Gerät (keine Schreibung,
 //  kein Ungelesen in der Pastille).
 // ------------------------------------------------------------
-export const reaktionsMarke = (m, emoji, von) => clean(m && m.id) + "|" + clean(emoji) + "|" + em(von);
+//  07.11.2026 · m-k (relecture C.rel-dt) : la marque ne porte PLUS l'e-mail du collègue.
+//  Le 3e champ est une empreinte courte de sa kennung (« # » + FNV-1a 32 bits, base 36) :
+//  stable, assez pour reconnaître « déjà vu » sur CET appareil, et on n'en relit pas l'adresse.
+//  Une marque de l'ancienne forme (id|emoji|kennung en clair) se réécrit à la lecture
+//  (gesehenLesen) : aucune réaction déjà vue ne réapparaît, et l'e-mail quitte l'appareil.
+export const kennungsId = (von) => {
+  const s = em(von);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return "#" + h.toString(36);
+};
+export const reaktionsMarke = (m, emoji, von) => clean(m && m.id) + "|" + clean(emoji) + "|" + kennungsId(von);
+/** Une marque lue sur l'appareil, ramenée à la forme sans e-mail (l'ancienne forme est réécrite, la nouvelle est rendue telle quelle). */
+export function markeOhneKennung(marke) {
+  const s = String(marke == null ? "" : marke), i = s.lastIndexOf("|");
+  if (i < 0) return s;
+  const von = s.slice(i + 1);
+  return von.startsWith("#") ? s : s.slice(0, i + 1) + kennungsId(von);
+}
+//  Le magasin des marques vues — SEULEMENT cet appareil (localStorage), 500 marques au plus.
+export const GESEHEN_KEY = "josan.dispoteam.reaktionen.gesehen";
+const speicherVon = (sp) => sp || (typeof globalThis !== "undefined" && globalThis.localStorage) || null;
+export function gesehenLesen(sp) {
+  const speicher = speicherVon(sp);
+  try {
+    const roh = speicher ? JSON.parse(speicher.getItem(GESEHEN_KEY) || "[]") : [];
+    const l = Array.isArray(roh) ? roh.map(String) : [];
+    const neu = l.map(markeOhneKennung);
+    if (neu.some((x, i) => x !== l[i])) gesehenMerken(new Set(neu), speicher);   // ancienne forme : réécrite tout de suite
+    return new Set(neu);
+  } catch { return new Set(); }
+}
+export function gesehenMerken(set, sp) {
+  const speicher = speicherVon(sp);
+  try { if (speicher) speicher.setItem(GESEHEN_KEY, JSON.stringify([...set].map(markeOhneKennung).slice(-500))); } catch { /* privates Fenster */ }
+}
 /** { kennung des Reagierenden : emoji } — die jüngste ungesehene Reaktion je Kollege auf MEINE Nachrichten. */
 export function offeneReaktionen(msgs, ich, gesehen = new Set()) {
   const me = kennungen(ich), aus = {};
