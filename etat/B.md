@@ -881,3 +881,4 @@
 - m-L1 attend la confirmation de Wilfrid (A la demande).
 - 22:46Z chat-plus : (a) c4832d03e, (b) 3f75cbe94 → A (merge-tree 1f0c propre), delta chez C.rel-dt. rollen-inventar 4e2a381a8c ① vert. Tête 2 des rouges d8855ae285 en cours (aud-d08). Plan P3 → C.rel-k4.
 - 22:49Z B.k6 RENDU 84d847d965 (héros + recherche, sur 1f0c) → C.rel-k4 + C.aud-droits, jeton l.21432 attendu. B.k7 démarre la migration 20261108200000 (team_tausch), 5 h ; annoncé à A.
+- 22:54Z PRÊTS → A : rollen-inventar 4e2a381a8c (C.aud-gf), wache1-klassen 0c4d2b30fd (C.aud-droits). d-1 Stunden delta 2c6aef66f → C.rel-dt.
