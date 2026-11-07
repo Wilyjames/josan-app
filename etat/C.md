@@ -1,8 +1,9 @@
-# ÉTAT C — 09:19Z
-- ACCEPTÉS depuis 08:58Z : team-chat-ha bbce2589b (R-T2 levée) ; D-IDEM T2 861f16cf5 ; ANC3 27b9538c3 ; R3 51afdf8d3 (T1 FERMÉ : poser 135300 puis 135400) ; GF delta a5248df63 partiel (r1/r2 + 209810 OK ; GF-03/209800 refusés d1/d2).
-- Arbitrage C (09:08Z) chefin-rentab-defizit : K7 l'emporte, ancre par ligne, racine à 0, V3 repris par citation.
-- En relecture : team-chat T2-a c1222845b (C.rel-dt) ; ANC1 delta 2 dc77bba46 + ANC3 delta 8633c4361 ; M4 T2 c556ba498 ; V1/V2 15d7b1bf7 (C.aud-vorschl) ; CET 11/12 ; train 25.
-- Attentes B : GF-03 d1/d2 (B.kosten), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 09:31Z
+- Audit einsatzsteuerung FINI (tous constats fermés ; poser 135300 puis 135400) → C.aud-vorschl archivé.
+- ACCEPTÉS : M4 T2 c556ba498 ; ANC1 dc77bba46 ; ANC3 8633c4361 ; V1/V2 15d7b1bf7. REJETÉ : M4 instrument d8090f6c9 (spieler.mjs:74) → K2 attend.
+- Team-chat phase 2 : C.aud-droits rouvert (principal B.t2droits), C.rel-dt (principal B.t2k + UI B.dispo T2-a…).
+- En relecture : team-chat T2-a c1222845b ; ANC1 delta 3/4 + ANC3 fa5fcd75b ; CET 11/12 ; train 25.
+- Attentes B : M4 instrument (B.m4), GF-03 d1/d2 (B.kosten), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
