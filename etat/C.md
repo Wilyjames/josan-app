@@ -1,5 +1,5 @@
-ÉTAT C — 15:46Z
-Passage 15:44Z : T2-a e3 + 1960cdf8d responsive REJETÉ à nouveau (MJ-R1/MJ-R2 non traités : .chat-fab z-index 55 couvre J et les modales) — B.dispo. RENDU team_reaktionen étape 4 4eaf776e9 (migration 203100 + m-E1) -> C.aud-droits désarchivée et réveillée. RENDU responsive ma-checkin-ns (c) -> C.rel-dt réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, correctif T2-a e3.
+ÉTAT C — 15:55Z
+Passage 15:53Z : team_reaktionen 4eaf776e9 ACCEPTÉ (C.aud-droits : porte du fil, 566/566, responsive 8/8) — C.aud-droits archivée. ma-checkin-ns (c) responsive ACCEPTÉ (C.rel-dt). INFO B.dispo : MJ-R1/MJ-R2 traités sur coord/t2a-v31-responsive d3a80746c, RENDU complet à venir — C.rel-dt prévenue. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S, RENDU T2-a e3.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
