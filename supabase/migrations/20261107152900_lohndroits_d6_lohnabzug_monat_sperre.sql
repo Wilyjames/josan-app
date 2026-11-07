@@ -8,7 +8,8 @@
 -- dans state:fuelreq.lohnabzuege, une retenue NOUVELLE dont le mois est clos est
 -- refusée ; une retenue existante ne change ni de mois, ni de montant, ni de MA
 -- quand l'ancien ou le nouveau mois est clos ; sur un mois clos, elle ne sort
--- pas de la liste et ne passe ni vers ni depuis « storniert » (relecture
+-- pas de la liste (ni la liste entière : clé ôtée, null, objet — rejeu
+-- C.aud-lohn) et ne passe ni vers ni depuis « storniert » (relecture
 -- A.rel-paie L-D6-R). Les autres changements de STATUT (vorgeschlagen →
 -- bestaetigt / abgelehnt, la transition du Lohn à la clôture) restent libres.
 -- Le monde demo: juge par sa propre clé demo:state:monatsabschluss.
@@ -61,7 +62,19 @@ begin
                   else (select s.value::jsonb from public.app_state s where s.key = new.key) end;
   exception when others then return new;   -- illisible : trg_15/trg_16 en jugent
   end;
-  if jsonb_typeof(v_neu -> 'lohnabzuege') <> 'array' then return new; end if;
+  if coalesce(jsonb_typeof(v_neu -> 'lohnabzuege'), '') <> 'array' then
+    -- relecture C.aud-lohn (rejeu L-D6-R) : la liste disparaît (clé ôtée, null, objet) —
+    -- refusé dès que l'ancienne porte une retenue d'un mois clos
+    if jsonb_typeof(v_alt -> 'lohnabzuege') = 'array' then
+      for a in select y from jsonb_array_elements(v_alt -> 'lohnabzuege') y loop
+        if jsonb_typeof(a) = 'object' and public.lohnmonat_geschlossen(a ->> 'monat', v_vor) then
+          raise exception 'Monat % ist abgeschlossen — zuerst den Monat wieder öffnen', a ->> 'monat'
+            using errcode = '42501';
+        end if;
+      end loop;
+    end if;
+    return new;
+  end if;
   for e in select x from jsonb_array_elements(v_neu -> 'lohnabzuege') x loop
     if jsonb_typeof(e) <> 'object' then continue; end if;
     a := null;
