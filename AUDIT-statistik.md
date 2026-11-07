@@ -114,3 +114,10 @@ Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du 
 - ST-07 : l'avoir « schon abgezogen » baisse `forderungen.offen` ; l'avoir entier baisse `rechnungen.netto`.
 - Réserves (non bloquantes) : (1) le commit porte aussi R3 (echteKraftstoffMonate), K11 et R2 côté GfCockpit, hors de mes demandes — couverts par les voisins verts, pas audités ligne à ligne ;
   (2) ST-07 : facture payée + avoir qui mindert → `rechnungen.netto` baisse mais `eingNetto` de la série reste brut : « eingegangen » > « fakturiert » dans `erloesBewegungen` (préexistant vis-à-vis de la Rentabilität, mineur).
+
+## VERDICT t24 — coord/stat-kosten 40b00d81a (vt10f + vt2609), côté statistique : VALIDÉ
+
+- Rejoué sur la tête du train 24 `7e6b1daaf` (contient 40b00d81a et kosten-k02).
+- Code (statistik/logic.js) : `defizitPosten(kategorie, kategorieFrei)` range « frei · Kfz-Reparatur » au poste Kfz ; seul lecteur `bucheKostenPosition` (passe `kp.kategorieFrei`) ; `_katCt` sépare « frei » réparation / « frei » ordinaire. Kosten, Ergebnis, marge inchangés : seul kfz ↔ sonstigeRest bouge.
+- Oracle VT2609 : diff limité à kfz/sonstigeRest (B06 +2200, B07 +250, Σ kfz +2450 = −2450 sonstigeRest) + `erzeugt`. Re-dérivé par moi (`ORAKEL_ABLEITEN=orakel`) sur 7e6b1daaf : aucun diff → reproductible.
+- Bancs : statistik/__tests__ + vt2609/welt + vt10f : 156 fichiers, 1381 tests verts (1 fichier sauté = l'outil de dérivation hors mode). Mes 7 bancs d'audit ST-01..07 : verts.
