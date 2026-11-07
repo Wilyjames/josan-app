@@ -274,13 +274,30 @@ const behandeln = async (req: Request): Promise<Response> => {
     // cloche, NotificationCenter « Erledigte aufraeumen », atteignable sous la
     // coquille Mitarbeiter) ou ce qu il a lui-meme emis. `absender.id` sort de
     // `profiles.id` (uuid) : rien d autre n entre dans le filtre.
+    // AUDIT-DROITS m-2 (07.11.2026) — LE CRITÈRE DU RETRAIT EST CELUI DE LA
+    // RPC. glocke_zurueckziehen (droits-fuites 120100/120500, glocke-droits
+    // 170100) borne une session SANS AUCUN DROIT (app_state_ma_sitzung : un
+    // Mitarbeiter, OU un profil Dispo dont les rôles n'ont aucune ligne
+    // role_permissions). Cette porte-ci bornait sur `role` seul : un profil
+    // Dispo sans droit retirait encore toute cloche d'autrui par quelle_id.
+    // Même mesure ici, pour l'uid du demandeur : rollen_von(uid), puis une
+    // ligne role_permissions au moins. Toute erreur = « sans droit » (borné).
+    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+      let ohneRecht = true;
+      const { data: rollen, error: rErr } = await admin.rpc("rollen_von", { p_uid: absender.id });
+      if (!rErr && Array.isArray(rollen) && rollen.length) {
+        const { data: rp, error: pErr } = await admin.from("role_permissions").select("rolle").in("rolle", rollen).limit(1);
+        ohneRecht = !!pErr || !Array.isArray(rp) || rp.length === 0;
+      }
+      absender.ohne_recht = ohneRecht;
+    }
     if (b?.aktion === "zurueckziehen") {
       const ids = (Array.isArray(b?.ids) ? b.ids : []).map((x: unknown) => clean(x).slice(0, 120)).filter(Boolean).slice(0, 50);
       if (!ids.length) return json({ ok: true, zurueckgezogen: 0 });
       let qz = admin.from("notifications")
         .update({ zurueckgezogen_am: new Date().toISOString() })
         .in("quelle_id", ids).is("zurueckgezogen_am", null);
-      if (absender.role !== "disposition") {
+      if (absender.role !== "disposition" || absender.ohne_recht === true) {
         qz = qz.or(`empfaenger_id.eq.${absender.id},absender_id.eq.${absender.id}`);
       }
       const { data: weg, error: wErr } = await qz.select("id");
