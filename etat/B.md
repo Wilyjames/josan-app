@@ -537,3 +537,10 @@
   - sondages, rendez-vous, vocaux, statut, Anforderungen : en attente d arbitrage de Wilfrid.
 - A informé (om1d) ; réponse à B.design (pybq).
 - Prochain passage : 13:40Z.
+
+## 13:41Z
+- Inventaire B.k4 (slg7) reçu, corps vide. Réponse nsgs : phase 2 = 2a (a/b/d/e), 2b (h, Aushänge), 2c (f, Profil v20).
+  c (check-in, clef neuve et pas state:anwesen) et g (Nicht stören, urgence kritisch) sortent du lot : migration, donc lot Opus à ouvrir plus tard.
+- B.design v20 : Profil aligné sur MaProfil. Prévenu que le corps se passe par --corps.
+- B.k2 (team-alle-offen) et B.dispo (étape 3) : travaillent.
+- Prochain passage : 13:49Z.
