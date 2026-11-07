@@ -58,7 +58,7 @@ describe("b) m2 · après un update, le clic ne confirme que l'update", () => {
   });
   it("le hook rend au bouton le MÊME juge que le clic (best.faellige = wochenplanListe)", () => {
     const src = lies("../hooks.js");
-    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*name,\s*statusMap,\s*\{\s*ausser(?:,\s*conf2:\s*daten\.conf2)?\s*\}\)\.faellige/);
+    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*(?:name|wer),\s*statusMap,\s*\{\s*ausser(?:,\s*conf2:\s*daten\.conf2)?\s*\}\)\.faellige/);
   });
 });
 

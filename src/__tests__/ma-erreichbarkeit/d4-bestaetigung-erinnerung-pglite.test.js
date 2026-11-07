@@ -105,7 +105,10 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
     const i = mig.indexOf("20261106120600_lauf4_bestaetigung_erinnerung.sql");
     expect(i).toBeGreaterThan(-1);
     const df = mig.filter((x) => x.includes("droits_fuites"));
-    expect(df.length).toBe(6);
+    //  07.11 · B.t25 (train 25) : droits-fuites T3/T4 (ce17d6730, train 24) ajoute 120510 et 120520 ;
+    //  les huit, nommées par leur numéro, restent toutes AVANT 120600.
+    expect(df.map((x) => x.slice(0, 14))).toEqual(["20261106120000", "20261106120100", "20261106120200",
+      "20261106120300", "20261106120400", "20261106120500", "20261106120510", "20261106120520"]);
     for (const f of df) expect(mig.indexOf(f), f).toBeLessThan(i);
   });
   it("jamais la nuit : 21:00 Berlin → rien", async () => {
