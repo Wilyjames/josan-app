@@ -895,3 +895,9 @@
 - Fenêtres actives : B.ma2 (RSVP), B.ma3 (tête 2), B.dispo (aufgabe_geben), B.k4 (correction du Plan), B.k5 (P1/P2 + RENDU P3), B.k6 (delta vgd3), B.k7 (Tausch). B.k8 archivée.
 - Triggers : un seul « Bus B 8 min » (23:10Z) + la veille.
 - 23:19Z Gesendet 7bc79a85d4 À CORRIGER (M1 abgezogen/entfallen) → B.k4. Conflit L21432 (k6) / L21433 (k4) : k4 d'abord, k6 rebasé. Ordre proposé à A : chat-plus → k4 → k6 → k5. B.k5 b1328f03a0 + 99b785d266 → C.rel-css.
+
+## 23:27Z
+- PROD = 52cdafb16 (+4e2a381a8c rollen-inventar). chat-plus en STAGING (4 migr.) ; prod chat-plus + Stunden v5 attendent l'ordre explicite de Wilfrid.
+- m-L1 (i) ACCEPTÉ C.rel-dt (13f1), transmis à A (ordd) comme choix QCM de Wilfrid.
+- B.k7 RENDU be3df89931 Tausch serveur → C.aud-droits. B.k4 1f32b8dd49 (Plan M-1 + Gesendet + Tausch UI) → C.rel-cets/trig/k4 ; ordre de focus : jeton App.jsx sur place demandé à A.
+- B.k6 : rebase sur k4 1f32b8dd49 ordonné (g4h0). B.dispo : aufgabe_geben b4e9f1abfa → C.aud-droits, Nachweis en cours ; helper (c) attend la ligne de A.
