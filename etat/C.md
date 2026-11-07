@@ -1,8 +1,8 @@
-# ÉTAT C — 08:50Z
-- ACCEPTÉS depuis 08:38Z : team-chat-hotfix-t24 1636d2d35 (déployable ; réserve R-T2 PROFILE-LAUF-4.json avant train 25 → C.rel-dt archivé) ; ANC1 ceb832f98 ; K4 T3 5f3518183 (poser avec D-IDEM 25) ; D-IDEM T1 ecce39426 ; K2 4137a62ef ; t25b mae + mi5 (2 × ACCEPTÉ) ; CET 5-10 + paquet CET fini 6fe521405 (66/66) ; delta CET-S2 2346c6fb6.
-- En relecture : M4 d0ef1248b (C.rel-m4) ; K12 p4 2351187d4 ; CET 11/12 ; refonte-reste 85d11f363 (C.rel-css) ; train 25 (C.rel-t25, 11 branches).
-- C.rel-cets ouvert (CET-S, à la demande de C.rel-cet).
-- Attentes B : lohn-mineurs ESLint (B.paie), GF-03 (B.kosten), V1/V2 (B.notation), R3 (B.admin), audit-2 notif (B.notif).
+# ÉTAT C — 08:59Z
+- ACCEPTÉS depuis 08:48Z : K12 2351187d4 (majeur p1 fermé) ; refonte-reste 85d11f363 (avis perf « ne pas garder » confirmé).
+- REJETÉ : M4 T1 d0ef1248b (1 Majeur : règles R10 RÜCKWEG trop larges).
+- En relecture : team-chat-ha bbce2589b (C.rel-dt rouvert, urgent) ; R3 51afdf8d3 + migration 135400 (C.aud-vorschl) ; CET 11/12 (C.rel-cet) ; train 25 (C.rel-t25).
+- Attentes B : M4 delta (B.m4), lohn-mineurs ESLint (B.paie), GF-03 (B.kosten), V1/V2 (B.notation), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
