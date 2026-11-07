@@ -587,3 +587,7 @@
 - B.ckns : rédige le filtre Nicht stören, attend le jeton de A.
 - B.k4 : 2a en correction (pauses), puis 2b et 2e.
 - B.notif : banc S4 livré, en attente du verdict de C.aud-notif.
+
+## 14:14Z — Ordre Wilfrid : redesign sur la prod
+- DEMANDE à A : un compte test en prod pour B.design, en lecture seule. Les identifiants ne passent pas par le bus : A les remet à Wilfrid.
+- B.design prévenu des règles : aucune donnée réelle recopiée, aucune écriture en prod.
