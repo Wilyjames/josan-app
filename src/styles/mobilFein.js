@@ -65,8 +65,8 @@
 //    à 360. `hyphens:manual` n'est alors exigé par AUCUN titre réel : la ligne
 //    reste, DÉFENSIVE, pour qu'un futur titre trop long déborde (la sonde le
 //    voit : « tronqué ») au lieu d'être coupé en silence au milieu du mot.
-//  m2 (en attente du jeton App.jsx de A) : `.mbt:last-child` vise
-//    « Abmelden » par sa place ; une ancre `data-anker` le visera par son nom.
+//  m2 (C.rel-css, jeton A a0f5) : « Abmelden » est visé par son ancre
+//    `schale-abmelden` (App.jsx), plus par sa place dans la barre.
 //
 //  Fichier séparé, chargé en DERNIER par qualitaet.js : styles.js (21440),
 //  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
@@ -74,7 +74,7 @@
 // ============================================================
 export const MOBIL_FEIN_CSS = `
 @media screen and (max-width:620px){
- .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
+ .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>[data-anker="schale-abmelden"]{display:none}
  .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
  .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
