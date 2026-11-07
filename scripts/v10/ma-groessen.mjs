@@ -31,7 +31,7 @@ for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catc
 const messen = ({ vw, vh }) => {
   const de = document.documentElement;
   de.style.scrollBehavior = "auto";   // sinon le défilement doux fausse la mesure du recouvrement
-  const sichtbar = (e) => { const c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden") return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const sichtbar = (e) => { const c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden" || c.opacity === "0") return false; /* opacity 0 : J-Knopf « rollt », ausgeblendet */ const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const imScroll = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if ((o === "auto" || o === "scroll") && x.scrollWidth > x.clientWidth) return true; } return false; };
   const raus = [...document.querySelectorAll(".maapp *")].filter((e) => sichtbar(e) && !e.closest(".tabbar")
     && (e.getBoundingClientRect().right > vw + 1 || e.getBoundingClientRect().left < -1) && !imScroll(e));
