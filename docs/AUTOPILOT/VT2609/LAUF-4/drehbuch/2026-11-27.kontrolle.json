@@ -447,6 +447,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_kollege"
@@ -1602,6 +1605,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_empfang",
@@ -2658,9 +2664,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1988)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1978",
+   "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -2720,7 +2726,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2728,14 +2734,14 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1050",
+     "zeile": "src/modules/koordination/repository.js:1060",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1055"
+      "quelle": "src/modules/koordination/repository.js:1065"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2743,7 +2749,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1047",
+     "zeile": "src/modules/koordination/repository.js:1057",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
@@ -2753,7 +2759,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1067",
+     "zeile": "src/modules/koordination/repository.js:1077",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
@@ -2763,7 +2769,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1074",
+     "zeile": "src/modules/koordination/repository.js:1084",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2816,9 +2822,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1988)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1978",
+   "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -2835,7 +2841,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1050"
+    "quelle": "src/modules/koordination/repository.js:1060"
    },
    "lesen": [
     {
@@ -2853,11 +2859,11 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1050",
+     "quelle": "src/modules/koordination/repository.js:1060",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2903,9 +2909,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1988)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1978",
+   "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "chefin",
@@ -2917,13 +2923,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1055",
+    "quelle": "src/modules/koordination/repository.js:1065",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1064"
+      "clefQuelle": "src/modules/koordination/repository.js:1074"
      },
      {
       "was": "état final",
@@ -2953,16 +2959,16 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1064",
+     "zeile": "src/modules/koordination/repository.js:1074",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1055",
+     "quelle": "src/modules/koordination/repository.js:1065",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1064"
+      "clefQuelle": "src/modules/koordination/repository.js:1074"
      },
      "endzustand": "le Ziel est gemeldet une seule fois (note et auteur du premier) ; la seconde écriture, rejouée sur l'état frais, voit le Ziel déjà gemeldet et est refusée"
     }
@@ -3001,9 +3007,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1989)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1979",
+   "torOrt": "src/modules/koordination/repository.js:1989",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -3064,7 +3070,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3072,7 +3078,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1121",
+     "zeile": "src/modules/koordination/repository.js:1131",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3082,7 +3088,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1104",
+     "zeile": "src/modules/koordination/repository.js:1114",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
@@ -3092,7 +3098,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1178",
+     "zeile": "src/modules/koordination/repository.js:1188",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
@@ -3102,7 +3108,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1197",
+     "zeile": "src/modules/koordination/repository.js:1207",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3157,9 +3163,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1989)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1979",
+   "torOrt": "src/modules/koordination/repository.js:1989",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -3177,7 +3183,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1121"
+    "quelle": "src/modules/koordination/repository.js:1131"
    },
    "lesen": [
     {
@@ -3195,11 +3201,11 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1121",
+     "quelle": "src/modules/koordination/repository.js:1131",
      "sieht": false,
      "garde": "eigen"
     }
@@ -3247,9 +3253,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1989)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1979",
+   "torOrt": "src/modules/koordination/repository.js:1989",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "verfehlt",
@@ -3266,7 +3272,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1164"
+      "clefQuelle": "src/modules/koordination/repository.js:1174"
      },
      {
       "was": "état final",
@@ -3296,14 +3302,14 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1164",
+     "zeile": "src/modules/koordination/repository.js:1174",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1164"
+      "clefQuelle": "src/modules/koordination/repository.js:1174"
      },
      "endzustand": "le dernier verdict l'emporte : statut final verfehlt (entschiedenAm/Von de la seconde), mais erreichtAm/erreichtVon de la première atteinte restent sur le Ziel (le passé ne se réécrit pas, S74) ; deux lignes de Verlauf (offen→erreicht, erreicht→verfehlt), une cloche ziel_bewertet remplacée par son id fixe"
     }
@@ -3393,6 +3399,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_differenz"
@@ -3766,6 +3775,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -10513,10 +10525,10 @@
    "text": "MISSING REASON (G0) de unterkunft.problemMelden : G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer.",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"
@@ -10658,10 +10670,10 @@
    "text": "mitarbeiter : le problème d'un logement signalé par l'homme qui y dort : une ligne de Verlauf problem_gemeldet dans le domaine unterkunft, et trois cloches d'avertissement, une par profil qui peut agir (unterkunft, verwaltung, einsatzleiter) (unterkunft.problemMelden), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"
@@ -10734,10 +10746,10 @@
    "text": "mitarbeiter, par une vue empruntée (viewAs) : unterkunft.problemMelden refuse, le droit suit le fait, pas le profil",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"
@@ -10811,10 +10823,10 @@
    "text": "STALE VERSION/CAS (S3) de unterkunft.problemMelden : C0 : sans objet par nature, voir cas : la porte n'écrit que du journal et des cloches, il n'y a aucun objet partagé à écraser",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"
@@ -11275,6 +11287,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "funktionen_bestaetigt"
@@ -12268,6 +12283,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schulung_angekuendigt",
@@ -14190,10 +14208,10 @@
    "text": "mitarbeiter, droit retiré dans la même session, tente unterkunft.problemMelden : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"
@@ -15043,9 +15061,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1990)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1980",
+   "torOrt": "src/modules/koordination/repository.js:1990",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -15079,7 +15097,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -15127,9 +15145,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1976)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1986)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1976",
+   "torOrt": "src/modules/koordination/repository.js:1986",
    "eingabe": {
     "periode": "woche",
     "datum": "2026-11-26",
@@ -15167,7 +15185,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -15385,6 +15403,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_kollege"
@@ -15392,6 +15413,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_anfrage"
@@ -16444,6 +16468,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -16451,6 +16478,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -16458,6 +16488,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -16925,6 +16958,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -16932,6 +16968,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -16939,6 +16978,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -17269,9 +17311,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1990)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1980",
+   "torOrt": "src/modules/koordination/repository.js:1990",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "",
@@ -17287,7 +17329,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1228"
+    "quelle": "src/modules/koordination/repository.js:1238"
    },
    "lesen": [
     {
@@ -17305,11 +17347,11 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1228",
+     "zeile": "src/modules/koordination/repository.js:1238",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1228"
+     "quelle": "src/modules/koordination/repository.js:1238"
     }
    ],
    "deckt": [
@@ -17343,9 +17385,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1990)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1980",
+   "torOrt": "src/modules/koordination/repository.js:1990",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -17379,7 +17421,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:2021",
+     "zeile": "src/modules/koordination/repository.js:2031",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -17429,9 +17471,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1980)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1990)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1980",
+   "torOrt": "src/modules/koordination/repository.js:1990",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "second onglet, même suppression",
@@ -17446,7 +17488,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1229"
+      "clefQuelle": "src/modules/koordination/repository.js:1239"
      },
      {
       "was": "état final",
@@ -17476,14 +17518,14 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1229",
+     "zeile": "src/modules/koordination/repository.js:1239",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1229"
+      "clefQuelle": "src/modules/koordination/repository.js:1239"
      },
      "endzustand": "le Ziel est supprimé une seule fois (motif du premier clic) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le Ziel et ne laisse que la ligne {unbekannt: true} ; rien d'autre ne change"
     }
@@ -19119,6 +19161,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "funktionen_bestaetigt",
@@ -19929,6 +19974,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schulung_abgesagt"
@@ -23055,9 +23103,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1978)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1988)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1978",
+   "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
@@ -23142,9 +23190,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1979)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1989)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1979",
+   "torOrt": "src/modules/koordination/repository.js:1989",
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
@@ -23783,10 +23831,10 @@
    "text": "RÜCKWEG (R2) de unterkunft.problemMelden : R? : aucun chemin de retour. Un problème signalé ne se dé-signale pas : ni la porte ni le domaine n'ont d'inverse, et les trois cloches ne se retirent pas (aucun identifiant déterministe ne permettrait de les retrouver). Ce qui existe est la SUITE du geste (traiter le problème), pas son annulation.",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-unterkunft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-unterkunft"

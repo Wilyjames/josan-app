@@ -1,0 +1,14 @@
+{
+  "familie": "tor-dispoNachrichtenRepository-zustellen",
+  "schirm": "msgs",
+  "braucht": [],
+  "toren": [
+    "dispoNachrichtenRepository.zustellen"
+  ],
+  "schritte": [
+    {
+      "warte": "[data-anker=\"dispoteam.kopf\"]"
+    }
+  ],
+  "anmerkung": "La porte part SANS CLIC, au montage de l’en-tête Dispo-Team, présent sur chaque écran. Lignes lues sur 39f14f7cc (train 24 déployé, schreibmatrix-dispomsgs-t24), CET 07.11.2026. src/modules/dispoteam/components/DispoTeamKopf.jsx:51 : zustellerBauen(({ ich: wer, onListe: fertig }) => dispoNachrichtenRepository.zustellen(wer)…) ; :54 zuZustellen = zuzustellen(dispoMsgs, { email, id }) ; :56-58 l’effet appelle zusteller.anstossen dès qu’il reste une nouvelle à me remettre. Le bouton qui en témoigne : src/modules/dispoteam/components/DispoTeamKopf.jsx:80, data-anker=\"dispoteam.kopf\". Le geste le dit lui-même (lesen : « la réception se pose seule, à l’ouverture ou au signal »). Recette qui ne fait qu’ARRIVER : le juge la range en attente de la porte D (l’écriture se mesure sur le fil), jamais en vert — même forme que tor-chatRepository-abteilungPosteingang. braucht vide."
+}

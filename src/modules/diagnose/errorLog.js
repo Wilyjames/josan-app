@@ -77,8 +77,87 @@ export function pushFehler({ typ = "fehler", kategorie = "manuell", message = ""
   if (_buffer.length > DIAG_MAX) _buffer.length = DIAG_MAX;
   persist();
   sageEs();
+  //  B.t25 (train 25, k4-lesen ⑤) : seules les ERREURS partent au serveur. Une
+  //  « warnung » de diagnostic (p. ex. planFolger « Rechte nicht rechtzeitig
+  //  geladen ») reste au journal local : un onglet qui ne fait que lire
+  //  n'écrit jamais (state:eventlog compris).
+  if (eintrag.typ === "fehler") anServer(eintrag);
   return eintrag;
 }
+
+// ------------------------------------------------------------
+//  LAUF 4 · sante-prod S2 (A.sante, T0 du 06.11.2026) — LES ERREURS CLIENT
+//  N'ARRIVAIENT JAMAIS AU SERVEUR : ce journal ne vivait que dans le
+//  localStorage de l'appareil, et l'écran System-Health ne voyait que celui
+//  de l'admin. Chaque entrée part AUSSI au journal (`logEreignis`, domaene
+//  « system », aktion « client_fehler »), avec trois garde-fous :
+//    · NETTOYÉE : uuid → {uuid}, e-mail → {email}, nombres de 4 chiffres et
+//      plus → 9, paramètres d'URL coupés ; tronquée à 300 ; JAMAIS la stack
+//      (aucune donnée personnelle, aucun chemin de code exploitable) ;
+//    · PLAFONNÉE : 10 envois par session, et une même empreinte
+//      (kategorie + quelle + message nettoyé) au plus une fois par 10 min ;
+//    · RIEN EN DEMO (le banc de recette ne parle pas au journal réel).
+//  Le journal se charge à la demande (import paresseux) : errorLog s'installe
+//  avant tout le reste et ne doit tirer ni le KV ni TanStack. Un envoi qui
+//  échoue se tait : il ne doit jamais rentrer ici comme une nouvelle erreur.
+//  Décision §0 : par analogie avec Q-143 (« tâche serveur ») et la règle
+//  « aucune donnée personnelle ».
+// ------------------------------------------------------------
+export const SERVER_MAX_PRO_SITZUNG = 10;
+export const SERVER_SPERRE_MS = 10 * 60 * 1000;
+export const SERVER_TEXT_MAX = 300;
+let _gesendet = 0;
+let _imVersand = false;
+const _zuletzt = new Map();   // empreinte → Date.now() du dernier envoi
+let _versand = Promise.resolve();
+
+const UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
+const MAIL_RE = /[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[a-z]{2,}/gi;
+const ZAHL_RE = /\d{4,}/g;
+const URL_PARAM_RE = /([a-z][a-z0-9+.-]*:\/\/[^\s?#]*)[?#][^\s]*/gi;
+
+/** Nettoie un texte avant qu'il quitte l'appareil. Fonction pure. */
+export function fehlerBereinigen(text, max = SERVER_TEXT_MAX) {
+  return String(text || "")
+    .replace(URL_PARAM_RE, "$1")
+    .replace(UUID_RE, "{uuid}")
+    .replace(MAIL_RE, "{email}")
+    .replace(ZAHL_RE, "9")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function anServer(eintrag) {
+  if (DEMO || _imVersand) return;
+  try {
+    const details = {
+      kategorie: fehlerBereinigen(eintrag.kategorie, 40),
+      quelle: fehlerBereinigen(eintrag.quelle),
+      message: fehlerBereinigen(eintrag.message),
+    };
+    const abdruck = `${details.kategorie}|${details.quelle}|${details.message}`;
+    const jetzt = Date.now();
+    const vorher = _zuletzt.get(abdruck);
+    if (vorher != null && jetzt - vorher < SERVER_SPERRE_MS) return;
+    if (_gesendet >= SERVER_MAX_PRO_SITZUNG) return;
+    _gesendet++;
+    _zuletzt.set(abdruck, jetzt);
+    _versand = _versand
+      .then(() => import("../../lib/verlauf.js"))
+      .then(async ({ logEreignis }) => {
+        _imVersand = true;
+        try { await logEreignis({ domaene: "system", aktion: "client_fehler", details }); }
+        finally { _imVersand = false; }
+      })
+      .catch(() => { /* un envoi tombé se tait : jamais une erreur de plus */ });
+  } catch { /* la remontée ne doit jamais casser l'app */ }
+}
+
+/** Pour les bancs : la file des envois en cours. */
+export function serverVersandFertig() { return _versand; }
+/** Pour les bancs : une session neuve. */
+export function _serverVersandZuruecksetzen() { _gesendet = 0; _zuletzt.clear(); _versand = Promise.resolve(); }
 
 // ------------------------------------------------------------
 //  S108-4 (BUGS-947) — QUI LIT CE JOURNAL NE SAVAIT PAS QU IL AVAIT BOUGE.

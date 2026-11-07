@@ -1307,7 +1307,7 @@ export const AKTION_LABEL = {
   zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
   zeitbefund_abwesenheit: "Abwesenheit eingetragen",
   zeitbefund_korrigiert: "Zeitbefund korrigiert",
-  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
+  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert", zeitbefund_korrigiert_monat_unlesbar: "Zeitbefund korrigiert — Monatsabschluss nicht lesbar, wie geschlossen behandelt",   // H3 · tour 3 : un mois que rien ne dit clos ne se dit pas « nach Monatsabschluss »
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
   // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
   // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
@@ -1366,6 +1366,10 @@ export const AKTION_LABEL = {
   // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
   // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
   plan_halb_gespeichert: "Plan nur teilweise gespeichert",
+  // `client_fehler` (diagnose/errorLog.js, LAUF 4 · sante-prod S2) : une erreur
+  // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
+  // journal du serveur (domaene « system »). Le détail est dans `details`.
+  client_fehler: "Fehler auf einem Gerät gemeldet",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

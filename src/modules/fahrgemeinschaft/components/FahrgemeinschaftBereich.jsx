@@ -341,7 +341,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
 
           {fahrten.map((f) => (
-            <div key={f.id} className="uk-karte">
+            <div key={f.id} className="uk-karte" data-anker="fg-fahrt-anlegen" data-id={f.id}>
               {/* S-077 : la Schicht n'a plus lieu — on le dit, on ne supprime
                   rien. Une Fahrt n'a pas de statut à basculer ; le fait, le
                   motif, et la décision revient à celui qui la lit. */}
@@ -372,7 +372,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   : null}
               </div>
               {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
-              <div className="uk-fakten">
+              <div className="uk-fakten" data-anker="fg-einsteigen" data-id={f.id} data-wert="mitfahrer">
                 <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
                 {f.privatAuto || f.fahrzeugId === "privat"
                   ? <span>🚙 {tt("Privatauto")}</span>
@@ -400,7 +400,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       <option value="">{tt("— Mitarbeiter —")}</option>
                       {mitarbeiter.filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
-                    <button className="btn-prim fp-einst-btn" onClick={async () => {
+                    <button className="btn-prim fp-einst-btn" data-anker="fg-einsteigen" data-id={f.id} data-wert="einsteigen" onClick={async () => {
                       try {
                         await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId), ...recht }, akteur);
                         setZustieg(null); toast && toast(tt("Eingestiegen ✓"));
@@ -410,7 +410,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   </>
                   : darfIchSchreiben && <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
                 {(f.mitfahrer || []).map((m) => (
-                  <button key={m.maId || m.name} className="btn-ghost sm" title={darfIchSchreiben ? tt("aussteigen") : tt(FG_NUR_LESEN)} disabled={!darfIchSchreiben}
+                  <button key={m.maId || m.name} className="btn-ghost sm" data-anker="fg-aussteigen" data-id={f.id} data-ma={m.maId || m.name} title={darfIchSchreiben ? tt("aussteigen") : tt(FG_NUR_LESEN)} disabled={!darfIchSchreiben}
                     onClick={async () => {
                       // 02.09.2026, agents : la descente refuse désormais un
                       // homme qui n'est pas à bord (vue périmée, double clic).
@@ -422,7 +422,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>
                     ↩ {m.name || m.maId}</button>))}
-                {darfIchSchreiben && <button className="btn-ghost sm" onClick={async () => {
+                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
@@ -524,7 +524,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               compte. La corbeille se montre seulement si elle contient
               quelque chose : une corbeille vide est du bruit.
               ============================================================ */}
-          {papierkorb.length > 0 && <details className="hint no-print" style={{ marginTop: 12 }}>
+          {papierkorb.length > 0 && <details className="hint no-print" data-anker="fg-fahrt-wiederherstellen" data-wert="papierkorb" style={{ marginTop: 12 }}>
             <summary>🗑 {tt("Papierkorb — gelöschte Fahrten")} ({papierkorb.length})</summary>
             {/* 04.09.2026, ronde « formatage » — la corbeille entassait la
                 date, le chantier, le conducteur, le nombre de passagers, le
@@ -537,7 +537,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 <span className="w150 dchip"><span className="wchip slate">🗑 {f.datum}</span></span>
                 <span className="grow">{f.baustelle} · {f.fahrerName || "—"} · {(f.mitfahrer || []).length} 👥
                   <span className="fns drow-sub">{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span></span>
-                {darfIchSchreiben && <button className="linkbtn no-print"
+                {darfIchSchreiben && <button className="linkbtn no-print" data-anker="fg-fahrt-wiederherstellen" data-id={f.id}
                   title={tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern")}
                   onClick={() => fahrtWiederherstellen(f)}>↩ {tt("Wiederherstellen")}</button>}
               </div>))}
@@ -600,7 +600,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   <input className="inp" value={form.mehrfahrzeugGrund}
                     onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} /></label>}
               <div className="fakt">
-                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" data-anker="fg-fahrt-anlegen" data-wert="anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>}

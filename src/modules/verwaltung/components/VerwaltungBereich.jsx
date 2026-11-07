@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -243,13 +243,13 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
   useEffect(() => {
     if (!vw.standardTypenSicherstellen || !pflegeErlaubt(rolle)) return;   // EXT-03 (28.10.2026) : ranger est écrire — seulement pour qui tient `verwaltung` (oeffnenPflege.js)
-    vw.standardTypenSicherstellen().catch(() => {})
+    vw.standardTypenSicherstellen().then(montageMelden(toast, tt), () => {})   // H3 : l'abandon (lecture pas sûre) se dit, une fois (montageMeldung.js)
       .then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())
-      .catch(() => {});
+      .then(montageMelden(toast, tt), () => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // n°403 : ce que state:verwaltung porte encore de sensible part dans la
   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
-  useEffect(() => { if (!pflegeErlaubt(rolle)) return; vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- EXT-03 : le QM et les autres lecteurs ouvrent sans écrire
+  useEffect(() => { if (!pflegeErlaubt(rolle)) return; vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- EXT-03 : le QM et les autres lecteurs ouvrent sans écrire
   // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
   // (id déterministe par document + échéance + palier) vers le canal
   // Verwaltung dès qu'un document franchit un palier de `warnungTage`.
@@ -1828,7 +1828,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
       .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
       .map((m) => `${m.name} (${vw.urlaubKonto[m.id].uebertrag})`);
     vw.uebertragVerfallBuchen && vw.uebertragVerfallBuchen({ jahr, betroffene,
-      akteur: (verlaufAkteur() && verlaufAkteur().name) || "System" }).catch(() => {});
+      akteur: (verlaufAkteur() && verlaufAkteur().name) || "System" }).catch((e) => montageMelden(toast, tt)(e && e.verwaltungUnlesbar ? { abgebrochen: true } : null));   // H3 · tour 4 : le refus de fond se dit (montageMeldung.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vw.urlaubKonto]);
 

@@ -1,0 +1,27 @@
+{
+  "familie": "tor-notationRepository-bewertungLoeschen",
+  "schirm": "notation",
+  "braucht": [
+    "bewertungId",
+    "grund"
+  ],
+  "toren": [
+    "notationRepository.bewertungLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "button:has-text(\"Bearbeiten\")"
+    },
+    {
+      "fuelle": "[data-notation-key=\"${eingabe.bewertungId}\"] input[aria-label=\"Begründung\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-notation-key=\"${eingabe.bewertungId}\"] [data-anker=\"notation.notation.bewertung-loeschen\"]"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "[RELU 07.11.2026 sur 39f14f7cc : les numéros de ligne cités plus bas datent du 15.10 et ont glissé ; lignes COURANTES : StellungnahmeBereich.jsx : toggle « ✎ Bearbeiten » l.461-462 (sans data-anker) ; rangée data-notation-key={e.id} l.475 ; champ Begründung aria-label l.482 ; bouton notation.notation.bewertung-loeschen l.490 ; punktZuruecknehmen() l.738-744] StellungnahmeBereich.jsx:440-448 NotenPosten : le détail des points (ereignisse) est fermé par défaut derrière un bouton « ✎ Bearbeiten » SANS data-anker, nav implicite (setOffen(true)). Une fois ouvert, :461 <div data-notation-key={e.id}> (clef RÉELLE, ex. \"bw-vt2609-m05-ln-verspaetung-2026-11-28\", vérifiée dans 5 gestes avant d'écrire), champ Begründung non ancré (aria-label=\"Begründung\", même idiome que schuldEntscheiden), bouton :476 data-anker=\"notation.notation.bewertung-loeschen\" (disabled sans grund) -> frage() SANS champ eingabe (confirmation pure, gefahr:true cosmétique) -> onLoeschen(e.id, grund) -> notationRepository.bewertungLoeschen, exactement bewertungId+grund. DOUTE NOMMÉ, à la lettre (pas d'extraction de sous-chaîne dans le DSL) : le toggle « Bearbeiten » n'a ni data-anker ni discriminant par mitarbeiter -- impossible de le scoper au bon employé sans découper \"m05\" de bewertungId (transform interdite). Les 5 gestes mesurés du Drehbuch n'ont qu'UN employé à points ouverts (bw-vt2609-m05-...) : le sélecteur texte cible donc le seul bouton Bearbeiten présent. Une variante à plusieurs employés simultanément casserait ce gabarit précis, pas les autres. Catalogue vérifié sans doublon."
+}

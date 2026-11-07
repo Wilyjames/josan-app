@@ -1,0 +1,446 @@
+{
+ "anschlaegeRepository.aendern": {
+  "etat": "non",
+  "cause": "iii+ii",
+  "note": "Chemin possible comme tor-anschlaegeRepository-loeschen (SchwarzesBrett.jsx:315-323, .an-item par titre rendu), MAIS 2 des 4 variantes ok (gf/veraltet, projektmanager/ohne-m2) n'ont pas de titel (id seulement, id = marque de remplacement) : le gabarit les laisserait en « exige des valeurs ». Retirer ces deux gestes (ou leur donner titel) lèverait l'obstacle ; je ne touche pas au Drehbuch engendré.",
+  "recette": ".an-item:has(.an-item-titel:has-text(\"${eingabe.titel}\")) -> bouton d'édition -> fuelle gueltigBis, grund -> enregistrer, une fois titel porté par toutes les variantes ok"
+ },
+ "anschlaegeRepository.alsGelesen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id de l'Aushang rendu par erstellen) ; appelant anschlaege/hooks.js:195-246.",
+  "recette": "ligne de l'Aushang data-id=${eingabe.id} -> bouton (alsGelesen)"
+ },
+ "anschlaegeRepository.lesungZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id de l'Aushang rendu par erstellen) ; appelant anschlaege/hooks.js:195-246.",
+  "recette": "ligne de l'Aushang data-id=${eingabe.id} -> bouton (lesungZuruecknehmen)"
+ },
+ "azkEinstellungenRepository.entscheiden": {
+  "etat": "non",
+  "cause": "i+iii",
+  "note": "Le bouton d'entscheid est une cellule par personne dans la table azk-entscheid-<maId> (AzkMonatsentscheid.jsx:94) avec une valeur différente selon la variante (vortragen, 5, null : choix de liste, saisie en heures, retour au Vorschlag) : trois chemins d'écran selon eingabe.werte.abbau, et les boutons de choix n'ont que testid dérivés sans ancre.",
+  "recette": "tr[data-testid=\"azk-entscheid-${eingabe.maId}\"] + bouton selon werte.abbau (AUF/AUF_JETZT :70-71, teil -h/-ok :45-46, -vorschlag :51)"
+ },
+ "azkEinstellungenRepository.setzen": {
+  "etat": "non",
+  "cause": "i+iii",
+  "note": "Les champs n'ont pas d'ancre (input.w-menge/JosanWahl avec aria-label traduit, AzkEinstellungen.jsx:76-83) et eingabe.werte est un objet à clé variable (wochenstunden dans 4 variantes, arbeitstage dans la variante gf) : un gabarit unique devrait nommer un champ par clé, ce que ni l'interpolation ni braucht (premier niveau) ne permettent ; ziel est une JosanWahl (waehle) sans ancre.",
+  "recette": "waehle [aria-label=Mitarbeiter] wert ${eingabe.ziel} ; fuelle MonatFeld[aria-label=\"gültig ab\"] ${eingabe.ab} ; fuelle input[aria-label=\"Wochenstunden\"] ${eingabe.werte.wochenstunden} ; fuelle Grund ; klick [data-testid=azk-einstellung-speichern] -- une variante par champ de werte"
+ },
+ "azkEinstellungenRepository.zuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id de la ligne posée par setzen) ; appelant AzkEinstellungen.jsx:69 (bouton ⎌ de la ligne du verlauf, sans data-id, :178).",
+  "recette": "tr de la ligne de l'Einstellung ${eingabe.id} -> ⎌ -> frage(Grund) $eingabe.grund -> bestaetige"
+ },
+ "azkKorrekturRepository.zuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id de la ligne posée par korrigieren) ; appelant NachweisTab.jsx:600.",
+  "recette": "ligne de la Korrektur ${eingabe.id} -> Zurücknehmen -> frage(Grund) -> bestaetige"
+ },
+ "befundRepository.aufgabeVerknuepfen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id du Befund posé par befundAnlegen) ; appelant statistik/components/Wirtschaft.jsx:706/733 (ligne par b.id).",
+  "recette": "ligne du Befund ${eingabe.id} -> bouton (aufgabeVerknuepfen)"
+ },
+ "befundRepository.befundAbschliessen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran (id du Befund posé par befundAnlegen) ; appelant statistik/components/Wirtschaft.jsx:706/733 (ligne par b.id).",
+  "recette": "ligne du Befund ${eingabe.id} -> bouton (befundAbschliessen)"
+ },
+ "bueroRepository.bearbeiten": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant lohn/components/BueroTab.jsx:715-841 (ligne par e.id, boutons sans data-id).",
+  "recette": "ligne du Büro-Eintrag ${eingabe.id} -> bouton (bearbeiten)"
+ },
+ "bueroRepository.loeschen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant lohn/components/BueroTab.jsx:715-841 (ligne par e.id, boutons sans data-id).",
+  "recette": "ligne du Büro-Eintrag ${eingabe.id} -> bouton (loeschen)"
+ },
+ "bueroRepository.pruefungAufheben": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant lohn/components/BueroTab.jsx:715-841 (ligne par e.id, boutons sans data-id).",
+  "recette": "ligne du Büro-Eintrag ${eingabe.id} -> bouton (pruefungAufheben)"
+ },
+ "bueroRepository.wiederherstellen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant lohn/components/BueroTab.jsx:715-841 (ligne par e.id, boutons sans data-id).",
+  "recette": "ligne du Büro-Eintrag ${eingabe.id} -> bouton (wiederherstellen)"
+ },
+ "dokumentAblage.akzeptanzZuruecknehmen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-dokumentAblage-akzeptanzZuruecknehmen.json (chemin du gabarit akzeptieren/korrekturAnfordern déjà posé ; bouton ln-postfach.annahme-zurueck LnPostfach.jsx:703)."
+ },
+ "dokumentAblage.exportieren": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "dokument.pdf (DokumentAnsicht.jsx:1119-1123) est « PDF herunterladen » (herunterladenGeste, qui n'écrit rien) dès que l'hôte donne onHerunterladen, et « PDF erzeugen » (exportieren, :674) seulement sans lui : les deux hôtes du Datencenter/Postfach (PhaseCSchirme.jsx:867-871, :1014-1016) donnent les deux ; l'hôte KontrolleVorbereiten (:542) est un autre écran. Chemin unique introuvable.",
+  "recette": ""
+ },
+ "dokumentAblage.geteilt": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Appelée par teilenGeste (PhaseCSchirme.jsx:640-667) seulement quand pdfTeilen rend art === \"geteilt\" (API de partage native de l'appareil) ; en navigateur sans partage natif la branche « nicht_moeglich » ouvre WhatsApp sans écrire : l'écriture dépend de l'appareil, pas du clic.",
+  "recette": ""
+ },
+ "dokumentAblage.heruntergeladen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : herunterladenGeste (PhaseCSchirme.jsx:604-611) fabrique et descend le PDF mais n'appelle jamais dokumentAblage.heruntergeladen ; la porte n'a pas de bouton.",
+  "recette": ""
+ },
+ "dokumentAblage.korrigieren": {
+  "etat": "non",
+  "cause": "i+iii",
+  "note": "Lot de modifications composé à l'écran (LnwBearbeiten / PhaseCSchirme.jsx:683-692 korrigierenGeste) : eingabe.aenderungen est une liste d'objets {art,feld,wert} et gabarit une marque de remplacement ; un clic ne peut pas reproduire un lot arbitraire.",
+  "recette": ""
+ },
+ "dokumentAblage.rueckgabe": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Dépôt d'une photo/scan (eingabe.datei = data: URI base64 de 12 octets, name LN_B01_KW48_unterschrieben.jpg) par DokumentAnsicht (onRueckgabe :915) : un pas lade devrait fournir un fichier que le joueur ne fabrique pas.",
+  "recette": ""
+ },
+ "dokumentAblage.versenden": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Deux chemins : l'id de document (dokument.app-senden, DokumentAnsicht.jsx:1140, appSendenGeste PhaseCSchirme.jsx:668-681, destinataires cochés dokument.empfaenger-waehlen) et le LNW de LnwTab.jsx:363 (variantes « dokument: LN B05 Abschnitt 1 »), plus les destinataires par nom, non par id.",
+  "recette": ""
+ },
+ "dokumentAblage.zustand": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Deux chemins selon la variante : nach=gesendet par « Als gesendet markieren » (dokument.versenden, DokumentAnsicht.jsx:1152-1155), nach=archiviert par LnPostfach archivieren (ln-postfach.archivieren -> zustand Z_ARCHIVIERT, :500) alors que dokument.archivieren appelle la porte archivieren, pas celle-ci : un seul gabarit écrirait « gesendet » pour la variante archiviert.",
+  "recette": "nach=gesendet : datencenter dokument-${eingabe.id} -> dokument.versenden -> frage -> bestaetige (gabarit à part pour la variante gesendet seule)"
+ },
+ "erloesSchichtRepository.entfernen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-erloesSchichtRepository-entfernen.json (+3 jouables). Doute : précondition (Rechnung posée) non garantie ; échoue franchement sinon."
+ },
+ "erloesSchichtRepository.zuordnen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-erloesSchichtRepository-zuordnen.json (+3 jouables). Doute : semaine affichée non réglée par le gabarit."
+ },
+ "kettenRepository.abbrechen": {
+  "etat": "non",
+  "cause": "iv+ii",
+  "note": "Le geste ne porte que ketteId (« abwesenheit:<woche>_<bloc>_<pi>_<jour>:<nom> », composé, jamais rendu tel quel : aucun data-id/data-anker sur la cellule ni sur le dossier) ; l'hôte ne s'ouvre que par kette.oeffnen sur la cellule d'absence (src/legacy/App.jsx:10845, onClick setErsatzKette({bi,pi,d})), sans eingabe.kontext (baustelle/abwesender) pour viser la cellule, comme le fait tor-kettenRepository-vorbereiten ; et le dossier doit exister (vorbereiten d'abord, ErsatzKetteHost.jsx:171-188). Viser la première cellule d'absence visible serait deviner.",
+  "recette": "klick td:has([data-anker=kette.oeffnen]):has-text(${eingabe.kontext.abwesender}) [data-anker=kette.oeffnen] (nav) ; warte kette.vorschau ; klick kette.start | kette.schritt-${schritt} bouton | KetteSteuerung kette.abbrechen -> kette.abbrechen-grund fuelle -> kette.abbrechen-bestaetigen, si eingabe portait kontext"
+ },
+ "kettenRepository.freigeben": {
+  "etat": "non",
+  "cause": "iv+ii",
+  "note": "Le geste ne porte que ketteId (« abwesenheit:<woche>_<bloc>_<pi>_<jour>:<nom> », composé, jamais rendu tel quel : aucun data-id/data-anker sur la cellule ni sur le dossier) ; l'hôte ne s'ouvre que par kette.oeffnen sur la cellule d'absence (src/legacy/App.jsx:10845, onClick setErsatzKette({bi,pi,d})), sans eingabe.kontext (baustelle/abwesender) pour viser la cellule, comme le fait tor-kettenRepository-vorbereiten ; et le dossier doit exister (vorbereiten d'abord, ErsatzKetteHost.jsx:171-188). Viser la première cellule d'absence visible serait deviner.",
+  "recette": "klick td:has([data-anker=kette.oeffnen]):has-text(${eingabe.kontext.abwesender}) [data-anker=kette.oeffnen] (nav) ; warte kette.vorschau ; klick kette.start | kette.schritt-${schritt} bouton | KetteSteuerung kette.abbrechen -> kette.abbrechen-grund fuelle -> kette.abbrechen-bestaetigen, si eingabe portait kontext"
+ },
+ "kettenRepository.schrittAusfuehren": {
+  "etat": "non",
+  "cause": "iv+ii",
+  "note": "Le geste ne porte que ketteId (« abwesenheit:<woche>_<bloc>_<pi>_<jour>:<nom> », composé, jamais rendu tel quel : aucun data-id/data-anker sur la cellule ni sur le dossier) ; l'hôte ne s'ouvre que par kette.oeffnen sur la cellule d'absence (src/legacy/App.jsx:10845, onClick setErsatzKette({bi,pi,d})), sans eingabe.kontext (baustelle/abwesender) pour viser la cellule, comme le fait tor-kettenRepository-vorbereiten ; et le dossier doit exister (vorbereiten d'abord, ErsatzKetteHost.jsx:171-188). Viser la première cellule d'absence visible serait deviner.",
+  "recette": "klick td:has([data-anker=kette.oeffnen]):has-text(${eingabe.kontext.abwesender}) [data-anker=kette.oeffnen] (nav) ; warte kette.vorschau ; klick kette.start | kette.schritt-${schritt} bouton | KetteSteuerung kette.abbrechen -> kette.abbrechen-grund fuelle -> kette.abbrechen-bestaetigen, si eingabe portait kontext"
+ },
+ "kettenRepository.schrittZurueckziehen": {
+  "etat": "non",
+  "cause": "iv+ii",
+  "note": "Le geste ne porte que ketteId (« abwesenheit:<woche>_<bloc>_<pi>_<jour>:<nom> », composé, jamais rendu tel quel : aucun data-id/data-anker sur la cellule ni sur le dossier) ; l'hôte ne s'ouvre que par kette.oeffnen sur la cellule d'absence (src/legacy/App.jsx:10845, onClick setErsatzKette({bi,pi,d})), sans eingabe.kontext (baustelle/abwesender) pour viser la cellule, comme le fait tor-kettenRepository-vorbereiten ; et le dossier doit exister (vorbereiten d'abord, ErsatzKetteHost.jsx:171-188). Viser la première cellule d'absence visible serait deviner.",
+  "recette": "klick td:has([data-anker=kette.oeffnen]):has-text(${eingabe.kontext.abwesender}) [data-anker=kette.oeffnen] (nav) ; warte kette.vorschau ; klick kette.start | kette.schritt-${schritt} bouton | KetteSteuerung kette.abbrechen -> kette.abbrechen-grund fuelle -> kette.abbrechen-bestaetigen, si eingabe portait kontext"
+ },
+ "kettenRepository.starten": {
+  "etat": "non",
+  "cause": "iv+ii",
+  "note": "Le geste ne porte que ketteId (« abwesenheit:<woche>_<bloc>_<pi>_<jour>:<nom> », composé, jamais rendu tel quel : aucun data-id/data-anker sur la cellule ni sur le dossier) ; l'hôte ne s'ouvre que par kette.oeffnen sur la cellule d'absence (src/legacy/App.jsx:10845, onClick setErsatzKette({bi,pi,d})), sans eingabe.kontext (baustelle/abwesender) pour viser la cellule, comme le fait tor-kettenRepository-vorbereiten ; et le dossier doit exister (vorbereiten d'abord, ErsatzKetteHost.jsx:171-188). Viser la première cellule d'absence visible serait deviner.",
+  "recette": "klick td:has([data-anker=kette.oeffnen]):has-text(${eingabe.kontext.abwesender}) [data-anker=kette.oeffnen] (nav) ; warte kette.vorschau ; klick kette.start | kette.schritt-${schritt} bouton | KetteSteuerung kette.abbrechen -> kette.abbrechen-grund fuelle -> kette.abbrechen-bestaetigen, si eingabe portait kontext"
+ },
+ "kontrolleRepository.setzen": {
+  "etat": "non",
+  "cause": "iv+iii",
+  "note": "Appelant : entscheiden(g, status) de PraesenzKontrolle.jsx:274, bouton « ✓ Situation bestätigen » (data-anker=teamleiter-praesenz-kontrolle, :704) rendu UNE FOIS PAR GROUPE Kasten-jour sans id ni data-bi/data-d (eingabe.bi/d ne sont pas rendus) ; et la bemerkung du geste n'est saisie nulle part pour status bestaetigt (seule la fermeture « abschließen » ouvre une frage de remarque, :262-266) : le clic ne reproduit pas le geste.",
+  "recette": "groupe du Kasten bi=${eingabe.bi} jour d=${eingabe.d} (attributs à poser) -> « ✓ Situation bestätigen »"
+ },
+ "ln.sakraAnschreiben": {
+  "etat": "ecrit",
+  "note": "écrit : tor-ln-sakraAnschreiben.json (+4 jouables). Doute : semaine affichée par défaut."
+ },
+ "lnAnfrageRepository.erledigen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun bouton : la porte n'est appelée que comme EFFET d'un dépôt de LN (ln/hooks.js:768 « aus_datencenter », :809 « hochgeladen »), jamais par un clic qui la nomme ; le geste serait la suite d'un upload, jouable seulement par les gestes lnHochladen/einreichen.",
+  "recette": ""
+ },
+ "lnDossierRepository.phaseSetzen": {
+  "etat": "non",
+  "cause": "iv+iii",
+  "note": "L'écran LnDossier choisit un dossier par une carte sans id (lnd-file-eintrag, LnDossier.jsx:292, titre + période) et la porte part de dossier.tage.find(pflichtig) || tage[0] (:182-199), PAS de eingabe.key : le clic peut écrire une autre journée que celle du geste (key « semaine|bloc|jour »).",
+  "recette": "klick lnd-file-eintrag du dossier contenant ${eingabe.key} ; waehle lnd-phase-wahl ; fuelle lnd-grund ; klick lnd-phase-setzen/-zurueck -- si la journée écrite était celle de key"
+ },
+ "lnDossierRepository.phaseZuruecknehmen": {
+  "etat": "non",
+  "cause": "iv+iii",
+  "note": "L'écran LnDossier choisit un dossier par une carte sans id (lnd-file-eintrag, LnDossier.jsx:292, titre + période) et la porte part de dossier.tage.find(pflichtig) || tage[0] (:182-199), PAS de eingabe.key : le clic peut écrire une autre journée que celle du geste (key « semaine|bloc|jour »).",
+  "recette": "klick lnd-file-eintrag du dossier contenant ${eingabe.key} ; waehle lnd-phase-wahl ; fuelle lnd-grund ; klick lnd-phase-setzen/-zurueck -- si la journée écrite était celle de key"
+ },
+ "lnManagementRepository.lnHochladen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Même cause : dépôt d'un PDF (ln/hooks.js:690, :752, :787 ; BaustellenPostfach.jsx:351), eingabe.fileId/fname sans fichier à téléverser ; trois appelants à chemins distincts selon la variante (iii).",
+  "recette": "lade <input type=file> -> période von/bis/tage -> bouton Hochladen"
+ },
+ "lnManagementRepository.tankbelegMehrfachZuordnen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "Appelé par deux gestes distincts (ln/hooks.js:1028 et :1047, mode zeitraum ou manuel) depuis LnManagementView :1597-1780 ; eingabe.ziele est une liste de Baustellen et belegId (« tankbeleg-anfrage-nr-4 ») n'est pas rendu en attribut sur la ligne du Tankbeleg (la ligne ne porte que son libellé).",
+  "recette": "ligne du Tankbeleg ${eingabe.belegId} (data-id à poser) -> cocher les ziele -> modus -> zuordnen"
+ },
+ "lnPostfachRepository.kwOeffnen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Les boutons existent (ln-postfach.kw-schliessen / kw-oeffnen, LnPostfach.jsx:1136-1161) mais la semaine agie est celle du filtre « von » de la vue Deckung (kwDerAnsicht, :441-475, ln-postfach.filter-von) : eingabe.kw (« 2026-KW48 ») doit devenir une DATE de cette semaine, ce que l'interpolation ne calcule pas ; offen/ausnahmen sont de plus calculés par l'écran (:446-449).",
+  "recette": "ln-postfach.sicht-deckung (nav) ; fuelle ln-postfach.filter-von <date dans ${eingabe.kw}> ; fuelle ln-postfach.erw-grund $eingabe.grund ; klick ln-postfach.kw-oeffnen"
+ },
+ "lnPostfachRepository.kwSchliessen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Les boutons existent (ln-postfach.kw-schliessen / kw-oeffnen, LnPostfach.jsx:1136-1161) mais la semaine agie est celle du filtre « von » de la vue Deckung (kwDerAnsicht, :441-475, ln-postfach.filter-von) : eingabe.kw (« 2026-KW48 ») doit devenir une DATE de cette semaine, ce que l'interpolation ne calcule pas ; offen/ausnahmen sont de plus calculés par l'écran (:446-449).",
+  "recette": "ln-postfach.sicht-deckung (nav) ; fuelle ln-postfach.filter-von <date dans ${eingabe.kw}> ; fuelle ln-postfach.erw-grund $eingabe.grund ; klick ln-postfach.kw-schliessen"
+ },
+ "lnPostfachRepository.prioritaetSetzen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.aufgabeId est une marque de remplacement (« <id de la tâche …> ») ; les contrôles existent (ln-postfach.prio, prio-stufe, prio-grund, prio-speichern, LnPostfach.jsx:622-645) mais la ligne ln-postfach.aufgabe n'a pas de data-id.",
+  "recette": ".lnp-aufgabe[data-id=${eingabe.aufgabeId}] ln-postfach.prio -> prio-stufe waehle $eingabe.stufe -> prio-grund fuelle -> prio-speichern"
+ },
+ "lnRepository.einreichen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "La porte part d'un dépôt de fichier PDF (ln/hooks.js:88) : eingabe.fileId/fname/dateien nomment un fichier à téléverser par un pas lade, que le joueur ne sait pas fabriquer sous ce nom ; aucun clic seul n'appelle la porte.",
+  "recette": "lade <input type=file> <fichier ${eingabe.fname}> ; klick Einreichen -- si le joueur fournit le PDF"
+ },
+ "lnRepository.entfernen": {
+  "etat": "non",
+  "cause": "iv+iii",
+  "note": "Appelant d'écran : « 🗑 LN entfernen » (BaustellenPostfach.jsx:1325, onClick delLn, confirmation :1044) dans le volet d'UN Kasten sélectionné : le bouton n'a ni ancre ni data-id, le Kasten visé est un état de sélection (clé « semaine|bloc|jour » non rendue en attribut), et plusieurs LN d'un Kasten partagent le bouton.",
+  "recette": "sélectionner le Kasten ${eingabe.key} (data-id absent) ; klick button:has-text(\"LN entfernen\") ; fuelle .frage-voll $eingabe.grund ; bestaetige"
+ },
+ "lohnExportRepository.hinterlegen": {
+  "etat": "non",
+  "cause": "ii+v",
+  "note": "Appelée seulement en effet du téléchargement d'un export (dateien/lohnexport.js:426) ; eingabe.eintrag.pruefsumme est un champ de remplacement « {somme FNV du CSV}-{longueur} » : la porte est un sous-produit du clic « Export », pas un bouton propre.",
+  "recette": ""
+ },
+ "lohnKlaerungRepository.antworten": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant DurchfuehrungBoard.jsx:462.",
+  "recette": "ligne du cas ${eingabe.id} dans le DurchfuehrungBoard -> champ réponse $eingabe.antwort -> envoyer"
+ },
+ "lohnKlaerungRepository.fallVerwerfen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:483.",
+  "recette": "ligne du cas ${eingabe.id} -> verwerfen -> frage(Grund) -> bestaetige"
+ },
+ "lohnKlaerungRepository.fragen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:395 (ligne par f.id).",
+  "recette": "ligne de cas du KlaerungTab pour ${eingabe.id} -> champ Frage fuelle $eingabe.frage -> bouton envoyer, une fois l'id réel du cas posé par anlegen connu"
+ },
+ "lohnKlaerungRepository.freigabeZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:549.",
+  "recette": "ligne du cas ${eingabe.id} -> Freigabe zurücknehmen -> frage(Grund) -> bestaetige"
+ },
+ "lohnKlaerungRepository.freigeben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:457.",
+  "recette": "ligne du cas ${eingabe.id} -> bouton Freigeben"
+ },
+ "lohnKlaerungRepository.geklaert": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:425.",
+  "recette": "ligne du cas ${eingabe.id} -> champ entscheidung $eingabe.entscheidung -> bouton geklärt"
+ },
+ "lohnKlaerungRepository.verwerfenZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.id n'est pas un id : c'est une marque de remplacement (« <id du cas …> » / « {id … posé par …} ») que le Drehbuch ne résout pas ; interpolée, elle ne désigne aucun objet à l'écran ; appelant KlaerungTab.jsx:519.",
+  "recette": "ligne du cas verworfen ${eingabe.id} -> verwerfen zurücknehmen -> frage(Grund) -> bestaetige"
+ },
+ "lohnRepository.konditionenZuruecknehmen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Bouton kondition.zuruecknehmen (data-testid kge-zurueck-<v.id>, KonditionenGueltigAb.jsx:322-326) n'existe qu'APRÈS dépliage de la série (kondition.serie-auf, testid kge-serie-<schluessel>, :305) ; le schluessel de série est l'id du geste privé de son dernier segment « |<gueltigAb> » (konditionen.js:183 : id = schluessel|gueltigAb) : il faut une sous-chaîne, que l'interpolation ne sait pas faire.",
+  "recette": "klick [data-testid=\"kge-serie-${serie}\"] (nav) ; klick [data-testid=\"kge-zurueck-${eingabe.id}\"] (nav) ; fuelle kondition.grund = $eingabe.grund ; klick kondition.ruecknahme-los -- si le geste portait `serie` (= id sans |date)"
+ },
+ "lohnSammelRepository.sammelFreigeben": {
+  "etat": "non",
+  "cause": "i+iii",
+  "note": "Le bouton lohn.sammelfreigabe (SammelFreigabeKnopf.jsx:54) ne prend ni liste ni mois : kandidaten et nur sont CALCULÉS par l'écran (plan.frei, :45) à partir du mois affiché ; eingabe.nur ne peut pas être imposé, un clic libérerait peut-être d'autres personnes que celles du geste. Il y a de plus une frage de confirmation (sammelRueckfrage).",
+  "recette": "régler le mois ${eingabe.monat} ; klick lohn.sammelfreigabe ; bestaetige -- si le plan affiché est garanti égal à eingabe.nur"
+ },
+ "notificationsRepository.ablehnen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Seul chemin d'écran : glocke.aktion-bestaetigen/-ablehnen (NotificationCenter.jsx:300, data-id=n.id). Mais tous les ids des gestes sont des notifications de type schicht-zuweisung : le clic passe d'abord par onEntscheidung (NotificationBell.jsx:162-166) qui écrit AUSSI la vraie Bestätigung par bestaetigungRepository.antwort (une autre porte, une autre écriture que le geste ne demande pas) avant d'appeler la porte de la notification. Un gabarit écrirait donc deux écritures pour un geste qui en annonce une.",
+  "recette": "klick [data-anker=glocke.aktion-ablehnen][data-id=${eingabe.id}] (+ fuelle .nc-grund pour ablehnen) -- une fois que le geste dit aussi la Bestätigung de la Schicht"
+ },
+ "notificationsRepository.bestaetigen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Seul chemin d'écran : glocke.aktion-bestaetigen/-ablehnen (NotificationCenter.jsx:300, data-id=n.id). Mais tous les ids des gestes sont des notifications de type schicht-zuweisung : le clic passe d'abord par onEntscheidung (NotificationBell.jsx:162-166) qui écrit AUSSI la vraie Bestätigung par bestaetigungRepository.antwort (une autre porte, une autre écriture que le geste ne demande pas) avant d'appeler la porte de la notification. Un gabarit écrirait donc deux écritures pour un geste qui en annonce une.",
+  "recette": "klick [data-anker=glocke.aktion-bestaetigen][data-id=${eingabe.id}] (+ fuelle .nc-grund pour ablehnen) -- une fois que le geste dit aussi la Bestätigung de la Schicht"
+ },
+ "notificationsRepository.deletePushSubscription": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Aucun appelant d'écran : seuls src/modules/notifications/push.js:198-290 (abonnement du navigateur, appelé par PushOptIn/PushEinladung/PushAufsHandy via l'API Push du navigateur et le service worker, pas par un clic qui nomme l'objet) ; le geste dépend d'une permission navigateur et d'un endpoint de PushManager, hors de portée d'une recette de clics.",
+  "recette": ""
+ },
+ "notificationsRepository.markGelesen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "La porte part de oeffne(n)/handleAktion nav (NotificationBell.jsx:136-139, 148-152), clic sur la ligne .nc-item (NotificationCenter.jsx:~232) : la ligne n'a NI data-id NI data-anker ; seuls les boutons d'action et le bloc Ruecknahme portent data-id={n.id}, et une notification non lue sans action n'en a aucun. Le clic ferme aussi la cloche et navigue (onOpen). Viser « la première ligne non lue » serait deviner.",
+  "recette": "klick .nc-item:has([data-id=${eingabe.id}]) -- si la ligne portait data-id={n.id}"
+ },
+ "notificationsRepository.markUngelesen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-notificationsRepository-markUngelesen.json (+7 jouables)"
+ },
+ "notificationsRepository.pushGeraetAbgleichen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Aucun appelant d'écran : seuls src/modules/notifications/push.js:198-290 (abonnement du navigateur, appelé par PushOptIn/PushEinladung/PushAufsHandy via l'API Push du navigateur et le service worker, pas par un clic qui nomme l'objet) ; le geste dépend d'une permission navigateur et d'un endpoint de PushManager, hors de portée d'une recette de clics.",
+  "recette": ""
+ },
+ "notificationsRepository.pushProbeAnfordern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Aucun appelant d'écran : seuls src/modules/notifications/push.js:198-290 (abonnement du navigateur, appelé par PushOptIn/PushEinladung/PushAufsHandy via l'API Push du navigateur et le service worker, pas par un clic qui nomme l'objet) ; le geste dépend d'une permission navigateur et d'un endpoint de PushManager, hors de portée d'une recette de clics.",
+  "recette": ""
+ },
+ "notificationsRepository.quittungZuruecknehmen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-notificationsRepository-quittungZuruecknehmen.json (+7 jouables ensemble)"
+ },
+ "notificationsRepository.savePushSubscription": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Aucun appelant d'écran : seuls src/modules/notifications/push.js:198-290 (abonnement du navigateur, appelé par PushOptIn/PushEinladung/PushAufsHandy via l'API Push du navigateur et le service worker, pas par un clic qui nomme l'objet) ; le geste dépend d'une permission navigateur et d'un endpoint de PushManager, hors de portée d'une recette de clics.",
+  "recette": ""
+ },
+ "notificationsRepository.sende": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Appelée par plus de cent chemins (modules, effets, App.jsx) comme effet de bord d'AUTRES portes ; seul l'appelant d'écran propre est NotificationBell.jsx:196 (réponse « antworten » du relais, après une frage à texte libre). Les variantes ok du geste portent six formes de n (schicht_zuweisung, dokument, lohn, fahrzeug, verwaltung…) émises depuis six écrans différents : aucun chemin unique, et la réponse du relais n'est pas ce qu'elles décrivent.",
+  "recette": ""
+ },
+ "sonderfallRepository.aufheben": {
+  "etat": "non",
+  "cause": "iv+i",
+  "note": "Même bouton que setzen (lohn-monat-sonderfall, titre « Sonderfall aufheben »), même ligne sans clé (App.jsx:16895) ; en plus l'état de départ (Sonderfall posé) n'est pas garanti par le geste.",
+  "recette": "tr:has-text(<date>) button[data-anker=lohn-monat-sonderfall][title=\"Sonderfall aufheben\"] ; fuelle frage-Grund ; bestaetige"
+ },
+ "sonderfallRepository.setzen": {
+  "etat": "non",
+  "cause": "iv+i",
+  "note": "Bouton data-anker=lohn-monat-sonderfall (App.jsx:16895, titre « Sonderfall setzen »/« aufheben » selon l'état) dans CHAQUE ligne de jour du détail mensuel : la ligne n'a ni data-date ni data-id (seul le texte « Do 26.11. » la distingue, dateLabel), et le nom (selMa) et le mois sont un état d'écran sans ancre à régler.",
+  "recette": "tr:has-text(\"<dateLabel de ${eingabe.datum}>\") button[data-anker=lohn-monat-sonderfall][title=\"Sonderfall setzen\"] ; fuelle frage-Grund ; bestaetige -- après avoir choisi la personne ${eingabe.name} et le mois"
+ },
+ "sonstigeAntraegeRepository.antragBearbeiten": {
+  "etat": "non",
+  "cause": "ii+iii",
+  "note": "La carte se vise par data-anker=\"antrag.<id>\" (SonstigeAntraegeBereich.jsx:168) MAIS 2 des 3 variantes ok portent une marque de remplacement (« <id du Vorschuss de 300 € de M01, rendu par …antragStellen> ») ; de plus le bouton « ✓ Genehmigen » reste disabled tant que le document n'a pas été ouvert (dateiGeprueft, :84-165, :218) et trois boutons existent selon status (genehmigt/abgelehnt/pruefung/rueckfrage). Le glyphe ✓ est un texte (tt(Genehmigen) à côté), non une ancre.",
+  "recette": "[data-anker=\"antrag.${eingabe.id}\"] -> ouvrir le document (dateiGeprueft) -> fuelle textarea $eingabe.notiz -> bouton selon $eingabe.status"
+ },
+ "sonstigeAntraegeRepository.antragLoeschen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : seul le wrapper de hook (antraege/hooks.js:45) ; aucun composant n'appelle sa.antragLoeschen (la suppression d'un Antrag n'a pas de bouton ; la ligne du Papierkorb ne fait que RESTAURER, SonstigeAntraegeBereich.jsx:323-351).",
+  "recette": ""
+ },
+ "sonstigeAntraegeRepository.antragWiederherstellen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Appelant : PapierkorbKarte (SonstigeAntraegeBereich.jsx:323-352, bouton « ↩ Wiederherstellen » après Grund Pflicht) ; la ligne est un div.kf-item.grau SANS id ni data-anker (:337) : seuls le type et le nom de la personne s'y lisent, jamais l'id du geste (« vt2609-av-m03-vorschuss-papierkorb »).",
+  "recette": "ligne du Papierkorb de l'Antrag ${eingabe.id} (data-id/anker à poser sur .kf-item.grau) -> textarea $eingabe.grund -> bouton Wiederherstellen"
+ },
+ "sonstigeAntraegeRepository.checkinKorrigieren": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.checkinId est une marque de remplacement (« {checkinId de M01, rendu par checkinBuchen} ») ; l'écran existe (SonstigeAntraegeBereich.jsx:395-410, carte d'un check-in : heure, motif) mais n'expose pas l'id.",
+  "recette": "carte du check-in ${eingabe.checkinId} -> champs heure/motif -> bouton de correction"
+ },
+ "sonstigeAntraegeRepository.schichtStorniert": {
+  "etat": "non",
+  "cause": "ii+v",
+  "note": "Cascade sans bouton propre : appelée en effet de bord du storno d'une Schicht du plan (App.jsx:9387, .catch best-effort) ; eingabe.tag/schichtRef sont des marques de remplacement (« <tag de la semaine 30.11> », « <bloc de la Schicht> »).",
+  "recette": ""
+ },
+ "sonstigeAntraegeRepository.schichtenAbgleichen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : cascade interne du repository (antraege/repository.js:1501, 1755, 1798), déclenchée par d'autres portes (Austritt, abgleich à l'ouverture).",
+  "recette": ""
+ },
+ "zeitbefundRepository.abrechnungZuruecknehmen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-zeitbefundRepository-abrechnungZuruecknehmen.json (repris de l'ancien lot, relu ; +4 jouables avec korrekturAlsGelesen)"
+ },
+ "zeitbefundRepository.abwesenheitZuruecknehmen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Seul bouton : ze-ruecknahme « Letzten Schritt zurücknehmen » (Zeiterfassung.jsx:1055-1062, :682-691), qui défait le DERNIER pas posé DANS CETTE SESSION d'écran (pile ruecknahmen, merkeRuecknahme) : l'objet n'est pas choisissable, et la pile est vide si le geste aller n'a pas été joué dans la même session ; jouer l'aller d'abord ajouterait une écriture que ce geste ne demande pas.",
+  "recette": "klick ze-ruecknahme -- seulement si l'aller est joué dans la même session (rueckweg)"
+ },
+ "zeitbefundRepository.durchfuehrungSetzen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Deux chemins selon status : durchgefuehrt = un seul waehle ze-durch-wahl (:1257), nicht_durchgefuehrt = deux écritures (le changement d'état écrit déjà avec grundId vide, puis ze-durch-grund :1265 réécrit), et grundId vaut null/absent dans 3 variantes ok (« exige des valeurs » si le gabarit le cite).",
+  "recette": "waehle ze-durch-wahl $eingabe.status (+ waehle ze-durch-grund $eingabe.grundId pour nicht_durchgefuehrt) -- deux familles"
+ },
+ "zeitbefundRepository.istSetzen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-zeitbefundRepository-istSetzen.json (+3 jouables). Doutes : semaine affichée par défaut ; personne doublement planifiée (ze-doppelt-eingeteilt)."
+ },
+ "zeitbefundRepository.kastenNachPlan": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Bouton ze-nach-plan par Kasten (Zeiterfassung.jsx:982) : la liste eintraege est celle de TOUTES les lignes du Kasten calculée par l'écran (:597), pas un choix du geste ; rien ne garantit qu'elle soit égale à eingabe.eintraege (deux personnes dans le geste).",
+  "recette": "[ze-kasten du jour ${eingabe.eintraege.0.ort.d}.] ze-nach-plan"
+ },
+ "zeitbefundRepository.kastenNachPlanZuruecknehmen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Seul bouton : ze-ruecknahme « Letzten Schritt zurücknehmen » (Zeiterfassung.jsx:1055-1062, :682-691), qui défait le DERNIER pas posé DANS CETTE SESSION d'écran (pile ruecknahmen, merkeRuecknahme) : l'objet n'est pas choisissable, et la pile est vide si le geste aller n'a pas été joué dans la même session ; jouer l'aller d'abord ajouterait une écriture que ce geste ne demande pas.",
+  "recette": "klick ze-ruecknahme -- seulement si l'aller est joué dans la même session (rueckweg)"
+ },
+ "zeitbefundRepository.korrekturAlsGelesen": {
+  "etat": "ecrit",
+  "note": "écrit : tor-zeitbefundRepository-korrekturAlsGelesen.json (repris de l'ancien lot, relu)"
+ },
+ "zeitbefundRepository.qualifizieren": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Chemin : Zeiterfassung.jsx ze-praesenz-wahl (:1213) puis, pour « abwesend », champ ze-praesenz-grund (:1225) dont la porte n'est appelée qu'au BLUR du champ (onBlur, :1228-1232), pas par un clic ; et les deux variantes ok divergent (abwesend + motif / anwesend sans motif : le champ n'existe pas pour la seconde) : un gabarit unique échouerait sur l'une des deux.",
+  "recette": "waehle ze-praesenz-wahl $eingabe.status ; si abwesend fuelle ze-praesenz-grund puis blur (taste Tab) -- deux gabarits par status"
+ },
+ "zeitbefundRepository.qualifizierungZuruecknehmen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "Seul bouton : ze-ruecknahme « Letzten Schritt zurücknehmen » (Zeiterfassung.jsx:1055-1062, :682-691), qui défait le DERNIER pas posé DANS CETTE SESSION d'écran (pile ruecknahmen, merkeRuecknahme) : l'objet n'est pas choisissable, et la pile est vide si le geste aller n'a pas été joué dans la même session ; jouer l'aller d'abord ajouterait une écriture que ce geste ne demande pas.",
+  "recette": "klick ze-ruecknahme -- seulement si l'aller est joué dans la même session (rueckweg)"
+ }
+}

@@ -346,12 +346,12 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                               {/* R7 ① — le montant VERSÉ se corrige : `erfassen` ajoute,
                                   il ne reprend pas. Visible dès qu'un euro est entré. */}
                               {darfIchSchreiben && +z.betragIst > 0 &&
-                                <button className="linkbtn" title={tt("Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben")}
+                                <button className="linkbtn" data-anker="unterkunft-zahlung-korrigieren" data-id={z.id} title={tt("Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben")}
                                   onClick={() => korrigieren(z)}>✎ {tt("Betrag korrigieren")}</button>}
                               {/* R7 ② — G8 porte ⑨ : l'échéance saisie en trop part enfin,
                                   motivée, tracée, et jamais sur un mois clos. */}
                               {darfIchSchreiben &&
-                                <button className="linkbtn edp-del" title={tt("Diese Fälligkeit wurde versehentlich angelegt")}
+                                <button className="linkbtn edp-del" data-anker="unterkunft-faelligkeit-loeschen" data-id={z.id} title={tt("Diese Fälligkeit wurde versehentlich angelegt")}
                                   onClick={() => zahlungLoeschen(z)}>🗑 {tt("löschen")}</button>}
                             </td>
                           </tr>);
@@ -363,7 +363,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
                   {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
                     title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
                     onClick={() => stornieren(v)}>✖ {tt("Vertrag stornieren")}</button>}
@@ -372,7 +372,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {/* R7 ③ — le retour du contrat terminé par erreur. Le loyer
                       dû reprend là où la clôture l'avait mis à zéro. */}
                   {beendet && !storniert && darfIchSchreiben &&
-                    <button className="btn-ghost sm" title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
+                    <button className="btn-ghost sm" data-anker="unterkunft-vertrag-wieder-oeffnen" data-id={v.id} title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
                       onClick={() => wiederOeffnen(v)}>↺ {tt("Vertrag wieder öffnen")}</button>}
                 </div>
               </div>);
@@ -412,7 +412,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <input className="inp" type="number" min="0" value={form.kuendigungsfristTage}
                   onChange={(e) => setForm({ ...form, kuendigungsfristTage: e.target.value })} /></label>
               <div className="fakt">
-                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" data-anker="unterkunft-vertrag-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>}
@@ -433,7 +433,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 {/* Les seuils du module décident quand la maison est dite
                     sous-occupée et quand le contrat alerte : les changer
                     change ce que toute la maison lit. Même matrice. */}
-                {darfIchSchreiben && <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
+                {darfIchSchreiben && <button className="btn-ghost sm no-print" data-anker="unterkunft-regeln" data-wert="aendern" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
               </div>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Bedarf ab Entfernung")}
@@ -450,7 +450,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     onChange={(e) => setRegelForm({ ...regelForm, vertragWarnTage: +e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim fp-einst-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="unterkunft-regeln" data-wert="speichern" onClick={regelnSpeichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

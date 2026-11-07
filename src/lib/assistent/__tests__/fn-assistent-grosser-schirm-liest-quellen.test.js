@@ -36,8 +36,8 @@ function appWelt(n, repos) {
   if (!m) return null;
   const data = { stammdaten: { mitarbeiter: MITARBEITER.map((x) => ({ ...x })) }, weeks: basisWelt().data.weeks };
   const props = { verf: VERF, qualis: QUALIS, lnState: {} };
-  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", "distMenueQ", `return (${m[1]});`);
-  return f(data, props, ANTRAEGE, null, planungsKontext, [], repos.z, repos.a, assistentCtxFuer, { isSuccess: true, data: [] }, { isSuccess: true, data: {} })();
+  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", "distMenueQ", "notationAssistent", `return (${m[1]});`);
+  return f(data, props, ANTRAEGE, null, planungsKontext, [], repos.z, repos.a, assistentCtxFuer, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, { bewertungEreignisse: [] })();   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
 }
 const flush = () => new Promise((r) => setTimeout(r, 0));
 const stand = (e, id) => e.antwort.stand.schritte.find((s) => s.id === id).stand;

@@ -1,0 +1,16 @@
+{
+  "familie": "tor-koordinationRepository-berichtGelesen",
+  "schirm": "koord",
+  "braucht": [
+    "titel"
+  ],
+  "toren": [
+    "koordinationRepository.berichtGelesen"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item[data-koordination-key]:has(.kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"koordination.koordination.bericht-als-gelesen\"]"
+    }
+  ],
+  "anmerkung": "Vue `koord` (BERICHTE DER ABTEILUNGEN, `TeamleiterBereich`) › la ligne du Bericht. Lignes lues sur **e9de50a97** (train 90).\n**L'IDIOME EST COMPLET ICI, ET IL NE L'EST PAS SUR L'AUTRE ÉCRAN DU MÊME OBJET — je le dis parce que c'est le genre d'écart qui fait écrire un gabarit faux.** `src/modules/koordination/components/TeamleiterBereich.jsx:307` : `<div key={b.id} className=\"kf-item klickbar\" … data-koordination-key={b.id} data-id={b.id}>` — **la LIGNE porte la clef**, et le 📖 Lesen porte une ancre FIXE, `data-anker=\"koordination.koordination.bericht-als-gelesen\"` (`:320`). Les deux moitiés. **Sur la vue `berichte` (GfCockpit), le même objet n'a PAS cela** : la ligne porte un `data-id` (`GfCockpit.jsx:909`) mais le 🗂 Archivieren n'a ni ancre ni clef (`:933`), seul le 🗑 les a (`:934`). C'est pourquoi `berichtArchivieren` et `berichtWiederherstellen` sont routées aux ANC et pas écrites, alors que ces deux-ci le sont.\n**UN SEUL PAS, ET C'EST LE GESTE ENTIER.** Le 📖 appelle `lesen(b)` (`:221-230`), qui envoie `tor({ id: b.id, akteur: wer, rolle: drole })` — où `tor` vaut `ko.berichtAlsGelesen || ko.berichtGelesen` (`:225`). **`akteur` et `rolle` viennent de la SESSION, pas d'un champ** : hors de `braucht`, bien que les gestes les portent (« Marco Lenz »/teamleiter, « Marek Wolf »/einsatzleiter, « Bettina Rau »/chefin). C'est voulu : la marque de lecture doit porter le nom de CELUI QUI LIT, et l'écran le sait mieux que le geste.\n**UNE RÉSERVE QUE JE NOMME** : le même clic OUVRE aussi le lecteur (`setOffenId`), et la marque de lecture part dans un `try/catch` muet — « la lecture ne dépend pas de sa marque » (`:228`). Donc si la porte refuse, **l'écran ne dit rien** et le lecteur s'ouvre quand même. Pour un geste qui attend « ok » c'est sans conséquence (la trace se mesure sur le fil) ; pour un essai interdit, le refus n'est pas lisible dans la page. Ce n'est pas mon gabarit qui peut le lever : c'est un `catch` muet, de la même famille que les écritures muettes que ce dépôt traque. Routé à la coordination. ———— 07.11.2026 (CET, tête 39f14f7cc) : sélecteur passé de ${eingabe.id} à ${eingabe.titel}, la forme de 732e86269 pour berichtAlsGelesen — le même bouton, le même défaut : l’id du geste est de la prose (« <id du Bericht … »>), né le jour même par berichtSpeichern, jamais écrivable d’avance. Tant que la table FAKTEN (kontrollen.mjs) ne donne pas eingabe.titel à cette porte, le geste est REFUSÉ, cause rezept, clef titel nommée : un refus nommé, pas un faux vert. TeamleiterBereich.jsx:322 (.kf-item-t {b.titel})."
+}

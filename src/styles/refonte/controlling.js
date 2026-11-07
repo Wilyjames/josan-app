@@ -152,7 +152,6 @@ const WIRTSCHAFT = `
 .wis .wis-rang-t{font-size:13.5px;overflow-wrap:break-word}
 .wis .field>span{font-size:13px;font-weight:600;color:var(--tinte)}
 .wis .wis-form{align-items:start}
-.wis .datum-feld.leer{padding:0 12px;border-style:solid;background:var(--flaeche);text-align:left;font-size:13px}
 `;
 
 // ---- tablette et téléphone : une colonne, deux tuiles par rang, le pouce ----

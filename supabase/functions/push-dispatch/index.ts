@@ -137,21 +137,28 @@ export function antwortKlasse(status: number | undefined): "ok" | "tot" | "abgel
 // (src/modules/notifications/__tests__/e5-push-sammeln-und-sw.test.js).
 export const SAMMEL_AB = 3;
 type SammelZeile = { id: string; empfaenger_id: string; typ: string; prioritaet: string; titel: string; quelle_id: string | null; stand: string; rest: string[] | null; nur_abo: string | null };
-export function pushSammeln<T extends SammelZeile>(faellig: T[]): { einzeln: T[]; gruppen: { empfaenger_id: string; zeilen: T[] }[] } {
+// 06.11.2026 · notif-bout-en-bout A11 (audit C.aud-notif) : une ligne déjà
+// servie en partie (`rest`) ne part plus seule d'office. Après un 429/5xx sur
+// un résumé, ses N lignes portent le MÊME `rest` : elles se regroupent encore
+// (même homme, mêmes appareils, dans n'importe quel ordre) et le résumé ne
+// repart que vers ces appareils-là — au lieu de N vibrations.
+export function pushSammeln<T extends SammelZeile>(faellig: T[]): { einzeln: T[]; gruppen: { empfaenger_id: string; rest: string[] | null; zeilen: T[] }[] } {
   const einzeln: T[] = [];
-  const je = new Map<string, T[]>();
+  const je = new Map<string, { empfaenger_id: string; rest: string[] | null; zeilen: T[] }>();
   for (const n of faellig || []) {
-    const allein = !!n.nur_abo || !!(n.rest && n.rest.length) || n.typ === "push_probe"
+    const allein = !!n.nur_abo || n.typ === "push_probe"
       || (n.prioritaet === "hoch" ? "wichtig" : n.prioritaet) === "kritisch";
     if (allein) { einzeln.push(n); continue; }
-    const l = je.get(n.empfaenger_id) || [];
-    l.push(n);
-    je.set(n.empfaenger_id, l);
+    const rest = n.rest && n.rest.length ? [...n.rest].sort() : null;
+    const key = n.empfaenger_id + "|" + (rest ? rest.join(",") : "");
+    const g = je.get(key) || { empfaenger_id: n.empfaenger_id, rest, zeilen: [] as T[] };
+    g.zeilen.push(n);
+    je.set(key, g);
   }
-  const gruppen: { empfaenger_id: string; zeilen: T[] }[] = [];
-  for (const [empfaenger_id, zeilen] of je) {
-    if (zeilen.length >= SAMMEL_AB) gruppen.push({ empfaenger_id, zeilen });
-    else einzeln.push(...zeilen);
+  const gruppen: { empfaenger_id: string; rest: string[] | null; zeilen: T[] }[] = [];
+  for (const g of je.values()) {
+    if (g.zeilen.length >= SAMMEL_AB) gruppen.push(g);
+    else einzeln.push(...g.zeilen);
   }
   return { einzeln, gruppen };
 }
@@ -335,7 +342,9 @@ Deno.serve(async (req) => {
     }
     for (const g of gruppen) {
       const p = sammelPayload(g.zeilen);
-      sendungen.push({ zeilen: g.zeilen, ziele: proProfil.get(g.empfaenger_id) || [], payload: JSON.stringify(p),
+      let ziele = proProfil.get(g.empfaenger_id) || [];
+      if (g.rest) ziele = ziele.filter((s) => g.rest!.includes(s.id));   // A11 : le résumé repris ne vise que les appareils manqués
+      sendungen.push({ zeilen: g.zeilen, ziele, payload: JSON.stringify(p),
         urgency: pushUrgency(p.prioritaet), topic: pushTopic("sammel" + g.empfaenger_id), log: "sammel:" + g.zeilen.length });
     }
     for (const sd of sendungen) {

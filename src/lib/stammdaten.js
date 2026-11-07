@@ -185,7 +185,7 @@ export function ausgeschiedenerStamm(sd, idOderName) {
   const bau = (id, e) => (e && e.datum
     ? { id, name: clean(e.name), datum: e.datum,
       personalnr: e.personalnr || "", datevPersonalnr: e.datevPersonalnr || "", steuerklasse: e.steuerklasse ?? "",
-      vertrag: e.vertrag || "", satz: e.satz || null }
+      vertrag: e.vertrag || "", satz: e.satz || null, ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}) }
     : null);
   const direkt = reg[k];
   if (direkt && direkt.datum) return bau(k, direkt);
@@ -255,7 +255,7 @@ export function mitarbeiterEntfernen(sd, index, austrittDatum) {
     neu.austritte = { ...austritte(sd), [weg.id]: {
       name: clean(weg.name), datum,
       personalnr: weg.personalnr || "", datevPersonalnr: weg.datevPersonalnr || "", steuerklasse: weg.steuerklasse ?? "",
-      vertrag: weg.vertrag || "", satz } };
+      vertrag: weg.vertrag || "", satz, ...(Array.isArray(weg.vertragVerlauf) && weg.vertragVerlauf.length ? { vertragVerlauf: weg.vertragVerlauf } : {}) } };   // L-B4 : le contrat daté part avec lui
   }
   return neu;
 }

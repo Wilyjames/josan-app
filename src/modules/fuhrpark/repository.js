@@ -21,7 +21,7 @@
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
@@ -1936,7 +1936,7 @@ async function fuehrerscheinInsZiel(maId, neu) {
       p_privat_auto: !!neu.privatAuto, p_geprueft_von: neu.geprueftVon || null });
     if (error) throw new Error("Führerschein nicht gespeichert (Dokumente & Befähigungen): " + (error.message || error));
   } else {
-    const V = await sGet("state:verwaltung", null);
+    const V = await sGet("state:verwaltung", null); h3RegisterGeprueft();   // H3 · tour 4 : un registre tombé ne se réécrit pas avec la seule pièce du permis
     const W = fuehrerscheinEinsetzen(V, maId, neu, { heute: neu.geprueftAm, wer: neu.geprueftVon });
     if (W) await sSet("state:verwaltung", W);
   }

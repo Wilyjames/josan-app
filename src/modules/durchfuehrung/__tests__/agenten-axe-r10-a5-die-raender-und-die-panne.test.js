@@ -181,26 +181,38 @@ describe("R10 · A5 — la ligne SANS date au geste de masse (bord réparé le 0
 //  A7 — LA PANNE : ce qui doit survivre quand un voisin est mort.
 // ------------------------------------------------------------
 describe("R10 · A7 — le constat survit à la panne de ses voisins", () => {
-  it("① la clôture ILLISIBLE ne se transforme pas en refus", async () => {
+  // H3 · 06.11.2026 (contrôle de la prod, décision (b) du coordinateur) : la
+  // règle s'inverse. Une clôture ILLISIBLE n'est plus un mois ouvert : elle
+  // applique la règle du mois clos (le droit et un motif), et le refus dit
+  // « nicht lesbar … wie geschlossen behandelt ». Sans motif : refusé, rien
+  // n'est écrit ; avec le droit et un motif : le constat passe.
+  it("① la clôture ILLISIBLE applique la règle du mois clos — et le refus le dit", async () => {
     const echt = abschlussRepository.istGeschlossen;
     abschlussRepository.istGeschlossen = async () => { throw new Error("KV down"); };
     try {
-      await durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" });
+      await expect(durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" })).rejects.toThrow(/nicht lesbar.*wie geschlossen behandelt/);
       const S = await sGet(DURCH_KEY, {});
-      expect(S[dwKey(TAG, basis.name)].schichten["b0:t0:p0"].st,
-        "un magasin muet ne bloque pas le terrain").toBe("durchgefuehrt");
+      expect(((S[dwKey(TAG, basis.name)] || {}).schichten || {})["b0:t0:p0"], "rien n'est écrit").toBeUndefined();
+      await durchfuehrungRepository.setzen({ ...basis, rolle: "einsatzleiter", status: "durchgefuehrt", notiz: "Nachtrag nach Panne" });
+      const S2 = await sGet(DURCH_KEY, {});
+      expect(S2[dwKey(TAG, basis.name)].schichten["b0:t0:p0"].st,
+        "avec le droit et un motif, le terrain passe").toBe("durchgefuehrt");
     } finally { abschlussRepository.istGeschlossen = echt; }
   });
 
-  it("② la même panne au geste de MASSE : rien ne se propage à moitié", async () => {
+  // H3 · 06.11.2026, tour 2 (décision (b)) : le geste de MASSE ne porte pas
+  // de motif — un mois illisible y est écarté comme un mois clos. Rien n'est
+  // écrit, et la trace suit l'écriture : aucune ligne non plus.
+  it("② la même panne au geste de MASSE : la ligne du mois illisible est écartée, rien ne se propage", async () => {
     const echt = abschlussRepository.istGeschlossen;
     abschlussRepository.istGeschlossen = async () => { throw new Error("KV down"); };
     try {
       const res = await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG,
         akteur: "Einsatzleitung",
         eintraege: [{ name: "Ida Roth", schichtKey: "b0:t0:p0", datum: "2026-08-03" }] });
-      expect(res.anzahl).toBe(1);
-      expect(await spuren(), "et la trace suit l'écriture, pas l'inverse").toHaveLength(1);
+      expect(res.anzahl).toBe(0);
+      expect(res.uebersprungen, "écartée, comme dans un mois clos").toHaveLength(1);
+      expect(await spuren(), "et la trace suit l'écriture, pas l'inverse").toHaveLength(0);
     } finally { abschlussRepository.istGeschlossen = echt; }
   });
 

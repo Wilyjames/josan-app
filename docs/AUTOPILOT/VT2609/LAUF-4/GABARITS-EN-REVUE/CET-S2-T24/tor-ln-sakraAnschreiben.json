@@ -1,0 +1,13 @@
+{
+  "familie": "tor-ln-sakraAnschreiben",
+  "schirm": "ln",
+  "braucht": ["key", "text"],
+  "toren": ["ln.sakraAnschreiben"],
+  "schritte": [
+    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
+    { "klick": "[data-anker=\"lnb-sakra-anschreiben\"][data-id=\"${eingabe.key}\"]", "nav": true },
+    { "fuelle": ".ln-card:has([data-anker=\"lnb-sakra-anschreiben\"][data-id=\"${eingabe.key}\"]) .ln-panel textarea", "wert": "$eingabe.text" },
+    { "klick": ".ln-card:has([data-anker=\"lnb-sakra-anschreiben\"][data-id=\"${eingabe.key}\"]) .ln-panel button.btn-mini:has-text(\"Senden\")" }
+  ],
+  "anmerkung": "Vue ln (LnManagementView). ① l'onglet « Nach Tag » (seg \"offen\", LnManagementView.jsx:1203, bouton sans ancre, libellé source allemand, comme tor-lnManagementRepository-alsErhalten) ouvre les cartes par jour. ② le bouton « 📨 Sakra anschreiben » de la carte (data-anker=\"lnb-sakra-anschreiben\" data-id={e.key}, :638-639, rendu si e.needsLn && lnStatus!==\"eingereicht\") ne fait qu'OUVRIR le panneau (onClick = schreibenStart(e) -> setSchreibZiel(e.key), :475) : clic de navigation. eingabe.key = e.key (« semaine|bloc », ex. 23.11-29.11.26|5), rendu tel quel dans data-id. ③ le panneau (:828-837) est DANS la même .ln-card (la carte se ferme en :838) : textarea sans ancre, visé par sa position dans .ln-panel de CETTE carte ; il reçoit eingabe.text (schreibenSenden envoie schreibTxt.trim(), :482). ④ « Senden » (:834) appelle schreibenSenden(e) -> mgmt.sakraAnschreiben(e, text, drole, schreibrechte) (hooks.js:856). Le bouton du pas ② est disabled quand personne n'est planifié (zz.ziele vide, :635) : le pas échoue alors franchement. L'autre appelant (BoxCard :937) n'a pas d'ancre et n'est pas utilisé. DOUTE : la semaine affichée par défaut est celle du jour ; une clé d'une autre semaine ne trouve pas sa carte (échec visible, pas de clic à côté)."
+}

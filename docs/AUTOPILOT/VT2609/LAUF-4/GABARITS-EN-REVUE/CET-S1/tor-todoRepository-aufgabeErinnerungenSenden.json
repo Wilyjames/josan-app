@@ -1,0 +1,11 @@
+{
+  "familie": "tor-todoRepository-aufgabeErinnerungenSenden",
+  "schirm": "todos",
+  "braucht": [],
+  "toren": ["todoRepository.aufgabeErinnerungenSenden"],
+  "schritte": [
+    { "klick": "todo.erinnerungen-senden", "nav": true },
+    { "klick": "todo.erinnerungen-bestaetigen" }
+  ],
+  "anmerkung": "Chemin (07.11.2026, base 39f14f7cc) : vue `todos` (App.jsx:6122 view===\"todos\" -> AufgabeSchirm.jsx:32 monte <ErinnerungenSenden>). ErinnerungenSenden.jsx : bouton `todo.erinnerungen-senden` (l.57) = « 🔔 Erinnerungen senden », qui n'ÉCRIT PAS : oeffnen() ne lit que erinnerungenVorschau -> aufgabeErinnerungenVorschau (dry-run), d'où nav:true ; la boîte de confirmation inline (pas de .frage-box) offre `todo.erinnerungen-bestaetigen` (« Ja, senden », l.74) qui appelle senden() (l.43) senden() -> erinnerungenAusloesen -> todoRepository.aufgabeErinnerungenSenden (erinnerungenAusloesen.js:19). Le bloc n'est monté que si darfSchreiben(\"koordination\", drole) ET qu'au moins une Aufgabe est échue (anzahl>0, l.29 et l.32) : sinon l'ancre est absente (refus attendu pour les profils sans droit, c'est le garde de l'écran, à juger par le joueur comme verbot). Aucune clef d'eingabe n'est lue par les pas (drole/akteur/now viennent de la session et de l'horloge de l'écran) : `now` d'eingabe n'est PAS injecté par l'écran (ErinnerungenSenden reçoit `now` en prop, AufgabeSchirm ne le passe pas) -> l'horloge de l'écran doit déjà valoir le jour du geste. DOUTE : si « Heute bereits gesendet » (vorschau.neu===0) l'ancre `todo.erinnerungen-bestaetigen` n'existe pas et le clic échoue (honnête, sans écriture). NOTE : la fiche FAKTEN du Drehbuch dit « aucun écran n'appelle la porte » : périmée depuis la pose de ErinnerungenSenden."
+}
