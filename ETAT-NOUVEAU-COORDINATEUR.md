@@ -141,3 +141,14 @@ TESTS
 6. Un lot ou un relecteur ne lance JAMAIS la suite entière. Il lance : les bancs du lot, plus les fichiers de test qui importent les fichiers touchés (voisins directs).
 7. La suite entière tourne UNE fois, au train, en 4 morceaux (--shard) en parallèle.
 8. Portes (liens, refus), ESLint sur les fichiers touchés, build : une fois par RENDU, pas à chaque commit.
+
+## 07.11 20:50Z — MA-App (ordre Wilfrid : complète, tout vert, responsive, hotfix)
+- Prod : a19e46998 / index-j4O9ipdZ.js (ln-grund-angleich + MA L1 Tank).
+- Maquette de référence : maquettes/ma-mitarbeiter-app.html et team.html#ma (zip de Wilfrid). Inventaire : maquettes/INVENTAIRE-MA.md.
+- Partage :
+  - fenêtre MA (session_016ocQJakiiJuteVMSu4khto, claude/ma-cablage) : Heute, Tank, barre, en-tête, FG de la Schicht ;
+  - B.k4 : MaFuerDich + Team MA ;
+  - B.dispo : Stunden v5, 6 rouges prod (coord/hotfix-3-rouges) ;
+  - B.ma3 : Material, photos, démo Schichten ;
+  - B.ma2 : sondages, vocaux, statut (220000-221999).
+- L2 Heute rejeté (clé du check-in), corrigé avec L3. Dispo côté Team : EN PAUSE (refonte Wilfrid).
