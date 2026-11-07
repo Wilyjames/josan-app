@@ -103,3 +103,10 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
 
 ### coord/paie-reelle @ 473e11bdc (B.paie, constat fiches réelles) — VERDICT : ACCEPTÉ
 - 473e11bdc = 78ac6c3a5 + docs + banc paie-reelle-faelle-a (aucun code) : banc 12/12 vert ; constat sans nom, identifiant ni montant réel (relu). Le verdict 78ac6c3a5 reste valable. L-M5 : même réserve (à acter au Wortlaut par A).
+
+### coord/lohn-droits @ c3910b217 (B.lohndroits ; L-D1..D6, D8, D9 + L-D45-T, L-D6-R) — VERDICT : REFUSÉ (1 trou L-D6-R), le reste ACCEPTÉ
+- Arbre FUSIONNÉ c3910b217 + droits-fuites-t23 91bd8d7e3 + glocke-zwei-masken d772bf88e (condition de train) :
+  - bancs A.rel-paie (04d0001ed, rel-paie/) 7/7 VERTS ; mes bancs droits (monatsabschluss-brutto, kraftstoff-konto, vorschuss, sperre-server, reste-lesen-buero-doku) + témoins : 73/73 VERTS → L-D1, D2, D3, D4, D5, D6, D8, D9 fermés.
+  - droits-fuites + bancs du lot : 299/299 VERTS.
+- TROU L-D6-R (Bloquant droit/paie) : migration 20261107152900 l.39 — `if jsonb_typeof(v_neu -> 'lohnabzuege') <> 'array' then return new;` : le profil **Kraftstoff** met `lohnabzuege` à `null` ou `{}` → la retenue CONFIRMÉE d'un mois clos disparaît (le Lohn, lui, est arrêté ailleurs ; la clé ôtée est arrêtée). La garde D45 traite déjà ce cas (« la liste disparaît : seulement s'il n'y avait aucun … ») : D6 doit faire pareil (refuser si l'ancienne liste porte une retenue d'un mois clos).
+- Banc : rejeu/audit-lohn-rejeu-ld6-liste-weg-pglite.test.js (à poser sous src/__tests__/rel-paie/, helpers w4/_r32.js) — ROUGE 2/6 (kraftstoff null, kraftstoff objet), doit être 6/6.
