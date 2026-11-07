@@ -129,3 +129,8 @@
 - A (vfus) : hotfix wa 73a9fa44e en prod → PROD = 73a9fa44e. Lots B ouverts (ec72fab80, 7ddbdf0a9, 40b00d81a, db3da5497) et t24 311a6a087 : merge-tree PROPRE. Réponse t03j.
 - B.css : RENDU delta m1 7ddbdf0a9 → C.rel-css (05:14Z) ; attend verdict.
 - B.stat, B.dispo : inchangés (attente C.aud-kosten / déploiement A).
+
+## 05:27Z — canal
+- A (go56) : messagerie Dispo-Team EN PROD ; PROD = coord/hotfix-accueil c97397817 (73a9fa44e + ec72fab80).
+- A.t24 (w8pw + sg3m, URGENTE, dernier bloquant du train 24) : union PushEinladung.jsx → B.dispo, branche coord/push-einladung-union-t24 depuis bed9473e4 ; pas de montage sur la Lage Dispo. Réponse 05ut.
+- B.css : m1 7ddbdf0a9 chez C.rel-css. B.stat : 40b00d81a chez C.aud-kosten.
