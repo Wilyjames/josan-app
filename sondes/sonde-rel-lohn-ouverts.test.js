@@ -18,4 +18,8 @@ describe("sondes C.rel-lohn", () => {
     expect(urlaubsAnspruchStandard({ id: "v", name: "P", vertrag: "vollzeit", eintritt: "2026-02-15", austritt: "2026-06-14" }, 2026)).toBe(8); });   // mesuré : 6
   it("S6 BLOQUANT m1 : sans Eintritt (« l'année est pleine »), Austritt 31.08 (2e semestre) → au moins 20 j", () => {
     expect(urlaubsAnspruchStandard({ id: "v", name: "P", vertrag: "vollzeit", austritt: "2026-08-31" }, 2026)).toBeGreaterThanOrEqual(20); });   // mesuré : 16
+  it("S7 (tue le mutant N1) 1er Einsatz déjà > 8 h : 06–16 + 17–20 → ÜZ du jour = Σ − 8 h, une seule fois", () => { const d = new Date(2026, 9, 13);
+    const f = uez([schicht(d, "06:00", "16:00"), schicht(d, "17:00", "20:00")]); const lm = berechneLohnMonat({ einsaetze: [schicht(d, "06:00", "16:00"), schicht(d, "17:00", "20:00")], sd: sdMit(), konfig: { nurBestaetigt: false }, monat: "2026-10" });
+    const soll = (lm.rows[0].netMin - 480) / 60; expect(soll).toBeGreaterThan(3);
+    expect(f.h).toBeCloseTo(soll, 6); expect(f.nwH).toBeCloseTo(soll, 2); expect(f.dv).toBe(Math.round(soll * 5 * 100) / 100); });
 });
