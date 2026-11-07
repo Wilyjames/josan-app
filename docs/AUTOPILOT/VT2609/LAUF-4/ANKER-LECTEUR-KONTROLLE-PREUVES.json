@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-07T10:15:15.287Z",
+ "erzeugtAm": "2026-11-07T11:12:57.180Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7869,
- "releve": 3569,
+ "releve": 3571,
  "noms": 81,
  "citations": 739,
  "dossier": [
@@ -21551,6 +21551,8 @@
       "lage-ma.tor@src/legacy/App.jsx:19961",
       "lage-ma@src/modules/smart/components/LageMitarbeiter.jsx:246",
       "ln-sakra.einheit@src/modules/ln/components/SakraLnBereich.jsx:167",
+      "ln-sakra.nicht-moeglich.@src/modules/ln/components/SakraLnBereich.jsx:255[ausdruck]",
+      "ln-sakra.nicht-moeglich@src/modules/ln/components/SakraLnBereich.jsx:252",
       "ln-sakra.periode@src/modules/ln/components/SakraLnBereich.jsx:175",
       "ln-unterwegs-abgelehnt@src/components/UnterwegsLeiste.jsx:300",
       "ln-unterwegs-bestaetigt@src/components/UnterwegsLeiste.jsx:319",
@@ -32123,6 +32125,8 @@
       "lage-ma.tor@src/legacy/App.jsx:19961",
       "lage-ma@src/modules/smart/components/LageMitarbeiter.jsx:246",
       "ln-sakra.einheit@src/modules/ln/components/SakraLnBereich.jsx:167",
+      "ln-sakra.nicht-moeglich.@src/modules/ln/components/SakraLnBereich.jsx:255[ausdruck]",
+      "ln-sakra.nicht-moeglich@src/modules/ln/components/SakraLnBereich.jsx:252",
       "ln-sakra.periode@src/modules/ln/components/SakraLnBereich.jsx:175",
       "ln-unterwegs-abgelehnt@src/components/UnterwegsLeiste.jsx:300",
       "ln-unterwegs-bestaetigt@src/components/UnterwegsLeiste.jsx:319",

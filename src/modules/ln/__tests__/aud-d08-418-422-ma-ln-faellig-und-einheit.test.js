@@ -23,12 +23,15 @@ const tage = (l) => l.map((e) => e.dd.getDate()).sort((a, b) => a - b);
 
 describe("AUD-D08-418 · un LN n'est demandé que pour une Schicht faite", () => {
   it("les Schichten d'après aujourd'hui ne sont pas demandées ; aujourd'hui reste (dépôt du soir)", () => {
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : le jour même n'est demandé qu'APRÈS Schichtende (15:30).
     const l = lnEintraege({ weeks: [week] }, "Berta Muster", {}, { heute: HEUTE });
-    expect(tage(l)).toEqual([2, 3, 4]);
+    expect(tage(l)).toEqual([2, 3]);
+    const abends = lnEintraege({ weeks: [week] }, "Berta Muster", {}, { heute: new Date(2026, 10, 4, 15, 31) });
+    expect(tage(abends)).toEqual([2, 3, 4]);
   });
   it("un jour de Krankmeldung genehmigt n'est pas demandé — ni dans Anträge, ni sur Heute", () => {
     const l = lnEintraege({ weeks: [week], antraege: KRANK }, "Berta Muster", {}, { heute: HEUTE });
-    expect(tage(l)).toEqual([2, 4]);
+    expect(tage(l)).toEqual([2]);   // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : le 04 est avant Schichtende à 12:00
     expect(lnFehltFuerMa({ weeks: [week], name: "Berta Muster", heute: HEUTE, antraege: KRANK }).map((x) => x.datum)).toEqual(["2026-11-02"]);
   });
   it("une pièce déjà déposée pour un jour à venir reste visible", () => {

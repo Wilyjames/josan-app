@@ -34,7 +34,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
 export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
-  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
+  const { laedt, eintraege, nichtMoeglich = [], bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
@@ -245,6 +245,19 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
           );
         })}</section>)}
       </div>
+
+      {/* 07.11 « ln-nur-bestaetigt » (Wilfrid, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
+          ET bestätigt. Les autres se DISENT, avec leur raison — jamais un bouton qui échoue. */}
+      {!laedt && nichtMoeglich.length > 0 &&
+        <section className="kf-gruppe" data-anker="ln-sakra.nicht-moeglich">
+          <div className="kf-gruppe-h fns"><b>⛔ {tt("Nicht möglich")}</b> · {nichtMoeglich.length} {tt(nichtMoeglich.length === 1 ? "Schicht" : "Schichten")}</div>
+          {nichtMoeglich.map((n) => (
+            <div key={n.key} className="kf-item grau" data-anker={"ln-sakra.nicht-moeglich." + n.grund}>
+              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{n.datum}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
+              <div className="fns">{tt(n.text)}</div>
+            </div>
+          ))}
+        </section>}
 
       {/* Wortlaut 57 : `multiple` — plusieurs PDF pour UN Leistungsnachweis.
           23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en
