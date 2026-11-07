@@ -386,8 +386,12 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // Audit 30.10.2026 · 03-K3 : la ligne du jour ouvre la Schicht au Plan —
     // une porte de NAVIGATION nommée (`zuSchichtImPlan`), qui ne touche que
     // l'onglet, la semaine et la cible ; aucune écriture n'est tendue.
-    expect(APP).toMatch(/function MaStunden\(\{data,name,befund,onZuSchicht\}\)\{/);
-    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\} onZuSchicht=\{zuSchichtImPlan\}\/>/);
+    expect(APP).toMatch(/function MaStunden\(\{data,name,befund,onZuSchicht,onZuUrlaub\}\)\{/);
+    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\} onZuSchicht=\{zuSchichtImPlan\} onZuUrlaub=\{zuUrlaubImAntrag\}\/>/);
+    // d-1 (07.11.2026, décision A (b)) : « Urlaub beantragen » est une porte de NAVIGATION nommée — l'onglet seul.
+    const urlaubTuer = APP.match(/const zuUrlaubImAntrag=\(\)=>\{(.*?)\};/);
+    expect(urlaubTuer).toBeTruthy();
+    expect(urlaubTuer[1]).toBe('setTab("antr");');
     const tuer = APP.match(/const zuSchichtImPlan=\(z\)=>\{(.*?)\};/);
     expect(tuer).toBeTruthy();
     expect(tuer[1].replace(/set(Tab|Wi|SchichtZiel)\(/g, "")).not.toMatch(/set[A-Z]|schreib|mutiere|Repository|sSet/);

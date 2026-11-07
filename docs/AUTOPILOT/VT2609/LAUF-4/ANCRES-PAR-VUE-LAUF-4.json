@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T19:39:54.887Z",
+ "erzeugtAm": "2026-11-07T21:08:11.234Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,8 +13,8 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3163,
-  "vues": 77,
+  "ancresDansLeCode": 3172,
+  "vues": 76,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
   "sansCandidate": 166,
@@ -2949,6 +2949,11 @@
     "zeile": 63
    },
    {
+    "anker": "ma-stunden-kopf",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 259
+   },
+   {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
     "zeile": 19916
@@ -3202,6 +3207,21 @@
     "anker": "mitarbeiter-sans-fiche",
     "datei": "src/legacy/App.jsx",
     "zeile": 3129
+   },
+   {
+    "anker": "mitarbeiter-stunden",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 340
+   },
+   {
+    "anker": "mitarbeiter-stunden-urlaub",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 320
+   },
+   {
+    "anker": "mitarbeiter-stunden-verlauf",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 308
    },
    {
     "anker": "mobbar",
@@ -4996,14 +5016,49 @@
     "zeile": 78
    },
    {
+    "anker": "kraftstoff.beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kraftstoff.beleg-fehlt.zeile",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 44
+   },
+   {
     "anker": "kraftstoff.besonderheit-ziel",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
     "zeile": 805
    },
    {
+    "anker": "kraftstoff.held",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 20
+   },
+   {
+    "anker": "kraftstoff.held.belege",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "kraftstoff.held.konto",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "kraftstoff.held.neu",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "kraftstoff.held.pruefung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 29
+   },
+   {
     "anker": "kraftstoff.meine-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-    "zeile": 28
+    "zeile": 35
    },
    {
     "anker": "kraftstoff.meine-woche",
@@ -5023,7 +5078,7 @@
    {
     "anker": "kraftstoff.neue-anfrage",
     "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-    "zeile": 29
+    "zeile": 36
    },
    {
     "anker": "kraftstoff.schicht",
@@ -5496,6 +5551,11 @@
     "zeile": 63
    },
    {
+    "anker": "ma-stunden-kopf",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 259
+   },
+   {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
     "zeile": 19916
@@ -5729,6 +5789,21 @@
     "anker": "mitarbeiter-sonstige",
     "datei": "src/legacy/App.jsx",
     "zeile": 21525
+   },
+   {
+    "anker": "mitarbeiter-stunden",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 340
+   },
+   {
+    "anker": "mitarbeiter-stunden-urlaub",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 320
+   },
+   {
+    "anker": "mitarbeiter-stunden-verlauf",
+    "datei": "src/modules/ma/MaStundenV5.jsx",
+    "zeile": 308
    },
    {
     "anker": "mitarbeiter-tausch",
@@ -23936,18 +24011,6 @@
     "anker": "push.nicht-stoeren",
     "datei": "src/modules/notifications/components/PushOptIn.jsx",
     "zeile": 143
-   }
-  ],
-  "ma:stunden": [
-   {
-    "anker": "ma-stunden-kopf",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21259
-   },
-   {
-    "anker": "mitarbeiter-stunden",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21257
    }
   ],
   "material": [

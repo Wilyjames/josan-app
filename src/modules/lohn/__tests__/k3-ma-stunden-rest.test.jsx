@@ -103,7 +103,7 @@ describe("03-K2 · „Noch unsicher“ steht in der Zeile", () => {
 
 describe("03-K3 · die Tageszeile führt in den Plan", () => {
   it("MaStunden bekommt die Tür und jede Tageszeile trägt ihr Ziel", () => {
-    expect(APP).toContain("<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>");
+    expect(APP).toContain("<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onZuUrlaub={zuUrlaubImAntrag}/>");
     expect(APP).toContain('const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};');
     // d-1 (07.11.2026) : la ligne ouvre la feuille du jour, dont les boutons mènent au Plan.
     expect(APP).toContain("onZuSchicht={onZuSchicht}");
