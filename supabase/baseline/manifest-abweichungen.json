@@ -25,38 +25,6 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261107120200": [
-      "koerper:push_faellige_beanspruchen(p_limit integer)"
-    ],
-    "20261108100300": [
-      "funktion:app_state_ma_kvd_dok_sicht(p_art text, p_praefix text, p_wert jsonb)",
-      "funktion:app_state_ma_kvd_index_sicht(p_art text, p_praefix text, p_wert jsonb)",
-      "funktion:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
-      "funktion:app_state_ma_kvd_notif_sicht(p_art text, p_wert jsonb, p_id text)",
-      "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)",
-      "koerper:app_state_ma_kvd_dok_sicht(p_art text, p_praefix text, p_wert jsonb)",
-      "koerper:app_state_ma_kvd_index_sicht(p_art text, p_praefix text, p_wert jsonb)",
-      "koerper:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
-      "koerper:app_state_ma_kvd_notif_sicht(p_art text, p_wert jsonb, p_id text)",
-      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
-      "koerper:app_state_ma_verborgen(p_key text)"
-    ],
-    "20261108209800": [
-      "funktion:app_state_gf03_zuweisen()",
-      "koerper:app_state_gf03_zuweisen()",
-      "trigger:app_state.trg_18_gf03_koordination_zuweisen",
-      "trigger:dokumente_wache_probe.probe_trg_18_gf03_koordination_zuweisen"
-    ],
-    "20261108209810": [
-      "funktion:app_state_pj02_nachtrag_schreiben()",
-      "koerper:app_state_pj02_nachtrag_schreiben()",
-      "trigger:app_state.trg_18_pj02_nachtrag_schreiben",
-      "trigger:dokumente_wache_probe.probe_trg_18_pj02_nachtrag_schreiben"
-    ],
-    "20261108209950": [
-      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_kraftstoff_konto",
-      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_lohnabzug_monat"
     ]
   }
 }
