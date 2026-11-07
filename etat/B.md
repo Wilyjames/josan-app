@@ -828,3 +828,7 @@
 - B.trig : À CORRIGER par C.rel-trig (ajjs, M1 : la v2 remplace la parité du miroir sur 6 domaines). B recommande (b) : basculer seulement bestaetigungen et garder bestaetigungen_spiegel, avec un mutant lohn_stundensaetze.
 - B.ma3 : démo Schichten M-2 RENDU (b90284e4f8) à C.rel-cets ; rouges 681af093d2 en cours, OUI S001 sous conditions.
 - Prochain passage à 21:22Z.
+
+## 21:23Z
+- material 027ec284db REFUSÉ au déploiement par A (6jic : ESLint react-refresh MitgliedPastille) ; démo b90284e4f8 REJETÉ par C.rel-cets (xdqk : ESLint, process no-undef). Les deux sont confiés à B.ma3 avant les rouges, avec lint complet sur chaque tête.
+- ma-chat-plus 9b0b65c98 : A le tient jusqu'à la confirmation de Wilfrid lui-même (sondages, statut, vocaux).
