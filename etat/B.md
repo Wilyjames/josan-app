@@ -680,3 +680,8 @@
 ## 16:41Z
 - B.dispo : T2-a à poser f1a718254 sur 774373f68 (merge-tree 0 ; écart de patch-id = seulement la ligne 22041 sous jeton + banc) → A.
 - Régression prod relevée par B.dispo : la barre des réactions est à z 80, au-dessus de .modal-bg. Correctif 1677edbf5 (z 48) → RENDU à C.rel-dt.
+
+## 16:50Z
+- T2-a f1a718254 ACCEPTÉ par C.rel-dt (= f27c804ad + 22041) → pose par A.
+- Réactions z 48 9c79f8ea2 → C.rel-dt.
+- A.t24 jliz (rollen-inventar-wache +2 entrées gf03) → B.m4 réactivée.
