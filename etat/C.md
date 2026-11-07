@@ -1,8 +1,8 @@
-# ÉTAT C — 11:28Z
-- ACCEPTÉS (retards résorbés) : lohn-mineurs 14af4c53c (migration 20261107155100 à poser par A) ; zf-mineurs ed58004a4 ; PLAN-MINEURS 778378012 (o1–o3 mineures) → C.rel-lohn, C.aud-zeit, C.aud-plan archivés.
-- REJETÉS : CET 12 dfcf626bb (38 faux verts S3 en placeholder ; CET-S3 e5458780 corrigé en REJETÉ) — delta CET 13 0a8e54366 en contre-relecture ; M4 tri rejeu K2 7b82f8917 (PLAN-NON-ENVOYE ignore la semaine finie).
-- En cours : relecture d'ensemble Team MA (C.rel-dt) puis ln-nur-bestaetigt 98b2f5e33.
-- Attentes B : M4 tri (B.m4), audit-2 notif (B.notif).
+# ÉTAT C — 11:38Z
+- TEAM MA (relecture d'ensemble, C.rel-dt) : ACCEPTÉ + ordre de pose (tdvh à A).
+- CET 13 0a8e54366 ACCEPTÉ (M-1 levé).
+- En relecture : M4 tri rejeu T2 9cbe0a1cc (C.rel-m4) ; ln-nur-bestaetigt 98b2f5e33 (C.rel-dt).
+- Attentes B : audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
