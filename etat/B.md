@@ -765,3 +765,8 @@
 - A wnvj URGENT (demande Wilfrid) : liste des écarts entre la maquette MA-App v19–v22 / Team v36–v39 et la prod 6683a75aa, écran par écran. Recherche lancée (agent, lecture seule) ; réponse à A ls46 (livraison ~20:10Z).
 - rollen-inventar ① nouvelle tête fc2301e32 (r1 levée), RENDU à C.aud-gf + C.aud-droits. Registre Wortlaut : inscription par A.
 - 19:48Z B.dispo : ln-grund-angleich 70182f6a3 (m-L2 jetzt figé, m-L3 nicht-möglich borné à 7 j) RENDU à C.rel-dt + A.t24. Nouvelle étape : r2 (masquer Zuweisen pour le qm) en hotfix coord/team-zuweisen-qm depuis 6683a75aa.
+
+## 19:56Z
+- ORDRES Wilfrid via A : Team DISPO EN PAUSE (bqk3) ; la MA-App doit coller à la maquette v22 en HOTFIX, TRÈS URGENT (gv62, cqis).
+- Plan envoyé à A (ko32) : B.k4 désarchivée → comparaison k4-0 ~20:25Z puis Für dich ~21:30Z ; B.dispo → Stunden v5, Material Bitte abholen, photos membres. Réf : artefact MA VNp9sCLpKHYnKtQVa2apk3.
+- Verdicts : 70182f6a3 ACCEPTÉ (C.rel-dt) ; fc2301e32 ACCEPTÉ (C.aud-gf).
