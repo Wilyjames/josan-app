@@ -174,6 +174,42 @@ export function sammelPayload(zeilen: SammelZeile[]) {
 }
 // </sammeln>
 
+// <nichtstoeren>
+// 07.11.2026 · Lot ma-checkin-ns (g) — « NICHT STÖREN AUSSERHALB MEINER
+// SCHICHTEN » (maquette MA-App v21, feuille « Benachrichtigungen »). Le
+// Mitarbeiter qui l'a allumé ne reçoit PAS de push hors de ses Schichten ;
+// l'avis RESTE à la cloche (push_ergebnis = « nicht_stoeren », il n'est ni
+// effacé ni repoussé plus tard : la cloche le montre à la prochaine ouverture).
+// Passent quand même : le Notfall (ma_notfall), tout avis `kritisch` (« als
+// Dringend markiert »), un avis sur SA Schicht d'aujourd'hui ou de demain
+// (Berlin), la sonde d'un appareil, et une ligne déjà servie en partie (rest).
+// `lage` vient de la base (rpc push_nicht_stoeren_lage, migration
+// 20261108208000) : { nicht_stoeren, im_dienst, schicht_datum }. Sans lage
+// (panne, migration absente), on ENVOIE : mieux vaut un push de trop qu'un
+// Notfall perdu. Le banc extrait ce bloc
+// (src/modules/notifications/__tests__/ma-nicht-stoeren.test.js).
+export const NICHT_STOEREN_ERGEBNIS = "nicht_stoeren";
+export type NsLage = { nicht_stoeren?: boolean | null; im_dienst?: boolean | null; schicht_datum?: string | null };
+export function berlinTag(jetzt: Date, plusTage = 0): string {
+  const d = new Date(jetzt.getTime() + plusTage * 864e5);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+export function nichtStoerenHalten(
+  n: { typ: string; prioritaet: string; rest?: string[] | null; nur_abo?: string | null },
+  lage: NsLage | null | undefined,
+  jetzt: Date,
+): boolean {
+  if (!lage || lage.nicht_stoeren !== true) return false;
+  if (lage.im_dienst === true) return false;
+  if (n.nur_abo || n.typ === "push_probe" || (n.rest && n.rest.length)) return false;
+  if (n.typ === "ma_notfall") return false;
+  if ((n.prioritaet === "hoch" ? "wichtig" : n.prioritaet) === "kritisch") return false;
+  const d = String(lage.schicht_datum || "").slice(0, 10);
+  if (d && String(n.typ || "").startsWith("schicht") && (d === berlinTag(jetzt) || d === berlinTag(jetzt, 1))) return false;
+  return true;
+}
+// </nichtstoeren>
+
 const ZEIT_RE = /^[0-9]{10}$/;
 const SIG_RE = /^[0-9a-f]{64}$/;
 
@@ -231,6 +267,28 @@ Deno.serve(async (req) => {
     if (!faellig.length) {
       await melden(true, "leer", { notifications: 0 });
       return json({ ok: true, notifications: 0, gesendet: 0 });
+    }
+
+    // (g) Nicht stören : les avis retenus restent à la cloche, sans push.
+    let gehalten = 0;
+    {
+      const lageR = await admin.rpc("push_nicht_stoeren_lage", { p_ids: faellig.map((n) => n.id) });
+      if (lageR.error) console.error("push-dispatch: nicht_stoeren_lage", lageR.error.message);
+      const lage = new Map<string, NsLage>();
+      for (const l of (lageR.error ? [] : lageR.data || []) as (NsLage & { id: string })[]) lage.set(l.id, l);
+      const jetzt = new Date();
+      for (let i = faellig.length - 1; i >= 0; i--) {
+        const n = faellig[i];
+        if (!nichtStoerenHalten(n, lage.get(n.id), jetzt)) continue;
+        faellig.splice(i, 1);
+        gehalten++;
+        const b = await admin.rpc("push_ergebnis_melden", { p_id: n.id, p_stand: n.stand, p_rest: null, p_ergebnis: NICHT_STOEREN_ERGEBNIS });
+        if (b.error) console.error("push-dispatch: compte rendu", n.id, b.error.message);
+      }
+      if (!faellig.length) {
+        await melden(true, "gesendet", { notifications: gehalten, gesendet: 0, gehalten });
+        return json({ ok: true, notifications: gehalten, gesendet: 0, gehalten });
+      }
     }
 
     const empfaenger = [...new Set(faellig.map((n) => n.empfaenger_id))];
@@ -335,7 +393,7 @@ Deno.serve(async (req) => {
       const m = await admin.from("push_subscriptions").update({ abgelehnt_am: null }).in("id", [...servies]).not("abgelehnt_am", "is", null);
       if (m.error) console.error("push-dispatch: marque levee", m.error.message);
     }
-    const zahlen = { notifications: faellig.length, gesendet, abgelehnt, spaeter, geloescht: tote.size };
+    const zahlen = { notifications: faellig.length + gehalten, gesendet, abgelehnt, spaeter, geloescht: tote.size, gehalten };
     await melden(true, "gesendet", zahlen);
     return json({ ok: true, ...zahlen });
   } catch (e) {

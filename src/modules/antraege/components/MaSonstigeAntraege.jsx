@@ -3,7 +3,7 @@
 //  + demander un Tausch / Vorschuss. Le check-in alimente la Pünktlichkeit
 //  (note objective) ; les Anträge partent en 'beantragt' vers la Dispo.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -19,6 +19,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler,
 } from "../logic.js";
+import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -40,11 +41,35 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       })
       .sort((a, b) => a.tag - b.tag);
   }, [week, me]);
+  // 07.11.2026 · ma-checkin-ns (c) — « Dein Status » : la ligne serveur de
+  // chaque Schicht (ma_checkin_status, la sienne seule). « vor Ort » écrit
+  // D'ABORD le check-in (checkinBuchen et ses gardes), puis le statut.
+  const [status, setStatus] = useState({});
+  const refsKey = schichten.map((s) => s.ref).join("|");
+  useEffect(() => {
+    let lebt = true;
+    eigeneStatusLesen(refsKey ? refsKey.split("|") : []).then((m) => { if (lebt) setStatus(m || {}); }, () => {});
+    return () => { lebt = false; };
+  }, [refsKey]);
+  const melden = async (s, key) => {
+    const r = await statusMelden({ ref: s.ref, status: key, startIso: s.startIso, baustelle: s.baustelle });
+    if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
+    return r;
+  };
   const check = async (s) => {
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
+    await melden(s, "vorort");
+    return true;
+  };
+  const statusGeste = async (s, key) => {
+    if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
+    const r = await melden(s, key);
+    const st = CHECKIN_STATUS.find((x) => x.key === key);
+    if (r.ok) toast && toast(tt(st.toast));
+    else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
   return (
@@ -62,6 +87,24 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
               : <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
                   title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
                   onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+            {!nurLesen && !tagFehler && (() => {
+              const z = status[s.ref];
+              const akt = aktuellerStatus(z) || (done ? "vorort" : null);
+              const minuten = z && z.minuten != null ? z.minuten : (ci ? ci.minuten : null);
+              return (
+                <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref} style={{ marginTop: "var(--sp-2)" }}>
+                  <div className="drow" role="group" aria-label={tt("Dein Status")} style={{ gap: "var(--sp-2)", flexWrap: "wrap" }}>
+                    {CHECKIN_STATUS.map((st) => (
+                      <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
+                        aria-pressed={akt === st.key} style={{ width: "auto" }}
+                        onClick={() => statusGeste(s, st.key)}>{tt(st.label)}</button>
+                    ))}
+                  </div>
+                  {akt && minuten != null && (akt === "vorort" || akt === "feierabend")
+                    && <div className="hint">{tt("Check-in")}: {tt(checkinStatusStufe(minuten).label)}</div>}
+                </div>
+              );
+            })()}
           </div>
         );
       })}

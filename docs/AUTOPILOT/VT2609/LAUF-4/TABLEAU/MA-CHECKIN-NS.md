@@ -30,4 +30,13 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 2. **Check-in à statut** : clef NEUVE (pas state:anwesen, pas SONSTIGE_KEY réécrit), écrite par le MA pour lui seul ;
    « vor Ort » réutilise `checkinBuchen` et ses gardes ; lecture par l'Einsatzleitung.
 
-**EN MAIN** · rien : fenêtre recyclée (contexte > 250 000 tokens) avant d'écrire une ligne. Reprendre ici.
+~~EN MAIN · rien : fenêtre recyclée avant d'écrire une ligne.~~
+
+## État 07.11 (fenêtre B.ckns)
+
+- DEMANDE à A : bus `20261107T140749Z-B_ckns-A-v1lu` — 20261108208000_ma_nicht_stoeren.sql (g), 20261108208100_ma_checkin_status.sql (c). **JETON ATTENDU** : aucune migration n'est dans le dépôt ; les brouillons sont joués verts en bac à sable (PGlite, toutes migrations) : g 6/6, c 7/7.
+- Sources livrées (commit d'attente, sans migration) : push-dispatch bloc `<nichtstoeren>` (filtre pur + branchement : avis retenu → `push_ergebnis = nicht_stoeren`, reste à la cloche ; lage en panne → on envoie), `notifications/nichtStoeren.js` + ligne dans PushOptIn (état « aktiv »), `antraege/checkinStatus.js` (pünktlich ≤ 0, knapp ≤ toleranzMinuten, verspätet +n′), groupe « Dein Status » dans MaSonstigeAntraege (« vor Ort » = checkinBuchen PUIS statut), « STATUS DER MITARBEITER » dans SonstigeAntraegeBereich (schreiben.plan).
+- Décisions (dans l'esprit, Wortlaut muet) : en service = ligne du plan à son nom (schicht_zeilen ; zuweisungen vide en prod) de von − 60′ à bis + 60′ ; « Dringend » = kritisch ; un avis retenu n'est pas renvoyé à la prise de service (la cloche le garde) ; aucune cloche à l'Einsatzleitung par statut (elle lit la liste) — pas de bruit.
+- Voisins : 55 fichiers / 838 verts ; ESLint 0. `audit-schirm-rendu` ⑨ rouge AUSSI sur la base 98b2f5e33 (TeamPushHinweis, pas de ce lot).
+
+**EN MAIN** · attendre le JETON de A, puis : deux têtes (g) et (c) sur 98b2f5e33, merge-tree contre d04b54d73, portes, RENDU à C.aud-droits.
