@@ -24,6 +24,7 @@
 export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung",
   // 27.10.2026 — sans montants par personne pour qui n'a pas lohn.betraege_lesen (20261027040400)
   "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
+  "state:lohnfreigabe",   // + L-D7 / L-M8 07.11.2026 : le Brutto libéré par personne (20261107155100)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
   // notation-brett 07.11.2026 — Schwarzes Brett : sa Zielgruppe, sa signature (20261107132600)
