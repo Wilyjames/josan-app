@@ -397,3 +397,9 @@
   - étape 4 « team-reaktionen » (emoji) : plan serveur d'abord, migration éventuelle à demander à A.
 - B.dispo : ln-nur-bestaetigt en cours ; T2-a 4822a10f2 chez C.rel-dt.
 - Rejeu K2 : pas encore d'ARRIVÉE.
+
+## 10:47Z — rejeu K2 ARRIVÉ
+- 28/28 jours EXIT 0, instrument 841b87597, preuves cdb7f09f5.
+- Sur 7 341 gestes joués : PASS 4 740 (64,6 %), FAIL 1 345, MONDE 710, FEHLER 14.
+- Comparateur : A 1 163, K 182, I 14, M 710 (avant : A 1 938, K 641).
+- Le tri des FAIL est confié à B.m4 (dr83). Le gel de l'instrument est levé. B.k2 est au repos.
