@@ -13,7 +13,7 @@ import { tt } from "../../i18n.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkMerkKey, istBueroKategorie, nachweisAufteilung } from "./nachweis.js";
 import { azkKorrekturenFuer } from "./azk.js";
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // K1-AZK : die AZK-Einstellungen (Soll, Startsaldo, Grenzen), wie NachweisTab
-import { istFreigegeben } from "./repository.js";
+import { istFreigegeben } from "./repository.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js";
 
 // ---------- 15-M6 ----------
 /** Die zweite Rückfrage vor der Freigabe, solange Schichten dieses Mitarbeiters auf ihr Konstat warten —
@@ -61,7 +61,8 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
  *  bestätigte und freigegebene Zeilen » — bestätigt ist der Nachweis von sich aus). Rend `[{ ma, n }]`,
  *  nach Name sortiert. */
 export function sammelNachweise({ sd, monat, einsaetze = [], ist = {}, befund = null, quellen = {}, freigaben = {} }) {
-  const alle = (sd && sd.mitarbeiter) || [];
+  const lebend = (sd && sd.mitarbeiter) || [];   // 06.11.2026 · AUDIT L-M11 (même racine que L-B5) : le MA SORTI dans le mois (fiche retirée, registre sd.austritte) dont la paie est libérée sous son id a son Stundenzettel au Sammel-PDF
+  const alle = [...lebend, ...Object.entries((sd && sd.austritte) || {}).filter(([id, e]) => e && e.name && !lebend.some((m) => m && m.id === id) && ausgeschiedenerStamm(sd, id)).map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }))];
   return alle
     .filter((ma) => ma && ma.id && istFreigegeben(freigaben, monat, ma.id))
     .map((ma) => ({ ma, n: nachweisBaustelleFuer({ ma, monat, sd, einsaetze, ist, befund, quellen }) }))

@@ -1100,7 +1100,7 @@ export function lohnStamm(sd,name){
   const aus=ausgeschiedenerStamm(sd,name);
   if(!aus||!aus.id)return null;
   const ma={id:aus.id,name:aus.name,personalnr:aus.personalnr,datevPersonalnr:aus.datevPersonalnr,
-    steuerklasse:aus.steuerklasse,vertrag:aus.vertrag};
+    steuerklasse:aus.steuerklasse,vertrag:aus.vertrag,...(aus.vertragVerlauf?{vertragVerlauf:aus.vertragVerlauf}:{})};   // L-B4 (lot lohn-buero) : le contrat daté du registre
   const mitSatz=aus.satz?{...(sd||{}),loehne:{...((sd&&sd.loehne)||{}),[aus.id]:aus.satz}}:(sd||{});
   return{ma,sd:mitSatz,ausgeschieden:true};}
 // E2b : `datum` (facultatif) est le JOUR que l'appelant chiffre. Absent, le

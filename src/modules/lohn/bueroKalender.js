@@ -58,7 +58,7 @@ import { isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // L'autorité des heures prévues du bureau est `bueroSoll`, et elle est
 // UNIQUE : ce fichier la lit, il ne la recopie pas (Bloc 15).
-import { bueroSoll, BUERO_QUELLEN } from "./buero.js";
+import { bueroSoll, BUERO_QUELLEN, bueroImArbeitsverhaeltnis } from "./buero.js";
 
 /** Les cinq exceptions que le Lohn-Manager pose d'un clic (clause 227). */
 export const AUSNAHME_ARTEN = ["urlaub", "krank", "unbezahlt", "feiertag", "sonstiges"];
@@ -203,6 +203,8 @@ export function kalenderVorschlag({ ma, konfigMa = null, monat, feiertage = [],
       stunden = r2(bestehend.reduce((s, e) => s + (+e.stunden || 0), 0));
     } else if (!t.werktag) {
       art = "frei"; quelle = "kalender"; stunden = 0;
+    } else if (!bueroImArbeitsverhaeltnis(ma, t.iso)) {   // 06.11.2026 · AUDIT L-M2 (décision A, point 7) : avant l'Eintritt / après l'Austritt, rien « nach Vertrag »
+      art = "frei"; quelle = "ausserhalb_vertrag"; stunden = 0;
     } else if (feierSet.has(t.iso)) {
       art = "feiertag"; quelle = "feiertag"; stunden = 0;
     } else if (antrag.has(t.iso)) {
