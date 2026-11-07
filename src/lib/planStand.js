@@ -119,9 +119,12 @@ export function ohneStand(w) {
     ...w,
     blocks: (w.blocks || []).map((b) => (b && Array.isArray(b.days)
       ? { ...b, days: b.days.map((D) => {
-        if (!D || typeof D !== "object" || !("stand" in D)) return D;
+        if (!D || typeof D !== "object" || !("stand" in D || "gesendet" in D)) return D;
         const rest = { ...D };
         delete rest.stand;
+        //  07.11.2026 (hotfix Plan senden) : la copie envoyée (planKopie.js)
+        //  non plus n'est pas une saisie — ni conflit, ni colonne écrite.
+        delete rest.gesendet;
         return rest;
       }) }
       : b)),
