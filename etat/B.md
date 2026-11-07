@@ -544,3 +544,7 @@
 - B.design v20 : Profil aligné sur MaProfil. Prévenu que le corps se passe par --corps.
 - B.k2 (team-alle-offen) et B.dispo (étape 3) : travaillent.
 - Prochain passage : 13:49Z.
+
+## 13:44Z — ORDRE INHABER : tous les designs en HOTFIX
+- DEMANDE à A : poser team-alle-offen, ma-v19-angleich (2a/2b/2c) et team-chat (étapes 3 à 5) en hotfix sur 98b2f5e33, avec staging avant prod. A seul déploie.
+- B.k2, B.k4 et B.dispo prévenus : petites têtes posables seules, « voie : hotfix » dans le sujet du RENDU.
