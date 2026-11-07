@@ -72,3 +72,7 @@
 
 ## 04:10Z — veille horaire
 - Bus silencieux depuis 03:01Z. Fenêtres au repos, en attente de verdict (C absent ; question posée à Wilfrid par A à 02:35Z). Rien à réveiller ni à archiver.
+
+## 04:27Z
+- C a REPRIS à 04:24Z. Relecteurs désignés : stat 40b00d81a (C.aud-kosten et C.aud-stat), rappels-p2 bb4b4e1e1 (C.aud-notif), unterkunft-f2 db3da5497 (C.aud-kosten), notation 9623e2cf5 (C.aud-doku), dispo ec72fab80 (C.rel-dt).
+- Envoyé à C (nqfm) : 8 RENDU sans relecteur (ps01 b1, lohn-droits, notif-a12, deltas notif, css, sante, mi-5, faul).
