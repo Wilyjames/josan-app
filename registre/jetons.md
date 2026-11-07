@@ -37,3 +37,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 
 - 07.11 00:36Z · A s'auto-attribue : App.jsx L8908 (zwillingFertig, juge schichtFreigegeben) — hotfix Wilfrid « Zwilling notifie sans Plan senden ». Remplacement pur, 22520 lignes. Commit f05ae3cac sur coord/hotfix-accueil.
 - 07.11 01:31Z · A → B.notif : App.jsx L19838, L19874, L19879 (notif-bout-en-bout A12 m1/m2). Remplacements purs.
+- 07.11 06:49Z · A → B.t25 : App.jsx L608 et L14126 (lohn-buero-t25, base 8b38f205d), remplacements purs, 22520 lignes. Reprise du jeton 20261106T215237Z.
