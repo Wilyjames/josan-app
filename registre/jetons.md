@@ -41,3 +41,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 07:10Z · A → B.dispo : App.jsx L388, L3459, L3500, L6136-6139, L18135 (hotfix team-chat, d07ea4620, TEAM-CHAT-ECARTS.md §4), remplacements purs, 22520 lignes ; valable aussi pour la fusion -t24.
 - 07.11 07:15Z · A → B.notif : App.jsx L73, L14400, L14603 (notif-mineurs, hygiène state:msgs), remplacements purs, 22520 lignes, base tête train 24.
 - 07.11 07:15Z · A → B.paie : App.jsx L290, L16143, L16597 (lohn-mineurs m6), remplacements purs, 22520 lignes, base tête train 24.
+- 07.11 07:25Z · A → B.notation : App.jsx L3993, L5973, L6167, L7872 (vorschlag-note V1, base 922923864), remplacements purs, 22520 lignes.
