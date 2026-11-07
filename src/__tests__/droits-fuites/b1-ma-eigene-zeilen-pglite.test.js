@@ -25,7 +25,7 @@ const ROT = process.env.DF_ROT === "1";
 
 const z = (fn, name, id) => [fn, name, "", "", id];
 const leer = () => ["", "", "", "", ""];
-const WOCHE = { tag: "KW45", monday: "2026-11-02T00:00:00.000Z", blocks: [
+const WOCHE = { tag: "KW45", monday: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + 8 - (new Date().getUTCDay() || 7))).toISOString(), blocks: [
   { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [],
     p: [[leer(), z("SAKRA", "Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()],
         [leer(), z("100", "Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] },
@@ -152,7 +152,7 @@ describe("B1 · ④⑤ l'écran MA écrit, sans écraser les autres", () => {
     expect(v.KW45_1_1_0).toEqual(WERTE["state:ist"].KW45_1_1_0);
   });
   it("Bert confirme sa Schicht (conf2) et sa semaine (conf) : les autres intacts", async () => {
-    ok(await aendern(db, "bert", "state:conf2", (c) => ({ ...c, "KW45_bert brandt": { ts: 2, schichten: { "b0:t1:p1": { st: "ok", am: "x" } } } }), {}));
+    ok(await aendern(db, "bert", "state:conf2", (c) => ({ ...c, "KW45_bert brandt": { ts: 2, schichten: { "b0:t1:p1": { st: "bestaetigt", am: "x" } } } }), {}));
     ok(await aendern(db, "bert", "state:conf", (c) => ({ ...c, "KW45_bert brandt": "2026-11-06T08:00:00Z" }), {}));
     const c2 = (await lesen(db, "state:conf2")).value;
     expect(c2["KW45_bert brandt"].ts).toBe(2);

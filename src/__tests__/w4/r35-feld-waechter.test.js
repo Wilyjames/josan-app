@@ -35,7 +35,7 @@ const KLASSIFIZIERT = {
     kosten: ["kostenPositionen", "kostenPapierkorb"],
   },
   "state:fuhrpark": {
-    sichtbar: ["dokumente", "einstellungen", "fahrzeuge", "fuehrerscheine", "protokolle", "zuordnungen"],
+    sichtbar: ["dokumente", "einstellungen", "fahrzeuge", "fahrzeugeArchiv", "fuehrerscheine", "protokolle", "zuordnungen"],   // fuhrpark-f1 F1-2 (06.11.2026) : la fiche d'un véhicule retiré, comme fahrzeuge (+ date, auteur, motif)
     ausgenommen: ["fahrzeugAnfragen"],
     kosten: ["kfzKosten", "versicherungen", "ereignisse"],
   },

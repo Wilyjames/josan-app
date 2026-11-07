@@ -381,7 +381,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261107132500_notation_ma_vorschlag_server_barem.sql", "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);

@@ -24,11 +24,11 @@ describe("R3.5.5 · H4 : eigenVieleLesen", () => {
   it("① ein Aufruf für N Parts, ≤ 64 je Aufruf, Fremde fragen nicht", async () => {
     const c = client((name, { p_keys }) => ({ data: Object.fromEntries(p_keys.map((k) => [k, { value: "[]", version: 3 }])), error: null }));
     const keys = Array.from({ length: 70 }, (_, i) => "plan:week:w" + i);
-    const r = await eigenVieleLesen(c, [...keys, "state:hinweise"]);
+    const r = await eigenVieleLesen(c, [...keys, "state:abschluss"]);
     expect(c.rpc).toHaveBeenCalledTimes(2);
     expect(c.rpc.mock.calls.map(([n, a]) => [n, a.p_keys.length])).toEqual([["app_state_eigen_viele_lesen", 64], ["app_state_eigen_viele_lesen", 6]]);
     expect(Object.keys(r)).toHaveLength(70);
-    expect(r["state:hinweise"]).toBeUndefined();
+    expect(r["state:abschluss"]).toBeUndefined();
   });
 
   it("② Form wie eigenLesen ; null bleibt null ; quelle_fehlt meldet", async () => {
