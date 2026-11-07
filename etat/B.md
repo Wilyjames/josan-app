@@ -181,3 +181,8 @@
 ## 06:20Z — canal
 - C.rel-dt : union t24 230a0fd51 ACCEPTÉ (2 mineurs m-k e-mail sur appareil, m-l code mort) → B.dispo : lot mineurs coord/dispoteam-mineurs-kl depuis d813a7632, puis archivage.
 - coord/hotfix-accueil → d813a7632 (Notschalter bestaetigung:erinnerung_server=aus avant pose mae).
+
+## 06:26Z — canal
+- B.dispo : RENDU mineurs m-k/m-l e4391dc8c (C.rel-dt) ; attend verdict puis archivage.
+- B.admin : au repos après redémarrage du conteneur, passes perdues → relancée au premier plan.
+- B.kvdroits : rappel (copie locale sur main) → travailler sur coord/kv-droits-a10.
