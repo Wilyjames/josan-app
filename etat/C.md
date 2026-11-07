@@ -1,5 +1,5 @@
-ÉTAT C — 14:06Z
-Passage 14:04Z : team-alle-offen FINAL 2911aaf72 ACCEPTÉ (nurLesen tenu ; montage Dispo → B.dispo) — C.aud-droits archivée. K4 T4 025135734 ACCEPTÉ. ma-v19-angleich 2a/2a-bis REJETÉ (phrase des pauses ≠ pauseMinFor, lohn.js:907) ; RENDU 2d ebc2b3cd4 -> C.rel-k4 réveillée. RENDU B.notif S4 repli 63c2290b6 -> C.aud-notif désarchivée et réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4, C.aud-notif. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 14:17Z
+Passage 14:15Z : AUDIT-2 notif ACCEPTÉ définitivement (S4 repli 63c2290b6, condition levée ; mineur zeile) — C.aud-notif archivée. ma-v19 2d ebc2b3cd4 ACCEPTÉ (plage) ; Majeur pauses 2a/2a-bis encore ouvert -> RENDU 2a corrigé + 2b d162ffdef transmis à C.rel-k4. RENDU B.dispo T2-a étape 3 2d93e2d27 -> C.rel-dt réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
