@@ -5,3 +5,4 @@
 - 07.11 · ② panneau « Arbeit & Sicherung » (maquette, décision A) ; ③ Profil « Ersteinrichtung ansehen » → tutoriel existant de l'en-tête (jeton A : App.jsx L20045, L21562, L21857 sur place, 22520 lignes). Banc rouge (2) → vert.
 - 07.11 · LIENS-LAUF-4.json régénéré (liens.mjs, demande A) : lauf4/liens ⑦ vert.
 - 07.11 · prod 1f0c2520a3 fusionnée (n302 ⑬ vert) ; LIENS + ANKER régénérés ; banc de rendu ma2-profil-ersteinrichtung (MA réel + MaProfil exporté sur place L21562, espion onTutorial, viewAs) vert, mutant rouge.
+- 07.11 · prod 680bd30511 fusionnée (ANKER côté prod puis régénéré, LIENS régénéré) ; bancs verts.
