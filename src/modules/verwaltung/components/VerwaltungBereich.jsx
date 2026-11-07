@@ -1875,7 +1875,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
     // n°64 (04.08) : droit dérivé du contrat — Vollzeit 24 / Teilzeit 12 —
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
-    const std = urlaubsAnspruchStandard(m);
+    const std = urlaubsAnspruchStandard(m, k.jahr || now.getFullYear());   // AUDIT m1 (07.11.2026) : Ein-/Austritt im Kontojahr anteilig (BUrlG §5)
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
       genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), std, hinweis: anspruchHinweis(m),   // 30.10.2026 · W1-e (19-H2) : gleich dem Standard → "" gespeichert
       // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.

@@ -21328,9 +21328,9 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const now=new Date();
         const anzJ=urlaubKontoAnzeige(kontoRoh,now);
         const konto=anzJ.konto;
-        const std=urlaubsAnspruchStandard(ma||{});
-        const anz=urlaubAnspruchAnzeige(konto,std);
         const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
+        const std=urlaubsAnspruchStandard(ma||{},yr);   // AUDIT m1 (07.11.2026) : Ein-/Austritt im Jahr anteilig (BUrlG §5)
+        const anz=urlaubAnspruchAnzeige(konto,std);
         const total=anz.wert==null?0:anz.wert;
         // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou
         // par une journée de bureau n'est pas un congé pris. Même autorité que

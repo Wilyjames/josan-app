@@ -27,7 +27,7 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
     for (const ma of (sd && sd.mitarbeiter) || []) {
       if (!(antraege || []).some((a) => urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))) continue;
       const roh = ma.urlaubTage;
-      const anspruch = roh == null || String(roh).trim() === "" ? urlaubsAnspruchStandard(ma) : +roh;
+      const anspruch = roh == null || String(roh).trim() === "" ? urlaubsAnspruchStandard(ma, jahr) : +roh;   // AUDIT m1 : le droit de l'année du mois (Ein-/Austritt anteilig)
       const k = urlaubKuerzungUnbezahlt({ antraege, name: ma.name, jahr, anspruch });
       if (k.kuerzung > 0) out.push({ name: ma.name, ...k });
     }
