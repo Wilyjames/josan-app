@@ -1,0 +1,27 @@
+RENDU — PAQUET CET-S1, VAGUE 2 (75 portes, 221 fautes « aucun gabarit », base 39f14f7cc, branche coord/l4-cets1-t24)
+Écrit le 07.11.2026. Mesure STATIQUE (essai-pose, pruefen, regress) : aucun navigateur, aucune copie figée — les sélecteurs sont lus à la source, pas joués.
+
+CHAQUE PORTE A UN GABARIT OU UN MOTIF : 6 gabarits, 69 motifs (registre : _registre.txt, une entrée par porte).
+
+GABARITS (6) :
+- notationRepository.schuldEntscheiden, notationRepository.bewertungLoeschen, dossierRepository.anlegen : repris de l'ancienne branche l4c-cets1 (push 14/15), numéros de ligne rafraîchis, REMESURÉS sur 39f14f7cc.
+- notationRepository.stellungnahmeStatus, todoRepository.aufgabeErinnerungenSenden, todoRepository.vorschlagUebernehmen : neufs.
+Les 5 autres gabarits de l'ancienne branche (chat, nichtkonformitaeten, verwaltung) ne sont plus de mon paquet : non repris.
+
+MESURE : « aucun gabarit ne déclare la porte » sur mes 75 portes : 221 -> 205 ; 6 portes à 0 faute. Jouables 5337 -> 5358 (+21, 0 DEVENU FAUTIF, 0 faute nouvelle) ; dont 4 (dossierRepository.anlegen) attendent la porte D (écriture à prouver sur le fil), donc +17 pour de bon.
+« pruefen ne doit plus montrer de faute sur tes portes » N'EST PAS ATTEINT : les 69 portes à motif restent des fautes pour le juge tant que CET ne les inscrit pas comme motif au catalogue (PORTES-SANS-GABARIT.md, que je n'écris pas). Ce que j'ai pu lever, je l'ai levé.
+
+LES 69 MOTIFS, par cause :
+- (ii) id de remplacement dans eingabe : 48 portes, dont dokumentation.archivMitBelegen (unterkunft Zahlung/Vertrag/Entscheidung/Häuser, fahrgemeinschaft x11, dossier x7, todo x5, notation.ereignisEntscheiden, nachfassen). Lever : le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md).
+- (iv) objet sans ancre ni id : 5 (unterkunft.zahlungErfassen, tagSetzen ; notation.stellungnahmeAntworten, regelnSpeichern, bewertungHinzufuegen). Lever côté app : data-id sur .uk-karte (UnterkunftHaeuser.jsx:438), data-ma sur SchuldZeile, data-wert=quelle sur les boutons de bewertung.
+- (v) aucun appelant d'écran, cascade : 6 (fahrer* x4 et bewertungZuruecknehmen par durchfuehrung/repository.js:102-121 ; puenktlichkeitBuchen par antraege/repository.js:1619,1716).
+- (iii) plusieurs chemins ou état de l'écran non réglable : 5 (unterkunft.aendern, belegen ; notation.stellungnahmeSpeichern ; aktenRepository.punktGeprueft ; dokumentation.archivieren).
+- (vi) autre : 3 (rueckRepository.erfassen : semaine globale ; todoRepository.todoSpeichern : date ISO ; unterkunftElMarkeRepository.setzen : case de plan).
+- (i) clef absente d'une variante ok : 1 (unterkunftEntscheidungRepository.entscheidungFesthalten, raison mesurée par CET).
+- double obstacle (ii+iv) : unterkunftRepository.nachfassBestaetigen.
+Les motifs « repris du 15.10, non reverifié » sont marqués comme tels dans leur note.
+
+DÉFAUTS / ÉCARTS À SIGNALER :
+1. Drehbuch vs écran : pour les profils sans droit d'écriture, l'action n'est PAS « visible et refusée » (stellungnahmeStatus : StellungnahmeBereich.jsx:823 {darf && …} ; aufgabeErinnerungenSenden : ErinnerungenSenden.jsx:29 rend null) : le refus joué sera celui de l'écran (ancre absente), pas celui de torwache.js:80. 5 gestes REFUS gagnés de ce fait ; le joueur sépare les deux arts, ce n'est pas un faux vert, mais le texte du Drehbuch est inexact.
+2. unterkunftRepository.aendern : un bail vivant verrouille kostenMonat (UnterkunftHaeuser.jsx:140,353) ; le geste « kostenMonat 720 sur vt2609-uk-03 » pourrait se jouer comme « Nichts geändert ».
+3. La fiche FAKTEN « aucun écran n'appelle la porte » de aufgabeErinnerungenSenden est périmée (ErinnerungenSenden.jsx).
