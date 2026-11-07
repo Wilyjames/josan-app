@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { useLohnPforte } from "../modules/statistik/lohnPforte.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { useLohnPforte } from "../modules/statistik/lohnPforte.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js";import { maIstHinweise } from "../modules/zeitbefund/maIstHinweis.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -21106,7 +21106,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                           la frappe. `aria-label` la rend permanente. */}
                       <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;tipp.von=v;}}/>
                       <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;tipp.bis=b2;}}/>
-                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
+                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button>{maIstHinweise(data.stammdaten).map((z,i)=><small key={i} className="fns ma-ist-hinweis" data-anker="ma-ist-hinweis" style={{display:"block",width:"100%"}}>{tt(z)}</small>)}</span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}><MaIcon n="warn"/>{ohneEmoji(tt("⚠ Problem auf dieser Baustelle melden"))}</button>}
               {geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}
