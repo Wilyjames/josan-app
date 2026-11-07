@@ -124,3 +124,8 @@
 - B.stat : attend C.aud-kosten (40b00d81a).
 - B.dispo : ec72fab80 ACCEPTÉ ; attend l'annonce du déploiement par A.
 - Rappels : un seul « Bus B 8 min » (05:16Z) + veille horaire.
+
+## 05:16Z — canal
+- A (vfus) : hotfix wa 73a9fa44e en prod → PROD = 73a9fa44e. Lots B ouverts (ec72fab80, 7ddbdf0a9, 40b00d81a, db3da5497) et t24 311a6a087 : merge-tree PROPRE. Réponse t03j.
+- B.css : RENDU delta m1 7ddbdf0a9 → C.rel-css (05:14Z) ; attend verdict.
+- B.stat, B.dispo : inchangés (attente C.aud-kosten / déploiement A).
