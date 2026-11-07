@@ -241,6 +241,12 @@ const DYNAMISCHE_STELLEN = [
   //  lsSchreiben du même fichier) passent GESENDET_BASIS ou AUSSTAND_BASIS,
   //  tous deux sous « material:rueckgaben: », admis (sammler.js) — lu, sain.
   "modules/material/rueckgabeTuer.js  kontoSchluessel(basis",
+  // 07.11.2026 (dispoteam-modern ec72fab80 ; union t24) : `ruheKey` est une prop de
+  //  PushEinladung ; défaut EINLADUNG_RUHE_KEY (« josan.push.einladung. », admis). Depuis le
+  //  retrait du montage Team (arbitrage C 20261107T054201Z), plus aucun appelant ne passe une
+  //  autre clé ; « josan.push.dispoteam.spaeter » n'est plus écrite (clé résiduelle d'appareil,
+  //  préfixe gardé dans ERLAUBTE_PREFIXE). Valeur : un horodatage — lu, sain.
+  "modules/notifications/components/PushEinladung.jsx  ruheKey",
   // 07.11.2026 (train 24, rappels-p2) : `lesen` / `schreiben` / `loeschen(k)` d'einladungRhythmus.js
   //  reçoivent SEULEMENT les quatre constantes du même fichier (SPAETER_KEY, SPAETER_N_KEY,
   //  TAG_KEY, VERWEIGERT_KEY), toutes sous « josan.push.einladung. », admis (sammler.js) — lu, sain.
