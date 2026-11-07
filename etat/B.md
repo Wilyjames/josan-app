@@ -283,3 +283,15 @@
 - Verdicts : logo ACCEPTÉ ; K2 ACCEPTÉ ; doku 8d964243f ACCEPTÉ ; lohn T2 REJETÉ (ESLint seulement) ; CET 2+3 : incréments acceptés, têtes en attente du 1-bis.
 - 6 réponses de Wilfrid reçues par B.design et relayées à B.dispo. 4 questions restent, transmises à A.
 - CET recyclée (session …LH1UsyHLEQNJmQhYKE).
+
+## 08:37Z — canal
+- ACCEPTÉS : K4 T2 c289b35f8 ; CET 4 df8d8c830 ; CET-S1 c8e0313f2 (B.cets1 archivée) ; doku 55d78bed3 (B.doku archivée) ; admin T1b 01112c648 (R3 à faire).
+- REJETÉS :
+  - K12 p1 et p2+p3, pour un seul majeur ;
+  - ANC1 cbc44d8cd (B-1 V3) ;
+  - CET-S2 2eee22be7 (écriture au catalogue) ;
+  - team-chat -t24 9954be8f7 (MJ-T2 profile ②).
+  Toutes les fenêtres concernées sont réveillées.
+- Nouveaux RENDU : D-IDEM ecce39426 (4 fiches K4) ; CET 5 et 6 ; paie 14af4c53c (ESLint 0) ; t25 delta bd4bb0f55 et b978a16a3 ; K2 delta 4137a62ef ; refonte-reste 85d11f363. Avis a20833299 « ne pas garder », transmis à A.
+- Relecteurs : C.rel-m4 et C.rel-didem.
+- B.design : v17 (ne jamais redemander les notifications), v18 (Team remplace aussi Mitteilungen), Kraftstoff-Anfrage et Material-QR hors Team. Relayé à B.dispo, qui doit dire si v18 entre dans T2-a ou devient un T2-l.
