@@ -847,3 +847,9 @@
 - 21:48Z B.ma3 : e5 corrigé (maZiel tank), wortlaut et n302 faits ; K16 OUI (matrice vivante), t26 OUI en inversant l'assertion (NEU en prod), à déclarer à A.
 - 21:50Z B.k4 RENDU k4-2 Team MA d65d40218c → C.rel-k4 (App.jsx : 2 lignes sur place, dd18). Le générateur kontrollen dérive déjà en prod (6 drehbuch), tête séparée plus tard. Passe aux écarts du Plan.
 - 21:51Z B.dispo m-L1 fait (e01336bfb0). aufgabe_geben : GO (a)(b), (c) attend la ligne roles.js demandée à A, (d) NON (Dispo en pause). A et C.aud-droits informés.
+
+## 21:53Z
+- Règles A (jtss) : ESLint = 0 sur les fichiers touchés ET total eslint . ≤ la base ; ANKER régénéré par chaque tête avant le RENDU. Relayé à toutes les fenêtres (contre-ordre à B.ma3 pour ⑬).
+- k4-1 et la démo partent avec la prochaine tête MA de A. 100300 posée en staging ; la prod attend l'ordre de Wilfrid.
+- B.k4 Plan : écart structurel. Le Plan est à B.k4 ; P1→P3 dans un module neuf src/modules/ma-plan, montage par une ligne sur place (jeton demandé à A).
+- B.ma2 delta 🎤 5046fc5f4 → C.rel-dt.
