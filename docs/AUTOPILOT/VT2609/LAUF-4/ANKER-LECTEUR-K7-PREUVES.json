@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T16:21:53.892Z",
+ "erzeugtAm": "2026-11-07T17:43:00.688Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -4833,7 +4833,7 @@
       "stundenkonto-gutschrift@src/legacy/App.jsx:21374",
       "stundenkonto-label@src/legacy/App.jsx:21374",
       "stundenkonto-vertrag-fehlt@src/legacy/App.jsx:21347",
-      "team.chat.laedt@src/modules/dispoteam/components/TeamChat.jsx:36",
+      "team.chat.laedt@src/modules/dispoteam/components/TeamChat.jsx:41",
       "team.chat@src/modules/dispoteam/components/DispoTeamPanel.jsx:698",
       "team.filter.@src/modules/dispoteam/components/DispoTeamPanel.jsx:133[ausdruck]",
       "team.filter.leer@src/modules/dispoteam/components/DispoTeamPanel.jsx:137",
