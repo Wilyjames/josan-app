@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
+import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
   // 04.09.2026 (19 h 55 / 20 h 00) - le CYCLE DE SUIVI : Ruckmeldung de
@@ -249,6 +249,23 @@ const kv = {
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    // GF-03 (07.11.2026, relectures C.aud-gf r1/r2 puis d1/d2) : le profil qui propose (qm, Wortlaut 287)
+    // ne pose pas de tâche chez un autre service. On juge le profil de SESSION (verlaufAkteur().drole, comme
+    // torWache), jamais un champ fourni par l'appelant ; hors session, rien n'est jugé. Est refusée, pour
+    // ce profil, une tâche dont le besitzerRolle qui en RÉSULTE n'est pas le sien et qui
+    //   - est NOUVELLE ou change de besitzerRolle, quelle que soit `quelle` (d1, d2) ;
+    //   - ou DEVIENT « zugewiesen ».
+    // L'édition sans changement de besitzerRolle et les tâches de la QM elle-même passent (r2).
+    const _sitzungGf03 = verlaufAkteur();
+    const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
+    if (_droleGf03 && !darfAufgabeZuweisen(_droleGf03)) {
+      const besitzerNachher = t.besitzerRolle;   // todoFehler l exige toujours
+      const quelleNachher = t.quelle !== undefined ? t.quelle : (bisher ? bisher.quelle : undefined);
+      const neuOderUmgehaengt = !bisher || besitzerNachher !== bisher.besitzerRolle;
+      const wirdZugewiesen = quelleNachher === "zugewiesen" && (!bisher || bisher.quelle !== "zugewiesen");
+      if (besitzerNachher !== _droleGf03 && (neuOderUmgehaengt || wirdZugewiesen))
+        throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
+    }
     // 27.10.2026 · R3.3 (Inhaber-Entscheid) — une correction ne fait pas
     // sortir une tâche close de son état final : seul `todoStatus` le peut,
     // par le Wiederöffnen (motif, GF/Administrator).
