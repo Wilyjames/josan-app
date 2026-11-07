@@ -28,6 +28,7 @@
 //  Usage : node scripts/css-mobil/sonde.mjs [--url http://localhost:5199]
 //          [--breiten 360,390,412] [--themen hell,dunkel] [--tour]
 //          [--json sortie.json] [--bilder dossier] [--rollen MA,Teamleiter]
+//          [--titel]  (titres de toutes les vues du menu, 360 à 620 px, clair)
 //  Code de sortie : 0 = vert, 1 = au moins un rouge, 2 = sonde cassée.
 // ============================================================
 import { createRequire } from "node:module";
@@ -37,9 +38,10 @@ const { chromium } = require("playwright");
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); };
 const BASIS = arg("url", "http://localhost:5199");
-const BREITEN = String(arg("breiten", "360,390,412")).split(",").map(Number);
+const BREITEN = String(arg("breiten", process.argv.includes("--titel") ? "360,390,412,431,480,560,620" : "360,390,412")).split(",").map(Number);
 const THEMEN = String(arg("themen", "hell,dunkel")).split(",");
 const TOUR = !!arg("tour", false);
+const TITEL = !!arg("titel", false);   // --titel : le titre de l'en-tête de CHAQUE vue du menu (Administrator), sur toute la plage téléphone
 const JSON_AUS = arg("json", null);
 const BILDER = arg("bilder", null);
 const NUR = arg("rollen", null) ? String(arg("rollen")).split(",") : null;   // --rollen MA,Teamleiter : seulement ces rôles
@@ -89,6 +91,7 @@ function messen(opt) {
     const cs = getComputedStyle(e);
     if (/hidden|clip/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) rot("abgeschnitten", name(e), `« ${e.textContent.trim().slice(0, 30)} » tronqué (${e.scrollWidth} > ${e.clientWidth})`);
   }
+  if (opt.nurKopf) return R;
   // 2. les pastilles des gestes (le « 99+ » est simulé : la démo n'a pas 100 avis)
   for (const p of document.querySelectorAll(".mainbar .nbell-badge, .mainbar .tut-anstoss-stand, .mahead .nbell-badge")) {
     if (!vis(p)) continue;
@@ -196,7 +199,7 @@ async function rolleOeffnen(p, rolle) {
   await p.getByText(rolle, { exact: true }).first().click({ timeout: 8000 });
   await warte(p, 2200);
 }
-async function sicht(p, v) { await p.evaluate((v) => { const b = document.querySelector(`.mobbar [data-view="${v}"]`) || document.querySelector(`[data-view="${v}"]`); if (b) b.click(); }, v); await warte(p, 2000); }
+async function sicht(p, v) { await p.evaluate((v) => { const b = document.querySelector(`.mobbar [data-view="${v}"]`) || document.querySelector(`[data-view="${v}"]`); if (b) b.click(); }, v); await warte(p, TITEL ? 900 : 2000); }
 async function thema(p, t) {
   const dunkel = await p.evaluate(() => document.documentElement.getAttribute("data-theme") === "dark" || !!document.querySelector("[data-theme=dark]"));
   if ((t === "dunkel") !== dunkel) { await p.evaluate(() => { const b = [...document.querySelectorAll(".mainbar-tools .mbt.m-dup")][0]; if (b) b.click(); }); await warte(p, 600); }
@@ -207,6 +210,7 @@ async function main() {
   const alle = []; let gemessen = 0;
   const faelle = [];
   for (const w of BREITEN) for (const th of THEMEN) {
+    if (TITEL) { if (th === THEMEN[0]) faelle.push({ w, th, rolle: "Administrator", sichten: "menue" }); continue; }
     if (!TOUR) { faelle.push({ w, th, rolle: "Administrator", sichten: ["msgs"] }); continue; }
     for (const rolle of ROLLEN) faelle.push({ w, th, rolle, sichten: null });
     faelle.push({ w, th, rolle: "MA", sichten: null });
@@ -217,15 +221,16 @@ async function main() {
     const p = await ctx.newPage();
     try {
       let sichten = f.sichten;
+      if (sichten === "menue") { await rolleOeffnen(p, f.rolle); sichten = await p.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]); }
       if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
-      else { await rolleOeffnen(p, f.rolle); await thema(p, f.th); sichten = sichten || await p.evaluate(() => ["", ...[...document.querySelectorAll(".mobbar [data-view]")].map((e) => e.getAttribute("data-view"))]); }
+      else if (!TITEL) { await rolleOeffnen(p, f.rolle); await thema(p, f.th); sichten = sichten || await p.evaluate(() => ["", ...[...document.querySelectorAll(".mobbar [data-view]")].map((e) => e.getAttribute("data-view"))]); }
       for (const v of sichten) {
         if (v && v.startsWith("#")) { await p.evaluate((a) => { const e = document.querySelector(`.tabbar [data-anker="${a}"]`); if (e) e.click(); }, v.slice(1)); await warte(p, 1800); }
         else if (v) await sicht(p, v);
         if (f.rolle === "MA") await p.evaluate((d) => { document.documentElement.dataset.theme = d ? "dark" : "light"; }, f.th === "dunkel");   // le portail n'a pas de bascule dans sa barre : même effet que applyUi (App.jsx l.931)
         const titel = await p.evaluate(() => (document.querySelector(".mainbar-t, .mahead-t, .tabbar button.on, .tabbar [aria-current], h1") || {}).textContent || "");
-        const r1 = await p.evaluate(messen, { neunundneunzig: true });
-        const r2 = await messenDefilement(p);
+        const r1 = await p.evaluate(messen, { neunundneunzig: true, nurKopf: TITEL });
+        const r2 = TITEL ? [] : await messenDefilement(p);
         gemessen++;
         const fall = `${f.w}px ${f.th} ${f.rolle} ${v || "(Start)"} « ${titel.trim().slice(0, 30)} »`;
         for (const r of [...r1, ...r2]) alle.push({ fall, ...r });

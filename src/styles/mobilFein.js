@@ -9,7 +9,7 @@
 //  ① LE TITRE COUPÉ « Mitteilun-gen ». Deux causes : la césure automatique
 //    (`hyphens:auto`, refonte/kopf.js ⑦) coupe le MOT, et cinq gestes de
 //    44 px ne laissent au titre que ~45 px à 360. Au téléphone étroit
-//    (≤ 430 px), deux gestes se replient dans le tiroir ☰, où ils existent
+//    (≤ 620 px depuis ⑨), deux gestes se replient dans le tiroir ☰, où ils existent
 //    déjà : « Tutorial » (premier article) et « Abmelden » (pied). Restent
 //    l'équipe, la cloche et la loupe. Le titre ne se césure plus : il passe
 //    à la ligne entre les mots s'il le faut (clause 270 ③), jamais au milieu.
@@ -54,13 +54,28 @@
 //    · ce qu'on amène en haut reste sous l'en-tête collant (scroll-padding) ;
 //    · « Stunden » ne se tronque plus dans la barre d'onglets à 360 px.
 //
+//  ⑨ RELECTURE C.rel-css (07.11, m1) — LA CÉSURE, MESURÉE. `sonde.mjs --titel`
+//    lit le titre de chacune des 68 vues du menu de 360 à 620 px. Sur la prod
+//    nue : 260 rouges (« Leistungs-nachweise », « Mitteilun-gen »…). Avec le
+//    repli à ≤ 430 px seulement : 16 rouges, tous à 431 px — sans repli il ne
+//    reste que 115 px au titre, et « Leistungsnachweise » (138 px) se coupe
+//    (hyphens:auto) ou déborde de 23 px (hyphens:manual, vérifié). Le repli
+//    des deux gestes couvre donc toute la plage téléphone (≤ 620 px, celle de
+//    l'en-tête mobile) : 0 rouge, le plus long titre réel garde 4 px de marge
+//    à 360. `hyphens:manual` n'est alors exigé par AUCUN titre réel : la ligne
+//    reste, DÉFENSIVE, pour qu'un futur titre trop long déborde (la sonde le
+//    voit : « tronqué ») au lieu d'être coupé en silence au milieu du mot.
+//  m2 (en attente du jeton App.jsx de A) : `.mbt:last-child` vise
+//    « Abmelden » par sa place ; une ancre `data-anker` le visera par son nom.
+//
 //  Fichier séparé, chargé en DERNIER par qualitaet.js : styles.js (21440),
 //  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
 //  seuls, aucune couleur en dur, aucun !important.
 // ============================================================
 export const MOBIL_FEIN_CSS = `
 @media screen and (max-width:620px){
- .shell .main>.mainbar>.mainbar-t{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+ .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
+ .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
  .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
@@ -80,6 +95,5 @@ export const MOBIL_FEIN_CSS = `
  .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
  .maapp .tabbar button>span{letter-spacing:0}
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
- .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
 }
 `;
