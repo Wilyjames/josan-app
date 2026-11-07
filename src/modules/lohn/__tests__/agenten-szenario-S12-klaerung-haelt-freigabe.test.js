@@ -229,20 +229,23 @@ describe("S12 ⑤ — Nachweis/LN : le distinguo Ausfall / Storniert tient", () 
 });
 
 // ------------------------------------------------------------
+// m8 (07.11.2026) : la cloche « Monat frei » se reconnaît à son id ; elle va à dispo:lohn.
+const istFrei = (x) => String(x && x.id).startsWith("lohnklaerung-monat-frei:") && x.an === "dispo:lohn";
 describe("S12 ⑥ — Notifications : les trois cloches ciblées du cahier", () => {
-  it("14:05 einsatzleiter · 08:30 lohn · 08:40 chefin — et rien pour tout le monde", async () => {
+  it("14:05 einsatzleiter · 08:30 lohn · 08:40 lohn (m8 : plus la chefin) — et rien pour tout le monde", async () => {
     await circuitBisFreigabe();
     const an = globalThis.__glockenS12.map((g) => g.an);
     expect(an).toContain("dispo:einsatzleiter");   // la question
     expect(an).toContain("dispo:lohn");            // la réponse
-    expect(an, "SIGNATURE D'ÉCHEC DU CAHIER : « aucune cloche chez la chefin »")
-      .toContain("dispo:chefin");
+    // m8 (07.11.2026, Wilfrid) : la cloche « Monat frei » va au Lohn (+ master), plus à la chefin.
+    expect(an, "m8 : plus aucune cloche de paie chez la chefin").not.toContain("dispo:chefin");
+    expect(globalThis.__glockenS12.filter(istFrei), "la cloche « Monat frei » chez le Lohn").toHaveLength(1);
     expect(an.filter((x) => x === "dispo"), "aucune cloche au tronc commun").toEqual([]);
   });
 
-  it("la cloche de la chefin dit le FAIT : le mois, et que plus rien ne le retient", async () => {
+  it("la cloche « Monat frei » (Lohn, m8) dit le FAIT : le mois, et que plus rien ne le retient", async () => {
     await circuitBisFreigabe();
-    const g = globalThis.__glockenS12.find((x) => x.an === "dispo:chefin");
+    const g = globalThis.__glockenS12.find(istFrei);
     expect(g.titel).toContain(MONAT);
     expect(g.text).toContain(MA);
     expect(g.prioritaet).toBe("wichtig");
@@ -252,7 +255,7 @@ describe("S12 ⑥ — Notifications : les trois cloches ciblées du cahier", () 
 
   it("elle ne PRÉTEND PAS que le mois est prêt — ce module ne connaît qu'un point sur sept", async () => {
     await circuitBisFreigabe();
-    const g = globalThis.__glockenS12.find((x) => x.an === "dispo:chefin");
+    const g = globalThis.__glockenS12.find(istFrei);
     expect(`${g.titel} ${g.text}`, "l'écran de clôture dit le reste").not.toMatch(/bereit/i);
   });
 });
@@ -265,7 +268,7 @@ describe("S12 ⑦ — la cloche ne part que quand le mois est VRAIMENT libéré"
       { name: "P-KETTE-S12-MAREK", monat: MONAT, schicht: SCHICHT, grund: GRUND }, "Lohnbüro");
     await lohnKlaerungRepository.geklaert(a.id, "Zu Lasten Kunde", "Lohnbüro");
     await lohnKlaerungRepository.freigeben(a.id, "Lohnbüro");
-    expect(globalThis.__glockenS12.filter((g) => g.an === "dispo:chefin"), "il reste un cas ouvert")
+    expect(globalThis.__glockenS12.filter(istFrei), "il reste un cas ouvert")
       .toEqual([]);
     expect(offeneFaelleImMonat(await lohnKlaerungRepository.liste(), MONAT)).toHaveLength(1);
   });
@@ -273,7 +276,7 @@ describe("S12 ⑦ — la cloche ne part que quand le mois est VRAIMENT libéré"
   it("ÉCARTER le dernier cas libère le mois exactement comme le libérer", async () => {
     const f = await anlegen();
     await lohnKlaerungRepository.fallVerwerfen(f.id, "Doppelt angelegt", "Lohnbüro", "lohn");
-    const g = globalThis.__glockenS12.filter((x) => x.an === "dispo:chefin");
+    const g = globalThis.__glockenS12.filter(istFrei);
     expect(g, "`offeneFaelle` ne fait pas la différence, la cloche non plus").toHaveLength(1);
   });
 
@@ -282,7 +285,7 @@ describe("S12 ⑦ — la cloche ne part que quand le mois est VRAIMENT libéré"
       { name: MA, monat: "", schicht: SCHICHT, grund: GRUND }, "Lohnbüro");
     await lohnKlaerungRepository.geklaert(f.id, "geklärt", "Lohnbüro");
     await lohnKlaerungRepository.freigeben(f.id, "Lohnbüro");
-    expect(globalThis.__glockenS12.filter((x) => x.an === "dispo:chefin")).toEqual([]);
+    expect(globalThis.__glockenS12.filter(istFrei)).toEqual([]);
   });
 });
 

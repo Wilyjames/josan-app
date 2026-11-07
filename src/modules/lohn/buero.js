@@ -812,7 +812,7 @@ const _roh = {
     const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
       ? foto.lohn.mitarbeiter : null;
     const meldung = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of ["dispo:lohn"]) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geschlossen", prioritaet: "wichtig",
@@ -863,7 +863,7 @@ const _roh = {
     // que la clôture, le motif en texte. L'`id` porte l'instant : chaque
     // levée est un acte distinct et se raconte, même mois, même lecteur. Et la
     // cloche ne retient pas la réouverture — le verrou est déjà levé au-dessus.
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of ["dispo:lohn"]) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geoeffnet", prioritaet: "wichtig",

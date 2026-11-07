@@ -1,4 +1,6 @@
-// 07.11.2026 · MINEURS PAIE m8 (AUDIT-lohn ECR-5) — BANC DE GARDE, aucune correction : décision écrite au RENDU.
+// 07.11.2026 · MINEURS PAIE m8 (AUDIT-lohn ECR-5). Wortlaut n°560 ② (Inhaber, 07.11 : « Lohn seul + master ») : les
+// cloches de paie (Monatsabschluss, Lohn-Klärung…) ne vont qu'au profil Lohn ; le master en garde la copie ; la chefin
+// ne reçoit plus le Monatsabschluss. Le Vorschuss-ANTRAG (décidé par Geschäftsführung et Lohn) n'est pas une cloche de paie.
 // Wortlaut l.50 : une notification « qui concerne exclusivement un profil (lohn) » n'est reçue que par lui. Mais l.155
 // et la décision de Wilfrid du 11.08 (notifications/logic.js:60, SIEHT_ALLE_DISPO) : « l'Administrator voit tout ».
 // La chefin porte les droits Lohn (vues lohn, lohnmonat, loehne : master, chefin, lohn) ; la cloche du Monatsabschluss
@@ -22,5 +24,13 @@ describe("m8 · cloches Lohn : la frontière tenue", () => {
     const t = abschlussMeldungText(3, 12);
     expect(t).not.toMatch(/€|EUR|\d+,\d{2}/);
     expect(t).toMatch(/3 .*·.*12 /);
+  });
+  it("n°560 ② : les quatre cloches de clôture et la Klärung ne s'adressent plus à dispo:chefin", async () => {
+    const { readFileSync } = await import("node:fs");
+    const lis = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
+    const { LOHN_GLOCKE } = await import("../../../abschluss/repository.js");
+    expect([...LOHN_GLOCKE]).toEqual(["dispo:lohn"]);
+    for (const f of ["../../../abschluss/repository.js", "../../buero.js", "../../klaerung.js"]) expect(lis(f), f).not.toMatch(/an(:| of) \[?"dispo:chefin"/);
+    expect(lis("../../buero.js").match(/for \(const an of \["dispo:lohn"\]\)/g)).toHaveLength(2);
   });
 });

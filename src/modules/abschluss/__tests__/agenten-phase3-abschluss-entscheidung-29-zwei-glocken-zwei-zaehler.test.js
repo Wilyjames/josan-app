@@ -17,8 +17,8 @@
 //  avec aucune des deux.
 //
 //  CE QUE CE BANC GARDE :
-//   ① la clôture du BUREAU sonne — chez la chefin ET chez la paie, comme
-//     celle du chantier (décision 10) ;
+//   ① la clôture du BUREAU sonne — chez la paie, comme celle du chantier
+//     (décision 10 ; Wortlaut n°560 ② du 07.11 : plus chez la chefin) ;
 //   ② chacune compte SES fichiers : le canal se lit sur le module que le
 //     témoin du n°378 nomme déjà, jamais sur un second registre ;
 //   ③ le compte du bureau est celui de SA photo (personnes), pas celui du
@@ -67,10 +67,10 @@ beforeEach(async () => {
 });
 
 describe("Décision 29 · deux clôtures, deux cloches, deux comptes", () => {
-  it("① la clôture du BUREAU sonne, chez la chefin ET chez la paie", async () => {
+  it("① la clôture du BUREAU sonne chez la paie (n°560 : plus chez la chefin)", async () => {
     await bueroRepository.monatSchliessen(MONAT, "Uwe Pfaff", "lohn");
     expect(gesendet.map((n) => n.an).sort(),
-      "la clôture du bureau ne sonnait nulle part").toEqual(["dispo:chefin", "dispo:lohn"]);
+      "la clôture du bureau ne sonnait nulle part").toEqual(["dispo:lohn"]);
     for (const n of gesendet) {
       expect(n.titel, "le titre ne nomme pas le mois").toContain(MONAT);
       expect(n.titel, "les deux cloches portent le même titre — on ne les distingue plus")
@@ -125,11 +125,9 @@ describe("Décision 29 · deux clôtures, deux cloches, deux comptes", () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Uwe Pfaff",
       rolle: "lohn", schnappschuss: FOTO });
     const ids = gesendet.map((n) => n.id);
-    expect(new Set(ids).size, "deux avis se sont donné le même identifiant").toBe(4);
-    expect(ids).toEqual([
-      `buero-monat-geschlossen:${MONAT}:dispo:chefin`,
+    expect(new Set(ids).size, "deux avis se sont donné le même identifiant").toBe(2);
+    expect(ids).toEqual([   // m8 / Wortlaut n°560 ② (07.11.2026) : ni la cloche du chantier ni celle du bureau ne vont plus chez la chefin
       `buero-monat-geschlossen:${MONAT}:dispo:lohn`,
-      `lohn-monat-geschlossen:${MONAT}:dispo:chefin`,
       `lohn-monat-geschlossen:${MONAT}:dispo:lohn`,
     ]);
     // Et un REJEU du même geste rend le MÊME identifiant : l'avis se remplace,
@@ -138,7 +136,6 @@ describe("Décision 29 · deux clôtures, deux cloches, deux comptes", () => {
     gesendet.length = 0;
     await bueroRepository.monatSchliessen(MONAT, "Uwe Pfaff", "lohn");
     expect(gesendet.map((n) => n.id)).toEqual([
-      `buero-monat-geschlossen:${MONAT}:dispo:chefin`,
       `buero-monat-geschlossen:${MONAT}:dispo:lohn`,
     ]);
   });

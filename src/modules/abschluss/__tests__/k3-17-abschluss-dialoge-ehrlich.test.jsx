@@ -39,8 +39,9 @@ describe("17-M1 · wer wieder öffnen kann, steht im Dialog — aus der wirklich
 describe("17-M2 · der Öffnen-Dialog verspricht nur, was das Depot meldet", () => {
   it("kein « der Mitarbeiter wird benachrichtigt » mehr ; genannt sind die beiden Empfänger des Depots", () => {
     expect(oeffnenKoerper).not.toMatch(/der Mitarbeiter wird benachrichtigt/);
-    expect(oeffnenKoerper).toMatch(/Geschäftsführung und Lohnbuchhaltung werden benachrichtigt/);
-    expect(REPO).toMatch(/for \(const an of \["dispo:chefin", "dispo:lohn"\]\)/);
+    expect(oeffnenKoerper).toMatch(/die Lohnbuchhaltung wird benachrichtigt/);   // m8 (07.11.2026) : plus la Geschäftsführung
+    expect(REPO).toMatch(/LOHN_GLOCKE = Object\.freeze\(\["dispo:lohn"\]\)/);
+    expect(REPO).toMatch(/for \(const an of LOHN_GLOCKE\)/);
   });
   it("der Anfang des Satzes bleibt (seiten-abdeckung zitiert ihn)", () => {
     expect(oeffnenKoerper).toContain("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang ste");

@@ -231,7 +231,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const ja = await frage({
       titel: tt("Monat wieder öffnen"),
       text: `${monatLabel} · „${grund.trim()}“`,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; Geschäftsführung und Lohnbuchhaltung werden benachrichtigt."),   // 17-M2 : so meldet repository.js oeffnen (dispo:chefin, dispo:lohn)
+      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; die Lohnbuchhaltung wird benachrichtigt."),   // 17-M2 / m8 (07.11.2026, Wortlaut n°560 ②) : so meldet repository.js oeffnen (dispo:lohn ; der master sieht sie mit)
       gefahr: true,
       okLabel: tt("Öffnen"),
     });
