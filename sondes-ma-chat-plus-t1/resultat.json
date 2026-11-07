@@ -1,0 +1,632 @@
+{
+ "320x568": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    300,
+    58
+   ],
+   "aendern": [
+    219,
+    513,
+    293,
+    559
+   ],
+   "centre": "[object"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    219,
+    297,
+    293,
+    343
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "568x320": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    548,
+    58
+   ],
+   "aendern": [
+    439,
+    187,
+    513,
+    233
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    439,
+    187,
+    513,
+    233
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "360x640": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    340,
+    58
+   ],
+   "aendern": [
+    259,
+    585,
+    333,
+    631
+   ],
+   "centre": "ma-tab-tank"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    259,
+    333,
+    333,
+    379
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "375x667": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    355,
+    58
+   ],
+   "aendern": [
+    270,
+    608,
+    344,
+    654
+   ],
+   "centre": "ma-tab-tank"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    270,
+    347,
+    344,
+    393
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "667x375": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    197,
+    60,
+    300,
+    57
+   ],
+   "aendern": [
+    487,
+    178,
+    562,
+    224
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    487,
+    178,
+    562,
+    224
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "390x844": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    370,
+    58
+   ],
+   "aendern": [
+    285,
+    673,
+    359,
+    719
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    285,
+    673,
+    359,
+    719
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "844x390": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    285,
+    60,
+    300,
+    57
+   ],
+   "aendern": [
+    576,
+    333,
+    650,
+    377
+   ],
+   "centre": "ma-tab-material"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    576,
+    173,
+    650,
+    217
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "414x896": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    10,
+    58,
+    394,
+    58
+   ],
+   "aendern": [
+    309,
+    673,
+    383,
+    719
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    309,
+    673,
+    383,
+    719
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "896x414": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    311,
+    60,
+    300,
+    57
+   ],
+   "aendern": [
+    602,
+    357,
+    676,
+    401
+   ],
+   "centre": "ma-tab-material"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    602,
+    185,
+    676,
+    229
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "768x1024": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    247,
+    60,
+    300,
+    57
+   ],
+   "aendern": [
+    538,
+    552,
+    612,
+    596
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    538,
+    552,
+    612,
+    596
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "1024x768": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    628,
+    60,
+    300,
+    57
+   ],
+   "aendern": [
+    811,
+    504,
+    885,
+    548
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    811,
+    504,
+    885,
+    548
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "1280x800": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    884,
+    59,
+    300,
+    54
+   ],
+   "aendern": [
+    943,
+    472,
+    1013,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    943,
+    472,
+    1013,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "1440x900": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    1044,
+    59,
+    300,
+    54
+   ],
+   "aendern": [
+    1023,
+    472,
+    1093,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    1023,
+    472,
+    1093,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ },
+ "1920x1080": {
+  "cloche_t0": {
+   "ruf": true,
+   "rufBox": [
+    1524,
+    59,
+    300,
+    54
+   ],
+   "aendern": [
+    1263,
+    472,
+    1333,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "karte": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "cloche_t10": {
+   "ruf": false,
+   "rufBox": null,
+   "aendern": [
+    1263,
+    472,
+    1333,
+    518
+   ],
+   "centre": "Ändern"
+  },
+  "editeur": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "clic": []
+  },
+  "puces": [],
+  "quer_fil": 0
+ }
+}
