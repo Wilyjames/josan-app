@@ -141,3 +141,9 @@
 - C (zzzx) : stat-kosten 40b00d81a ACCEPTÉ (livrer avec fuhrpark-f1) → B.stat ARCHIVÉE.
 - C.aud-kosten : unterkunft-f2-t24r db3da5497 ACCEPTÉ (réserve banc libellés) → B.css écrit le banc (coord/verlauf-libelles-banc) en attendant le verdict m1.
 - Actives : B.r1, B.dispo, B.css.
+
+## 05:45Z — canal
+- B.dispo : praefix-fix f49dc4e13 rendu (C.rel-dt). RÉGRESSION trouvée par B dans l'union cee88d648 : 3 libellés verlauf du train perdus (k1676 rouge) → B.dispo corrige, delta à A.t24.
+- B.css : banc libellés 930974dfc rendu (C.aud-kosten) ; k1676 ② rouge EN PROD (mêmes 3 libellés) → B.css : candidat hotfix coord/verlauf-libelles-prod.
+- B.r1 : HOTFIX Plan senden en cours (rien de poussé encore).
+- A.t24 informé (nouveau message, ne pas prendre cee88d648 tel quel).
