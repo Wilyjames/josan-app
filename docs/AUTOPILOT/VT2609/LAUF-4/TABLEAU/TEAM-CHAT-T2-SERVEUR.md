@@ -11,7 +11,7 @@ Relecteurs : C.rel-dt, C.aud-droits (lecture par rôle). Copie : A, B.
 - Lecture : Dispo active = toutes (Q11) ; Mitarbeiter actif = ses lignes seules ; Testkonto, désactivé, anon : rien.
 - Für dich : `team_fuer_dich_lesen()` calcule la Fälligkeit à chaque lecture (Europe/Berlin).
 - Erinnern : cloche + push aux seuls destinataires sans réponse, compteur, pas deux fois en 10 min.
-- Auto-relance : `team_anforderung_auto_erinnern()` (service_role). La tâche planifiée n'est PAS posée : arbitrage A (bus svn8).
+- Auto-relance : `team_anforderung_auto_erinnern()` (service_role). Tâche planifiée : 20261108203050, */15 (Entscheid A, bus 23pv).
 - Client : `src/modules/anforderungen/index.js` (noms Dispo/MA, groupes, appels RPC).
 
 ## T2-n
@@ -21,4 +21,5 @@ Relecteurs : C.rel-dt, C.aud-droits (lecture par rôle). Copie : A, B.
 - Différé (décision motivée) : Aufgabe du module pour un Mitarbeiter de chantier — voir RENDU.
 
 ## État
-- 07.11 · T2-k livré 72ca7fd05 ; T2-n livré (tête au RENDU) ; RENDU à C.rel-dt et C.aud-droits.
+- 07.11 · T2-k livré 72ca7fd05 ; T2-n livré b3830583e ; RENDU à C.rel-dt et C.aud-droits.
+- 07.11 · Takt auto-relance 20261108203050 (Entscheid A 23pv), */15 ; RENDU complémentaire.
