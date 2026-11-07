@@ -719,3 +719,6 @@
 
 ## 17:56Z
 - B.dispo confirme : 3-css fini (push vers 18:25Z) ; team_gruppen sous le jeton u0l3, RENDU estimé à 22:30Z. Transmis à A.
+
+## 18:01Z
+- Bus calme : rien pour B. B.dispo : 3-css (push vers 18:25Z), puis team_gruppen (RENDU vers 22:30Z).
