@@ -844,3 +844,4 @@
 - 9gga (e5, K16, t26 et tout src/__tests__ sur d844b54b3) → B.ma3.
 - ESLint : eslint . = 200 problèmes sur la prod seule ; demandé à A et C (stpq).
 - 21:44Z B.ma3 : (a) wortlaut OK, (c) recalage qui durcit n302, (b) ANKER ⑬ laissé rouge → A le régénère. B.dispo RENDU d-1 211f890f5 → C.rel-dt ; passe à m-L1.
+- 21:48Z B.ma3 : e5 corrigé (maZiel tank), wortlaut et n302 faits ; K16 OUI (matrice vivante), t26 OUI en inversant l'assertion (NEU en prod), à déclarer à A.
