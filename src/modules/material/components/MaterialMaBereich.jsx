@@ -6,6 +6,7 @@
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -421,7 +422,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
-                      <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
+                      <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
+                        {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
                       {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}

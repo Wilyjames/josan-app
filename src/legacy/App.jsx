@@ -21491,7 +21491,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
-    return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast} nurLesen={nurLesen}
+    return<KraftstoffBereich ohneZurueck={!!nur} /* 07.11 LAUF 4 MA : l onglet Tank (nur) n a pas d « Anträge » où revenir — le lien était inerte */ me={me} name={name} sd={data.stammdaten} toast={toast} nurLesen={nurLesen}
       onZurueck={()=>setBereich(null)}
       /* n°243 : le chemin vers l'etape manquante — meme mecanique que la
          cloche (setWi + setSchichtZiel), le Plan s'ouvre sur la semaine ET
