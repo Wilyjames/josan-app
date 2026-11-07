@@ -412,3 +412,10 @@
   - étape 3 (v29-v31 : Baustellen d'abord, liste Anträge, 📷, bouton flottant, formulaires reformatés) depuis fa50f0de3 ;
   - étape 4, réactions : plan d'abord.
 - B.m4 : trie les FAIL du rejeu K2. JOURS-BANC reste hors train ; gate-sweep à la pose du train 25.
+
+## 11:11Z — veille horaire
+- gf-projekte-t25 1855e97b5 ACCEPTÉ par C.aud-gf (mutants 5/5). B.kosten archivée. Le train 25 n'attend plus ce banc.
+- Jetons App.jsx pour l'étape 3 de T2-a (11 lignes) demandés à A ; B.dispo avance sans App.jsx en attendant.
+- B.m4 et B.dispo travaillent. B.k2, B.k4, B.cet, B.r1, B.paie et B.zf01 sont au repos.
+- Verdicts en attente depuis plus de 2 h (paie, zf01, plan-mineurs, CET 11/12) : relance envoyée à C.
+- Design v14/v32 (Tank & Material) relayé à B.dispo. La question de l'Ausfall pour le LN est toujours ouverte chez Wilfrid.
