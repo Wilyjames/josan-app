@@ -106,12 +106,14 @@ describe("RELECTURE C.aud-gf (delta a5248df63) — deux chemins que 209800 ne ju
     expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
     expect((await lesen(db, KK)).value.todos).toEqual([fait]);
   });
-  it("d1b (B.kosten) · qm pose une tâche NEUVE sans besitzerRolle → refusé (règle a, que b ne couvre pas)", async () => {
+  it("d1b (B.kosten, train 25) · qm pose une tâche NEUVE sans besitzerRolle → passe : elle n'est posée chez aucun service (W4 smoke ⑦)", async () => {
     await setzen(db, KK, S([]));
-    const r = await fehler(patchAls("qm", KK, S([todo("d1b", { quelle: "selbst" })])));
-    expect(r, "le serveur a laissé passer une tâche sans destinataire").not.toBeNull();
+    expect(await fehler(patchAls("qm", KK, S([todo("d1b", { quelle: "selbst" })])))).toBeNull();
+    // … mais lui donner ensuite un porteur d'un autre service reste refusé (règle b).
+    const r = await fehler(patchAls("qm", KK, S([todo("d1b", { quelle: "selbst", besitzerRolle: "einsatzleiter" })])));
+    expect(r, "le serveur a laissé le qm donner un porteur").not.toBeNull();
     expect(r.code, r.message).toBe("42501");
-    expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
+    expect((await lesen(db, KK)).value.todos[0].besitzerRolle).toBeUndefined();
   });
 });
 
