@@ -780,3 +780,9 @@
 ## 20:07Z
 - PROD = 09734a96e (ln-grund-angleich déployé). Toutes les fenêtres prévenues.
 - k4-0 reçu (enyj) : Heute chez la fenêtre MA de A ; Für dich en composant (segment Team MA, export pour Heute) ; compte test avec Schichten demandé à A.
+
+## 20:28Z
+- qhmp, 3 rouges en prod (charte4b, ladewache ⑦, phasec-premium) : confié à B.dispo, priorité 1, coord/hotfix-3-rouges.
+- dz5o : MaFuerDich en composant sans App.jsx (B.k4) ; Schichten de démo dev à B.ma3 (coord/demo-schichten-dev).
+- B.ma3 : t-2 = pastilles à initiales ; t-1 = puces en lecture seule.
+- B.ma2 : RENDU t-1 statut 64177f48e (migration 220000) ; t-2 sondages en cours.
