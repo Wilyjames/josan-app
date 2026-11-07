@@ -685,3 +685,8 @@
 - T2-a f1a718254 ACCEPTÉ par C.rel-dt (= f27c804ad + 22041) → pose par A.
 - Réactions z 48 9c79f8ea2 → C.rel-dt.
 - A.t24 jliz (rollen-inventar-wache +2 entrées gf03) → B.m4 réactivée.
+
+## 16:59Z
+- PROD = f2a838958 : T2-a étape 3 déployé (e3 + v31 + Krank → Verwaltung ; C.rel-dt confirme après coup que c est le routage réel).
+- Réactions z 48 9c79f8ea2 : responsive ACCEPTÉ → pose par A.
+- jliz : C.aud-gf → extension légitime de GF-03 ; B.m4 inscrit les 2 entrées (tor, Wortlaut 287) dans rollen-inventar-bestand.json.
