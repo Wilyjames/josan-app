@@ -1165,3 +1165,26 @@ Tous deux interpolaient `${eingabe.id}`, et cet id vaut « <id du Bericht « …
 - `unterkunftZuordnungRepository.beenden` et `wiederOeffnen`.
 
 Ce sont de faux verts : à l'écran, le sélecteur ne trouvera jamais « <id … > ». La correction juste est dans le juge : une valeur « <…> » est une absence. Elle n'est pas dans ce fichier, et je la nomme à la coordination.
+
+## 07.11.2026 — `dispoteam` (neuf au train 24, `schreibmatrix-dispomsgs-t24`) : DEUX GABARITS, DIX MOTIFS
+
+Le juge, après ce pas, rend **5 348 jouables, 538 à blanc, 1 389 à reprendre**, 0 gabarit refusé.
+
+**Écrites :**
+- `dispoNachrichtenRepository.zustellen` : la porte part au montage de l'en-tête (`DispoTeamKopf.jsx:51-58`) ; recette qui ne fait qu'arriver, en attente de la porte D.
+- `dispoNachrichtenRepository.senden` : en-tête › collègue `dispoteam.kollege.<an[0]>` › `textarea.dt-ta` › `dispoteam.senden` (`DispoTeamPanel.jsx:60, :571-572`). **+3 jouables.**
+
+Au registre, `senden` était rangée en cause (v) : ce motif est périmé, l'appelant d'écran existe (`DispoTeamPanel.jsx:386`).
+
+**Motif (ii), la clef manque au geste, à K4** : `gelesen`, `reagieren`, `zuruecknehmen`, `aufgabeErledigt`, `aufgabeVermerken`, `antworten`, `erinnerungAbsagen`.
+- Chaque geste vise un message RÉEL (`dm-lauf4-01`, `dm-aufg-lauf4-01` …). Ce message n'est rendu que dans le fil OUVERT avec un collègue : `dispoteam.nachricht.<id>`, `DispoTeamPanel.jsx:203/210`, et les appelants `:353, :454, :465, :469-477`.
+- Ce fil s'ouvre par `dispoteam.kollege.<e-mail>` (`:60`). Aucun de ces gestes ne porte l'e-mail du collègue : ils n'ont que `id` et `ich`.
+- La table FAKTEN doit leur donner une clef `mit` (l'e-mail de l'autre). Le gabarit s'écrit alors sur le modèle de `senden`.
+
+**Motif (v), aucun appelant d'écran** :
+- `aufgabeAbgelehnt` : aucun appel dans `src/` hors du dépôt (grep du 07.11).
+- `uebernehmen` : elle part dans le fil de `setDispoMsgs` (`src/legacy/App.jsx:2208`), à chaque écriture du magasin, sans geste propre.
+
+**Motif (vi), à instruire à l'écran** : `dispoGruppeRepository.reagieren`.
+- Le fil du groupe s'ouvre sans e-mail (`GRUPPE_ID`), mais la réaction passe par la barre `dispoteam.reagieren` (`Moderne.jsx:50`) et le choix d'emoji (`:67`).
+- Je ne l'ai pas vue s'ouvrir, et je n'écris pas un sélecteur que je n'ai pas vu.
