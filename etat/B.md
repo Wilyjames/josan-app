@@ -786,3 +786,4 @@
 - dz5o : MaFuerDich en composant sans App.jsx (B.k4) ; Schichten de démo dev à B.ma3 (coord/demo-schichten-dev).
 - B.ma3 : t-2 = pastilles à initiales ; t-1 = puces en lecture seule.
 - B.ma2 : RENDU t-1 statut 64177f48e (migration 220000) ; t-2 sondages en cours.
+- 20:31Z B.ma3 : RENDU t-2 pastilles initiales 6fb6174a0d à C.rel-dt ; responsive navigateur 14 tailles à rejouer (demandé) ; puis démo Schichten, puis t-1.
