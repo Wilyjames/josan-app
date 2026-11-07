@@ -6,6 +6,37 @@
 - Références de code : `k3/deploy-t23` 598374f7a (train 23). Les fichiers cités sont identiques dans a1f95e4a4, sauf mention contraire.
 - Décisions prises sans Wilfrid (PROTOCOLE §0). Chacune porte sa raison.
 
+## T1 → T2 (ajout du 07.11, 20:45Z)
+
+- Mesure **T2** : `sorties/T2.json` (commit bbb37f1b3), lue à **20:32Z le 07.11** avec le même paquet v2 (blob f67ec3ece), 42 requêtes sans erreur.
+- Écart avec T1 : **22,2 h**, un vendredi soir et un samedi.
+- Le même commit contient `sorties/hk-T1.json`, le contrôle hygiène d'A, lu à 19:57Z.
+- Entre T1 et T2, la prod est passée de **586 à 657 migrations** (dernière : 20261108209950), avec les trains 25/26. Toute comparaison serveur traverse donc ces poses.
+
+| Point | T1 (06.11 22:19Z) | T2 (07.11 20:32Z) | Δ / rythme | Verdict |
+|---|---|---|---|---|
+| **H02, `temp_bytes`** | 137,11 Go | 148,80 Go | **+11,7 Go en 22,2 h ≈ 0,53 Go/h** (avant : 0,9 à 1,0 Go/h). hk-T1 K3 : +12,0 Go sur les 24 h après la pose | **S4 amélioré d'environ 45 %**, sans être réglé. hk-T1 K4 (18,63 blocs par appel, contre 18,6 avant) n'est **pas concluant** : compteur cumulé depuis le 22.10 et pg_stat_statements purgé en partie (54 → 38 requêtes). Volume du samedi, à confirmer un jour de semaine |
+| hk-T1 K1, déclencheurs sur `app_state` | 53 (46 avec WHEN) | **66 (63 avec WHEN)** | +13 | hors de mon lot (hygiène, A). Ils viennent des trains 25/26 et chacun coûte à chaque écriture du KV. A les vérifie déjà |
+| **H02, rollbacks** | 321 462 | **337 796** | **+16 334 en 22,2 h ≈ 17 600 par jour, soit 6,6 % des transactions** (commits : ≈ 250 000 par jour) | **S9 corrigé, majeur, cause inconnue.** Au T1, j'avais conclu à un passif sur la foi de 33 min de nuit sans rollback. C'est faux : le rythme de jour est le même que la moyenne depuis le 22.10 (6,5 %). Ce sont environ 17 600 transactions refusées par jour. Les collisions journalisées (1 le 07.11) n'en expliquent qu'une infime part. → lecture des journaux Postgres par A (DEMANDE, voir plus bas) |
+| H01, âge des xid | 176 541 276 | 176 563 992 | ≈ 24 500 par jour | S9 xid : reste clos |
+| H01, connexions / verrous | 20 / 0 | 31 / 0 | — | sain |
+| E02/E03, écritures en attente | passif 887 / 638 / 579 | passif inchangé **+ 1 abandon** (`state:dokumente`, `kollision`, 07.11 à 05:17:56Z, `offen` 0, 1 entrée retenue). Aucune fusion depuis | +1 | S8 : la 1re collision `state:dokumente` **tracée** côté client. Le même compte a écrit au même instant 146 lignes `kv_zeilen/dokumente` (dernière à 05:17:52Z) : la valeur est probablement passée par les lignes et le blob entier a collisionné. Mineur, à surveiller (méthode du volet 5 : sans fusion dans les 24 h, « inconnu ») |
+| E06/E08, collisions serveur | 14 le 06.11 ; 14 refus du frein | 1 le 07.11 ; 1 refus | — | apaisé |
+| C01/C02, cron | 0 échec | **0 échec** ; `push-abo-erinnerung` a tourné à 07:37Z (OK) ; nouveau `team-anforderung-auto-erinnern` (*/15) : 39 passages, 0 échec ; nouveau `bestaetigung-ep-erinnern` (06:41 UTC) pas encore passé (posé après 06:41) | — | sain ; `bestaetigung-ep-erinnern` à vérifier au T3 |
+| C04/C05, veille | `aktiv = false`, `erinnerungen` vide | idem | — | S1 inchangé (le geste d'A attend le banc de B et la relecture de C) |
+| **N04/N05, push** | 9 abonnements, 8 profils ; 89 actifs sans ; 60 destinataires sur 65 sans | **identique** ; 61 sur 67 | 0 abonnement nouveau | S3 : le premier rappel d'abonnement (07:37Z) n'a amené **aucun** abonnement en 13 h, un samedi. À relire après un jour ouvré. 07.11 : 45 cloches, dont 41 `ohne_abo` |
+| N03 | 0 | 0 | — | sain |
+| M01, parité (87 domaines kv4) | 1 337 = 1 337, 0 écart | **1 337 = 1 337, 0 écart** | 0 | sain |
+| **M02, miroirs en retard** | 7 tables | **+4** : `bestaetigung_kv_eintraege` (1 clé, 1 version), `bestaetigung_kv_rueckmeldungen` (1 / 1), `durchfuehrung_kv_eintraege` (1 / 3), `ln_kv_nachweise` (1 / 1) | — | `ln` et `durchfuehrung` sont mesurés par M01 à **0 écart** : retard de version sans écart de contenu, conforme à la règle. **`bestaetigungen` est relu depuis les tables et non mesuré** (§4 bis). Les deux miroirs des confirmations de Schicht sont en retard : c'est le symptôme concret du défaut de parité invérifiable. → B (aggravé) |
+| R02, comptes | Dispo/MA 1, comptes de test actifs 2, MA sans fiche 2 | **identique** | 0 | S5/S6 : **gestes d'A pas encore faits** |
+| H05–H07, KV | 410 clés, 88 Mo | 412 clés, 88 Mo ; **`state:dokumente` 4,47 → 5,10 Mo** (v6648 → v6781) ; `state:kaskade_journal` réécrite (v2009) | +0,63 Mo par jour sur une clé réécrite entière | mineur : la plus grosse clé vivante grossit de 14 % par jour. À chaque écriture du blob, 5 Mo repartent (le « Nachzug » du blob dokumente tourne chaque minute, 0 échec) |
+
+**Ce qui part après T2**
+- **B**, DEMANDE (aggravé) : `bestaetigungen`, relu depuis les tables, a deux miroirs en retard de version et reste non mesurable. Priorité à `kv_paritaet_lesen()` (B.trig, RENDU 479dd14ee) et à sa pose.
+- **A**, DEMANDE :
+  - (1) lecture prod des journaux Postgres, des **comptes seulement** (sqlstate × gravité sur 24 h), pour attribuer les ≈ 17 600 rollbacks par jour ;
+  - (2) rappel des gestes S5 et S6 (2 comptes de test actifs, 1 compte Dispo/MA), toujours en place au T2.
+
 ## T0 → T1 (ajout du 06.11, 22:30Z)
 
 - Mesure **T1** : `sorties/T1.json` (commit 8798342aa), lue à **22:19:21Z** (H02 : 22:20:03Z) avec le paquet v2. Les 42 requêtes ont répondu, sans aucune erreur.
@@ -28,7 +59,7 @@
 | N03, poussées après retrait | 59 (artefact) | **0** (mesure corrigée : `gesendet` seulement) | — | artefact confirmé, clos |
 | N04/N05, push | 60 destinataires sur 65 sans abonnement, 89 profils | identique | 0 | S3 inchangé ; `push-abo-erinnerung` tourne pour la 1re fois le 07.11 à 07:37Z |
 | H02, `temp_bytes` | 136,55 Go | 137,11 Go (+62 fichiers) | **+564 Mo en 33 min ≈ 1,0 Go/h** | S4 **non résolu** : le rythme est le même qu'avant la pose hygiène de 19:49Z (0,9 Go/h sur 09:10–21:47). Contrôle T1 de l'hygiène prévu par A le 07.11 vers 19:57Z |
-| H02, commits / rollbacks | 4 933 190 / 321 462 | 4 938 609 / 321 462 | +5 419 commits (≈ 237 k/jour), **0 rollback** | S9 : les 6,5 % de rollbacks sont un passif, pas un rythme actuel |
+| H02, commits / rollbacks | 4 933 190 / 321 462 | 4 938 609 / 321 462 | +5 419 commits (≈ 237 k/jour), **0 rollback** | ~~S9 : les 6,5 % de rollbacks sont un passif, pas un rythme actuel~~ **démenti par T2** (≈ 17 600 rollbacks par jour, 6,6 %) |
 | H01, âge des xid | 176 540 749 | 176 541 276 | +527 (≈ 23 k/jour) | **S9 clos** : au rythme actuel, le seuil de gel (200 M) est à plus de 2 ans |
 | H01, verrous / connexions | 0 / 17 | 0 / 20 | — | sain |
 | R02 v2, comptes | (mesure fausse) | `dispo_avec_rolle_mitarbeiter` 1, `comptes_test_actifs` 2, `ma_sans_fiche` 2, tout le reste à 0 | — | S5/S6 confirmés (déjà chez A) ; 0 autre incohérence |
