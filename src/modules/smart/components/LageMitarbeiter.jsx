@@ -40,6 +40,13 @@ import { startDatum, startNaechste, startStand, startKw } from "../../../lib/sma
 import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
 import StartIcon from "./StartIcon.jsx";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
+// 07.11.2026 · LAUF 4 · fenêtre MA (maquette v22) : héros du jour + check-in, liste groupée, semaine Mo–So,
+// « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
+import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
+import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
+import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
+import { heuteSchichten, heuteHauptSchicht, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
+import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 
 const MAX_PUNKTE = 3;
 
@@ -103,7 +110,7 @@ const zeige = (sel) => () => {
   try { const el = typeof document !== "undefined" ? document.querySelector(sel) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* nichts */ }
 };
 
-function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift = null, lnFehlt = null }) {
+function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift = null, lnFehlt = null, q = null }) {
   const zeit = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
   const vn = vorname(name);
   const n = lage ? startNaechste(lage, zeit) : null;
@@ -143,6 +150,15 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
       sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${d0.gueltigBis}` : null].filter(Boolean).join(" · "),
       tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
   }
+  // 07.11 · LAUF 4 MA : les groupes de la maquette (0 Dringend, 1 Heute & morgen, 2 Später).
+  const GRUPPE = { unterschreiben: [0, "in der App"], ln: [0, "überfällig"], bestaetigen: [1, "diese Woche"], weitere: [1, "diese Woche"], nachweise: [2, "Frist"] };
+  for (const z of tun) { const gr = GRUPPE[z.id] || [1, null]; z.g = gr[0]; if (!z.due && gr[1]) z.due = gr[1]; z.ic = z.ic === "liste" ? "liste" : z.ic; }
+  const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
+  const s0 = heuteHauptSchicht(heute, zeit);
+  const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
+  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
+  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
+    ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">
       <span className={"sx-live" + (n.heute ? "" : " sx-live-ruhig")} aria-hidden="true" />
@@ -177,40 +193,23 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
       </header>
       {planGelesen ? (
         <div className="sx-raster sx-raster-ma">
-          {typeof onPlan === "function"
+          {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
+              onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} />
+          : typeof onPlan === "function"
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
             : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
-          <section className="sx-karte sx-erledigen" data-anker="start.ma.heute" aria-labelledby="sx-ma-tun">
-            <div className="sx-karte-kopf">
-              <h3 className="sx-h" id="sx-ma-tun"><StartIcon name="blitz" />{tt("Jetzt zu tun")}</h3>
-              {tun.length ? <span className="sx-zaehler">{tun.length}</span> : null}
-            </div>
-            {tun.length ? (
-              <ul className="sx-tun">
-                {tun.map((z) => {
-                  const inhalt = (<>
-                    <span className={"sx-tun-ic sx-ton-" + z.ton}><StartIcon name={z.ic} /></span>
-                    <span className="sx-tun-text">
-                      <b className="sx-tun-verb">{tt(z.verb)}</b>
-                      {z.sub ? <span className="sx-tun-sub"><span>{z.sub}</span></span> : null}
-                    </span>
-                    {z.zahl ? <b className="sx-tun-n">{z.zahl}</b> : null}
-                    {z.tuer ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}
-                  </>);
-                  return (
-                    <li key={z.id} className="sx-tun-li" data-anker="start.ma.tun" data-id={z.id}>
-                      {z.tuer ? <button type="button" className="sx-tun-zeile" onClick={z.tuer}>{inhalt}</button>
-                        : <div className="sx-tun-zeile">{inhalt}</div>}
-                    </li>);
-                })}
-              </ul>
-            ) : <p className="sx-leer sx-leer-gut" data-anker="start.ma.alles"><StartIcon name="kreishaken" />{tt(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
-              ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da."
-              : "Deine Schichten sind bestätigt.")}</p>}
-          </section>
+          {q ? <HeuteAufgabenQuellen basis={tun} titel={tunTitel} leerText={tunLeer} me={q.me} name={name} verf={q.verf} psaq={q.psaq} anwesen={q.anwesen}
+              heute={heute} mappe={q.mappe} istSakra={q.istSakra} jetzt={zeit} onTab={q.onTab} onSchicht={q.onSchicht} onProfil={q.onProfil} onAushaenge={q.onAushaenge} />
+            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
-      {woche ? (
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
+      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
+          onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
+      {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]
+        ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} /> : null}
+      {q ? <NeuInTeam nachrichten={neuInTeam(q.msgs, q.me && q.me.id)} ungelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
+      {!q && woche ? (
         <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
           <div className="sx-karte-kopf">
             <h3 className="sx-h" id="sx-ma-woche"><StartIcon name="kalender" />{tt("Deine nächsten 7 Tage")}</h3>
@@ -238,9 +237,9 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
 }
 
 export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null,
-  zurUnterschrift = null, lnFehlt = null }) {
+  zurUnterschrift = null, lnFehlt = null, heuteQuellen = null }) {
   const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} onDimension={onDimension}
-    zurUnterschrift={zurUnterschrift} lnFehlt={lnFehlt} />;
+    zurUnterschrift={zurUnterschrift} lnFehlt={lnFehlt} q={heuteQuellen} />;
   if (!lage) {
     return (<>{gruss}<PushEinladung />
       <section className="lma card" data-anker="lage-ma">
