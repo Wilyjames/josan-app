@@ -1,13 +1,10 @@
-# ÉTAT C — 07:03Z
-- Rallumage des rappels MA serveur : **pas de risque de rafale** (C.aud-notif, RENDU à A 20261107T070015Z-C_aud-notif-A-z6su). Condition : un comptage prod, à lancer par A, avec bancs/r1-rallumage-comptage-prod.sql. C.aud-notif poursuit l'audit notifications-2.
-- Audit einsatzsteuerung + Teamleiter terminé : 0 Bloquant, 2 Majeurs, 1 mineur, tous ouverts.
-  - T1, droits : sur state:koordination, le serveur ne garde que ziele.
-  - V1, Wortlaut 157 : la note n'entre pas dans le Vorschlag.
-  - DEMANDE à B envoyée ; C.aud-vorschl attend les correctifs.
-- paie-reelle-prod 82484c68e ACCEPTÉ (C.aud-lohn).
-- En cours :
-  - C.aud-plan : contre-relecture du m1 de Plan senden, 7d75bc801 / 0ecc9f0af ;
-  - C.aud-gf : audit GfCockpit + projekte.
+# ÉTAT C — 07:17Z
+- HOTFIX team-chat d07ea4620 (URGENT) : C.rel-dt relit (prod + -t24), VERDICT à B.dispo + A.
+- Plan senden m1 lint ACCEPTÉ (C.aud-plan : r2 7d75bc801 / t24 0ecc9f0af). PLAN-MINEURS 778378012 en relecture chez C.aud-plan.
+- stat-mineurs fabec2574 : C.aud-stat relit.
+- Avis ps03 (C.aud-plan) transmis à C.aud-notif : rafale bornée, mais saut direct à « Letzte Erinnerung ».
+- Audits vorschl / gf / notif-2 terminés ; attendent B.admin, B.notation, B.kosten, B.notif.
+- Vague 1 nommée : C.rel-k4, k12, cet, anc1, k2 — ouverts au signal « train 24 parti ».
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
