@@ -136,6 +136,8 @@ export const BAUSTELLEN_CHAT_CSS = `
 .cst-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .cst-chip:focus-visible,.cst-emoji:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:360px){.cst-karte{padding:var(--sp-2) var(--sp-3)}.cst-emoji{min-width:36px;min-height:36px}}
+/* m-ST2 (C.rel-dt, t-1) : au téléphone, le FAB ✎ du chat (56 px, fixe à droite) ne mord plus sur « Abbrechen » / « Speichern » : la rangée lui laisse sa colonne. */
+@media (max-width:620px){.cst-knoepfe{padding-right:64px}}
 /* — 07.11.2026 · B.ma2 t-2 · Umfragen (ChatUmfrage.jsx) : la carte dans la bulle (une ligne par réponse, barre de part
    derrière le texte), le formulaire sous le fil. Jetons seulement, clair ET sombre ; cibles ≥ 40 px ; rien de flottant. — */
 .umf-karte{display:flex;flex-direction:column;gap:6px;min-width:min(240px,100%);max-width:100%}

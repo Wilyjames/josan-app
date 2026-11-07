@@ -7,8 +7,9 @@
 // ============================================================
 import { reaktionSchluessel } from "./reaktionen.js";
 
-/** La liste fixe — la même que le CHECK du serveur. */
-export const STATUS_EMOJIS = Object.freeze(["🟢", "🚗", "🚧", "☕", "🤒", "🌴", "🔕", "⏰", "👍", "📞"]);
+/** La liste fixe — la même que le CHECK du serveur (20261108220150). */
+// 🤒 retiré (t-1b, 20261108220150) : pas de donnée de santé affichée par le statut (Art. 9 DSGVO, remarque C.aud-droits).
+export const STATUS_EMOJIS = Object.freeze(["🟢", "🚗", "🚧", "☕", "🌴", "🔕", "⏰", "👍", "📞"]);
 export const STATUS_MAX = 60;
 export const STATUS_TAKT_MS = 60000;
 /** Des propositions prêtes (un toucher), toutes dans les bornes. */
@@ -17,7 +18,6 @@ export const STATUS_VORSCHLAEGE = Object.freeze([
   { emoji: "🚗", text: "Unterwegs" },
   { emoji: "☕", text: "Pause" },
   { emoji: "🔕", text: "Bitte nur schreiben" },
-  { emoji: "🤒", text: "Krank" },
   { emoji: "🌴", text: "Urlaub" },
 ]);
 

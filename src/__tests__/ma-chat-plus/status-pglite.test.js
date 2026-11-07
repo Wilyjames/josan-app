@@ -7,7 +7,7 @@
 //  ④ un MA hors du fil ne lit rien (MUTANT STATUS_MUTANT=1 : sans la porte du fil, ④ tombe)
 //  ⑤ fil absent : refusé ; clé hors chat : refusée
 //  ⑥ Dispo, compte désactivé, Testkonto : refusés (côté MA seulement)
-//  ⑦ emoji hors liste, texte trop long ou à caractère de contrôle, échéance hors borne : refusés
+//  ⑦ emoji hors liste (🤒 compris, t-1b), texte trop long ou à caractère de contrôle, échéance hors borne : refusés
 //  ⑧ tout vide = statut retiré ; un statut échu ne se lit plus
 //  ⑨ la table dit sa classe
 //  Tout INVENTÉ (monde team-t2k).
@@ -89,7 +89,8 @@ describe("ma_chat_status · le statut se lit dans le fil, par ses membres", () =
   });
 
   it("⑦ emoji hors liste, texte trop long ou de contrôle, échéance hors borne : refusés", async () => {
-    for (const e of ["🔥", "ok", "👍👍", "<b>"]) expect(await setzen("anna", e, null), e).toBe("22023");
+    for (const e of ["🔥", "ok", "👍👍", "<b>", "🤒"]) expect(await setzen("anna", e, null), e).toBe("22023");   // 🤒 : t-1b, pas de donnée de santé
+    await db.query("insert into public.ma_chat_status (profil, emoji) values ($1, '🤒') on conflict do nothing", [KONTEN.cem.sub]).then(() => { throw new Error("CHECK manquant"); }, (e) => expect(e.code).toBe("23514"));
     expect(await setzen("anna", null, "x".repeat(61))).toBe("22023");
     expect(await setzen("anna", null, "a\u0007b")).toBe("22023");
     expect(await setzen("anna", "👍", null, new Date(Date.now() - 60000).toISOString())).toBe("22023");
@@ -112,5 +113,9 @@ describe("ma_chat_status · le statut se lit dans le fil, par ses membres", () =
   it("⑨ la table dit sa classe ; RLS active", async () => {
     expect(await eins(db, "select klasse, ordnung from public.tabellen_klassen where tabelle = 'ma_chat_status'")).toEqual({ klasse: "betrieb", ordnung: 1 });
     expect((await eins(db, "select relrowsecurity r from pg_class where oid = 'public.ma_chat_status'::regclass")).r).toBe(true);
+    // t-1b : UNE seule contrainte sur l'emoji (l'ancienne, qui portait 🤒, est bien remplacée)
+    const c = (await db.query("select pg_get_constraintdef(oid) d from pg_constraint where conrelid = 'public.ma_chat_status'::regclass and contype = 'c'")).rows.filter((x) => x.d.includes("emoji"));
+    expect(c).toHaveLength(1);
+    expect(c[0].d).not.toContain("🤒");
   });
 });

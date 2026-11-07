@@ -15,17 +15,21 @@ import { STATUS_EMOJIS, STATUS_MAX, STATUS_VORSCHLAEGE, statusNormal, heuteBis, 
 import MeinStatus, { StatusPuce } from "../components/ChatStatus.jsx";
 
 const tt = (s) => s;
-const SQL = readFileSync(new URL("../../../../supabase/migrations/20261108220000_ma_chat_status.sql", import.meta.url), "utf8");
+const SQL0 = readFileSync(new URL("../../../../supabase/migrations/20261108220000_ma_chat_status.sql", import.meta.url), "utf8");
+const SQL = readFileSync(new URL("../../../../supabase/migrations/20261108220150_ma_chat_status_ohne_gesundheit.sql", import.meta.url), "utf8");
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const liste = "(" + STATUS_EMOJIS.map((e) => `'${e}'`).join(", ") + ")";
 
 describe("statut MA · écran", () => {
   it("① la liste et la borne sont celles du serveur", () => {
-    expect(STATUS_EMOJIS).toHaveLength(10);
+    expect(STATUS_EMOJIS).toHaveLength(9);
+    expect(STATUS_EMOJIS).not.toContain("🤒");   // t-1b : pas d'emoji de santé
+    expect(STATUS_VORSCHLAEGE.map((v) => v.text)).not.toContain("Krank");
     expect(SQL).toContain("emoji in " + liste);
     expect(SQL).toContain("e not in " + liste);
     expect(STATUS_MAX).toBe(60);
-    expect(SQL).toContain("char_length(text) between 1 and 60");
+    expect(SQL0).toContain("char_length(text) between 1 and 60");
+    expect(SQL).toContain("char_length(t) > 60");
     for (const v of STATUS_VORSCHLAEGE) { expect(STATUS_EMOJIS).toContain(v.emoji); expect(v.text.length).toBeLessThanOrEqual(60); }
     expect(statusSchluessel("s_w45_b0_t1")).toMatch(/^(demo:)?chat:konv:s_w45_b0_t1$/);
   });

@@ -7,8 +7,10 @@ Plage de migrations (A) : 20261108220000-221999. Team DISPO : en pause, non touc
 |---|---|---|---|---|
 | t-1 | statut personnel dans le chat (emoji fixe et/ou 60 signes, « nur heute ») | 20261108220000_ma_chat_status | src/__tests__/ma-chat-plus/status-pglite.test.js (STATUS_MUTANT=1 → ④ rouge) | RENDU |
 | t-2 | Umfragen dans les fils (groupe de Baustelle, privé, Abteilung) | 20261108220100_ma_chat_umfragen | src/__tests__/ma-chat-plus/umfragen-pglite.test.js (UMFRAGE_MUTANT=anlegen/abstimmen/lesen → ④ rouge) | RENDU |
+| t-1b | statut sans emoji de santé (🤒 retiré, remarque 1 C.aud-droits) ; m-ST1, m-ST2 (C.rel-dt) | 20261108220150_ma_chat_status_ohne_gesundheit | status-pglite ⑦ et ⑨ | RENDU (avec t-2) |
 | t-3 | messages vocaux | — | — | à faire |
 
 ## Lignes d'état
 - 07.11 t-1 : migration + RPC (setzen / meiner / lesen, porte du fil), écran « Mein Status » en tête du chat MA, puce à côté du nom ; banc 9/9, mutant rouge ; responsive 14 tailles 0 rouge (scripts/css-mobil/ma-chat-plus-responsive-t1.json).
 - 07.11 t-2 : migration + RPC (anlegen / abstimmen / schliessen / lesen, porte du fil, 20 par 24 h), carte dans la bulle, formulaire « Neue Umfrage » (📎 › 📊 Umfrage), message `umfrageId` ; banc 9/9, trois mutants rouges ; responsive 14 tailles 0 rouge (…-t2.json).
+- 07.11 t-1 ACCEPTÉ (C.rel-dt cxhl, C.aud-droits 8nvr). t-1b : 🤒 et « Krank » retirés (CHECK + setzen) ; m-ST1 puce qui passe à la ligne ; m-ST2 rangée des boutons hors de la colonne du FAB.
