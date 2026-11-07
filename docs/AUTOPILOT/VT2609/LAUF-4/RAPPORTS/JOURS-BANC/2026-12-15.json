@@ -26,9 +26,9 @@
     "PASS": 44
   },
   "dauer": {
-    "aufbau_ms": 610,
-    "gesten_ms": 81918,
-    "gesamt_ms": 82527
+    "aufbau_ms": 505,
+    "gesten_ms": 64288,
+    "gesamt_ms": 64793
   },
   "klassen": {
     "MONDE": 35,
@@ -41,7 +41,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Mehmet Yıldız » ; 1 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 · Mehmet Yıldız · ab 04.01.2027 · B08 » (états vus : aktiv)"
+      "zitat": "10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Mehmet Yıldız » ; 2 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 · Mehmet Yıldız · ab 04.01.2027 · B08 » (états vus : beendet, aktiv)"
     },
     {
       "id": "2026-12-15|mitarbeiter|fg-lesen|B08-M06#woche3",
@@ -83,7 +83,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "51 ligne(s) au écran des Anträge, aucune ne porte « 0 geplante Schicht(en) betroffen » (états vus : genehmigt, beantragt, abgelehnt) ; 51 ligne(s) au écran des Anträge, aucune ne porte « Krank 14.12 – 15.12, genehmigt » (états vus : genehmigt, beantragt, abgelehnt)"
+      "zitat": "52 ligne(s) au écran des Anträge, aucune ne porte « 0 geplante Schicht(en) betroffen » (états vus : genehmigt, beantragt, abgelehnt) ; 52 ligne(s) au écran des Anträge, aucune ne porte « Krank 14.12 – 15.12, genehmigt » (états vus : genehmigt, beantragt, abgelehnt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3",
@@ -160,7 +160,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "497 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 497 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "477 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 477 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -181,7 +181,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 9 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3",
@@ -237,7 +237,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 9 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 9 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3",
@@ -286,7 +286,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 7 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 451 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, antrag_eingereicht, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 9 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 481 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, antrag_eingereicht, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert)"
     },
     {
       "id": "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung",
@@ -307,7 +307,7 @@
       "tor": "lohnKlaerungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich » (états vus : kraftstoff, vorschuss-genehmigt)) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich » (états vus : kraftstoff, vorschuss-genehmigt)) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
@@ -412,7 +412,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|qm|nk-register|B03#woche3",
@@ -475,14 +475,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
@@ -496,7 +496,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « Refus » (états vus : aktiv)) ; fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « unverändert » (états vus : aktiv))"
+      "zitat": "relecture en échec : fzzuord (10 ligne(s) au registre des affectations, aucune ne porte « Refus » (états vus : aktiv, beendet)) ; fzzuord (10 ligne(s) au registre des affectations, aucune ne porte « unverändert » (états vus : aktiv, beendet))"
     },
     {
       "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",

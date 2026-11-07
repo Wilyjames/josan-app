@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T07:58:04.095Z",
+ "erzeugtAm": "2026-11-07T08:17:03.826Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3051,
+  "ancresDansLeCode": 3052,
   "vues": 77,
   "ancresIntrouvables": 224,
   "avecCandidate": 56,
@@ -1652,6 +1652,11 @@
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 90
+   },
+   {
+    "anker": "glocke.push-erreichbarkeit",
+    "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
+    "zeile": 21
    },
    {
     "anker": "import-vorschau",
@@ -3651,22 +3656,22 @@
    {
     "anker": "schale-glocke",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 235
+    "zeile": 262
    },
    {
     "anker": "schale-glocke-knopf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 246
+    "zeile": 273
    },
    {
     "anker": "schale-glocke-panel",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 287
+    "zeile": 314
    },
    {
     "anker": "schale-glocke-ruf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 257
+    "zeile": 284
    },
    {
     "anker": "schale-schirm-titel",
@@ -4654,6 +4659,11 @@
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 90
+   },
+   {
+    "anker": "glocke.push-erreichbarkeit",
+    "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
+    "zeile": 21
    },
    {
     "anker": "import-vorschau",
@@ -5858,22 +5868,22 @@
    {
     "anker": "schale-glocke",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 235
+    "zeile": 262
    },
    {
     "anker": "schale-glocke-knopf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 246
+    "zeile": 273
    },
    {
     "anker": "schale-glocke-panel",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 287
+    "zeile": 314
    },
    {
     "anker": "schale-glocke-ruf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 257
+    "zeile": 284
    },
    {
     "anker": "schale-schirm-titel",
