@@ -43,11 +43,15 @@ const sonden = async (db) => (await db.query(
 const gardeFn = async (db) => (await db.query(
   "select t.tgname, md5(pg_get_functiondef(t.tgfoid)) f from pg_trigger t where t.tgrelid = 'public.app_state'::regclass and t.tgname like 'trg_17_lohndroits%' order by 1")).rows;
 
-// L'ordre de la PROD : tout dans l'ordre numérique, sauf les DEUX gardes 152700 et 152900,
-// posées APRÈS 192700 (manifest-abweichungen.json, train 25). Seules elles arrivent en retard :
-// les autres gardes d'entre-deux (192500 trg_15w…) sont bien sondées en prod.
+// L'ordre de la PROD : les SEULES migrations que la prod a reçues (son registre, tel que
+// supabase/baseline/manifest-produktion.json le porte), dans l'ordre numérique, sauf les DEUX
+// gardes 152700 et 152900, posées APRÈS 192700 (train 25). Train 26 (A.t24, km66) : les
+// migrations du dépôt PAS ENCORE posées (les `ausstehend` de manifest-abweichungen.json, dont
+// 209800 gf03 qui réaligne lui-même la sonde) ne sont pas la prod et n'y entrent pas.
+const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion.json", "utf8")).migrationen);
 async function reiheProd({ mitNeu }) {
-  const alle = (await migrationsReihenfolge(DIR)).filter((f) => f !== NEU && !GARDES.includes(f));
+  const alle = (await migrationsReihenfolge(DIR))
+    .filter((f) => PROD_VERSIONEN.has(f.split("_")[0]) && f !== NEU && !GARDES.includes(f));
   const i = alle.indexOf(SONDE_ALT);
   const prod = [...alle.slice(0, i + 1), ...GARDES, ...alle.slice(i + 1)];
   return mitNeu ? [...prod, NEU] : prod;
@@ -57,6 +61,9 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
   let prodOhne, prodMit, numerisch;
   beforeAll(async () => {
     expect(NEU, "la migration du train 26 existe").toBeTruthy();
+    // Le modèle « prod » porte bien ce que la prod a : les gardes et la sonde du train 25, pas 209950.
+    for (const f of [SONDE_ALT, ...GARDES]) expect(PROD_VERSIONEN.has(f.split("_")[0]), f).toBe(true);
+    expect(PROD_VERSIONEN.has(NEU.split("_")[0])).toBe(false);
     prodOhne = await aufbauen(await reiheProd({ mitNeu: false }));
     prodMit = await aufbauen(await reiheProd({ mitNeu: true }));
     numerisch = await aufbauen(await migrationsReihenfolge(DIR));
