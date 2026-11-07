@@ -1,0 +1,46 @@
+# AUDIT — Vorschläge de l'Einsatzsteuerung + TeamleiterBereich (LAUF 4, auditeur adverse C.aud-vorschl)
+
+Cible : prod = `origin/coord/hotfix-accueil` @ 9af5ce11f (contient 220b6a87b). Recontrôle sur le train 24
+`origin/k3/deploy-t24d` @ 8b38f205d : **les trois constats y restent ROUGES** (rien de corrigé).
+Données inventées, PGlite seulement. Aucune correction (B corrige).
+Exclu (déjà constaté) : Aufgabe réattribuée sans cloche = audit-notifications **A7**.
+
+## Tableau
+
+| # | Gravité | Où | Constat | Banc |
+|---|---|---|---|---|
+| T1 | **MAJEUR (droits)** | `supabase/migrations/20261031160200_c15_e18_schreibmatrix_luecken.sql:138-144` (seule garde serveur de `state:koordination` : la part `ziele`) ; `src/modules/koordination/repository.js:241-290` (todoSpeichern), `:413` (todoStatus), `:572-582` (todoOrganisation : la garde ne joue que si l'appelant NOMME `rolle`) | Les règles de l'Aufgabe (validation finale « geprueft » réservée au donneur ou à `sonder.koordination_ueber` ; organisation par la seule Abteilung porteuse ; suppression motivée) ne vivent que dans le client. Les 15 profils ont `schreiben.koordination` en prod : n'importe lequel (ex. Kraftstoff) réécrit le blob — valide une tâche que le Teamleiter a donnée à la Verwaltung, ou efface TOUTES les tâches des autres profils. La surveillance du Teamleiter/GF (Wortlaut §82, §147-149 « überwachen jusqu'à ce que tout soit fait ») repose donc sur un état que tout profil peut falsifier. | `bancs/t1-koord-pruefung-serverseitig-pglite.test.js` (2 rouges) |
+| V1 | **MAJEUR (Wortlaut 157)** | `src/lib/assistent/assistCtx.js:65-76 et :96-150` (assistentCtx ne transmet aucune `zuverlaessigkeit`) ; `src/lib/planungsAssistent.js:380-383` (`notenPunkte = 0` sans elle) ; `src/legacy/App.jsx:7872` | « le vorschlag … des personnes qui ont une bonne note dans la fonction » : la note ne pèse JAMAIS dans le classement. Aucun appelant en prod (Wochenplan, écran Assistent, wochenVorschlag, wochenLots, faktenraum) ne fournit `ctx.zuverlaessigkeit` — même quand `bascheVergleich` (App.jsx:10642-10666 (bascheVergleich l.10650)) mesure une couverture suffisante (`dimensionAktiv`). Deux candidats identiques sauf la note (100 vs 40) ont le même score. De plus la note est par Mitarbeiter, jamais « dans la fonction ». | `bancs/v1-v2-vorschlag-note-naehe.test.js` (V1 : 2 rouges + 1 témoin vert : le moteur sait faire peser la note quand on la lui donne) |
+| V2 | Mineur | `src/modules/einsatzsteuerung/logic.js:1484` et `:1496` (scoreBeitraege : `naehe()` par code postal) vs `src/lib/planungsAssistent.js:394` + `:725-732` (kandidatScore : `naeheStufe`, matrice mesurée d'abord) | La Begründung du candidat (planungsErklaerung → scoreBeitraege) ne lit pas la même proximité que le score : matrice 8 km (« nah », +40 dans le score) mais PLZ de régions différentes → l'écran explique « fern −8 ». `erklaerungSumme ≠ kandidatScore` (écart 48 pts), alors que le contrat (planungsErklaerung.js « elle DOIT retomber sur kandidatScore ») et n°321 l'exigent. | `bancs/v1-v2-vorschlag-note-naehe.test.js` (V2 : 1 rouge) |
+
+**Bilan : B 0 / M 2 / m 1.** Tous OUVERTS (prod et train 24).
+
+## Recettes
+
+Placer les bancs : `bancs/v1-v2-*.test.js` → `src/lib/__tests__/` ; `bancs/t1-*.test.js` + `bancs/_welt.js` → `src/__tests__/aud-vorschl/`
+(le décor `_welt.js` est celui de coord/audit-droits : toutes les migrations, droits de PRODUCTION `supabase/baseline/rollenrechte-produktion.json`).
+`npx vitest run src/lib/__tests__/v1-v2-vorschlag-note-naehe.test.js src/__tests__/aud-vorschl/` — attendu aujourd'hui : 5 rouges, 1 vert (témoin).
+
+- **T1** : `state:koordination` posé avec une tâche `{besitzerRolle:"verwaltung", zugewiesenVon:"teamleiter", status:"erledigt"}` ;
+  session `kraftstoff` → `update app_state set value = …status:"geprueft"…` passe (aucune 42501) ; puis `todos: []` passe aussi.
+  Correctif attendu (à B) : garde serveur sur la part `todos` (et `berichte`) comme pour `ziele` — au minimum : passage à
+  `geprueft`/`verworfen` réservé au `zugewiesenVon`/`gesetztVon` ou à `sonder.koordination_ueber` ; suppression d'une tâche
+  d'autrui refusée hors donneur/porteur/sur-droit. (Le mécanisme `kv_droits_schreibregeln` du train 24 ne couvre pas cette clé.)
+- **V1** : `assistentCtx({...noten:{m1:5,m2:0}...})` → `ctx.zuverlaessigkeit === undefined` ; `kandidatScore` A = B = 0.
+  Correctif attendu : construire la dimension (`zuverlaessigkeitsDimension` sur `notation.bewertungEreignisse` des candidats
+  du jour, filtrés par fonction quand l'événement la porte) dans `assistentCtx`/`assistentCtxFuer` et App.jsx:7872, ce qui
+  allume aussi la Begründung (scoreBeitraege lit le même champ).
+- **V2** : faire lire à `scoreBeitraege` la même `naeheStufe(ctx, …)` que `kandidatScore` (l'exporter ou la déplacer).
+
+## Lu sans constat
+
+- Porte `darfEingeplantWerden` (logic.js:434-549) : absence (Urlaub/Krank), Schulung, « nein », documents par `maPlanbar`
+  (verwaltung/logic.js:271 — Ablaufdatum `tageBis >= 0`, Prüfung « geprueft », règle `auch_fehlend`) — cohérente ; `tuerLage`
+  l'applique à chaque candidat ; ventilation des verrous affichée (App.jsx ~10680).
+- `qualifikationFuer` / `SCHEIN_GEWICHT` (titre expiré −500, manquant −400, nachgereiht et nommé).
+- Heures déjà faites : `monatsMinutenVon` (assistCtx.js:16-29) ne compte que `wirk.zaehlt` (confirmé) — conforme à §157 (2).
+- Stellungnahme : signal non bloquant suit l'homme (App.jsx:7083, 9915-9935, hinweiseFuerPersonen) — conforme au n°117.
+- koordination/logic.js : `massgeblicheFrist`, `istUeberfaellig`, `ueberwachung`, `todosNachRolle` — corrects ;
+  todoOrganisation notifie le donneur (`organisationVorgeschlagenNotif(zugewiesenVon)`) — conforme §147.
+- Teamleiter a `plan.write` en prod (baseline) mais pas la section « plan » dans `roles.js:269` : pas tranché comme faute
+  (Wortlaut §104 « teamleiter pas einsatzleiter » ; droit accordable par l'Admin) — noté, sans constat.
