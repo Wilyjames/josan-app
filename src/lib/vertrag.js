@@ -38,6 +38,15 @@ export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || nul
 export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
 export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
 export const krankBezahlt = (ma) => istVollzeit(ma);
+// 07.11.2026 · MINEURS PAIE (AUDIT-lohn FIN) — EFZG §3 Abs. 3 : « Der Anspruch … entsteht nach vierwöchiger
+// ununterbrochener Dauer des Arbeitsverhältnisses ». Le Büro l'appliquait seul (L-B2) ; n°179 veut la même règle
+// des deux côtés. Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours). Sans Eintritt ou sans date : pas de Wartezeit.
+const _isoJour = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
+export function krankInWartezeit(ma, iso) {
+  const t = _isoJour(iso), ein = _isoJour(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
+}
 // r33 · 27.10.2026 — LA COLONNE « Urlaub/J. » DES STAMMDATEN N'AVAIT AUCUN
 // EFFET. Elle écrit `ma.urlaubTage` (le droit annuel saisi pour CETTE
 // personne), et plus aucun écran ne le lisait depuis l'audit du 06.08 : la
@@ -50,10 +59,30 @@ const eigenerAnspruch = (ma) => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
-export const urlaubsAnspruchStandard = (ma) =>
-  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+// 07.11.2026 · MINEURS PAIE m1 (AUDIT-lohn) — § 5 BUrlG : le droit du CONTRAT se proratise l'année d'entrée quand
+// les 6 mois d'attente (§ 4) n'y sont pas remplis, et l'année de sortie si la sortie tombe au 1er semestre ou avant
+// les 6 mois : 1/12 par mois ENTIER d'emploi (compté de la date d'entrée), une fraction ≥ ½ jour → 1 jour (Abs. 2).
+// `jahr` : l'année du Konto (défaut : l'année en cours). Une saisie « Urlaub/J. » reste la décision humaine (n°64).
+const _jourIso = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
+const _plusMois = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); const x = new Date(Date.UTC(y, m - 1 + n, 1)); const fin = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(d, fin)); return x.toISOString().slice(0, 10); };
+const _veille = (iso) => { const x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); };
+const _moisEntiers = (von, bis) => { let n = 0; while (n < 13 && _veille(_plusMois(von, n + 1)) <= bis) n++; return n; };
+export function urlaubAnteilig(voll, ma, jahr) {
+  if (voll == null) return null;
+  const j = String(jahr || new Date().getFullYear()), ein = _jourIso(ma && ma.eintritt), aus = _jourIso(ma && ma.austritt);
+  if ((ein && ein > `${j}-12-31`) || (aus && aus < `${j}-01-01`)) return 0;
+  const wartezeitBis = ein ? _veille(_plusMois(ein, 6)) : "";   // les 6 mois du § 4 sont remplis ce jour-là
+  const eintrittsjahr = ein && ein.slice(0, 4) === j, austrittsjahr = aus && aus.slice(0, 4) === j;
+  const teil = (eintrittsjahr && wartezeitBis > `${j}-12-31`) || (austrittsjahr && (aus <= `${j}-06-30` || (wartezeitBis && aus < wartezeitBis)));
+  if (!teil) return voll;
+  const von = eintrittsjahr ? ein : `${j}-01-01`, bis = austrittsjahr ? aus : `${j}-12-31`;
+  const roh = (voll * _moisEntiers(von, bis)) / 12, ganz = Math.floor(roh);
+  return roh - ganz >= 0.5 ? ganz + 1 : Math.round(roh * 100) / 100;
+}
+export const urlaubsAnspruchStandard = (ma, jahr) =>
+  eigenerAnspruch(ma) ?? urlaubAnteilig(istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null, ma, jahr);
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
-export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
+export const vertragsAnspruch = (ma, jahr) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null }, jahr);
 
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
@@ -212,6 +241,7 @@ export function upRegelNeu(sd, datum) {
 //  catégorie (ISO) ; sans date, la règle en vigueur.
 export function absenzBezahlt(sd, ma, kategorieId, datum) {
   ma = maVertragAm(ma, datum);   // L-M9 : le Krank du jour suit le contrat du jour
+  if (kategorieId === "krank" && krankInWartezeit(ma, datum)) return false;   // EFZG §3 Abs. 3 : la loi passe avant la grille
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];

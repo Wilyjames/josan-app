@@ -1875,7 +1875,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
     // n°64 (04.08) : droit dérivé du contrat — Vollzeit 24 / Teilzeit 12 —
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
-    const std = urlaubsAnspruchStandard(m);
+    const std = urlaubsAnspruchStandard(m, k.jahr || now.getFullYear());   // m1 (07.11) : § 5 BUrlG, l'année du Konto
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
       genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), std, hinweis: anspruchHinweis(m),   // 30.10.2026 · W1-e (19-H2) : gleich dem Standard → "" gespeichert
       // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.
@@ -1951,7 +1951,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
             const m = mitarbeiter.find((x) => x.id === dossierMa);
             if (!m) return <div className="hint">{tt("Bitte einen Mitarbeiter wählen.")}</div>;
             const k = vw.urlaubKonto[m.id] || {};
-            const std = urlaubsAnspruchStandard(m);          // n°64 : Vollzeit 24 · Teilzeit 12
+            const std = urlaubsAnspruchStandard(m, k.jahr || now.getFullYear());   // m1 (07.11) : § 5 BUrlG          // n°64 : Vollzeit 24 · Teilzeit 12
             const anz = urlaubAnspruchAnzeige(k, std);
             const belegt = belegtParMa[m.id] || {};          // n°235
             const gen = urlaubGenommenEffektiv(k, belegt);
@@ -2074,7 +2074,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // contrat ne dérive AUCUN droit, le reste tombait en négatif.
                 // Les deux cellules lisent désormais les helpers d'affichage,
                 // ceux que la fiche individuelle utilise 70 lignes plus haut.
-                const std = urlaubsAnspruchStandard(m);
+                const std = urlaubsAnspruchStandard(m, k.jahr || now.getFullYear());   // m1 (07.11) : § 5 BUrlG, l'année du Konto
                 const anspr = urlaubAnspruchAnzeige(k, std);
                 // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
                 const belegt = belegtParMa[m.id] || {};
