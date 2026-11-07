@@ -42,6 +42,14 @@ Fini quand chaque porte de son paquet a un gabarit ou un motif.
 5. `repo-file.txt` (dépôt, fichier `src/`) ;
 6. puis `partage-t24.mjs $S` et `partage-t24-md.mjs $S`.
 
+### LES NOMS DE FAMILLE DONNÉS À K4 (groupe III)
+
+- **sakraMeldung → familles : `tor-durchfuehrungRepository-sakraMeldung`, et aucune autre** (CET, 07.11.2026, tête `60c25514e`). Mesuré sur la tête :
+  - les 6 gestes de `durchfuehrungRepository.sakraMeldung` suivent UN SEUL chemin d'écran : `ma:plan`, ancre `mitarbeiter-sakra-team`, `.mc-team-row:has-text(name) button.anw:has-text(status)` ;
+  - le gabarit de porte (`toren`) les sert tous, sans `rezept.familie`, et aucun ne porte la faute « aucune recette ».
+  - Il n'y a donc pas de famille par variante à écrire. Si K4 nomme quand même `rezept.familie`, c'est ce nom exact : un nom absent du catalogue fait refuser le geste.
+  - Seul reste, côté FAKTEN : `2026-11-29|statistiker|falscher-akteur`, `eingabe.basis` absent.
+
 ### PAQUET CET (le premier, en main chez CET) — 66 portes, 224 fautes
 
 Domaines (entiers, à personne d'autre) : `koordination`, `dispoteam` (repris de neuf), `fuhrpark`, `distanz`, `planung`, `statistik`, `datencenter` (repris de K2), `chat`, `dokumentregisterZeiger` (repris de K2), `lehren` (repris de K2), `kanal` (repris de K2), `dokumentkatalog` (repris de K2).  
