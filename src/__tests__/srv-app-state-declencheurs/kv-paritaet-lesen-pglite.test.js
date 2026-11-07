@@ -2,15 +2,20 @@
 //  SRV-APP-STATE-DECLENCHEURS · lot A.sante 222215Z §1 — 20261107100200 :
 //  public.kv_paritaet_lesen(), la parité KV ↔ tables en comptes seulement,
 //  pour la voie read-only. Schéma t23 (dcccbfb32).
-//  07.11.2026 (A.sante « oeuy ») : v2 20261107100300 — pour un domaine lu en forme
-//  commune (kv_lese_quellen, kv4), la parité de la TABLE RELUE (kv4_paritaet).
+//  07.11.2026 (A.sante « oeuy ») : v2 20261107100300 — bestaetigungen = la parité
+//  de la TABLE RELUE (kv4_paritaet de sa lecture kv4) ; la parité de son miroir
+//  sous « bestaetigungen_spiegel » ; tous les autres domaines comme en v1
+//  (verdict C.rel-trig ajjs, M1, option b).
 //  ROUGE : SRV_PARITAET_OHNE=1 joue la base sans les deux migrations ;
-//          SRV_PARITAET_V1=1 ne pose que la v1 (100200) : (i) tombe.
+//          SRV_PARITAET_V1=1 ne pose que la v1 (100200) : (a) et (i) tombent.
 //   (a) sous le rôle read-only (sans aucun autre droit), elle rend tous les
-//       domaines des deux registres (miroirs ∪ lecture kv4) ;
+//       domaines du registre, plus bestaetigungen_spiegel ;
 //   (b) chaque domaine = les 5 comptes de l'appel direct de SA source
-//       (kv4_paritaet de sa lecture kv4, sinon la fonction du registre) ;
+//       (bestaetigungen : kv4_paritaet ; bestaetigungen_spiegel et tous les
+//       autres : la fonction du registre) ;
 //   (i) un écart injecté dans bestaetigung_kv_eintraege donne bestaetigungen.abweichend = 1 ;
+//   (j) un écart injecté dans lohn_stundensaetze reste visible dans lohnsaetze
+//       (= kvs_lohnsaetze_paritaet, la parité de son miroir) ;
 //   (c) un écart injecté dans ist_zeiten donne ist.abweichend = 1 ;
 //   (d) la sortie ne contient que des entiers (fehler : un sqlstate seulement) ;
 //   (e) authenticated, anon et service_role reçoivent un refus ;
@@ -35,6 +40,9 @@ const RO = "supabase_read_only_user";
 const FUENF = ["kv", "tabelle", "fehlt", "ueberzaehlig", "abweichend"];
 
 let VORL;
+// une ligne de taux sans taux au KV (même source_key que le miroir) : ueberzaehlig + 1 au miroir
+const INJ_LOHN = `insert into public.lohn_stundensaetze (mitarbeiter_ref, art, satz, gueltig_ab, source_key)
+  values ('zz-injiziert', 'grundlohn', 12.5, date '1970-01-01', 'state:lohnsaetze|loehne|zz-injiziert|grundlohn')`;
 
 async function welt(sql = OHNE ? null : SQL) {
   const db = await VORL.clone();
@@ -77,28 +85,29 @@ beforeAll(async () => {
 }, 240000);
 
 describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la voie read-only", () => {
-  it("(a) sous le rôle read-only, tous les domaines du registre", async () => {
+  it("(a) sous le rôle read-only, tous les domaines du registre (+ bestaetigungen_spiegel)", async () => {
     const db = await welt();
-    const n = Number((await db.query("select count(*) n from (select domaene from public.kv_spiegel_quellen union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d")).rows[0].n);
     const n1 = Number((await db.query("select count(*) n from public.kv_spiegel_quellen")).rows[0].n);
+    const lese = Number((await db.query("select count(*) n from public.kv_lese_quellen where domaene = 'bestaetigungen' and zeilen = 'kv4'")).rows[0].n);
     const j = await lesenAls(db, RO);
     await db.close();
     expect(n1).toBe(121);
-    expect(n).toBe(122);   // + bestaetigungen_v1 (state:conf), en lecture seulement
-    expect(Object.keys(j).length).toBe(n);
+    expect(lese).toBe(1);
+    expect(Object.keys(j).length).toBe(n1 + 1);
+    expect(Object.keys(j)).toEqual(expect.arrayContaining(["bestaetigungen", "bestaetigungen_spiegel", "lohnsaetze"]));
+    expect(Object.keys(j)).not.toContain("bestaetigungen_v1");
   });
 
   it("(b) chaque domaine = les 5 comptes de l'appel direct de sa fonction", async () => {
     const db = await welt();
     const j = await lesen(db);
-    const quellen = (await db.query(`select d.domaene, s.paritaet, (l.domaene is not null) lese
-        from (select domaene from public.kv_spiegel_quellen union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d
-        left join public.kv_spiegel_quellen s on s.domaene = d.domaene
-        left join public.kv_lese_quellen l on l.domaene = d.domaene and l.zeilen = 'kv4' order by 1`)).rows;
+    const quellen = (await db.query(`select domaene, paritaet, false lese from public.kv_spiegel_quellen where domaene <> 'bestaetigungen'
+        union all select 'bestaetigungen_spiegel', paritaet, false from public.kv_spiegel_quellen where domaene = 'bestaetigungen'
+        union all select 'bestaetigungen', null, true order by 1`)).rows;
     const ab = [];
     for (const q of quellen) {
       const x = q.lese
-        ? (await db.query("select public.kv4_paritaet(spiegel, tabelle, spec, schluessel, praefix) j from public.kv_lese_quellen where domaene = $1", [q.domaene])).rows[0].j
+        ? (await db.query("select public.kv4_paritaet(spiegel, tabelle, spec, schluessel, praefix) j from public.kv_lese_quellen where domaene = $1 and zeilen = 'kv4'", [q.domaene])).rows[0].j
         : (await db.query(`select public.${q.paritaet}() j`)).rows[0].j;
       const soll = Object.fromEntries(FUENF.filter((k) => typeof x[k] === "number").map((k) => [k, Math.trunc(x[k])]));
       const sortiert = (o) => JSON.stringify(Object.fromEntries(Object.entries(o || {}).sort()));
@@ -132,6 +141,18 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     expect(vor.abweichend).toBe(0);
     expect(nach.abweichend).toBe(1);
     expect(nach.kv).toBe(vor.kv);
+  });
+
+  it("(j) un écart injecté dans lohn_stundensaetze reste visible dans lohnsaetze (parité de son miroir)", async () => {
+    const db = await welt();
+    const vor = (await lesen(db)).lohnsaetze;
+    await db.query(INJ_LOHN);
+    const nach = (await lesenAls(db, RO)).lohnsaetze;
+    const direkt = (await db.query("select public.kvs_lohnsaetze_paritaet() j")).rows[0].j;
+    await db.close();
+    expect(nach.ueberzaehlig).toBe(vor.ueberzaehlig + 1);
+    expect(nach.tabelle).toBe(vor.tabelle + 1);
+    expect(nach.ueberzaehlig).toBe(direkt.ueberzaehlig);
   });
 
   it("(d) la sortie ne contient que des entiers (et un sqlstate pour une erreur)", async () => {
@@ -191,19 +212,22 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
       ["grant à authenticated aussi", "grant execute on function public.kv_paritaet_lesen() to %I', v_rolle);", "grant execute on function public.kv_paritaet_lesen() to %I, authenticated', v_rolle);"],
       ["revoke sans public", "from public, anon, authenticated, service_role;", "from anon, authenticated, service_role;"],
       ["revoke sans service_role", "from public, anon, authenticated, service_role;", "from public, anon, authenticated;"],
-      ["toute la sortie de la fonction", "    aus := aus || jsonb_build_object(q.domaene, ein);", "    aus := aus || jsonb_build_object(q.domaene, coalesce(x, ein));"],
-      ["sans bloc d'erreur", "    exception when others then\n      ein := jsonb_build_object('fehler', sqlstate);\n", ""],
+      V1 ? ["toute la sortie de la fonction", "    aus := aus || jsonb_build_object(q.domaene, ein);", "    aus := aus || jsonb_build_object(q.domaene, coalesce(x, ein));"]
+         : ["toute la sortie de la fonction", " else q.domaene end, ein);", " else q.domaene end, coalesce(x, ein));"],
+      ["sans bloc d'erreur", V1 ? "    exception when others then\n      ein := jsonb_build_object('fehler', sqlstate);\n"
+                                : "      exception when others then\n        ein := jsonb_build_object('fehler', sqlstate);\n", ""],
       ["message au lieu du sqlstate", "jsonb_build_object('fehler', sqlstate)", "jsonb_build_object('fehler', sqlerrm)"],
       ["abweichend oublié", "'ueberzaehlig', 'abweichend']", "'ueberzaehlig']"],
       ["mauvais rôle", "v_rolle constant text := 'supabase_read_only_user';", "v_rolle constant text := 'authenticator';"],
       ...(V1 ? [] : [
-        ["v2 : lecture kv4 ignorée", "      if q.lese then", "      if false then"],
-        ["v2 : bestaetigungen par le registre", "(l.domaene is not null) lese", "(l.domaene is not null and l.domaene <> 'bestaetigungen') lese"],
-        ["v2 : domaines de lecture seule oubliés", "\n            union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d", ") d"],
+        ["v2 : lecture kv4 ignorée", "        if m = 'lese' then", "        if false then"],
+        ["v2 : registre remplacé (toutes les lectures kv4)", "\n                                        and s.domaene = 'bestaetigungen'", ""],
+        ["v2 : registre remplacé (même nom)", "then q.domaene || '_spiegel' else", "then q.domaene else"],
+        ["v2 : spiegel oublié", "array['lese', 'spiegel']", "array['lese']"],
       ]),
     ];
     const LETZTE = V1 ? SQL1 : SQL2;   // la définition qui fait foi
-    const N = V1 ? 121 : 122;
+    const N = V1 ? 121 : 122;   // v2 : 121 domaines du registre + bestaetigungen_spiegel
     const ueberlebt = [];
     for (const [name, von, nach] of MUT) {
       expect([name, LETZTE.includes(von)]).toEqual([name, true]);
@@ -221,6 +245,12 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
           if ((await lesenAls(db, RO)).bestaetigungen?.abweichend !== 1) tot = true;
         }
         if (!tot && (su.ist?.abweichend === undefined)) tot = true;
+        if (!tot) {
+          const vor = (await lesenAls(db, RO)).lohnsaetze;
+          await db.query(INJ_LOHN);
+          const nach = (await lesenAls(db, RO)).lohnsaetze;
+          if (!(nach?.ueberzaehlig === vor?.ueberzaehlig + 1)) tot = true;
+        }
         for (const r of ["authenticated", "anon", "service_role"]) if (!tot && (await fehler(alsRolle(db, r, () => lesen(db)))) !== "42501") tot = true;
         if (!tot) {
           await db.exec(`create or replace function public.kvs_zz_kaputt_paritaet() returns jsonb language plpgsql as $f$ begin return (1 / 0)::text::jsonb; end $f$;
