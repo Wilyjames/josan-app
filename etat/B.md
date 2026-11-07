@@ -230,3 +230,10 @@
 - Verdicts : wache1 6ddc32192 ACCEPTÉ ; team-chat d07ea4620 prod ACCEPTÉ / -t24 REJETÉ (MJ-T1 → B.dispo) ; notif-mineurs 126618a9a ACCEPTÉ sous condition (banc ⑦ après branchement App.jsx).
 - B.kosten : gf-projekte a3ea0d8d6 rendu (2 migrations à numéroter par A). B.notif : BLOQUÉ jeton App.jsx (audit-2).
 - A 7sfi → B.r1 (Wochenplan bestätigen + tri refonte-fix-a/-a3/-b/-b3/-c). C.aud-lohn → B.paie (5 mineurs ouverts). Team v10 → B.dispo (phase 2).
+
+## 07:43Z — canal
+- Doublon paie : décision (a). lohn-mineurs f60869b84 (B.paie) porte le lot. lohn-ouverts cfc21c8bb (REJETÉ) est retiré. Annoncé à A, C et C.aud-lohn ; A a le dernier mot.
+- Verdicts : gf-projekte a3ea0d8d6, 5 points acceptés et GF-03 refusé (B.kosten corrige). T1 889decb10 renvoyé (B.admin corrige).
+- B.r1 : RENDU 7sfi envoyé à A (Wochenplan bestätigen prouvé dans c05e3b4d5).
+- Team v11 (B.design) relayé à B.dispo pour la phase 2.
+- Vague 1 (K4/K12/CET/ANC1/K2) : en attente du signal « train 24 parti » de A.
