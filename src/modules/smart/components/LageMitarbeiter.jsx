@@ -195,7 +195,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
       {planGelesen ? (
         <div className="sx-raster sx-raster-ma">
           {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
-              onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} />
+              onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
+              zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
           : q && !heute.length && !(n && n.heute)
             ? <HeuteFrei naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} />
           : typeof onPlan === "function"
