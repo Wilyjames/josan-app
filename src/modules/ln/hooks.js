@@ -5,7 +5,7 @@
 //  pour que l'état React legacy (lnState) relise state:ln — la clé v1
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
@@ -21,7 +21,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey, lnOffenFuerMa, lnNichtMoeglich, LN_GRUND } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey, lnOffenFuerMa, lnNichtMoeglich, lnNaechsterWechsel, LN_GRUND } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
@@ -65,17 +65,28 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
   const onSyncRef = useRef(onSync);
   useEffect(() => { onSyncRef.current = onSync; });
 
+  // m-L2 (C.rel-dt u468) : `jetzt` n'est plus figé dans le memo. Il avance à l'instant où la liste change
+  // d'elle-même (fin d'une Schicht, minuit — lnNaechsterWechsel) et au retour sur l'onglet ; avant, une
+  // Schicht finie restait « noch nicht beendet » jusqu'au prochain rafraîchissement des données.
+  const [jetzt, setJetzt] = useState(() => new Date());
   const eintraege = useMemo(
-    () => lnEintraege(data, name, lnState, { antraege }),
+    () => lnEintraege(data, name, lnState, { antraege, heute: jetzt }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, name, q.data, antraege]
+    [data, name, q.data, antraege, jetzt]
   );
   // 07.11 « ln-nur-bestaetigt » : les Schichten où un LN n'est pas (encore) possible, avec leur raison.
   const nichtMoeglich = useMemo(
-    () => lnNichtMoeglich(data, name, lnState),
+    () => lnNichtMoeglich(data, name, lnState, { heute: jetzt }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, name, q.data]
+    [data, name, q.data, jetzt]
   );
+  useEffect(() => {
+    const warte = Math.min(Math.max(lnNaechsterWechsel(nichtMoeglich, jetzt).getTime() - Date.now() + 1000, 1000), 6 * 3600e3);
+    const t = setTimeout(() => setJetzt(new Date()), warte);
+    const sichtbar = () => { if (typeof document === "undefined" || document.visibilityState === "visible") setJetzt(new Date()); };
+    if (typeof document !== "undefined") document.addEventListener("visibilitychange", sichtbar);
+    return () => { clearTimeout(t); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sichtbar); };
+  }, [nichtMoeglich, jetzt]);
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["ln", "state"] });
