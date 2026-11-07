@@ -302,3 +302,10 @@
 - B.dispo : v19 (Team remplace aussi les Anträge) et décision de A (T2-k côté serveur).
 - Plage kosten 209800-849 ratifiée ; M4 passe à 209850-899.
 - Rejeu K2 : il ne manque que CET-S3 et la décision de A sur l'instrument M4.
+
+## 08:58Z — décisions de A (g3te)
+- PROD = coord/hotfix-accueil a9295e063 (team-chat phase 1 + logo). C'est la base de tout hotfix.
+- M4 corrige les 5 défauts d'instrument avant le rejeu K2. B.didem prend les écrans émetteurs (jeton App.jsx ligne par ligne). R3 de B.admin : migration 135400 accordée.
+- ACCEPTÉS : K12 2351187d4 ; refonte-reste 85d11f363. CET : vague 2 posée (324 portes sans trou), motifs S2 et S3 inscrits.
+- v20 (structure MA : Heute, Plan, Stunden, Team, Tank, Material) relayée à B.dispo, dans T2-a.
+- B.anc2 a demandé à A un jeton App.jsx pour 22 lignes.
