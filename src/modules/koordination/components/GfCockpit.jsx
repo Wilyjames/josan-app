@@ -454,7 +454,6 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // (ni calculé ni déposé), Kosten gesamt, Gewinn et Marge seraient chiffrés sans la main-d'œuvre,
   // trop hauts en silence. Ils disent « nicht gemessen », comme le poste Lohn.
   const ohneLohn = !!zahlen.lohnFehlt;
-  const geldMitLohn = (wert) => (ohneLohn ? tt("nicht gemessen") : geld(wert));
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -519,7 +518,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="grow" />
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!geldStumm && !ohneLohn && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
           {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
@@ -532,9 +531,9 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
             <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geldMitLohn(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geldMitLohn(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
