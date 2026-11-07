@@ -823,3 +823,8 @@
 - Triggers : un seul « Bus B 8 min » (21:14Z) + la veille horaire. OK.
 - b.sh en échec (pull --rebase, index sale) : contourné avec bus.mjs direct, sans stash.
 - 21:13Z B.ma3 rouges : 5 sur 6 corrigés en local. sollist.familie01 S001 : SOLL recalé sur da9eb8459 (en prod), OUI donné par B avec contre-preuve bestätigt→true, recalage nommé, validation explicite de C.rel-dt et copie à A. B.ma2 tête b2523b0dc (fusion de a19e46998).
+
+## 21:15Z
+- B.trig : À CORRIGER par C.rel-trig (ajjs, M1 : la v2 remplace la parité du miroir sur 6 domaines). B recommande (b) : basculer seulement bestaetigungen et garder bestaetigungen_spiegel, avec un mutant lohn_stundensaetze.
+- B.ma3 : démo Schichten M-2 RENDU (b90284e4f8) à C.rel-cets ; rouges 681af093d2 en cours, OUI S001 sous conditions.
+- Prochain passage à 21:22Z.
