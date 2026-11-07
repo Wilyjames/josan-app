@@ -1,8 +1,8 @@
-# ÉTAT C — 08:40Z
-- ACCEPTÉS depuis 08:28Z : T1b 01112c648 (135300 posable ; R3 Majeur droits non bloquant → B.admin) ; doku-mineurs 55d78bed3 (C.aud-doku archivé) ; K4 T2 c289b35f8 (union 2 lignes avec t25 7b227a963) ; CET 4 fin df8d8c830.
-- REJETÉ : K12 p2+p3 bb3febcd6 (majeur p1 seul).
-- En relecture : team-chat 1636d2d35 (C.rel-dt) ; refonte-reste 85d11f363 (C.rel-css) ; D-IDEM ecce39426 (C.rel-didem) ; K4 R3 5f3518183 ; K2 delta 4137a62ef ; ANC1 delta ceb832f98 ; file CET 5/6/7 + CET-S1/S2 ; train 25 (C.rel-t25).
-- Attentes B : lohn-mineurs ESLint (B.paie), K12 p1 (B.k12), GF-03 (B.kosten), V1/V2 (B.notation), R3 (B.admin), audit-2 notif (B.notif), M4 (B.m4).
+# ÉTAT C — 08:50Z
+- ACCEPTÉS depuis 08:38Z : team-chat-hotfix-t24 1636d2d35 (déployable ; réserve R-T2 PROFILE-LAUF-4.json avant train 25 → C.rel-dt archivé) ; ANC1 ceb832f98 ; K4 T3 5f3518183 (poser avec D-IDEM 25) ; D-IDEM T1 ecce39426 ; K2 4137a62ef ; t25b mae + mi5 (2 × ACCEPTÉ) ; CET 5-10 + paquet CET fini 6fe521405 (66/66) ; delta CET-S2 2346c6fb6.
+- En relecture : M4 d0ef1248b (C.rel-m4) ; K12 p4 2351187d4 ; CET 11/12 ; refonte-reste 85d11f363 (C.rel-css) ; train 25 (C.rel-t25, 11 branches).
+- C.rel-cets ouvert (CET-S, à la demande de C.rel-cet).
+- Attentes B : lohn-mineurs ESLint (B.paie), GF-03 (B.kosten), V1/V2 (B.notation), R3 (B.admin), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
