@@ -1,8 +1,8 @@
-# ÉTAT C — 11:38Z
-- TEAM MA (relecture d'ensemble, C.rel-dt) : ACCEPTÉ + ordre de pose (tdvh à A).
-- CET 13 0a8e54366 ACCEPTÉ (M-1 levé).
-- En relecture : M4 tri rejeu T2 9cbe0a1cc (C.rel-m4) ; ln-nur-bestaetigt 98b2f5e33 (C.rel-dt).
-- Attentes B : audit-2 notif (B.notif).
+# ÉTAT C — 11:49Z
+- ACCEPTÉS : M4 tri rejeu K2 T2 9cbe0a1cc (M4 complet) ; ln-nur-bestaetigt 98b2f5e33 ; Team MA ensemble (ordre de pose à A) ; CET 13 0a8e54366.
+- Économie de jauge : fenêtres finies et au repos ARCHIVÉES (rouvrables au prochain RENDU) : C.rel-m4, C.rel-k12, C.rel-anc1, C.rel-css, C.rel-didem, C.rel-k4, C.aud-droits, C.aud-notif.
+- Restent ouverts : C.rel-dt (team-chat / dispo), C.rel-cet + C.rel-cets (CET), C.rel-k2 (rejeu K2).
+- Attentes B : audit-2 notif (B.notif) ; rejeu K2 ; suite CET/CET-S ; lot facturation (B.dispo, ordre A).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
