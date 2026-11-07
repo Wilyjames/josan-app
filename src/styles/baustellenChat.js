@@ -42,11 +42,12 @@ export const BAUSTELLEN_CHAT_CSS = `
 .bc-zahl{padding:1px 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--tx-body);background:color-mix(in srgb,var(--tinte) 8%,var(--flaeche))}
 .bc-archiv>.bc-liste{margin-top:var(--sp-2)}
 @media (prefers-reduced-motion:reduce){.bc-karte,.bc-archiv-sum::before{transition:none}}
-/* 07.11.2026 · Team-Chat Etappe 4 — Reaktionen (Team v37) : Leiste über, Zähler unter der Blase ; « ☺ » nur mit Maus beim Überfahren. */
-.rk-leiste{display:inline-flex;align-items:center;gap:2px;margin:4px 0 2px;padding:4px 6px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie-weich);box-shadow:0 4px 16px color-mix(in srgb,var(--tinte) 14%,transparent)}
-.rk-wahl{min-width:40px;min-height:40px;border:0;border-radius:999px;background:transparent;font-size:var(--fs-xl);line-height:1;cursor:pointer}
+/* 07.11.2026 · Team-Chat Etappe 4 — Reaktionen (Team v37) : die Leiste ist eine feste Schale über der unteren Leiste (immer sichtbar, nie im Faden abgeschnitten — Kontrolle 8 Größen), Zähler unter der Blase ; « ☺ » nur mit Maus beim Überfahren. */
+.rk-leiste{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:max-content;max-width:calc(100vw - 24px);margin:0;padding:6px 8px;border-radius:24px;background:var(--flaeche);border:1px solid var(--linie-weich);box-shadow:0 8px 28px color-mix(in srgb,var(--tinte) 22%,transparent)}
+.rk-wahl{min-width:40px;min-height:40px;padding:0;border:0;border-radius:999px;background:transparent;font-size:var(--fs-xl);line-height:1;cursor:pointer}
 .rk-wahl.an,.rk-wahl:hover{background:color-mix(in srgb,var(--st-ok) 14%,transparent)}
-.rk-zu{min-width:32px;min-height:32px;border:0;background:transparent;color:var(--tx-muted);font-size:var(--fs-lg);cursor:pointer}
+.rk-zu{min-width:32px;min-height:32px;padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:var(--fs-lg);cursor:pointer}
+@media(max-width:340px){.rk-wahl{min-width:34px}}
 .rk-zeile:not(:has(.rk-chip)){margin-top:0}
 .rk-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
 .bub.me .rk-zeile{justify-content:flex-end}

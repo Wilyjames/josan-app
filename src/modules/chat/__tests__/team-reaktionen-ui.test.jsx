@@ -8,6 +8,9 @@
 //     rien de cliquable quand le fil est fermé
 //  ⑥ les deux fils (MA, Dispo) montent les gestes et la ligne, verrouillés
 //     comme l'écriture du fil
+//  ⑦ responsive (8 tailles, scripts/css-mobil/reaktionen-responsive.mjs) : la barre est
+//     une coque fixe au-dessus de la barre du bas, dans l'écran, fermée par un toucher
+//     ailleurs ou Échap
 //  Données INVENTÉES.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -84,5 +87,14 @@ describe("réactions · écran", () => {
     const dispo = lies("../components/DispoChatFaeden.jsx");
     expect(dispo).toContain("{...rk.gesten(m.id, !darf || !!m.zurueckgezogen)}");
     expect(dispo).toContain("<ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={!darf || !!m.zurueckgezogen} />");
+  });
+
+  it("⑦ la barre est une coque fixe, dans l'écran, qui se ferme ailleurs", async () => {
+    const { BAUSTELLEN_CHAT_CSS } = await import("../../../styles/baustellenChat.js");
+    expect(BAUSTELLEN_CHAT_CSS).toMatch(/\.rk-leiste\{position:fixed;[^}]*bottom:calc\(84px \+ env\(safe-area-inset-bottom,0px\)\);[^}]*max-width:calc\(100vw - 24px\)/);
+    expect(BAUSTELLEN_CHAT_CSS).toContain("@media(max-width:340px){.rk-wahl{min-width:34px}}");
+    const hook = lies("../useReaktionen.js");
+    expect(hook).toContain('document.addEventListener("pointerdown", weg, true);');
+    expect(hook).toContain('if (e.key === "Escape") setOffen(null);');
   });
 });
