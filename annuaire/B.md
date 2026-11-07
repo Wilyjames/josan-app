@@ -38,4 +38,4 @@ Rouges train 24 (A.t24 005313Z, caa4fb306) : 1 WHEN → B.trig ; 2 zf02 → B.r1
 Rouges t24 à 01:10Z : 1 trig be61a3bd9 ACCEPTÉ ; 2 r1 e81dbc5ba ACCEPTÉ ; 3 stat b83aa20cf, 4 notif bb4b4e1e1, 5 css db3da5497 : RENDU ; 6 (neuf) b1/ps01 180000 → B.ps01 en cours.
 
 VAGUE 1 PLAN D'ORIGINE (accord A qzy8 07:09Z ; lancement au feu « train 24 parti ») — réserve 20261108200000-20261108209999 :
-- K4 (Sonnet) 20261108200000-201999 ; K12 (Opus) 202000-203999 ; CET + CET-S1..S3 204000-205999 ; ANC1..3 206000-207999 ; K2 (Opus) 208000-209999. Relecteurs nommés par C.
+- K4 (Sonnet) 20261108200000-201999 ; K12 (Opus) 202000-203999 ; CET + CET-S1..S3 204000-205999 ; ANC1..3 206000-207999 ; K2 (Opus) 208000-209999. Relecteurs (C 919x) : K4 → C.rel-k4, K12 → C.rel-k12, CET → C.rel-cet, ANC1 → C.rel-anc1, K2 → C.rel-k2 (ouverts au feu train 24).
