@@ -24,7 +24,7 @@ import {
   beweisDateien, beweiseLaden, spaltenFuerTore, spaltenFuerFunktionen, verdictVon, letzteJeGeste,
   kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, istTorName, KONTROLLEN, PASS, FAIL, OFFEN, OHNE,
   LAUF4_DIR, BEWEIS_ORDNER, FOLGEN, gesteEmpreinte, beweiseLesen,
-  standVon, zelle, ausserRegisterSumme, BLOCKED,
+  standVon, zelle, ausserRegisterSumme, BLOCKED, warumOffen, WARUM_OFFEN,
 } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 
 const VOLL = "demoRepository.voll";
@@ -178,8 +178,15 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
     try {
       const g = spaltenFuerTore(TORE, beweiseLaden({ dir: leer, gesten: DREHBUCH }));
       for (const t of g.tore) for (const k of KONTROLLEN) {
-        expect(t.kontrollen[k].banc).toEqual({ stand: OFFEN });
-        expect(t.kontrollen[k].ecran).toEqual({ stand: OFFEN });
+        // 07.11.2026 (K12) : la cellule non jouée DIT pourquoi. Sans un seul
+        // fichier de preuve, il n'y a que deux raisons possibles : aucun geste
+        // ne la vise, ou ses jours n'ont pas été joués. Rien d'autre.
+        for (const s of ["banc", "ecran"]) {
+          const c = t.kontrollen[k][s];
+          expect(c.stand).toBe(OFFEN);
+          expect(Object.keys(c).sort()).toEqual(["stand", "warum"]);
+          expect(["kein Geste", "wartet"]).toContain(c.warum.art);
+        }
       }
       // Les QUATRE états comptent, et leur somme est la surface entière : un
       // bloqué rangé parmi les non joués ferait croire la campagne en retard,
@@ -583,5 +590,39 @@ describe("LAUF 4 · register-spalten · le quatrième état et le hors registre"
     } finally {
       rmSync(sous, { recursive: true, force: true });
     }
+  });
+});
+
+describe("LAUF 4 · register-spalten · un « nicht gespielt » dit pourquoi (07.11.2026, K12)", () => {
+  // Construit, jamais lu dans la donnée du jour : la garde du registre réel
+  // (seiten-abdeckung.test.js, GARDE §11) mesure, celle-ci prouve la règle.
+  const ctx = (zeilen = [], gesten = [], tage = []) => ({
+    zeilenJe: new Map(zeilen.length ? [["f", zeilen]] : []),
+    gestenJe: new Map(gesten.length ? [["f", gesten]] : []),
+    tageGespielt: new Set(tage),
+  });
+  const L = (extra) => ({ id: "g1", seite: "ecran", datei: "BEWEIS-2026-11-26.jsonl", dateiTag: "2026-11-26", zeile: 3, roh: "SKIP", verdikt: null, grund: "non jouable à l'écran : porte x", ...extra });
+  it("les cinq motifs, chacun depuis la seule donnée qui le fonde", () => {
+    expect(WARUM_OFFEN).toEqual(["kein Geste", "nicht spielbar", "veraltet", "wartet", "ohne Zeile"]);
+    expect(warumOffen("f", "ecran", ctx())).toEqual({ art: "kein Geste" });
+    expect(warumOffen("f", "ecran", ctx([L()]))).toEqual({ art: "nicht spielbar", grund: "non jouable à l'écran : porte x",
+      beweis: { geste: "g1", datei: "BEWEIS-2026-11-26.jsonl", zeile: 3, statut: "SKIP" } });
+    expect(warumOffen("f", "ecran", ctx([L({ grund: "" })])).grund, "un non-joué sans phrase le DIT").toMatch(/sans motif/);
+    expect(warumOffen("f", "ecran", ctx([L({ veraltet: true })])).art).toBe("veraltet");
+    const g = [{ id: "g2", tag: "2026-12-05" }, { id: "g3", tag: "2026-11-26" }];
+    expect(warumOffen("f", "ecran", ctx([], g, []))).toEqual({ art: "wartet", phase: "F", tage: ["2026-11-26", "2026-12-05"] });
+    expect(warumOffen("f", "banc", ctx([], g, [])), "au banc, aucune phase n'est inventée").toEqual({ art: "wartet", tage: ["2026-11-26", "2026-12-05"] });
+    expect(warumOffen("f", "ecran", ctx([], g, ["2026-11-26"])))
+      .toEqual({ art: "ohne Zeile", gesten: 1, beispiele: ["g3"], tage: ["2026-11-26"] });
+  });
+  it("le motif ne change jamais l'état : la cellule reste « nicht gespielt »", () => {
+    const f = spaltenFuerFunktionen(ZEILEN, TORE, laden());
+    const nie = f.zeilen.find((z) => z.anker === "lohn-nie-gespielt");
+    for (const s of ["banc", "ecran"]) {
+      expect(nie[s].stand).toBe(OFFEN);
+      expect(WARUM_OFFEN).toContain(nie[s].warum.art);
+    }
+    const demo = f.zeilen.find((z) => z.anker === "mitarbeiter-demo");
+    expect(demo.banc.warum, "un vert ne porte pas de motif d'absence").toBeUndefined();
   });
 });
