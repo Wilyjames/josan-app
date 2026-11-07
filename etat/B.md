@@ -515,3 +515,9 @@
 - Déclencheurs OK (1× Bus B 8 min → 13:13Z, 1× veille horaire).
 - B.dispo : étape 3 T2-a, suite complète en cours sur coord/team-chat-t2a-e3 ; RENDU à suivre.
 - Boîte vide. Train 26 : tous les lots B ACCEPTÉS.
+
+## 13:14Z
+- B.design B36 (corps vide sur le bus) : Team v35 / MA v18. Relayé à B.dispo (u81s) comme future étape 5 team_gruppen. Numéro de migration demandé à A (rt0c).
+- Décisions ouvertes chez Wilfrid : (a) Ausfallschichten dans le choix du LN ; (b) qui écrit dans « Alle Mitarbeiter ».
+- B.dispo relancée : finir la suite e3, puis RENDU étape 3.
+- Prochain passage : 13:22Z.
