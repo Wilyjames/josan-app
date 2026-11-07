@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
+import { uezVorlaufJeTag, lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -205,6 +205,19 @@ export function zaehltMit(e, konfig, statusMap) {
 //  3) Calcul automatique par Einsatz — réutilise lohnVoll ; ajoute
 //     l'option Zuschläge auch bei Ausfall bezahlt (einstellbar).
 // ============================================================
+// 07.11.2026 · AUDIT L-m6 (décision du propriétaire : ÜZ 25 % « über 8 h am Tag » PAR JOUR CIVIL, comme le VMA L-M4).
+// `liste` = les Einsätze qui comptent ; `lohnVon(e)` = leur ligne de paie SANS contexte du jour. Rend la carte
+// Einsatz → minutes nettes payées du même homme le même jour, commencées avant lui (`lib/lohn.js#uezVorlaufJeTag`).
+// Seuls les jours à 2 Einsätze ou plus sont calculés : un jour à une Schicht ne change pas d'un centime.
+export const uezVorlaufZahlende = (einsaetze, sd, K, karte, statusMap, pruef = () => true) => uezVorlaufMonat(einsaetze.filter((e) => e && e.date && pruef(e) && zaehltMit(e, K, statusMap) && !konstatOffen(e, karte.istFuer(e), e.date)), (e) => lohnEinsatz(sd, K, e, karte.istFuer(e)));   // les mêmes Einsätze que les boucles de paie ci-dessous
+export const mitUezVorlauf = (liste, lohnVon) => { const v = uezVorlaufMonat(liste, lohnVon); return v.size ? liste.map((e) => (v.has(e) ? { ...e, uezVorMin: v.get(e) } : e)) : liste; };   // pour les écrans qui appellent `lohnVoll` Einsatz par Einsatz (App.jsx : Lohnabrechnung, Lohn-Monat détail/Verlauf)
+export function uezVorlaufMonat(liste, lohnVon) {
+  const tagVon = (e) => (e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10));
+  const n = new Map(); for (const e of liste) { const k = namensSchluessel(e.name) + "|" + tagVon(e); n.set(k, (n.get(k) || 0) + 1); }
+  const kand = liste.filter((e) => n.get(namensSchluessel(e.name) + "|" + tagVon(e)) > 1);
+  const v = uezVorlaufJeTag(kand.map((e) => { const L = lohnVon(e); return { schluessel: namensSchluessel(e.name), tag: tagVon(e), von: L.von || e.von, min: L.netMin != null ? L.netMin : L.net }; }));
+  return new Map(kand.map((e, i) => [e, v[i]]).filter(([, x]) => x > 0));
+}
 export function lohnEinsatz(sd, konfig, e, istRec) {
   const K = normLohnKonfig(konfig);
   const base = lohnVoll(sd, e, e.date, istRec); // { rate, grund, zu:{list,sum}, total, wirk, net, ist }
@@ -333,11 +346,12 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       nachtraege: 0,
     };
   };
+  const uezVor = uezVorlaufZahlende(einsaetze, sd, K, karte, statusMap, (e) => !monat || monthKey(e.date) === monat);   // 07.11.2026 · AUDIT L-m6 : ÜZ par JOUR CIVIL
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, uezVor.has(e) ? { ...e, uezVorMin: uezVor.get(e) } : e, karte.istFuer(e));   // D2
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
     // weekEinsaetze) ; vingt lignes plus bas, celui des STAMMDATEN, qui ne
@@ -537,7 +551,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     if (!key || !/^[0-9]{4}-[0-9]{2}$/.test(String(m || ""))) return;
     (monateJeKey[key] || (monateJeKey[key] = new Set())).add(String(m));
   };
-  for (const e of einsaetze) {
+  const uezVor = uezVorlaufZahlende(einsaetze, sd, K, karte, statusMap, (e) => gleicherName(e.name, name)); for (const e of einsaetze) {   // L-m6 : ÜZ par jour civil
     // n°321 : `name` vient des Stammdaten, `e.name` de la cellule du plan —
     // deux saisies, une seule question. Même autorité que `maByName`.
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
@@ -545,7 +559,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
     merkeMonat(key, monthKey(e.date));
-    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, uezVor.has(e) ? { ...e, uezVorMin: uezVor.get(e) } : e, karte.istFuer(e));   // D2
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
@@ -679,13 +693,13 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
   statusMap = null, befund = null } = {}) {
   const K = normLohnKonfig(konfig);
   const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
-  const rows = [];
+  const rows = []; const uezVor = uezVorlaufZahlende(einsaetze, sd, K, karte, statusMap, (e) => gleicherName(e.name, name) && (!monat || monthKey(e.date) === monat));   // L-m6 : ÜZ par jour civil
   for (const e of einsaetze) {
     // n°321 : idem — le détail du PDF ne peut pas voir moins que le Verlauf.
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    if (!konstatOffen(e, karte.istFuer(e), e.date)) rows.push({ ...e, L: lohnEinsatz(sd, K, e, karte.istFuer(e)) });   // D2
+    if (!konstatOffen(e, karte.istFuer(e), e.date)) rows.push({ ...e, L: lohnEinsatz(sd, K, uezVor.has(e) ? { ...e, uezVorMin: uezVor.get(e) } : e, karte.istFuer(e)) });   // D2
   }
   rows.sort((a, b) => a.date - b.date);
   return rows;
@@ -1823,12 +1837,12 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
   const karte = karteOder(befund, { ist });
   const inPeriode = (m) => (!vonMonat || m >= vonMonat) && (!bisMonat || m <= bisMonat);
   const baustellen = {};
-  const jeMann = {}; const teile = {}; const teil = (u, linie, b, eur) => { const t = teile[u] || (teile[u] = { linie, t: {} }); t.t[b] = (t.t[b] || 0) + eur; }; // clé mois + n°321 (namensSchluessel) → { name, rows } pour le plancher — par MOIS, comme la paie · B : l'euro EXACT de chaque ligne de paie, par chantier
+  const uezVor = uezVorlaufZahlende(einsaetze, sd, K, karte, statusMap, (e) => inPeriode(monthKey(e.date)));   /* L-m6 : ÜZ par jour civil */ const jeMann = {}; const teile = {}; const teil = (u, linie, b, eur) => { const t = teile[u] || (teile[u] = { linie, t: {} }); t.t[b] = (t.t[b] || 0) + eur; }; // clé mois + n°321 (namensSchluessel) → { name, rows } pour le plancher — par MOIS, comme la paie · B : l'euro EXACT de chaque ligne de paie, par chantier
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
     if (!inPeriode(monthKey(e.date))) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, uezVor.has(e) ? { ...e, uezVorMin: uezVor.get(e) } : e, karte.istFuer(e));   // D2
     const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)"; const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const g = baustellen[b] || (baustellen[b] = { baustelle: b, count: 0, minuten: 0, grund: 0, zuschlagSum: 0, zuschlaege: {}, gesamt: 0 });
     g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; teil(k + "|G", null, b, L.grund);

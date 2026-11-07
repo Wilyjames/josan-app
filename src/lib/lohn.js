@@ -661,6 +661,11 @@ export const geldLinie=(eur)=>rund2(eur);
 export const einsatzAnzeigeTotal=(L)=>{
   const liste=((L&&L.zu&&L.zu.list)||(L&&L.zuschlaege&&L.zuschlaege.list)||[]);
   return geldLinie(geldLinie((L&&L.grund)||0)+liste.reduce((s,z)=>s+geldLinie(z.eur),0));};
+// 07.11.2026 · AUDIT L-m6 — LE ÜZ « über 8 h am Tag » EST UN SEUIL DU JOUR CIVIL. `posten` = [{schluessel (personne), tag (ISO), von, min (nettes payées)}] ;
+// rend, à la même position, les minutes des Einsätze de la même personne le même jour qui COMMENCENT AVANT (ordre horaire, puis ordre donné) :
+// le dépassement du jour retombe sur les Einsätze qui le font, la somme du jour = max(0, Σ − 8 h). Paie, Nachweis, DATEV : cette seule fonction.
+export function uezVorlaufJeTag(posten){const out=posten.map(()=>0),g=new Map();posten.forEach((p,i)=>{if(!p||!p.tag)return;const k=p.schluessel+"|"+p.tag;(g.get(k)||g.set(k,[]).get(k)).push(i);});
+  for(const l of g.values()){if(l.length<2)continue;l.sort((a,b)=>((parseHM(posten[a].von)??0)-(parseHM(posten[b].von)??0))||a-b);let s=0;for(const i of l){out[i]=s;s+=Math.max(0,+posten[i].min||0);}}return out;}
 export function zuschlaegeFuer(sd,e,date,rate){
   const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
@@ -714,7 +719,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
     if(!r||!r.aktiv||!zuschlagZahlt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
-    if(r.typ===UEZ_TYP){const ueber=Math.max(0,(+e.net||0)-referenzStundenVon(r)*60);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire
+    if(r.typ===UEZ_TYP){const ref=referenzStundenVon(r)*60,vor=Math.max(0,+e.uezVorMin||0),ueber=Math.max(0,vor+(+e.net||0)-ref)-Math.max(0,vor-ref);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire · 07.11.2026 AUDIT L-m6 (décision du propriétaire) : PAR JOUR CIVIL — `e.uezVorMin` = minutes nettes des Einsätze du même jour AVANT celui-ci (`uezVorlaufJeTag`) ; sans lui, l'Einsatz seul comme avant
       if(ueber>0)res.push(zuschlagPosten(r,ri,ueber/60,rate,{typ:UEZ_TYP}));   // K1-LOHN-ZUSCHLAG : € pro Stunde oder %
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
