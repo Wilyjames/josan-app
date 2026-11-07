@@ -20911,7 +20911,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {sak&&(gleicherName(sak.name,name)
                 ?<div className="mc-sakra self"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Du bist Sakra dieser Schicht ("))}{sak.funktion})</div>
                 :<div className="mc-sakra"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Sakra:"))} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?<a className="mc-sakra-tel" href={"tel:+"+sm.sakra.tel}><MaIcon n="tel"/>+{sm.sakra.tel}</a>:""}</div>)}
-              <MaSchichtInfo m={sm} tt={tt}/><MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen} baustelle={e.baustelle} datum={(()=>{const dF=dayDate(week.monday,e.tag);return dF?isoDay(dF):"";})()}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}
+              <MaSchichtInfo m={sm} tt={tt}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}<MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen} baustelle={e.baustelle} datum={(()=>{const dF=dayDate(week.monday,e.tag);return dF?isoDay(dF):"";})()}/>
               {sm.voll&&hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)

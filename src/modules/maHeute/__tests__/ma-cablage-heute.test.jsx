@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { heuteSchichten, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
+import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
 import { AufgabenListe } from "../components/HeuteAufgaben.jsx";
 import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../components/HeuteKarten.jsx";
 import { alleszurSchichtZeilen } from "../logic.js";
@@ -34,6 +34,13 @@ describe("Heute · logique", () => {
     expect(schichtPhase(s, new Date("2026-11-09T06:00:00")).phase).toBe("vor");
     expect(schichtPhase(s, JETZT)).toMatchObject({ phase: "laeuft", prozent: 50 });
     expect(schichtPhase(s, new Date("2026-11-09T17:00:00")).phase).toBe("nach");
+  });
+  it("② plusieurs Schichten le même jour : le héros prend celle qui läuft, sinon la prochaine, sinon la dernière", () => {
+    const A = { id: "a", von: "06:00", bis: "10:00", dd: new Date() }, B = { id: "b", von: "12:00", bis: "16:00", dd: new Date() }, C = { id: "c", von: "18:00", bis: "22:00", dd: new Date() };
+    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T13:00:00")).id).toBe("b");
+    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T11:00:00")).id).toBe("b");
+    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T23:00:00")).id).toBe("c");
+    expect(heuteHauptSchicht([], new Date())).toBe(null);
   });
   it("③ la semaine va du lundi au dimanche, même un jeudi", () => {
     const w = wocheMoSo(DATA, "Erika Muster", new Date("2026-11-12T09:00:00"));

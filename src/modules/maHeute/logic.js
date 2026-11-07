@@ -159,3 +159,13 @@ export function fgDerSchicht(fgListe, { maId = "", name = "", datum = "", bauste
   const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || k === clean(name));
   return { fg, binFahrer: !!ich(fg.fahrer), zugesagt: !!(fg.empfangen || {})[key], abgesagt: eigen(fg.absagen) };
 }
+
+/** La Schicht que le héros montre quand il y en a plusieurs le même jour :
+ *  celle qui LÂUFT, sinon la PROCHAINE, sinon la dernière finie. */
+export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
+  if (!heute || !heute.length) return null;
+  const mit = heute.map((s) => ({ s, p: schichtPhase(s, jetzt) }));
+  const l = mit.find((x) => x.p.phase === "laeuft"); if (l) return l.s;
+  const v = mit.find((x) => x.p.phase === "vor"); if (v) return v.s;
+  return mit[mit.length - 1].s;
+}

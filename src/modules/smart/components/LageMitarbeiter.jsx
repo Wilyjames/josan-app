@@ -45,7 +45,7 @@ import { ZU_ART } from "../../../lib/sakra-mappe.js";
 import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
 import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
-import { heuteSchichten, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
+import { heuteSchichten, heuteHauptSchicht, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 
 const MAX_PUNKTE = 3;
@@ -154,7 +154,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const GRUPPE = { unterschreiben: [0, "in der App"], ln: [0, "überfällig"], bestaetigen: [1, "diese Woche"], weitere: [1, "diese Woche"], nachweise: [2, "Frist"] };
   for (const z of tun) { const gr = GRUPPE[z.id] || [1, null]; z.g = gr[0]; if (!z.due && gr[1]) z.due = gr[1]; z.ic = z.ic === "liste" ? "liste" : z.ic; }
   const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
-  const s0 = heute[0] || null;
+  const s0 = heuteHauptSchicht(heute, zeit);
   const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
   const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
   const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
