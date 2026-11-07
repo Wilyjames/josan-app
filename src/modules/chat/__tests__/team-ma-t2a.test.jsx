@@ -95,9 +95,10 @@ describe("T2-a · écran Team MA", () => {
     const liste = renderToStaticMarkup(<MaChatSchichten data={DATA} name="Testa Muster" me={{ id: "ma-x" }} />);
     expect(liste).toContain('data-anker="ma-einreichen"');
     expect(liste).toContain("Einreichen");
+    // 07.11 étape 3 (recalage nommé, Wilfrid v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
     const blatt = renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />);
-    expect(blatt).toContain('data-anker="ma-einreichen.haeufig"');
-    expect(blatt).toContain('data-anker="ma-einreichen.nach-abteilung"');
+    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.schicht"');
+    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.weitere"');
     expect(blatt).toContain('data-anker="ma-einreichen.krank"');
     expect(blatt).toContain("→ Verwaltung");
   });
@@ -161,7 +162,9 @@ describe("T2-a · écran Team MA", () => {
     const aktiv = { art: "abteilung", konvId: "a_lohn_testa-muster", abteilung: CHAT_ABTEILUNGEN[1], archiviert: false };
     const html = renderToStaticMarkup(<ChatFil aktiv={aktiv} data={DATA} name="Testa Muster" michId="ma-x" tt={(s) => s} onZurueck={() => {}} onDirekt={() => {}} />);
     expect(html).toMatch(/data-anker="ma-chat.anhaengen"[^>]*aria-expanded="false"/);
-    expect(html).not.toContain("ma-chat.anhaengen.kamera");
+    // 07.11 étape 3 (recalage nommé, B 7z9i c) : 📷 est un bouton direct à côté de 📎 ; 📎 garde Dokument et Galerie.
+    expect(html).toContain('data-anker="ma-chat.anhaengen.kamera"');
+    expect(html).not.toContain("ma-chat.anhaengen.galerie");
     const src = lies("../components/MaChatSchichten.jsx");
     for (const a of ["dokument", "kamera", "galerie"]) expect(src).toContain(`data-anker="ma-chat.anhaengen.${a}"`);
     expect(src).toContain('el.accept = art === "dokument" ? "application/pdf" : "image/*";');

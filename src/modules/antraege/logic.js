@@ -17,6 +17,7 @@ import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
+import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -924,3 +925,44 @@ export function checkinTagFehler(schichtTag, heute = new Date()) {
   if (!t || !h) return "";
   return t === h ? "" : CHECKIN_NUR_HEUTE;
 }
+
+// ============================================================
+//  07.11.2026 · TEAM-CHAT T2-a ÉTAPE 3 (v31) — ce que le formulaire Antrag
+//  MONTRE, sans rien décider. Fonctions pures : le modal (App.jsx
+//  AntragModal) les lit, sa logique d'envoi ne change pas.
+//  · antragZiel : « Kommt an » se lit dans LA table de routage
+//    (einreichenAbteilungLabel, MJ-D1) ; « Entscheidet » dans
+//    ENTSCHEID_RECHT — les profils PAR DÉFAUT du droit nommé (la Matrix
+//    peut les changer : le serveur reste juge, c15-e21).
+//  · antragSpanne : jours civils et jours ouvrés (lun–ven) de von→bis.
+//    Les Feiertage ne sont pas retirés ici : le compte du Urlaubskonto
+//    reste celui de abwesenheit (R3.2 ⑥).
+// ============================================================
+const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
+export function antragZiel(typ) {
+  const t = String(typ || "");
+  const r = ENTSCHEID_RECHT[t];
+  return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: r ? r[1].slice() : [] };
+}
+const isoTag = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
+/** Index du jour de semaine, LUNDI = 0 (comme DAYS_S), ou -1 si la date ne se lit pas. */
+export function antragWochentag(iso) {
+  const d = isoTag(iso);
+  return d ? (d.getUTCDay() + 6) % 7 : -1;
+}
+/** { tage, arbeitstage } de von à bis (bis vide = un jour), ou null si rien ne se compte. */
+export function antragSpanne(von, bis) {
+  const a = isoTag(von), b = isoTag(bis || von);
+  if (!a || !b || b < a) return null;
+  let tage = 0, arbeitstage = 0;
+  for (let d = new Date(a); d <= b && tage < 1000; d.setUTCDate(d.getUTCDate() + 1)) {
+    tage++;
+    if (d.getUTCDay() % 6 !== 0) arbeitstage++;
+  }
+  return { tage, arbeitstage };
+}
+/** Le mot précis du bouton d'envoi, par type (v31). Type inconnu → « Senden ». */
+export const ANTRAG_SENDEN = Object.freeze({
+  urlaub: "Urlaub beantragen", krank: "Krankmeldung senden", gespraech: "Gespräch anfragen",
+  sonstige: "Antrag senden", vorschuss: "Vorschuss beantragen", tausch: "Tausch anfragen",
+});
