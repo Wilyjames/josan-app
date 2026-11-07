@@ -1,6 +1,7 @@
 // ============================================================
 //  07.11.2026 · TEAM-CHAT T2-a ÉTAPE 3 — le formulaire Antrag (v31), les 11
-//  lignes du JETON A (base fa50f0de3) + l'import de la ligne 593.
+//  lignes du JETON A (base fa50f0de3) + l'import de la ligne 593 + la ligne 22041
+//  (Krank → Verwaltung, jeton A relayé par B le 07.11 15:56Z).
 //  La LOGIQUE ne change pas : mêmes champs, mêmes contrôles, même envoi.
 //  ① « Kommt an » se lit dans einreichenAbteilung (table unique MJ-D1),
 //     « Entscheidet » dans ENTSCHEID_RECHT (profils par défaut)
@@ -76,6 +77,9 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     expect(ligne(22035)).toContain("Pflicht");
     expect(ligne(22027)).toContain('"Optional"');
     expect(ligne(22062)).toContain('<span className="antrag-eur" aria-hidden="true">€</span>');
+    // JETON A (B 15:56Z, décision B 3t74) : l'aide Krank dit le destinataire de la table de routage.
+    expect(ligne(22041)).toContain('{tt("Geht direkt an die Verwaltung. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    expect(antragZiel("krank").kommtAn).toBe("Verwaltung");
     expect(ligne(22062)).toContain("value={betrag} onChange={e=>setBetrag(e.target.value)}");
   });
 
