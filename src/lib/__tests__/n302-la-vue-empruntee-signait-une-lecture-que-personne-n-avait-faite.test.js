@@ -214,7 +214,27 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     expect(bisElementende(APP, j)).not.toMatch(/quittiert/);
     // deux montages de cloche en tout : un seul reçoit la décision.
     expect((APP.match(/<NotificationBell /g) || []).length).toBe(2);
-    expect((APP.match(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g) || []).length).toBe(1);
+    // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B) — ma-v19 2b (7341e4a292) a posé la MÊME
+    // décision sur un TROISIÈME lieu, <MaAnschlaege> (le retrait de la confirmation de lecture des Aushänge) :
+    // le compte global de l'attribut passe de 1 à 2 sans que la cloche de la Disposition y gagne rien. Le banc
+    // compte donc l'attribut DANS chaque <NotificationBell> (1 pour la cloche MA, 0 pour celle de la Disposition),
+    // et exige que <MaAnschlaege> reçoive la décision. Plus strict qu'avant : un attribut ôté de la cloche MA,
+    // ou posé sur celle de la Disposition, fait rougir ce banc.
+    const ATTR = /quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g;
+    const jeCloche = (re) => { const out = []; for (const m of APP.matchAll(re)) out.push(bisElementende(APP, m.index)); return out; };
+    const glocken = jeCloche(/<NotificationBell /g);
+    expect(glocken.length).toBe(2);
+    expect(glocken.map((g) => (g.match(ATTR) || []).length).sort()).toEqual([0, 1]);   // une seule cloche la reçoit
+    const maCloche = glocken.find((g) => /who=\{\{art:"ma"/.test(g));
+    expect(maCloche, "la cloche MA").toBeTruthy();
+    expect((maCloche.match(ATTR) || []).length).toBe(1);   // et c'est celle du Mitarbeiter
+    // <MaAnschlaege> est monté DEUX fois (Heute et le panneau des Aushänge) ; chaque montage reçoit la décision :
+    // l'un par l'attribut littéral, l'autre par la constante locale tirée de la MÊME fonction (n°302, roles.js).
+    const anschlaege = jeCloche(/<MaAnschlaege /g);
+    expect(anschlaege.length).toBe(2);
+    for (const a of anschlaege) expect(a).toMatch(/quittiert=\{(maAnsichtLesequittung\(viewAs\)\.quittiert|quittiert)\}/);
+    expect(APP).toMatch(/const quittiert=maAnsichtLesequittung\(viewAs\)\.quittiert/);
+    expect((APP.match(ATTR) || []).length).toBe(2);             // cloche MA + Aushänge (Heute) : aucun autre lieu littéral
   });
 });
 
