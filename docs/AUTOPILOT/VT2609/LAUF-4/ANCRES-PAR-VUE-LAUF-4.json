@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T15:46:13.251Z",
+ "erzeugtAm": "2026-11-07T15:21:55.418Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3122,
+  "ancresDansLeCode": 3117,
   "vues": 77,
   "ancresIntrouvables": 218,
   "avecCandidate": 52,
@@ -4206,16 +4206,6 @@
   ],
   "*ma": [
    {
-    "anker": "antrag.tage",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 22023
-   },
-   {
-    "anker": "antrag.ziel",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21987
-   },
-   {
     "anker": "assistent.auftraege",
     "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
     "zeile": 53
@@ -5628,12 +5618,7 @@
    {
     "anker": "mitarbeiter-checkin",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "mitarbeiter-checkin-status",
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 97
+    "zeile": 57
    },
    {
     "anker": "mitarbeiter-connexion",
@@ -5683,12 +5668,12 @@
    {
     "anker": "mitarbeiter-tausch-antwort",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 458
+    "zeile": 408
    },
    {
     "anker": "mitarbeiter-vorschuss",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 308
+    "zeile": 258
    },
    {
     "anker": "pdf-seiten",
@@ -7409,22 +7394,22 @@
    {
     "anker": "antrag.",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 169
+    "zeile": 168
    },
    {
     "anker": "antrag.kollege-antwort-grund",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 288
+    "zeile": 287
    },
    {
     "anker": "antrag.kollege-antwort-zuruecknehmen",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 290
+    "zeile": 289
    },
    {
     "anker": "chefin-vorschuss",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 200
+    "zeile": 199
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -7455,11 +7440,6 @@
     "anker": "einsatzleiter-antr-urlaub-voir",
     "datei": "src/legacy/App.jsx",
     "zeile": 13599
-   },
-   {
-    "anker": "einsatzleitung-checkin-status",
-    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 457
    },
    {
     "anker": "lade.wache",
@@ -20905,6 +20885,21 @@
     "zeile": 76
    },
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -20932,122 +20927,102 @@
    {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 219
+    "zeile": 218
    },
    {
     "anker": "ma-chat.anhaengen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 689
+    "zeile": 654
    },
    {
     "anker": "ma-chat.anhaengen.dokument",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 693
+    "zeile": 656
    },
    {
     "anker": "ma-chat.anhaengen.galerie",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 694
+    "zeile": 658
    },
    {
     "anker": "ma-chat.anhaengen.kamera",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 691
-   },
-   {
-    "anker": "ma-chat.antraege",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 542
+    "zeile": 657
    },
    {
     "anker": "ma-chat.fil.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 238
+    "zeile": 232
    },
    {
     "anker": "ma-chat.lesung-zuruecknehmen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 550
+    "zeile": 516
    },
    {
     "anker": "ma-chat.nachricht-bearbeiten.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 619
+    "zeile": 583
    },
    {
     "anker": "ma-chat.nachricht-speichern.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 639
+    "zeile": 603
    },
    {
     "anker": "ma-chat.nachricht-text.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 635
+    "zeile": 599
    },
    {
     "anker": "ma-chat.nachricht-zurueckziehen.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 621
+    "zeile": 585
    },
    {
     "anker": "ma-chat.nachricht.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 603
+    "zeile": 567
    },
    {
     "anker": "ma-chat.vollbild",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 544
+    "zeile": 510
    },
    {
     "anker": "ma-einreichen",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 47
+    "zeile": 31
    },
    {
     "anker": "ma-einreichen.",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 23
+    "zeile": 16
    },
    {
     "anker": "ma-einreichen.blatt",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 16
+    "zeile": 35
    },
    {
-    "anker": "ma-einreichen.gruppe.",
+    "anker": "ma-einreichen.haeufig",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 18
+    "zeile": 37
+   },
+   {
+    "anker": "ma-einreichen.nach-abteilung",
+    "datei": "src/modules/chat/components/MaEinreichen.jsx",
+    "zeile": 39
    },
    {
     "anker": "ma-meine-antraege",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 45
+    "zeile": 29
    },
    {
     "anker": "ma-team.kopf",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 43
-   },
-   {
-    "anker": "ma-team.neu",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 321
-   },
-   {
-    "anker": "ma-team.neu.abt.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 338
-   },
-   {
-    "anker": "ma-team.neu.blatt",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 324
-   },
-   {
-    "anker": "ma-team.neu.bst.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 328
+    "zeile": 27
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -23802,6 +23777,21 @@
   ],
   "material": [
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "chefin-material-admin",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1278
@@ -23839,7 +23829,7 @@
    {
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "zeile": 455
+    "zeile": 458
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -24604,6 +24594,21 @@
   ],
   "matverfolgung": [
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "chefin-material-admin",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1278
@@ -24641,7 +24646,7 @@
    {
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "zeile": 455
+    "zeile": 458
    },
    {
     "anker": "erfahrung.festhalten",
@@ -25685,6 +25690,21 @@
   ],
   "msgs": [
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -25707,7 +25727,7 @@
    {
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "zeile": 455
+    "zeile": 458
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -25727,7 +25747,7 @@
    {
     "anker": "msgs",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
-    "zeile": 131
+    "zeile": 132
    },
    {
     "anker": "pdf-seiten",
@@ -37545,8 +37565,23 @@
      "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
      "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3"
     ],
-    "ancresDeLaVue": 22,
+    "ancresDeLaVue": 25,
     "candidates": [
+     {
+      "anker": "chat.reaktion.chip",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 31
+     },
+     {
+      "anker": "chat.reaktion.leiste",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 18
+     },
+     {
+      "anker": "chat.reaktion.plus",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 36
+     },
      {
       "anker": "postfach.fil-archivieren.",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
@@ -37571,11 +37606,6 @@
       "anker": "postfach.zeige-archiv",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
       "zeile": 145
-     },
-     {
-      "anker": "postfach.zeige-offen",
-      "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 142
      }
     ]
    }
@@ -39621,7 +39651,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 37,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -39629,39 +39659,39 @@
       "zeile": 67
      },
      {
+      "anker": "chat.reaktion.chip",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 31
+     },
+     {
+      "anker": "chat.reaktion.leiste",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 18
+     },
+     {
+      "anker": "chat.reaktion.plus",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 36
+     },
+     {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 219
+      "zeile": 218
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 689
+      "zeile": 654
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 693
+      "zeile": 656
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 694
-     },
-     {
-      "anker": "ma-chat.anhaengen.kamera",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 691
-     },
-     {
-      "anker": "ma-chat.antraege",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 542
-     },
-     {
-      "anker": "ma-chat.fil.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 238
+      "zeile": 658
      }
     ]
    },
@@ -39671,7 +39701,24 @@
      "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
      "2026-12-10|lohn|chat-antwort|M06#woche3"
     ],
-    "ancresDeLaVue": 22
+    "ancresDeLaVue": 25,
+    "candidates": [
+     {
+      "anker": "chat.reaktion.chip",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 31
+     },
+     {
+      "anker": "chat.reaktion.leiste",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 18
+     },
+     {
+      "anker": "chat.reaktion.plus",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 36
+     }
+    ]
    }
   },
   "mitarbeiter-chat-schicht": {
@@ -39692,7 +39739,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 37,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -39700,39 +39747,39 @@
       "zeile": 67
      },
      {
+      "anker": "chat.reaktion.chip",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 31
+     },
+     {
+      "anker": "chat.reaktion.leiste",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 18
+     },
+     {
+      "anker": "chat.reaktion.plus",
+      "datei": "src/modules/chat/components/Reaktionen.jsx",
+      "zeile": 36
+     },
+     {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 219
+      "zeile": 218
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 689
+      "zeile": 654
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 693
+      "zeile": 656
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 694
-     },
-     {
-      "anker": "ma-chat.anhaengen.kamera",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 691
-     },
-     {
-      "anker": "ma-chat.antraege",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 542
-     },
-     {
-      "anker": "ma-chat.fil.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 238
+      "zeile": 658
      }
     ]
    }
@@ -40475,12 +40522,12 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 20,
+    "ancresDeLaVue": 19,
     "candidates": [
      {
       "anker": "chefin-vorschuss",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-      "zeile": 200
+      "zeile": 199
      }
     ]
    },
