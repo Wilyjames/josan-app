@@ -1236,3 +1236,16 @@ Les 10 gestes guéris au RENDU 1 étaient ceux de `zuordnungPeriodeSpeichern` (4
 **m-1.** `tor-anwesenheit-fahrtStatusMelden` déclare une porte qu'aucun geste ne porte sous ce nom : 0 écart au juge, et les 256 gestes de cette lecture sont écartés par le Drehbuch. Il est inerte, et sa note est périmée. Je ne le retire pas sans K9, à qui la note revient.
 
 **m-2.** C'est un constat pour K9, déjà nommé au §07.11 (premier pas) : une recette sans clic qui agit reste « jouable pour de bon ».
+
+## 07.11.2026 — koordination, fin du domaine : DEUX GABARITS, QUATRE MOTIFS
+
+Lignes lues sur `39f14f7cc` (train 24 déployé). Juge après ce pas : 5 351 jouables (+3, tous attendus « ok », 0 devenu fautif).
+
+**Écrits :**
+- `koordinationRepository.berichtAnlageEntfernen` : vue `todos`, `[data-testid="meine-berichte"] [data-anker="bericht-anlage-entfernen"][data-id="${eingabe.anlageId}"]` (`TodoEcke.jsx:165`, `BerichtEingang.jsx:139`). L'`anlageId` du geste est RÉEL : +3 jouables, rien demandé à K4. Aucune boîte sur ce chemin.
+- `koordinationRepository.zielRueckmelden` : vue `todos`, MeineZiele, carte par le titre, bouton « Erledigt melden » sans ancre (`MeineZiele.jsx:174, :198`), note facultative puis `bestaetige`. `titel` à K4 (cause ii) ; autre issue, une ancre et `data-id` (cause iv, ANC).
+
+**Motifs :**
+- `koordinationRepository.zielStatus` — **(iii+iv), non posable tel quel.** Deux chemins selon l'état du Ziel au moment du jeu, que l'`eingabe` ne porte pas : `gemeldet` → « Abschließen » (`teamleiter-ziel-pruefung`, `TeamleiterBereich.jsx:1277`) puis la boîte `zielAbschliessenFrage` ; tout autre état → bouton « erreicht » / « verfehlt » SANS ancre et sans boîte (`:1280-1281`). L'id est en prose (ii). Un gabarit qui choisirait un chemin serait faux pour l'autre. Remède : une ancre par statut (`teamleiter-ziel-status-<s>`, ANC) et `zustand` au geste.
+- `koordinationRepository.entscheidungAblehnen` — **(v).** Aucun appelant dans un composant : la porte n'est exposée que par `koordination/hooks.js:136`. Un geste d'écran qui n'existe pas ne s'écrit pas.
+- `koordinationRepository.entscheidungZuruecknehmen` et `.entscheidungAufschubZuruecknehmen` — **(v), effet de bord.** Leur seul appelant est `dossierRepository.wiederOeffnen` (`smart/dossierRepository.js:231, :233`), selon le `stand` du dossier. Le geste d'écran est celui du dossier (panneau « rouvrir » de `DossierSchirm`), porte du paquet CET-S1 (LOTS.md §VAGUE 2) : même précédent que les quatre `fahrer*` (16.10). Le geste de koordination ne porte d'ailleurs pas l'id du dossier.
