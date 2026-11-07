@@ -1,9 +1,8 @@
-# ÉTAT C — 08:29Z
-- ACCEPTÉS : hotfix-logo 95a8ff9bf ; K2 634514f37 ; CET 4+1-bis 4d3b5c904 ; CET-S3 e5458780 ; doku-mineurs 8d964243f (deltas en contre-relecture).
-- REJETÉS (attendent delta) : lohn-mineurs T2 8929ad72a (ESLint seul, paie conforme) ; K12 p1 ; ANC1 p1.
-- En relecture : team-chat 1636d2d35 (C.rel-dt, urgent A) ; K4 delta c289b35f8 ; K12 p2/p3 ; CET-S1, CET-S2 ; T1 delta 01112c648 (C.aud-vorschl) ; t25 + delta mae/mi5 t25b (C.rel-t25).
-- Nouveaux : C.rel-m4 (B.m4), C.rel-didem (B.didem, argent).
-- Attentes B : GF-03 (B.kosten), V1/V2 (B.notation), audit-2 notif (B.notif), refonte-reste (B.r1 → C.rel-css).
+# ÉTAT C — 08:40Z
+- ACCEPTÉS depuis 08:28Z : T1b 01112c648 (135300 posable ; R3 Majeur droits non bloquant → B.admin) ; doku-mineurs 55d78bed3 (C.aud-doku archivé) ; K4 T2 c289b35f8 (union 2 lignes avec t25 7b227a963) ; CET 4 fin df8d8c830.
+- REJETÉ : K12 p2+p3 bb3febcd6 (majeur p1 seul).
+- En relecture : team-chat 1636d2d35 (C.rel-dt) ; refonte-reste 85d11f363 (C.rel-css) ; D-IDEM ecce39426 (C.rel-didem) ; K4 R3 5f3518183 ; K2 delta 4137a62ef ; ANC1 delta ceb832f98 ; file CET 5/6/7 + CET-S1/S2 ; train 25 (C.rel-t25).
+- Attentes B : lohn-mineurs ESLint (B.paie), K12 p1 (B.k12), GF-03 (B.kosten), V1/V2 (B.notation), R3 (B.admin), audit-2 notif (B.notif), M4 (B.m4).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
