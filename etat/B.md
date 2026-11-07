@@ -776,3 +776,7 @@
 
 ## 20:02Z SYNC
 - Sync envoyée à A (xuik) et à C (q1s1). Partage de A (ej0i) appliqué, Material et photos chez B.ma3. B.ma2 ouverte (statut, sondages, vocaux). Jetons ghbb et 210000 transmis à B.dispo. Maquette de référence coord/maquette-ma-v22 c5961609e envoyée aux fenêtres. Dispo EN PAUSE TOTALE.
+
+## 20:07Z
+- PROD = 09734a96e (ln-grund-angleich déployé). Toutes les fenêtres prévenues.
+- k4-0 reçu (enyj) : Heute chez la fenêtre MA de A ; Für dich en composant (segment Team MA, export pour Heute) ; compte test avec Schichten demandé à A.
