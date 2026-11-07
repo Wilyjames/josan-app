@@ -44,9 +44,10 @@ import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
 import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
-import { HeuteWoche, NeuInTeam, AllesZurSchicht, HeuteFrei } from "../../maHeute/components/HeuteKarten.jsx";
-import { heuteSchichten, heuteHauptSchicht, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
+import { HeuteWoche, AllesZurSchicht, HeuteFrei } from "../../maHeute/components/HeuteKarten.jsx";
+import { heuteSchichten, heuteHauptSchicht, wocheMoSo } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
+import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
 
 const MAX_PUNKTE = 3;
 
@@ -209,8 +210,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
       {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]
-        ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} /> : null}
-      {q ? <NeuInTeam nachrichten={neuInTeam(q.msgs, q.me && q.me.id)} ungelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
+        ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
+      {q ? <NeuInTeamQuellen data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
       {!q && woche ? (
         <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
           <div className="sx-karte-kopf">

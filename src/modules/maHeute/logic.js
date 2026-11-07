@@ -169,3 +169,24 @@ export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
   const v = mit.find((x) => x.p.phase === "vor"); if (v) return v.s;
   return mit[mit.length - 1].s;
 }
+
+/** « Neu in Team » mêlé (maquette v22) : Disposition, fils de SES Baustellen et
+ *  ses fils d'Abteilung — le dernier mot de chaque fil, du plus récent au plus
+ *  ancien, sans ses propres messages. Lecture seule : rien n'est marqué lu. */
+export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3 } = {}) {
+  // « mine » comme l'écran Team (MaChatSchichten:598) : vonId d'abord, sinon le nom
+  const mein = (m) => (m.vonId ? m.vonId === michId : (!!name && m.vonName === name));
+  const out = [];
+  for (const m of (dispoMsgs || [])) if (m && m.maId === maId && m.from === "dispo")
+    out.push({ id: "d-" + m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts || "", ziel: { art: "dispo" } });
+  for (const b of (baustellen || [])) {
+    const L = (b && Array.isArray(b.messages) ? b.messages : []).filter((m) => m && !m.geloescht && !mein(m));
+    const m = L[L.length - 1];
+    if (m) out.push({ id: "b-" + b.konvId + "-" + (m.id || m.ts), art: "baustelle", wer: m.vonName || m.vonRolle || "Team", wo: b.baustelle || "",
+      text: String(m.text || "").slice(0, 160), ts: m.ts || "", ziel: { art: "baustelle", konvId: b.konvId } });
+  }
+  for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero)
+    out.push({ id: "a-" + f.konvId, art: "abteilung", wer: f.letzterVon || (f.abteilung && f.abteilung.label) || "Abteilung",
+      wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
+  return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
+}
