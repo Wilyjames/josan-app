@@ -526,3 +526,14 @@
 - Boîte vide. Demande de migration team_gruppen (rt0c) en attente chez A.
 - B.dispo a lu le relais (13:16Z). Suite complète en cours, RENDU vers C.rel-dt ensuite.
 - Prochain passage : 13:30Z.
+
+## 13:32Z — Inhaber valide MA v19 + Team v36, demande la prod
+- B.design B37 : concept Team validé ; Ausfallschichten restent LN-pflichtig (règle 55, sans écart) ; « Alle Mitarbeiter » ouvert à tous.
+- B.design B38 : demande de mise en production. Découpage :
+  - team-chat (B.dispo) : étapes 3 à 5, JETON 203200 team_gruppen (A u0l3), puis 6 et 7 ;
+  - team-alle-offen (B.k2, Opus, coord/team-alle-offen-t27) : DEMANDE auyj ;
+  - ma-v19-angleich (B.k4, Sonnet, coord/ma-v19-angleich-t27) : DEMANDE 7g6r, phase 1 inventaire ;
+  - Kraftstoff Rest : déjà au train 26 ;
+  - sondages, rendez-vous, vocaux, statut, Anforderungen : en attente d arbitrage de Wilfrid.
+- A informé (om1d) ; réponse à B.design (pybq).
+- Prochain passage : 13:40Z.
