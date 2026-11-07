@@ -25,6 +25,8 @@
 --  au seul supabase_read_only_user, confirmé par A).
 -- NICHT GEÄNDERT : aucune fonction de parité, aucun registre, aucune donnée ;
 --  aucun objet de droits-fuites.
+-- NUMÉRO : 20261107100300, confirmé par A (bus 20261107T204819Z-A-B_trig-ew4f) ;
+--  20261107100200 est posée en prod (1/1).
 -- REJOUABLE : create or replace. ROLLBACK : rejouer 20261107100200.
 -- Banc : src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js
 -- =============================================================================
