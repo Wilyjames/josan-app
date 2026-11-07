@@ -8,7 +8,8 @@ NS = lambda x: f"lower(btrim(regexp_replace(coalesce({x}, ''), '\\s+', ' ', 'g')
 HEUTE = "(now() at time zone 'Europe/Berlin')::date"
 versions = [v for v in open(f"{D}/versions.txt").read().strip(",\n").split(",") if v]
 Q = {}
-Q["00_lisez_moi"] = ("select 'Comptages seulement (aucun nom, aucun id). Aucune fonction de l''app appelée : kv_ts et namens_schluessel recopiés en ligne. "
+# (lisez-moi retiré : l’outil lancer-ro n’accepte que des requêtes de données)
+_LISEZ_MOI = ("select 'Comptages seulement (aucun nom, aucun id). Aucune fonction de l''app appelée : kv_ts et namens_schluessel recopiés en ligne. "
   "Partie A6 = audit-droits ; parties PS-xx = bancs C.aud-plan traduits en contrôles prod ; 70 = droits-fuites relecture B1 ⑦. "
   "Les requêtes « pose » (x0) disent si l''objet du correctif est en place ; les « données » (x1+) mesurent le symptôme.' as note")
 vl = ",".join(f"('{v}')" for v in versions)

@@ -75,7 +75,8 @@ src as (
 )
 """
 Q = {}
-Q["00_lisez_moi"] = "select 'Comptages seulement, aucun nom ni id. Simule bestaetigung_erinnern (120600 + 150200) en SQL pur. Moment simulé : now(), ou SET josan.simul_jetzt = ''2026-11-08 07:23+01'' avant (le premier passage du cron ma-fristen-glocken, 23 6 * * * UTC). Le run réel ne part qu''entre 07:00 et 20:59 Berlin.' as note"
+# (lisez-moi retiré : l’outil lancer-ro n’accepte que des requêtes de données)
+_LISEZ_MOI = "select 'Comptages seulement, aucun nom ni id. Simule bestaetigung_erinnern (120600 + 150200) en SQL pur. Moment simulé : now(), ou SET josan.simul_jetzt = ''2026-11-08 07:23+01'' avant (le premier passage du cron ma-fristen-glocken, 23 6 * * * UTC). Le run réel ne part qu''entre 07:00 et 20:59 Berlin.' as note"
 Q["01_interrupteur_et_cron"] = """select
   (select c.value ->> 'bestaetigung:erinnerung_server' from public.app_config c where c.key = 'read_from') as schalter_wert_brut,
   (select count(*) from cron.job j where j.jobname = 'ma-fristen-glocken') as cron_jobs,
