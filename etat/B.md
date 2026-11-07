@@ -563,3 +563,9 @@
 ## 13:55Z — EXCEPTION hotfix confirmée par B (ordre direct de Wilfrid)
 - Tout le design v21/v37 part en hotfix, base et droits compris. Aucun train normal.
 - Garde-fous inchangés : relecture C, merge-tree contre d04b54d73, staging puis prod, A seul.
+
+## 13:58Z
+- team-alle-offen 2911aaf72 ACCEPTÉ FINAL par C.aud-droits, signalé à A pour le hotfix. B.k2 passe à ma-checkin-ns.
+- B.k4 : 2a-bis 92a74c6f0 en relecture ; K4 T3 5f3518183 ACCEPTÉ ; RENDU 4 K4 025135734 en relecture.
+- B.notif : banc S4 livré (mutant tué), RENDU à A.t24 et C.aud-notif.
+- Prochain passage : 14:06Z.
