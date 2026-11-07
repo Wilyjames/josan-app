@@ -85,7 +85,8 @@ describe("T2-a étape 3 · écran Team MA", () => {
     const vue = renderToStaticMarkup(<MaChatSchichten data={DATA} name="Testa Muster" me={{ id: "ma-x" }} nurLesen />);
     expect(vue).not.toContain('data-anker="ma-team.neu"');
     const css = lies("../../../styles/maPremium.js");
-    expect(css).toMatch(/\.chat-fab\{position:fixed;right:16px;bottom:calc\(76px \+ env\(safe-area-inset-bottom\)\);z-index:55;width:56px;height:56px;border-radius:50%;border:0;background:var\(--st-ok\)/);
+    // RECALAGE NOMMÉ (MJ-R1/R2, C.rel-dt oj0b) : z 55 passait au-dessus de .modal-bg (50) — 45, sous les modales, au-dessus du J (35).
+    expect(css).toMatch(/\.chat-fab\{position:fixed;right:16px;bottom:calc\(76px \+ env\(safe-area-inset-bottom\)\);z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var\(--st-ok\)/);
     const src = lies("../components/MaChatSchichten.jsx");
     const blatt = src.slice(src.indexOf('data-anker="ma-team.neu.blatt"'));
     expect(blatt.indexOf("Meine Baustellen")).toBeLessThan(blatt.indexOf("Abteilungen"));

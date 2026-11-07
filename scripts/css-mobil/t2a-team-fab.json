@@ -1,0 +1,136 @@
+{
+ "basis": "http://localhost:5199",
+ "groessen": [
+  [
+   320,
+   640
+  ],
+  [
+   375,
+   812
+  ],
+  [
+   414,
+   896
+  ],
+  [
+   768,
+   1024
+  ],
+  [
+   1024,
+   768
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   568,
+   320
+  ],
+  [
+   844,
+   390
+  ]
+ ],
+ "rot": 0,
+ "erg": [
+  {
+   "w": 320,
+   "h": 640,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "R": [],
+   "j": true,
+   "fab": true,
+   "zFab": "45",
+   "modal": {
+    "offen": true,
+    "fabOben": false
+   }
+  }
+ ]
+}

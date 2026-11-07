@@ -92,8 +92,10 @@ ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
 /* 07.11.2026 · T2-a étape 3 : bouton flottant « Neue Nachricht » (vert, 56 px, en bas à droite, au-dessus de la barre),
    icônes de couleur par destinataire, et la mise en forme v31 des formulaires (cartes, focus vert, montant en grand,
    envoi fixe en bas) — jetons seulement. */
-${S} .chat-fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-xl);box-shadow:0 6px 18px color-mix(in srgb,var(--tinte) 22%,transparent)}
+${S} .chat-fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-xl);box-shadow:0 6px 18px color-mix(in srgb,var(--tinte) 22%,transparent)}
 ${S} .chat-fab:active{transform:scale(.96)}
+/* MJ-R1/R2 (C.rel-dt oj0b) : z 45 — sous .modal-bg (z 50, styles.js:878), au-dessus du J (z 35) ; au téléphone (≤ 620 px, où le J .maapp est à droite 12 px, bas = barre + 12 px, 48 px — styles.js:21064) le FAB se pose JUSTE AU-DESSUS du J, sur le même axe, 12 px d'écart. */
+@media (max-width:620px){${S} .chat-fab{right:calc(var(--sp-3) - 4px);bottom:calc(var(--mobbar-raum) + var(--sp-3) + 48px + var(--sp-3) + env(safe-area-inset-bottom))}}
 ${S} .chat-neu{margin-top:8px}
 ${S} .cak-ic.ton-disposition{background:color-mix(in srgb,var(--st-info) 16%,transparent)}
 ${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,transparent)}

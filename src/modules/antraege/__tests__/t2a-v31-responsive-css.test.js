@@ -32,3 +32,19 @@ describe("v31 · la colonne du formulaire", () => {
     expect(regel(".maapp .modal .antrag-art")).toContain("grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))");
   });
 });
+
+// MJ-R1 / MJ-R2 (C.rel-dt oj0b) : le bouton flottant « Neue Nachricht » sous les modales, au-dessus du J.
+// La mesure au navigateur (centre du J = J, centre du FAB ≠ FAB sous une modale, 8 tailles) est
+// scripts/css-mobil/t2a-team-fab.mjs : 16 rouges sur 3ca3b7f9b (t2a-team-fab-vorher.json), 0 après.
+const S = ".macontent:not([data-ma-tab=heute]):not([data-ma-tab=plan])";   // le préfixe de maPremium.js:22
+describe("MJ-R1 / MJ-R2 · le FAB Team", () => {
+  const css = (sel) => { const i = MA_PREMIUM_CSS.indexOf(sel); return i < 0 ? "" : MA_PREMIUM_CSS.slice(i, MA_PREMIUM_CSS.indexOf("}", i) + 1); };
+  it("① z-index sous .modal-bg (50) et au-dessus du J (35)", () => {
+    const z = Number((/z-index:(\d+)/.exec(css(`${S} .chat-fab{`)) || [])[1]);
+    expect(z).toBeGreaterThan(35);
+    expect(z).toBeLessThan(50);
+  });
+  it("② au téléphone, le FAB est posé au-dessus du J (même bas que styles.js:21064, + 48 px + 12 px)", () => {
+    expect(MA_PREMIUM_CSS).toContain(`@media (max-width:620px){${S} .chat-fab{right:calc(var(--sp-3) - 4px);bottom:calc(var(--mobbar-raum) + var(--sp-3) + 48px + var(--sp-3) + env(safe-area-inset-bottom))}}`);
+  });
+});
