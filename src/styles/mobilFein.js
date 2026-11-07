@@ -81,7 +81,7 @@ export const MOBIL_FEIN_CSS = `
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
  .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}
  .mz-zeile-kopf{gap:var(--sp-1) 6px}
- .mz-zeile-kopf>.mz-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+ .mz-zeile-kopf>.mz-name{flex:1 1 100%;min-width:0;overflow-wrap:break-word}   /* B.t25 : un NOM, des mots — break-word (v10.ein-wort-bricht-nicht-in-der-mitte) */
  .mz-schlange>.mz-hinweis{margin-top:var(--sp-3)}
  .uke-beduerfnisse{row-gap:var(--sp-1)}
  .uke-beduerfnisse>.chk{margin-block:0}
@@ -92,7 +92,7 @@ export const MOBIL_FEIN_CSS = `
 }
 @media screen and (max-width:430px){
  .maapp .mahead .ma-gruss{display:none}
- .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+ .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
  .maapp .tabbar button>span{letter-spacing:0}
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
 }
