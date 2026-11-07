@@ -855,3 +855,4 @@
 - B.ma2 delta 🎤 5046fc5f4 → C.rel-dt.
 - 22:02Z me28 (liste complète des rouges) → B.ma3, heure demandée. l6yy → B.dispo. Plan : v22 > 03.11 (décision B, soumise à Wilfrid). m-L1 RENDU ae0b02b8f. Porte k4-1 conforme (ny6r).
 - 22:03Z B.ma3 coupe : tête 1 (1b580b71e9, 12 sujets) RENDU vers 22:25Z ; tête 2 (rollen-inventar-wache, wache1, K4-PLUS, aud-d08) vers 23:30Z. Signalé à A.
+- 22:05Z TÊTE 1 rouges aa4e7e63eb → C.rel-dt (relayée à A par B). B.ma3 sur la tête 2, en lecture seule.
