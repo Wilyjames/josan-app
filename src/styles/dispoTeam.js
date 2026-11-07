@@ -139,7 +139,6 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-antworten-edit .inp{margin:0;height:36px;width:120px;max-width:40%}
 .dt-optionen{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .dt-verweis-dazu,.dt-absagen{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx);background:transparent;border:none;padding:0;cursor:pointer;align-self:flex-start}
-.dt-push{margin:0 4px 12px}
 .dt-ehemalige>summary{cursor:pointer;list-style:none}
 .dt-ehemalige>summary::-webkit-details-marker{display:none}
 .dt-ehemalige>summary::before{content:"▸";margin-right:6px}
