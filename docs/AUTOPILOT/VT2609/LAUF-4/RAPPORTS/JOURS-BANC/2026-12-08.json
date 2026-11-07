@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-08",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-08T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-07.json",
   "banc": {
@@ -14,26 +14,26 @@
     "ausgeschlossen": 0,
     "fehlerhaft": 20,
     "ursachen": {
-      "aucune recette": 11,
       "gabarit sans valeurs": 1,
+      "aucune recette": 11,
       "essai interdit sans ancre": 8
     }
   },
   "gespielt": 206,
   "summe": {
-    "PASS": 142,
-    "FAIL": 38,
-    "NICHT_SPIELBAR": 7,
+    "PASS": 137,
+    "FAIL": 44,
+    "NICHT_SPIELBAR": 6,
     "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 540,
-    "gesten_ms": 251866,
-    "gesamt_ms": 252406
+    "aufbau_ms": 498,
+    "gesten_ms": 222965,
+    "gesamt_ms": 223463
   },
   "klassen": {
-    "FAIL": 38,
-    "NICHT_SPIELBAR": 7,
+    "FAIL": 44,
+    "NICHT_SPIELBAR": 6,
     "MONDE": 19
   },
   "ecarts": [
@@ -161,14 +161,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (36 en tout)"
+      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (34 en tout)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M04-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (36 en tout)"
+      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (34 en tout)"
     },
     {
       "id": "2026-12-08|kraftstoff|beleg-pruefen|nr12#v3",
@@ -182,14 +182,14 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (7 au registre)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M05-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (36 en tout)"
+      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (34 en tout)"
     },
     {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
@@ -213,20 +213,6 @@
       "zitat": "aucune position de coûts « Innenreinigung » au registre (13 en tout)"
     },
     {
-      "id": "2026-12-08|verwaltung|psa-liefern|bestellung#v3",
-      "tor": "verwaltungRepository.psaBestellungLiefern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
-    },
-    {
-      "id": "2026-12-08|verwaltung|psa-lieferung-zuruecknehmen|bestellung#v3",
-      "tor": "verwaltungRepository.psaLieferungStornieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
-    },
-    {
       "id": "2026-12-08|k10-mitarbeiter-refus-material-materialrepository-uebergabebestaetigen#deckung",
       "tor": "materialRepository.uebergabeBestaetigen",
       "verdict": "FAIL",
@@ -238,21 +224,14 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
-    },
-    {
-      "id": "2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3",
-      "tor": "verwaltungRepository.psaBestellungLiefern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (7 au registre)"
     },
     {
       "id": "2026-12-08|teamleiter|aufgabe-geprueft|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (7 au registre)"
     },
     {
       "id": "2026-12-08|teamleiter|bericht-entwurf|entwurf#v3",
@@ -276,18 +255,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M01#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-08|unterkunft|t9-9-teilzahlung|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (4 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (4 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-korrigieren|U02#v3",
@@ -297,25 +283,32 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zahlung nicht gefunden."
     },
     {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M07#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-08|unterkunft|t9-9-doppelt|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (1 en tout)"
-    },
-    {
-      "id": "2026-12-08|unterkunft|zahlung|U03#v3",
-      "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (1 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (4 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (1 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (4 en tout)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M09#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
@@ -329,7 +322,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
+      "zitat": "17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
@@ -364,7 +357,7 @@
       "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
+      "zitat": "relecture en échec : ln (17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003 · 28 000,00 € » (états vus : offen))"
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
@@ -374,39 +367,25 @@
       "zitat": "2 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (montants vus : 90.324,01 €, 126.394,25 €, 29.790,24 €, 36.070,24 €)"
     },
     {
-      "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
-      "tor": "materialRepository.rueckgabeEntscheiden",
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M10#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (6 en tout)"
-    },
-    {
-      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
-    },
-    {
-      "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (7 en tout)"
     },
     {
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (43 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -423,11 +402,53 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M06#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M08#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M12#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M13#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
       "tor": "koordinationRepository.todoLoeschen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)>"
+      "zitat": "id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)> : koordinationRepository.uebersicht(session teamleiter) › todos : aucun tâche titré « Keine Lohnfreigabe durch Dokumente » (7 en tout)"
     },
     {
       "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -442,6 +463,13 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Schreibrechte für Aufgaben & Berichte »"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre ist schon geschlossen. · schon_geschlossen"
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -483,7 +511,14 @@
       "tor": "lehrenRepository.lehreSchliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
+      "zitat": "relecture en échec : ln (17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M14#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     }
   ],
   "injouables": {
@@ -518,12 +553,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 38,
+    "A": 33,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 11,
     "I": 0,
     "M": 19,
-    "OFFEN": 164
+    "OFFEN": 158
   }
 }

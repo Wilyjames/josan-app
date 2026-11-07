@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:46",
+   "uhr": "2027-01-07T23:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -82,7 +82,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:47",
+   "uhr": "2027-01-07T23:43",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -158,7 +158,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:48",
+   "uhr": "2027-01-07T23:44",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -234,7 +234,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:49",
+   "uhr": "2027-01-07T23:45",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -319,7 +319,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:50",
+   "uhr": "2027-01-07T23:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -392,7 +392,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:51",
+   "uhr": "2027-01-07T23:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -448,7 +448,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:52",
+   "uhr": "2027-01-07T23:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -504,7 +504,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:53",
+   "uhr": "2027-01-07T23:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -576,7 +576,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:54",
+   "uhr": "2027-01-07T23:50",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -646,7 +646,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:55",
+   "uhr": "2027-01-07T23:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -720,7 +720,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:56",
+   "uhr": "2027-01-07T23:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -794,7 +794,7 @@
   {
    "id": "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:57",
+   "uhr": "2027-01-07T23:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -881,6 +881,334 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|gf|passage-ecran-final|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
+   "tor": "notationRepository.stellungnahmeLoeschen",
+   "torOrt": "src/modules/notation/repository.js:1128",
+   "eingabe": {
+    "id": "st-vt2609-b05-2026-11-28",
+    "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notation"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "notation",
+     "anker": "notation",
+     "ort": "Notation & Stellungnahme › Stellungnahme › Löschen (motif obligatoire à l'écran)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "stellungnahme_geloescht"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:notationRepository.stellungnahmeLoeschen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau : la Stellungnahme supprimée avec les malus qu'elle avait posés et les cloches qu'elle avait envoyées (notationRepository.stellungnahmeLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "rezept": {
+    "schirm": "notation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.stellungnahmeLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Stellungnahme › Löschen (motif obligatoire à l'écran) »"
+   },
+   "nach": [
+    "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|fuhrpark|passage-ecran-final|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:55",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1673)",
+   "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
+   "eingabe": {
+    "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
+    "grund": "LAUF 4, essai : période saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzzuord",
+     "anker": "fuhrpark-periode-loeschen",
+     "ort": "Zuordnung › Historie › 🗑 Periode löschen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "zuordnung_periode_geloescht"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkRepository.zuordnungPeriodeLoeschen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-30 (monde jetable) ; voir 2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Dennis Baum : une période de l'historique de Zuordnung (la preuve de qui a conduit la voiture pendant ce temps) ; si elle était ouverte, le véhicule perd son conducteur courant (fuhrparkRepository.zuordnungPeriodeLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-30, monde jetable)",
+   "rezept": {
+    "schirm": "fzzuord",
+    "anker": [
+     "fuhrpark-periode-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+   },
+   "funktion": [
+    "BE|fuhrpark|fuhrpark-periode-loeschen"
+   ],
+   "nach": [
+    "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|projektmanager|passage-ecran-final|anschlaegeRepository.loeschen#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:56",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
+   "tor": "anschlaegeRepository.loeschen",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
+   "eingabe": {
+    "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
+    "grund": "LAUF 4, essai : Aushang abgelaufen",
+    "von": "Ruben Alt",
+    "vonRolle": "projektmanager"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "msgs",
+     "anker": "pm-aushang-suivi",
+     "ort": "Mitteilungen › Schwarzes Brett › ✕ Löschen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "geloescht"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:anschlaegeRepository.loeschen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Ruben Alt : le retrait d'un Aushang du Brett ; ses signatures restent, sa pièce jointe passe au statut archiviert (anschlaegeRepository.loeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "rezept": {
+    "schirm": "msgs",
+    "anker": [
+     "pm-aushang-suivi"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+   },
+   "funktion": [
+    "BE|projektmanager|pm-aushang-suivi",
+    "BE|material|material-aushang-publier"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|unterkunft|passage-ecran-final|unterkunftZahlungRepository.loeschen#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:57",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1847)",
+   "tor": "unterkunftZahlungRepository.loeschen",
+   "torOrt": "src/modules/unterkunft/repository.js:1847",
+   "eingabe": {
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
+    "akteur": "Rita Falk",
+    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-faelligkeit-loeschen",
+     "ort": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "zahlung_geloescht"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:unterkunftZahlungRepository.loeschen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-30 (monde jetable) ; voir 2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk : une échéance du plan retirée, motif obligatoire ; le Verlauf garde Soll et Ist (unterkunftZahlungRepository.loeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-30, monde jetable)",
+   "rezept": {
+    "schirm": "unterkunft",
+    "ankerVorschlag": [
+     "unterkunft-faelligkeit-loeschen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "funktion": [
+    "BE|unterkunft|unterkunft-faelligkeit-loeschen"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle"
    ]
   },
   {

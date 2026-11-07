@@ -57,9 +57,8 @@ html,body{overscroll-behavior-y:none}
   background-color:#0C1826;
   background-image:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#9AA6B5}
 #boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease;max-width:100%;padding:0 12px;box-sizing:border-box}
-#boot0 .b0logo{display:block;width:200px;height:auto;overflow:visible;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));animation:b0float 2.8s ease-in-out infinite}   /* 06.11 design : le trait or, plus la pastille blanche */
-#boot0 .b0logo path{stroke-dasharray:1;stroke-dashoffset:1;animation:b0draw 3.6s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes b0draw{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@media (prefers-reduced-motion:reduce){#boot0 .b0logo path{animation:none;stroke-dashoffset:0}}
+#boot0 .b0logo{display:block;width:200px;height:auto;overflow:visible;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}   /* 06.11 design : le trait or, plus la pastille blanche. 07.11 hotfix (Wilfrid : « au chargement de la page comme c est rapide il faut laisser le logo non animé ») : plus de flottement ni de tracé, le logo est posé, entier */
+#boot0 .b0logo path{stroke-dasharray:none;stroke-dashoffset:0}
 #boot0 .b0mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 #boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:6px;padding-left:6px}
 #boot0 .b0mark i{color:#C29A4B;font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
@@ -68,7 +67,6 @@ html,body{overscroll-behavior-y:none}
   background:linear-gradient(90deg,transparent,#C29A4B,#EAD9AE,transparent);animation:b0slide 1.25s ease-in-out infinite}
 #boot0 .b0sub{font-size:12px;letter-spacing:2.5px;color:#9AA6B5;text-transform:uppercase}
 @keyframes b0in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes b0float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes b0slide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
 </style>
 </head>

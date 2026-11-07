@@ -1,44 +1,44 @@
 {
   "tag": "2026-12-04",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-04T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-03.json",
   "banc": {
-    "gesamt": 592,
-    "spielbar": 591,
+    "gesamt": 599,
+    "spielbar": 598,
     "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 359,
+    "spielbar": 364,
     "ausgeschlossen": 29,
-    "fehlerhaft": 204,
+    "fehlerhaft": 206,
     "ursachen": {
-      "gabarit sans valeurs": 1,
-      "aucune recette": 180,
+      "gabarit sans valeurs": 11,
+      "aucune recette": 172,
       "essai interdit sans ancre": 21,
       "valeur de gabarit absente du geste": 1,
       "basis fautif": 1,
       "WRONG ACTOR sans basis": 1
     }
   },
-  "gespielt": 591,
+  "gespielt": 598,
   "summe": {
-    "PASS": 442,
-    "FAIL": 111,
-    "MONDE": 23,
-    "NICHT_SPIELBAR": 14,
+    "PASS": 450,
+    "FAIL": 109,
+    "MONDE": 25,
+    "NICHT_SPIELBAR": 13,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 126,
-    "gesten_ms": 549977,
-    "gesamt_ms": 550102
+    "aufbau_ms": 131,
+    "gesten_ms": 542806,
+    "gesamt_ms": 542937
   },
   "klassen": {
-    "FAIL": 111,
-    "MONDE": 23,
-    "NICHT_SPIELBAR": 14,
+    "FAIL": 109,
+    "MONDE": 25,
+    "NICHT_SPIELBAR": 13,
     "FEHLER": 1
   },
   "ecarts": [
@@ -173,14 +173,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « krank » de Jonas Weber au registre des absences (21 en tout)"
+      "zitat": "aucune demande « krank » de Jonas Weber au registre des absences (19 en tout)"
     },
     {
       "id": "2026-12-04|gf|antrag-entscheiden|M03-krank#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « krank » de Camille Perrin au registre des absences (21 en tout)"
+      "zitat": "aucune demande « krank » de Camille Perrin au registre des absences (19 en tout)"
     },
     {
       "id": "2026-12-04|mitarbeiter|dokument-alarm-still|M06#v3",
@@ -194,7 +194,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « krank » de Piotr Zieliński au registre des absences (21 en tout)"
+      "zitat": "aucune demande « krank » de Piotr Zieliński au registre des absences (19 en tout)"
     },
     {
       "id": "2026-12-04|mitarbeiter|tankbeleg-hochladen|nr19#v3",
@@ -341,21 +341,21 @@
       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (62 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (688 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (60 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : ungelesen, gelesen)) ; glocke (691 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
       "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (61 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : ungelesen, gelesen)) ; glocke (692 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
       "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (61 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : ungelesen, gelesen)) ; glocke (692 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-04|einsatzleiter|veraltet|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -407,11 +407,11 @@
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-04|lnb|recht-entzogen|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
-      "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "verdict": "NICHT_SPIELBAR",
+      "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
+      "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
+      "zitat": "antragId = <id de l'Antrag posé par abwesenheitEintragen> : state:antraege : aucun Antrag posé par le Büro (quelle « buero »)"
     },
     {
       "id": "2026-12-04|verwaltung|ohne-m2|abwesenheitTor.erfassen#kontrolle",
@@ -505,18 +505,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Zeiger ist geschlossen: er wird nicht noch einmal geschlossen. · zeiger_geschlossen"
     },
     {
-      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
-      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : aufgabeId = <id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>"
-    },
-    {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M09#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : aufgabeId = <id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>"
     },
     {
       "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.protokollAnlegen#kontrolle",
@@ -528,9 +528,9 @@
     {
       "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "id = <id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern> : fuhrparkRepository.uebersicht() › zuordnungen : aucune période ne répond à « <id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern> » (10 en tout)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeug ist in diesem Zeitraum bereits vergeben (Sarah Collins) — Grund angeben"
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.todoOrganisation#kontrolle",
@@ -673,11 +673,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Priorität ist bereits gesetzt — es wird nichts geschrieben. · prioritaet_unveraendert"
     },
     {
-      "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.freigeben#kontrolle",
-      "tor": "lohnKlaerungRepository.freigeben",
+      "id": "2026-12-04|einsatzleiter|ohne-m2|lohnKlaerungRepository.antworten#kontrolle",
+      "tor": "lohnKlaerungRepository.antworten",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "id = <id du cas au statut « geklärt »> : lohnKlaerungRepository.liste() : aucun cas au statut « geklärt » (4 en tout)"
+      "zitat": "id = <id du cas au statut « Frage gesendet »> : lohnKlaerungRepository.liste() : aucun cas au statut « Frage gesendet » (4 en tout)"
+    },
+    {
+      "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.fragen#kontrolle",
+      "tor": "lohnKlaerungRepository.fragen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "id = <id du cas ouvert par anlegen (K-2026-11-001)> : lohnKlaerungRepository.liste() : aucun cas au statut « Klärung erforderlich », n° K-2026-11-001 (4 en tout)"
+    },
+    {
+      "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.geklaert#kontrolle",
+      "tor": "lohnKlaerungRepository.geklaert",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "id = <id du cas au statut « Antwort erhalten »> : lohnKlaerungRepository.liste() : aucun cas au statut « Antwort erhalten » (4 en tout)"
     },
     {
       "id": "2026-12-04|material|ohne-m2|materialRepository.bewegungBuchen#kontrolle",
@@ -699,20 +713,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Übergabe nicht gefunden"
-    },
-    {
-      "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeAntworten#kontrolle",
-      "tor": "notationRepository.stellungnahmeAntworten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Stellungnahme nicht gefunden"
-    },
-    {
-      "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeStatus#kontrolle",
-      "tor": "notationRepository.stellungnahmeStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Stellungnahme nicht gefunden"
     },
     {
       "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragStatus#kontrolle",
@@ -803,7 +803,7 @@
       "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (21 en tout)"
+      "zitat": "antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (19 en tout)"
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
@@ -869,18 +869,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Zeiger ist geschlossen: er wird nicht noch einmal geschlossen. · zeiger_geschlossen"
     },
     {
-      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
-      "tor": "dispoNachrichtenRepository.zuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : grund"
-    },
-    {
       "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgProblemRepository.wiederOeffnen#kontrolle",
       "tor": "fgProblemRepository.wiederOeffnen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 22 répondent, et rien ne dit lequel)"
+      "zitat": "le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 18 répondent, et rien ne dit lequel)"
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.berichtAnlageEntfernen#kontrolle",
@@ -1062,7 +1055,7 @@
       "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (67 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (726 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (65 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : ungelesen, gelesen)) ; glocke (727 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-04|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -1098,12 +1091,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 103,
+    "A": 101,
     "B": 0,
     "C": 0,
     "K": 8,
     "I": 1,
-    "M": 23,
-    "OFFEN": 457
+    "M": 25,
+    "OFFEN": 464
   }
 }

@@ -340,4 +340,26 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-autor{font-size:var(--fs-xs);font-weight:700;color:var(--akzent-tx)}
 .dt-stumm{margin-left:auto;white-space:nowrap}
 .dt-gruppe-faden .dt-quittung-info{white-space:normal;max-width:min(320px,70vw)}
+/* — 07.11.2026 · TEAM : l'onglet de Kommunikation (prototype v6) — la même messagerie en pleine page, deux colonnes ; bulles « moi » vertes, fil sur fond doux — */
+.dt-panel.dt-tab{display:flex;flex-direction:column;height:calc(100dvh - 168px);min-height:520px;overflow:hidden;border-radius:16px;background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie)}
+.dt-tab-h{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:var(--flaeche)}
+.dt-tab .dt-panel-b{grid-template-columns:clamp(300px,32%,420px) minmax(0,1fr)}
+.dt-tab .dt-faden{background:color-mix(in srgb,var(--st-ok) 5%,var(--flaeche-tief))}
+.dt-tab .dt-mein .dt-blase{background:color-mix(in srgb,var(--st-ok) 18%,var(--flaeche));border-color:color-mix(in srgb,var(--st-ok) 30%,transparent)}
+.dt-chips{display:flex;gap:8px;margin:0 4px 12px;overflow-x:auto;scrollbar-width:none}
+.dt-chip{flex:0 0 auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tx-muted);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.dt-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--st-ok) 14%,var(--flaeche));border-color:color-mix(in srgb,var(--st-ok) 40%,transparent);color:var(--tinte);font-weight:600}
+.dt-chip:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.dt-erwaehnung{color:var(--akzent);font-weight:600}
+.dt-text code{font-size:var(--fs-xs);padding:0 4px;border-radius:4px;background:var(--flaeche-tief)}
+@media (max-width:760px){.dt-panel.dt-tab{height:calc(100dvh - 120px);min-height:0;border-radius:12px}.dt-tab .dt-panel-b{grid-template-columns:minmax(0,1fr)}}
+[data-theme=dark] .dt-tab .dt-mein .dt-blase{background:color-mix(in srgb,var(--st-ok) 22%,var(--flaeche-hoch));border-color:color-mix(in srgb,var(--st-ok) 36%,transparent)}
+[data-theme=dark] .dt-tab .dt-faden{background:var(--flaeche-tief)}
+.dt-tab-rahmen{display:flex;flex-direction:column;gap:12px}
+.dt-push-hinweis{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--akzent) 30%,transparent);color:var(--tinte)}
+.dt-push-hinweis-ic{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:var(--flaeche);color:var(--akzent)}
+.dt-push-hinweis-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);line-height:1.4}
+.dt-push-hinweis-ja{align-self:flex-start;padding:0;border:none;background:none;color:var(--akzent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.dt-push-hinweis-x{flex:0 0 auto;width:32px;height:32px;border:none;border-radius:50%;background:none;color:var(--tx-muted);font-size:var(--fs-lg);cursor:pointer}
+.dt-push-hinweis-x:focus-visible,.dt-push-hinweis-ja:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 `;

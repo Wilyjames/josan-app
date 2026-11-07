@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "b87b735558a477c6f14a06821e5e1ef61e769a9a",
-    "kopfKurz": "b87b73555",
+    "kopf": "841b87597cfd36266e35b908a6b7cd1ef245c286",
+    "kopfKurz": "841b87597",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -12,7 +12,7 @@
   "erzeugt": "2026-12-12T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-12.jsonl",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-12.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -27,26 +27,26 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 21,
+    "A": 18,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
-    "M": 18,
-    "OFFEN": 40
+    "M": 21,
+    "OFFEN": 41
   },
-  "offen": 40,
+  "offen": 39,
   "ohneGeste": [],
   "gesten": [
     {
       "id": "2026-12-12|master|diagnose|tagespruefung#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10) » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
       },
       "ecran": null,
       "orakel": {
@@ -84,7 +84,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (497 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+        "motif": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (498 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (498 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
       },
       "ecran": null,
       "orakel": {
@@ -118,11 +118,11 @@
       "id": "2026-12-12|gf|digest|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »",
+      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »"
+        "motif": "15 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 04.01.2027 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW01 2027 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09 et M10 non confirmés pour la KW01 2027 »"
       },
       "ecran": null,
       "orakel": {
@@ -204,13 +204,13 @@
     },
     {
       "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (498 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+        "motif": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (498 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
       },
       "ecran": null,
       "orakel": {
@@ -238,20 +238,17 @@
             "soll": "unveraendert, aucune écriture"
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 9 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 »"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 9 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -564,11 +561,11 @@
       "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » (états vus : offen) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » (états vus : offen) ; 15 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
       },
       "ecran": null,
       "orakel": {
@@ -1119,11 +1116,11 @@
       "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "5 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 5 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
+        "motif": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1250,11 +1247,11 @@
       "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-frei#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer »",
+      "motif": "le monde ne porte pas l'objet du geste : 12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet) ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 0 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer »"
+        "motif": "12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet) ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet)"
       },
       "ecran": null,
       "orakel": {
@@ -1370,11 +1367,11 @@
       "id": "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 9 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 9 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan"
+        "motif": "aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan ; 10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrer de la Fahrt du 04.01 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Mehmet Yıldız le 2026-12-12 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1408,11 +1405,11 @@
       "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 »",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 »"
+        "motif": "5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1430,13 +1427,12 @@
     },
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune panne au parc pour panne de KA-VT 2603",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »"
+        "verdict": "MONDE",
+        "motif": "aucune panne au parc pour panne de KA-VT 2603"
       },
       "ecran": null,
       "orakel": {
@@ -1484,13 +1480,12 @@
     },
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ereignis nicht gefunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune panne au parc pour panne de KA-VT 2603",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+        "verdict": "MONDE",
+        "motif": "aucune panne au parc pour panne de KA-VT 2603"
       },
       "ecran": null,
       "orakel": {
@@ -1559,13 +1554,12 @@
     },
     {
       "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ereignis nicht gefunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune panne au parc pour panne de KA-VT 2603",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+        "verdict": "MONDE",
+        "motif": "aucune panne au parc pour panne de KA-VT 2603"
       },
       "ecran": null,
       "orakel": {
@@ -1585,11 +1579,11 @@
       "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)",
+      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)"
+        "motif": "15 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -1664,11 +1658,11 @@
       "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1789,19 +1783,20 @@
     },
     {
       "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81) », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81) », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-12|k10-einsatzleiter-plan#deckung",
@@ -1960,11 +1955,11 @@
       "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt, genehmigt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))"
+        "motif": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt, genehmigt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt, genehmigt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))"
       },
       "ecran": null,
       "orakel": {
@@ -2063,11 +2058,11 @@
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fuehrerschein, fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fuehrerschein, fahrgemeinschaft, stamm)"
+        "motif": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {
@@ -2152,11 +2147,11 @@
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 103 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 103 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 113 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 113 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 92 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 27 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "103 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 103 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+        "motif": "113 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 113 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 92 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 27 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -2217,11 +2212,11 @@
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "475 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
+        "motif": "476 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {

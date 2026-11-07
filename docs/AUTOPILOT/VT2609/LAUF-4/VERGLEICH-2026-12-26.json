@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "984fdec8c64c43ba69d44c9f72314b9d68c4dd07",
-    "kopfKurz": "984fdec8c",
+    "kopf": "841b87597cfd36266e35b908a6b7cd1ef245c286",
+    "kopfKurz": "841b87597",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -12,7 +12,7 @@
   "erzeugt": "2026-12-26T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-26.jsonl",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-26.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -42,11 +42,11 @@
       "id": "2026-12-26|lohn|feiertage-weihnachten|2026-12#regression",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
+        "motif": "9 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
       },
       "ecran": null,
       "orakel": {

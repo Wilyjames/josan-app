@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-12",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-12T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
   "banc": {
@@ -17,19 +17,19 @@
   },
   "gespielt": 80,
   "summe": {
-    "MONDE": 18,
-    "FAIL": 22,
-    "PASS": 36,
+    "MONDE": 21,
+    "FAIL": 18,
+    "PASS": 37,
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 497,
-    "gesten_ms": 56113,
-    "gesamt_ms": 56610
+    "aufbau_ms": 480,
+    "gesten_ms": 47051,
+    "gesamt_ms": 47531
   },
   "klassen": {
-    "MONDE": 18,
-    "FAIL": 22,
+    "MONDE": 21,
+    "FAIL": 18,
     "NICHT_SPIELBAR": 4
   },
   "ecarts": [
@@ -45,7 +45,7 @@
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (498 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (498 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
@@ -66,14 +66,14 @@
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (476 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
+      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (498 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M09 · 250 BAE · 06:00-18:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04, M06, M09, M10 non confirmés » ; 9 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
@@ -213,7 +213,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv) ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv)"
+      "zitat": "12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet) ; 5 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec MA-VT 2602 » ; 12 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 ohne Fahrer » (états vus : aktiv, beendet)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
@@ -246,23 +246,23 @@
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung",
       "tor": "fuhrparkRepository.panneStatusSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »"
+      "zitat": "aucune panne au parc pour panne de KA-VT 2603"
     },
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
       "tor": "fuhrparkRepository.panneStatusSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+      "zitat": "aucune panne au parc pour panne de KA-VT 2603"
     },
     {
       "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
       "tor": "fuhrparkRepository.panneStatusSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+      "zitat": "aucune panne au parc pour panne de KA-VT 2603"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M06-KW01-2027#woche3",
@@ -307,13 +307,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
-      "tor": "datencenterRepository.bearbStatusSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81) », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »"
-    },
-    {
       "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
@@ -325,21 +318,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 10 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "97 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 97 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 81 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 24 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "113 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 113 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 92 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 27 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
+      "zitat": "476 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 476 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
     }
   ],
   "injouables": {
@@ -348,12 +341,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 22,
+    "A": 18,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 18,
-    "OFFEN": 40
+    "M": 21,
+    "OFFEN": 41
   }
 }

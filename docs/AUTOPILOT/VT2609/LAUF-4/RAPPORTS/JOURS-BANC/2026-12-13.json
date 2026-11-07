@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-13",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-13T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
   "banc": {
@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 563,
-    "gesten_ms": 34055,
-    "gesamt_ms": 34618
+    "aufbau_ms": 483,
+    "gesten_ms": 27043,
+    "gesamt_ms": 27526
   },
   "klassen": {
     "MONDE": 21,
@@ -52,14 +52,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "98 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 98 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
+      "zitat": "114 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 114 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "98 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 98 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 98 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "114 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 114 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 114 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|digest|KW01-2027#woche3",
@@ -185,7 +185,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (494 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
@@ -213,7 +213,7 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (12 ligne(s) au boîte « zu erledigen », aucune ne porte « Frist 14.12 07:30 » (états vus : erledigt, offen, geprueft))"
+      "zitat": "relecture en échec : todos (14 ligne(s) au boîte « zu erledigen », aucune ne porte « Frist 14.12 07:30 » (états vus : erledigt, offen, geprueft))"
     },
     {
       "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
@@ -283,7 +283,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "474 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 474 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+      "zitat": "496 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 496 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : woche_bestaetigt, aufgabe_angelegt, zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
     }
   ],
   "injouables": {

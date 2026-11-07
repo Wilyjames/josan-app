@@ -17,6 +17,7 @@ const PFADE = {
   aufgabe: <><rect x="4.5" y="4.5" width="15" height="15" rx="3" /><path d="m8.5 12.25 2.5 2.5 4.75-5" /></>,
   verweis: <><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1" /><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1" /></>,
   uhr: <><circle cx="12" cy="12" r="8.25" /><path d="M12 7.5V12l3 2" /></>,
+  glocke: <><path d="M6.75 15.75V11a5.25 5.25 0 0 1 10.5 0v4.75l1.5 1.5H5.25z" /><path d="M10 19.5a2 2 0 0 0 4 0" /></>,   // 07.11 · Team : bandeau des notifications
   "v-baustelle": <><path d="M4 19.5h16" /><path d="m6 19.5 4.5-13h3l4.5 13" /><path d="M8 14h8" /></>,
   "v-schicht": <><rect x="4.5" y="5.5" width="15" height="14" rx="2" /><path d="M4.5 9.5h15" /><path d="M8.5 3.5v4M15.5 3.5v4" /></>,
   "v-mitarbeiter": <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 19.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,

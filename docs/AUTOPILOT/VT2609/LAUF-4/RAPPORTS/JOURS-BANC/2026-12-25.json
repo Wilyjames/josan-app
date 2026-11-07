@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-25",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-25T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-24.json",
   "banc": {
@@ -20,9 +20,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 616,
-    "gesten_ms": 45,
-    "gesamt_ms": 661
+    "aufbau_ms": 478,
+    "gesten_ms": 31,
+    "gesamt_ms": 509
   },
   "klassen": {
     "MONDE": 1

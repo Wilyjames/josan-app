@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-26",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-26T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-25.json",
   "banc": {
@@ -20,9 +20,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 660,
-    "gesten_ms": 50,
-    "gesamt_ms": 710
+    "aufbau_ms": 508,
+    "gesten_ms": 36,
+    "gesamt_ms": 544
   },
   "klassen": {
     "MONDE": 1
@@ -33,7 +33,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
     }
   ],
   "injouables": {

@@ -1749,6 +1749,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_entschieden"
@@ -8494,6 +8497,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_nicht_durchgefuehrt"
@@ -9629,7 +9635,8 @@
      "zeile": "src/modules/einsatzsteuerung/repository.js:190",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "la même réponse (même main, même texte, même jour, même domaine) envoyée deux fois n'est qu'une : le second envoi rend le fil tel qu'il est (schon), sans écriture ni seconde ligne fall_beantwortet ; une réponse retirée, redite, est une réponse neuve",
+     "quelle": "src/modules/einsatzsteuerung/repository.js:190"
     },
     {
      "porte": "faelleRepository.antworten",
@@ -9941,6 +9948,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m06",
+     "ref": {
+      "maId": "m06"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_fahrer_ausgefallen"
@@ -10330,6 +10340,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigt"
@@ -10337,6 +10350,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigt"
@@ -11888,6 +11904,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m04",
+     "ref": {
+      "maId": "m04"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_protokoll"
@@ -15155,6 +15174,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_anfrage_angenommen"
@@ -16421,6 +16443,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_fehlt"
@@ -19620,6 +19645,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "azk_einstellung"
@@ -19950,6 +19978,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "azk_einstellung"
@@ -20378,6 +20409,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "azk_korrektur"
@@ -20807,6 +20841,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "buero_pruefung"
@@ -21829,6 +21866,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "buero_geprueft"
@@ -21836,6 +21876,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "buero_geprueft"
@@ -22519,6 +22562,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "buero_geprueft"
@@ -22859,6 +22905,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "lohn_freigabe"
@@ -23224,6 +23273,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "lohn_freigabe"
@@ -23655,6 +23707,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "lohn_sonderfall"
@@ -24744,6 +24799,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -27916,6 +27974,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_zuweisung"
@@ -28260,6 +28321,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_zuweisung"
@@ -28267,6 +28331,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m04",
+     "ref": {
+      "maId": "m04"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_zuweisung"
@@ -28274,6 +28341,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schicht_zuweisung"
@@ -31592,6 +31662,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m06",
+     "ref": {
+      "maId": "m06"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_ablauf"
@@ -31599,6 +31672,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m12",
+     "ref": {
+      "maId": "m12"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_ablauf"
@@ -31967,6 +32043,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m13",
+     "ref": {
+      "maId": "m13"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_unklar"
@@ -40879,7 +40958,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|projektmanager|passage-ecran-final|anschlaegeRepository.loeschen#kontrolle"
    },
    "text": "Ruben Alt : le retrait d'un Aushang du Brett ; ses signatures restent, sa pièce jointe passe au statut archiviert (anschlaegeRepository.loeschen), passage du geste",
    "rezept": {
@@ -41205,6 +41285,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_geloescht"
@@ -41600,6 +41683,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "checkin_korrigiert"
@@ -42016,6 +42102,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_entschieden"
@@ -42506,6 +42595,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_zurueckgezogen"
@@ -42513,6 +42605,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_entfallen"
@@ -44798,6 +44893,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigung_aufgehoben"
@@ -44805,6 +44903,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigung_aufgehoben"
@@ -45842,6 +45943,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m04",
+     "ref": {
+      "maId": "m04"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_protokoll"
@@ -46738,6 +46842,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_anfrage_abgelehnt"
@@ -47084,6 +47191,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m13",
+     "ref": {
+      "maId": "m13"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_belegverlust"
@@ -47327,6 +47437,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_freigabe_korrigiert"
@@ -49010,6 +49123,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "azk_einstellung"
@@ -49416,6 +49532,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "azk_korrektur"
@@ -51146,6 +51265,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "buero_pruefung"
@@ -51583,6 +51705,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "lohn_freigabe"
@@ -53452,6 +53577,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -57828,6 +57956,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_geloescht"
@@ -59610,341 +59741,6 @@
    ]
   },
   {
-   "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T22:31",
-   "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief",
-    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
-    "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "psa_lieferung_storniert"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "psa_lieferung_storniert"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3607",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3269",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Nicht geliefert — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:3269"
-     },
-     "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3267",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "répétée, la Bestellung n'est plus geliefert : la porte refuse, aucun second retrait de stock, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:3046"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3283",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "psa_lieferung_storniert",
-     "quelle": "src/modules/verwaltung/repository.js:3060"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3289",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:verwaltung"
-     ]
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|GOOD ACTOR",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|DOUBLE CLICK",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|IDEMPOTENCE",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|AUDIT",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|NOTIFICATION",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Petra Sommer : la livraison d'une Bestellung PSA défaite : statut revenu à bestellt, stock repris, Kostenposition retirée (verwaltungRepository.psaLieferungStornieren), passage du geste",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle",
-    "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T22:31",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief",
-    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
-    "akteur": "Qualitätsmanagement",
-    "drole": "qm",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3607",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "verwaltung"
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|WRONG ACTOR",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.psaLieferungStornieren : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "qm"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T22:32",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief3",
-    "grund": "second onglet, autre Lieferung",
-    "akteur": "Bettina Rau",
-    "drole": "chefin",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
-     },
-     {
-      "was": "état final",
-      "wert": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3281",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "ok",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
-     },
-     "endzustand": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|STALE VERSION/CAS",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.psaLieferungStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ]
-  },
-  {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T22:32",
@@ -60569,6 +60365,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_wiederhergestellt"
@@ -60906,6 +60705,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m11",
+     "ref": {
+      "maId": "m11"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigt"
@@ -60913,6 +60715,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m08",
+     "ref": {
+      "maId": "m08"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_bestaetigt"
@@ -61181,6 +60986,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_anfrage_revision"
@@ -62235,6 +62043,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m08",
+     "ref": {
+      "maId": "m08"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -62824,6 +62635,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "dokument_geloescht"
@@ -64726,6 +64540,342 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
+   ]
+  },
+  {
+   "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T22:53",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief",
+    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
+    "akteur": "Petra Sommer",
+    "drole": "verwaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "psa_lieferung_storniert"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "psa_lieferung_storniert"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3269",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Nicht geliefert — nichts zurückzunehmen",
+      "quelle": "src/modules/verwaltung/repository.js:3269"
+     },
+     "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3267",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "répétée, la Bestellung n'est plus geliefert : la porte refuse, aucun second retrait de stock, aucune seconde ligne de Verlauf, aucune seconde cloche",
+     "quelle": "src/modules/verwaltung/repository.js:3046"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3283",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "psa_lieferung_storniert",
+     "quelle": "src/modules/verwaltung/repository.js:3060"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3289",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:verwaltung"
+     ]
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|GOOD ACTOR",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|DOUBLE CLICK",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|IDEMPOTENCE",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|AUDIT",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|NOTIFICATION",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : la livraison d'une Bestellung PSA défaite : statut revenu à bestellt, stock repris, Kostenposition retirée (verwaltungRepository.psaLieferungStornieren), passage du geste",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle",
+    "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.psaLieferungStornieren#kontrolle",
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T22:53",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief",
+    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "verwaltung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|WRONG ACTOR",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.psaLieferungStornieren : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T22:53",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief3",
+    "grund": "second onglet, autre Lieferung",
+    "akteur": "Bettina Rau",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:verwaltung",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+     },
+     {
+      "was": "état final",
+      "wert": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3281",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:verwaltung",
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+     },
+     "endzustand": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|STALE VERSION/CAS",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.psaLieferungStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
    ]
   },
   {

@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-31",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-31T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-26.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
@@ -20,9 +20,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 212,
-    "gesten_ms": 60,
-    "gesamt_ms": 272
+    "aufbau_ms": 103,
+    "gesten_ms": 33,
+    "gesamt_ms": 136
   },
   "klassen": {
     "MONDE": 1

@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-11",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-11T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
   "banc": {
@@ -18,20 +18,20 @@
   "gespielt": 129,
   "summe": {
     "MONDE": 41,
-    "FAIL": 38,
+    "FAIL": 34,
+    "NICHT_SPIELBAR": 14,
     "PASS": 38,
-    "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 533,
-    "gesten_ms": 74406,
-    "gesamt_ms": 74939
+    "aufbau_ms": 514,
+    "gesten_ms": 59574,
+    "gesamt_ms": 60087
   },
   "klassen": {
     "MONDE": 41,
-    "FAIL": 38,
-    "NICHT_SPIELBAR": 10,
+    "FAIL": 34,
+    "NICHT_SPIELBAR": 14,
     "FEHLER": 2
   },
   "ecarts": [
@@ -61,14 +61,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember offen » (états vus : offen) ; 19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen)"
+      "zitat": "17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember offen » (états vus : offen) ; 17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen)"
     },
     {
       "id": "2026-12-11|kraftstoff|leitstand-morgen|belege-dezember#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » (aucun montant sur ces lignes) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (montants vus : 30,00 €, 35,00 €, 300,00 €, 400,00 €, 200,00 €, 250,00 €)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » (aucun montant sur ces lignes) ; 9 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (montants vus : 30,00 €, 35,00 €, 300,00 €, 400,00 €, 120,00 €, 200,00 €)"
     },
     {
       "id": "2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3",
@@ -94,9 +94,9 @@
     {
       "id": "2026-12-11|lnb|lnw-versenden|B03-dezember-M11#woche3",
       "tor": "dokumentAblage.versenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieses Dokument gibt es nicht · unbekanntes_dokument"
+      "zitat": "Ablage : le geste ne nomme aucun document (ni id ni description)"
     },
     {
       "id": "2026-12-11|einsatzleiter|baustelle-anlegen|B08#woche3",
@@ -138,7 +138,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-vorschlagen|KW01-2027-B08#woche3",
@@ -166,7 +166,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 11 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : akzeptiert, offen, erledigt, geprueft)"
+      "zitat": "14 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 13 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : akzeptiert, offen, erledigt, geprueft)"
     },
     {
       "id": "2026-12-11|verwaltung|pflichten-deckung|M16#woche3",
@@ -178,9 +178,9 @@
     {
       "id": "2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3",
       "tor": "dokumentAblage.unterschreiben",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieses Dokument gibt es nicht · unbekanntes_dokument"
+      "zitat": "Ablage : le geste ne nomme aucun document (ni id ni description)"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-antrag|M05-2026-12-21#woche3",
@@ -236,7 +236,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « 5 Dokumente, Konto eingeladen » (états vus : erledigt, offen, geprueft)) ; status (lu \"Keine kritische Schicht unbestätigt\")"
+      "zitat": "relecture en échec : todosall (13 ligne(s) au boîte « zu erledigen », aucune ne porte « 5 Dokumente, Konto eingeladen » (états vus : erledigt, offen, geprueft)) ; status (lu \"Keine kritische Schicht unbestätigt\")"
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
@@ -257,7 +257,7 @@
       "tor": "lnManagementRepository.akzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 LN vollständig » (états vus : Gewinn)) ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 Dezember vorhanden »)"
+      "zitat": "relecture en échec : ln (17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 LN vollständig » (états vus : Gewinn)) ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 Dezember vorhanden »)"
     },
     {
       "id": "2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3",
@@ -334,7 +334,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (48 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage » (états vus : 2026)) ; abwesenheiten (39 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
+      "zitat": "relecture en échec : ma:antr (47 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage » (états vus : 2026)) ; abwesenheiten (37 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
     },
     {
       "id": "2026-12-11|statistiker|unterkunft-quelle-lesen|U01-B08#stoerung",
@@ -348,7 +348,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (48 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage » (états vus : 2026)) ; abwesenheiten (39 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
+      "zitat": "relecture en échec : ma:antr (47 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage » (états vus : 2026)) ; abwesenheiten (37 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
     },
     {
       "id": "2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3",
@@ -425,7 +425,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+      "zitat": "32 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 32 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 32 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
@@ -446,7 +446,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 29 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé » (états vus : ausgabe, rueckgabe, verlust)"
+      "zitat": "32 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 40 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé » (états vus : ausgabe, rueckgabe, verlust)"
     },
     {
       "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
@@ -472,9 +472,9 @@
     {
       "id": "2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3",
       "tor": "dokumentAblage.versenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieses Dokument gibt es nicht · unbekanntes_dokument"
+      "zitat": "Ablage : le geste ne nomme aucun document (ni id ni description)"
     },
     {
       "id": "2026-12-11|einsatzleiter|checkliste|B08#woche3",
@@ -486,9 +486,9 @@
     {
       "id": "2026-12-11|qm|abnahme-kontrolle|B03#woche3",
       "tor": "dokumentAblage.unterschreiben",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieses Dokument gibt es nicht · unbekanntes_dokument"
+      "zitat": "Ablage : le geste ne nomme aucun document (ni id ni description)"
     },
     {
       "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2027-01-04#woche3",
@@ -502,7 +502,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 M09 » (états vus : aktiv))"
+      "zitat": "relecture en échec : fzzuord (12 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 M09 » (états vus : aktiv, beendet))"
     },
     {
       "id": "2026-12-11|statistiker|kostenzuordnung|KA-VT2603-ohne-baustelle#woche3",
@@ -600,7 +600,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "96 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 96 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 81 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+      "zitat": "112 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen) ; 112 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : ungelesen, gelesen) ; 92 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
@@ -635,7 +635,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
+      "zitat": "497 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 497 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 497 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -679,12 +679,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 38,
+    "A": 34,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 2,
     "M": 41,
-    "OFFEN": 48
+    "OFFEN": 52
   }
 }

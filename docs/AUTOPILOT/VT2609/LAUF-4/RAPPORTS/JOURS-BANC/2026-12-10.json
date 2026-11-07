@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-10",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
   "banc": {
@@ -18,18 +18,18 @@
   "gespielt": 119,
   "summe": {
     "FAIL": 39,
-    "MONDE": 22,
-    "PASS": 53,
+    "MONDE": 23,
+    "PASS": 52,
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 735,
-    "gesten_ms": 83462,
-    "gesamt_ms": 84197
+    "aufbau_ms": 443,
+    "gesten_ms": 68080,
+    "gesamt_ms": 68522
   },
   "klassen": {
     "FAIL": 39,
-    "MONDE": 22,
+    "MONDE": 23,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -101,21 +101,21 @@
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todos (7 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todos (7 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todos (7 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3",
@@ -157,28 +157,28 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (8 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (8 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (10 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (10 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (12 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (13 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (466 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (487 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -346,7 +346,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (13 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
@@ -360,14 +360,21 @@
       "tor": "materialRepository.rueckgabeEntscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "relecture en échec : ma:material (32 ligne(s) au inventaire du matériel, aucune ne porte « zurückgegeben » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; matverfolgung (40 ligne(s) au journal du suivi QR, aucune ne porte « B03 : 0 dehors » (états vus : ausgabe, rueckgabe, verlust)) ; material (32 ligne(s) au inventaire du matériel, aucune ne porte « Funkgerät 16 im Lager » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; statkosten (13 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucun coût Material nouveau pour B03 » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
+    },
+    {
+      "id": "2026-12-10|material|bestand-radar|dezember#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "32 ligne(s) au inventaire du matériel, aucune ne porte « Funkgerät 16 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-10|verwaltung|aufgabe-pruefen-versuch|M16#woche3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (13 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
@@ -402,7 +409,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (13 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
     },
     {
       "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
@@ -430,7 +437,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "12 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
@@ -451,7 +458,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : abwesenheiten (37 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « débité » (états vus : 2026)) ; abwesenheiten (37 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : genehmigt, beantragt, abgelehnt))"
+      "zitat": "relecture en échec : abwesenheiten (35 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « débité » (états vus : 2026)) ; abwesenheiten (35 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : genehmigt, beantragt, abgelehnt))"
     },
     {
       "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
@@ -507,7 +514,7 @@
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 22,
-    "OFFEN": 58
+    "M": 23,
+    "OFFEN": 57
   }
 }

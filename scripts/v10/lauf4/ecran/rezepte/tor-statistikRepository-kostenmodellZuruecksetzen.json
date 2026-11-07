@@ -1,0 +1,24 @@
+{
+  "familie": "tor-statistikRepository-kostenmodellZuruecksetzen",
+  "schirm": "statzuord",
+  "braucht": [
+    "kategorie",
+    "grund"
+  ],
+  "toren": [
+    "statistikRepository.kostenmodellZuruecksetzen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"statzuord\"] .ki-zeile:has(> .ki-kat > b:has-text(\"${eingabe.kategorie}\")) [data-anker=\"statistiker-kostenmodell-standard\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue statzuord : src/modules/statistik/components/StatistikBereich.jsx:2089-2106, <div data-anker=\"statzuord\"> › KostenInventar. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La ligne de catégorie : src/modules/statistik/components/KostenInventar.jsx:286, <Zeile key={z.kategorie}> → :138 <div className=\"ki-zeile\"><div className=\"ki-kat\"><b>{tt(katLabel(z.kategorie))}</b> ; elle NE SÉRIALISE PAS z.kategorie. katLabel (:40) lit KAT_LABEL (src/modules/statistik/kostenKategorien.js:19) : « leasing » → « Leasing & Miete ». :has-text compare une sous-chaîne sans casse : la clef du geste retrouve son libellé QUAND le libellé contient la clef et qu'aucun autre ne la contient — vrai pour leasing (tous les gestes d'aujourd'hui), FAUX pour une clef comme « kfz » (« Kfz » et « Steuern & Versicherungen (Kfz) ») : un tel geste demanderait data-kategorie sur la ligne (cause iv, ANC). Réserve de période : l'inventaire écrit pour le mois qu'il affiche (monat de la Zeile) ; le geste porte monat 2026-11 et se joue en novembre, mois affiché par défaut — un geste d'un autre mois demanderait un pas de période. Le bouton : KostenInventar.jsx:180-183, <button data-anker=\"statistiker-kostenmodell-standard\" className=\"wchip ki-reset\" onClick={aufStandard}>, affiché seulement si !z.istStandard && darf — la catégorie doit avoir quitté son standard (kostenmodellSetzen, le même jour) ; sinon l'ancre est absente et le joueur le dit. aufStandard (:117-135) : boîte gefahr avec motif OBLIGATOIRE (eingabe pflicht) → fuelle .frage-box .frage-voll avant bestaetige, puis zuruecksetzen({ kategorie, akteur, drole, monat, grund }). GARDE monat-zu : le geste 2026-12-03|statistiker|monat-zu porte kategorie « Lohn/Gehalt » (aucune ligne ne l'affiche) et se joue en décembre, quand l'inventaire montre décembre (KostenInventar.jsx:228-229, periodenKey(ankerIso)) : ce gabarit le ferait passer pour un refus alors que le sélecteur aurait seulement manqué la ligne — un FAUX VERT. Il est écarté aujourd'hui par une note du Drehbuch (essai-pose : non gagné) ; si la note tombe, il faut un pas de période et data-kategorie, pas ce gabarit. C'est la raison pour laquelle kostenmodellSetzen, où ce geste ENTRAIT dans les gagnés, reste motif."
+}
