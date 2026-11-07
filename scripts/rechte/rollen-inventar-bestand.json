@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 45,
+  "tor": 47,
   "admin_fest": 14,
   "empfaenger": 61,
   "kein_recht": 24,
@@ -2233,6 +2233,26 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#konstante#NUR_VORSCHLAG_ROLLEN = [\"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/koordination/logic.js:2288",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — GF-03 : der Qualitätsmanager ordnet nicht an, er schlägt vor (Wortlaut 287 ; 82/149 : GF und Teamleiter weisen zu) — Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar ; ZuweisenBox und todoSpeichern lesen denselben Prädikat"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#NUR_VORSCHLAG_ROLLEN.includes(String(rolle || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2289",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — darfAufgabeZuweisen : prüft NUR_VORSCHLAG_ROLLEN (siehe dort)"
   }
  ],
  "nachtraege": [
@@ -2259,6 +2279,12 @@
    "basis": "k3/deploy-t24d (train 24, coordinateur A.t24)",
    "stellen": 3,
    "grund": "R8 r8Testkonten.js : GEMEINSAME_ROLLEN (master, chefin) exclut les comptes communs de l’archivage des comptes test — kein_recht"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "k3/deploy-t26 5e5721e8a (train 26, A.t24 jliz)",
+   "stellen": 2,
+   "grund": "GF-03 logic.js : NUR_VORSCHLAG_ROLLEN = [qm] — darfAufgabeZuweisen ; Wortlaut 287 fixe la limite du QM (il propose, n’ordonne pas) : rôle fixe voulu par le Wortlaut, entrée exacte (b), tor"
   }
  ]
 }

@@ -6,7 +6,6 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { koordinationRepository } from "../repository.js";
-import { uebernahmeAufgabe } from "../../../lib/entscheidungen.js";
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
 afterEach(() => setVerlaufAkteur(null));
 describe("relecture GF-03", () => {
