@@ -1,5 +1,5 @@
-ÉTAT C — 12:47Z
-Passage 12:46Z : kraftstoff-rest b8285f9b4 ACCEPTÉ (C.rel-cet, B-1 levé). Copie RENDU train 26 gf-projekte-t26 32dce4f42 (B.kosten → A.t24, envoyée après l'avis RÉSERVÉ) -> C.aud-gf réveillée pour dire si les 2 réserves (triplet besitzer*, semis nachtrag) valent encore. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S, correctif gf-projekte, banc S4.
+ÉTAT C — 12:58Z
+Passage 12:57Z : gf-projekte t26 : 32dce4f42 porte les 2 réserves, 4ab339372 les lève -> ACCEPTÉ (C.aud-gf, 875/875 ; 32dce4f42 ne part pas seul). C.aud-gf archivée. kraftstoff-rest b8285f9b4 ACCEPTÉ. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
