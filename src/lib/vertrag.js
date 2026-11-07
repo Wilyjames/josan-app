@@ -75,7 +75,7 @@ export function urlaubsAnspruchTeiljahr(jahresAnspruch, ma, jahr) {
   }
   let tage = Math.ceil((jahresAnspruch * monate / 12) * 2 - 1e-9) / 2 || 0;   // `|| 0` : pas de −0
   if (istVollzeit(ma) && ein) {   // Wartezeit (§4) : erfüllt am Tag Eintritt + 6 Monate
-    const e = new Date(ein + "T12:00:00Z"); e.setUTCMonth(e.getUTCMonth() + 6); const erfuellt = e.toISOString().slice(0, 10);
+    const e = new Date(ein + "T12:00:00Z"); e.setUTCMonth(e.getUTCMonth() + 6); e.setUTCDate(e.getUTCDate() - 1); const erfuellt = e.toISOString().slice(0, 10);   // §§ 187 II, 188 II BGB : Eintritt 01.07 → Wartezeit erfüllt le 31.12
     const ersteHaelfte = aus && aus <= `${j}-06-30`;
     if (erfuellt <= ende && !ersteHaelfte && (!aus || aus >= erfuellt)) tage = Math.max(tage, Math.min(jahresAnspruch, GESETZLICHER_MINDESTURLAUB_VOLLZEIT));
   }

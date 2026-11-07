@@ -16,8 +16,9 @@ const V = (p = {}) => ({ id: "v", name: "P-Voll", vertrag: "vollzeit", ...p });
 const T = (p = {}) => ({ id: "t", name: "P-Teil", vertrag: "teilzeit_80", ...p });
 
 describe("AUDIT m1 · Urlaubsanspruch im Ein-/Austrittsjahr", () => {
-  it("Eintritt 01.07 → 12 j Vollzeit, 6 j Teilzeit (6 mois complets)", () => {
-    expect(urlaubsAnspruchStandard(V({ eintritt: "2026-07-01" }), 2026)).toBe(12);
+  it("Eintritt 01.07 → Vollzeit 20 j (Wartezeit erfüllt le 31.12 : minimum légal, §§ 4, 3 BUrlG), Teilzeit 6 j (6 mois complets)", () => {
+    expect(urlaubsAnspruchStandard(V({ eintritt: "2026-07-01" }), 2026)).toBe(20);
+    expect(urlaubsAnspruchStandard(V({ eintritt: "2026-07-02" }), 2026)).toBe(10);   // Wartezeit pas remplie dans l'année → 1/12 par mois complet (§ 5 I a)
     expect(urlaubsAnspruchStandard(T({ eintritt: "2026-07-01" }), 2026)).toBe(6);
   });
   it("Austritt 31.03 → 6 j Vollzeit (3 mois complets)", () => {
@@ -56,6 +57,6 @@ describe("AUDIT m1 · Urlaubsanspruch im Ein-/Austrittsjahr", () => {
     expect(urlaubsAnspruchStandard(V({ eintritt: "2020-01-01", austritt: "2026-03-31" }), 2025)).toBe(24);
     expect(urlaubsAnspruchStandard(V({ eintritt: "2027-02-01" }), 2026)).toBe(0);
     expect(urlaubsAnspruchStandard({ vertrag: "minijob", eintritt: "2026-07-01" }, 2026)).toBe(null);
-    expect(vertragsAnspruch(V({ eintritt: "2026-07-01", urlaubTage: 30 }), 2026)).toBe(12);
+    expect(vertragsAnspruch(V({ eintritt: "2026-07-01", urlaubTage: 30 }), 2026)).toBe(20);   // défaut du contrat : Wartezeit erfüllt le 31.12 → minimum légal
   });
 });
