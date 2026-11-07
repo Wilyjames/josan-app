@@ -66,4 +66,4 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 - Lot ln-nur-bestaetigt : B.dispo (session_013TyqLJXnYzqUWADdz2UZMz), branche coord/ln-nur-bestaetigt depuis a9295e063, relecteur C.rel-dt, pas de migration.
 - Sous-plage proposée team-reaktionen : 20261108203100 (dans la sous-plage t2k 203000-203999), à confirmer par A.
 | B.krest (ARCHIVÉE 12:47Z : kraftstoff-rest b8285f9b4 ACCEPTÉ C.rel-cet ; avant : kraftstoff-rest, décision Inhaber Rest = Σ ausgezahlt − Tankbeleg ; coord/kraftstoff-rest depuis 98b2f5e33 ; Opus) | session_013TyqLEggiNeY6T5G1C47uZ | relecteur : C |
-| B.ckns (Opus, 14:01Z, reprise du RECYCLE de B.k2) | session_013TyqLFjLFB2zmmvGR2Uz9e | ma-checkin-ns : check-in avec statut + Nicht stören, voie hotfix | coord/ma-checkin-ns-t27 | C.aud-droits | 20261108208000-208999 |
+| B.ckns (ARCHIVÉE 16:05Z ; ma-checkin-ns (c)+(g) en prod 9df7f981e ; garde-fou 5535c26a0d laissé sur branche) | session_013TyqLFjLFB2zmmvGR2Uz9e | ma-checkin-ns : check-in avec statut + Nicht stören, voie hotfix | coord/ma-checkin-ns-t27 | C.aud-droits | 20261108208000-208999 |
