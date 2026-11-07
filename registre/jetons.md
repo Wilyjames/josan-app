@@ -60,3 +60,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 13:22Z · A → B.dispo : numéro de migration 20261108203200_team_gruppen (étape 5), relecteur C.aud-droits ; pose après 203100.
 - 07.11 13:48Z · A → B.k2 : App.jsx L663, L21430 (team-alle-offen, montage MA Alle Mitarbeiter), modification sur place, 22520, base 98b2f5e33, HOTFIX.
 - 07.11 13:48Z · A → B.k4 : App.jsx L505, L21109 (ma-v19-angleich 2a-b, Ist-Hinweise, affichage seul), modification sur place, 22520, base 98b2f5e33, HOTFIX. L505 était à stat-kosten R2 (déjà en prod) : libérée.
+- 07.11 14:02Z · A → B.k4 : App.jsx L19991 (ma-v19 2b, Aushänge dans Heute), modification sur place, 22520, HOTFIX.
