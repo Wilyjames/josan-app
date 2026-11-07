@@ -31,3 +31,13 @@ Relecteur principal : C.rel-dt ; second sur le SQL : C.aud-droits. Base a9295e06
 ## Décisions
 - T2-n, le « Mitarbeiter de chantier reste dans le chat » : JUSTE. Faire écrire `state:koordination` par une session MA serait un droit nouveau, donc un lot de C.aud-droits.
 - Takt cron `*/15` : conforme à l'Entscheid A (23pv). Le unschedule ne vise que le même nom.
+
+---
+
+# DELTA 535dff99f (RENDU B.t2k svaa) : **ACCEPTÉ**
+- patch-id a9295e063..535dff99f : `3341f64707cf`, conforme à l'annonce. Correction faite dans 203000 (jamais posée) ; 203050 est inchangée.
+- **MJ-K1 FERMÉ** : le retrait vise `n.ziel ->> 'anforderung' = p_id` (exact) au lieu du préfixe de quelle_id. Le banc neuf zurueckziehen-genau rejoue mon scénario S1 et est vert.
+- **m-k1 fermé** : `team_anzeige_name` ne rend jamais d'adresse.
+- **m-k2 fermé** : une Frist à 2 h ou moins dès la création marque `auto_vor_am`. Pas de seconde cloche « bald ».
+- Bancs : 35 fichiers, **478/478**. ESLint 0.
+- **Mutants : 4 sur 4 tués** : K6 (retour au préfixe), K7 (cloches de toutes les Anforderungen), K8 (nom brut), K9 (m-k2 retiré).
