@@ -1062,8 +1062,14 @@ export const KFZ_KATEGORIEN = ["steuern", "leasing", "kfz", "fuhrpark"];
 /** Le POSTE de la Defizit-Analyse qui reçoit une catégorie de coût.
  *  Une seule autorité : les trois sites de ventilation passent par
  *  `bucheKostenPosition`, aucun ne redérive. */
-export function defizitPosten(kategorie) {
+/** LAUF 4 · t24 (vt10f) — la réparation d'un véhicule : F1-4 (fuhrpark-f1) range panne,
+ *  Unfall, Wartung et l'art « reparatur » du ledger en « frei · Kfz-Reparatur ». C'est une
+ *  dépense du PARC : le poste Kfz la porte, comme avant F1-4 (le Wortlaut F1-4 ne parle que
+ *  de la famille, jamais de vider la colonne Kfz). */
+export const KFZ_FREI = "Kfz-Reparatur";
+export function defizitPosten(kategorie, kategorieFrei = null) {
   const k = clean(kategorie);
+  if (k === "frei" && clean(kategorieFrei) === KFZ_FREI) return "kfz";
   if (k === "material") return "material";
   if (k === "kraftstoff") return "kraftstoff";
   if (k === "unterkunft") return "unterkunft";
@@ -1080,7 +1086,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
   if (!zeile) return;
   const spalte = kostenSpalte(kategorie);
   zeile[spalte] = (zeile[spalte] || 0) + betragCt;
-  const posten = defizitPosten(kategorie);
+  const posten = defizitPosten(kategorie, kp && kp.kategorieFrei);
   if (posten === "kfz")
     zeile.kfzCt = (zeile.kfzCt || 0) + betragCt;
   // BEFUND LNS-007 : le chemin de RETOUR du poste vers ce qui le remplit.
@@ -1088,7 +1094,9 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
   // la ligne de chantier reste un agrégat anonyme (cahier §13).
   if (!zeile._katCt) zeile._katCt = new Map();
   const kat = clean(kategorie) || "frei";
-  zeile._katCt.set(kat, (zeile._katCt.get(kat) || 0) + betragCt);
+  // t24 : la clé garde le poste — « frei » d'une réparation (poste Kfz) et « frei » ordinaire (Sonstige) ne se mêlent pas
+  const katKey = posten === "kfz" && kat === "frei" ? kat + "\u0000" + KFZ_FREI : kat;
+  zeile._katCt.set(katKey, (zeile._katCt.get(katKey) || 0) + betragCt);
   if (kp) positionTageBuchen(zeile, kp, betragCt); else tagBuchen(zeile, "", betragCt);   // R3.4 S1
   // 28.10.2026 · R3.4 S4 — « Sonstige 17,50 € » sans origine lisible : la
   // colonne doit pouvoir nommer CHAQUE position qui la remplit (clic → Herkunft).
@@ -1518,10 +1526,11 @@ export function rentabilitaetJeBaustelle({
       sonstigeRest: eur2(sonstigeRestCt),
       // LNS-007 : ce que le poste doit pouvoir NOMMER. Trié par poids, sans
       // un nom d'homme ni une bezeichnung — la catégorie et son euro.
-      kategorien: [...(r._katCt || new Map())].map(([kategorie, ctBetrag]) => ({
-        kategorie, label: KAT_LABEL[kategorie] || kategorie,
-        posten: defizitPosten(kategorie), betrag: eur2(ctBetrag),
-      })).sort((a, b) => b.betrag - a.betrag || a.kategorie.localeCompare(b.kategorie)),
+      kategorien: [...(r._katCt || new Map())].map(([schluessel, ctBetrag]) => {
+        const [kategorie, frei = null] = String(schluessel).split("\u0000");
+        return { kategorie, label: frei || KAT_LABEL[kategorie] || kategorie,
+          posten: defizitPosten(kategorie, frei), betrag: eur2(ctBetrag) };
+      }).sort((a, b) => b.betrag - a.betrag || a.kategorie.localeCompare(b.kategorie)),
       // R3.4 S4 : les positions derrière les colonnes directes (Unterkunft,
       // Sonstige, Kraftstoff réel, Material saisi) — `spalte` dit laquelle.
       herkunft: (r._herkunft || []).slice(),

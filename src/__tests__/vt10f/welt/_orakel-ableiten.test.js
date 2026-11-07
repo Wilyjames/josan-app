@@ -26,6 +26,7 @@
 //    ORAKEL_ABLEITEN=ausgleich npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
 //    ORAKEL_ABLEITEN=orakel    npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
 // ============================================================
+import "../../_ln-abgleich-aus.js";   // LAUF 4 · t24 (B.stat) : la MÊME rechnung que le banc maître (vt10f-welt.test.js, 1er import) — sans elle la dérivation payait le VMA du LN-ABGLEICH (8 €/jour) et lisait 284 au lieu de 300
 import process from "node:process";
 import { describe, it, expect, vi, afterAll } from "vitest";
 import { writeFileSync, mkdirSync, existsSync } from "node:fs";
