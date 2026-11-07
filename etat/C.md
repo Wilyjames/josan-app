@@ -1,10 +1,11 @@
-# ÉTAT C — 07:17Z
-- HOTFIX team-chat d07ea4620 (URGENT) : C.rel-dt relit (prod + -t24), VERDICT à B.dispo + A.
-- Plan senden m1 lint ACCEPTÉ (C.aud-plan : r2 7d75bc801 / t24 0ecc9f0af). PLAN-MINEURS 778378012 en relecture chez C.aud-plan.
-- stat-mineurs fabec2574 : C.aud-stat relit.
-- Avis ps03 (C.aud-plan) transmis à C.aud-notif : rafale bornée, mais saut direct à « Letzte Erinnerung ».
-- Audits vorschl / gf / notif-2 terminés ; attendent B.admin, B.notation, B.kosten, B.notif.
-- Vague 1 nommée : C.rel-k4, k12, cet, anc1, k2 — ouverts au signal « train 24 parti ».
+# ÉTAT C — 07:26Z
+- team-chat d07ea4620 : prod ACCEPTÉ ; -t24 REJETÉ (MJ-T1 : 2 commentaires contenant « PushEinladung » → B.dispo reformule ; contre-relecture C.rel-dt 5 min).
+- wache1 6ddc32192 (migration 20261107140000) : C.rel-dt relit.
+- lohn-ouverts cfc21c8bb (C.aud-lohn) : relecteur indépendant C.rel-lohn ouvert ; rien à poser avant ACCEPTÉ.
+- notif-mineurs 126618a9a (B.notif) : C.aud-notif relit. Rallumage : rafale NON, ps03 concorde.
+- stat-mineurs fabec2574 VALIDÉ → C.aud-stat archivé.
+- Plan senden m1 ACCEPTÉ ; PLAN-MINEURS 778378012 chez C.aud-plan.
+- Vague 1 (C.rel-k4, k12, cet, anc1, k2) ouverte au signal « train 24 parti ».
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
