@@ -41,9 +41,9 @@ import { maUnterkunftAm, maBedarfStufe } from "../unterkunft/logic.js";
 import { zuverlaessigkeitWert } from "../notation/logic.js";
 // U2.1 : les POIDS restent ou ils sont — cette unite ouvre le scalaire,
 // elle ne deplace pas un seul chiffre.
-import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
+import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
-import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
+import { NAEHE_BONUS } from "../../lib/geo.js";
 import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
 // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
@@ -1466,8 +1466,9 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   // DETTE 4 / D1 BASCULEE — meme regle que `kandidatScore`, meme source.
   // L etoile manuelle quitte le score ; la note evenementielle la remplace,
   // sous la regle de couverture de U2.3 (calculee par l appelant, parce
-  // qu elle depend du groupe compare).
-  const zuv = ctx.zuverlaessigkeit || null;
+  // qu elle depend du groupe compare). V1 (07.11.2026) : celle de la fonction quand le
+  // contexte la sait — la MEME lecture que kandidatScore.
+  const zuv = zuverlaessigkeitFuer(ctx, funktion);
   const notenWert = (zuv && zuv.aktiv && m)
     ? (zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : null;
@@ -1481,7 +1482,11 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const nk = namensSchluessel(name);
   const wl = monatsMinuten[nk] || 0;
   const wh = wochenMinuten[nk] || 0;
-  const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
+  // V2 (07.11.2026, n°321) : la proximité du SCORE — la route mesurée de la matrice d'abord, le
+  // code postal sinon (planungsAssistent naeheStufe). Avant : le code postal seul, donc « fern −8 »
+  // expliqué pour un candidat classé « nah +40 ».
+  const stufe = adresse ? naeheStufe(ctx, (m && m.start) || "", adresse) : "";
+  const nh = adresse ? (NAEHE_BONUS[stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const scheinStand = qualifikationFuer(qualis, name, funktion, datum, m && m.id);
@@ -1493,7 +1498,7 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
       punkte: verfuegbar(name) === "plus" ? G.willArbeiten : 0 },
     { code: "schein", text: "Schein für die Funktion", wert: scheinStand,
       gewicht: SCHEIN_GEWICHT[scheinStand] || 0, punkte: SCHEIN_GEWICHT[scheinStand] || 0 },
-    { code: "naehe", text: "Nähe zur Baustelle", wert: adresse ? naehe((m && m.start) || "", adresse).stufe || "" : "",
+    { code: "naehe", text: "Nähe zur Baustelle", wert: stufe || "",
       gewicht: nh, punkte: nh },
     // La ligne reste PRESENTE meme eteinte : un terme qui disparait quand il
     // ne joue pas rend le total inexplicable (U2.1 F5). Elle dit alors
