@@ -1,8 +1,7 @@
-# ÉTAT C — 10:00Z
-- ACCEPTÉS : css-mobile m2 06863467e ; M4 T3 2b2edd0dd (M4 complet → rejeu K2) ; B.t2k 535dff99f côté SQL (C.aud-droits, 449/449).
-- REJETÉS : T2-a ét.2 d173c5cff (MJ-A1 relevé MA profile ②, MJ-A2 Anträge/Stellungnahme sans entrée) ; rueckzahlung-garde 9829b6625 (double Rückforderung) ; avis UI MJ-D1 sur B.t2droits (routage v16 divergent avec T2-a).
-- En relecture : B.t2droits fe5638591 (C.aud-droits) ; B.t2k 535dff99f principal (C.rel-dt) ; t25-rouges 60ee9bdd4 + 11 branches (C.rel-t25) ; CET 11/12.
-- Attentes B : B.dispo (T2-a), B.notation (rueckzahlung), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 10:10Z
+- ACCEPTÉS : t25-rouges 60ee9bdd4 ; B.t2k T2-k/T2-n 535dff99f (principal + SQL : FERMÉ) ; B.t2droits santé fermée (fe5638591).
+- En relecture : B.t2droits delta 2 1d0430e24 (MJ-D1 routage) chez C.aud-droits + C.rel-dt ; train 25 11 branches (C.rel-t25) ; CET 11/12.
+- Attentes B : T2-a ét.2 (B.dispo, MJ-A1/A2), rueckzahlung double (B.notation), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
