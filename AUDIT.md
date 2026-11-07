@@ -54,3 +54,16 @@ ultérieure (prod, t24, droits-fuites) ne redéfinit `c15_e18_garde`. Mais deux 
 - **R2** : kraftstoff rouvre une tâche `geprueft` (→ offen) et défait la Prüfung du Teamleiter → accepté. Client : sortir d'un
   état final = darfAufgabeWiederoeffnen (sur-droit) / darfPruefungAufheben (geprueftVon, teamleiter, sonder.pruefung_aufheben).
 Témoin : le donneur storniert sa propre tâche → passe.
+
+## Contre-relecture T1 — delta coord/koord-garde-t1b 01112c648 (B.admin) : ACCEPTÉ (T1 fermé pour les tiers) + R3 ouvert
+
+Arbre 01112c648 (base prod 50fb3c38f ; la tête prod 95a8ff9bf n'y ajoute qu'un hotfix d'écran). R1 et R2 verts ;
+T1 au total 16/17 : les 14 de B.admin + mes témoins. Seule la boucle des statuts de 20261107135300 change ; lu : la sortie
+d'un état final lit `geprueftVon` de l'ANCIEN élément (pas de détour par réécriture), le sur-droit court-circuite tout,
+le Teamleiter défait une Prüfung par `sonder.pruefung_aufheben` (baseline prod).
+- **R3 (Majeur droits, nouveau, non bloquant pour la pose)** — `bancs/t1s-porteur-loescht-pglite.test.js` : la garde admet
+  la suppression par le PORTEUR (« son donneur, son porteur ou le sur-droit ») ; le client (repository.js todoLoeschen) la
+  réserve à `darfAufgabePruefen` (donneur ou sonder.koordination_ueber). Donc la Verwaltung efface par REST la tâche que le
+  Teamleiter lui a donnée — sans motif, sans cloche au donneur : elle sort de la surveillance (Wortlaut §82/§149).
+  Attendu : porteur admis seulement pour une tâche sans donneur (quelle `selbst`). Témoins : tâche « selbst » effacée par son
+  porteur → passe ; donneur → passe.
