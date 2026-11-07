@@ -749,3 +749,4 @@
 - team_gruppen RENDU définitif 53803f0b2 (remplace 08ab7a17f) envoyé à C.aud-droits, C.rel-dt, A.t24 ; attend verdicts puis hotfix A.
 - Ensuite B.dispo : 6 Stellen rouges banc rollen-inventar-wache ①.
 - 19:03Z B.dispo : point d étape reçu ; jetons App.jsx et roles.js en attente chez A (DEMANDE ghbb) ; démarre les 6 Stellen du banc ①, feu vert donné.
+- 19:10Z veille horaire : C.rel-dt VERDICT team-gruppen 53803f0b2 responsive ACCEPTÉ (19:07Z) ; attend C.aud-droits. B.dispo en cours (chaîne rollen-inventar ①). Triggers OK : un seul Bus B 8 min + veille horaire.
