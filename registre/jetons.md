@@ -36,3 +36,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 06.11 23:18Z : 20261106120520 → droits-fuites-t23 (B.df), réalignement de la probe LOT B après trg_13 (correctif A.rel-droits 1dcdf56b0) ; à poser entre 120510 et 140300.
 
 - 07.11 00:36Z · A s'auto-attribue : App.jsx L8908 (zwillingFertig, juge schichtFreigegeben) — hotfix Wilfrid « Zwilling notifie sans Plan senden ». Remplacement pur, 22520 lignes. Commit f05ae3cac sur coord/hotfix-accueil.
+- 07.11 01:31Z · A → B.notif : App.jsx L19838, L19874, L19879 (notif-bout-en-bout A12 m1/m2). Remplacements purs.
