@@ -305,7 +305,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   déjà traduite visiblement active tant que la photo n'est pas
                   ouverte, puisqu'elle dit déjà quoi faire. Elle se décide au
                   même endroit. */}
-              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)}
+              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -314,8 +314,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
-                ?<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
+                ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
+                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
@@ -429,7 +429,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <QrCode value={matDeepLink(a.id, undefined, null, matQrKennung(a))} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
-                      {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
+                      {a && <button className="ma-mat-return no-print" data-anker="material-ma-rueckgabe-einreichen" data-id={a.id} disabled={nurLesen || pending >= m.menge}
                         title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                         onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {tt(anz.knopf)}</button>}
                     </article>
@@ -445,7 +445,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             <span className="sec-t">{tt("MEIN VERLAUF")} ({verlauf.length})</span></div>
           <div className="sec-b"><div className="ma-mat-history">
             {verlauf.map((b) => (
-              <div className="ma-mat-history-row" key={b.id}>
+              <div className="ma-mat-history-row" data-anker="material-ma-mein-verlauf" data-id={b.id} key={b.id}>
                 <span className={b.typ === "ausgabe" ? "raus" : "rein"}>{b.typ === "rueckgabe" ? "↩" : b.typ === "pruefung" ? "✓" : "➡"}</span>
                 <div><b>{(inventar.find((x) => x.id === b.artikelId) || {}).name || b.artikelId}</b>
                   <small>{tt(b.typ === "rueckgabe"
@@ -592,7 +592,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           )}
           {!modus && !nurLesen && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>
-              {kannNehmen&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
+              {kannNehmen&&<button className="btn-prim" data-anker="material-ma-mitnehmen" data-id={artikel.id} data-wert="oeffnen" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
               {/* S38 (11.09.2026) — un bouton gris sur « Zurückbringen » laissait
                   croire à un droit manquant. Il ne manque rien : l'homme n'a
                   simplement rien de cet article sur une Baustelle. */}
@@ -629,7 +629,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 {/* S38 — trois manques, trois phrases ; celle du stock est déjà
                     affichée sous le formulaire, on la reprend telle quelle. */}
-                <button className="btn-prim" disabled={busy || !clean(baustelle) || nehmenUngueltig}
+                <button className="btn-prim" data-anker="material-ma-mitnehmen" data-id={artikel.id} data-wert="buchen" disabled={busy || !clean(baustelle) || nehmenUngueltig}
                   title={!clean(baustelle) ? tt("Zuerst die Baustelle angeben")
                     : (!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
                       : (mengeNum > stand.imLager ? tt("Diese Menge ist nicht im Lager verfügbar.") : ""))}
