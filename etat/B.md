@@ -637,3 +637,8 @@
 
 ## 15:04Z
 - B.k4 : contrôle responsive rétroactif 105 mesures, 0 écart ; aucun hotfix ; c59b25ffd laissé sur branche (pas jugé). B.k4 archivée.
+
+## 15:10Z
+- ma-checkin-ns : (g) 104c87e70b/208000 ACCEPTÉ → hotfix (INFO A) ; (c) d2bccb4961/208100 À REPRENDRE (ponctualité calculée sur p_start client → serveur depuis le plan).
+- wache-sonden-t26 59d8337ca7 ACCEPTÉ → train 26 ; B.m4 archivée.
+- Actives : B.dispo (MJ-R1/R2), B.ckns (c).
