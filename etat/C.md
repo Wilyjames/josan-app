@@ -1,9 +1,7 @@
-# ÉTAT C — 08:08Z
-- Train 24 en prod. Vague 1 : RENDUs reçus K2 634514f37, CET 1 28d9faa14, K4 129ffb4a9 → relecteurs réveillés ; K12, ANC1 : attente.
-- Hotfix logo (B.css) : C.rel-css, urgent.
-- team-chat : MJ-T1 corrigé (-t24 9954be8f7, prod a5c14a109) → contre-relecture C.rel-dt.
-- kv-droits-a10 08b9ed71f ACCEPTÉ (contrôle de pose en 3 lignes pour A) → C.aud-droits archivé.
-- Paie lohn-mineurs f60869b84 → C.rel-lohn. Train 25 → C.rel-t25. doku-mineurs → C.aud-doku.
+# ÉTAT C — 08:18Z
+- Hotfix logo 95a8ff9bf (B.css) : C.rel-css en relecture urgente.
+- Vague 1 : K4 129ffb4a9 REJETÉ (2 M) ; CET 1 28d9faa14 REJETÉ (2 M) ; en relecture : K2 634514f37, K12 d588de8f6, ANC1 cbc44d8cd, CET 2/3/4 + CET-S3 (file chez C.rel-cet).
+- Paie lohn-mineurs T2 8929ad72a → C.rel-lohn. team-chat -t24 9954be8f7 → C.rel-dt. Train 25 → C.rel-t25. doku-mineurs → C.aud-doku.
 - Attentes B : GF-03 (B.kosten), T1 R1/R2 (B.admin), V1/V2 (B.notation), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
