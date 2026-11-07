@@ -11194,8 +11194,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // du DÉCOMPTE du Lohn-Manager quand il en a posé un. Le bandeau annonce
       // ce que la semaine va coûter : il ne peut pas rester sur la proposition
       // pendant que la paie verse autre chose.
-      const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
-        {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x),{schaetzung:true}).total,0);   // AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas
+      const lohnS=mitUezTagesVorlauf(EV.map(x=>({...x,date:dayDate(week.monday,x.tag)})),(x)=>istEinsatz(x,befundKarteHier.istFuer(x),x.date).e.net).reduce((s,x)=>s+lohnVoll(data.stammdaten,
+        {...x,wirk:statusWirkung(x.status)},x.date,befundKarteHier.istFuer(x),{schaetzung:true}).total,0);   // AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas — lohn-mineurs m6b (07.11, n°560 ①, jeton A 20261107T080620Z) : l'ÜZ au jour civil, même Vorlauf que la paie (L16597)
       const anrs=new Set(EV.map(x=>clean(x.anr)).filter(Boolean));
       const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;

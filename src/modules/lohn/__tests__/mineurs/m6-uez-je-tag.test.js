@@ -24,6 +24,13 @@ describe("m6 · ÜZ au-delà de 8 h nettes PAR JOUR", () => {
     expect(uezEur(lohn([schicht(new Date(2026, 9, 7), "06:00", "17:00")]))).toBe(10);
     expect(uezEur(lohn([schicht(new Date(2026, 9, 6), "06:00", "12:00"), schicht(new Date(2026, 9, 7), "06:00", "12:00")]))).toBe(0);
   });
+  it("VERDICT C.rel-lohn T1, sonde S7 : 06–16 + 17–20 le même jour : ÜZ = (Σ net − 8 h) une seule fois, jamais (net₁ − 8) + (Σ − 8)", () => {
+    const es = [schicht(new Date(2026, 9, 8), "06:00", "16:00"), schicht(new Date(2026, 9, 8), "17:00", "20:00")];
+    const [n1, n2] = es.map((e) => e.net / 60);   // 06–16 : net après la pause légale ; 17–20 : 3 h
+    expect(n1).toBeGreaterThan(8);   // la première Schicht dépasse SEULE les 8 h : c'est le cas qui double-comptait
+    expect(uezEur(lohn(es))).toBe(Math.round((n1 + n2 - 8) * 0.25 * 20 * 100) / 100);
+    expect(uezEur(lohn(es))).not.toBe(Math.round(((n1 - 8) + (n1 + n2 - 8)) * 0.25 * 20 * 100) / 100);
+  });
   it("le Vorlauf ne dépend pas de l'ordre de la liste : l'ÜZ va au dernier Einsatz du jour", () => {
     const es = mitUezTagesVorlauf(ZWEI().reverse());
     const spaet = es.find((e) => e.von === "13:00"), frueh = es.find((e) => e.von === "06:00");

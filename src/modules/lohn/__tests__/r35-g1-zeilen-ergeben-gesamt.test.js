@@ -72,6 +72,7 @@ describe("R35 G1 — invariant : Σ lignes = Gesamt = Brutto du Lohn-Monat (chaq
         // 07.11.2026 · lohn-mineurs m11/m11b : un mois à deux taux imprime une ligne Grundlohn PAR taux — leur somme est la ligne.
         const gzs = d.lohnkosten.zeilen.filter((z) => z.label === "Grundlohn"), gz = { total: R2(gzs.reduce((t, z) => t + z.total, 0)), summe: R2(gzs.reduce((t, z) => t + z.summe, 0)) };
         expect([gz.total, gz.summe]).toEqual([n.lohnkosten.grundlohn.stunden, n.lohnkosten.grundlohn.summe]);
+        if (gzs.length > 1) for (const z of gzs) expect(R2(z.total * z.menge), "chaque ligne Grundlohn se refait à la calculette").toBe(z.summe);
         const bezahlt = ["up", "krank", "urlaub", "feiertag", "buero"].filter((id) => { const x = n.lohnkosten.kategorien[id]; return x && x.bezahlt && x.summe; });
         const imGrundlohn = d.lohnkosten.zeilen.filter((z) => z.imGrundlohn);
         expect(imGrundlohn).toHaveLength(bezahlt.length);
@@ -97,5 +98,9 @@ describe("R35 G1 — l'écran imprime la MÊME ligne que le PDF", () => {
     expect(vorlage).toMatch(/lz\.push\(\{ label: "Grundlohn", total: n\.lohnkosten\.grundlohn\.stunden,/);
     expect(tab + vorlage, "une seule représentation, celle de 3.4").not.toContain("grundlohnZeile");
     expect(tab).toContain('tt("im Grundlohn")');
+    // 07.11.2026 · lohn-mineurs m11/m11b (VERDICT C.rel-lohn T1) : deux taux → l'écran parcourt `grundlohn.versionen`, comme la Vorlage.
+    expect(tab).toMatch(/\(n\.lohnkosten\.grundlohn\.versionen \|\| \[\]\)\.length > 1 \? n\.lohnkosten\.grundlohn\.versionen : \[\]\)\.map\(\(v, i\)/);
+    expect(tab).toContain("{fh(v.stunden)}"); expect(tab).toContain("{euro(v.satz)}"); expect(tab).toContain("{euro(v.summe)}");
+    expect(vorlage).toMatch(/const gv = n\.lohnkosten\.grundlohn\.versionen \|\| \[\]; if \(gv\.length > 1\) for \(const v of gv\)/);
   });
 });
