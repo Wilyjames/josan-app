@@ -100,28 +100,40 @@ export function zeileVon(e, { karte = null, geplant = false, jetzt = new Date() 
 }
 
 /** Toutes les lignes, du plus récent au plus ancien pour le geleistet, et du
- *  plus proche au plus lointain pour le geplant. */
+ *  plus proche au plus lointain pour le geplant. Chaque ligne geleistet dit si
+ *  elle est dans le Zeitraum FIXE (`teil.imZeitraum`, W1-i · Audit 03-H1/03-M4) :
+ *  les mois de la navigation et de la vue Monat ne se comptent que là. */
 export function stundenZeilen(teil, { karte = null, jetzt = new Date() } = {}) {
   const t = teil || {};
-  const geleistet = (t.geleistet || []).map((e) => zeileVon(e, { karte, geplant: false, jetzt }))
+  const imZ = Array.isArray(t.imZeitraum) ? new Set(t.imZeitraum) : null;
+  const geleistet = (t.geleistet || []).map((e) => ({ ...zeileVon(e, { karte, geplant: false, jetzt }), imZeitraum: imZ ? imZ.has(e) : true }))
     .sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
   const geplant = (t.geplant || []).map((e) => zeileVon(e, { karte, geplant: true, jetzt }))
     .sort((a, b) => (a.date?.getTime() || 0) - (b.date?.getTime() || 0));
   return { geleistet, geplant };
 }
 
-/** Les mois de la navigation : ceux qui portent des lignes, plus le mois
- *  courant, du plus ancien au plus récent. */
-export function monateFuer({ geleistet = [], geplant = [] }, jetzt = new Date()) {
+/** Les mois de la navigation (MJ-D1, C.rel-dt 07.11) : ceux du Zeitraum fixe
+ *  (lignes `imZeitraum`), plus le mois courant, du plus ancien au plus récent.
+ *  Jamais un mois d'avant le Zeitraum. */
+export function monateFuer({ geleistet = [] }, jetzt = new Date()) {
   const s = new Set([monthKey(jetzt)]);
-  for (const r of [...geleistet, ...geplant]) if (r.mk) s.add(r.mk);
+  for (const r of geleistet) if (r.imZeitraum && r.mk) s.add(r.mk);
   return [...s].filter(Boolean).sort();
 }
 
-/** Les chiffres d'UN mois : geleistet (net, n) et geplant (net). */
-export function monatSumme({ geleistet = [], geplant = [] }, mk) {
-  const g = geleistet.filter((r) => r.mk === mk);
-  const p = geplant.filter((r) => r.mk === mk);
+/** Les lignes geleistet d'UN mois, telles que l'écran les montre : le mois
+ *  courant comme l'ancien héros (`teil.geleistet` du mois), un autre mois
+ *  borné au Zeitraum. */
+export function geleistetImMonat({ geleistet = [] }, mk, jetzt = new Date()) {
+  const aktuell = mk === monthKey(jetzt);
+  return geleistet.filter((r) => r.mk === mk && (aktuell || r.imZeitraum));
+}
+
+/** Les chiffres d'UN mois pour le héros : geleistet (net, n) et geplant (net). */
+export function monatSumme(zeilen, mk, jetzt = new Date()) {
+  const g = geleistetImMonat(zeilen, mk, jetzt);
+  const p = (zeilen.geplant || []).filter((r) => r.mk === mk);
   return {
     net: g.reduce((s, r) => s + r.net, 0),
     n: g.length,
@@ -129,9 +141,23 @@ export function monatSumme({ geleistet = [], geplant = [] }, mk) {
   };
 }
 
-/** Le nombre de Schichten finies sans Ist-Zeit (le compteur rouge). */
-export function istFehltZahl({ geleistet = [] }) {
-  return geleistet.filter((r) => r.quelle === "plan").length;
+/** La vue Monat : comme l'ancien `proMonat`, depuis le Zeitraum seul. */
+export function monateImZeitraum({ geleistet = [] }) {
+  const m = {};
+  for (const r of geleistet) if (r.imZeitraum && r.mk) { const o = m[r.mk] = m[r.mk] || { mk: r.mk, net: 0, n: 0 }; o.net += r.net; o.n++; }
+  return Object.values(m).sort((a, b) => b.mk.localeCompare(a.mk));
+}
+
+/** Les Schichten finies sans Ist-Zeit qu'on peut encore NACHTRAGEN : visibles
+ *  (Zeitraum ou mois courant) et hors d'un mois clos (m-D2). */
+export function istFehltZeilen(zeilen, { zu = {}, jetzt = new Date() } = {}) {
+  const aktuell = monthKey(jetzt);
+  return (zeilen.geleistet || []).filter((r) => r.quelle === "plan" && (r.imZeitraum || r.mk === aktuell) && !zu[r.mk]);
+}
+
+/** Le compteur rouge. */
+export function istFehltZahl(zeilen, opt = {}) {
+  return istFehltZeilen(zeilen, opt).length;
 }
 
 /** Numéro de semaine ISO d'un lundi (« AAAA-MM-JJ » ou Date). */

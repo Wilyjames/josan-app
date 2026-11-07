@@ -125,7 +125,13 @@ describe("das Schirm liest die Teilung", () => {
     expect(APP).toContain("return(<MaStundenV5 teil={teil} karte={befund} proWoche={proWoche} gesamt={{label:zr.label,net:qNet}}");
     expect(V5).toContain("stundenZeilen(teil, { karte, jetzt: nun })");
     expect(V5).toContain("const geleistet = (t.geleistet || []).map(");
-    expect(V5).toContain("const sum = monatSumme(zeilen, mk);");
+    expect(V5).toContain("const sum = monatSumme(zeilen, mk, nun);");
+    // MJ-D1 (C.rel-dt, 07.11) — l'équivalent de « proMonat … teil.imZeitraum.forEach( » : la vue Monat et la
+    // navigation de mois ne lisent que le Zeitraum fixe (lignes marquées depuis teil.imZeitraum).
+    expect(V5).toContain("const imZ = Array.isArray(t.imZeitraum) ? new Set(t.imZeitraum) : null;");
+    expect(V5).toContain("for (const r of geleistet) if (r.imZeitraum && r.mk) { const o = m[r.mk]");   // monateImZeitraum
+    expect(V5).toContain("for (const r of geleistet) if (r.imZeitraum && r.mk) s.add(r.mk);");          // monateFuer
+    expect(V5).toContain("const ms = monateImZeitraum(zeilen);");
     expect(APP).toContain(".filter(r=>wocheImZeitraum(r.monday,teil.zeitraum));},[data,teil]);");
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");
     expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");

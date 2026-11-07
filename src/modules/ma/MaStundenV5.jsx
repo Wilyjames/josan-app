@@ -21,7 +21,7 @@ import { fmtH } from "../../lib/format.js";
 import { monthKey, monthLabel } from "../../lib/dates.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import {
-  QUELLE, stundenZeilen, monateFuer, monatSumme, istFehltZahl, wochenBalken, balkenGeometrie,
+  QUELLE, stundenZeilen, monateFuer, monatSumme, geleistetImMonat, monateImZeitraum, istFehltZeilen, wochenBalken, balkenGeometrie,
 } from "./maStundenV5Logik.js";
 
 export const STUNDEN_V5_CSS = `
@@ -193,8 +193,8 @@ export function TagBlatt({ r, zu, onClose, onZuSchicht }) {
           <div className="s5-cmp">{karten.map(([a, n, b], i) => (
             <div key={a} className={i === karten.length - 1 ? "on" : ""}><small>{a}</small><b>{fmtH(n)} h</b><span>{b || "—"}</span></div>))}</div>
           {r.korr && <div className="s5-info"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b>{r.korr.grund && <><br/>{r.korr.grund}</>}</div>}
-          {r.quelle === "plan" && <div className="s5-info warn">{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</div>}
-          {r.quelle === "pruef" && <div className="s5-info">{tt("Mehr als 15 Min. neben dem Plan: die Einsatzleitung prüft. Bis dahin zählt der Plan.")}</div>}
+          {r.quelle === "plan" && <div className="s5-info warn">{zu ? tt("Ist-Zeit fehlt. Der Monat ist abgeschlossen: es zählt der Plan.") : tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</div>}
+          {r.quelle === "pruef" && <div className="s5-info">{zu ? tt("Mehr als 15 Min. neben dem Plan. Der Monat ist abgeschlossen: es zählt der Plan.") : tt("Mehr als 15 Min. neben dem Plan: die Einsatzleitung prüft. Bis dahin zählt der Plan.")}</div>}
           {r.geplant && <div className="s5-info">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
           {zu && <div className="s5-info" data-testid="ma-stunden-monat-zu">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
           <div className="s5-info leise">{tt(PAUSE)}</div>
@@ -240,17 +240,19 @@ export default function MaStundenV5({ teil, karte = null, proWoche = [], gesamt 
   }, [monate]);
 
   const i = Math.max(0, monate.indexOf(mk));
-  const sum = monatSumme(zeilen, mk);
-  const fehlt = istFehltZahl(zeilen);
+  const sum = monatSumme(zeilen, mk, nun);
+  const fehltZeilen = istFehltZeilen(zeilen, { zu, jetzt: nun });
+  const fehlt = fehltZeilen.length;
+  const fehltIds = new Set(fehltZeilen.map((r) => r.id));
   const ws = useMemo(() => wochenBalken(proWoche, nun), [proWoche, nun]);
   const sollMin = Math.round(((urlaub && urlaub.vertragH) || 40) * 60);
 
-  const geleistetM = zeilen.geleistet.filter((r) => r.mk === mk && (!nurFehlt || r.quelle === "plan"));
+  const geleistetM = geleistetImMonat(zeilen, mk, nun).filter((r) => !nurFehlt || fehltIds.has(r.id));
   const geplantM = nurFehlt ? [] : zeilen.geplant.filter((r) => r.mk === mk).slice(0, 7);
 
   const zeigeFehlt = () => {
     setSeg("tag"); setNurFehlt(true);
-    const ziel = zeilen.geleistet.find((r) => r.quelle === "plan");
+    const ziel = fehltZeilen[0];
     if (ziel) setMk(ziel.mk);
     if (verlaufRef.current && verlaufRef.current.scrollIntoView) verlaufRef.current.scrollIntoView({ block: "start", behavior: "smooth" });
   };
@@ -298,11 +300,10 @@ export default function MaStundenV5({ teil, karte = null, proWoche = [], gesamt 
     <div key={k} className="s5-row"><span className="s5-tx"><b>KW {w.kw}{w.cur ? ` · ${tt("diese Woche")}` : ""}</b>
       <small>{w.label}{w.plan > 0 ? ` · +${fmtH(w.plan)} h ${tt("geplant")}` : ""}</small></span><b className="s5-hh">{fmtH(w.v)}</b></div>))
     : <div className="s5-none">{tt("Noch keine Wochen geplant.")}</div>)
-    : monate.slice().reverse().map((m) => {
-      const s = monatSumme(zeilen, m);
-      return (<div key={m} className="s5-row"><span className="s5-tx"><b>{monthLabel(m)}</b>
-        <small>{s.n} {tt("Einsätze")}{zu[m] ? ` · ${tt("abgeschlossen")}` : ""}</small></span><b className="s5-hh">{fmtH(s.net)}</b></div>);
-    });
+    : (() => { const ms = monateImZeitraum(zeilen); return ms.length ? ms.map((s) => (
+      <div key={s.mk} className="s5-row" data-testid="ma-stunden-monat-zeile"><span className="s5-tx"><b>{monthLabel(s.mk)}</b>
+        <small>{s.n} {tt("Einsätze")}{zu[s.mk] ? ` · ${tt("abgeschlossen")}` : ""}</small></span><b className="s5-hh">{fmtH(s.net)}</b></div>))
+      : <div className="s5-none">{tt("Noch keine Einsätze.")}</div>; })();
 
   const verlauf = (
     <section className="s5-card" ref={verlaufRef} data-anker="mitarbeiter-stunden-verlauf">

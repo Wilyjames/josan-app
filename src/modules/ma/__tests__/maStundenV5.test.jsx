@@ -28,7 +28,7 @@ describe("maStundenV5Logik · la source de chaque ligne, dans l'ordre de la paie
   });
   it("② un Befund pas encore lu ne fabrique pas « Ist fehlt »", () => {
     expect(L.quelleVon({ sp: { gemessen: false } }, null, false, false)).toBe("offen");
-    expect(L.istFehltZahl({ geleistet: [{ quelle: "offen" }, { quelle: "plan" }] })).toBe(1);
+    expect(L.istFehltZahl({ geleistet: [{ quelle: "offen", imZeitraum: true }, { quelle: "plan", imZeitraum: true }] })).toBe(1);
   });
   it("③ le futur est « geplant », aujourd'hui « läuft heute »", () => {
     expect(L.quelleVon({ sp: {} }, null, true, false)).toBe("geplant");
@@ -50,7 +50,7 @@ describe("maStundenV5Logik · la source de chaque ligne, dans l'ordre de la paie
   it("⑥ mois, sommes, semaines ISO", () => {
     const z = L.stundenZeilen({ geleistet: [ein(2), ein(3)], geplant: [ein(10)] }, { jetzt: JETZT });
     expect(z.geleistet.map((r) => r.tm)).toEqual(["03.11.", "02.11."]);
-    expect(L.monatSumme(z, "2026-11")).toEqual({ net: 960, n: 2, plan: 480 });
+    expect(L.monatSumme(z, "2026-11", JETZT)).toEqual({ net: 960, n: 2, plan: 480 });
     expect(L.monateFuer(z, JETZT)).toEqual(["2026-11"]);
     expect(L.kwVon("2026-11-02")).toBe(45);
     expect(L.kwVon("2026-01-05")).toBe(2);
@@ -60,6 +60,30 @@ describe("maStundenV5Logik · la source de chaque ligne, dans l'ordre de la paie
   it("⑦ la géométrie reste dans le cadre, même au-delà de 48 h", () => {
     const g = L.balkenGeometrie([{ v: 70 * 60, plan: 0 }, { v: 0, plan: 10 * 60 }]);
     for (const b of g.balken) { expect(b.yp).toBeGreaterThanOrEqual(16); expect(b.x + b.w).toBeLessThanOrEqual(320); }
+  });
+});
+
+describe("MJ-D1 (C.rel-dt 07.11) · les mois suivent le Zeitraum FIXE (W1-i · Audit 03-H1/03-M4)", () => {
+  // Zeitraum « seit 07.09. » : un Einsatz d'août (hors Zeitraum), deux de septembre et un de novembre (dedans).
+  const aug = ein(1, { date: new Date(2026, 7, 20) }), sep1 = ein(1, { date: new Date(2026, 8, 8) }), sep2 = ein(1, { date: new Date(2026, 8, 9) }), nov = ein(2);
+  const teil = { geleistet: [aug, sep1, sep2, nov], imZeitraum: [sep1, sep2, nov], geplant: [] };
+  const z = L.stundenZeilen(teil, { jetzt: JETZT });
+  it("⑫ aucun mois d'avant le Zeitraum : ni dans la navigation, ni dans la vue Monat, ni dans un héros", () => {
+    expect(L.monateFuer(z, JETZT)).toEqual(["2026-09", "2026-11"]);
+    expect(L.monateImZeitraum(z).map((m) => [m.mk, m.n, m.net])).toEqual([["2026-11", 1, 480], ["2026-09", 2, 960]]);
+    expect(L.monatSumme(z, "2026-08", JETZT)).toEqual({ net: 0, n: 0, plan: 0 });
+    expect(L.geleistetImMonat(z, "2026-09", JETZT)).toHaveLength(2);
+  });
+  it("⑬ le mois courant garde la règle de l'ancien héros (teil.geleistet du mois)", () => {
+    const nov0 = ein(1);   // fini, ce mois-ci, mais hors imZeitraum (Zeitraum fictif plus court)
+    const zz = L.stundenZeilen({ geleistet: [nov0], imZeitraum: [], geplant: [] }, { jetzt: JETZT });
+    expect(L.monatSumme(zz, "2026-11", JETZT).n).toBe(1);
+    expect(L.monateImZeitraum(zz)).toEqual([]);
+  });
+  it("⑭ m-D2 : « Ist-Zeit fehlt » ne compte ni un mois clos ni un jour d'avant le Zeitraum", () => {
+    const zz = { geleistet: [{ quelle: "plan", imZeitraum: true, mk: "2026-10" }, { quelle: "plan", imZeitraum: true, mk: "2026-11" }, { quelle: "plan", imZeitraum: false, mk: "2026-08" }] };
+    expect(L.istFehltZahl(zz, { jetzt: JETZT })).toBe(2);
+    expect(L.istFehltZahl(zz, { zu: { "2026-10": true }, jetzt: JETZT })).toBe(1);
   });
 });
 
@@ -93,6 +117,8 @@ describe("MaStundenV5 · l'écran", () => {
     expect(a).toContain("ma-stunden-erfassen");
     const b = renderToStaticMarkup(<TagBlatt r={fehlt} zu onClose={() => {}} onZuSchicht={() => {}}/>);
     expect(b).toContain("ma-stunden-monat-zu");
+    expect(b).not.toContain("Bis dahin");   // m-D2 : un mois clos ne promet plus rien
+    expect(b).toContain("Der Monat ist abgeschlossen: es zählt der Plan.");
     expect(b).not.toContain("ma-stunden-erfassen");
     const korr = L.zeileVon(ein(4, { sp: { echt: 540, istZeit: true, gemessen: true, von: "07:00", bis: "17:10", abrechnung: { minuten: 540, label: "Lohnbuchhaltung", text: "Ende laut LN 16:45" } } }), { jetzt: JETZT });
     const c = renderToStaticMarkup(<TagBlatt r={korr} zu={false} onClose={() => {}} onZuSchicht={() => {}}/>);
