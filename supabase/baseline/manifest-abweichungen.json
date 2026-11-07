@@ -28,6 +28,9 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261107120200": [
+      "koerper:push_faellige_beanspruchen(p_limit integer)"
+    ],
     "20261108100300": [
       "funktion:app_state_ma_kvd_dok_sicht(p_art text, p_praefix text, p_wert jsonb)",
       "funktion:app_state_ma_kvd_index_sicht(p_art text, p_praefix text, p_wert jsonb)",
