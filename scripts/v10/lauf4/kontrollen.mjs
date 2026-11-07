@@ -48,7 +48,6 @@ import { basisFuer } from "./basis-tabelle.mjs";
 import { ankerPruefen, codeAnker } from "./code-anker.mjs";
 import * as ROLLEN from "../../../src/lib/roles.js";
 import { lesungGesten } from "./lesungen.mjs";
-import { DATENSATZ } from "../../../src/__tests__/vt2609/welt/welt.js";
 
 export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
 export const QUELLE = "kontrolle";
@@ -1127,8 +1126,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     }
     if (K["AUDIT"].stand === "gruen") {
       if (!f.audit) {
-        bericht.auditManquante.push({ porte: t.porte, zeile: `${t.datei}:${K["AUDIT"].zeile}` });
-        im.push(pruefung(t, "AUDIT", { ergebnis: "ok", erwartung: "le Gate Sweep dit AUDIT gruen, mais FAKTEN n'a pas de `audit` pour cette porte : à compléter (voir bericht.auditManquante)" }));
+        bericht.kontrollFaktenFehlen.push(`${t.porte}#AUDIT (fiche sans audit)`);
       } else {
         im.push(pruefung(t, "AUDIT", { ergebnis: "ok", aktion: f.audit.aktion, quelle: f.audit.quelle || null }));
         lesen.push({ profil: verlaufLeser(a), schirm: "verlauf", anker: "verlauf-zeile", wert: f.audit.aktion });
@@ -1969,14 +1967,6 @@ export function zaehle(tage) {
   for (const k of KONTROLLEN) proKontrolle[k].gestes = proKontrolle[k].gestes.size;
   return { gesten: gesten.length, proKontrolle, proTag, proFamilie, proCode };
 }
-
-// 15.10.2026 (D3, commission COORD ②) : `verwaltungRepository.dokumentAblaufMelden`
-// attendait `{les quinze Mitarbeiter des Stammdaten, m01 à m15}` — une PHRASE,
-// pas une liste (laeuftAbListe, verwaltung/logic.js:545, fait `mitarbeiter.map`
-// via `new Map(...)`, qui jette sur une chaîne). Le vrai appel (VerwaltungBereich
-// .jsx:2852, `vw.dokumentAblaufMelden({ mitarbeiter: ma, ... })`) passe le roster
-// réel ; ce générateur le lit au même endroit que le banc (welt.js), pas deviné.
-const TOUS_LES_MITARBEITER = DATENSATZ.mitarbeiter.map((m) => ({ id: m.id }));
 
 // <FAKTEN>
 export const FAKTEN = {
