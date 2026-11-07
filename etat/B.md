@@ -268,3 +268,12 @@
 - Au travail : B.k12, B.cet, B.anc1, B.cets1, B.cets2, B.cets3, B.t25, B.r1, B.paie, B.dispo.
 - Au repos : B.k2 (attend le signal de rejeu), B.zf01 (attend le verdict de C), B.notation (attend le jeton).
 - B.design est BLOQUÉE : elle attend les réponses de Wilfrid aux 6 questions de B.dispo.
+
+## 08:15Z — canal
+- HOTFIX LOGO rendu par B.css : 95a8ff9bf sur 50fb3c38f, jeton rendu, chez C.rel-css.
+- Verdicts :
+  - K4 T1 129ffb4a9 REJETÉ (2 Majeurs) ; B.k4 réveillée pour corriger.
+  - CET 1 28d9faa14 REJETÉ : M-1 sur le gabarit kfzKosten, M-2 sur l'exactitude du RENDU. Les paquets disjoints sont validés, donc CET-S1 à S3 ne sont pas touchées.
+- Nouveaux RENDU : K12 paquet 1 d588de8f6 ; ANC1 paquet 1 cbc44d8cd ; CET 2 8d41ddbf7 et CET 3 60c25514e ; lohn-mineurs T2 8929ad72a chez C.rel-lohn.
+- Train 25 e6c1f9233 : 7 tables kontrollen à régénérer et le test ⑦ rouge. Signalé à A.t24 et à B.t25.
+- K4 : la famille sakraMeldung est donnée par B.cet. Questions M4 et D-IDEM posées à A (8jc3).
