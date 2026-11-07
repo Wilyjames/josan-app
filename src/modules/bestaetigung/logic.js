@@ -26,6 +26,7 @@ import { dayDate } from "../../lib/dates.js";
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
+import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
 // ============================================================
 //  21.08 · DÉFAUT n°323 — LA CLÉ DE SEMAINE PORTAIT LE NOM BRUT.
@@ -261,10 +262,43 @@ export function wochenStatus(week, conf, conf2) {
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
-    map.set(e.id, statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
-      Object.keys(proSchicht).length > 0));
+    let st = statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
+      Object.keys(proSchicht).length > 0);
+    if (st && st === eintrag && altesNeinNeuGefragt(week, e, eintrag))
+      st = { st: "offen", ts: null, neueVersion: true, vorher: eintrag.st, vorherTs: eintrag.ts || null,
+        vorherGrund: eintrag.grund || null, aenderungen: [] };
+    map.set(e.id, st);
   }
   return map;
+}
+
+// ------------------------------------------------------------
+//  07.11.2026 · PLAN-MINEURS — m1 de PS-02 (C.aud-plan) : un refus (ou un
+//  pendeln) ANCIEN, écrit sans empreinte, restait un refus même quand la Dispo
+//  avait changé la Schicht depuis — la nouvelle proposition ne partait jamais
+//  (planSenden filtre les refus). Il repart « offen » quand on PROUVE une
+//  nouvelle proposition pour CET homme (juge par personne, lib/planKopie.js) :
+//   · une copie envoyée APRÈS son refus (elle ne part qu'à qui n'est plus
+//     « abgelehnt ») ;
+//   · ou sa case a changé depuis la copie qu'il avait reçue et refusée ;
+//   · sans copie (envoi d'avant le hotfix) : la date du planificateur
+//     (`stand`, planAm) postérieure au refus — la piste de C.
+//  Un refus avec empreinte suit la règle de PS-02 ci-dessus (statusFuer).
+// ------------------------------------------------------------
+function altesNeinNeuGefragt(week, e, E) {
+  if (!E || (E.st !== "abgelehnt" && E.st !== "pendeln") || (E.v != null && E.snap) || !E.ts) return false;
+  const b = (week.blocks || [])[e.block];
+  const D = b && (b.days || [])[e.tag];
+  if (!D) return false;
+  const k = namensSchluessel(e.name);
+  const kopie = kopieVon(D, k);
+  if (kopie) {
+    if (kopie.am > E.ts) return true;
+    return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
+  }
+  if (hatKopieInWoche(week, k)) return false;
+  const am = planAm(D.stand);
+  return !!am && am > E.ts;
 }
 
 // ------------------------------------------------------------

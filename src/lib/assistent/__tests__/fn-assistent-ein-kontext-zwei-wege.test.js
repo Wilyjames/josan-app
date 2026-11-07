@@ -65,9 +65,9 @@ function wegA(data, distanzMatrix = {}) {
   const tuerKontext = planungsKontext({ stammdaten: data.stammdaten, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, antraege: ANTRAEGE, schulungen: vw.schulungen, verfuegbarkeit: verf, qualis: QUALIS, arbzg, unterkuenfte: [], distanzMatrix });
   const verfAmTag = (n, dd) => { const m = maByName(data.stammdaten, n); return dd && m ? (((verf || {})[m.id] || {})[isoDay(dd)] || "") : ""; };
   const zeile = SRC[ZEILE_A - 1];
-  const f = new Function("data", "noten", "monthH", "weekH", "qualisPlan", "arbzg", "maNames", "abs", "vorwocheVon", "week", "verfAmTag", "vw", "tuerKontext", "schulungsSperren", "assistentCtx",
+  const f = new Function("data", "noten", "monthH", "weekH", "qualisPlan", "arbzg", "maNames", "abs", "vorwocheVon", "week", "verfAmTag", "vw", "tuerKontext", "schulungsSperren", "assistentCtx", "notation",
     `${zeile}\nreturn assistCtx;`);
-  return f(data, noten, monthH, weekH, qualisPlan, arbzg, maNames, abs, vorwocheVon, week, verfAmTag, vw, tuerKontext, schulungsSperren, assistCtxModul.assistentCtx);
+  return f(data, noten, monthH, weekH, qualisPlan, arbzg, maNames, abs, vorwocheVon, week, verfAmTag, vw, tuerKontext, schulungsSperren, assistCtxModul.assistentCtx, { bewertungEreignisse: [] });   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
 }
 
 // ---------- chemin B : l'expression ctxFuer de la ligne 5973 / 6167 ----------
@@ -80,8 +80,8 @@ function wegB(n, data, q = {}) {
   const vwAssistent = q.vw === undefined ? VW : q.vw;
   // M2 (relecture K3-t3) : la matrice des distances lue par la même requête que PlanEdit (DISTANZ_QK).
   const distMenueQ = { isSuccess: q.dist !== null, data: q.dist === undefined ? {} : q.dist };
-  const f = new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "distMenueQ", "assistentCtxFuer", `return (${m[1]});`);
-  return f(data, props, antraege, vwAssistent, ukMenueQ, distMenueQ, assistCtxModul.assistentCtxFuer);
+  const f = new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "distMenueQ", "assistentCtxFuer", "notationAssistent", `return (${m[1]});`);
+  return f(data, props, antraege, vwAssistent, ukMenueQ, distMenueQ, assistCtxModul.assistentCtxFuer, { bewertungEreignisse: [] });   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
 }
 
 const ADEL = { ohne: "Adel Muster" };

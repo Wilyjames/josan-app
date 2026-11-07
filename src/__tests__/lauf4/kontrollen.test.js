@@ -419,4 +419,15 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(uhrs[0][1], `${g.tor} : heure annoncée`).toBe(g.uhr.slice(11));
     });
   });
+
+  it("⑨ la cloche d'un Mitarbeiter au konto connu porte son maId en clair ; le storno PSA suit la remise en état (M3, M2)", () => {
+    const cloches = GESTEN.flatMap((g) => (g.lesen || []).filter((l) => l.schirm === "glocke" && l.profil === "mitarbeiter" && l.konto && l.wert));
+    expect(cloches.length).toBeGreaterThan(0);
+    for (const l of cloches) expect(l.ref, JSON.stringify(l)).toEqual({ maId: l.konto.replace(/^p-vt2609-/, "") });
+    const passage = (tor) => GESTEN.find((g) => g.tag === "2026-11-26" && g.tor === tor && g.id.split("|")[2] === "passage");
+    const storno = passage("verwaltungRepository.psaLieferungStornieren");
+    const wieder = passage("verwaltungRepository.psaBestellungWiederherstellen");
+    expect(storno && wieder).toBeTruthy();
+    expect(storno.uhr >= wieder.uhr, `${storno.uhr} doit suivre ${wieder.uhr}`).toBe(true);
+  });
 });

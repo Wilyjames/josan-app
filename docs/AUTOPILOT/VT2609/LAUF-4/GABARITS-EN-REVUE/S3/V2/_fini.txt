@@ -1,0 +1,19 @@
+S3 · V2 · fini (CET-S3, vague 2, base 39f14f7cc, 07.11.2026)
+
+Paquet : 73 portes. 11 gabarits écrits, 62 motifs écrits (_registre.txt, une entrée par porte, avec cause (i) à (vi) et appelant réel lu).
+Gabarits : kraftstoff — belegverlustZuruecknehmen, bewegungStornieren, pruefungWiederOeffnen, tankbelegWiederherstellen,
+rueckzahlungWiederOeffnen, ablehnen, anfrageWiederOeffnen, belegPruefen, lohnabzugBestaetigen, lohnabzugAblehnen, lohnabzugStornieren.
+
+Mesure (regress.mjs, avant = catalogue de base 253, après = base + S3/V2) :
+jouables 5337 -> 5375 ; devenus jouables 38 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+pruefen sur mon paquet : 73 portes / 223 fautes avant -> 62 portes / 199 fautes après (0 faute de schéma).
+
+Réserve sur les gabarits : sur les gestes #kontrolle, la clef d'id d'eingabe est une phrase de remplacement (cause ii) pour tous les 11 : le sélecteur ne trouve la ligne que lorsque K4 pose l'id réel ; le refus est honnête, jamais un faux vert.
+Chaque anmerkung le dit.
+
+Défauts d'app nommés (jamais corrigés dans un gabarit) :
+ - lohn/LohnabzuegeTab.jsx : « Abzug bestätigen » et « Ablehnen » sans data-anker (sélecteur par libellé allemand).
+ - kraftstoff/LeitstandAnfragen.jsx :446 : « Entscheidung zurücknehmen » sans data-anker.
+ - kraftstoff/LeitstandRueckzahlungen.jsx, LeitstandDoppelbelege.jsx, LeitstandBelege.jsx (salden, cartes) : rangées sans clef (data-*-key).
+ - verwaltung/VerwaltungBereich.jsx :2086 : rangée du compte de congés sans data-ma.
+Aucun défaut qui exige un jeton sur App.jsx / roles.js / styles.js.

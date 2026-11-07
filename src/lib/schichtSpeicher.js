@@ -129,7 +129,20 @@ export function nachZeilenLoeschungReindexieren(plan, bi, pi) {
         if (r.art === "verschoben") { zahl.verschoben++; anders = true; }
         schichten[r.key] = wertNeu;
       }
-      neu[wk] = { ...v, schichten };
+      //  PS-04 (C.aud-plan, 07.11) : la couverture « Ganze Woche » (§3.4)
+      //  NOMME des Schichten par la même clé positionnelle : elle suit la même
+      //  règle (même correctif que S097-4 pour l'insertion d'un Kasten).
+      let gedeckt = v.gedeckt;
+      if (gedeckt && typeof gedeckt === "object" && Array.isArray(gedeckt.schluessel)) {
+        const liste = [];
+        for (const sk of gedeckt.schluessel) {
+          const r = zeileNachLoeschung(sk, b, p);
+          if (r.art !== "gleich") anders = true;
+          if (r.key && !liste.includes(r.key)) liste.push(r.key);
+        }
+        gedeckt = { ...gedeckt, schluessel: liste };
+      }
+      neu[wk] = gedeckt === v.gedeckt ? { ...v, schichten } : { ...v, schichten, gedeckt };
     }
     out[name] = neu;
     if (anders) geaendert.push(name);

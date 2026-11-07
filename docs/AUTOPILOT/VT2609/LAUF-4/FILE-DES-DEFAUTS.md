@@ -988,3 +988,52 @@ range chez D1, D2 ou D3 :
   Qualitätsmanagement peut-il clore une non-conformité qu'il a évaluée ?
   l'Einsatzleitung peut-elle poser une Sofortmaßnahme ? Corriger le registre les
   ferait disparaître sans qu'elles aient été posées.
+
+---
+
+## KS. LES CELLULES SANS-SOURCE DE KRAFTSTOFF — 127 au registre, 122 au Drehbuch · **0 défaut d'app** (07.11.2026, base `39f14f7cc`)
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/kraftstoff-sans-source.mjs   # code nu 0 : zéro cellule non rangée
+```
+
+Ce sont des cellules `BLOCKED` du registre, pas des gestes FAIL : elles n'entrent
+pas dans les 2 579 ci-dessus. Détail ligne à ligne, et la part de K4 :
+`RAPPORTS/M4-KRAFTSTOFF-SANS-SOURCE.md`. **Leur mesure est antérieure au
+résolveur S2** (course 10 sur `6088c0dc1` ; `gabarit-aufloesen.mjs` n'y est pas).
+
+| défaut | case | chez | fichier:ligne | ce qu'il est |
+|---|---|---|---|---|
+| **`INS-RESOLVEUR-BEWEGUNG-GRUND`** | instrument | S2 · résolveur | `scripts/v10/lauf4/gabarit-aufloesen.mjs:267` | la garde exige grund `vorschuss_fehlend`. La porte n'accepte que `storno_vorschuss` (`src/modules/kraftstoff/repository.js:2134`), et c'est ce que `vorschussFehlend` écrit (`:1516`). Résultat : jamais un candidat (`bewegungStornieren`, 11 + 1 cellules) |
+| **`INS-RESOLVEUR-RUECKZAHLUNG-GENEHMIGT`** | instrument | S2 · résolveur | `gabarit-aufloesen.mjs:243` | `rueckzahlungAnfordern` est gardée à `angenommen`, alors que l'écran l'offre dès `istGenehmigt` (`src/modules/kraftstoff/logic.js:1802`). La productrice ne passe pas, et `rueckzahlungErledigen`/`WiederOeffnen` (22 cellules) n'ont aucun objet. 0 Rückzahlung dans les 29 instantanés |
+| **`INS-RESOLVEUR-DATEIID`** | instrument | S2 · résolveur | à côté de `gabarit-aufloesen.mjs:675` | aucune règle pour la clef de fichier que l'écran frappe (`BaustellenPostfach.jsx:346`, `MeineAnfragen.jsx:70-73`). « {dateiId} » arrive tel quel, et le dédoublonnage par `dateiId` (`repository.js:861`) rend le Beleg du premier geste au suivant |
+| **`INS-BANC-PREMIER-RANG`** | instrument | K2 · banc | `scripts/v10/lauf4/banc/aufrufer.mjs:3951` | le banc ne résout pas un gabarit dans une liste (`einreichen`, `baustellen[0].schichtId`, 6 cellules au Drehbuch) |
+| **`DB-DOPPELVERSUCH-SANS-PRODUCTRICE`** | Drehbuch | **K4** | `gabarit-aufloesen.mjs:282-283` (la lecture existe) | aucun geste ne produit un « Tankbeleg abgewiesen », c'est-à-dire un dépôt refusé DOPPELBELEG (`repository.js:3395`). `doppelbelegFreigeben` et `doppelVersuchVerwerfen` (20 cellules) n'ont pas d'objet |
+| *(source trouvée)* | — | K2, au rejeu | `gabarit-aufloesen.mjs:239-262`, `:675`, `:684` | 67 cellules au registre et 68 au Drehbuch : le résolveur les lit au Leitstand. **À confirmer au rejeu unique** |
+
+---
+
+## R10. LES DIX GESTES QUE LA COURSE 10 LAISSAIT NON RANGÉS (07.11.2026)
+
+Sur la preuve en place (course 10, `6088c0dc1`), la file lisait **1 135** gestes
+FAIL et en laissait **10** non rangés, code 1. Les tableaux ci-dessus portent
+encore les chiffres de la preuve du 15.10 (2 579). Chacun des dix est relu à sa
+source ; six règles sont ajoutées à `outils/M4/file-des-defauts.mjs`.
+
+**1 135 lus · 1 135 rangés · 0 non rangé · code nu 0. Aucun défaut d'app.**
+
+| geste(s) | défaut | classe · chez | la preuve |
+|---|---|---|---|
+| 5 × `\|recht-entzogen\|` (`praesenzSetzen`, `praesenzVerlassen`, `aktualitaetPruefen`, `lohnkostenRepository.hinterlegen`, `uebertragVerfallBuchen`) | **`D-DREHBUCH-REFUS-SILENCIEUX`** (nouveau ; `D-DREHBUCH-RECHT-ENTZOGEN` reste à 15) | DB · K4 | attendu « Keine Berechtigung … nicht schreiben », obtenu `still`. Le droit est retiré (`rechte.mjs`) et ces portes refusent EN SE TAISANT, par contrat. LIVE RIGHT REMOVED PASSE sur les cinq. **L'attente juste est `still`, pas `ok`** (corrigé sur le verdict C.rel-m4 T1 : écrire « ok » ferait rougir le rejeu) |
+| `2026-11-26\|lnb\|ohne-r2\|lnDossierRepository.phaseSetzen` | `D-LECTEUR-COQUILLE-LN` | C · K2 · `scripts/v10/lauf4/banc/leser.mjs:1023-1024` | après `phaseZuruecknehmen`, le lecteur voit la clef `…\|3\|3`, c'est-à-dire la coquille `{}` gardée par dessein (`src/modules/ln/dossierRepository.js:148`). L'app la lit « pas de rec » (`lnRecMitInhalt`, `ln/dossier.js:332`, `ln/management.js:131`) ; le lecteur garde tout objet |
+| `2026-11-26\|gf\|ohne-r2\|sonstigeAntraegeRepository.antragBearbeiten` | `D-RUECKWEG-AUTRE-OBJET` (la règle EXIGE que l'id littéral de la recette diffère de l'id rendu par l'aller ; sinon non rangé) | DB · K4 | la recette d'inverse vise `vt2609-av-m12-vorschuss`, alors que l'aller a bougé `vt2609-av-m01-vorschuss` (`antraege[4]`) : « Antrag nicht gefunden » |
+| `2026-11-27\|mitarbeiter\|ohne-r2\|fuhrparkRepository.fahrzeugAnfrageStellen` | `D-RUECKWEG-SANS-AKTEUR` (la règle EXIGE que la recette ne nomme aucun `akteur` ; sinon non rangé) | DB · K4 | la recette `fahrzeugAnfrageErledigen` ne nomme pas son acteur. Elle se joue sous le Mitarbeiter : « Kein Schreibrecht „Fuhrpark“ ». `pruefer.mjs:1149` lit `kontrollParameter.RÜCKWEG.akteur` |
+| `2026-11-29\|einsatzleiter\|ohne-r2\|verwaltungRepository.einsatzFreigabeEntscheiden` | `D-RUECKWEG-DECISION-DEFINITIVE` | DB · K4 | l'inverse est la même porte, qui refuse une seconde décision (« Bereits entschieden », `src/modules/verwaltung/repository.js:2341`). Le geste attend lui-même ce refus : la cellule n'a pas d'inverse |
+| `2026-12-03\|unterkunft\|monat-zu\|unterkunftRepository.freigeben` | `D-MOTIF-FANTOME-MOIS-CLOS` | C · K2 · `scripts/v10/lauf4/banc/spieler.mjs:342-345` | le motif attendu est le libellé « refus introuvable dans la source ». Le joueur le lit toujours comme un essai de motif manquant, or la porte refuse à bon droit pour le mois clos. K4 peut aussi écrire la phrase de la source |
+
+**Après le verdict C.rel-m4 T1 (REJETÉ, 1 Majeur)** : les règles ② et ③ se
+prouvent dans la recette du geste (`kontrollParameter.RÜCKWEG`, lue au
+Drehbuch), et ne se déduisent plus du seul motif. Les mutants F1 et F2 du
+relecteur sont tués par le banc `src/__tests__/lauf4/m4-file-des-defauts-r10.test.js`.
+Ce banc est rouge sur `d0ef1248b` (4 sur 6) et vert après (6 sur 6). La course
+10 reste à **1 135 lus, 0 non rangé**.

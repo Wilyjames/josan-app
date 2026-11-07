@@ -19,7 +19,7 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js";
+import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js"; import { h3WerksResetVorher, h3MischSicher } from "./werksResetSicher.js";   // H3 · tour 5 : les magasins mixtes (werksResetSicher.js)
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
@@ -648,7 +648,7 @@ export async function werksReset(akteur, rolle, grund) {
   const tabellenFoto = await tabellenFotografieren({
     art: "werksreset", wer: akteur, grund: grund || null, quelle: "werksreset",
   });
-  const kvFoto = await sammleBackup();
+  const h3WN = { versucht: new Set(), unsicher: new Set() }; const kvFoto = await sammleBackup({ h3Notiz: h3WN }); h3WerksResetVorher(h3WN);   // H3 · tours 5-6 : un magasin mixte lu en échec (jugé à SA lecture) → refus nommé AVANT toute destruction (werksResetSicher.js)
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, kvFoto);
 
@@ -748,14 +748,14 @@ export async function werksReset(akteur, rolle, grund) {
   }
 
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.
-  const material = await sGet("state:material", {});
-  await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
+  const h3Aus = []; const material = await sGet("state:material", {}); const h3Ma = h3MischSicher("state:material", h3Aus);   // H3 · tour 5
+  if (h3Ma) await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
     vorschlagEntscheidungen: {}, audit: [],
     verbrauch: [], nichtErhalten: [] });                          // l'inventaire du Lager RESTE — 06.11.2026 (AUDIT-KOSTEN K15) : consommation déclarée et « nicht erhalten » sont des SAISIES (artikelStand lit `verbrauch`)
-  const fuhrpark = await sGet("state:fuhrpark", {});
-  await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
+  const fuhrpark = await sGet("state:fuhrpark", {}); const h3Fp = h3MischSicher("state:fuhrpark", h3Aus);
+  if (h3Fp) await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
     zuordnungen: [], fahrzeugAnfragen: [], protokolle: [] });     // les véhicules RESTENT — 06.11.2026 (AUDIT-KOSTEN K15) : demandes de véhicule et protocoles (maId) sont des SAISIES
-  const verwaltung = await sGet("state:verwaltung", {});
+  const verwaltung = await sGet("state:verwaltung", {}); const h3Vw = h3MischSicher("state:verwaltung", h3Aus);
   // Le DROIT à congé se paramètre (anspruch, uebertrag) : il reste. Ce qui a
   // été CONSOMMÉ pendant la recette part — `state:antraege` vient d'être vidé,
   // et `gebuchteAntraege` pointe précisément sur ces Anträge disparus. Garder
@@ -766,13 +766,13 @@ export async function werksReset(akteur, rolle, grund) {
     urlaubKonto[maId] = (k && typeof k === "object" && !Array.isArray(k))
       ? { ...k, genommen: 0, gebuchteAntraege: {} }
       : k;   // forme inattendue (ancien format) : on n'y touche pas
-  await sSet("state:verwaltung", { ...verwaltung, kostenPositionen: [],
+  if (h3Vw) await sSet("state:verwaltung", { ...verwaltung, kostenPositionen: [],
     schulungen: [], medizinischZugriffe: [],
     psaBestellungen: [],      // les commandes PSA de test — le CATALOGUE psaArtikel RESTE
     urlaubFreigaben: {},      // clés = antragId, tous supprimés ci-dessus
     urlaubKonto });                                               // Dokumente/Typen/Anspruch RESTENT
-  const statistik = await sGet("state:statistik", {});
-  await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
+  const statistik = await sGet("state:statistik", {}); const h3St = h3MischSicher("state:statistik", h3Aus);
+  if (h3St) await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
   // ============================================================
   //  12.09.2026 — LE CARNET À SOUCHES DES DOCUMENTATIONS : SES LIGNES PARTENT,
   //  SON COMPTEUR RESTE (Wortlaut n°217 ②).
@@ -796,8 +796,8 @@ export async function werksReset(akteur, rolle, grund) {
   //  neuve ne peut donc citer aucune documentation ancienne, et le prochain
   //  numéro qu'elle émettra sera le suivant, jamais un déjà sorti.
   // ============================================================
-  const dok = await sGet("state:dokumentationen", {});
-  await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
+  const dok = await sGet("state:dokumentationen", {}); const h3Dk = h3MischSicher("state:dokumentationen", h3Aus);   // H3 · tour 6 : le compteur AKTE ne repart jamais d'un repli
+  if (h3Dk) await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
   // 29.09.2026 — F1 (concept 219, décision 3) : le COMPTEUR des numéros de
   //  dossier AKTE vit dans CE carnet à souches, sous les clés « akte|<année> »
   //  (lib/akte.js) : il survit donc ici, avec ceux des documentations, et
@@ -825,22 +825,22 @@ export async function werksReset(akteur, rolle, grund) {
   //  LA FORME COMPTE : `kostenmodell` est une LISTE (`FIN_DEF`, lib/geld.js) et
   //  se parcourt avec `forEach` ; y laisser un objet ferait lever le calcul et
   //  viderait l'ecran des finances a l'affichage.
-  const finanzen = await sGet("state:finanzen", {});
-  await sSet("state:finanzen", { ...finanzen,
+  const finanzen = await sGet("state:finanzen", {}); const h3Fi = h3MischSicher("state:finanzen", h3Aus);   // H3 · tour 6
+  if (h3Fi) await sSet("state:finanzen", { ...finanzen,
     margeZiel: Number.isFinite(Number(finanzen && finanzen.margeZiel))
       ? finanzen.margeZiel : FIN_DEF.margeZiel,
     matpreise: (finanzen && finanzen.matpreise) || {},
     kostenmodell: Array.isArray(finanzen && finanzen.kostenmodell) ? finanzen.kostenmodell : [],
     reglinks: (finanzen && finanzen.reglinks) || {},
     rechnungen: [], ausgaben: [], regZeit: {} });
-  const fuelreq = await sGet("state:fuelreq", {});
-  await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
+  const fuelreq = await sGet("state:fuelreq", {}); const h3Fr = h3MischSicher("state:fuelreq", h3Aus);   // H3 · tour 6
+  if (h3Fr) await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
     belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
     lohnabzuege: [], belegverluste: [], doppelVersuche: [], doppelFreigaben: [] });   // 06.11.2026 (AUDIT-KOSTEN K01) : tentatives de doublon et Freigaben portent maId/belegId — des SAISIES, elles partent ; verbrauchRegeln RESTE
-  const unterkunft = await sGet("state:unterkunft", {});
-  await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
+  const unterkunft = await sGet("state:unterkunft", {}); const h3Uk = h3MischSicher("state:unterkunft", h3Aus);   // H3 · tour 6
+  if (h3Uk) await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
     .map((u) => ({ ...u, belegungen: [], zahlungen: [] })) });    // les logements RESTENT
-  const koord = await sGet("state:koordination", {});
+  const koord = await sGet("state:koordination", {}); const h3Ko = h3MischSicher("state:koordination", h3Aus);   // H3 · tour 6
   // 12.09.2026 — `berichte` MANQUAIT, et une garde neuve l'a trouvé. Les tâches
   //  et les objectifs partaient, les RAPPORTS restaient. Or un rapport est une
   //  pièce PRODUITE pendant l'activité, au même titre qu'une tâche : le garder
@@ -848,7 +848,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  Le second étage le disait déjà, lui : la table des rapports est classée
   //  « de la saisie » depuis le catalogue. Les deux étages se contredisaient,
   //  et c'est le premier qui avait tort.
-  await sSet("state:koordination", { ...koord, todos: [], ziele: [], berichte: [] });
+  if (h3Ko) await sSet("state:koordination", { ...koord, todos: [], ziele: [], berichte: [] });
 
   // 4) Le PLAN : toutes les semaines de test partent.
   const idx = await sGet("plan:index", []);
@@ -919,7 +919,7 @@ export async function werksReset(akteur, rolle, grund) {
   //    04.09.2026 : elle porte le MOTIF, et l'état d'avant/après en clair —
   //    n°158 (`vorher` / `nachher`), comme les deux gestes voisins.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur, grund: g || null,
-    vorher: "Betrieb mit Testdaten", nachher: "Werkszustand (Referenzdaten bleiben)",
+    vorher: "Betrieb mit Testdaten", nachher: h3Aus.length ? `Werkszustand TEILWEISE — nicht zurückgesetzt (nicht sicher gelesen): ${h3Aus.join(", ")}` : "Werkszustand (Referenzdaten bleiben)",   // H3 · tour 6 : une sortie partielle se dit au journal
     details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten,
       // S107-2 / S107-3 (BUGS-947) : « + 8 » comptait une zone de moins que
       //  deux. L etape 3 remet a zero NEUF magasins mixtes (material,
@@ -927,7 +927,7 @@ export async function werksReset(akteur, rolle, grund) {
       //  unterkunft, koordination) et l etape 4 le PLAN : dix zones en plus de
       //  KOMPLETT_LEEREN. Un journal qui minore ce qu il a fait vaut un journal
       //  qui le majore : on ne le croit plus le jour ou il faut le croire.
-      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1,
+      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
       blobs: geloeschteBlobs, demo: demoGeleert } });
   // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
   //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
@@ -936,8 +936,8 @@ export async function werksReset(akteur, rolle, grund) {
     const { notificationsRepository } = await import("../notifications/repository.js");
     await notificationsRepository.sende({
       an: "dispo:chefin", typ: "werksreset", prioritaet: "hoch",
-      titel: "Werksreset ausgeführt",
-      text: `${akteur || "—"}${g ? " — " + g : ""}`,
+      titel: h3Aus.length ? "Werksreset unvollständig ausgeführt" : "Werksreset ausgeführt",   // H3 · tour 6
+      text: `${akteur || "—"}${g ? " — " + g : ""}${h3Aus.length ? " — nicht zurückgesetzt: " + h3Aus.join(", ") : ""}`,
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[werksreset] Glocke", e); }
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
@@ -948,7 +948,7 @@ export async function werksReset(akteur, rolle, grund) {
   //   mesure la forme « un NOM DE CLÉ, constant » et l'écran relit `backup` :
   //   renommer aurait cassé les deux. `tabellen` dit ce que le second étage a
   //   fait, ou pourquoi il ne l'a pas fait.
-  return { backup: WERKSRESET_BACKUP_KEY, tabellen };
+  return { backup: WERKSRESET_BACKUP_KEY, tabellen, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}) };   // H3 · tour 5 : un magasin mixte non relu sûrement n'est pas réécrit, et se nomme
 }
 
 // ============================================================

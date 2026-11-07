@@ -100,15 +100,16 @@ describe("C · même compteur, sans table de transition", () => {
     expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
   });
 
-  it("⑤ structure : 0 table de transition, 62 déclencheurs ; une autre clé ne pose aucune marque", async () => {
+  it("⑤ structure : 0 table de transition, 64 déclencheurs ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
+    // Train 25 · 07.11.2026 : 62 → 64, deux déclencheurs du lot lohn-droits (cf8270e47, ACCEPTÉ) : trg_17_lohndroits_kraftstoff_konto (20261107152700) et trg_17_lohndroits_lohnabzug_monat (20261107152900).
     // Train 24 · 07.11.2026 : 53 → 62. Trois viennent de la prod (dispoteam 20261106150400, garde dispomsgs, ligne sans transition) :
     // trg_00_dispomsgs_garde, trg_00_dispomsgs_garde_neu, trg_00_dispomsgs_garde_weg ; et six déclencheurs posés par des lots acceptés, chacun nommé :
     // trg_13_notifv2_ohne_stueck (droits-fuites 20261106120500), trg_16_d4_datei_autor et
     // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
     // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
-    expect(t).toEqual({ n: 62, tr: 0, instr: 1 });
+    expect(t).toEqual({ n: 64, tr: 0, instr: 1 });
     const ta = (await alt.query(`select count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr
       from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
     expect(ta.tr).toBe(3);   // l'ancien monde, pour que ⑤ prouve quelque chose

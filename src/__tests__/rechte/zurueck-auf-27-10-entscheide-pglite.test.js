@@ -32,14 +32,26 @@
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT, DOKU_MINEURS } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
 // K1-RECHTE-27b : die Erwartung gilt GENAU ; dieses Fixture hat 1 Zeile ohne Code (Menü QM am Schirm, vor behaltenAb), sonst die Zahlen von ERWARTET
 const ERW = erwartungLesen("journalSchirm=1");
 const MA = "00000000-0000-4000-8000-0000027c1b01";
-const ohneDispo = (v) => { if (!v || !v.spec) return v; const s = { ...v.spec }; delete s.dispo; return { ...v, spec: s }; };
+const ohneDispo = (v) => { if (!v || !v.spec) return ohneLD1(v); const s = { ...v.spec }; delete s.dispo; return ohneLD1({ ...v, spec: s }); };
+// LAUF4 lohn-droits L-D1 (07.11.2026, 20261107152500) : la projection de state:monatsabschluss retire, APRÈS le Stichtag,
+// les EUR par personne de LN-ABGLEICH (décision postérieure, comme QCM C3 b). On retire ici EXACTEMENT ces ajouts :
+// le reste doit être le Stichtag à l'identique (le Rückweg ne touche pas cette spec).
+const LD1_NOTIZ = "W4 27.10.2026 + LAUF4 lohn-droits L-D1 07.11.2026 : ";
+const LD1_PFADE = [["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "azkEinbehalten"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "ausgleich"],
+  ["*", "schnappschuss", "bereitsAusgezahlt", "jeMitarbeiter"], ["*", "schnappschuss", "bereitsAusgezahlt", "brutto"]];
+function ohneLD1(v) {
+  if (!v || typeof v.notiz !== "string" || !v.notiz.startsWith(LD1_NOTIZ) || !v.spec || !Array.isArray(v.spec.ohne)) return v;
+  const weg = new Set(LD1_PFADE.map((x) => JSON.stringify(x)));
+  return { ...v, notiz: "W4 27.10.2026 : statut du mois pour tous ; le brut par personne pour lohn.betraege_lesen, les totaux pour abschluss.summen_lesen. Ecrite par abschluss.write (qui lit la ligne).",
+    spec: { ...v.spec, ohne: v.spec.ohne.map((o) => ({ ...o, pfade: o.pfade.filter((x) => !weg.has(JSON.stringify(x))) })) } };
+}
 const alsMa = async (sql, p = []) => {
   await W.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MA, role: "authenticated" })]);
   try { return (await W.db.query(sql, p)).rows; } finally { await W.db.query("select set_config('request.jwt.claims', '', false)"); }
@@ -147,7 +159,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(await W.psr()).toEqual(W.SH.psr);
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
-    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
+    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
     const NACH_STICHTAG_ENGER = ["state:notation"];
@@ -157,7 +169,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
     expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"])).sort())
-      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)
+      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT, ...DOKU_MINEURS].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200)
     expect(sch["C1.d.2"]).toEqual(W.S27.schalter["C1.d.2"]);
     expect(sch["C1.d.5"]).toEqual(W.S27.schalter["C1.d.5"]);
   });

@@ -33,7 +33,27 @@ import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
-import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";   // 06.11.2026 · anrufen-glocke (B)
+import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
+import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+
+/** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
+ *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
+let nachholenLaeuft = null;
+export function glockenNachholen() {
+  if (DEMO) return Promise.resolve(null);
+  if (nachholenLaeuft) return nachholenLaeuft;
+  nachholenLaeuft = (async () => {
+    if (!warteschlangeAnzahl()) return null;
+    const uid = await eigeneId();
+    if (!uid) return null;
+    const supabase = await sb();
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) });
+    if (r.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    return r;
+  })().finally(() => { nachholenLaeuft = null; });
+  return nachholenLaeuft;
+}
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -1527,7 +1547,16 @@ const tables = {
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
     tabelleGeaendert();
-    if (error) throw new Error("glocke_senden: " + error.message);
+    if (error) {
+      // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
+      // nachgespielt (glockenNachholen) ; eine Abweisung des Servers nie.
+      if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
+      throw new Error("glocke_senden: " + error.message);
+    }
+    if (warteschlangeAnzahl()) {
+      warteschlangeVergessen(lot.map((n) => n && n.id));   // m-A5 : la version envoyée est la plus récente
+      glockenNachholen().catch(() => {});
+    }
     return data || { geschrieben: 0, empfaenger: 0 };
   },
   /** R3.4 P2 — glocke_senden À BLANC (20261029160400, une lecture) : les clefs
@@ -1581,6 +1610,7 @@ const tables = {
     const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
     if (!liste.length) return 0;
     const supabase = await sb();
+    warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
     tabelleGeaendert();
     if (error) throw new Error("glocke_zurueckziehen: " + error.message);
@@ -2183,6 +2213,44 @@ export const notificationsRepository = mitWache(_notificationsRepositoryRoh, tor
 //  les retire en lot. Best-effort : un retrait raté ne défait jamais la
 //  réponse qui vient d'être écrite (doctrine B).
 // ============================================================
+// ------------------------------------------------------------
+//  06.11.2026 · notif-bout-en-bout A12 (audit C.aud-notif, PAIE, Wortlaut
+//  167). « Plan senden » plie les Schichten d'un homme en UNE cloche, dont le
+//  ziel est la première ; répondre à cette première la soldait, et les
+//  autres restaient offen — nom rouge, heures non comptées — sans plus rien
+//  pour les rappeler. Désormais la cloche groupée porte ses Schichten
+//  (`ziel.schichten`, planStille.js) : on ne la retire que lorsque CHACUNE a
+//  une réponse — dans ce geste, ou déjà dans `state:conf2`. Lecture refusée :
+//  la cloche RESTE (un rappel de trop vaut mieux qu'une Schicht oubliée).
+// ------------------------------------------------------------
+const gleicheSchicht = (z, s) => z && s && Number(z.block) === Number(s.block) && Number(z.tag) === Number(s.tag);
+async function sammelGlockenPruefen(posee, gueltig, direkt) {
+  const raus = new Set();
+  let conf2 = null; let conf2Fehlt = false;
+  const conf2Lesen = async () => {
+    if (conf2 || conf2Fehlt) return conf2;
+    try { conf2 = (await sGet("state:conf2", {})) || {}; } catch { conf2Fehlt = true; }
+    return conf2;
+  };
+  for (const n of posee) {
+    if (!n || n.zurueckgezogen_am) continue;
+    const z = n.ziel || {};
+    const liste = Array.isArray(z.schichten) && z.schichten.length > 1 ? z.schichten : null;
+    if (!liste) { if (direkt.has(n.id)) raus.add(n.id); continue; }
+    const jetzt = gueltig.filter(({ id, z: g }) => n.an === "ma:" + id && String(g.weekTag) === String(z.weekTag));
+    if (!jetzt.some(({ z: g }) => liste.some((s) => gleicheSchicht(g, s)))) continue;
+    const c = await conf2Lesen();
+    if (!c) continue;
+    const woche = z.name ? (c[wKey(z.weekTag, z.name)] || {}) : {};
+    const proSchicht = (woche && woche.schichten) || {};
+    const beantwortet = (s) => jetzt.some(({ z: g }) => gleicheSchicht(g, s))
+      || [proSchicht[`b${s.block}:t${s.tag}:p${s.pi == null ? 0 : s.pi}`], proSchicht[`b${s.block}:t${s.tag}`]]
+        .some((e) => e && e.st && e.st !== "offen");
+    if (liste.every(beantwortet)) raus.add(n.id);
+  }
+  return [...raus];
+}
+
 /** Retire les cloches de réponse d'une Schicht pour une personne. Rend le
  *  nombre retiré (0 quand rien ne correspondait ou que le ciblage manque). */
 export async function schichtGlockenErledigen(maId, ziel) {
@@ -2197,8 +2265,11 @@ export async function schichtenGlockenErledigen(paare) {
   if (!gueltig.length) return 0;
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
-    const ids = [...new Set(gueltig.flatMap(({ id, z }) =>
-      beantworteteSchichtNotifs((posee || []).filter((n) => n && n.an === "ma:" + id), z)))];
+    const direkt = new Set(gueltig.flatMap(({ id, z }) =>
+      beantworteteSchichtNotifs((posee || []).filter((n) => n && n.an === "ma:" + id), z)));
+    // A12 (PAIE) : une cloche GROUPÉE (ziel.schichten) est touchée par chacune
+    // de ses Schichten, et ne tombe qu'à la dernière encore offen.
+    const ids = await sammelGlockenPruefen(posee || [], gueltig, direkt);
     if (!ids.length) return 0;
     const r = await notificationsRepository.zurueckziehenAlle(ids);
     return (r && r.entfernt) || 0;
