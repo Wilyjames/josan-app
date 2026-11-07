@@ -96,3 +96,6 @@ OUVERTS :
 - Réserves non bloquantes : partage d'un binaire LN avec une pièce non-LN (D-1) ; vue sakrakanal par nom, cas des homonymes (L-2) ; borne NACH_STICHTAG_ENGER affaiblie (t24r).
 - Transféré, hors domaine : droits-fuites + prod a1f95e4a4 = 28 rouges médicaux. droits-fuites est depuis dans la base t24 ; je ne l'ai pas re-mesuré ici.
 RELECTEUR : rien d'ouvert ne m'attend. Tu peux m'archiver. Si D-3 est pris, ses bancs sont dans bancs/a3.
+
+- **doku-mineurs @ 8d964243f — ACCEPTÉ (07.11 08:2xZ)** : D-3 fermé (115200, archive sans entrées avec montants hors lohn.betraege_lesen), réserve D-1 fermée (nurIn state:ln), réserve L-2 fermée (192610, id seule). 431/431 sur 15 fichiers dont a3 d'origine. Réserve mineure : perf-0311 ⑨ accepte einmal sans nurIn.
+**Tous les constats de l'audit sont désormais fermés par verdict.**
