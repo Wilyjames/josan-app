@@ -453,7 +453,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "une seconde ouverture le même jour ne sonne rien : le registre tâche+jour rend neu = 0, aucune seconde cloche, aucune seconde ligne aufgabe_erinnert ; deux appels simultanés sont mis en file",
-     "quelle": "src/modules/todo/repository.js:146"
+     "quelle": "src/modules/todo/repository.js:143"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenSenden",
