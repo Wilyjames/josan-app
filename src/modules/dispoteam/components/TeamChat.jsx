@@ -11,7 +11,7 @@
 //
 //  La présence, la distribution (« zugestellt ») et le fil de groupe sont tenus
 //  par DispoTeamKopf, monté pour toute la Disposition : cet onglet les LIT.
-//  Pas de PushEinladung ici (banc push-einladung-team-m1) : le bandeau de Team est
+//  Pas l'invite push de l'accueil ici (banc push-einladung-team-m1) : le bandeau de Team est
 //  TeamPushHinweis — visible seulement tant que les notifications sont désactivées
 //  (règle de Wilfrid, 07.11), sans « Später » enregistré, aucune clé écrite.
 // ============================================================
