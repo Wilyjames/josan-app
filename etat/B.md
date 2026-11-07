@@ -134,3 +134,10 @@
 - A (go56) : messagerie Dispo-Team EN PROD ; PROD = coord/hotfix-accueil c97397817 (73a9fa44e + ec72fab80).
 - A.t24 (w8pw + sg3m, URGENTE, dernier bloquant du train 24) : union PushEinladung.jsx → B.dispo, branche coord/push-einladung-union-t24 depuis bed9473e4 ; pas de montage sur la Lage Dispo. Réponse 05ut.
 - B.css : m1 7ddbdf0a9 chez C.rel-css. B.stat : 40b00d81a chez C.aud-kosten.
+
+## 05:39Z — canal
+- A (atgq + z9ih + 7dqz, URGENT, Wilfrid) : HOTFIX Plan senden (juger par personne ; copie de l'envoi) → B.r1 désarchivée (Opus), coord/hotfix-plansenden-copie depuis c97397817. Réponse 8p9x.
+- B.dispo : RENDU union t24 cee88d648 (ceus/lagr). 2 rouges → A.t24 (iu49) : A team-m1 (B recommande rétablir bb4b4e1e1^) ; B praefixliste rouge EN PROD → B.dispo prépare coord/dispoteam-praefix-fix.
+- C (zzzx) : stat-kosten 40b00d81a ACCEPTÉ (livrer avec fuhrpark-f1) → B.stat ARCHIVÉE.
+- C.aud-kosten : unterkunft-f2-t24r db3da5497 ACCEPTÉ (réserve banc libellés) → B.css écrit le banc (coord/verlauf-libelles-banc) en attendant le verdict m1.
+- Actives : B.r1, B.dispo, B.css.
