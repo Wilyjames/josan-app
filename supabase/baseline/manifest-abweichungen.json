@@ -164,6 +164,15 @@
     "20261107135400": [
       "koerper:c15_e18_garde()"
     ],
+    "20261107138100": [
+      "funktion:app_state_ma_plan_sicht(p_w jsonb, p_id text, p_name text)",
+      "funktion:app_state_ma_tag_kopie_eigen(p_tag jsonb, p_name text)",
+      "koerper:app_state_ma_plan_sicht(p_w jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_tag_kopie_eigen(p_tag jsonb, p_name text)"
+    ],
+    "20261107138200": [
+      "koerper:app_state_ist_reine_verschiebung(p_alt jsonb, p_neu jsonb, p_k text, p_b jsonb)"
+    ],
     "20261107152600": [
       "funktion:monatsabschluesse_ohne_personen_trg()",
       "funktion:monatsabschluss_ohne_personen(p jsonb)",
