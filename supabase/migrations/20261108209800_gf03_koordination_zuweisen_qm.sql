@@ -14,7 +14,8 @@
 --   clés state:koordination / demo:state:koordination). Compare `todos` PAR ID.
 --   Une session dont app_state_drole() = 'qm' (NUR_VORSCHLAG_ROLLEN,
 --   koordination/logic.js) est refusée (42501) pour une Aufgabe dont le
---   besitzerRolle qui en résulte n'est pas 'qm' et qui
+--   besitzerRolle qui en résulte est un AUTRE service (ni 'qm' ni vide : une
+--   tâche sans porteur n'est posée chez personne — train 25, W4 smoke ⑦) et qui
 --     a) NAÎT, quelle que soit `quelle` (relecture d1 : « selbst » chez l'EL),
 --     b) CHANGE de besitzerRolle (relecture d2 : un fait de sa file réattribué),
 --     c) DEVIENT quelle = 'zugewiesen'.
@@ -65,14 +66,17 @@ begin
   if jsonb_typeof(v_alt) <> 'array' then v_alt := '[]'::jsonb; end if;
 
   for v_n in select e from jsonb_array_elements(v_neu) e where jsonb_typeof(e) = 'object' loop
-    if coalesce(v_n ->> 'besitzerRolle', '') = 'qm' then continue; end if;   -- la QM chez elle (r2)
+    -- la QM chez elle (r2). Une tâche SANS porteur n'est posée chez aucun service (W4 smoke ⑦ :
+    -- tous les profils, QM compris, écrivent state:koordination ; T1 : « aucune » Abteilung) :
+    -- elle passe d'elle-même, son porteur ne change pas (null → null) et elle ne devient pas zugewiesen.
+    if coalesce(v_n ->> 'besitzerRolle', '') = 'qm' then continue; end if;
     v_a := null;
     if v_n ? 'id' then
       select e into v_a from jsonb_array_elements(v_alt) e
        where jsonb_typeof(e) = 'object' and e ->> 'id' = v_n ->> 'id' limit 1;
     end if;
-    if v_a is null                                                            -- a) NOUVELLE, quelle qu'en soit quelle (d1)
-       or (v_n -> 'besitzerRolle') is distinct from (v_a -> 'besitzerRolle')  -- b) RÉATTRIBUÉE (d2)
+    -- a) NOUVELLE (v_a null : son porteur « change » de rien) ou b) RÉATTRIBUÉE (d1, d2)
+    if (v_n -> 'besitzerRolle') is distinct from (v_a -> 'besitzerRolle')
        or (coalesce(v_n ->> 'quelle', '') = 'zugewiesen'
            and coalesce(v_a ->> 'quelle', '') <> 'zugewiesen') then          -- c) DEVIENT zugewiesen
       raise exception 'gf03_zuweisen_verweigert: Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu (%)',
