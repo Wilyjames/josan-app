@@ -1294,18 +1294,25 @@ export function bueroFixAbzug(zeile, ma, sd, monat, kats) {
   const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit_168" };
   const tage = new Set();
   for (const x of kats || []) {
-    if (!x || !x.datum || !_werktag(String(x.datum).slice(0, 10), feiertage)) continue;
+    if (!x || !x.datum || !_werktag(String(x.datum).slice(0, 10), x.kuerzel === UNBEZAHLT_KUERZEL ? [] : feiertage)) continue;   // m3b (07.11, EFZG § 2 Lohnausfallprinzip) : un Feiertag DANS un Unbezahlt n'est pas payé ; ailleurs il l'est
     const zk = zeitKategorie(x.kuerzel);
     const unbezahlt = x.kuerzel === UNBEZAHLT_KUERZEL || (zk && zk.id !== "feiertag" && zk.id !== "buero" && zk.bezahlt
       && (zk.id === "krank" ? krankInWartezeit(ma, x.datum) : !absenzBezahlt(sd, maB, zk.id, x.datum)));   // L-B2 : le Krank Büro payé pour tout contrat, sauf Wartezeit
     if (unbezahlt) tage.add(String(x.datum).slice(0, 10));
   }
-  const at = bueroArbeitstage(monat, feiertage);
+  const at = bueroArbeitstage(monat, []);   // m3b : la base = lun.–ven. du mois, Feiertage compris (le Fixgehalt les paie)
   if (!tage.size || !(at > 0) || !(+zeile.fixgehalt > 0)) return zeile;
   const betrag = Math.min(+zeile.betrag || 0, Math.round(((+zeile.fixgehalt * tage.size) / at) * 100) / 100);
   zeile.fixAbzug = { tage: [...tage].sort(), arbeitstage: at, betrag };
   zeile.betrag = Math.round(((+zeile.betrag || 0) - betrag) * 100) / 100;
   return zeile;
+}
+/** C.aud-lohn 07:24 n°4 (07.11.2026) — ce que l'écran Büro dit du retrait : les jours, la base, l'euro (des DONNÉES ;
+ *  les mots passent par `tt()` côté écran). `null` sans retrait. */
+export function bueroFixAbzugHinweis(fa) {
+  if (!fa || !Array.isArray(fa.tage) || !fa.tage.length) return null;
+  return { n: fa.tage.length, basis: fa.arbeitstage, betrag: +fa.betrag || 0,
+    tage: fa.tage.map((t) => `${String(t).slice(8, 10)}.${String(t).slice(5, 7)}.`).join(", ") };
 }
 
 /** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :

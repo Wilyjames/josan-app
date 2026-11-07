@@ -37,7 +37,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
 import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
-import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
+import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroFixAbzugHinweis, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
@@ -419,7 +419,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       // reçoit, sinon le reste de l'écran (freigabe, jetons) ne saurait
       // toujours pas de qui il parle.
       if (!k.maId) k.maId = maId;
-      k.buero = { stunden: b.stunden, betrag: b.betrag };
+      k.buero = { stunden: b.stunden, betrag: b.betrag }; k.fixAbzug = bueroFixAbzugHinweis(b.fixAbzug);   // C.aud-lohn n°4 (07.11) : les jours retirés du Fixgehalt
       k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
       // La ligne orpheline qu'on vient de rattacher change de clef : sans
       // cela elle resterait aussi sous son nom, et se compterait deux fois.
@@ -1024,7 +1024,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
-                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bueroOk && z.fixAbzug && <span className="wchip" data-testid="lohn-buero-fixabzug" style={{ marginLeft: 6 }} title={`${tt("Fixgehalt-Abzug")}: ${z.fixAbzug.n}/${z.fixAbzug.basis} ${tt("Arbeitstage")} (${z.fixAbzug.tage}) = ${euro(z.fixAbzug.betrag)}`}>−{z.fixAbzug.n} {tt("T.")} ({z.fixAbzug.tage})</span>}</td>
                     {/* Les deux colonnes « (€) » gardent leur forme EXACTE :
                         `agenten-buero-foto-k1675` (③) et `n392` épinglent
                         `<td className="r">{bueroOk` et la garde `betragZeigen`.
