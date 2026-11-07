@@ -1,0 +1,48 @@
+{
+  "familie": "tor-fuhrparkRepository-versicherungSpeichern",
+  "schirm": "fzversicherung",
+  "braucht": [
+    "fahrzeugId",
+    "versicherungsnummer",
+    "von",
+    "bis",
+    "beitrag",
+    "status"
+  ],
+  "toren": [
+    "fuhrparkRepository.versicherungSpeichern"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"fzversicherung\"] .sec-h button.btn-ghost:has-text(\"＋ Versicherung\")"
+    },
+    {
+      "waehle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Fahrzeug\") .jw-knopf",
+      "wert": "$eingabe.fahrzeugId"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Versicherungsnummer\") input",
+      "wert": "$eingabe.versicherungsnummer"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Von\") input[type=\"date\"]",
+      "wert": "$eingabe.von"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Bis\"):not(:has-text(\"Januar\")) input[type=\"date\"]",
+      "wert": "$eingabe.bis"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Beitrag (€)\"):not(:has-text(\"Januar\")) input",
+      "wert": "$eingabe.beitrag"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-versicherung-anlegen\"] label.lbl:has-text(\"Status\") input",
+      "wert": "$eingabe.status"
+    },
+    {
+      "klick": "[data-anker=\"fuhrpark-versicherung-anlegen\"] .kf-lt-akt button.btn-prim.fp-einst-btn"
+    }
+  ],
+  "anmerkung": "Vue fzversicherung : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2046, <section data-anker=\"fzversicherung\">. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. Ouvrir : :2048, <button className=\"btn-ghost sm\">＋ {tt(\"Versicherung\")}</button> dans .sec-h. Le formulaire : :2052, <div data-anker=\"fuhrpark-versicherung-anlegen\" className=\"kf-item blau rf-fuhrpark-form\"> — c'est l'ANCRE du formulaire qui borne chaque champ, jamais un rang (leçon du verdict CET 1 : pas de label:nth-of-type). Les sept labels :2053-2059 sont tous inconditionnels ; les champs sont visés par leur libellé : Fahrzeug (JosanWahl, .jw-knopf, valeur = fahrzeugId, kennzeichen suit tout seul :2053), Versicherungsnummer, Von et Bis (DatumFeld → input type=date, src/components/DatumFeld.jsx:115), Beitrag (€), Status. :has-text compare une sous-chaîne sans casse : « Bis » toucherait aussi « Beitrag bis Januar (€) » : Bis et Beitrag (€) portent donc :not(:has-text(\"Januar\")). Enregistrer : :2060, <button className=\"btn-prim fp-einst-btn\" onClick={speichern}>. speichern (:2025) passe par plausibelBestaetigt(kostenPlausibelFrage(beitrag)) : la question ne s'ouvre qu'au-delà de KOSTEN_PLAUSIBEL_MAX = 5000 € (fuhrpark/logic.js:270, :280) ; les gestes portent 120 et 100, AUCUNE boîte, donc pas de bestaetige — un geste à plus de 5000 € demanderait un gabarit à un pas de plus. L'id du geste (« vt2609-vs-lauf4-1 ») N'EST PAS saisi : l'écran n'a pas de champ id, le dépôt fabrique le sien ; « quelle: App » non plus (aucun champ). Conséquence nommée pour versicherungLoeschen : son id réel ne sera pas celui que l'écran a créé (classe « l'écran fabrique l'id »)."
+}

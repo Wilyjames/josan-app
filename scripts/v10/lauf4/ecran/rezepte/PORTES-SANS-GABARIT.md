@@ -1249,3 +1249,23 @@ Lignes lues sur `39f14f7cc` (train 24 déployé). Juge après ce pas : 5 351 jou
 - `koordinationRepository.zielStatus` — **(iii+iv), non posable tel quel.** Deux chemins selon l'état du Ziel au moment du jeu, que l'`eingabe` ne porte pas : `gemeldet` → « Abschließen » (`teamleiter-ziel-pruefung`, `TeamleiterBereich.jsx:1277`) puis la boîte `zielAbschliessenFrage` ; tout autre état → bouton « erreicht » / « verfehlt » SANS ancre et sans boîte (`:1280-1281`). L'id est en prose (ii). Un gabarit qui choisirait un chemin serait faux pour l'autre. Remède : une ancre par statut (`teamleiter-ziel-status-<s>`, ANC) et `zustand` au geste.
 - `koordinationRepository.entscheidungAblehnen` — **(v).** Aucun appelant dans un composant : la porte n'est exposée que par `koordination/hooks.js:136`. Un geste d'écran qui n'existe pas ne s'écrit pas.
 - `koordinationRepository.entscheidungZuruecknehmen` et `.entscheidungAufschubZuruecknehmen` — **(v), effet de bord.** Leur seul appelant est `dossierRepository.wiederOeffnen` (`smart/dossierRepository.js:231, :233`), selon le `stand` du dossier. Le geste d'écran est celui du dossier (panneau « rouvrir » de `DossierSchirm`), porte du paquet CET-S1 (LOTS.md §VAGUE 2) : même précédent que les quatre `fahrer*` (16.10). Le geste de koordination ne porte d'ailleurs pas l'id du dossier.
+
+## 07.11.2026 — fuhrpark (paquet CET) : UN GABARIT, NEUF MOTIFS
+
+Lignes lues sur `39f14f7cc` (`src/modules/fuhrpark/components/FuhrparkBereich.jsx`). Juge après ce pas : 5 354 jouables (+3, tous « ok », 0 devenu fautif).
+
+**Écrit :** `fuhrparkRepository.versicherungSpeichern` — vue `fzversicherung`, « ＋ Versicherung » (`:2048`), chaque champ borné par l'ANCRE du formulaire `fuhrpark-versicherung-anlegen` (`:2052`) et visé par son libellé, jamais par un rang. La question de plausibilité ne s'ouvre qu'au-delà de 5 000 € (`logic.js:270`) : les gestes portent 120 et 100, pas de `bestaetige`.
+
+**Motifs (ii), l'écran porte l'id RÉEL, le geste n'a qu'une prose.** Interpoler la prose dans `[data-id]` ferait un faux vert (leçon du 16.10). Il suffit que la table FAKTEN donne l'id réel (K4) ; le sélecteur est alors d'une ligne :
+- `zuordnungPeriodeBearbeiten` : `.fp-hist-z[data-anker="fuhrpark-periode-bearbeiten"][data-id]` (`:919`), puis Von/Bis.
+- `zuordnungPeriodeLoeschen` : même ligne, `fuhrpark-periode-loeschen` (`:937`), puis le motif.
+- `fahrzeugAnfrageErledigen` : `[data-anfrage-id]` et `fuhrpark-anfrage-beantworten` `data-id={a.id}` (`:1303, :1312`).
+- `fahrzeugDokumentLoeschen` : `fuhrpark-postfach-loeschen` `data-id={d.id}` (`:1191`).
+- `protokollWiderrufen` : l'id du PV est en prose ; le geste ne nomme qu'un `ankerVorschlag`.
+- `panneStatusSetzen` (ii+iii) : id en prose, et un bouton par statut (`fuhrpark-panne-schaetzen`, `fuhrpark-panne-leitung`) selon l'état de la panne.
+
+**Motif (ii), l'écran fabrique l'id :** `versicherungLoeschen`. L'id du geste (`vt2609-vs-lauf4-1`) n'est saisi nulle part par `versicherungSpeichern` (pas de champ id, le dépôt fabrique le sien), et la ligne du tableau ne sérialise pas `v.id` (`<tr key={v.id}>`). Remède : `data-id` sur la ligne (ANC) et l'id lu à l'Historie (K4).
+
+**Motifs (vi), un geste que l'exécuteur ne sait pas jouer :**
+- `fahrzeugDokumentAnlegen` : le bouton `fuhrpark-postfach-hochladen` (`:1163`) ouvre un `<input type="file">` caché (`:1165`). Un fichier à charger.
+- `protokollAnlegen` : la signature se fait au téléphone (`:1322`, `fp.protokoll-unterschrift`) ; le geste porte un `unterschriftId` que l'écran ne saisit pas.
