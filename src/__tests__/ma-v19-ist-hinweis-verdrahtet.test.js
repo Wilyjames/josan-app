@@ -25,3 +25,10 @@ describe("MA-App v19 · Hinweise sous la saisie de l'Ist-Zeit", () => {
     expect(bloc).not.toMatch(/aria-label=\{tt\("Pause"\)\}/);
   });
 });
+
+describe("MA-App v19 · 2a corrigé : la phrase des pauses suit le jour de la Schicht", () => {
+  it("App.jsx passe le jour de la Schicht (dd) à maIstHinweise", () => {
+    expect(SRC).toContain("maIstHinweise(data.stammdaten,dd)");
+    expect(SRC).not.toContain("maIstHinweise(data.stammdaten)");
+  });
+});
