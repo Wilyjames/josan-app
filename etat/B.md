@@ -205,3 +205,9 @@
 - C.aud-lohn : paie-reelle-prod 82484c68e ACCEPTÉ.
 - Team (Wilfrid via B.design) : hotfix phase 1 UI accepté (B.dispo) ; v7 « Alle Mitarbeiter » = question droits ; A informé (vj1f), B.design (we9y).
 - Actives : B.r1, B.t25, B.paie, B.dispo, B.kvdroits, B.zf01, B.doku, B.stat, B.notif, B.design (10).
+
+## 07:13Z — canal
+- Nouveaux audits C → B : einsatzsteuerung (C.aud-vorschl : T1 → B.admin, V1/V2 → B.notation), GfCockpit+Projekte (C.aud-gf : 5 majeurs → B.kosten), notifications-2 (C.aud-notif : S1-S6/G1 majeurs + 5 mineurs → B.notif, corps vides → fichier de branche). Trois fenêtres DÉSARCHIVÉES.
+- B.dispo : team-chat phase 1 RENDU d07ea4620 (C.rel-dt) + DEMANDE jeton App.jsx à A (5 lignes) ; wache1 dispo_gruppe_* à corriger ; v8/v9 Wilfrid → découpage phase 2.
+- B.stat : stat-mineurs fabec2574 chez C.aud-stat.
+- Actives (13) : B.r1, B.t25, B.paie, B.dispo, B.kvdroits, B.zf01, B.doku, B.stat, B.notif, B.admin, B.notation, B.kosten, B.design.
