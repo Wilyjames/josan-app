@@ -1,0 +1,109 @@
+// ma-v22-k4 k4-1 : « Für dich » dans Heute, mesuré dans la VRAIE app MA à 15 tailles.
+// Le serveur n'existe pas ici : le module anforderungen/index.js est servi avec une
+// lecture « Für dich » fixe (3 cartes : Dringend / Heute & morgen / Später, dont une
+// Checkliste) et une réponse enregistrée localement. Rien n'est envoyé.
+// Contrôles : pas de défilement horizontal ; le bloc reste dans la fenêtre ; chaque carte
+// et chaque case est atteignable (le centre touche l'élément) ; la Checkliste envoie les
+// points cochés ; aucun mot « Aufgabe » à l'écran. Sortie : exit 1 au moindre défaut.
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.argv[2] + "/package.json")("playwright");
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const ROOT = process.argv[2].replace(/\/?$/,"/");
+const PORT = 5321;
+const GROESSEN = [[320, 568], [360, 740], [375, 667], [375, 812], [390, 844], [414, 896], [430, 932], [568, 320], [844, 390],
+  [600, 960], [768, 1024], [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080]];
+const LES = { jetzt: "2026-11-09T06:00:00Z", offen: [
+  { id: "a1", typ: "tankbeleg_anfordern", fluss: "kraftstoff", titel: "Tankbeleg anfordern", details: { text: "KA-118 · 68,40 €" }, frist: "2026-11-09T07:00:00Z", faelligkeit: { gruppe: "dringend", ueberfaellig: false, etikett: "in 1 Std." }, von_name: "Anna", antwort: null, erinnert_zahl: 1 },
+  { id: "a2", typ: "checkliste", fluss: "checkliste", titel: "Baustellen-Checkliste", details: { punkte: ["Warnkleidung Klasse 3 angelegt", "Betra und SiPla mit dem Team besprochen", "Sperrpause vom Fahrdienstleiter bestätigt"] }, frist: "2026-11-09T12:00:00Z", faelligkeit: { gruppe: "heute_morgen", ueberfaellig: false, etikett: "heute 13:00" }, von_name: "Disposition", antwort: null, erinnert_zahl: 0 },
+  { id: "a3", typ: "verfuegbarkeit_abfragen", fluss: "verfuegbarkeit", titel: "Verfügbarkeit abfragen", details: { text: "KW 48 — bitte bis morgen 12:00 angeben, damit der Wochenplan stehen kann" }, frist: "2026-11-12T12:00:00Z", faelligkeit: { gruppe: "spaeter", ueberfaellig: false, etikett: "12.11." }, von_name: "Disposition mit sehr langem Namen", antwort: null, erinnert_zahl: 0 }],
+  erledigt: [], ueberfaellig: 0 };
+
+// App.jsx ne monte PAS ce composant dans cette tête (la fenêtre MA le fait). Pour mesurer dans la
+// vraie app, le banc pose le montage le temps de la mesure — import + une ligne avant SakraMappe —
+// et RESTAURE le fichier octet pour octet à la sortie. Si le montage existe déjà : rien n'est touché.
+const APP = ROOT + "src/legacy/App.jsx";
+const ORIGINAL = readFileSync(APP, "utf8");
+const IMPORT = 'import MaFuerDich from "../modules/anforderungen/components/MaFuerDich.jsx";\n';
+const MONTAGE = '      {tab==="heute"&&!maDokId&&<MaFuerDich onZiel={(z)=>setTab(z)} toast={toast} nurLesen={nurLesen}/>}\n';
+const restaurieren = () => { try { if (readFileSync(APP, "utf8") !== ORIGINAL) writeFileSync(APP, ORIGINAL); } catch { /* rien */ } };
+process.on("exit", restaurieren); process.on("SIGINT", () => process.exit(130)); process.on("SIGTERM", () => process.exit(143));
+if (!ORIGINAL.includes("<MaFuerDich ")) {
+  const lines = ORIGINAL.split("\n");
+  const k = lines.findIndex((l) => l.includes("<SakraMappe name={name}") && l.includes('tab==="heute"'));
+  if (k < 0) { console.error("Montage introuvable : SakraMappe n'est plus dans Heute"); process.exit(2); }
+  const i = lines.findIndex((l) => l.startsWith("import ") && l.includes("zeitbefund/maIstHinweis.js"));
+  lines.splice(k, 0, MONTAGE.trimEnd());
+  lines.splice(i < 0 ? 0 : i + 1, 0, IMPORT.trimEnd());
+  writeFileSync(APP, lines.join("\n"));
+}
+
+const env = { ...process.env, VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "dummy" };
+const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore", env });
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=timon-neuber&welt=ma`;
+for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
+
+const messen = ({ vw, vh }) => {
+  const de = document.documentElement; de.style.scrollBehavior = "auto";
+  const bl = document.querySelector('[data-anker="heute.fuer-dich"]');
+  if (!bl) return { da: false };
+  const r = bl.getBoundingClientRect();
+  let verdeckt = 0, abgeschnitten = 0;
+  for (const e of bl.querySelectorAll("button, input")) {
+    e.scrollIntoView({ block: "center", behavior: "instant" });
+    const q = e.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2;
+    if (cy < 0 || cy > vh - 1 || cx < 0 || cx > vw - 1) { abgeschnitten++; continue; }
+    const top = document.elementFromPoint(cx, cy);
+    if (top && !(top === e || e.contains(top) || (e.labels && [...e.labels].some((l) => l.contains(top))))) {
+      if (top.closest("[class*='nbell-ruf'],.toast,.jd-knopf")) continue;
+      verdeckt++;
+    }
+  }
+  return { da: true, ueber: de.scrollWidth - de.clientWidth, rechts: r.right > vw + 1 || r.left < -1, verdeckt, abgeschnitten,
+    aufgabe: /aufgabe/i.test(bl.innerText), tabbar: (() => { const t = document.querySelector(".maapp .tabbar"); if (!t) return false; const q = t.getBoundingClientRect(); return q.top >= 0 && q.bottom <= vh + 1; })(), karten: bl.querySelectorAll("[data-anker='fuer-dich-karte']").length };
+};
+
+const b = await chromium.launch(); const out = [];
+for (const [w, h] of GROESSEN) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.route("**/modules/anforderungen/index.js*", async (r) => {
+    const resp = await r.fetch(); let t = await resp.text();
+    t = t.replace('fuerDich: () => rpc("team_fuer_dich_lesen", {})', "fuerDich: async () => (" + JSON.stringify(LES) + ")");
+    t = t.replace("antworten: (id, antwort) =>", 'antworten: (id, antwort) => (window.__calls=(window.__calls||[])).push(JSON.stringify([id,antwort]))&&Promise.resolve({id,status:"offen"})||');
+    await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
+  });
+  await p.goto(URL_MA, { waitUntil: "load" });
+  await p.waitForSelector(".maapp", { timeout: 25000 }).catch(() => {});
+  await p.waitForTimeout(2500);
+  const klickFehler = [];
+  const tab = async (name) => { const t = p.locator(".maapp .tabbar button").filter({ hasText: new RegExp("^\\s*[^\\w]*" + name + "\\s*\\d*\\s*$") }).first(); if (await t.count()) { try { await t.click({ timeout: 12000 }); } catch (e) { klickFehler.push(name); } } };
+  const messe = async (ort) => {
+    await p.waitForSelector('[data-anker="heute.fuer-dich"]', { timeout: 8000 }).catch(() => {});
+    const res = { w, h, ort, ...(await p.evaluate(messen, { vw: w, vh: h })) };
+    if (res.da) {
+      await p.evaluate(() => { window.__calls = []; });
+      await p.locator("[data-typ=checkliste]").click({ timeout: 4000 }).catch(() => {});
+      await p.waitForTimeout(300);
+      res.offen = await p.evaluate(messen, { vw: w, vh: h });
+      await p.locator(".fd-punkt input").first().check({ timeout: 4000 }).catch(() => {});
+      await p.locator(".fd-senden").click({ timeout: 4000 }).catch(() => {});
+      await p.waitForTimeout(400);
+      res.gesendet = await p.evaluate(() => (window.__calls || [])[0] || null);
+    }
+    res.klickFehler = [...klickFehler]; out.push(res); console.log(JSON.stringify(res));
+  };
+  await tab("Heute");
+  await messe("heute");
+  // Team MA : das Segment « Für dich » (MaChat), vom Mitarbeiter angetippt.
+  await tab("Team");
+  await p.waitForTimeout(800);
+  await p.locator(".maapp .seg2 button").filter({ hasText: "Für dich" }).first().click({ timeout: 12000 }).catch(() => klickFehler.push("seg-fd"));   // dispatchEvent : la notification transitoire peut couvrir le segment
+  await messe("team");
+  await p.close();
+}
+await b.close(); vite.kill();
+const schlecht = out.filter((r) => r.klickFehler.length || r.abgeschnitten > 0 || !r.tabbar || !r.offen || r.offen.verdeckt > 0 || r.offen.abgeschnitten > 0 || r.offen.ueber > 0 || r.offen.rechts || !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || r.gesendet !== '["a2",{"punkte":[0]}]');
+console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
+process.exit(schlecht.length ? 1 : 0);
