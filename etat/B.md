@@ -642,3 +642,7 @@
 - ma-checkin-ns : (g) 104c87e70b/208000 ACCEPTÉ → hotfix (INFO A) ; (c) d2bccb4961/208100 À REPRENDRE (ponctualité calculée sur p_start client → serveur depuis le plan).
 - wache-sonden-t26 59d8337ca7 ACCEPTÉ → train 26 ; B.m4 archivée.
 - Actives : B.dispo (MJ-R1/R2), B.ckns (c).
+
+## 15:19Z
+- B.dispo RENDU 3ca3b7f9b + v31 1960cdf8d (base e811a0745) : pas posable, MJ-R1/R2 (oj0b) ouverts ; base ce40e5344 demandée ; décision Krank → Verwaltung (code einreichenAbteilung fait foi), jeton 22041 à demander à A.
+- B.ckns : RENDU (c) repris ab7469d338 sur ce40e5344 → C.aud-droits ; A a demandé un contrôle responsive de (g) avant la pose (C.rel-dt).
