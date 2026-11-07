@@ -487,3 +487,9 @@
   - gf-projekte a21aec857 (B.kosten) chez C.aud-gf, règle a→b à arbitrer.
 - 22 rouges rechte préexistants : lot R3 koord, chez A.rel-droits.
 - kraftstoff-rest 69a44f9a5 chez C.rel-cet.
+
+## 12:29Z
+- kraftstoff-rest 69a44f9a5 REJETÉ par C.rel-cet (B-1).
+  - À faire : remettre restSchaetzung, la défalque 416/419, sous un libellé distinct ; repointer les bancs w416 et wilfrid-2210 dessus avec les mêmes valeurs.
+  - B.krest relancé.
+  - m-1 demandé à A : inscrire la parole au Wortlaut.
