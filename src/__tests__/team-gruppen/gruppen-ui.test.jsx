@@ -92,4 +92,15 @@ describe("team-gruppen · démonstration et montage", () => {
     const tg = css.slice(css.indexOf("TEAM-CHAT ÉTAPE 5"));
     expect(tg).not.toMatch(/z-index|position\s*:\s*(fixed|sticky)|text-overflow\s*:\s*ellipsis/);
   });
+  it("⑧ ghbb : le Nachweis monté dans MaProfil (jamais en viewAs) ; le droit dans SCHREIB_BEREICHE avec le standard semé par 203200", async () => {
+    const app = lies("src/legacy/App.jsx");
+    expect(app).toContain("</Sec>{!viewAs&&<GruppenNachweise tt={tt}/>}");
+    expect(app).toMatch(/const GruppenNachweise=faul\(\(\)=>import\("\.\.\/modules\/chat\/components\/TeamGruppen\.jsx"\)\.then\(\(m\)=>\(\{default:m\.GruppenNachweise\}\)\)\);/);
+    expect((app.match(/<GruppenNachweise\b/g) || []).length).toBe(1);
+    const { SCHREIB_BEREICHE } = await import("../../lib/roles.js");
+    expect(SCHREIB_BEREICHE.chat_gruppen.standard).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    expect(lies("supabase/migrations/20261108203200_team_gruppen.sql")).toContain("array['master', 'chefin', 'teamleiter', 'einsatzleiter']::text[]");
+    // la démo porte une Lesebestätigung de « moi » : le Profil la montre
+    expect((await G.gruppenServer.nachweise()).map((n) => n.nachricht_id)).toEqual(["demo-n0"]);
+  });
 });
