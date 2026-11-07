@@ -1424,16 +1424,70 @@ export function istHorsBanc(seite, kontrolle) {
   return HORS_BANC.some((h) => h.seite === seite && h.kontrolle === kontrolle);
 }
 
+/**
+ * 07.11.2026 (K12) — les cibles qu'une ligne VISERAIT si elle portait un
+ * verdict. `kontrollZiele` ne pose rien pour un geste déclaré non joué ou
+ * périmé (à raison : rien ne se colore) ; pour MOTIVER le « nicht gespielt »,
+ * il faut savoir quelles cellules il visait. Le verdict est forcé sur une
+ * COPIE, jamais sur la ligne, et ne sert qu'à lire les adresses.
+ */
+function zieleAdressen(z, toreIndex) {
+  const kn = Array.isArray(z.kontrollen)
+    ? z.kontrollen.map((x) => (x && typeof x === "object" ? { ...x, verdict: PASS } : x))
+    : (z.kontrollen && typeof z.kontrollen === "object"
+      ? Object.fromEntries(Object.keys(z.kontrollen).map((k) => [k, PASS])) : z.kontrollen);
+  const kopie = { ...z, veraltet: false, stand: PASS, roh: PASS, kontrollen: kn };
+  return kontrollZiele(kopie, toreIndex).ziele.map((x) => x.porte + "\u0000" + x.kontrolle);
+}
+
+/** Le motif d'une cellule de contrôle « nicht gespielt » : même règle que warumOffen. */
+function torWarumKontext(tore, beweise) {
+  const index = new Map(tore.map((t) => [t.porte, t]));
+  const gestenJe = new Map();
+  const gesteZeilen = mitDrehbuch((beweise.drehbuch || []).map((g) => ({ id: g.id, tag: g.tag })), beweise.drehbuch || []);
+  for (const g of gesteZeilen) {
+    for (const key of zieleAdressen(g, index)) {
+      if (!gestenJe.has(key)) gestenJe.set(key, []);
+      gestenJe.get(key).push(g);
+    }
+  }
+  const proSeite = {};
+  for (const s of SEITEN) {
+    const zeilenJe = new Map();
+    for (const z of beweise[s].letzte) {
+      for (const key of zieleAdressen(z, index)) {
+        if (!zeilenJe.has(key)) zeilenJe.set(key, []);
+        const k = key.split("\u0000")[1];
+        // Le motif du CONTRÔLE d'abord, comme verdiktFuer.
+        const v = verdiktFuer(z, k);
+        zeilenJe.get(key).push({ ...z, grund: v.grund || z.grund, roh: v.roh !== undefined ? v.roh : z.roh });
+      }
+    }
+    const tageGespielt = new Set((beweise[s].dateien || []).map(tagAusDatei).filter(Boolean));
+    proSeite[s] = { zeilenJe, gestenJe, tageGespielt };
+  }
+  return proSeite;
+}
+
 export function spaltenFuerTore(tore, beweise) {
   const proSeite = {};
   for (const s of SEITEN) proSeite[s] = torZellen(tore, beweise[s]);
+  const warumKontext = torWarumKontext(tore, beweise);
   const summe = { banc: leererZaehler(), ecran: leererZaehler() };
+  const summeWarum = { banc: {}, ecran: {} };
   const neu = tore.map((t) => {
     const kontrollen = {};
     for (const k of KONTROLLEN) {
       const code = t.kontrollen[k] || {};
       const c = { ...code };
-      for (const s of SEITEN) { c[s] = proSeite[s].zellen.get(t.porte)[k]; zaehle(summe[s], c[s]); }
+      for (const s of SEITEN) {
+        c[s] = proSeite[s].zellen.get(t.porte)[k];
+        if (c[s].stand === OFFEN) {
+          c[s] = { ...c[s], warum: warumOffen(t.porte + "\u0000" + k, s, warumKontext[s]) };
+          summeWarum[s][c[s].warum.art] = (summeWarum[s][c[s].warum.art] || 0) + 1;
+        }
+        zaehle(summe[s], c[s]);
+      }
       kontrollen[k] = c;
     }
     return { ...t, kontrollen };
@@ -1443,6 +1497,7 @@ export function spaltenFuerTore(tore, beweise) {
   return {
     tore: neu,
     summe,
+    summeWarum,
     quellen,
     verwaist: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].verwaist])),
     ohneTor: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ohneTor])),
