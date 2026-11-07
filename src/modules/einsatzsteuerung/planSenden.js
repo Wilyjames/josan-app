@@ -273,6 +273,30 @@ export function weltFuerMa(data, name, waState, heute) {
         bGeaendert = true;
         return { ...p, perDay };
       });
+      //  07.11 · plan-mineurs (limite du hotfix) : l'homme RETIRÉ d'une case
+      //  après l'envoi garde ce qu'il a reçu jusqu'au renvoi — « ce qui a été
+      //  envoyé antérieurement reste valide ». Sa ligne est reconstituée depuis
+      //  la copie, à la fin du Kasten (aucune position existante ne bouge), en
+      //  LECTURE SEULE : il n'y a plus rien à confirmer.
+      const verlassen = (ws[wKey(w.tag, name)] ? (b.days || []) : []).map((D, d) => d).filter((d) => {
+        const kopie = kopieVon((b.days || [])[d], k);
+        if (!kopie || kopieTage.has(d)) return false;
+        const montag = berlinTag(w.monday);
+        if (montag && berlinTagPlus(montag, d) < h) return false;   //  jour passé : il se lit tel qu'il est
+        return !pers.some((p) => { const z = p && p.perDay && p.perDay[d]; return z && [z.gemeldet, z.abgerechnet].some((n) => n && namensSchluessel(n) === k); });
+      });
+      if (verlassen.length) {
+        const pi = pers.length;
+        const perDay = Array(7).fill(null).map((_, d) => {
+          if (!verlassen.includes(d)) return { funktion: "", gemeldet: "", abgerechnet: "", auto: "" };
+          const i = kopieVon(b.days[d], k).i;
+          kopieTage.set(d, i);
+          nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+          return zeileAusKopie({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" }, i);
+        });
+        pers.push({ perDay, ausKopie: true });
+        bGeaendert = true;
+      }
       if (!bGeaendert) return b;
       wGeaendert = true;
       if (!kopieTage.size) return { ...b, pers };
