@@ -1162,21 +1162,26 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       von: b.von || "", bis: b.bis || "" });
     bueroImMonat++;
   }
-  const jeTag = (von, bis, f) => {
+  const jeTag = (von, bis, f, auchAm = null) => {
     if (!von) return;
     const ende = String(bis || von);
     for (let d = new Date(von + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
       const wd = d.getDay();
-      if (wd === 0 || wd === 6) continue;           // Werktage
+      if ((wd === 0 || wd === 6) && !(auchAm && auchAm.has(isoDay(d)))) continue;           // Werktage — ZF-m2 : sauf un jour de week-end PLANIFIÉ (`auchAm`)
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
   }; const urlaubTage = new Set(); for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
+  // 07.11.2026 · ZF-m2 (audit Zeiterfassung, §0 : Entgeltausfallprinzip, § 4 EFZG) — un Krank sur un samedi
+  // ou un dimanche PLANIFIÉ (fréquent sur la voie) se paie comme le jour qu'il fait perdre ; sans Schicht
+  // planifiée ce jour-là, le week-end reste non compté. Planifié = un Einsatz de la personne qui n'est ni
+  // storniert ni « Ausfall unbezahlt » (wirk.zaehlt, ou décision Ausfall en attente).
+  const geplantWE = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, ma && ma.name) || (e.wirk && !e.wirk.zaehlt && !e.wirk.pending)) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (d && !isNaN(d) && (d.getDay() === 0 || d.getDay() === 6)) geplantWE.add(isoDay(d)); }
   for (const a of antraege) {
     if (!abwesenheitInKraft(a) || !gleicherName(a.name, ma && ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" && !urlaubUnbezahlt(a) ? "Urlaub" : null;   // 27.10.2026 (R3.2) : « Unbezahlt frei » ne se paie pas
     if (!kuerzel) continue; const ue = kuerzel === "Urlaub" && urlaubsentgelt13Wochen(sd) ? urlaubStundensatz({ sd, ma, einsaetze, von: a.von }) : null;   // F1 (option) : § 11 BUrlG, une fois par congé
-    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag, ...(ue && ue.quelle === "13-wochen" ? { satz: ue.satz, satzQuelle: "13-wochen" } : {}) }); });   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
+    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag, ...(ue && ue.quelle === "13-wochen" ? { satz: ue.satz, satzQuelle: "13-wochen" } : {}) }); }, a.typ === "krank" ? geplantWE : null);   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;

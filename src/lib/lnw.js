@@ -406,8 +406,16 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   const bis = leereZeiten || !hatZeiten ? null : eff.bis;
   // LA PAUSE DU NACHWEIS, ET NON CELLE DE LA PAIE : 30 min jusqu'à 10 h, 60
   // au-delà (les trois manuels). `pauseMinFor` reste la règle de `lib/lohn.js`.
-  const pauseMin = von && bis ? pauseMinuten(von, bis) : null;
+  // 07.11.2026 · ZF-m3 (Wortlaut, réponse 24) — la pause DÉCLARÉE et VÉRIFIÉE (Ist tranché « ok » qui porte
+  // `pause`, en minutes) fait foi sur le LNW ; sinon la règle, marquée « prévue » (`pauseQuelle: "regel"`).
+  // Une divergence avec la règle est SIGNALÉE (`pauseAbweichung`, `pauseRegel`), jamais corrigée en silence.
+  const pauseRegelMin = von && bis ? pauseMinuten(von, bis) : null;
+  const erklaert = istTranche && istRec && istRec.pause != null && String(istRec.pause).trim() !== ""
+    && Number.isInteger(+istRec.pause) && +istRec.pause >= 0 && von && bis && +istRec.pause < bruttoMinuten(von, bis) ? +istRec.pause : null;
+  const pauseMin = erklaert != null ? erklaert : pauseRegelMin;
   const pause = pauseMin == null ? null : String(pauseMin);
+  const pauseQuelle = pauseMin == null ? null : (erklaert != null ? "erklaert" : "regel");
+  const pauseAbweichung = erklaert != null && pauseRegelMin != null && erklaert !== pauseRegelMin;
   // LN-ZUSCHLAG : netto = brutto von–bis minus LN-Pause (pas la pause de la paie).
   const netMin = pauseMin == null ? null : Math.max(0, bruttoMinuten(von, bis) - pauseMin);
   const stunden = lnwStunden({ sd, kunde, datum, von, bis, netMin, status: e.status });
@@ -494,7 +502,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
       buchstabeQuelle: ueberschrieben ? "schicht" : (codeFehlt ? null : (r1.quelle || "muster")),
       funktionJosan: [txt(e.funktion), zweit].filter(Boolean).join(" / ") || null,
       kandidat: beide.map((r) => r.kandidat).filter(Boolean).join("/") || null,
-      von, bis, pause, stunden,
+      von, bis, pause, stunden, pauseQuelle, pauseRegel: pauseRegelMin == null ? null : String(pauseRegelMin), pauseAbweichung,   // ZF-m3
       geplant, ausfall: aus.art !== AUSFALL_REGULAER ? aus.art : null,
       aufnehmen: aus.aufnehmen,
       sakra: istSakra,

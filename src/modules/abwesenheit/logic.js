@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { clean, gleicherName } from "../../lib/format.js";   // ZF-m1
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -672,7 +672,12 @@ export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(st
  */
 export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null } = {}) {
   const typ = String((neu && neu.typ) || "").trim();
+  // 07.11.2026 · ZF-m1 — la personne se reconnaît par la règle de la maison : `maId` quand les deux le
+  // portent, sinon `gleicherName` (espaces réduits, comme deckung.js). `trim().toLowerCase()` laissait passer
+  // « Anna  Muster » (fiche abîmée, n°320) à côté d'un Urlaub déjà accordé.
   const wer = String((neu && neu.name) || "").trim().toLowerCase();
+  const werId = clean(neu && neu.maId);
+  const gleichePerson = (a) => { const aId = clean(a.maId); return (werId && aId) ? werId === aId : gleicherName(a.name, neu.name); };
   const von = tag(neu && neu.von);
   const bis = tag((neu && neu.bis) || (neu && neu.von));
   if (!ABWESENHEIT_TYPEN.includes(typ) || !wer || !von) return null;
@@ -680,7 +685,7 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    if (String(a.name || "").trim().toLowerCase() !== wer) continue;
+    if (!gleichePerson(a)) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);

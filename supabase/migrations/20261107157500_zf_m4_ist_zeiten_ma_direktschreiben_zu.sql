@@ -1,0 +1,23 @@
+-- ============================================================
+--  07.11.2026 · ZF-m4 (audit Zeiterfassung, C.aud-zeit) — LE MITARBEITER N'ÉCRIT PLUS ist_zeiten EN DIRECT.
+--
+--  ist_zeiten est la PROJECTION de state:ist (miroir public.kvs_ist, SECURITY DEFINER, 20261027020000 /
+--  20261104080000). La porte d'écriture de l'Ist est app_state (garde geprüft/ok, trg_15z, droits-fuites
+--  B1 : app_state_eigen_schreiben). Or deux politiques du 12.09 (ist_zeiten_eigene : INSERT ;
+--  ist_zeiten_eigene_update : UPDATE, « propre ligne ») laissaient le MA PATCHer la table par REST :
+--  mesuré « update ist_zeiten set status='ok', kv_version=1e9 » → accepté, la ligne libérée par lui-même
+--  et figée au miroir (kv_version haut). Sans effet sur la paie aujourd'hui (kv_tabellen_lesen retombe sur
+--  le KV en cas d'écart), mais c'est une porte à côté de la porte.
+--
+--  CE QUE FAIT CE FICHIER : il retire ces deux politiques. RIEN D'AUTRE.
+--   · la LECTURE du MA (ist_zeiten_select, « propre ligne ») reste ;
+--   · le miroir kvs_ist écrit toujours (SECURITY DEFINER, au-dessus de la RLS) ;
+--   · ist_zeiten_leitung (durchfuehrung.write) n'est PAS touchée — signalé au RENDU, hors du point m4 ;
+--   · aucun appelant du client n'écrit ist_zeiten (grep src : seulement les tables de lecture/miroir).
+--  Aucune donnée n'est lue, écrite ni effacée.
+--
+--  RETOUR ARRIÈRE (si un jour il le fallait) : recréer les deux politiques telles que
+--  20260912150000_v10_material_durchfuehrung_tische.sql l. 811-819 les écrit.
+-- ============================================================
+drop policy if exists ist_zeiten_eigene on public.ist_zeiten;
+drop policy if exists ist_zeiten_eigene_update on public.ist_zeiten;

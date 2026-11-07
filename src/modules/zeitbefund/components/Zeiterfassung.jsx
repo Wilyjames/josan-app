@@ -368,8 +368,12 @@ export default function Zeiterfassung({
   });
 
   const istSetzen = (z, von, bis) => mitLauf(async () => {
+    // ZF-m3 : la pause saisie (`z.pauseEingabe`, minutes entières) ; vide = pas de pause déclarée ; absente = celle d'avant.
+    const pause = z.pauseEingabe;
+    const p = pause === undefined ? (z.ist ? z.ist.pause : null)
+      : (String(pause).trim() === "" ? null : (Number.isInteger(+pause) && +pause >= 0 ? +pause : (z.ist ? z.ist.pause : null)));
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
-      ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
+      ort: z.ort, von, bis, pause: p,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal });
@@ -1080,6 +1084,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
   nachtrag = null }) {
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
+  const [pause, setPause] = useState(((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""));   // ZF-m3 : la pause DÉCLARÉE (minutes), vide = la règle
   const [grund, setGrund] = useState(z.praesenz.grund || "");
   // 01.10.2026 · Wortlaut 311, constat ① de la clause 310 (VÉRIFIÉ À L'ÉCRAN :
   // build de démonstration, porte Durchführung › « zeit ») — LE VERROU MORT.
@@ -1095,12 +1100,13 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
-  const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${z.praesenz.grund || ""}`;
+  const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${(z.ist && z.ist.pause) ?? ""}|${z.praesenz.grund || ""}`;
   const [letzte, setLetzte] = useState(marke);
   if (letzte !== marke) {
     setLetzte(marke);
     setVon((z.ist && z.ist.von) || "");
     setBis((z.ist && z.ist.bis) || "");
+    setPause(((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""));
     setGrund(z.praesenz.grund || "");
   }
 
@@ -1153,13 +1159,19 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
           <input className="inp ze-inp" type="time" value={bis} aria-label={tt("Ist bis")}
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setBis(e.target.value)} />
+          {/* 07.11.2026 · ZF-m3 (Wortlaut, réponse 24) — la pause réellement prise, en minutes. Vide : le LNW
+              propose la règle, marquée « prévue » ; saisie et Ist libéré : elle fait foi sur le LNW signé. */}
+          <input className="inp ze-inp ze-pause" type="number" min="0" step="5" inputMode="numeric" value={pause}
+            aria-label={tt("Pause (Min.)")} placeholder={tt("Pause")} data-anker="ze-ist-pause"
+            disabled={!!sperrIst || laeuft} title={sperrIst || tt("Tatsächliche Pause in Minuten — leer: Pausenregel")}
+            onChange={(e) => setPause(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
             disabled={!!sperrIst || laeuft || (von === ((z.ist && z.ist.von) || "")
-              && bis === ((z.ist && z.ist.bis) || ""))}
+              && bis === ((z.ist && z.ist.bis) || "") && pause === ((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""))}
             title={sperrIst || ((von === ((z.ist && z.ist.von) || "")
-              && bis === ((z.ist && z.ist.bis) || ""))
+              && bis === ((z.ist && z.ist.bis) || "") && pause === ((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
-            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>
+            onClick={() => onIst({ ...z, pauseEingabe: pause }, von, bis)}>{tt("Speichern")}</button>
           {/* 02.10.2026 — LIBÉRER L'IST-ZEIT. Le geste qui faisait défaut : sans
               lui, la marque « ok » ne se posait jamais et le Leistungsnachweis
               gardait « geplant » pour toujours. Fermé, il dit toujours pourquoi :
