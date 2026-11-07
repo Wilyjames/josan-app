@@ -89,3 +89,7 @@ describe("sondes C.rel-didem · serveur", () => {
     console.log("S5", JSON.stringify(r), JSON.stringify(await rueck()));
   });
 });
+// --- T2 (à ajouter dans le describe, sur 54d382bcd) ---
+// S6 : rz-2 posée storniert puis rebasculée offen en 2 écritures → {"n":1} {"n":1} (Mineur, contournement forgé)
+// S7 : réouverture rz-1 erledigt→offen seule → {"n":1} (légitime)
+// S8 : doublon d'avant (2 offen sur an-1) + rz-3 sur an-2 → {"n":1} (donnée d'avant non rejugée)
