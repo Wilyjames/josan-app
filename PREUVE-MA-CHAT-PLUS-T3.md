@@ -34,3 +34,13 @@ Correctif attendu : la rangée doit donner au 📎 la largeur de son contenu, ou
 Limite (C) : prise réelle au micro d'un téléphone non vérifiée (headless, micro factice). Non bloquant.
 
 VERDICT : t-3 REJETÉ (MJ-S1). Tout le reste est conforme.
+
+## Correctif MJ-S1 — 5046fc5f4 + 28e81fc140 (ANKER régénéré) — ACCEPTÉ
+- Delta CSS seul : `.chat-send-row .chat-anh-txt{display:none}` (baustellenChat.js). Seul MaChatSchichten (MA) utilise `.chat-anh-txt`, donc rien côté Dispo.
+- `spr-tap2.mjs`, en vrai tap souris au centre, sur 320, 375, 768 et 1440, en clair et en sombre : **8/8**.
+  - 🎤 → la prise démarre ; 📎 → son menu s'ouvre.
+  - Rangée sans débordement : 🎤 [14-58], 📎 [66-110], 📷 [118-162] à 375.
+  - Le 📎 garde `aria-label` « Anhängen » et `title` « Foto / Datei anhängen ».
+- Bancs : leser-anker-poser ⑬ et ma-chat-sprache-ui, 27/27.
+- ESLint (porte ny6r) : `eslint .` = 200 en tête comme en base a19e46998 (180 erreurs, 20 avertissements).
+- Limite inchangée : la prise réelle au micro d'un téléphone n'est pas vérifiée (non bloquant).
