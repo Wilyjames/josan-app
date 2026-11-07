@@ -19,15 +19,19 @@
 --     keinen zweiten Eintrag an ; eine fremde id verrät nichts).
 --  ③ team_eingaenge_lesen(seit) :
 --       · aktives Dispo-Konto (kein Testkonto) : ALLE Eingänge (D7), mit dem
---         Anzeigenamen des Mitarbeiters (Vorname-Regel, nie E-Mail) ;
+--         Anzeigenamen des Mitarbeiters (Vorname-Regel, nie E-Mail) ; eine
+--         « krank » nur mit personal.gesundheit_lesen oder lohn.betraege_lesen
+--         (wie state:antraege heute), sonst « abwesend » ohne ref, und die
+--         id als undurchsichtige Prägung (« e:<md5> » : der Client wählt sie) ;
 --       · Mitarbeiter-Sitzung : NUR die eigenen (« Gesendet ») ;
 --       · sonst null.
 --     Höchstens 500 Einträge, die neuesten.
 --  Kein DELETE, kein UPDATE von außen.
 --
--- DECISION (Lot, im Geist von D7) : die Art « krank » erscheint wie die anderen
--- (Art + Zeit + Verweis) — die Disposition sieht die Abwesenheit heute schon im
--- Plan ; kein Befund, keine Datei, kein Text geht in den Faden.
+-- GESUNDHEIT (VERDICT C.aud-droits 20261107T094650Z-q3e2) : « krank » ist eine
+-- Gesundheitsangabe. Wer sie heute auf state:antraege nicht liest, liest hier
+-- « abwesend » ohne Verweis ; Abteilung, Zeit und Name bleiben (D7 : der Faden
+-- ist für die ganze Disposition). Die eigene Krank sieht die MA wie sie ist.
 -- Banc : src/__tests__/team-chat-t2/t2f-eingaenge-pglite.test.js (T2F_ROT=1).
 -- ROLLBACK :
 --   drop function if exists public.team_eingaenge_lesen(timestamptz);
@@ -94,8 +98,9 @@ security definer
 set search_path = ''
 as $$
 declare
-  ich    uuid := auth.uid();
-  v_alle boolean;
+  ich     uuid := auth.uid();
+  v_alle  boolean;
+  v_sante boolean := false;
 begin
   if ich is null then return null; end if;
   if public.app_state_ma_sitzung() then
@@ -110,11 +115,21 @@ begin
                  where p.id = ich and p.role = 'disposition' and coalesce(p.aktiv, false)
                    and not public.ist_testkonto(p.email)) then
     v_alle := true;
+    -- VERDICT C.aud-droits (q3e2) : « krank » est une donnée de santé. Comme aujourd'hui sur
+    -- state:antraege (eigen_spec, 20261027040770:360-363) : seul qui a personal.gesundheit_lesen
+    -- ou lohn.betraege_lesen lit « krank » ; les autres lisent « abwesend », sans ref (la ref
+    -- d'une Krank peut nommer la pièce AU).
+    v_sante := public.hat_recht('personal.gesundheit_lesen') or public.hat_recht('lohn.betraege_lesen');
   else
     return null;
   end if;
   return coalesce((
-    select jsonb_agg(jsonb_build_object('id', x.id, 'art', x.art, 'abteilung', x.abteilung, 'ref', x.ref,
+    -- masqué : l'id aussi (le client la choisit ; elle peut nommer le motif) → une empreinte opaque, stable.
+    select jsonb_agg(jsonb_build_object('id', case when x.art = 'krank' and x.von <> ich and not v_sante
+                                                   then 'e:' || md5(x.id) else x.id end,
+                                        'art', case when x.art = 'krank' and x.von <> ich and not v_sante then 'abwesend' else x.art end,
+                                        'abteilung', x.abteilung,
+                                        'ref', case when x.art = 'krank' and x.von <> ich and not v_sante then null else x.ref end,
                                         'ts', x.ts, 'bestaetigt_am', x.bestaetigt_am, 'wer', x.wer, 'mein', x.von = ich)
                      order by x.ts desc)
       from (select e.*, public.dispo_anzeige_vorname(p.name, p.email) as wer

@@ -48,6 +48,16 @@ export function einreichenAbteilungLabel(art) {
   return a ? a.label : "";
 }
 
+// T2-f — le libellé d'un Eingang. « abwesend » : ce que le serveur rend à un profil Dispo
+// qui ne lit pas la santé (VERDICT C.aud-droits q3e2) ; jamais le motif.
+export const EINGANG_ART_LABEL = Object.freeze({
+  urlaub: "Urlaub beantragt", krank: "Krank gemeldet", abwesend: "Abwesenheit gemeldet",
+  gespraech: "Gespräch gewünscht", sonstiges: "Sonstiges", vorschuss: "Vorschuss beantragt",
+  material: "Material angefragt", problem: "Problem gemeldet", schicht_tausch: "Schicht-Tausch gewünscht",
+  ln: "Leistungsnachweis eingereicht", tankbeleg: "Tankbeleg eingereicht",
+});
+export const eingangArtLabel = (art) => EINGANG_ART_LABEL[String(art || "").trim()] || "Eingang";
+
 export const BAULEITUNG_DROLES = Object.freeze(["chefin", "einsatzleiter", "master", "material", "teamleiter"]);
 
 // ------------------------------------------------------------

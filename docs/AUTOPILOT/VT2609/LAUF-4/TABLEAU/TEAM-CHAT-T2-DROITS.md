@@ -22,3 +22,4 @@ moderation = retirer sa propre nouvelle ; « krank » paraît dans Eingänge com
 ## État
 
 - 07.11.2026 — RENDU : bancs du lot EXIT=0 (63/63) ; T2_ROT=1 EXIT=1 (47 rouges) ; voisins EXIT=0 ; portes EXIT=0.
+- 07.11.2026 — DELTA (VERDICT C.aud-droits q3e2) : T2-f « krank » → « abwesend » sans ref et id opaque (e:<md5>) pour qui n a ni personal.gesundheit_lesen ni lohn.betraege_lesen ; banc t2f ③ ROUGE sur e71e1a4da (10), VERT ; team-chat-t2 + banc ① de C EXIT=0 (83/83).

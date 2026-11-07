@@ -15,6 +15,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, eins } from "./_welt.js";
 import { DROLES } from "../droits-fuites/_basis.js";
+import { eingangArtLabel } from "../../modules/chat/teamRechte.js";
 
 let db;
 beforeAll(async () => { db = await weltAufbauen(); }, 600000);
@@ -58,7 +59,9 @@ describe("T2-f ① le MA dépose, pour lui seul", () => {
 describe("T2-f ② D7 : toute la Disposition lit tout ; le MA, les siens", () => {
   it.each(DROLES)("le profil %s lit les 3 Eingänge", async (d) => {
     const r = await lesen(d);
-    expect(r.map((e) => e.id).sort()).toEqual(["e-anna-1", "e-bert-1", "e-bert-2"]);
+    expect(r.length).toBe(3);
+    // la Krank d'Anna : son id en clair pour qui lit la santé, une empreinte opaque sinon (③)
+    expect(r.map((e) => (e.id.startsWith("e:") ? "e-anna-1" : e.id)).sort()).toEqual(["e-anna-1", "e-bert-1", "e-bert-2"]);
   });
   it("FUITE : Anna ne lit que le sien ; Bert les siens", async () => {
     expect((await lesen("ma")).map((e) => e.id)).toEqual(["e-anna-1"]);
@@ -74,5 +77,42 @@ describe("T2-f ② D7 : toute la Disposition lit tout ; le MA, les siens", () =>
     expect(Object.keys(anna).sort()).toEqual(["abteilung", "art", "bestaetigt_am", "id", "mein", "ref", "ts", "wer"]);
     expect(anna.wer).toBe("Anna");
     expect(JSON.stringify(r)).not.toMatch(/@|[0-9a-f]{8}-[0-9a-f]{4}-/);
+  });
+});
+
+// VERDICT C.aud-droits 20261107T094650Z-q3e2 : « krank » est une donnée de santé. En prod, seul
+// un profil qui a personal.gesundheit_lesen ou lohn.betraege_lesen lit « krank » sur
+// state:antraege ; les autres lisent typ=abwesend (20261027040770:360-363). Même règle ici.
+describe("T2-f ③ FUITE santé : « krank » seulement pour qui lit ce fait aujourd'hui", () => {
+  const SANTE = ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"];
+  it.each(DROLES)("le profil %s : krank+ref s'il a le droit, sinon « abwesend » sans ref", async (d) => {
+    const r = await als(db, d, async () => ({
+      darf: (await eins(db, "select public.hat_recht('personal.gesundheit_lesen') or public.hat_recht('lohn.betraege_lesen') d")).d,
+      e: (await eins(db, "select public.team_eingaenge_lesen() l")).l.find((x) => x.wer === "Anna"),
+    }));
+    expect(r.darf).toBe(SANTE.includes(d));
+    if (r.darf) expect(r.e).toMatchObject({ id: "e-anna-1", art: "krank", ref: "abw:anna-a:2026-11-09", abteilung: "verwaltung", wer: "Anna" });
+    else {
+      expect(r.e).toMatchObject({ art: "abwesend", ref: null, abteilung: "verwaltung", wer: "Anna" });
+      expect(r.e.id).toMatch(/^e:[0-9a-f]{32}$/);
+      expect(JSON.stringify(r.e)).not.toMatch(/krank/i);
+    }
+  });
+  it("une id qui nomme le motif (« krank-… ») est rendue opaque au profil sans droit", async () => {
+    await melden("ma2", "krank-bert-2026-11-10", "krank", "abw:bert-b:au-scan-17");
+    const ohne = (await lesen("statistiker")).filter((e) => e.wer === "Bert" && e.art === "abwesend");
+    expect(ohne.length).toBe(1);
+    expect(ohne[0].id).toMatch(/^e:[0-9a-f]{32}$/);
+    expect(JSON.stringify(await lesen("statistiker"))).not.toMatch(/krank|au-scan/i);
+    expect((await lesen("verwaltung")).find((e) => e.id === "krank-bert-2026-11-10")).toMatchObject({ art: "krank" });
+    expect((await lesen("ma2")).find((e) => e.id === "krank-bert-2026-11-10")).toMatchObject({ art: "krank", mein: true });
+  });
+  it("la MA voit sa propre Krank telle quelle ; les autres arts ne sont pas masqués", async () => {
+    expect((await lesen("ma")).find((e) => e.id === "e-anna-1")).toMatchObject({ art: "krank", ref: "abw:anna-a:2026-11-09" });
+    expect((await lesen("statistiker")).find((e) => e.id === "e-bert-1")).toMatchObject({ art: "tankbeleg", ref: "fuelreq:fr-7" });
+  });
+  it("le libellé client de « abwesend » : « Abwesenheit gemeldet », sans motif", () => {
+    expect(eingangArtLabel("abwesend")).toBe("Abwesenheit gemeldet");
+    expect(eingangArtLabel("krank")).toBe("Krank gemeldet");
   });
 });
