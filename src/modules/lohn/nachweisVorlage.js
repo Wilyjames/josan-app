@@ -29,7 +29,7 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { euro } from "../../lib/format.js";
 import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
@@ -172,7 +172,7 @@ export function nachweisVorlageDaten(n) {
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
   lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
-    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, ...(n.lohnkosten.grundlohn.saetze ? { label: `Grundlohn (${n.lohnkosten.grundlohn.saetze.map((x) => (+x).toFixed(2).replace(".", ",")).join(" / ")} €)`, menge: null } : {}),   // 07.11.2026 · AUDIT L-m11 : plusieurs Grundlohn dans le mois → aucun « Menge » (il ne referait pas la Summe), les taux dans le libellé
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, ...(n.lohnkosten.grundlohn.saetze ? { label: `Grundlohn (${n.lohnkosten.grundlohn.saetze.map((x) => euro(+x)).join(" / ")})`, menge: null } : {}),   // 07.11.2026 · AUDIT L-m11 : plusieurs Grundlohn dans le mois → aucun « Menge » (il ne referait pas la Summe), les taux dans le libellé
     farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };

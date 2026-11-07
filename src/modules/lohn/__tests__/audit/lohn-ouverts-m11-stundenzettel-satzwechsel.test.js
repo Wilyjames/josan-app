@@ -1,7 +1,7 @@
 // lohn-ouverts (07.11.2026) · AUDIT L-m11 (volet azk-statuts AS-4) — Stundenzettel d'un mois où le Grundlohn change
 // (Kondition 20 → 22 € au 15.10) : la paie est juste (326 €), mais le gabarit imprimait « Grundlohn 15,5 h · 22,00 € ·
 // 326,00 € » (15,5 × 22 = 341). Choix : AUCUN taux unique quand le mois en porte plusieurs — la colonne « Menge » reste
-// vide, le libellé nomme les taux du mois (« Grundlohn (20,00 / 22,00 €) ») ; un Ø arrondi mentirait encore au centime.
+// vide, le libellé nomme les taux du mois (« Grundlohn (20,00 € / 22,00 €) ») ; un Ø arrondi mentirait encore au centime.
 // Le gabarit (une ligne Grundlohn, 72 cases) ne bouge pas. Banc : produit imprimé = montant imprimé. Données inventées.
 import { describe, it, expect, afterEach } from "vitest";
 import { normSd, statusWirkung, netMinutes } from "../../../../lib/lohn.js";
@@ -30,7 +30,7 @@ describe("L-m11 · le Stundenzettel n'imprime pas un taux qui ne fait pas le mon
     expect(n.lohnkosten.grundlohn.saetze).toEqual([20, 22]);
     const l = zeile(nachweisVorlageDaten(n));
     expect(l.menge, "aucun taux unique imprimé").toBeNull();             // ROUGE avant : 22
-    expect(l.label).toBe("Grundlohn (20,00 / 22,00 €)");
+    expect(l.label).toBe("Grundlohn (20,00 € / 22,00 €)");
     expect(l.summe).toBe(326);
     expect(produktStimmt(l)).toBe(true);
   });
