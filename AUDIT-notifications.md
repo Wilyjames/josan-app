@@ -216,3 +216,23 @@ Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-
 > MINEUR m-A10 : le survivant `!bereit ||` (NotificationBell.jsx, useEffect A10) n'est PAS équivalent : avant chargement list = [] (hooks.js:187) → sans la garde, veralteteTelefonTags ferme TOUTES les notifications josan-* et le résumé à chaque ouverture. La garde est juste, mais aucun banc ne la tient. Ajouter un cas « bereit:false, list:[] → rien fermé ».
 > Remarque (pas un défaut) : un geste optimiste sur un cache qui n'a pas encore la ligne d'un push tout neuf peut fermer cette notification au téléphone ; l'avis reste dans la cloche, non lu.
 > A10 2e moitié : CLOS sur 002802534 (limite déclarée : sans ouverture de l'app, la notification retirée reste dans la barre).
+
+## RENDU FIN (2026-11-07, prod c97397817)
+
+> RENDU — FIN audit notifications (C.aud-notif). Audit : coord/audit-notifications (AUDIT-notifications.md + bancs/).
+> Écart à lire D'ABORD : « fermé » = correctif ACCEPTÉ par moi, PAS déployé. Contrôle sur la nouvelle prod c97397817 (git cherry) : glocke-droits 099629ea8 (7 commits), notif-bout-en-bout 5dd1562cf (15), notif-a12-mineurs-f05 7f4bc8eb6, notif-a3-t24 71318503c, droits-fuites ce17d6730, glocke-zwei-masken d772bf88e : AUCUN en prod. Donc en prod aujourd'hui A1, A6 (Majeur droits), A12 (paie indirecte), A2 (sw.js:325, garde ?frisch toujours dans le commentaire), A3, A4, A5, A7, A10, A11 restent VIVANTS jusqu'au train qui les porte.
+> 
+> FERMÉS (relecture acceptée ; tête à faire entrer au train) :
+> - A1, A6 (Majeur droits) — glocke-droits ee09029c3 / tête 099629ea8 ; condition de train : avec droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e (sinon 28 rouges médicaux).
+> - A2, A4, A5, A10 1re moitié, A7, A11, m-A5, m-A3 — notif-bout-en-bout (2b60498fa…), tête 5dd1562cf.
+> - A10 2e moitié — 002802534 (même branche) ; limite déclarée : sans ouverture de l'app, la notification retirée reste dans la barre.
+> - A3 — notif-a3-t24 71318503c (même patch-id que f89b5fd0a/f7e3ecf64/f8c078a9b).
+> - A12 (paie) — 3e28e65fa / notif-a12-mineurs-f05 7f4bc8eb6 ; arbre fusionné caa4fb306+7f4bc8eb6 sans rouge nouveau.
+> - A9 (mineur) — FERMÉ EN PROD : dispoteam ad2372852, présent dans c97397817 (nachrichtenRepository.js:51-53, try par destinataire).
+> - t24 rappels-p2-t24r bb4b4e1e1 — ACCEPTÉ (test seul).
+> 
+> OUVERTS :
+> - A8 — Majeur (connu). Fenêtre : rappels-push (B rappels). Tête attendue : celle qui active waechter_uhr / un cron lisant `erinnerungen` ; non relue par moi. Les 16-17 rouges rappels-push préexistants (push-einladung-fusion 7, rappels-push-integration-pglite 9, push-einladung-team-m1 1) sont à tolérer ou retirer par A.
+> - m-A10 — Mineur. Fenêtre : B.notif. Tête attendue : un commit sur coord/notif-bout-en-bout au-dessus de 5dd1562cf ajoutant au banc a10 le cas « bereit:false, list:[] → rien fermé » (le mutant `!bereit ||` survit ; sans la garde, chaque ouverture fermerait toutes les notifications josan-*). Code juste aujourd'hui.
+> - Point ⑨ audit-schirm-rendu — Mineur (train). Fenêtre : A (train) / B.notif. Attendu : PushErreichbarkeit (notif-bout-en-bout D1) inscrit au manifeste du train ; absent de c97397817 (aucun fichier PushErreichbarkeit en prod).
+> Pas de rappel posé.
