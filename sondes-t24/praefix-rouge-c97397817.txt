@@ -1,0 +1,3 @@
+ FAIL  |baenke| src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js > Le contrôle des clés suit le code, pas une photo > chaque clé que l'app écrit elle-même tombe sous un préfixe admis
+ FAIL  |baenke| src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js > Le contrôle des clés suit le code, pas une photo > aucun accès illisible de plus qu'on n'en a regardé à la main
+      Tests  2 failed | 4 passed (6)
