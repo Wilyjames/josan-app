@@ -58,7 +58,9 @@ export function installiereLangeTexte(doc = typeof document !== "undefined" ? do
   if (!doc || !win || doc.__maLangeTexte) return false;
   doc.__maLangeTexte = true;
   let t = 0;
-  const lauf = (ms) => { win.clearTimeout(t); t = win.setTimeout(() => { stilEinsetzen(doc); markiere(doc); }, ms); };
+  // Rien à faire hors de l'app MA : pas de feuille, pas de lecture de mise en page
+  // (les autres rôles ne paient ni le querySelectorAll ni les scrollWidth).
+  const lauf = (ms) => { win.clearTimeout(t); t = win.setTimeout(() => { if (!doc.querySelector(".maapp")) return; stilEinsetzen(doc); markiere(doc); }, ms); };
   if (typeof win.MutationObserver === "function") {
     new win.MutationObserver(() => lauf(30)).observe(doc.body, { childList: true, subtree: true });
   }
