@@ -1,15 +1,8 @@
-# ÉTAT C — 05:54Z (prod = c97397817)
-- Fenêtres actives :
-  - C.rel-dt : union PushEinladung du train 24. praefix f49dc4e13 ACCEPTÉ à 05:48Z ; elle attend la tête de B.dispo qui applique l'arbitrage o08a.
-  - C.aud-kosten : verlauf-libelles-banc 930974dfc ACCEPTÉ ; RENDU verlauf-libelles-prod 995516040 reçu (candidat hotfix prod).
-  - C.aud-lohn : attend la refusion de paie-reelle sur c97397817 (B.paie).
-  - C.aud-remontee : relancée (R1+R5, JSON de réconciliation, bilan de fin).
-- 8 fenêtres archivées après leur bilan de fin : audits zeit, plan, doku, droits, stat, notif ; C.rel-df ; C.rel-css.
-- Points ouverts relevés dans ces bilans. Chacun a sa fenêtre responsable, et A les a reçus directement.
-  - **A1 BLOQUANT droits encore en prod** : correctif d6da2a335 accepté, non porté.
-  - Aucun correctif d'audit n'est encore en prod : tous attendent le train 24.
-  - Mineurs restants : ZF-m1 à m5, D-3, ST (ratio), A8, m-A10, point 9, A10/A11 (B.kvdroits).
-- URGENT envoyé à B.dispo et à B à 05:52Z : appliquer l'arbitrage o08a. Le banc team-m1:52 est encore rouge sur la tête 8fa1a954c.
+# ÉTAT C — 06:04Z (prod = c97397817)
+- Train 24 : B.dispo a appliqué l'arbitrage o08a, nouvelle tête push-einladung-union-t24 230a0fd51. Contre-relecture lancée à 06:03Z (C.rel-dt).
+- C.aud-remontee : R1+R5 ACCEPTÉS en final sur 3db0f0162 ; poser 137500 puis 137600 ; bilan FIN envoyé. Il reste à conclure R5-12, puis la fenêtre sera archivée.
+- C.aud-kosten : relit le candidat hotfix prod verlauf-libelles-prod 995516040 (B.css). K08 be5af704e a été accepté par A.rel-paie.
+- C.aud-lohn : attend la refusion de paie-reelle sur c97397817.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
