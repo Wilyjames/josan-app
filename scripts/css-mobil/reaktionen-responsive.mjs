@@ -3,7 +3,8 @@
 //  d acceptation (INFO xxhb) : 320, 375, 414, 768, 1024, 1440, 568×320, 844×390. App réelle sur
 //  le serveur de dev LOCAL (`npx vite --port 5200`, ?demo=ma) — jamais prod ni staging.
 //  Mesure : défilement horizontal, barre dans l écran (8 px de marge), au-dessus de la barre du
-//  bas, chaque bouton ≥ 32 px et premier sous le doigt, fermeture par un toucher ailleurs.
+//  bas, chaque bouton ≥ 32 px et premier sous le doigt, fermeture par un toucher ailleurs ;
+//  rmqa : sous une modale (.modal-bg posée par la sonde), au-dessus du FAB Team (.chat-fab).
 //  Usage : node scripts/css-mobil/reaktionen-responsive.mjs [url] [sortie.json] [images]
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync, mkdirSync } from "node:fs";
@@ -27,6 +28,16 @@ function messen() {
     const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     if (!o || !(o === k || k.contains(o))) R.push({ art: "verdeckt", was: k.textContent + " ← " + (o ? o.className : "rien") });
   }
+  // rmqa : la barre passe SOUS une modale (.modal-bg, z 50) et AU-DESSUS du FAB Team (.chat-fab, z 45).
+  const mitte = () => document.elementFromPoint(lr.left + lr.width / 2, lr.top + lr.height / 2);
+  const bg = document.createElement("div"); bg.className = "modal-bg"; bg.setAttribute("data-sonde", "1"); document.body.appendChild(bg);
+  const o1 = mitte(); if (o1 && (o1 === l || l.contains(o1))) R.push({ art: "über-Modal", was: "z " + getComputedStyle(l).zIndex });
+  bg.remove();
+  const fab = document.createElement("button"); fab.className = "chat-fab"; fab.setAttribute("data-sonde", "1");
+  (document.querySelector(".macontent") || document.body).appendChild(fab);
+  Object.assign(fab.style, { left: lr.left + "px", top: lr.top + "px", right: "auto", bottom: "auto" });
+  const o2 = mitte(); if (!(o2 && (o2 === l || l.contains(o2)))) R.push({ art: "unter-FAB", was: o2 ? String(o2.className) : "rien" });
+  fab.remove();
   const bar = document.querySelector(".tabbar"); if (bar && bar.getBoundingClientRect().bottom > H + 1) R.push({ art: "tabbar-weg" });
   return { R, breite: Math.round(lr.width), dbg: R.dbg };
 }
