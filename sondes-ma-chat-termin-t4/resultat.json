@@ -1,0 +1,1206 @@
+{
+ "light-320x568": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:266 07:00:266",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 5,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-568x320": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:229",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-360x640": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:149 07:00:149",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 4,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-375x667": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:157 07:00:157",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-667x375": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-390x844": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:164 07:00:164",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-844x390": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-414x896": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:176 07:00:176",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-896x414": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-768x1024": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-1024x768": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-1280x800": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-1440x900": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "light-1920x1080": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 8.82,
+    "wann": 4.42,
+    "zusagen": 16.34,
+    "blatt": 8.35
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-320x568": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:266 07:00:266",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 5,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-568x320": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:229",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-360x640": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:149 07:00:149",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 4,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-375x667": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:157 07:00:157",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-667x375": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-390x844": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:164 07:00:164",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-844x390": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-414x896": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:176 07:00:176",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 3,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-896x414": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-768x1024": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:228",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 2,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-1024x768": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-1280x800": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-1440x900": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ },
+ "dark-1920x1080": {
+  "mikro": "PRISE",
+  "trombone": "ok",
+  "menu": [
+   "📄 Dokument",
+   "🖼 Galerie",
+   "📊 Umfrage",
+   "📅 Termin"
+  ],
+  "terminItem": "ok",
+  "form": {
+   "hors": [],
+   "coupe": [],
+   "quer": 0,
+   "vorschlag": "2026-11-09:152 07:00:373",
+   "abbrechen": "ok (fermé)",
+   "senden": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "dansBulle": true,
+   "hors": [],
+   "titelLignes": 1,
+   "texte": "NOV09Sicherheitsunterweisung Gleisbau mit Sperrpausenplanung für den Abschnitt Nord!Mo., 09.11. · 07:00 · BS-021 Hafenblock, Container 3 am Tor Süd neben der Kantine2 ZusagenZusagenTermin absagen",
+   "k": {
+    "titel": 10.71,
+    "wann": 5.92,
+    "zusagen": 13.21,
+    "blatt": 7.1
+   },
+   "quer": 0,
+   "zusagen": "ok",
+   "apres": "Zugesagt ✓ · 3 Zusagen",
+   "absagen": "ok",
+   "nachAbsagen": {
+    "abgesagt": true,
+    "zusagenBtn": false,
+    "titel": true
+   }
+  },
+  "mikro2": "PRISE",
+  "ko": []
+ }
+}
