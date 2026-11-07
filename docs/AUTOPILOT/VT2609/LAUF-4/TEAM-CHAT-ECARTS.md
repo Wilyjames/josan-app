@@ -298,3 +298,59 @@ Questions 1-10 : inchangées, sauf Q10 (Inter) : Wilfrid dit « partout » (v13)
 | T2-j « Rendez-vous, sondage, épingler » | P2-4, P2-5, M12 | P2-4, P2-5 | — | C.rel-dt |
 
 Ordre conseillé : T2-a → T2-b + T2-c → **T2-k** → T2-g → T2-e (après Q1/Q8) → T2-f → T2-h → T2-j → T2-i (droits, en dernier).
+
+### 6.7 Réponses de Wilfrid (y8nb), v16, 64mu, v17, v18 (bus 08:24Z → 08:31Z)
+
+**Réponses tranchées (y8nb)** — ces questions sont fermées :
+
+| Q | Réponse | Effet sur les lots |
+|---|---|---|
+| Q1 / Q8 | La contrainte reste : un Tankbeleg se rattache à une Kraftstoff-Anfrage existante (`belegEinreichen`) | T2-e : aucune règle Kraftstoff changée ; le formulaire choisit l'Anfrage |
+| Q2 | Cloches : oui | T2-h |
+| Q4 | Abteilungen existantes seulement (`DROLE_LABEL`, `CHAT_ABTEILUNGEN`) — aucun rôle nouveau | T2-b sans migration de rôles |
+| Q5 | Fin de Baustelle = dernière journée planifiée (ce que fait `maBaustellen`) | T2-c sans colonne nouvelle |
+| Q6 | Même règle de bandeau MA que Dispo (v17 ci-dessous) | T2-a |
+| Q7 | « Alle Mitarbeiter » : tout le monde écrit | T2-i (droits, C.aud-droits) |
+| Q10 | Inter partout, auto-hébergée (CSP `font-src 'self' data:`) | T2-a |
+
+**v16 — routage d'Einreichen** (« Häufig » / « Nach Abteilung ») :
+
+| Demande | Abteilung (drole) | Pont existant |
+|---|---|---|
+| Urlaub, Krank, Gespräch, Sonstiges | Verwaltung (`verwaltung`) — **voir Q12** | `abwesenheitTor.erfassen`, `sonstigeAntraegeRepository` |
+| Vorschuss | Lohnbuchhaltung (`lohn`) | antraege |
+| Material anfordern (info seule) | Materialwirtschaft (`material`) | aucun (message) |
+| Problem, Schicht-Tausch | Disposition (fil « Disposition ») | aucun (message) |
+| LN | LN-Management (`lnb`) | `ln/repository.js einreichen` |
+| Tankbeleg | Kraftstoff (`kraftstoff`) | `belegEinreichen` (Anfrage exigée, Q1) |
+| « Ich bin da » / « Vor Ort 3/3 » | — | Check-in existant, aucun nouveau chemin |
+
+Auto-relance, filtres et « Alle Überfälligen erinnern » : T2-k / T2-h.
+
+**64mu** — Kraftstoff-Anfrage et Material-QR (sortie, retour, scan) restent **hors Team**, dans leurs écrans MA. Dans Team : Tankbeleg rattaché à une Anfrage, et « Material anfordern » pour information.
+
+**v17 — bandeau notifications.** Caché dès que `Notification.permission === "granted"` (relu au retour sur l'onglet) ou qu'un abonnement push est actif sur l'appareil. Le bouton demande la vraie autorisation.
+- Phase 1 aujourd'hui : `teamPushHinweisSichtbar` affiche seulement si le statut vaut `inaktiv` ou `verweigert`, avec `getPushStatus`. Il ne relit pas le statut au retour sur l'onglet.
+- Wilfrid a vu le bandeau revenir → à vérifier sur un appareil réel (rechargement, 2e onglet). Je n'ai pas d'appareil réel dans le conteneur : **à faire par Wilfrid ou C.rel-dt**.
+- Correctif proposé dans T2-a : relire au `visibilitychange`, et masquer quand `permission === "granted"` même si l'abonnement n'est pas encore relu.
+
+**v18 — Team remplace aussi « Mitteilungen » (MsgsView).** Ce n'est **pas T2-a** : c'est un lot à part, **T2-l « Mitteilungen → Team + Schwarzes Brett »**.
+- Côté Dispo, il touche la vue `msgs` de App.jsx. T2-a ne touche que l'app MA, sur le module `chat`.
+- Il touche aussi le module `anschlaege` (Brett, Lesebestätigung, « Wer hat nicht gelesen », Erinnern).
+- Jeton App.jsx demandé pour T2-l (à accorder par A) :
+  - L3459 : retirer `["msgs","Mitteilungen",I.mail]` de KOMMUNIKATION ;
+  - L5824 : la vue `view==="msgs"` reste montée. Elle n'est plus dans la barre, mais reste atteignable : `pultFaden` du Posteingang (L4466) et les liens `goto("msgs")` de l'accueil Dispo (L6357, L6385) y mènent encore. Il faut la rediriger vers Team, ou garder la route jusqu'à la DÉCISION.
+  - Lignes exactes à remesurer sur la tête de base au moment du lot.
+- Droits : publier au Brett reste la liste de `roles.js:1340`. Lire et publier restent séparés. L'expiration des Aushänge reste côté serveur (banc `konf2-s62-abgelaufener-aushang`). **Aucune règle d'accès changée** ; si T2-l en exige une, arrêt et signalement.
+- Le serveur Lesebestätigung existe-t-il déjà ? À mesurer avant le lot. Sinon, il passe par T2-k (migration à demander à A).
+
+**Questions encore ouvertes** (les seules) :
+- **Q3** : fil « Eingänge » côté Dispo — qui le voit ? Un droit dédié, ou les droits des écrans de traitement ?
+- **Q9** : échéance des rappels — portée par chaque module ou par une table commune ? Recalcul côté client ou par une tâche planifiée ?
+- **Q11** : panneau « Anforderungen » — toutes les demandes de la Disposition, ou seulement les miennes / celles de mes Baustellen ?
+- **Q12** : qui reçoit Urlaub/Krank ?
+  - Le code fait décider `chefin`, `teamleiter` et `lohn`.
+  - Le prototype v16 envoie à Verwaltung.
+  - Faut-il changer le destinataire (règle d'accès, donc C.aud-droits), ou Verwaltung reçoit-elle seulement une copie ?
+
+**Découpage** : celui de §6.6, plus T2-l après T2-a (et après T2-k si la Lesebestätigung n'existe pas côté serveur).
