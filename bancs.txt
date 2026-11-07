@@ -1,0 +1,7 @@
+kv-banc.log:      Tests  10 passed (10)
+kv-banc-v1.log:     × (a) sous le rôle read-only, tous les domaines du registre 1927ms
+kv-banc-v1.log:     × (b) chaque domaine = les 5 comptes de l'appel direct de sa fonction 1927ms
+kv-banc-v1.log:     × (i) un écart injecté dans bestaetigung_kv_eintraege donne bestaetigungen.abweichend = 1 1835ms
+kv-banc-v1.log:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+kv-banc-v1.log:      Tests  3 failed | 7 passed (10)
+t26-prod.log:      Tests  5 skipped (5)

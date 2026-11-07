@@ -1,0 +1,15 @@
+total union (tous zeilen) 122 spiegel 121 kv4 92 eigen 27 kv4 sans spiegel bestaetigungen_v1
+eigen hors spiegel (non rendus v1 ni v2): 
+kv4 avec spiegel : 91
+CHANGE DE SOURCE bestaetigungen kvs_bestaetigungen_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: bestaetigungen bestaetigung_kv_eintraege state:conf2 false
+CHANGE DE SOURCE kaskaden kvs_kaskaden_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: kaskaden kaskade_kv_eintraege state:kaskade_journal false
+CHANGE DE SOURCE lohnsaetze kvs_lohnsaetze_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: lohnsaetze lohnsatz_kv_eintraege state:lohnsaetze false
+CHANGE DE SOURCE material kvs_material_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: material material_kv_eintraege state:material false
+CHANGE DE SOURCE monatsabschluss kvs_monatsabschluss_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: monatsabschluss monatsabschluss_kv_eintraege state:monatsabschluss false
+CHANGE DE SOURCE sentinelle kvs_sentinelle_paritaet kv4_paritaet dans registre: false mêmes args: false | lese: sentinelle sentinelle_kv_eintraege state:sentinelle false
+domaines v1 121 v2 122 perdus  nouveaux bestaetigungen_v1
+ÉCART kaskaden {"kv":0,"fehlt":0,"tabelle":0,"abweichend":0} → {"kv":0,"fehlt":0,"tabelle":0,"abweichend":0,"ueberzaehlig":0}
+ÉCART sentinelle {"kv":0,"fehlt":0,"tabelle":0} → {"kv":0,"fehlt":0,"tabelle":0,"abweichend":0,"ueberzaehlig":0}
+ÉCART bestaetigungen {"kv":0,"fehlt":0,"tabelle":0,"ueberzaehlig":0} → {"kv":0,"fehlt":0,"tabelle":0,"abweichend":0,"ueberzaehlig":0}
+ÉCART bestaetigungen_v1  → {"kv":0,"fehlt":0,"tabelle":0,"abweichend":0,"ueberzaehlig":0}
+acl {"array_agg":["postgres"]}
