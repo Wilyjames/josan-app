@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
+import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
   // 04.09.2026 (19 h 55 / 20 h 00) - le CYCLE DE SUIVI : Ruckmeldung de
@@ -241,6 +241,10 @@ const kv = {
   async todoSpeichern(t) {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
+    // GF-03 (07.11.2026) : une Aufgabe DONNÉE ne vient pas d'un profil qui propose (Wortlaut 287).
+    // Le profil voyage en `rolle`, ou en `zugewiesenVon` quand l'écran y met le profil (GfCockpit).
+    if (t && t.quelle === "zugewiesen" && (!darfAufgabeZuweisen(t.rolle) || !darfAufgabeZuweisen(t.zugewiesenVon)))
+      throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
     // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce

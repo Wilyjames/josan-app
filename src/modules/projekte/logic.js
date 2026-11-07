@@ -19,7 +19,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean, euro, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
 import { nachtragErloesCt } from "./nachtrag.js";
@@ -369,12 +369,16 @@ export function budgetStand(projekt, ist, nachtraege = []) {
  *  `vorhandene` = les Nachträge déjà erfasst (leur ref bloque le doublon). */
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
   if (!projekt || !ist) return [];
-  const schon = new Set((vorhandene || [])
-    .filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt")
-    .map((n) => n.ref).filter(Boolean));
+  const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt");
+  const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
+  // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
+  // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
+  // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
+  const altBetreffe = eigene.filter((n) => istAlteEinsatzRef(n.ref)).map((n) => String(n.ref).slice(0, 3) + String(n.betreff || "").split(" — ")[0]);
   const out = [];
-  const mach = (ref, typ, betreff, menge, einheit, betrag, detail) => {
-    if (schon.has(ref)) return;
+  const mach = (ref, typ, betreff, menge, einheit, betrag, detail, alt = null) => {
+    if (schon.has(ref) || (alt && schon.has(alt))) return;
+    if (alt && altBetreffe.includes(String(alt).slice(0, 3) + String(betreff).split(" — ")[0])) return;
     out.push({ ref, typ, typLabel: NACHTRAG_TYP[typ], betreff, menge: R2(menge), einheit,
       betrag: R2(betrag), detail: detail || "" });
   };
@@ -416,13 +420,13 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   }
   // 3 · Hors Zeitraum.
   for (const a of ist.ausserhalb || [])
-    mach("zt:" + a.id, "zeitraum", `${a.datum} · ${a.baustelle} · ${a.name} — außerhalb des vereinbarten Zeitraums`,
-      a.stunden, "h", a.betrag, a.datum);
+    mach("zt:" + einsatzRefStabil(a), "zeitraum", `${a.datum} · ${a.baustelle} · ${a.name} — außerhalb des vereinbarten Zeitraums`,
+      a.stunden, "h", a.betrag, a.datum, "zt:" + a.id);
   // 4 · Ausfallschichten — « ça coupe toujours ».
   for (const a of ist.ausfaelle || [])
-    mach("af:" + a.id, "ausfall",
+    mach("af:" + einsatzRefStabil(a), "ausfall",
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
-      a.stunden, "h", a.betrag, a.datum);
+      a.stunden, "h", a.betrag, a.datum, "af:" + a.id);
   // 5 · Le budget ? PAS ICI — voir `budgetHinweis` juste en dessous (n°116).
   return out.sort((x, y) => y.betrag - x.betrag);
 }
@@ -573,3 +577,26 @@ export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {
   }
   return [...funde.values()];
 }
+
+// ============================================================
+//  07.11.2026 · AUDIT PJ-02 — LA RÉFÉRENCE D'UN CANDIDAT SUIT L'HOMME, PAS SA
+//  LIGNE. L'id d'un Einsatz est `${tag}_${bi}_${d}_${pi}` (woche.js) : `pi` est
+//  le RANG de la ligne Personal dans le Kasten. Une ligne retirée au-dessus
+//  décale tout le monde : l'Ausfall bezahlt déjà réclamé (N-001 eingereicht)
+//  revenait comme non réclamé — une seconde créance au même client (Wortlaut
+//  108 (5) : « toujours candidate », mais une fois). La ref stable garde le
+//  jour et le Kasten, et remplace le rang par le NOM normalisé. woche.js ne
+//  change pas : d'autres lecteurs y lisent l'id.
+// ============================================================
+export function einsatzRefStabil(a) {
+  const teile = String((a && a.id) || "").split("_");
+  if (teile.length < 4) return String((a && a.id) || "");
+  const [d, bi] = [teile[teile.length - 2], teile[teile.length - 3]];
+  const tag = teile.slice(0, teile.length - 3).join("_");
+  return `${tag}|${bi}|${d}|${namensSchluessel(a && a.name)}`;
+}
+/** Une ref d'avant le 07.11.2026 : `af:`/`zt:` suivi d'un id d'Einsatz (rang de ligne compris). */
+export function istAlteEinsatzRef(ref) {
+  return /^(af|zt):.+_\d+_\d+_\d+$/.test(String(ref || ""));
+}
+
