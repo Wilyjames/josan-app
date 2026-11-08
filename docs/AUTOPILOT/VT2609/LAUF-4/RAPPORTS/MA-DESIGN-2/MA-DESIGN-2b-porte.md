@@ -323,3 +323,16 @@ Décalage des colonnes de référence à l'échelle : −2 à +4 px → aucune m
 Plan 390 remonte (5,74 → 6,65) : la barre de réponse tient maintenant (la palette déborde, « Bes… ») — chaque
 carte « offen » diffère ; le reste = teintes des jetons (avatar 16, bleu nuit). Stunden liste : Verlauf (règle
 de prod acceptée). Images `coque-*.jpg` mises à jour (bureau : référence ÷ 1,083).
+
+## Verdict C.rel-k4 (relayé par A 05:30Z) — Plan accepté ; Stunden repris
+
+1. Nom de Baustelle en entier, sur deux lignes (plus d'ellipse ; la consigne précédente est retirée).
+2. KPI Stundenkonto : la carte n'a plus le modificateur `r` (dans la palette, `.mx-kpi.r` rougit aussi la ligne
+   du dessous — c'est le style de la tuile « Ist-Zeit fehlt ») ; seule la valeur est rouge (`var(--st-gefahr)` en
+   ligne), « Vertrag 40 h/Woche · inkl. Gutschrift 8:00 h » reste en `--tx-muted` (règle `.mx-kpi span`).
+   Titre « STUNDENKONTO » encore coupé, deux causes hors de mes fichiers :
+   - `src/styles.js:20969` (`@media (max-width:620px) .maapp .macontent :is(small, …){font-size:var(--t-klein)}`)
+     l'emporte sur `.maapp .mx-kpi small{font-size:var(--fs-xs)}` → 13 px au lieu de 12 px ;
+   - même à 12 px (+0,05 em) le mot fait ≈ 109 px pour 90 px utiles (tuile 114 − 2×12) ; sur stunden.png il
+     déborde déjà le rembourrage (11 px). → décision de taille/espacement dans la palette (1b).
+Stunden 390 (coque entière) : 9,20 % (10,63 avant).

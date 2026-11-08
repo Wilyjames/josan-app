@@ -85,7 +85,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b title={r.site} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>
     </button>
@@ -227,7 +227,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi " + (saldo >= 0 ? "g" : "r")}><small>{tt("Stundenkonto")}</small><b style={{ whiteSpace: "nowrap" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small>{tt("Stundenkonto")}</small><b style={saldo >= 0 ? { whiteSpace: "nowrap" } : { whiteSpace: "nowrap", color: "var(--st-gefahr)" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
           <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
           <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
