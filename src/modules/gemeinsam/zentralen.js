@@ -117,14 +117,21 @@ export const ZENTRALEN = Object.freeze([
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
+    // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom, Mitteilungen et Anträge.
+    // La bande montre 5 cartes ; `msgs` et `antr` restent des écrans de la Zentrale
+    // (menu, droits, liens profonds inchangés) mais se rangent SOUS Team (`team: true`) :
+    // la bande les montre comme onglets de Team (zentraleSicht → `team`).
+    // WhatsApp, Bestätigungen, Durchführung, Abwesenheiten : la version en ligne, intacte.
     glieder: [
-      { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett." },
+      // Ordre : Team, puis ses deux écrans, puis les autres — la tête du menu et le clic
+      // de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
+      { view: "showroom", unter: "Chats, Mitteilungen und Anträge." },
+      { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett.", team: true },
+      { view: "antr", unter: "Anträge der Mitarbeiter.", team: true },
       { view: "wa", unter: "Der Wochenplan für WhatsApp." },
       { view: "unbest", unter: "Wer seinen Einsatz noch nicht bestätigt hat." },
       { view: "durchfuehrung", unter: "Durchführungs-Board und Zeiterfassung." },
-      { view: "antr", unter: "Anträge der Mitarbeiter." },
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
-      { view: "showroom", unter: "Der Showroom." },
     ] },
   { id: "qualitaet", ic: "✅", linie: "schild", titel: "Qualitätsmanagement", eigner: "qm",
     satz: "QM-Übersicht, Abweichungen und Maßnahmen, Audit-Mappe.",
@@ -232,6 +239,10 @@ export function menueIkonen(nav) {
   return w;
 }
 
+/** KOMM 08.11 : la carte « Team » et les noms de ses onglets (Chats = le chat, ex-Showroom). */
+export const TEAM_KOPF = "showroom";
+export const TEAM_WORT = Object.freeze({ showroom: "Chats", msgs: "Mitteilungen", antr: "Anträge" });
+
 /** Was die Bande zeigt : die Glieder, die der Profil sieht (im Menü steht).
  *  Unter zwei sichtbaren Gliedern gibt es nichts zu verbinden → null. */
 export function zentraleSicht(view, nav) {
@@ -239,9 +250,17 @@ export function zentraleSicht(view, nav) {
   if (!z) return null;
   const worte = menueWorte(nav);
   const ikonen = menueIkonen(nav);
-  const glieder = z.glieder.filter((g) => worte[g.view] && (g.view === view || (zentraleVon(g.view, nav) || {}).id === z.id)).map((g) => ({ ...g, label: worte[g.view], ikone: ikonen[g.view] || null, an: g.view === view }));
-  if (glieder.length < (z.einzeln ? 1 : 2)) return null;
-  return { id: z.id, ic: z.ic, linie: z.linie, titel: z.titel, satz: z.satz, glieder };
+  const alle = z.glieder.filter((g) => worte[g.view] && (g.view === view || (zentraleVon(g.view, nav) || {}).id === z.id)).map((g) => ({ ...g, label: worte[g.view], ikone: ikonen[g.view] || null, an: g.view === view }));
+  if (alle.length < (z.einzeln ? 1 : 2)) return null;
+  // KOMM 08.11 : les écrans `team` se rangent sous la carte « Team » — seulement si
+  // le profil voit Team ; sinon ils restent des cartes (aucun accès ne se perd).
+  const kopf = alle.find((g) => g.view === TEAM_KOPF);
+  const unter = kopf ? alle.filter((g) => g.team) : [];
+  if (!unter.length) return { id: z.id, ic: z.ic, linie: z.linie, titel: z.titel, satz: z.satz, glieder: alle };
+  const imTeam = view === TEAM_KOPF || unter.some((g) => g.view === view);
+  const glieder = alle.filter((g) => !g.team).map((g) => (g.view === TEAM_KOPF ? { ...g, an: imTeam } : g));
+  const team = [kopf, ...unter].map((g) => ({ view: g.view, label: TEAM_WORT[g.view] || g.label, an: g.view === view }));
+  return { id: z.id, ic: z.ic, linie: z.linie, titel: z.titel, satz: z.satz, glieder, team: imTeam ? team : null };
 }
 
 /** Die Bande über dem Schirm — nicht für Zentralen, deren Modul seinen

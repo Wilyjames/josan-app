@@ -189,4 +189,12 @@ ${kopf("::after")}{content:none;display:none}
   .shell .plan-toolbar:has(>.conf-pill)>.addweek>*{min-height:48px;height:auto;margin:0;border-radius:14px;align-self:stretch}
   .shell .fsearch-fbtn{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
 }
+/* KOMM 08.11 : les onglets de Team (Chats · Mitteilungen · Anträge) sous les cartes du Ressort.
+   Jetons seuls ; ils se rangent sur plusieurs lignes, jamais de défilement de page (banc 320 px). */
+.shell .zentrale .zentrale-team{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--nacht-gold) 24%,transparent);min-width:0}
+.shell .zentrale .zentrale-team-reiter{flex:0 1 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nacht-gold) 45%,transparent);background:transparent;color:var(--nacht-elfenbein);font:inherit;font-weight:600;cursor:pointer;white-space:normal;overflow-wrap:break-word;max-width:100%;line-height:1.25}
+.shell .zentrale .zentrale-team-reiter:hover{background:color-mix(in srgb,var(--nacht-gold) 14%,transparent)}
+.shell .zentrale .zentrale-team-reiter:focus-visible{outline:2px solid var(--nacht-gold);outline-offset:2px}
+.shell .zentrale .zentrale-team-reiter.an{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--akzent-tinte);cursor:default}
+@media (max-width:480px){.shell .zentrale .zentrale-team{gap:6px}.shell .zentrale .zentrale-team-reiter{flex:1 1 auto;padding:8px 12px;text-align:center}}
 `;
