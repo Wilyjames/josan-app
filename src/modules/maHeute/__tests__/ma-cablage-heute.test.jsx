@@ -9,9 +9,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
+import { neuInTeamGemischt, heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
 import { AufgabenListe } from "../components/HeuteAufgaben.jsx";
-import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../components/HeuteKarten.jsx";
+import { HeuteWoche, NeuInTeam, AllesZurSchicht, HeuteFrei } from "../components/HeuteKarten.jsx";
 import { alleszurSchichtZeilen } from "../logic.js";
 import { MA_CABLAGE_CSS } from "../stil.js";
 
@@ -88,13 +88,49 @@ describe("Heute · écrans", () => {
     const n = renderToStaticMarkup(<NeuInTeam nachrichten={[{ id: 1, text: "Bitte Verfügbarkeit angeben", ts: "2026-11-01T10:00" }]} ungelesen={3} onTeam={() => {}} />);
     expect(n).toContain("Neu in Team"); expect(n).toContain("3 ungelesen"); expect(n).toContain("Team öffnen");
   });
+  it("① Heute frei : le mot de la maquette et la porte vers la prochaine Schicht", () => {
+    const html = renderToStaticMarkup(<HeuteFrei naechste={{ wochentag: "Mo", von: "07:00", baustelle: "BS-014" }} onPlan={() => {}} fristHeute={0} />);
+    expect(html).toContain("Heute frei"); expect(html).toContain("Erhol dich gut. Nichts mit Frist heute.");
+    expect(html).toContain('data-anker="start.ma.naechste"'); expect(html).toContain("Mo · 07:00 · BS-014");
+    expect(renderToStaticMarkup(<HeuteFrei />)).toContain("Keine Schicht geplant");
+  });
+  it("⑤ Neu in Team mêle Disposition, Baustellen et Abteilungen ; sans ses propres messages ; les 3 plus récents", () => {
+    const L = neuInTeamGemischt({ maId: "ma-1", michId: "ma-1", name: "Erika Muster",
+      dispoMsgs: [{ id: 1, maId: "ma-1", from: "dispo", text: "Verfügbarkeit KW 48", ts: "2026-11-08T10:00" }, { id: 9, maId: "ma-9", from: "dispo", text: "fremd", ts: "2026-11-09T12:00" }],
+      baustellen: [{ konvId: "k1", baustelle: "BS-014", messages: [{ id: "x", vonId: "ma-14", vonName: "MA-14", text: "Zweite Kiste", ts: "2026-11-09T06:31" }, { id: "y", vonId: "ma-1", text: "eigene", ts: "2026-11-09T07:00" }] }],
+      abteilungen: [{ konvId: "a1", letzteTs: "2026-11-09T05:00", letzterText: "Lohnzettel da", letzterVon: "Lohnbüro", vomBuero: true, abteilung: { label: "Lohn" } },
+        { konvId: "a2", letzteTs: "2026-11-09T09:00", letzterText: "meine Frage", vomBuero: false }] });
+    expect(L.map((x) => x.art)).toEqual(["baustelle", "abteilung", "dispo"]);
+    expect(L[0]).toMatchObject({ wer: "MA-14", wo: "BS-014", text: "Zweite Kiste" });
+    expect(L.some((x) => x.text === "fremd" || x.text === "eigene" || x.text === "meine Frage")).toBe(false);
+  });
+  it("⑤ Neu in Team ne lit que ses fils et ne marque rien comme lu", () => {
+    const q = readFileSync(new URL("../components/NeuInTeamQuellen.jsx", import.meta.url), "utf8");
+    expect(q).toContain("useMaBaustellen(data, name)"); expect(q).toContain("useMeineAbteilungsFaeden(name, michId, 0)");
+    const code = q.split("\n").filter((z) => !z.trim().startsWith("//")).join("\n");
+    expect(code).not.toMatch(/alsGelesen|alleGelesen|senden\(/);
+  });
   it("⑥ Alles zur Schicht : six lignes compactes", () => {
     const ms = { einsatz: { baustelle: "BS-014", kunde: "DB", anr: "A-2291", funktion: "150" }, kontakte: { liste: [{ name: "MA-2" }] },
       hinweise: { liste: [{ text: "Gleis 4 bleibt befahren" }] }, dokumente: { liste: [{ wort: "Betra", fuerMich: [1], offen: 1 }] }, material: { erwartet: ["Kiste"] } };
     expect(alleszurSchichtZeilen(ms).map((z) => z.k)).toEqual(["kontakte", "hinweise", "massnahme", "dokumente", "material", "chat"]);
     const html = renderToStaticMarkup(<AllesZurSchicht ms={ms} onChat={() => {}} />);
     expect((html.match(/heute\.alles-zur-schicht\.zeile/g) || []).length).toBe(6);
-    expect(html).toContain("Maßnahme &amp; Sicherung");
+    expect(html).toContain("Arbeit &amp; Sicherung");
+  });
+  it("⑥ une ligne ouvre son PANNEAU (maquette v22) : contacts, Maßnahme, documents", () => {
+    const ms = { einsatz: { baustelle: "BS-014", kunde: "DB", anr: "A-2291", funktion: "150", treffpunkt: "Ladestraße" },
+      kontakte: { liste: [{ name: "MA-2", label: "Einsatzleitung", telefon: "0170 1" }] }, hinweise: { liste: [] },
+      dokumente: { liste: [{ id: "d1", wort: "Betra", version: 2, fuerMich: [1], offen: 1 }] }, material: { posten: [{ name: "Warnleuchte", menge: 2, einheit: "Stk" }] } };
+    const k = renderToStaticMarkup(<AllesZurSchicht ms={ms} startOffen="kontakte" />);
+    expect(k).toContain('role="dialog"'); expect(k).toContain('href="tel:01701"'); expect(k).toContain("heute.panel.schliessen");
+    const m = renderToStaticMarkup(<AllesZurSchicht ms={ms} startOffen="massnahme" />);
+    expect(m).toContain("<dt>A-Nr.</dt><dd>A-2291</dd>"); expect(m).toContain("<dd>Ladestraße</dd>");
+    const d = renderToStaticMarkup(<AllesZurSchicht ms={ms} startOffen="dokumente" onDokument={() => {}} />);
+    expect(d).toContain("Öffnen und unterschreiben");
+    expect(renderToStaticMarkup(<AllesZurSchicht ms={ms} startOffen="material" />)).toContain("2 Stk");
+    expect(renderToStaticMarkup(<AllesZurSchicht ms={ms} startOffen="hinweise" />)).toContain("kein Hinweis hinterlegt");
+    expect(renderToStaticMarkup(<AllesZurSchicht ms={ms} />)).not.toContain('role="dialog"');
   });
   it("⑦ la feuille : jetons seulement, grilles qui tiennent à 320 px", () => {
     expect(MA_CABLAGE_CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
@@ -105,14 +141,14 @@ describe("Heute · écrans", () => {
     expect(MA_CABLAGE_CSS).toContain("@media (max-width:360px)");
     expect(MA_CABLAGE_CSS).not.toMatch(/[;{]min-width:\s*(3[3-9]\d|[4-9]\d\d)px/);
   });
-  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach)", () => {
-    const q = readFileSync(new URL("../components/HeuteAufgaben.jsx", import.meta.url), "utf8");
+  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach ; calcul dans aufgabenQuellen.js depuis le 08.11)", () => {
+    const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
     expect(q).toContain('if (schichtPhase(s, zeit).phase === "nach") continue;');
   });
   it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app.split("\n").length - 1).toBe(22520);
-    expect(app).toContain("heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe");
+    expect(app).toContain("heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,");
     expect(app).toContain('<LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")}');
   });
 });
