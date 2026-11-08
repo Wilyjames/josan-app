@@ -22,4 +22,8 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
   Banc 24/24 : « Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 » ; mutants M5 (m compte les
   retirés), M6 (sans unterwiesen), M7 (sans garde m = 0) tués ; ancien 270500 → 6 rouges (5 von 10, 1 von 6, 0 von 1) ;
   KE8_ROT=1 → 23 rouges. Fusion coord/hotfix-accueil 0b072c4552 (LIENS seul).
-REPRENDRE ICI : bancs-gardes (droits-fuites, kv-droits, rechte, team-*, komm-e8-bezug, komm-serveur-2) EXIT 0, 75 fichiers, 872/872 ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
+- 08.11.2026 — B.ks3-f (C.rel-trig, bey7/gu2l) : fusion coord/hotfix-accueil 1c0e01bb45 (270600) ; conflit
+  manifest-abweichungen.json : 270500 ET 270600 gardées ; vergleich EXIT 0. SQL 270500 INCHANGÉ.
+  Banc ⑦ « unterwiesen » : Z (message retiré), G (message d'un autre groupe), B (sans Bestätigung :
+  l'écriture refuse, 22023 ; ligne posée en base ne compte pas) → 0 von 2 ; mutants MZ, MG, MB tués. 31/31.
+REPRENDRE ICI : 31/31 ; bancs-gardes EXIT voir RENDU ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
