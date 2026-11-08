@@ -1,6 +1,6 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les rubriques de Team (Mitteilungen, Postfach, Anträge), l'épinglé et les Termine.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { mitteilungZeile, mitteilungenFiltern, mitteilungenDesFadens, postZeile, antragZeile, antragPasst } from "../komm/kommRubriken.js";
 import { terminAnzeige, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { chatZeilen, FIX } from "../komm/kommAnsicht.js";
@@ -69,8 +69,11 @@ describe("komm-rubriken · ce qui n'existe pas au serveur", () => {
       expect(readFileSync("supabase/migrations/" + (n.includes("termin") ? "20261108240400_team_dispo_umfragen_termine.sql" : "20261108240000_team_dispo_anheften.sql"), "utf8")).toContain("function public." + n + "(");
     }
   });
-  it("la brute de maquette (TeamAppRoh) n'entre pas au build : import paresseux sous import.meta.env.DEV", () => {
-    const src = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
-    expect(src).toContain('const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppRoh.jsx")) : null;');
+  it("D7 (MJ2) : la brute de maquette (TeamAppRoh) est retirée — aucun fichier roh/ sous src/, aucun import ne la cite", () => {
+    const tous = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tous(d + "/" + e.name) : [d + "/" + e.name]));
+    const fichiers = tous("src");
+    expect(fichiers.filter((f) => /\/roh\//.test(f))).toEqual([]);
+    expect(fichiers.filter((f) => /\.(jsx?|mjs)$/.test(f) && !/__tests__/.test(f)
+      && /TeamAppRoh|from\s+["'][^"']*\/roh\/|import\(\s*["'][^"']*\/roh\//.test(readFileSync(f, "utf8")))).toEqual([]);
   });
 });
