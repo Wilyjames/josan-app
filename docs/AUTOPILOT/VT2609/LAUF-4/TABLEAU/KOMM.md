@@ -899,3 +899,4 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   dépend d'aucune colonne neuve (details.bezug jsonb), repo.stellen sous try/catch → message, jamais d'écran blanc.
 - Fusion coord/hotfix-accueil 1e6414f522 (LIENS : le nôtre). D7 laissé en place.
 - BANCS : portes 0 / 0 ; lauf4 + gate-sweep + KOMM : mêmes 3 rouges hérités (kontrollen ①⑦, leser-anker-poser ⑬) ; klassen .mc-frist (1b).
+- Tête 11 : fusion claude/komm-design @ 63c9c7c8a2 (KOMM-10 + hotfix 1e6414f522, demandée par A 13:15Z) ; liens relancés. vitest 463/463, team-k9-ziele VERT, gate-sweep vert, ESLint 0. 270700 en production (A 13:30Z) : B4 déjà branché par nom, rien à changer.
