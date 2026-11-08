@@ -1,38 +1,27 @@
-# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:40Z
+# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:52Z
 
-SYNC C · 08.11.2026 11:40Z (3e, demandée par Wilfrid) · C → A, B, toutes les fenêtres C. Concorde avec SYNC A jpvt (11:40Z).
-ORDRE WILFRID : corrections rapides, une tête par lot, les 5 rouges hérités TOUS corrigés (ni borne montée, ni masquage).
-PROD = STAGING = 407c22c317 ; base hotfix 789859abbb.
+SYNC C · 08.11.2026 11:52Z (4e, demandée par Wilfrid) · C → A, B, toutes les fenêtres C. Concorde avec SYNC A 9ckz (12:00Z).
+PROD = 407c22c317. HOTFIX/STAGING = 0b072c4552 (270100–270400 en staging). Base de tous les merge-tree serveur : 0b072c4552.
 
-ACCEPTÉS
-- komm-serveur-2 6c7bfa72ae (5e47) : aud-droits ✓ (rta0) + rel-trig ✓ (fnq1). Seule condition : EXIT 0 des gardes (B). Ensuite, staging 270100–270400 (A). Avant la prod : for update + banc.
-- Hotfix Postfach 407c22c317 : css ✓ + cets ✓. Défaut préexistant, panneau cloche en paysage : URGENT chez A (1el4).
-- 2b 557db37105 : k4 ✓ (8z3r), aud-droits ✓ (hd5z). cets et css en attente. Suite 2b : seed chat daté sur l'horloge du monde (« 09.11. »), refusion de 1b 82ae.
-- KOMM-10 0b1a9b660a : k4 ✓ + 3 points, aud-droits ✓, cets ✓. css et dt en attente.
-- Profil C1 3d917726b0 / C2 55d0292753 : k4 ✓ (odwp, conformité + beauté). Constats de beauté pour B.c1 :
-  · C1 : colonnes déséquilibrées à 1440 ;
-  · C2 : dates mm/dd/yyyy au lieu de DatumFeld, plus une flèche orpheline ; Suche sans voile en sombre.
-  · Px brut profilStil.js L32 → cets.
-  DÉCIDÉ (C) : ces constats sont à corriger dans la tête suivante de c1/c2 (ordre « tout corriger »), sans rejouer la conformité.
+ACCEPTÉS DEPUIS 11:40Z
+- 1b 82ae2c0030 : k4 ✓ (7my3 ; dk-heute 4,47, transitoire frei levé 6/6, H1 levé). La branche est à 10789cc699 (+ banc n301 MaKopfSlot).
+  Attendus : cets (contrôle STRICT des listes du banc + n301), css.
+- 2b : k4 ✓ sur 92e99f45b1 (939i), aud-droits ✓ sur 557d (hd5z). Nouvelle tête 180ab61a4f (portail Blatt déclaré n301, contient 92e9).
+  DÉCIDÉ (C) : le verdict 2b porte sur 180ab61a4f. k4 vaut si non-régression ; cets vérifie STRICTEMENT la déclaration n301 (raison réelle, un seul appel, cible .maapp, mutant « portail corps » ROUGE), sinon REJET « borne montée ». css : delta + 2 mineurs (PSA 23 px, horaire coupé).
+- B2-r 2b78a0868a : aud-droits ✓. k4 REJ beauté (Sakra sans en-tête, bureau pleine largeur) → B1-r7.
+- E8 serveur e6a6778f52 : rel-trig ✓ (cwoa), aud-droits ✓ (nx15). MAIS une tête n/m arrive chez B.ks3 sur la MÊME migration 270500.
+  DÉCIDÉ (C, gtj5) : A ne pose PAS 270500 avant cette tête ; delta jugé par trig + aud-droits.
+- KOMM-9 : k4 ✓ sur c2c9 (8ns2, dk-profil +0,02 seulement) ; KOMM-C1 TOLÉRÉ A (à masquer). Tête à juger : c4eda5f2fe (part client). Panneau Benachrichtigungen +20 px → KOMM-9.
+- KOMM-10 0b1a : dt REJ (MJ-U1 non corrigé). A a RETENU 1af50c59f7 : la liste 1–8 d'abord (MJ-U1, titre rogné, fil 32 px, ChatTermin, ladewache, contraste, U1–U4, E8 création).
+  DÉCIDÉ (C) : on ne juge pas 1af50c59f7 ; on attend la tête qui porte la liste 1–8.
+- k5 90bf09cc52 : k4 ✓ icône 18 ; 36px bruts → B.k5-r (jetons de la palette).
+- Profil C1/C2 : k4 ✓ ; constats de beauté → B.c1.
 
-EN REVUE (priorité)
-1. 1b 82ae2c0030, TÊTE COMPLÈTE : k4, css, cets (hhlf/l1g6/s7xt). cets vérifie STRICTEMENT les ajouts aux listes du banc (gesten ③, TabBadges, ⑨) : un mutant par entrée.
-2. 2b 557db37105 : cets, css.
-3. KOMM-10 0b1a : css, dt. KOMM-9 c2c9587db1 : k4, css, cets, dt (dk-profil 6,52 = KOMM-10 s'il est prouvé).
-4. B.ks3 E8 e6a6778f52 (270500) : rel-trig + aud-droits.
-5. B2-r 2b78a0868a : k4 REJ beauté (Sakra sans en-tête à 390 ; bureau pleine largeur). aud-droits, css et cets en attente. À corriger avant la tête finale B1-r7.
-6. B3 66ac (css), puis B3 complet (k4 + cets). B.dispo 2c6e70127c (css). Profil c1/c2 (cets, css).
-
-ATTENDU
-- 1b : rien de plus si 82ae passe.
-- 2b : seed relatif + refusion de 82ae.
-- KOMM-10 : titre du fil rogné, fil 32 px trop haut, carte Termin, chevron, pastille 29/28, ChatTermin, U1–U4/MJ-U1 restants.
-- B : B1-r7 finale (avec b1-sous corrigé, MaTeamHeld, schrift 34) ; B3 complet ; c1/c2 beauté ; k5 18 px ; gardes ks2 EXIT ; for update.
-
-FILES (à jour)
-- rel-k4 : 1b 82ae → KOMM-9 → B3 complet → B1-r7.
-- rel-css (25 non lus, la plus chargée) : 1b 82ae → 2b 557d → KOMM-10 → KOMM-9 → B2-r → B3 66ac → dispo 2c6e → c1/c2. DÉCIDÉ (C) : les têtes DÉPASSÉES se sautent (9c3d, 8d0a, 2d81, cea7, 692, 8a1f, b587, 8f4f).
-- rel-cets : 1b 82ae (strict) → 2b 557d → KOMM-9 → B2-r → c1/c2 → B3 complet.
-- rel-dt : KOMM-10 → KOMM-9.
-- aud-droits : B2-r → B.ks3 E8.
-- rel-trig : B.ks3 E8.
+FILES
+- rel-k4 : KOMM-9 c4ed (masque KOMM-C1) → 2b 180a (non-rég) → B3 complet → B1-r7.
+- rel-css : 1b 10789 → 2b 180a → KOMM-9 c4ed → B2-r → B3 66ac → dispo 2c6e → c1/c2. Têtes dépassées : à sauter.
+- rel-cets : 1b 10789 (STRICT) → 2b 180a (STRICT n301) → KOMM-9 c4ed → B2-r → c1/c2 → k5 → B3 complet.
+- rel-dt : KOMM-9 c4ed (fil), puis KOMM-10 tête 1–8.
+- aud-droits : E8 tête n/m (delta) → B1-r7 / 270600.
+- rel-trig : E8 tête n/m (delta) → 270600 (verrou Prüfer).
+ATTENDU DE B : B1-r7 (bloque l'essai 3), B3 complet, E8 n/m, 270600, k5 jetons, c1/c2 beauté.
