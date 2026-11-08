@@ -37,6 +37,8 @@ import { alsSaatSitzung } from "./demo/saatSitzung.js";
 /** Les semis, dans l'ordre. Un module absent du dépôt n'est pas une erreur du
  *  semis : son chargement échoue, et l'échec est NOMMÉ dans `fehler`. */
 const SCHRITTE = Object.freeze([
+  // 08.11.2026 · MA-DESIGN (jeton A) : monde « palette » seulement (DEV) — ses trois documents AVANT le semis général.
+  ["palette", () => import("./demo/palette.demodata.js")],
   ["dokumente", () => import("./demo/dokumente.demodata.js")],
   ["erfahrung", () => import("./demo/erfahrung.demodata.js")],
   ["unterkunftPruefung", () => import("./demo/unterkunftPruefung.demodata.js")],
