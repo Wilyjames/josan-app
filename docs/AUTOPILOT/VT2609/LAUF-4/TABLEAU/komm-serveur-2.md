@@ -26,7 +26,11 @@ Client : câblé par KOMM-7 chez A ; contrat dans `src/__tests__/team-dispo-serv
    - Garde : `team_dispo_konto`. GF n'est pas ouvert (aucun helper GF côté Team).
 2. `20261108270200_team_markierte_nachrichten.sql` (B5) — banc `markierte-nachrichten-pglite.test.js`.
    `team_markierungen` (RLS : SELECT « profil = auth.uid() » seul) ; markieren / entmarkieren (entfernt_am, sans DELETE) / markierte_lesen.
-   Sources : gruppe, alle, dispo_gruppe. Les DM (KV) ne sont pas couverts.
+   Sources : gruppe, alle, dispo_gruppe ; + dm par le delta 270400 (ci-dessous).
+2bis. `20261108270400_team_markierte_dm.sql` (delta B5, décision B 10:14Z) — banc `markierte-dm-pglite.test.js`.
+   Clé = l'id du message dans state:dispomsgs (stable : dispo_nachricht_senden refuse une id connue ; aucune geste ne la change).
+   Garde = la participation (_dispo_nachricht_beteiligt 'wer', 150400), compte Dispo actif ; bulle retirée et Erinnerung
+   planifiée (destinataire) exclues. state:dispomsgs lu seulement. Manifeste : ausstehend 270400 (CHECK + 2 corps).
 3. `20261108270300_team_gruppen_dringend.sql` (B10) — banc `gruppen-dringend-pglite.test.js`.
    Colonne `dringend` ; `team_gruppe_dringend_senden` (Verwalter seul) ; `team_gruppen_meine` + `dringend_ungelesen` ;
    `team_gruppe_lesen` + `dringend` par message. Aucune clé retirée. `GRUPPE_ZEILE` du contrat gagne la clé (vertrag-pglite suit).
@@ -47,3 +51,6 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
   Écarts VALIDÉS par B : quelle buero + kanal team_postfach ; GF couverte. Base 8af76ac805 fusionnée (conflit manifeste : union).
   Bancs : 40/40, 14/14, 11/11 ; KS2_ROT=1 : 38/40, 14/14, 11/11 rouges. Manifeste vergleich EXIT 0. ESLint 0. Bancs-gardes EXIT 0.
   RENDU à B.
+- 08.11 : delta DM (270400). Banc 13/13, 6 mutants ; KS2_ROT=1 : 11/13 rouges (restent verts : les refus et « jamais écrit »).
+  Gardes EXIT 0 (m02, wache1, droits-fuites, dispomsgs-garde, rechte-niemand, team-dispo-server-k7, komm-serveur-2 : 29 fichiers, 386 tests).
+  Manifeste vergleich EXIT 0. ESLint 0. RENDU delta à B.

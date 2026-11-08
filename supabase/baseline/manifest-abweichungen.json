@@ -302,6 +302,11 @@
       "koerper:team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text)",
       "koerper:team_gruppe_lesen(p_gruppe uuid)",
       "spalte:team_gruppen_nachrichten.dringend"
+    ],
+    "20261108270400": [
+      "constraint:team_markierungen.team_markierungen_quelle_check",
+      "koerper:team_markierung_lesbar(p_quelle text, p_id text, p_profil uuid)",
+      "koerper:team_nachricht_markieren(p_quelle text, p_id text)"
     ]
   }
 }

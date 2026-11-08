@@ -75,10 +75,13 @@ export const POSTFACH = Object.freeze({
  *   team_nachricht_entmarkieren(p_quelle, p_id)           → { quelle, id, markiert: false } (idempotent)
  *   team_markierte_lesen()                                → ZEILE[] (les plus récentes d'abord ; nachricht null + verfuegbar false
  *                                                            quand le message n'est plus lisible ou a été retiré)
- *   NACHRICHT.ort : { gruppe, name } pour quelle « gruppe », sinon null. Les DM (KV) ne sont pas couverts. */
+ *   NACHRICHT.ort : { gruppe, name } pour quelle « gruppe », sinon null.
+ *   270400 · quelle « dm » : p_id = l'id du message dans state:dispomsgs (stable : posé une fois par dispo_nachricht_senden) ;
+ *     seul un participant (expéditeur, destinataire par toIds ou e-mail), compte Dispo actif, marque ; bulle retirée ou
+ *     Erinnerung encore planifiée (pour le destinataire) → 22023 ; la marque reste quand le DM est retiré (verfuegbar false). */
 export const MARKIERT = Object.freeze({
   RPC: Object.freeze(["team_nachricht_markieren(text, text)", "team_nachricht_entmarkieren(text, text)", "team_markierte_lesen()"]),
-  QUELLEN: Object.freeze(["gruppe", "alle", "dispo_gruppe"]),
+  QUELLEN: Object.freeze(["gruppe", "alle", "dispo_gruppe", "dm"]),   // dm : 270400 (id du message de state:dispomsgs)
   MARKIEREN: Object.freeze(["am", "id", "markiert", "quelle"]),
   ZEILE: Object.freeze(["am", "id", "nachricht", "quelle", "verfuegbar"]),
   NACHRICHT: Object.freeze(["ort", "text", "ts", "wer"]),
