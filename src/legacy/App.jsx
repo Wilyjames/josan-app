@@ -660,7 +660,7 @@ const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementVie
 // mot pour mot le raisonnement écrit par W7 au pied de `verwaltung/index.js` ;
 // l'export du barrel a donc été retiré au moment du câblage (voir ln/index.js).
 const LnDossier=faul(()=>import("../modules/ln/components/LnDossier.jsx"));
-const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx"));
+const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx")); const TeamMaB1=faul(()=>import("../modules/maTeamB1/TeamMaB1.jsx")); import { teamAlt } from "../modules/maTeamB1/teamSchalter.js";
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
 // 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Wilfrid).
@@ -20009,7 +20009,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:<TeamMaB1 data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce

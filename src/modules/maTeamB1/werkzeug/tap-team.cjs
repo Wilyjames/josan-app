@@ -18,6 +18,9 @@
 //                  « Anträge & Belege » doit être dans header.mx-top (MaKopfSlot), JAMAIS dans le corps, libre, et le tap
 //                  doit demander l'onglet « antr » — en Chats ET en Für dich
 //  B1-r4 : chaque taille en clair PUIS en sombre (data-theme sur <html>, tenu par un observateur) — THEMA=light|dark pour un seul.
+//   zone-*         (B1-r5) cible tactile < 44 px : les 4 coins d'une boîte 44×44 centrée sur .mx-team-zurueck, le bouton du bandeau push et son
+//                  .mx-ib0 doivent ATTERRIR sur l'élément (le ::after transparent étend la zone sans changer le visuel : la boîte visible
+//                  garde sa taille, relevée dans `was`) ; zone-push-absent : le bandeau n'est pas rendu (rien n'est prouvé → rouge)
 //  Usage : node tap-team.cjs [basis=http://localhost:5173] [sortie.json]   (NUR=1 : 390×844 seulement, pour déboguer)
 // ============================================================
 const { chromium } = require("playwright"); const { writeFileSync } = require("node:fs");
@@ -40,6 +43,16 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       if (mobil) await p.touchscreen.tap(m.x, m.y); else await p.mouse.click(m.x, m.y); await p.waitForTimeout(500);
       if (!(await p.locator("#b1-vue").count()) && !R.some((x) => x.art === "weg")) R.push({ art: "weg", was: "après " + art + " · " + p.url().replace(BASIS, "") });
       return true; };
+    const zone = async (sel, art) => {
+      // balaie 80×80 autour du centre (pas 1 px) : la boîte englobante des points qui TOUCHENT l'élément doit faire ≥ 44×44
+      const z = await p.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" });
+        const r = e.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (let x = Math.round(cx) - 40; x <= cx + 40; x++) for (let y = Math.round(cy) - 40; y <= cy + 40; y++) { const o = document.elementFromPoint(x, y);
+          if (o && (o === e || e.contains(o))) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+        return { w: Math.round(r.width), h: Math.round(r.height), zw: x1 - x0 + 1, zh: y1 - y0 + 1 }; }, sel);
+      if (!z) { R.push({ art: art + "-absent", was: sel }); return; }
+      if (z.zw < 44 || z.zh < 44) R.push({ art: "zone-" + art, was: `visible ${z.w}×${z.h}, zone de touche ${z.zw}×${z.zh}` });
+    };
     const antraege = async (wo) => {
       if (await p.locator('#b1-vue [data-a="w-sheet"][data-v="menu"]').count()) R.push({ art: "antraege-im-koerper", was: wo });
       const sel = 'header.mx-top [data-anker="ma-team-b1.antraege"]';
@@ -49,7 +62,13 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         const o = document.elementFromPoint(x, y); return { x, y, frei: r.width > 0 && !!o && (o === e || e.contains(o)), was: o ? String(o.className || o.tagName).slice(0, 60) : "rien" }; }, sel);
       if (!m.frei) { R.push({ art: "antraege-verdeckt", was: wo + " · " + m.was }); return; }
       if (mobil) await p.touchscreen.tap(m.x, m.y); else await p.mouse.click(m.x, m.y); await p.waitForTimeout(300);
-      const z = await p.evaluate(() => window.__b1Ziel); if (!z || z.tab !== "antr") R.push({ art: "antraege-tap", was: wo + " · " + JSON.stringify(z) });
+      const z = await p.evaluate(() => window.__b1Ziel);
+      // B1-r5 : App.jsx monte maintenant TeamMaB1 lui-même (L20012) : le créneau d'en-tête appartient à CETTE instance, le geste change donc
+      // l'onglet réel de la coque (« antr ») au lieu d'appeler l'einreichen du conteneur du banc. Les deux preuves valent ; on revient ensuite sur Team.
+      // (l'onglet « antr » n'a pas de bouton dans la barre : l'app est sur lui quand AUCUN bouton n'est aria-current=page)
+      const real = !z && await p.evaluate(() => !document.querySelector('.maapp [data-anker^="ma-tab-"][aria-current="page"]') && !!document.querySelector('.maapp [data-anker^="ma-tab-"]'));
+      if (real) { await p.locator('[data-anker="ma-tab-chat"]').first().click(); await p.waitForTimeout(800); await p.evaluate(() => { const n = window.__b1d, cc = document.querySelector(".maapp .macontent"); if (n && cc && n.parentNode !== cc) cc.appendChild(n); }); }
+      else if (!z || z.tab !== "antr") R.push({ art: "antraege-tap", was: wo + " · " + JSON.stringify(z) });
     };
     try {
       await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -97,6 +116,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       if (!(await p.locator('#b1-vue [data-a="w-seg2"][data-v="sent"][aria-pressed="true"]').count())) R.push({ art: "gesendet-tap" });
       await tap('#b1-vue [data-a="w-seg2"][data-v="open"]', "offen-tap");
       if (!(await p.locator('#b1-vue [data-anker="ma-team-b1.fuer-dich"] [data-a="w-seg2"][data-v="open"][aria-pressed="true"]').count())) R.push({ art: "offen-tap" });
+      await zone('#b1-vue [data-a="w-back"].mx-team-zurueck', "zurueck");
       await tap('#b1-vue [data-a="w-back"]', "zurueck-tap");
       if (await p.locator('#b1-vue [data-anker="ma-team-b1.fuer-dich"]').count() || !(await p.locator('#b1-vue [data-a="w-sheet"][data-v="neu"]').count())) R.push({ art: "zurueck-tap" });
       await tap('#b1-vue [data-a="w-tab"][data-v="todo"]', "fuerdich-tap");
@@ -132,6 +152,13 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         await p.waitForTimeout(800);
         if (rpc.length) R.push({ art: "ansicht-rpc", was: [...new Set(rpc)].slice(0, 5).join(",") });
       }
+      // B1-r5 : le bandeau push seul, au-dessus de tout (la zone de touche se prouve sans la coque autour)
+      await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
+        const w = document.createElement("div"); w.style.cssText = "position:fixed;top:140px;left:0;width:min(100vw,390px);z-index:99999;background:var(--grund,#fff)";
+          const d = document.createElement("div"); d.className = "maapp"; d.id = "b1-push"; w.appendChild(d); document.body.appendChild(w);
+        await monteIn(d, "${BASIS}/src/modules/maTeamB1/__vorschau__/VTeamPush.jsx"); window.__pushOk = 1;` });
+      await p.waitForFunction(() => window.__pushOk === 1 && document.querySelector("#b1-push .mx-team-push .mx-btn"), null, { timeout: 30000 });
+      await zone("#b1-push .mx-team-push .mx-btn", "push-btn"); await zone("#b1-push .mx-team-push .mx-ib0", "push-ib0");
     } catch (e) { R.push({ art: "fehler", was: String(e.message).slice(0, 120) }); }
     out.push({ thema, w, h, R }); rot += R.length; await ctx.close();
   }

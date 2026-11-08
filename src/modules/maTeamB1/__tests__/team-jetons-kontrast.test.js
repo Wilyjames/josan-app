@@ -19,6 +19,6 @@ describe("Team MA · aucune couleur en dur", () => {
     expect(f).toEqual([]);
   });
   it("la feuille du module ne définit aucun jeton", () => {
-    expect(ohneKommentar(lies("team-b1.css")).match(/(^|[;{\s])--[\w-]+\s*:/g)).toBe(null);
+    expect(ohneKommentar(lies("team-b1.css")).match(/(^|[;{\s])--(?!c\s*:)[\w-]+\s*:/g)).toBe(null);   // --c = la teinte d'un avatar (classe mx-team-c-*), pas un jeton
   });
 });

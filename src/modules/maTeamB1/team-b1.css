@@ -1,3 +1,5 @@
+
+
 /* Team MA (B1-r2) — module ÉCRIT À LA MAIN, seulement pour ce que la palette MA n'a pas
    (src/styles/ma-app.js, section « Team » : .mx-tph, .mx-tseg, .mx-trow, .mx-cav, .mx-ub, .mx-tdk…).
    JETONS MA SEULEMENT (ma-app-tokens.js + tokens de la maison cités par la palette) : aucune couleur écrite,
@@ -9,34 +11,34 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:1024px){.maapp .macontent:has(.mx-team){max-width:none}}
-.maapp .mx-team{position:relative;padding-bottom:calc(83px + 12px + 56px + 12px);background:var(--grund)}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}}
+.maapp .mx-team{position:relative;padding-bottom:calc(var(--mx-tabbar-h) + var(--sp-3) + calc(var(--sp-6) + var(--sp-5)) + var(--sp-3));background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
-.maapp .mx-team-push{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 10px 8px 8px;border-radius:14px;background:var(--mx-info-fl);color:var(--tinte);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--st-info) 18%,transparent)}   /* halo, plus d'ombre intérieure (ordre Wilfrid 06:09Z) */
-.maapp .mx-team-push-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--st-info);flex:none}
-.maapp .mx-team-push-ic svg{width:18px;height:18px}
+.maapp .mx-team-push{display:flex;align-items:center;gap:var(--sp-2);margin:0 var(--sp-4) calc(var(--sp-2) + calc(var(--sp-1)/2));padding:var(--sp-2) calc(var(--sp-2) + calc(var(--sp-1)/2)) var(--sp-2) var(--sp-2);border-radius:calc(var(--sp-3) + calc(var(--sp-1)/2));background:var(--mx-info-fl);color:var(--tinte);
+  box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--st-info) 18%,transparent)}   /* halo, plus d'ombre intérieure (ordre Wilfrid 06:09Z) */
+.maapp .mx-team-push-ic{width:var(--sp-6);height:var(--sp-6);border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--st-info);flex:none}
+.maapp .mx-team-push-ic svg{width:calc(var(--sp-4) + calc(var(--sp-1)/2));height:calc(var(--sp-4) + calc(var(--sp-1)/2))}
 .maapp .mx-team-push .mx-tx{flex:1;min-width:0;hyphens:manual}
 .maapp .mx-team-push b{display:block;font-size:var(--fs-sm);font-weight:var(--fw-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp .mx-team-push small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.maapp .mx-team-push .mx-btn{height:32px;padding:0 10px;border-radius:999px;font-size:var(--fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
-.maapp .mx-team-push .mx-ib0{width:28px;height:28px;flex:none}
+.maapp .mx-team-push .mx-btn{height:var(--sp-6);padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));border-radius:calc(var(--sp-7)*21);font-size:var(--fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
+.maapp .mx-team-push .mx-ib0{width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1));flex:none}
 
 /* héros : la palette (.mx-hero) + un en-tête cliquable et un pied « offene Punkte » */
-.maapp .mx-team-held{margin:0 16px 10px}
+.maapp .mx-team-held{margin:0 var(--sp-4) calc(var(--sp-2) + calc(var(--sp-1)/2))}
 .maapp .mx-team-held-kopf{display:block;width:100%;text-align:left;color:inherit;background:none;padding:0}
 .maapp .mx-team-held-kopf>span{display:block}
-.maapp .mx-team-held-fuss{display:flex;align-items:center;gap:10px;width:calc(100% + 36px);margin:14px -18px -16px;padding:12px 18px;color:var(--mx-auf-nacht);
-  background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:1px solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
+.maapp .mx-team-held-fuss{display:flex;align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2));width:calc(100% + calc(var(--sp-6) + var(--sp-1)));margin:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(-1*calc(var(--sp-4) + calc(var(--sp-1)/2))) calc(-1*var(--sp-4));padding:var(--sp-3) calc(var(--sp-4) + calc(var(--sp-1)/2));color:var(--mx-auf-nacht);
+  background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:calc(var(--sp-1)/4) solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
 .maapp .mx-team-held-fuss>span:first-of-type{flex:none}
 .maapp .mx-team-held-fuss>span:last-child{margin-left:auto}
-.maapp .mx-team-ueber{font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-stark);padding:2px 8px;border-radius:9px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.maapp .mx-team-ueber{font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-stark);padding:calc(var(--sp-1)/2) var(--sp-2);border-radius:calc(var(--sp-2) + calc(var(--sp-1)/4));background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 
 /* lignes : heure et pastille d'un fil non lu, coche « lu par tous » */
 .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
 .maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
-.maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--tx-muted)}
+.maapp .mx-team .mx-team-haken{width:calc(var(--sp-4) - calc(var(--sp-1)/4));height:calc(var(--sp-4) - calc(var(--sp-1)/4));margin-right:calc(var(--sp-1)*.75);vertical-align:calc(-1*calc(var(--sp-1)/2));color:var(--tx-muted)}
 /* coche bleue « lu par tous » (team_alle_lesen.leser, B1-r4) ; simple = gris */
 .maapp .mx-team .mx-team-haken.mx-team-allegelesen{color:var(--st-info)}
 /* « Archiviert » comme team.png : libellé en graisse normale, le compte juste après (pas au bord droit) */
@@ -45,44 +47,60 @@
 .maapp .mx-team .mx-trow.arch>small{color:var(--st-ok);font-weight:var(--fw-text)}
 /* B1-r4 : « Anträge & Belege » est dans l'en-tête de la coque (MaKopfSlot). Repli ma.kopf=alt seulement : le bouton d'avant,
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
-@media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
+@media (max-width:63.9375em){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}
 
-/* B1-r4 (C.rel-css ja61) : J est MASQUÉ sur Team → plus de pile barre + J : 12 px au-dessus de la barre au téléphone,
+/* B1-r5 : --mx-tabbar-h (83, maquette-tabbar.css) est PÉRIMÉ depuis la coque c73f71bfb1 (padding-bas de .mx-tabbar 26 → 2 px : la barre mesure 61 px) —
+   le FAB retranche l'écart (22 = --sp-4 + 1,5 × --sp-1) pour rester à 12 px de la barre ; à signaler à A (le jeton et le bouton J).
+   B1-r4 (C.rel-css ja61) : J est MASQUÉ sur Team → plus de pile barre + J : 12 px au-dessus de la barre au téléphone,
    16 px du bas au bureau (le banc tap-team rougit « fab-luecke » sinon, et toujours si le FAB recoupe la barre ou J).
    Historique : /* bouton flottant « Neue Nachricht » — B1-r3 (C.rel-css M1) : AU-DESSUS de la barre (--mx-tabbar-h) ET du bouton Josan
    (.jd-knopf, 48 px, posé à --mx-tabbar-h + 12 px par maquette-tabbar.css) : même pile que .chat-fab de la coque.
    83 px = --mx-tabbar-h de la coque (maquette-tabbar.css), écrit en clair : le banc des jetons n'admet que des jetons de couleur MA ;
    le banc du vrai tap (werkzeug/tap-team.cjs) rougit si la barre change de hauteur. */
-.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(83px + env(safe-area-inset-bottom,0px) + 12px);z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
-  background:var(--akzent);color:var(--auf-akzent);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--akzent) 80%,transparent)}
-.maapp .mx-team-fab svg{width:24px;height:24px}
+.maapp .mx-team-fab{position:fixed;right:var(--sp-4);bottom:calc(var(--mx-tabbar-h) - var(--sp-4) - var(--sp-1)*1.5 + env(safe-area-inset-bottom,calc(var(--sp-1)*0)) + var(--sp-3));z-index:9;width:calc(var(--sp-6) + var(--sp-5));height:calc(var(--sp-6) + var(--sp-5));border-radius:calc(var(--sp-4) + calc(var(--sp-1)/2));display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--auf-akzent);box-shadow:0 calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-4) + var(--sp-1)*1.5) calc(-1*calc(var(--sp-2) + calc(var(--sp-1)/2))) color-mix(in srgb,var(--akzent) 80%,transparent)}
+.maapp .mx-team-fab svg{width:var(--sp-5);height:var(--sp-5)}
 
 /* bureau : la palette (.mx-tdk) dans la page qui défile — le volet reste en vue */
 .maapp .mx-team-dk{height:auto;align-items:start}
-.maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:12px}
-.maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px))}
-.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:16px;margin:0 16px 0 auto;display:grid}
+.maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:var(--sp-3)}
+.maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(calc(var(--sp-7)*15 + var(--sp-5) + var(--sp-4)),calc(100vh - calc(var(--sp-7)*3 + var(--sp-4))))}
+.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:var(--sp-4);margin:0 var(--sp-4) 0 auto;display:grid}
 
 /* Gesendet : le second sélecteur (Offen | Gesendet) = .mx-tseg de la palette, tel quel ; Abgelehnt grisé, sans bouton */
-.maapp .mx-team .mx-team-abt{align-items:center;gap:10px}
+.maapp .mx-team .mx-team-abt{align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2))}
 .maapp .mx-team .mx-sub.mx-team-aus{cursor:default;color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-cav{filter:grayscale(1);opacity:.55}
 .maapp .mx-team .mx-sub.mx-team-aus b{color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on{color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on i{background:var(--mx-blass)}
-.maapp .mx-team .mx-sub .mx-team-grund{white-space:normal;color:var(--tx-body);margin-top:2px}
+.maapp .mx-team .mx-sub .mx-team-grund{white-space:normal;color:var(--tx-body);margin-top:calc(var(--sp-1)/2)}
 
 /* fil Disposition : le sujet (Thema) dans la barre d'écriture de la palette */
 .maapp .mx-team-dispo{min-height:60vh}
-.maapp .mx-team-dispo .mx-team-thema{height:42px;border:0;border-radius:21px;padding:0 10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte);font-size:var(--fs-md);max-width:110px}
+.maapp .mx-team-dispo .mx-team-thema{height:calc(var(--sp-6) + calc(var(--sp-2) + calc(var(--sp-1)/2)));border:0;border-radius:calc(var(--sp-4) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 calc(var(--sp-2) + calc(var(--sp-1)/2));background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie);color:var(--tinte);font-size:var(--fs-md);max-width:calc(var(--sp-7)*2 + calc(var(--sp-3) + calc(var(--sp-1)/2)))}
 
 /* B1-r3 · Für dich (Offen | Gesendet) : Zurück dans l'en-tête, réponses sous la carte, Checkliste dépliée */
-.maapp .mx-team .mx-team-kopf{display:flex;align-items:center;gap:6px}
-.maapp .mx-team .mx-team-zurueck{width:36px;height:36px;flex:none;margin-right:auto}   /* la palette cache le titre au téléphone (flex-end) : Zurück reste à gauche */
-.maapp .mx-team .mx-team-zurueck svg{width:22px;height:22px}
+.maapp .mx-team .mx-team-kopf{display:flex;align-items:center;gap:calc(var(--sp-1)*1.5)}
+.maapp .mx-team .mx-team-zurueck{width:calc(var(--sp-6) + var(--sp-1));height:calc(var(--sp-6) + var(--sp-1));flex:none;margin-right:auto}   /* la palette cache le titre au téléphone (flex-end) : Zurück reste à gauche */
+.maapp .mx-team .mx-team-zurueck svg{width:calc(var(--sp-4) + var(--sp-1)*1.5);height:calc(var(--sp-4) + var(--sp-1)*1.5)}
 .maapp .mx-team .mx-task.mx-team-frage{align-items:flex-start}
-.maapp .mx-team .mx-team-antwort{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.maapp .mx-team .mx-team-antwort .mx-btn{flex:1 1 120px}
-.maapp .mx-team .mx-team-liste{display:flex;flex-direction:column;gap:8px;padding:4px 16px 12px 66px}
+.maapp .mx-team .mx-team-antwort{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.maapp .mx-team .mx-team-antwort .mx-btn{flex:1 1 calc(var(--sp-7)*2.5)}
+.maapp .mx-team .mx-team-liste{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-1) var(--sp-4) var(--sp-3) calc(var(--sp-7) + calc(var(--sp-4) + calc(var(--sp-1)/2)))}
 .maapp .mx-team .mx-team-liste>.mx-btn{align-self:flex-start}
 .maapp .mx-team .mx-team-dringend-t{color:var(--st-gefahr)}
+
+/* B1-r5 · cibles tactiles 44 px (--tap) SANS changer le visuel : le bouton garde sa taille, un ::after transparent étend la zone de touche
+   (Zurück 36 → 44, bouton du bandeau push 32 → 44, .mx-ib0 28 → 44). Le banc tap-team le prouve : vrai tap sur les 4 coins étendus. */
+.maapp .mx-team .mx-team-zurueck,.maapp .mx-team-push .mx-btn,.maapp .mx-team-push .mx-ib0{position:relative}
+.maapp .mx-team .mx-team-zurueck::after,.maapp .mx-team-push .mx-btn::after,.maapp .mx-team-push .mx-ib0::after{content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+/* Zurück touche l'en-tête collant de la coque par le haut : sa zone s'étend vers le bas et les côtés seulement */
+.maapp .mx-team .mx-team-zurueck::after{top:0;transform:translateX(-50%)}
+
+/* B1-r5 : les teintes d'avatar et le champ fichier caché, en classes (plus de style en ligne qui ne porte pas une donnée) */
+.maapp .mx-team .mx-cav.mx-team-c-ok{--c:var(--st-ok)}
+.maapp .mx-team .mx-cav.mx-team-c-info{--c:var(--st-info)}
+.maapp .mx-team .mx-cav.mx-team-c-gold{--c:var(--mx-gold-tief)}
+.maapp .mx-team input[type="file"][hidden]{display:none}

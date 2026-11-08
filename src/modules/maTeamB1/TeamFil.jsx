@@ -82,7 +82,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
     <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        <span className="mx-cav" style={{ "--c": art === "abteilung" ? "var(--st-info)" : "var(--mx-gold-tief)" }}><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /></span>
+        <span className={art === "abteilung" ? "mx-cav mx-team-c-info" : "mx-cav mx-team-c-gold"}><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /></span>
         <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : tt("Baustellen-Chat")}</small></span>
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>
@@ -111,7 +111,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
           {anhang && <div className="mx-file mx-team-anhang"><I d={KLAMMER} /><span>{anhang.name}</span>
             <button type="button" className="mx-ib0" aria-label={tt("Anhang entfernen")} onClick={() => { setAnhang(null); anhangRef.current = null; }}>{"×"}</button></div>}
           <div className="mx-comp">
-            <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+            <input ref={dateiRef} type="file" accept="image/*,application/pdf" hidden
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
             <button type="button" className="mx-ib0" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>
             <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}

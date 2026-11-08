@@ -26,7 +26,7 @@ export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, 
             </div>
             {g.eintraege.map((k) => {
               const innen = (<>
-                <span className="mx-cav" style={{ "--c": "var(--st-info)" }}><I d={P.antrag} /></span>
+                <span className="mx-cav mx-team-c-info"><I d={P.antrag} /></span>
                 <span className="mx-tx">
                   <b>{k.titel}</b>
                   <small>{k.an}</small>

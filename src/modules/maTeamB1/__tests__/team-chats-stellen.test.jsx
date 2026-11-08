@@ -33,8 +33,9 @@ describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
     const t = chatsZeilen({ ...EIN, sakra: null, brett: { liste: [], ungelesen: 0 } }).map((r) => r.art);
     expect(t).not.toContain("sakra"); expect(t).not.toContain("brett");
   });
-  it("rendu : icônes (bouclier, punaise) sur le jeton MA --lila", () => {
+  it("rendu : bouclier sur --mx-team-sakra (coque A1), punaise sur --lila", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={z} />);
-    expect((h.match(/--c:var\(--lila\)/g) || []).length).toBe(3);   // Sakra-Kanal, Brett, et Qualitätsstelle (Abteilung, même jeton)
+    expect((h.match(/--c:var\(--mx-team-sakra\)/g) || []).length).toBe(1);   // Sakra-Kanal
+    expect((h.match(/--c:var\(--lila\)/g) || []).length).toBe(2);   // Brett, et Qualitätsstelle (Abteilung, même jeton)
   });
 });

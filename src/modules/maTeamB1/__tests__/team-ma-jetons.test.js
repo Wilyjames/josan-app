@@ -18,13 +18,16 @@ describe("Team MA · palette seule, jetons MA", () => {
   it("aucune feuille ni conversion du prototype team.html", () => {
     for (const f of ["team-maquette.css", "team-tokens.css", "team-abteilungen.css", "brut"]) expect(existsSync(join(M, f)), f).toBe(false);
   });
-  it("aucun jeton --mx-team-* (défini ou cité), aucun préfixe mx-tm", () => {
-    const fautifs = QUELLEN().filter((f) => /--mx-team-|(?<![\w-])-{0,2}mx-tm(?![\w])/.test(ohneKommentar(lies(f))));
+  it("aucun jeton --mx-team-* DÉFINI ici (ceux de la coque seulement, A1 c73f71bfb1), aucun préfixe mx-tm", () => {
+    const fautifs = QUELLEN().filter((f) => /(^|[;{\s])--mx-team-[\w-]+\s*:|(?<![\w-])-{0,2}mx-tm(?![\w])/.test(ohneKommentar(lies(f))));
     expect(fautifs).toEqual([]);
   });
   it("chaque var() cité est un jeton MA ou une échelle de la maison", () => {
     const zitiert = new Set(QUELLEN().flatMap((f) => [...ohneKommentar(lies(f)).matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])));
-    const fremd = [...zitiert].filter((n) => !ma[n] && !/^--(fs|fw)-/.test(n) && n !== "--c");
+    // B1-r5 : + les échelles de la coque (--sp-N, --mx-fs-*, --tap, --mx-tabbar-h) et les --mx-team-* qu'elle pose (ma-app-tokens.js)
+    const coque = readFileSync(join(M, "../../styles/ma-app-tokens.js"), "utf8");
+    const imKoerper = (n) => /^--(sp-\d|mx-fs-[\w]+|tap|mx-tabbar-h)$/.test(n) || (/^--mx-team-/.test(n) && coque.includes(n + ":"));
+    const fremd = [...zitiert].filter((n) => !ma[n] && !/^--(fs|fw)-/.test(n) && n !== "--c" && !imKoerper(n));
     expect(fremd).toEqual([]);
     expect(zitiert.size).toBeGreaterThan(8);
   });

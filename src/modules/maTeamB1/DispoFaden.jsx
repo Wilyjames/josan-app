@@ -38,7 +38,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        <span className="mx-cav t lg" style={{ "--c": "var(--st-ok)" }}>{"DI"}</span>
+        <span className="mx-cav t lg mx-team-c-ok">{"DI"}</span>
         <span className="mx-tx"><b>{tt("Disposition")}</b><small>{tt(TOPICS[topic])}</small></span>
       </div>
       <div className="mx-msgs">

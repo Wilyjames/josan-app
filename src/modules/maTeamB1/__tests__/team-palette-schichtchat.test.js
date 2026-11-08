@@ -27,4 +27,14 @@ describe("Team MA · monde palette : Schicht-Chat BS-014 KW 46", () => {
     const vor = { messages: [] };
     expect(welt(vor).demoStates[CHAT_KONV_KEY("b_09-11-15-11-26_b0")]).toBe(vor);
   });
+  it("④ Unterweisung de Team ouverte pour MA-13 : « Arbeiten im Gleisbereich », im Team, due le 10.11.", () => {
+    const l = welt().demoStates[team.TEAM_UNTERWEISUNGEN_KEY].items.filter((x) => x.maId === "ma-13" && x.status === "offen");
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ titel: "Arbeiten im Gleisbereich", ort: "im Team", frist: "2026-11-10" });
+    expect(new Date(l[0].frist + "T12:00:00").getDay()).toBe(2);   // mardi
+  });
+  it("⑤ magasin déjà posé : gardé", () => {
+    const w = paletteWelt({ stammdaten: {} }, { "../x/seedPalette.v.js": { reihenfolge: 91, default: (x) => { x.demoStates[team.TEAM_UNTERWEISUNGEN_KEY] = { items: [] }; } }, "../maTeamB1/seedPalette.maTeamB1.js": team });
+    expect(w.demoStates[team.TEAM_UNTERWEISUNGEN_KEY].items).toEqual([]);
+  });
 });
