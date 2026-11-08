@@ -5,7 +5,7 @@
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
 import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "../../chat/components/ChatAnhang.jsx";
@@ -557,7 +557,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         {(art === "empfehlung" || art === "aufgabe") && <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt(art === "aufgabe" ? "Titel der Aufgabe" : "Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />}
         {art === "empfehlung" && bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
         {art === "aufgabe" && <div className="dt-felder"><label>{tt("Fällig am")}<DatumFeld className="inp" value={faelligTag} onChange={(e) => setFaelligTag(e.target.value)} /></label>
-          <label>{tt("Uhrzeit")}<input type="time" className="inp" value={faelligZeit} disabled={!faelligTag} onChange={(e) => setFaelligZeit(e.target.value)} /></label></div>}
+          <label>{tt("Uhrzeit")}<ZeitFeld className="inp" value={faelligZeit} disabled={!faelligTag} onChange={(e) => setFaelligZeit(e.target.value)} /></label></div>}
         {art === "frage" && <div className="dt-antworten-edit" data-anker="dispoteam.frage.antworten">
           {antworten.map((a, i) => <input key={i} className="inp" maxLength={40} value={a} aria-label={tt("Antwort") + " " + (i + 1)}
             onChange={(e) => setAntworten(antworten.map((x, j) => (j === i ? e.target.value : x)))} />)}
@@ -565,7 +565,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))}>−</button>}
         </div>}
         {art === "erinnerung" && <div className="dt-felder"><label>{tt("Am")}<DatumFeld className="inp" value={erinTag} onChange={(e) => setErinTag(e.target.value)} /></label>
-          <label>{tt("Um")}<input type="time" className="inp" value={erinZeit} onChange={(e) => setErinZeit(e.target.value)} /></label>
+          <label>{tt("Um")}<ZeitFeld className="inp" value={erinZeit} onChange={(e) => setErinZeit(e.target.value)} /></label>
           <div className="dt-fuer" role="radiogroup" aria-label={tt("Für wen")}>
             <button type="button" role="radio" aria-checked={!fuerMich} className={"dt-art" + (!fuerMich ? " an" : "")} onClick={() => setFuerMich(false)}>{tt("Für")} {name}</button>
             <button type="button" role="radio" aria-checked={fuerMich} className={"dt-art" + (fuerMich ? " an" : "")} onClick={() => setFuerMich(true)}>{tt("Für mich")}</button>

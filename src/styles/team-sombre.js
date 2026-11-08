@@ -8,7 +8,7 @@ import { TEAM_CSS } from "./team.js";
 
 const SOMBRE_TEXTE = /(^|;)\s*color:\s*var\(--(tm-nacht|grund)\)\s*(;|$)/;
 
-/** Les règles de `css` (à plat, @media gardés) : [{ media, sel, decl }]. */
+/** Les règles de « css » (à plat, @media gardés) : [{ media, sel, decl }]. */
 export function regeln(css) {
   const aus = [];
   const ohneKommentar = String(css || "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -30,7 +30,7 @@ export function regeln(css) {
   return aus;
 }
 
-/** Le CSS sombre dérivé de `css`. */
+/** Le CSS sombre dérivé de « css ». */
 export function teamSombre(css = TEAM_CSS) {
   const teile = [];
   for (const r of regeln(css)) {

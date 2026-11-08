@@ -210,7 +210,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .ter-abgesagt{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--st-gefahr);background:var(--st-gefahr-fl)}
 .ter-karte.ist-abgesagt .ter-titel{text-decoration:line-through}
 .ter-form-zeit{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
-.ter-form-zeit .cst-label{flex:1 1 130px}
+.ter-form-zeit .cst-label{flex:1 1 130px;min-width:min(100%,130px)}   /* plancher (flex-zeilen) : Tag et Uhrzeit gardent leur date lisible, puis passent à la ligne */
 /* 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : la barre d'onglets du MA est fixe en bas et
    recouvrait, à l'ouverture du fil, la rangée 🎤 📎 ➤ (1280×800) ou la zone de texte (1024×768).
    La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h

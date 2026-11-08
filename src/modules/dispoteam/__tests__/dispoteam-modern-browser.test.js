@@ -49,11 +49,16 @@ describe("Teil 4 · im Browser", () => {
     await page.click(".dt-ta");
     const p90s = [], alle = [];
     let faden = 0;
-    for (let i = 0; i < PASSES; i++) {
+    const minute = () => page.evaluate(() => Math.floor(Date.now() / 60000));
+    for (let i = 0, versuch = 0; i < PASSES; i++) {
       await page.fill(".dt-ta", "");
+      const m0 = await minute();
       await page.evaluate(() => { window.__bank.faden = 0; window.__bank.commits = []; });
       await page.keyboard.type("Hallo Ben, kurze Frage", { delay: 20 });
       const b = await page.evaluate(() => ({ faden: window.__bank.faden, commits: window.__bank.commits }));
+      // Le fil se repeint À LA MINUTE (⑥ : un statut expiré disparaît) : une passe qui chevauche le changement de minute ne dit rien
+      // de la frappe — elle est refaite (3 fois au plus), jamais ignorée en silence.
+      if ((await minute()) !== m0 && versuch < 3) { versuch++; i--; continue; }
       expect(b.commits.length).toBeGreaterThanOrEqual(20);
       faden += b.faden;
       const s = [...b.commits].sort((x, y) => x - y);
