@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T03:49:43.412Z",
+ "erzeugtAm": "2026-11-08T04:07:43.184Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3233,
+  "ancresDansLeCode": 3251,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -6066,6 +6066,11 @@
     "zeile": 3207
    },
    {
+    "anker": "profil.gruppen-nachweise",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 215
+   },
+   {
     "anker": "pw-eigene-akte",
     "datei": "src/legacy/App.jsx",
     "zeile": 3564
@@ -6579,6 +6584,116 @@
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
     "zeile": 157
+   },
+   {
+    "anker": "team.gruppe",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.gruppe.bearbeiten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "team.gruppe.bestaetigen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "team.gruppe.bestaetigt",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.gruppe.faden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "team.gruppe.fenster",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "team.gruppe.kandidaten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "team.gruppe.mitbest",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "team.gruppe.mitglieder",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "team.gruppe.nachricht",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 111
+   },
+   {
+    "anker": "team.gruppe.name",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "team.gruppe.offen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.gruppe.senden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.gruppe.speichern",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 200
+   },
+   {
+    "anker": "team.gruppe.text",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "team.gruppe.typ.",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 182
+   },
+   {
+    "anker": "team.gruppe.verwalten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "team.gruppen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "team.gruppen.neu",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "team.ma.kanaele",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "team.ma.sakra-kanal",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.ma.sakra-kanal.fenster",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 90
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -21397,77 +21512,87 @@
    {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 236
+    "zeile": 240
    },
    {
     "anker": "ma-chat.anhaengen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 775
+    "zeile": 808
    },
    {
     "anker": "ma-chat.anhaengen.dokument",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 779
+    "zeile": 812
    },
    {
     "anker": "ma-chat.anhaengen.galerie",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 780
+    "zeile": 813
    },
    {
     "anker": "ma-chat.anhaengen.kamera",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 777
+    "zeile": 810
+   },
+   {
+    "anker": "ma-chat.anhaengen.termin",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 815
    },
    {
     "anker": "ma-chat.anhaengen.umfrage",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 781
+    "zeile": 814
    },
    {
     "anker": "ma-chat.antraege",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 617
+    "zeile": 646
    },
    {
     "anker": "ma-chat.fil.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 261
+    "zeile": 265
    },
    {
     "anker": "ma-chat.lesung-zuruecknehmen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 625
+    "zeile": 654
    },
    {
     "anker": "ma-chat.nachricht-bearbeiten.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 700
+    "zeile": 732
    },
    {
     "anker": "ma-chat.nachricht-speichern.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 720
+    "zeile": 752
    },
    {
     "anker": "ma-chat.nachricht-text.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 716
+    "zeile": 748
    },
    {
     "anker": "ma-chat.nachricht-zurueckziehen.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 702
+    "zeile": 734
    },
    {
     "anker": "ma-chat.nachricht.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 678
+    "zeile": 707
    },
    {
     "anker": "ma-chat.sprache",
     "datei": "src/modules/chat/components/ChatSprache.jsx",
     "zeile": 65
+   },
+   {
+    "anker": "ma-chat.sprache.abgelaufen",
+    "datei": "src/modules/chat/components/ChatSprache.jsx",
+    "zeile": 126
    },
    {
     "anker": "ma-chat.sprache.aufnahme",
@@ -21477,7 +21602,7 @@
    {
     "anker": "ma-chat.sprache.blase",
     "datei": "src/modules/chat/components/ChatSprache.jsx",
-    "zeile": 146
+    "zeile": 148
    },
    {
     "anker": "ma-chat.status",
@@ -21508,6 +21633,36 @@
     "anker": "ma-chat.status.text",
     "datei": "src/modules/chat/components/ChatStatus.jsx",
     "zeile": 87
+   },
+   {
+    "anker": "ma-chat.termin",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "ma-chat.termin.absagen",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "ma-chat.termin.neu",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "ma-chat.termin.senden",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "ma-chat.termin.titel",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "ma-chat.termin.zusagen",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 33
    },
    {
     "anker": "ma-chat.umfrage",
@@ -21542,7 +21697,7 @@
    {
     "anker": "ma-chat.vollbild",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 619
+    "zeile": 648
    },
    {
     "anker": "ma-einreichen",
@@ -21602,22 +21757,22 @@
    {
     "anker": "ma-team.neu",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 344
+    "zeile": 348
    },
    {
     "anker": "ma-team.neu.abt.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 361
+    "zeile": 365
    },
    {
     "anker": "ma-team.neu.blatt",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 347
+    "zeile": 351
    },
    {
     "anker": "ma-team.neu.bst.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 351
+    "zeile": 355
    },
    {
     "anker": "ma-team.suche",
@@ -21627,7 +21782,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 83
+    "zeile": 86
    },
    {
     "anker": "pdf-seiten",
@@ -21648,6 +21803,41 @@
     "anker": "team.gesendet",
     "datei": "src/modules/chat/components/MaGesendet.jsx",
     "zeile": 28
+   },
+   {
+    "anker": "team.ma.brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "team.ma.brett.fenster",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 171
+   },
+   {
+    "anker": "team.ma.brett.nur-lesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "team.ma.todo-karte",
+    "datei": "src/modules/chat/maKanaele/MaTodoKarten.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "team.ma.todo-karten",
+    "datei": "src/modules/chat/maKanaele/MaTodoKarten.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "team.ma.todo.checkliste",
+    "datei": "src/modules/chat/maKanaele/MaTodoKarten.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "team.ma.todo.knopf",
+    "datei": "src/modules/chat/maKanaele/MaTodoKarten.jsx",
+    "zeile": 98
    }
   ],
   "ma:heute": [
@@ -23079,7 +23269,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 83
+    "zeile": 86
    },
    {
     "anker": "pdf-seiten",
@@ -23475,6 +23665,21 @@
     "anker": "sakra-mappe-zur-unterschrift",
     "datei": "src/components/SakraMappe.jsx",
     "zeile": 164
+   },
+   {
+    "anker": "team.ma.brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "team.ma.brett.fenster",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 171
+   },
+   {
+    "anker": "team.ma.brett.nur-lesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 176
    },
    {
     "anker": "vorlage-unterschrift",
@@ -40438,7 +40643,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 68,
+    "ancresDeLaVue": 83,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40463,22 +40668,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 236
+      "zeile": 240
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 775
+      "zeile": 808
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 779
+      "zeile": 812
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 780
+      "zeile": 813
      }
     ]
    },
@@ -40526,7 +40731,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 68,
+    "ancresDeLaVue": 83,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40551,22 +40756,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 236
+      "zeile": 240
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 775
+      "zeile": 808
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 779
+      "zeile": 812
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 780
+      "zeile": 813
      }
     ]
    }
