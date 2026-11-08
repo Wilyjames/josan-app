@@ -1197,3 +1197,10 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 06:16Z
 - B.k5 : 250500 et 250600 sur coord/ma-heute-srv-k5 @ 59cc603f18. RENDU chez C.aud-droits ; pose prévue dans cet ordre. Ensuite, la taille de uk-bedarf avant d écrire.
 - B3 : Verlauf de Material à 7 lignes, à trancher par A (ajv1) ; QR réel gardé.
+
+## 06:21Z
+- B.kz : jeton L19795 reçu, puis r3638 (odl8).
+- B.k5 : 250700 = Inspektion (A), uk-bedarf en 250800.
+- B3 : Tankbeleg dans Für dich (vrnn) ; QR et Verlauf à 7 lignes TOLÉRÉS par A.
+- Règle de tolérance de Wilfrid (q0cq), relayée.
+- Jetons Team de B1-r4 transmis à A1.
