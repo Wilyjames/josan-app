@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -621,6 +621,45 @@ try {
         if (f.length < 6) rot.push({ g: gg, was: "akte-form", art: "fehlt", px: [f.length] });
         for (const [k, hh, pl] of f) { if (hh < 44 - 0.5) rot.push({ g: gg, was: "akte-form " + k, art: "cible", px: [hh] }); if (k.startsWith("inp") && pl < 8) rot.push({ g: gg, was: "akte-form " + k, art: "colle-au-bord", px: [pl] }); }
       }
+    }
+    // KOMM-11 · inventaire 39 (320, 390) : le texte indicatif de la saisie tient ENTIER dans le champ, pour chaque type permis,
+    // dans Ganzes Team et dans un fil direct (MA-3) — une <textarea> ne met pas de « … ». Mutant de code : placeholder long imposé.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844)) {
+      for (const z of ["team.zeile.team", "team.zeile.dm:m3@komm.demo"]) {
+        await klick(pa, "team.rail.chats"); await klick(pa, z); await pa.waitForTimeout(500);
+        const ph = await pa.evaluate(async () => { const s = (t) => new Promise((r) => setTimeout(r, t)); const t = document.querySelector("#komm-maquette #text"); if (!t) return null;
+          const c = document.createElement("canvas").getContext("2d"), aus = [];
+          for (const b of [null, ...document.querySelectorAll("#komm-maquette #typeRow button[aria-pressed]")]) {
+            if (b) { if (b.disabled) continue; b.click(); await s(250); }
+            const cs = getComputedStyle(t); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const frei = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            if (c.measureText(t.placeholder).width > frei + 0.5) aus.push(t.placeholder); }
+          const n = document.querySelector('#komm-maquette #typeRow button[aria-pressed]'); if (n) n.click(); return aus; });
+        if (ph === null) rot.push({ g: `${w}x${h}`, was: "platzhalter " + z, art: "fehlt" });
+        else for (const p of ph) rot.push({ g: `${w}x${h}`, was: "platzhalter " + z, art: "rogne", sur: p });
+      }
+    }
+    // KOMM-11 · inventaire 40 (320, 390, 768) : « Auf diesem Gerät aktivieren › » aligné à gauche, sur UNE ligne, rien de rogné. Mutant push40.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844) || (w === 768 && h === 1024)) {
+      if (MUTANT === "push40") await pa.addStyleTag({ content: "#komm-maquette.teamapp .banner .t button{text-align:center!important;white-space:normal!important;font-size:inherit!important}" });
+      await klick(pa, "team.rail.chats");
+      const zu = await pa.$eval('#komm-maquette [data-anker="team.kopf.umschalten.liste"]', (e) => e.getAttribute("aria-expanded") !== "true").catch(() => false);
+      if (zu) await klick(pa, "team.kopf.umschalten.liste");
+      const p = await pa.evaluate(() => { const b = document.querySelector('#komm-maquette [data-anker="team.push.ja"]'); if (!b || !b.getClientRects().length) return null;
+        const rg = document.createRange(); rg.selectNodeContents(b); const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
+        return { ta: getComputedStyle(b).textAlign, zeilen: tops.size, rogne: b.scrollWidth > b.clientWidth + 0.5 }; });
+      if (zu) await klick(pa, "team.kopf.umschalten.liste");
+      if (p) { if (!/^(start|left)$/.test(p.ta)) rot.push({ g: `${w}x${h}`, was: "push40", art: "centre", sur: p.ta });
+        if (p.zeilen > 1) rot.push({ g: `${w}x${h}`, was: "push40", art: "deux-lignes", px: [p.zeilen] });
+        if (p.rogne) rot.push({ g: `${w}x${h}`, was: "push40", art: "rogne" }); }
+    }
+    // KOMM-11 · inventaire 36 (390, 1440) : la rangée des types qui déborde porte un fondu (jamais coupée net, « Dr… »). Mutant fondu36.
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) {
+      if (MUTANT === "fondu36") await pa.addStyleTag({ content: "#komm-maquette.teamapp #typeRow{-webkit-mask-image:none!important;mask-image:none!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(400);
+      const ty = await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #typeRow"); if (!e || !e.getClientRects().length) return null;
+        return { mehr: e.scrollWidth - e.clientWidth, maske: getComputedStyle(e).maskImage || "none" }; });
+      if (ty && ty.mehr > 1 && ty.maske === "none") rot.push({ g: `${w}x${h}`, was: "types", art: "coupee-sans-fondu", px: [ty.mehr] });
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");
