@@ -328,7 +328,7 @@ export function demoData(){
   abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Milan Alder":bi<=4?gemeldet:"");
   // w2 : rien — la semaine n'est pas encore facturée.
 
-  { const kw=kommWelt(); if(kw){ demoStates.dispoprofiles=kw.dispoprofiles; demoStates.dispomsgs=kw.dispomsgs; demoStates.showroom=kw.showroom; demoStates.dispopraesenz=[]; } }
+  { const kw=kommWelt(); if(kw){ demoStates.dispoprofiles=kw.dispoprofiles; demoStates.dispomsgs=kw.dispomsgs; demoStates.showroom=kw.showroom; demoStates.dispopraesenz=[]; demoStates.antraege=kw.antraege; } }
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     // 02.10.2026 : les adresses de chantier de la démonstration, INVENTÉES
     // (Musterstraße, Beispielweg) : la vérification de l'Unterkunft et le relevé

@@ -15,8 +15,11 @@
 //   · dispoteam/gruppe.js   → demo:dispogruppe (« Ganzes Team ») ;
 //   · chat/gruppen.js       → les groupes team_gruppen (Dispo, Einsatzleitung…) ;
 //   · chat/teamRechte.js    → « Alle Mitarbeiter » (team_alle_lesen).
-//  Seuls des champs que le serveur connaît sont posés (pas de Termin, d'épinglé
-//  ni de PDF dans le groupe : AU-07, CH-13, liste blanche de dispo_gruppe_senden).
+//  Seuls des champs que le serveur connaît sont posés. 08.11 KOMM-DESIGN-3 : l'épinglé
+//  et les Termine ont leurs RPC (staging, 20261108240000 / 240400 → kommServer.js) ;
+//  le PDF dans un groupe n'en a pas encore (240500) : il n'est pas posé.
+//  Et les rubriques : la cloche (notifications/repository.js), le Posteingang
+//  (chat/repository.js), les Anträge (demoData), les Anforderungen (anforderungen/index.js).
 // ============================================================
 
 /** Le monde est-il demandé ? (DEV + `welt=komm` dans l'adresse) */
@@ -72,7 +75,7 @@ function bauen(jetzt) {
     gn(2, "m9", um(3, "11:02", jetzt), { text: "Transporter 3 steht ab Mittwoch in der Werkstatt. Fahrten bitte mit mir abstimmen." }),
     gn(3, "me", um(3, "11:10", jetzt), { text: "Danke! Ich plane Transporter 4 als Ersatz ein." }),
     gn(5, "m11", um(2, "08:02", jetzt), { text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen." }),
-    gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf 14 Uhr." }),
+    gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf 14 Uhr.", art: "verweis", verweis: { typ: "baustelle", id: "bs-040", label: "BS-040 Schulhaus" } }),
   ];
   const alleIds = PERSONEN.map((p) => k(p[0]));
   const vermerke = [];
@@ -90,12 +93,11 @@ function bauen(jetzt) {
     leute: [{ id: "demo-ich", name: "Du", seite: "dispo" }, ...PERSONEN.slice(1).map(([id, name]) => ({ id, name, seite: "dispo" })),
       ...["m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20"].map((id) => ({ id, name: "MA-" + id.slice(1), seite: "baustelle" }))],
     gruppen: [G("komm-dispo", "Dispo", "allgemein", ["m1", "m2", "m3", "m6", "m10"]), G("komm-einsatz", "Einsatzleitung", "allgemein", ["m3", "m4", "m8"]),
-      G("komm-unt", "Unterweisung Gleisbereich", "unterweisung", ["m4", "m13", "m14", "m15", "m17"]), G("komm-lager", "Lager & Material", "allgemein", ["m5", "m9"], true)],
+      G("komm-unt", "Unterweisung Gleisbereich", "unterweisung", ["m4", "m13", "m14", "m15", "m17"])],
     nachrichten: [
       { id: "komm-gd1", gruppe: "komm-dispo", von: "m1", text: "Aufgabe: TÜV-Termine für die drei Transporter im November festlegen.", bestaetigung: true, am: um(0, "08:12", jetzt), zurueckgezogen: false },
       { id: "komm-ge1", gruppe: "komm-einsatz", von: "m4", text: "Zwei Leute fehlen am Donnerstag. Ich melde mich, sobald ich Ersatz habe.", bestaetigung: false, am: um(0, "07:48", jetzt), zurueckgezogen: false },
       { id: "komm-gu1", gruppe: "komm-unt", von: "demo-ich", text: "Unterweisung: Arbeiten im Gleisbereich. Bitte lesen und bestätigen.", bestaetigung: true, am: um(1, "16:05", jetzt), zurueckgezogen: false },
-      { id: "komm-gl1", gruppe: "komm-lager", von: "m5", text: "Warnwesten sind nachbestellt, Lieferung Freitag.", bestaetigung: false, am: new Date(2026, 10, 4, 10, 20).toISOString(), zurueckgezogen: false },
     ],
     bestaetigungen: [],
   };
@@ -108,7 +110,74 @@ function bauen(jetzt) {
     { id: "komm-a4", ts: um(0, "06:24", jetzt), wer: "MA-13", seite: "baustelle", mein: false, gelesen: false, text: "Verstanden, gebe ich an meine Kolonne weiter." },
   ] };
 
-  return { ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle };
+  // L'épinglé (dispo_chat_angeheftet_lesen) et les Termine du fil Ganzes Team (dispo_chat_termine_lesen).
+  const angeheftet = [{ quelle: "gruppe", id: "komm-g1", am: um(3, "07:31", jetzt), von: "MA-1" }];
+  const termine = { "dispo:gruppe": [{ id: "komm-t1", titel: "Sicherheitsunterweisung", beginn: "2026-11-14T07:00:00+01:00", ort: "Halle 1", von_name: "MA-11",
+    eigene: false, abgesagt: false, zusagen: 3, meine: false, namen: ["MA-2", "MA-4", "MA-9"], am: um(2, "08:00", jetzt) }] };
+
+  // Mitteilungen (la cloche Dispo) : les images dk-/ph-mitteilungen.
+  const N = (n, von, wo, text, ts, extra = {}) => ({ id: "komm-n" + n, an: "dispo", typ: "dispo_nachricht", prioritaet: "info", titel: von + " · " + wo, text,
+    created_at: ts, gelesen_am: extra.gelesen ? ts : null, ziel: { view: "showroom" }, daten: { von, art: extra.art || "nachricht", erwaehnt: !!extra.erwaehnt } });
+  const mitteilungen = [
+    N(1, "MA-17", "Posteingang", "Wo finde ich die neue Lohnabrechnung?", um(0, "06:20", jetzt)),
+    N(2, "MA-5", "Lager & Material", "Warnwesten sind nachbestellt, Lieferung Freitag.", new Date(2026, 10, 4, 10, 20).toISOString(), { gelesen: true }),
+    N(3, "MA-1", "Dispo", "Empfehlung: Für Funkgeräte ab Dezember die neuen Akkus bestellen.", um(0, "09:31", jetzt), { art: "empfehlung", erwaehnt: true }),
+    N(4, "MA-3", "Dispo", "Verweis: BS-021 Hafenblock · Zufahrt über Tor 2", um(0, "09:26", jetzt), { art: "verweis" }),
+    N(5, "MA-2", "Dispo", "🎤 0:14", um(0, "09:20", jetzt)),
+    N(6, "MA-1", "Dispo", "Aufgabe: Einsatzplan KW 46 prüfen und freigeben", um(0, "09:05", jetzt), { art: "aufgabe" }),
+    N(7, "MA-2", "Dispo", "Frage: Wer fährt Dienstag früh die ATWS-Anlage zum Lager?", um(0, "08:40", jetzt), { art: "frage" }),
+    N(8, "MA-2", "Dispo", "📊 Umfrage: Wann passt die Baubesprechung?", um(0, "08:30", jetzt)),
+    N(9, "MA-3", "Dispo", "Sperrpause für BS-014 ist ab Donnerstag bestätigt, wir können umplanen.", um(0, "08:12", jetzt)),
+    N(10, "MA-11", "Verwaltung", "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", um(0, "08:02", jetzt)),
+    N(11, "MA-7", "Einsatzleitung", "Begehung BS-040 verschiebt sich auf 14 Uhr.", um(0, "07:40", jetzt)),
+  ];
+
+  // Postfach : le Posteingang des Abteilungen (abteilungPosteingang), un homme, ses fils.
+  const P = (n, id, label, von, text, ts, u = 0) => ({ konvId: "komm-abt-" + n, abteilungId: id, abteilung: { id, label, ikone: "" }, wer: "MA-13", maId: "m13",
+    anzahl: 2, ungelesen: u, letzteTs: ts, letzterText: text, letzterVon: von, vomBuero: von !== "MA-13", archiviert: false });
+  const postfach = [
+    P(1, "posteingang", "Posteingang der Mitarbeiter", "Du", "Verfügbarkeit für KW 47 melden", um(0, "07:10", jetzt), 1),
+    P(2, "ln", "LN-Management", "MA-21", "Leistungsnachweis abgelehnt: BS-014 Nordring · Fr., 06.11.", um(1, "16:30", jetzt)),
+    P(3, "kraftstoff", "Kraftstoff", "MA-22", "Tankbeleg fehlt noch: KA-121 · Werkstatt", um(0, "08:01", jetzt), 1),
+    P(4, "qm", "Qualitätsstelle", "MA-25", "Deine Erklärung ist gefragt: Abweichung auf BS-014", um(0, "07:12", jetzt), 1),
+    P(5, "einsatzleitung", "Einsatzleitung", "MA-4", "Stellungnahme erbeten: Fr., 06.11. · BS-014 Nordring", um(0, "07:05", jetzt)),
+    P(6, "material", "Materialwirtschaft", "MA-5", "Material-Rückgabe: 4 Absperrgitter von BS-007 bitte bis Freitag", um(0, "07:20", jetzt)),
+    P(7, "verwaltung", "Verwaltung", "MA-11", "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht.", um(3, "15:40", jetzt)),
+    P(8, "fuhrpark", "Fuhrpark", "", "", null),
+  ];
+
+  // Anträge (state:antraege) : dk-/ph-antraege.
+  const A = (id, name, typ, status, ts, extra = {}) => ({ id: "komm-" + id, name, typ, status, erstellt: ts, art: typ === "urlaub" ? "Urlaub" : undefined, ...extra });
+  const antraege = [
+    A("a1", "MA-17", "urlaub", "eingereicht", um(0, "06:58", jetzt), { von: "2026-12-23", bis: "2027-01-02", detail: "Urlaub" }),
+    A("a8", "MA-19", "krank", "eingereicht", um(0, "06:12", jetzt), { detail: "Krank seit Mo., 09.11. · voraussichtlich bis Mi., 11.11." }),
+    A("a2", "MA-15", "krank", "eingereicht", um(1, "18:40", jetzt), { detail: "Krank seit Fr., 06.11. · voraussichtlich bis Di., 10.11." }),
+    A("a3", "MA-14", "tausch", "pruefung", um(1, "15:12", jetzt), { detail: "Mo., 09.11. · BS-014 Nordring · 07:00–16:00" }),
+    A("a4", "MA-19", "vorschuss", "beantragt", um(1, "11:05", jetzt), { detail: "Grund: Reparatur am Auto" }),
+    A("a5", "MA-16", "gespraech", "eingereicht", um(2, "17:20", jetzt), { detail: "Thema: Einsatzplanung" }),
+    A("a9", "MA-16", "tausch", "kollege", um(0, "07:02", jetzt), { detail: "Mi., 11.11. · BS-021 Hafenblock · 07:00–15:30" }),
+    A("a6", "MA-20", "urlaub", "genehmigt", um(3, "09:10", jetzt), { von: "2026-11-16", bis: "2026-11-20", detail: "Urlaub" }),
+    A("a7", "MA-18", "sonst", "abgelehnt", um(3, "08:00", jetzt), { detail: "Firmenhandy tauschen" }),
+    A("a10", "MA-13", "urlaub", "genehmigt", um(3, "10:12", jetzt), { von: "2026-11-19", bis: "2026-11-20", detail: "Urlaub" }),
+  ];
+
+  // Anforderungen (team_anforderungen_lesen) : 4 en retard (pastille rouge du rail).
+  const F = (n, typ, text, gesamt, erledigt, ueberfaellig, gruppe, label) => ({ id: "komm-r" + n, typ, details: { text }, gesamt, erledigt, ueberfaellig,
+    faelligkeit: { gruppe, label }, angelegt_am: um(1, "09:00", jetzt), zurueckgezogen_am: null });
+  const anforderungen = { anforderungen: [
+    F(1, "aushang_lesebestaetigung", "Neue Sicherheitsunterweisung Arbeiten im Gleisbereich", 8, 5, 3, "dringend", "Überfällig"),
+    F(2, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 1, "dringend", "Überfällig"),
+    F(3, "tankbeleg_anfordern", "Tankbeleg KA-121 nachreichen", 2, 0, 2, "dringend", "Überfällig"),
+    F(4, "ln_anfordern", "Leistungsnachweis BS-014 Nordring · Fr., 06.11.", 3, 1, 2, "dringend", "Überfällig"),
+    F(5, "schicht_bestaetigen", "Schicht Mo., 16.11. bestätigen", 6, 4, 0, "heute_morgen", "Morgen"),
+  ] };
+
+  // Schwarzes Brett (state:anschlaege) et Eingänge von Mitarbeitern (team_eingaenge_lesen).
+  const anschlaege = [{ id: "komm-b1", titel: "Neue Sicherheitsunterweisung Arbeiten im Gleisbereich", text: "Bitte bis Freitag lesen und bestätigen.", zielgruppe: "alle",
+    von: "MA-1", vonRolle: "chefin", ts: um(0, "07:30", jetzt), gueltigBis: "2026-12-31" }];
+  const eingaenge = [{ id: "komm-e1", art: "urlaub", abteilung: "verwaltung", ref: null, ts: um(0, "06:58", jetzt), bestaetigt_am: um(0, "06:59", jetzt), wer: "MA-17", mein: false }];
+
+  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen };
 }
 
 let stand = null;

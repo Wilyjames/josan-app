@@ -8,6 +8,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
 import KommTeam from "../komm/KommTeam.jsx";
 import { FIX } from "../komm/kommAnsicht.js";
 
@@ -29,7 +31,7 @@ describe("Archiv Showroom — lecture seule", () => {
     }
   });
   it("③ l'archive ouverte : les anciens messages, aucune zone de saisie, aucun bouton d'envoi", () => {
-    const html = renderToStaticMarkup(<KommTeam ich={ICH} dispoProfiles={{}} dispoMsgs={[]} praesenz={{}} showroom={POSTS} start={FIX.archiv} />);
+    const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><KommTeam ich={ICH} dispoProfiles={{}} dispoMsgs={[]} praesenz={{}} showroom={POSTS} start={FIX.archiv} /></QueryClientProvider>);
     expect(html).toContain("Alter Showroom-Beitrag");
     expect(html).toContain("Archiv Showroom");
     expect(html).toContain('class="cbar lockbar"');

@@ -54,7 +54,7 @@ export const teamServer = {
   /** T2-f (MA) : { id, neu, abteilung, bestaetigt_am } — l'Empfangsbestätigung. Lève sur refus. */
   eingangMelden: (id, art, ref = null) => rpc("team_eingang_melden", { p_id: id, p_art: art, p_ref: ref }),
   /** T2-f : Dispo = tous les Eingänge ; MA = les siens (« Gesendet ») ; sinon null. */
-  eingaengeLesen: (seit = null) => still("team_eingaenge_lesen", { p_seit: seit }),
+  eingaengeLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.eingaenge) : still("team_eingaenge_lesen", { p_seit: seit }); },   // 08.11 KOMM-DESIGN-3 (DEV)
   /** T2-i : { nachrichten, zaehler: { dispo, baustelle } }, ou null (pas membre). */
   alleLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.alle) : still("team_alle_lesen", { p_seit: seit }); },   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
   /** T2-i : { id, neu }. Lève sur refus. */

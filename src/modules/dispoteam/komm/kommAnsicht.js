@@ -89,30 +89,45 @@ export function vorschau(m) {
   if (!m) return "";
   const ty = tyVonArt(m.art);
   const text = m.art === "audio" ? "🎤 Sprachnachricht" : String(m.titel ? m.titel + (m.text ? " · " + m.text : "") : m.text || m.inhalt || "");
-  return (ty !== "msg" ? TY[ty].l + ": " : "") + text;
+  return (ty !== "msg" && !(ty === "ver" && text) ? TY[ty].l + ": " : "") + text;
 }
 
 /** Les fils fixes de la liste, dans l'ordre de la maquette, épinglés. */
-export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom" });
+export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom", brett: "brett", eingang: "eingaenge" });
+const EINGANG_TEXT = Object.freeze({ urlaub: "Urlaubsantrag", krank: "Krankmeldung", abwesend: "Abwesenheit", vorschuss: "Vorschuss", schicht_tausch: "Schicht-Tausch", gespraech: "Gespräch", ln: "Leistungsnachweis", tankbeleg: "Tankbeleg" });
+const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", abwesend: "Anträge", vorschuss: "Anträge", schicht_tausch: "Anträge", gespraech: "Anträge" });
 
 /**
  * La liste « Chats » : épinglés d'abord (Alle Mitarbeiter, Ganzes Team), puis les
  * conversations réelles, la plus récente en haut. Chaque ligne a la forme de
  * rowShell : { id, art: "grp" | "dm", titel, farbe, ikone, ini, tm, pv, wer, u, urg, pin, mein, stand }.
  */
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "" } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null } = {}) {
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
   zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: GRP.alle, ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
     mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: false, leer: !alle || !alle.mitglied });
+  // Schwarzes Brett (state:anschlaege) : le dernier Aushang, épinglé (D10).
+  if (Array.isArray(brett)) {
+    const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
+    zeilen.push({ id: FIX.brett, art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
+      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
+  }
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
   const lg = gm[gm.length - 1] || null;
   const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
   zeilen.push({ id: FIX.team, art: "grp", titel: "Ganzes Team", farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
     tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
     pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
+  // Eingänge von Mitarbeitern (team_eingaenge_lesen, NO-06) : le dernier, épinglé ; non lus = sans Empfangsbestätigung.
+  if (Array.isArray(eingaenge)) {
+    const e = eingaenge[0] || null;
+    zeilen.push({ id: FIX.eingang, art: "grp", titel: "Eingänge von Mitarbeitern", farbe: GRP.eingang, ikone: "inbox", pin: true, ts: e ? e.ts : "", tm: e ? zeileZeit(e.ts, jetzt) : "",
+      wer: e && e.wer ? e.wer + ": " : "", pv: e ? "Eingang: " + (EINGANG_TEXT[e.art] || "Eingang") + " · weiter in " + (EINGANG_WEITER[e.art] || "Postfach") : "Keine Eingänge",
+      mein: false, u: eingaenge.filter((x) => !x.bestaetigt_am && !x.mein).length, urg: false });
+  }
   const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),
     ts: k.letzte ? k.letzte.ts : "", tm: k.letzte ? zeileZeit(k.letzte.ts, jetzt) : "", wer: "", mein: !!(k.letzte && k.letzte.mein), stand: k.stand || null,
     pv: k.letzte ? (k.letzte.art ? k.letzte.art + ": " : "") + (k.letzte.inhalt || "") : "", u: k.ungelesen || 0, urg: !!k.dringend, pin: false }));
@@ -121,7 +136,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     if (!g || !g.id) continue;
     const l = g.letzte || null;
     dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: GRP.gruppe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
-      wer: "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false });
+      wer: l && l.wer ? l.wer + ": " : "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
   }
   dms.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
   zeilen.push(...dms);
@@ -129,9 +144,11 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const ls = sr.reduce((x, p) => (!x || String(p && p.ts) > String(x.ts) ? p : x), null);
   zeilen.push({ id: FIX.archiv, art: "grp", titel: "Archiv Showroom", farbe: GRP.archiv, ikone: "archive", pin: false, ts: "",
     tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
-    mein: false, u: 0, urg: false, leer: !sr.length });
+    mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
   const q = String(suche || "").trim().toLowerCase();
+  // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
   return zeilen.filter((z) => {
+    if (archiv !== null && !!z.archiviert !== archiv) return false;
     if (q && !(z.titel + " " + z.pv).toLowerCase().includes(q)) return false;
     if (filter === "ungelesen") return z.u > 0;
     if (filter === "gruppen") return z.art !== "dm";
@@ -172,3 +189,6 @@ export function alleUntertitel(zaehler) {
   const d = Number(z.dispo || 0), b = Number(z.baustelle || z.mitarbeiter || 0);
   return d || b ? d + " Dispo · " + b + " Baustelle · alle sehen alles" : "alle sehen alles";
 }
+
+/** Les fonds de chat de la maquette (WALLS), en jetons (team-tokens.json → js_farbzuordnung). */
+export const WALLS = Object.freeze(["var(--flaeche-tief)", "var(--st-ok-fl)", "var(--linie)", "var(--st-info-fl)", "var(--tm-wm-linie)", "var(--lila-fl)"]);
