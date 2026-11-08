@@ -60,6 +60,9 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
   useEffect(() => {
     stilEinsetzen();
     let tot = false;
+    // Nur-Ansicht / viewAs : die RPC lesen auth.uid(), also das ANGEMELDETE Konto, nicht den angesehenen Mitarbeiter —
+    // nichts davon lesen, nichts anzeigen (gleiche Regel wie k5).
+    if (nurLesen) return undefined;
     repo.fuerDich()
       .then((l) => { if (!tot) setAnsicht(fuerDichAnsicht(l)); })
       .catch(() => { if (!tot) setAnsicht(null); });   // Demo / ohne Netz : kein Block, nichts erfunden
@@ -67,10 +70,10 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
       .then((l) => { if (!tot) setTausch(tauschKarten(tauschFuerDich(l))); })
       .catch(() => { if (!tot) setTausch([]); });
     return () => { tot = true; };
-  }, [repo, tauschRepo, nachlauf]);
+  }, [repo, tauschRepo, nachlauf, nurLesen]);
 
   const offenAnf = ansicht ? ansicht.offen : 0;
-  if (offenAnf === 0 && tausch.length === 0) return null;
+  if (nurLesen || (offenAnf === 0 && tausch.length === 0)) return null;
 
   const antwort = async (t, ja) => {
     if (laufend.current.has(t.id)) return;

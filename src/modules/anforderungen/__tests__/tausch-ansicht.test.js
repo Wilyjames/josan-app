@@ -28,4 +28,13 @@ describe("MA v22 · Tausch an mich (UI Für dich)", () => {
     expect((src.match(/disabled=\{nurLesen \|\| !!sendet\[t\.id\]\}[^\n]*onClick=\{\(\) => antwort/g) || []).length).toBe(2);
     expect(src).toContain("if (laufend.current.has(t.id)) return;");
   });
+  it("viewAs / Nur-Ansicht : aucune lecture RPC (auth.uid = compte connecté), rien d'affiché", () => {
+    const src = readFileSync(new URL("../components/MaFuerDich.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/if \(nurLesen\) return undefined;\s*\n\s*repo\.fuerDich\(\)/);   // la garde précède les deux lectures
+    expect(src).toContain("if (nurLesen || (offenAnf === 0 && tausch.length === 0)) return null;");
+  });
+  it("fuerDichAnsicht : la Fälligkeit du serveur est lue telle quelle (aucun objet de remplacement)", () => {
+    const src = readFileSync(new URL("../fuerDichAnsicht.js", import.meta.url), "utf8");
+    expect(src).not.toMatch(/faelligkeit\s*(\|\||\?\?)\s*\{/);
+  });
 });
