@@ -1,0 +1,18 @@
+light 320x568 ROUGE sélecteur: NON retrait: — 
+  nach {"hscroll":false,"hors":false,"h":59,"w":238,"coupeB":false,"kB":16.34,"kSmall":5.78,"kIc":16.34,"rand":"rgb(230, 225, 214) dashed","kRand":1.3,"tapInput":"ok","weg":null,"vorschau":false,"knoepfeHors":[],"cardR":293,"vw":320,"text":"📷 Foto oder Doku
+light 568x320 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":59,"w":386,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":false,"knoepfeHors":[],"cardR":517,"vw":56
+light 360x640 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":80,"w":226,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":false,"knoepfeHors":[],"cardR":333,"vw":36
+light 390x844 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":80,"w":256,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":false,"knoepfeHors":[],"cardR":363,"vw":39
+ROUGES 1
+light 320x568 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":122,"w":238,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":true,"knoepfeHors":[],"cardR":293,"vw":32
+light 568x320 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":101,"w":334,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":true,"knoepfeHors":[],"cardR":517,"vw":56
+light 360x640 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":122,"w":226,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":true,"knoepfeHors":[],"cardR":333,"vw":36
+light 390x844 vert sélecteur: ouvert retrait: retirée 
+  nach {"hscroll":false,"hors":false,"h":101,"w":256,"coupeB":false,"kB":14.11,"kSmall":5,"kIc":5.52,"rand":"rgb(42, 107, 69) solid","kRand":6.39,"tapInput":"ok","weg":{"tap":"ok","w":44,"h":48,"hors":false},"vorschau":true,"knoepfeHors":[],"cardR":363,"vw":39
+ROUGES 0
