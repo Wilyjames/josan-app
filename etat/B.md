@@ -1189,3 +1189,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - ORDRE DE WILFRID (A tfec) « tt doit etre corriger » : écarts acceptés annulés, porte brute sans masque, couleurs Team de la palette, polices en jetons --mx-fs-*, seule exception la cible tactile de 44 px. Relayé à B1-r4 (n06w), B3 (rpf6) et B.k7-s.
 - B.kz badd364a9a : bloqué sur le jeton App.jsx:19795 (demandé à A, hou2). B.k7-s, B3 et B.k5 relancés. B1-r4 en cours.
 - Prompt de la veille horaire corrigé : bus.mjs direct, sans b.sh.
+
+## 06:12Z
+- kopfzeile-viewas badd364a9a ACCEPTÉ par C.aud-droits (lsqs), à condition que la ligne App.jsx:19795 soit posée ; jeton relancé chez A. C.rel-dt attendu.
+- B.k7-s : e, c, b verts ; RENDU à venir. B3 : bundle EXIT 0, vitest en cours. Jetons --mx-fs-* demandés à A/A1 (8x5o).
