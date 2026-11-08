@@ -1171,7 +1171,8 @@ export const MA_APP_CSS = `
 /* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
    une zone de tap transparente (::after), hors du flux. */
 .maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
-@media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
+.maapp [data-anker="heute.neu-in-team"]>.mx-msgs{padding:var(--sp-1) 0 0;gap:var(--sp-1);overflow:visible}.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) 0}
+@media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:0}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
 .maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
