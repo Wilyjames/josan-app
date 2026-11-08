@@ -1581,3 +1581,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:56Z SYNCHRO URGENTE : archivage vérifié (10 fenêtres ouvertes, aucune archivable) ; B.droits relancée (catalogue KOMM) ; ein-wort → B.rouges ; d2-aufgabe → B.fin16 ; n°26 → c1-i ; hex 006c ACC.
 - 15:58Z : hex 03ba (finale) → cets/k4/A ; B.sondes 4c53 relayé (forme uk corrigée, 270900 renommé) ; ein-wort : 10 en trop, tous KOMM → A.
 - 16:00Z GEL (A dgzk/xuxl) : gel relayé aux 10 fenêtres ; liste des têtes envoyée à A ; j'archive chaque fenêtre à son dernier RENDU.
+- 16:03Z GEL : 8 fenêtres archivées (hex-digue, B3-r3, B.droits, c1-i, B.reseau, B1-r9, B.fin16, B.sondes) ; derniers RENDUS relayés à A (ex1) ; restent B.rouges et B.r33.
