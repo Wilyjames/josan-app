@@ -32,7 +32,9 @@ export const C={
   teamHeldBNacht:"#087A60", teamZahlNacht:"#15803D", teamNeuNacht:"#137A3A", teamAktionANacht:"#0E7A5A", teamAktionBNacht:"#0B6B50",
   // 08.11.2026 · MA-DESIGN (A 10:03Z, C.rel-k4 c8ka) : Team en CLAIR, relevé sur ecrans/team.png (couleur la plus fréquente
   // de chaque aplat ; l'heure : le cœur du trait) — pilule inactive, « Einschalten », pastille rouge, heure non lue.
-  teamPilleInaktiv:"#F1F2F6", teamPush:"#1F7AEC", teamRot:"#EB003A", teamZeit:"#2DB257"
+  // A 10:12Z : l'heure (#2DB257, 2,76:1) et « Einschalten » (#1F7AEC, 4,16:1) ASSOMBRIS, même teinte (HSL), plus petite marche
+  // qui donne ≥ 4,5:1 sur blanc : #228742 (4,55) et #1472E9 (4,55). Écart toléré au TABLEAU.
+  teamPilleInaktiv:"#F1F2F6", teamPush:"#1472E9", teamRot:"#EB003A", teamZeit:"#228742"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle

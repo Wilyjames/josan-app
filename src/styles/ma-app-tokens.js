@@ -41,6 +41,8 @@ export const MA_APP_TOKENS_CSS = `
   --mx-rot-nacht:${C.nachtRotText};
   /* Form */
   --mx-r:18px;
+  /* Cible minimale d'un geste (A, M20 : 44 px partout, souris comme doigt). */
+  --mx-ziel:44px;
 }
 /* ---------- TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les couleurs de l'IMAGE ----------
    ma-app-tokens.json « farben » donne, pour chaque couleur du prototype, le jeton de la maison qui la porte ; la
