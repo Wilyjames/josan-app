@@ -36,7 +36,7 @@ export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null, 
   const [zeigen, setZeigen] = useState(false);
   return (
     <div className="km-fuss">
-      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} data-anker="team.push.schalter">
+      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} title={an && !onDeaktivieren ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.push.schalter">
         <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small className="km-leise">{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
         <span className="switch" role="switch" aria-checked={an} />
       </button>
@@ -146,7 +146,7 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
     <p className="rq-lead">{tt("Dieselbe Liste wie im Modul Aufgaben. Was hier oder im Chat zugewiesen wird, steht in beiden. Aufgaben an eine Abteilung sieht jeder in dieser Abteilung, bis einer sie übernimmt.")}</p>
     <Chips liste={TEAM_AUFGABEN_FILTER.map((x) => [x.k, x.label])} wert={f} setWert={setF} zahl={(k) => ansicht.zaehler[k] || 0} />
     <div className="list km-rubrik" data-anker="team.aufgaben">{zeilen.map((z) => (<div key={z.id} data-anker={"team.aufgabe." + z.id}>
-      <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen}>
+      <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen} title={!oeffnen ? tt("Diese Aufgabe lässt sich hier nicht öffnen") : ""}>
         <span className="an-av"><span className="av sm" style={{ "--ab": z.mein ? AVC[0] : avatarFarbe(z.name) }}>{z.ini}</span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
           <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>
@@ -192,7 +192,7 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
     <div className="list km-rubrik km-flaeche">
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
-        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
+        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
@@ -248,7 +248,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
         <div className="rq-hint km-oben">{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4>
-        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
+        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} title={!darf ? tt("Nur lesen") : ""} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
           <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span className="km-haken"><Ic n="check" /></span>}</button>)}
         {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
           <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
@@ -79,7 +80,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
       {!neuS && <div className="ak-acts"><button type="button" className="btn" disabled={laeuft} onClick={() => setNeuS({ thema: "", datum: "", notiz: "" })} data-anker="team.akte.schulung">{tt("＋ Schulung")}</button></div>}
       {neuS && <form className="km-akte-form" onSubmit={(e) => { e.preventDefault(); schulSenden(); }} data-anker="team.akte.schul.form">
         <label className="rq-f"><small>{tt("Thema")}</small><input className="inp" value={neuS.thema} onChange={(e) => setNeuS({ ...neuS, thema: e.target.value })} placeholder={tt("z. B. Unterweisung Arbeiten im Gleisbereich")} required /></label>
-        <label className="rq-f"><small>{tt("Datum")}</small><input className="inp" type="date" value={neuS.datum} onChange={(e) => setNeuS({ ...neuS, datum: e.target.value })} /></label>
+        <label className="rq-f"><small>{tt("Datum")}</small><DatumFeld className="inp" value={neuS.datum} onChange={(e) => setNeuS({ ...neuS, datum: e.target.value })} /></label>
         <label className="rq-f"><small>{tt("Notiz (optional)")}</small><input className="inp" value={neuS.notiz} onChange={(e) => setNeuS({ ...neuS, notiz: e.target.value })} /></label>
         <div className="ak-acts"><button type="button" className="btn" onClick={() => setNeuS(null)}>{tt("Abbrechen")}</button><button type="submit" className="btn pri" disabled={laeuft || !neuS.thema.trim()}>{tt("Zuweisen")}</button></div>
       </form>}
