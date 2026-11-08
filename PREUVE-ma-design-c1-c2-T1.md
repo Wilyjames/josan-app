@@ -24,3 +24,41 @@
 
 ## Verdict
 REJETÉ C1 et C2, pour le Majeur M22 (jetons --mx-px-N de façade). Le reste est conforme.
+
+## Têtes finales C1 4604d84922 / C2 261d7d9657 (aa9l) — C.rel-cets 08.11 ~13:25Z — REJETÉES (ESLint seul)
+
+Le M22 de façade est levé :
+- 0 `--mx-px-N` dans le code ; le terme n'apparaît plus que dans les mutants des bancs px-brut.
+- profilStil et ma-c2-host passent par --sp-*, --r-* et calc ; 0 hex.
+- Les styles en ligne nouveaux sont à 0. Ceux de MaSearch.jsx sont préexistants (0 ligne `style={{` modifiée).
+- profilStil L32 `1px` (filet inset) : toléré.
+Invariants 22520 / 1901 / 21440 ✓. seed-prod-banc : C1 exit 0 (13 marques), C2 exit 0 (9 marques). klassen et schrift verts. Merge-tree C1×C2, C1×2b 180a et C2×2b : propres (l'ancien conflit klassen est résolu). gate-sweep ROUGE : hérité de 1b (dokumentAblage.unterschreiben), non imputé.
+
+C1 : bancs ma-profil, px-brut, klassen-profil-mx et heute-x-profil-seed, 83 sur 86 (les 3 rouges sont gate-sweep). Mutants :
+| Mutant | Résultat |
+|---|---|
+| C1a `--mx-px-4` | ROUGE |
+| C1b `4px` | ROUGE |
+| C1c hex | ROUGE |
+| C1d style en ligne | ROUGE |
+| C1e colonnes (pf-fg passe à gauche) | ROUGE |
+
+C2 : bancs ma-einreichen, ma-suche, px-brut-c2host, c2-schoenheit et chat, 428/428. Mutants :
+| Mutant | Résultat |
+|---|---|
+| C2a `--mx-px-8` | ROUGE |
+| C2b px brut | ROUGE |
+| C2c hex | ROUGE |
+| C2d `<input type=date>` | ROUGE |
+| C2e voile sombre à 38 % | ROUGE |
+| C2f règle de surface sombre `.mx-sheet` ôtée | **VERT** (m1) |
+
+### Majeur bloquant (porte ESLint)
+- C1 : 3 erreurs.
+  - `src/__tests__/design.klassen-profil-mx.test.js:8` et `design.px-brut-profil.test.js:30` : `'process' is not defined` (no-undef) ;
+  - `src/modules/maHeute/__tests__/heute-x-profil-seed.test.jsx:23` : react-hooks/immutability (« This value cannot be modified »).
+- C2 : 5 erreurs no-undef `process`, dans `src/__tests__/design.c2-schoenheit.test.js` (8, 9) et `design.px-brut-c2host.test.js` (8, 29×2).
+- Remède : `import process from "node:process"` (ou `/* global process */`), et sortir la mutation du rendu dans heute-x-profil-seed.
+
+### Mineur
+- m1 : C2, la « surface qui se détache en sombre » n'est pas bancée (C2f vert) ; seul le voile l'est. Elle relève de la beauté (k4).
