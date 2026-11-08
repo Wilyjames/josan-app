@@ -1093,3 +1093,10 @@
 ## 04:10Z (veille horaire)
 - Fenêtres actives : B1-r (câblage des Chats ; outil corrigé 9f88ad7b2b), B2 (sous-écrans Team), B3 (monté, extension de jeton L636/L739/L21467 demandée à A), B.k5 (fest() = serveur, puis 250100/250200 sur 3b406fa50c), B.k7-r (au repos, fusion 3b406fa50c et 240500), B.ma2 (BLOQUÉ sur la question de la fusion : réponse OUI envoyée en now), B.ma3 (b78f3e47d6 en verdict chez C.rel-cets), B.dispo (jeton App.jsx + styles.js).
 - Déclencheurs : un seul « Bus B 8 min » (04:13Z) et la veille horaire. Aucun rappel de fenêtre.
+
+## 04:17Z
+- B.ma2 MISE EN PAUSE par Wilfrid ; elle refuse d'agir sur ordre de B (c'est juste). 250300 reste à fe70f187c5. Proposé à A : poser fe70f187c5 lui-même, manifeste en union (x6pe). Wilfrid à prévenir.
+- ACCEPTÉS : 250100/250200 (459e30c2d3), mtfoto 860a8dbc83. B.dispo : avis préalable favorable.
+- B2 nav : C.rel-k4 ACCEPTÉ (tol. 3) ; C.rel-css À REPRENDRE (jd-knopf/chat-fab sur la barre). Correctif --mx-tabbar-h donné.
+- Socle MA d9e6c94e82 + ecart.cjs --tolerance 3 (b937a3e4f9) diffusés à B1-r, B2, B3.
+- hotfix-0211 ④ (A1) REJETÉ : relayé à A.
