@@ -46,12 +46,40 @@ export async function seedTank() {
   return tag(MA);
 }
 
-/** Die Uhr der Demo steht auf dem Zeitpunkt der Bildvorlage, solange `fn` läuft (die Dépôts stempeln `new Date()`). */
-async function mitUhr(iso, fn) {
-  const Echt = globalThis.Date; const fest = new Echt(iso).getTime();
-  class Fest extends Echt { constructor(...a) { if (a.length) super(...a); else super(fest); } static now() { return fest; } }
-  globalThis.Date = Fest;
-  try { return await fn(); } finally { globalThis.Date = Echt; }
+// FIX-TANK 08.11 (source du « same key » trouvé par FIX-HEUTE 5b12) : le semis remplaçait globalThis.Date pendant ses
+// écritures, et un écran qui rendait à ce moment-là lisait une fausse date (Heute « Ab morgen », 13 cases). Plus AUCUNE
+// substitution globale : les dépôts écrivent avec l'horloge du monde, puis le magasin Material est ré-horodaté. Un horodatage
+// (chaîne ISO ou nombre en ms) prend l'heure de l'image s'il tombe dans [t0, t1] ET s'il est NÉ pendant l'écriture : absent
+// ou différent avant (comparaison par id dans les listes). Ainsi, sous une horloge figée (Playwright), ce qui existait avant
+// garde son heure. Même résultat qu'avant dans state:material. Le journal (state:eventlog_*) garde l'heure réelle du semis :
+// aucun écran MA ne le lit. Banc : src/__tests__/fix-tank/saat-uhr-lokal.test.js.
+const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+const stempelZeit = (w) => (typeof w === "string" && ISO_Z.test(w) ? Date.parse(w) : typeof w === "number" && w >= 1e12 ? w : null);
+/** `nach` avec l'heure `ziel` sur chaque horodatage né entre `vor` et `nach` dans [t0, t1] (même forme : chaîne ISO ou nombre). */
+export function umstempeln(nach, vor, t0, t1, ziel) {
+  const t = stempelZeit(nach);
+  if (t != null) return t >= t0 && t <= t1 && nach !== vor ? (typeof nach === "number" ? ziel : new Date(ziel).toISOString()) : nach;
+  if (Array.isArray(nach)) {
+    const alt = Array.isArray(vor) ? vor : [];
+    const perId = new Map(alt.filter((x) => x && typeof x === "object" && x.id != null).map((x) => [x.id, x]));
+    return nach.map((x, i) => umstempeln(x, x && typeof x === "object" && x.id != null ? perId.get(x.id) : alt[i], t0, t1, ziel));
+  }
+  if (nach && typeof nach === "object") {
+    const alt = vor && typeof vor === "object" && !Array.isArray(vor) ? vor : {};
+    const o = {}; for (const [k, v] of Object.entries(nach)) o[k] = umstempeln(v, alt[k], t0, t1, ziel); return o;
+  }
+  return nach;
+}
+/** Les écritures de `fn` portent l'heure de l'image `iso` dans state:material, sans toucher à l'horloge globale. */
+async function mitStempel(iso, fn) {
+  const { MATERIAL_KEY } = await import("../material/repository.js");
+  const vor = await sGet(MATERIAL_KEY, null);
+  const t0 = Date.now();
+  const r = await fn();
+  const t1 = Date.now();
+  const M = await sGet(MATERIAL_KEY, null);
+  if (M) await sSet(MATERIAL_KEY, umstempeln(M, vor, t0, t1, Date.parse(iso)));
+  return r;
 }
 
 /** Material : 4 Positionen bei dir (8 Teile, 2 Baustellen), 1 Übergabe am Einsatzort, Verlauf (mitgenommen / Rückgabe akzeptiert / abgelehnt). */
@@ -69,19 +97,19 @@ export async function seedMaterial() {
     await schreibe(MATERIAL_KEY, { ...M, inventar: (M.inventar || []).map((a) => (FIX[a.id] ? { ...a, qrKennung: FIX[a.id] } : a)) });
   }
   // Daten wie auf material.png : Handlampe / Signalhorn Mo. 02.11. 06:20, Funkgerät Fr. 06.11. 06:40, Absperrgitter seit 28.10. mit Rückgabe bis Fr. 13.11.
-  await mitUhr("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
-  await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014", { einheitNr: 7 }))   // « M-2R8T5Z-007 » : Einzel-QR Nr. 7;
-  await mitUhr("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
+  await mitStempel("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
+  await mitStempel("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014", { einheitNr: 7 }))   // « M-2R8T5Z-007 » : Einzel-QR Nr. 7;
+  await mitStempel("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
   for (const [ok, grund] of [[true, "neues Foto"], [false, "Foto unscharf, bitte erneut senden"]]) {
     const wann = ok ? "2026-11-05T08:10:00Z" : "2026-11-04T14:40:00Z";   // Do. 05.11. 09:10 / Mi. 04.11. 15:40 (Berlin)
-    await mitUhr(wann, async () => {
+    await mitStempel(wann, async () => {
       await raus(kabel, 1, "BS-021");
       const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
       await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
     });
   }
   // material.png : « Absperrgitter · 8 Stück — Do., 03.11. 16:10 · BS-021 · Prüfer: MA-5 · Rückgabe akzeptiert » (eine andere Position als die 4 Stück auf BS-007)
-  await mitUhr("2026-11-03T14:10:00Z", async () => {
+  await mitStempel("2026-11-03T14:10:00Z", async () => {
     await raus(gitter, 8, "BS-021");
     const rg = await materialRepository.rueckgabeEinreichen({ artikelId: gitter.id, baustelle: "BS-021", menge: 8, maId: MA, maName: NAME, fotoId: "foto-gitter8", fotoName: "g.jpg" });
     await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: "akzeptiert", wer: "MA-5", notiz: "", rolle: "material" });
