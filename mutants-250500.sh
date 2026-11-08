@@ -6,3 +6,4 @@
 # R5 :kf    : "if v_stufe >= 14" -> "if v_stufe > 14"                                            → tué
 # R6 jours  : floor(epoch/86400) -> différence de dates Europe/Berlin                             → SURVIT
 # R7 rouvrir: "or n.zurueckgezogen_am is not null" ôté                                           → tué
+# ronde 2 (5809540eb6) : R3, R4, R4b, R6, R9 tués ; R8 (retrait par quelle seule) survit, non bloquant
