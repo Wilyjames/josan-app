@@ -2,9 +2,10 @@
 // Team MA de cette branche (maTeamB1 remis à la tête de B1-r3, maTeamB2). Jetons MA seuls (M2).
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const WURZEL = join(__dirname, "..", "..");
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 function dateien(dir) {
   return readdirSync(dir).flatMap((n) => {
