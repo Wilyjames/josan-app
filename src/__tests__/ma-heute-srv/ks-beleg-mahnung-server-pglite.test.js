@@ -17,6 +17,8 @@
 //     meneur) ; une fois uebernommen (la passation), le tick mène la famille —
 //     MUTANT KS_MUTANT=3 (CHECK ôté) : ④ tombe
 //   ⑤ personne n'exécute ① ② ; le tick reste fermé à tous
+//  Le monde s'arrête à SA migration (20261108250500) : 20261108250700 élargit
+//  ensuite le CHECK à uk-bedarf (son propre banc, uk-bedarf-server-pglite).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -86,7 +88,7 @@ const glocken = async () => q("select empfaenger_id, an, quelle_id, prioritaet::
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) await spielen(db, f);
+  for (const f of migrationsListe()) if (f.split("_")[0] <= "20261108250500") await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'anna@ks.test'), ($2, 'kf@ks.test')", [MA, KF]);

@@ -40,6 +40,36 @@
       "koerper:app_state_antraege_ma_garde()",
       "trigger:app_state.trg_15v_app_state_antraege_ma",
       "trigger:dokumente_wache_probe.probe_trg_15v_app_state_antraege_ma"
+    ],
+    "20261108250700": [
+      "funktion:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)",
+      "funktion:_uk_js_berlin_tag(p text)",
+      "funktion:_uk_js_bs_adresse(p_buch jsonb, p_bs text)",
+      "funktion:_uk_js_bs_norm(p text)",
+      "funktion:_uk_js_clean(p text)",
+      "funktion:_uk_js_naehe(p_ma text, p_bs text)",
+      "funktion:_uk_js_ort(p text)",
+      "funktion:_uk_js_plz(p text)",
+      "funktion:_uk_js_slug(p text)",
+      "funktion:_uk_js_text(p jsonb)",
+      "funktion:_uk_js_wahr(p jsonb)",
+      "funktion:_uk_js_zahl(p jsonb)",
+      "funktion:_uk_js_zahl_text(p double precision)",
+      "funktion:uk_bedarf_fuehren()",
+      "koerper:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)",
+      "koerper:_uk_js_berlin_tag(p text)",
+      "koerper:_uk_js_bs_adresse(p_buch jsonb, p_bs text)",
+      "koerper:_uk_js_bs_norm(p text)",
+      "koerper:_uk_js_clean(p text)",
+      "koerper:_uk_js_naehe(p_ma text, p_bs text)",
+      "koerper:_uk_js_ort(p text)",
+      "koerper:_uk_js_plz(p text)",
+      "koerper:_uk_js_slug(p text)",
+      "koerper:_uk_js_text(p jsonb)",
+      "koerper:_uk_js_wahr(p jsonb)",
+      "koerper:_uk_js_zahl(p jsonb)",
+      "koerper:_uk_js_zahl_text(p double precision)",
+      "koerper:uk_bedarf_fuehren()"
     ]
   }
 }
