@@ -183,3 +183,4 @@ AJOUTS d'A (16:11Z, pour la relève) :
 
 ## FIX-HEUTE (coord/fix-heute, depuis coord/train-ecrans-1)
 - ① a635da2de0 viewAs : check-in, Abweichung, « Nicht erhalten » ABSENTS sous nurLesen ; « Öffnen und unterschreiben » → « Öffnen » ; sans porte, ligne lisible (div), plus aucun « In dieser Ansicht nicht verfügbar » — banc heute-viewas-absent (mutant check-in grisé : rouge). Bancs adaptés à la règle : ma-cablage-checkin ③ (désarmé → absent, + garde checkinAusfuehren), knopf-mit-grund (≥ 6 → exactement 3 boutons désactivés à motif).
+- ② n°19 : .mx-comp input 42 → var(--mx-ziel) (rayon calc(--mx-ziel / 2)), réglé dans palette-zu-modul.cjs (FIX_TEAM) puis ma-app.js régénéré (régénération à l'identique vérifiée avant) — banc ziel-44-komponist (mutant 42px : rouge).
