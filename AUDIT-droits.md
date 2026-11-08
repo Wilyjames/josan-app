@@ -122,6 +122,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | team-ma-dispo-k7 260400 tête fusionnée, dkso | f82fc11fc9 | ACCEPTÉ, bon à poser | 01538b559b ancêtre ; 260400 identique à d5e386ae31 ; manifeste résolu par l'union ; aucune branche de design ; 50/50 ; la prod a0914353a2 a avancé : nouveau conflit du manifeste seulement, à résoudre par l'union, M02 vert |
 | ma-chat-viewas-v4 MJ-V4 (relance xagv, i3cr) | 2d57b1fe15 | ACCEPTÉ côté droits, déjà en prod | Client seul (3 fichiers) ; sous nurLesen, pas de setzen ni de gestes, meine neutralisé ; posé en prod par 1e070f0f67 après l'ACCEPTÉ de C.rel-dt ; i3cr n'était qu'une copie (C) |
 | kopfzeile-viewas (B.kz) 48ze et xtk3 | 7d3366d87c → badd364a9a | ACCEPTÉ, condition | Base 773e16f301 ; aucune branche de design ; garde pure : aucun nicht_stoeren_lesen ni 🌙 sous nurLesen ; 59/59 ; 3/3 mutants tués ; CONDITION : App.jsx:19795 <MaCab.KopfZeile nurLesen={nurLesen}/> (jeton A), sans quoi la fuite reste en prod |
+| komm-design KOMM-DESIGN-4, k0yw (A cczj) | 29db38c7c0 | ACCEPTÉ (ma part) | Aucun SQL ; RPC d'épinglé et de Termin = 240000/240400 (noms et paramètres) ; pièce jointe de groupe « bald » sans envoi ; vite build : aucune donnée komm dans dist ; pas de viewAs Dispo en prod (TeamChat sans nurLesen) ; remarque : gardes nurLesen non prouvées (3 mutants survivants), markGelesen non gardé |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
