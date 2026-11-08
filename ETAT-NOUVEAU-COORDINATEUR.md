@@ -281,3 +281,9 @@ TESTS
 ## 08.11 08:09Z
 - STAGING = fe359b50aa / index-iIjtqJfB.js (+ wache1 221000 posé staging, termin delta, kopfzeile-viewas, mein-konto, ma-v22-k5). PROD inchangée ed3ae15da2. ausstehend prod : 030100, 250500, 250600, 221000 (staging seul).
 - En attente : 250800 corrigé (B.k5) puis ma-heute-srv-k5 entier ; dispo-saldo E1 (Kasten collant, B.dispo) ; KOMM-7 MJ-K4 paysage + fusion fe359b50aa ; perf-b1-kosten 247abb614f chez C ; KOMM-7 d135318a7b chez C (a6bn) ; ✅ 260700 chez B.k7-s.
+
+## 08.11 08:48Z (veille)
+- STAGING fe359b50aa / index-iIjtqJfB.js ; PROD ed3ae15da2 / index-CRq2VG6e.js (vérifiés).
+- Fenêtres A : 1b session_016ocQJXfnjAiFHTAGUfzv1Y (coque b2a76a1ed5 : geaendert gardé, thème Team, fin de page, Führerschein, Für dich ordre, Treffpunkt, schrift/t2a) ; 2b session_016ocQJYjP3XRH3ybaqJXdDg (Plan 153535077e rel-cets ACCEPTÉ, rel-k4 PSA à l'œil ; seed nach Heute) ; KOMM-7 session_016ocQJcGzQWcyRcBYUqsEKj (tête 3 dfea08a45e chez C, tête 4 en cours).
+- Tolérés Heute : T1, T2, T3, T4 (cause überfällig), T5. Check-in palette : chaque écran à l'heure de son image (Team = lun. 06:30).
+- Décisions prod 08:46Z : zeitWort <=7 (B1) OUI.
