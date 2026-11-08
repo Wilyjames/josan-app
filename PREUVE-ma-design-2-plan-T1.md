@@ -69,3 +69,14 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
   - La consigne de C (absent sous nurLesen) n'est pas tenue.
 - **viewAs, Majeur 2** : Stunden.jsx est inchangé depuis 9a44. « Urlaub beantragen » est toujours rendu désactivé sous nurLesen, et non absent : la décision jsdm de C n'est pas appliquée.
 - Verdict : REJETÉ (viewAs ×2). Le reste est conforme.
+
+## 8d0a534cb7 (f7mx §2) : M20, M16 clair, M26
+- App.jsx 22520 ; invariants OK. ESLint 0 sur les fichiers ajoutés ou modifiés (HeuteBrut.jsx est supprimé par M21). Bancs maDesign2 + ma-design + charte : 143/143. Build 0. seed-prod-banc exit 0.
+- Contraste M16 : C.maGoldText #7A6229 sur primPale #F8EFD8 donne 5,08:1 (≥ 4,5).
+- Mutants, 3/3 tués :
+  - Z1 : .mx-cpy retiré de la zone ::after ;
+  - Z2 : largeur vraie des segments retirée ;
+  - G1 : maGoldText éclairci (2 rouges).
+- M26 : les mutants du banc croisé (msgs remplacé, autre nom pour ma-13, jour posé le 12.11) sont dans le banc et rougissent. Mon essai K1 (un Fahrer ma-13 → ma-31 dans le seed Plan) reste vert, mais ce n'est pas une contradiction au sens du banc : non compté.
+- DUS (48pl), non traités sur cette tête : Urlaub ABSENT sous nurLesen, « Meine Verfügbarkeit » ABSENTE sous nurLesen, marge de fin de Plan.
+- Verdict : la partie jugée (M20, M16, M26) est ACCEPTÉE. 2b ne peut pas être ACCEPTÉ en entier tant que 48pl est dû.
