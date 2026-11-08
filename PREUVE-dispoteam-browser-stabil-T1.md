@@ -11,3 +11,12 @@
   - La stabilisation est ACCEPTÉE : la course est réelle, le correctif est à la source.
   - Majeur hérité : ② n'éprouve pas le saut vers la citation.
   - Correctif demandé, dans le même banc : éloigner a4 du champ avant le clic (fil en haut, ou citation loin de son original), affirmer `!imBlick` avant le clic, et attendre que a4 soit visible ET immobile.
+
+## ⑧ · 4d11602dc4 (9r8b)
+- Diff contre la base 8af76ac805 : le banc (+45) et une ligne de TABLEAU, rien d'autre. ESLint 0.
+- Fichier entier : 9 verts + 1 skip.
+- Mutants, 2/2 tués :
+  - M1 (onZitat sans scrollIntoView) : ROUGE ;
+  - M4 (défilement retardé de 400 ms) : ROUGE.
+- M6 (défilement instantané en block:start) reste vert. C'est un comportement équivalent (le saut a bien lieu), pas un défaut.
+- Verdict : **Majeur hérité M1 LEVÉ**. Le banc ② + ⑧ est ACCEPTÉ.
