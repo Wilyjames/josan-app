@@ -164,7 +164,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   // API g : dispo_status_lesen d'abord (mon entrée : `id` = mon compte) ; sans RPC (null), l'annuaire.
   const [server, setServer] = useState(null);
   const [neu, setNeu] = useState(0);
-  useEffect(() => { let weg = false; kommServer.statusLesen().then((r) => { if (!weg) setServer(Array.isArray(r) ? r : null); }, () => {}); return () => { weg = true; }; }, [neu]);
+  useEffect(() => { let weg = false; kommServer.statusLesen({ nurLesen }).then((r) => { if (!weg) setServer(Array.isArray(r) ? r : null); }, () => {}); return () => { weg = true; }; }, [neu, nurLesen]);
   const ausServer = server && ich ? statusAusServer(server, ich) : undefined;
   const jetzig = ausServer !== undefined ? ausServer : ich ? statusVon(sicht, { email: ich.email, id: ich.kontoId }) : null;
   const aktuell = jetzig ? jetzig.text || "" : "Verfügbar";

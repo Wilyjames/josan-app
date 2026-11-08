@@ -53,6 +53,12 @@ export function freitagAb(jetzt = Date.now()) {
   const d = new Date(jetzt); d.setHours(16, 0, 0, 0); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); return d.toISOString();
 }
 /** Un horodatage : `tage` jours avant aujourd'hui, à « hh:mm » (heure locale). */
+/** Le prochain jour de semaine `wt` (0 = dimanche) après aujourd'hui, en AAAA-MM-JJ (la frist d'une Erinnerung d'Alle). */
+export function naechsterTag(wt, jetzt = Date.now()) {
+  const d = new Date(jetzt);
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (((wt - d.getDay()) + 7) % 7 || 7));
+  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+}
 export function um(tage, hhmm, jetzt = Date.now()) {
   const [h, m] = String(hhmm).split(":").map(Number);
   const d = new Date(jetzt);
@@ -111,11 +117,19 @@ function bauen(jetzt) {
 
   // « Alle Mitarbeiter » (team_alle_lesen).
   const alle = { zaehler: { dispo: 19, baustelle: 8 }, nachrichten: [
-    { id: "komm-a1", ts: um(3, "06:30", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Guten Morgen zusammen! Ab Montag gilt der neue Einsatzplan. Ihr findet ihn auch im Büro am Brett." },
-    { id: "komm-a2", ts: um(2, "07:00", jetzt), wer: "MA-1", seite: "dispo", mein: false, gelesen: true, text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch." },
-    { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um 8 Uhr." },
-    { id: "komm-a4", ts: um(0, "06:24", jetzt), wer: "MA-13", seite: "baustelle", mein: false, gelesen: false, text: "Verstanden, gebe ich an meine Kolonne weiter." },
+    { id: "komm-a1", ts: um(3, "06:30", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Guten Morgen zusammen! Ab Montag gilt der neue Einsatzplan. Ihr findet ihn auch im Büro am Brett.", drole: ICH_ROLLE, leser: 26 },
+    { id: "komm-a2", ts: um(2, "07:00", jetzt), wer: "MA-1", seite: "dispo", mein: false, gelesen: true, text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch.", drole: "chefin",
+      art: "erinnerung", frist: naechsterTag(3, jetzt), erledigt: false },
+    { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um 8 Uhr.", drole: ICH_ROLLE, dringend: true, leser: 26 },
+    { id: "komm-a4", ts: um(0, "06:24", jetzt), wer: "MA-13", seite: "baustelle", mein: false, gelesen: false, text: "Verstanden, gebe ich an meine Kolonne weiter.", funktion: "Sakra" },
   ] };
+  // KOMM-DESIGN-7 · API b : les réactions d'Alle (team_reaktionen_lesen('team:alle')) — les six emojis du serveur seulement
+  // (la palette montre ✅, que 260700 refuse : ❤️ à sa place, écart signalé à A).
+  const alleReaktionen = [
+    { nachricht_id: "komm-a1", emoji: "👍", anzahl: 3, meine: false, namen: ["MA-1", "MA-4", "MA-13"] },
+    { nachricht_id: "komm-a1", emoji: "❤️", anzahl: 2, meine: false, namen: ["MA-2", "MA-7"] },
+    { nachricht_id: "komm-a3", emoji: "👍", anzahl: 4, meine: false, namen: ["MA-1", "MA-2", "MA-11", "MA-13"] },
+  ];
 
   // L'épinglé (dispo_chat_angeheftet_lesen) et les Termine du fil Ganzes Team (dispo_chat_termine_lesen).
   const angeheftet = [{ quelle: "gruppe", id: "komm-g1", am: um(3, "07:31", jetzt), von: "MA-1" }];
@@ -215,7 +229,7 @@ function bauen(jetzt) {
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4" }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
-  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
 }

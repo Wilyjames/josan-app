@@ -9,6 +9,7 @@
 //  Le monde « komm » (DEV, ?welt=komm) répond à la place du serveur.
 // ============================================================
 import { kommWelt } from "../../lib/demo/kommWelt.js";
+import { DROLE_LABEL } from "../../lib/roles.js";
 
 /** Le fil « Ganzes Team » côté serveur (`_dispo_chat_faden_form`). */
 export const FADEN_GRUPPE = "dispo:gruppe";
@@ -29,12 +30,112 @@ const leise = async (name, args) => {
   try { return await rpc(name, args); } catch (e) { if (!fehlt(e)) console.warn("[komm]", name, e); return null; }
 };
 
+// KOMM-DESIGN-7 · écriture vers une RPC de B.k7-s : absente → `undefined` sans bruit ; tout autre refus lève (l'écran dit l'échec).
+const leiseSchreiben = async (name, args) => {
+  try { return await rpc(name, args); } catch (e) { if (fehlt(e)) return undefined; throw e; }
+};
+
+// KOMM-DESIGN-7 · condition de C.aud-droits (eb0130cc3b) : sous « Nur-Ansicht » (viewAs), les appels de B.k7-s (f, g, c, b, a, d, 260970)
+// ne lisent ni n'écrivent RIEN — pas même le monde komm — et l'écran n'en montre rien. UNE seule garde, que le banc mute.
+export const nurAnsicht = (o) => !!(o && o.nurLesen);
+const nichts = () => Promise.resolve(null);
+
+// API c · le fil Alle typé. Tant que team_alle_senden(p_id, p_inhalt) manque, l'écran n'offre ni Erinnerung ni Dringend (rien qui partirait
+// faux par l'ancienne RPC). Le serveur typé se reconnaît : un envoi typé a réussi, ou team_alle_lesen rend un champ de c/a/d.
+const ALLE_NEU = ["art", "dringend", "frist", "erledigt", "drole", "funktion", "leser"];
+let alleNeuGesehen = false;
+const alleInhaltTypisiert = (i) => !!(i && (i.art && i.art !== "nachricht" || i.dringend || i.frist));
+
+/** Le serveur sait-il le fil Alle typé (260600) ? Monde komm : oui. */
+export function alleTypisiert(antwort) {
+  if (kommWelt()) return true;
+  if (!alleNeuGesehen && antwort && Array.isArray(antwort.nachrichten)) alleNeuGesehen = antwort.nachrichten.some((n) => n && ALLE_NEU.some((k) => k in n));
+  return alleNeuGesehen;
+}
+/** Pour les bancs. */
+export const _alleTypisiertVergessen = () => { alleNeuGesehen = false; };
+
+/** API a/b/c/d · ce que la bulle d'un message Alle montre en plus. Sous nurLesen : rien de plus (étiquette de côté seulement, comme avant). */
+export function alleAnzeige(n, { nurLesen = false, zaehler = null, reaktionen = null, ordnung = [] } = {}) {
+  const alt = { rolle: n && n.seite === "dispo" ? "Dispo" : "", art: "nachricht", frist: "", erledigt: false, erledigbar: false, dringend: false, stand: null, reacts: [] };
+  if (!n || nurLesen) return alt;
+  const rolle = n.drole ? DROLE_LABEL[n.drole] || alt.rolle : n.funktion ? String(n.funktion) : alt.rolle;
+  const erinnerung = n.art === "erinnerung";
+  const gesamt = zaehler ? (Number(zaehler.dispo) || 0) + (Number(zaehler.baustelle) || 0) : 0;
+  const leser = Number(n.leser);
+  const stand = n.mein && "leser" in n && Number.isFinite(leser) && gesamt > 0 ? (leser >= gesamt - 1 ? "gelesen" : "zugestellt") : null;
+  const rang = (e) => { const i = ordnung.indexOf(e); return i < 0 ? 99 : i; };
+  const reacts = (Array.isArray(reaktionen) ? reaktionen : []).filter((r) => r && r.nachricht_id === n.id && r.emoji && Number(r.anzahl) > 0)
+    .map((r) => ({ emoji: r.emoji, zahl: Number(r.anzahl), mein: !!r.meine, namen: Array.isArray(r.namen) ? r.namen : [] })).sort((p, q) => rang(p.emoji) - rang(q.emoji));
+  return {
+    rolle, art: erinnerung ? "erinnerung" : "nachricht", frist: erinnerung && n.frist ? String(n.frist) : "",
+    erledigt: erinnerung && !!n.erledigt, erledigbar: erinnerung && !n.erledigt && !n.zurueckgezogen, dringend: !!n.dringend, stand, reacts,
+  };
+}
+
+/** Le contenu d'un envoi Alle : { text, art?, frist?, dringend? } (frist seulement pour une Erinnerung). */
+export function alleInhalt(text, { art = "nachricht", frist = "", dringend = false } = {}) {
+  return { text, ...(art === "erinnerung" ? { art, frist } : {}), ...(dringend ? { dringend: true } : {}) };
+}
+
+/** Une Erinnerung du groupe « Ganzes Team » marquée erledigt : RPC 260970 dispo_gruppe_erledigt_setzen (B.k7-s), PAS ENCORE POSÉE.
+ *  Tant que c'est `false`, aucun bouton (consigne de A) ; l'appel, lui, est câblé avec son repli silencieux. */
+export const GRUPPE_ERLEDIGT_SERVER = false;
+
 export const kommServer = {
   /** API g (B.k7-s, 260960) : les statuts Dispo vivants [{ id, wer, status:{ text, emoji, bis } }] ; `null` hors Dispo ou tant que la RPC
-   *  n'existe pas (l'écran garde alors le statut de l'annuaire). Monde komm : null (l'annuaire de la démo le porte). */
-  statusLesen: () => (kommWelt() ? Promise.resolve(null) : leise("dispo_status_lesen", {})),
-  /** API f (B.k7-s) : à l'ouverture d'un groupe Team, mes non-lus tombent à 0. `null` tant que la RPC n'existe pas. */
-  gruppeGelesen: (gruppeId) => (kommWelt() ? Promise.resolve(new Date().toISOString()) : leise("team_gruppe_gelesen_setzen", { p_gruppe: gruppeId })),
+   *  n'existe pas (l'écran garde alors le statut de l'annuaire). Monde komm : null (l'annuaire de la démo le porte). nurLesen : rien. */
+  statusLesen: (o) => (nurAnsicht(o) || kommWelt() ? nichts() : leise("dispo_status_lesen", {})),
+  /** API f (B.k7-s) : à l'ouverture d'un groupe Team, mes non-lus tombent à 0. `null` tant que la RPC n'existe pas. nurLesen : rien. */
+  gruppeGelesen: (gruppeId, o) => (nurAnsicht(o) ? nichts() : kommWelt() ? Promise.resolve(new Date().toISOString()) : leise("team_gruppe_gelesen_setzen", { p_gruppe: gruppeId })),
+  /** API c : envoyer dans Alle. Essaie team_alle_senden(p_id, p_inhalt) ; absente, un texte simple part par l'ancienne (p_id, p_text) ;
+   *  un contenu typé ne part JAMAIS amputé (il lève : « nicht gesendet »). nurLesen : rien. */
+  alleSenden: async (id, inhalt, o) => {
+    if (nurAnsicht(o)) return null;
+    const kw = kommWelt();
+    if (kw) {
+      if (!kw.alle.nachrichten.some((n) => n.id === id)) kw.alle.nachrichten.push({ id, ts: new Date().toISOString(), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: inhalt.text, leser: 0,
+        ...(inhalt.art === "erinnerung" ? { art: "erinnerung", frist: inhalt.frist, erledigt: false } : {}), ...(inhalt.dringend ? { dringend: true } : {}) });
+      return { id, neu: true };
+    }
+    const r = await leiseSchreiben("team_alle_senden", { p_id: id, p_inhalt: inhalt });
+    if (r !== undefined) { alleNeuGesehen = true; return r; }
+    if (alleInhaltTypisiert(inhalt)) throw new Error("Alle: typisiertes Senden nicht verfügbar");
+    return rpc("team_alle_senden", { p_id: id, p_text: inhalt.text });
+  },
+  /** API c : « Als erledigt markieren » sur une Erinnerung d'Alle (personnel). `null` si la RPC manque ; lève sur refus. nurLesen : rien. */
+  alleErledigt: async (id, o) => {
+    if (nurAnsicht(o)) return null;
+    const kw = kommWelt();
+    if (kw) { for (const n of kw.alle.nachrichten) if (n.id === id && n.art === "erinnerung") n.erledigt = true; return true; }
+    const r = await leiseSchreiben("team_alle_erledigt_setzen", { p_id: id });
+    return r === undefined ? null : r;
+  },
+  /** API b : les réactions d'Alle [{ nachricht_id, emoji, anzahl, meine, namen }] ; `null` si la RPC manque ou refuse. nurLesen : rien. */
+  alleReaktionenLesen: (o) => {
+    if (nurAnsicht(o)) return nichts();
+    const kw = kommWelt();
+    return kw ? Promise.resolve(kw.alleReaktionen || []) : leise("team_reaktionen_lesen", { p_schluessel: "team:alle" });
+  },
+  /** API b : poser (emoji) ou retirer (null) ma réaction sur un message Alle. `null` si la RPC manque ; lève sur refus. nurLesen : rien. */
+  alleReagieren: async (id, emoji, o) => {
+    if (nurAnsicht(o)) return null;
+    const kw = kommWelt();
+    if (kw) {
+      const l = (kw.alleReaktionen = (kw.alleReaktionen || []).map((r) => (r.nachricht_id === id && r.meine ? { ...r, meine: false, anzahl: r.anzahl - 1, namen: r.namen.filter((x) => x !== "Du") } : r)).filter((r) => r.anzahl > 0));
+      if (emoji) { const r = l.find((x) => x.nachricht_id === id && x.emoji === emoji); if (r) Object.assign(r, { meine: true, anzahl: r.anzahl + 1, namen: [...r.namen, "Du"] }); else l.push({ nachricht_id: id, emoji, anzahl: 1, meine: true, namen: ["Du"] }); }
+      return true;
+    }
+    const r = await leiseSchreiben("team_reaktion_setzen", { p_schluessel: "team:alle", p_nachricht: id, p_emoji: emoji || null });
+    return r === undefined ? null : true;
+  },
+  /** 260970 : une Erinnerung du groupe Ganzes Team, erledigt. `null` si la RPC manque ; lève sur refus. nurLesen : rien. */
+  gruppeErledigt: async (id, o) => {
+    if (nurAnsicht(o)) return null;
+    if (kommWelt()) return null;
+    const r = await leiseSchreiben("dispo_gruppe_erledigt_setzen", { p_id: id });
+    return r === undefined ? null : r;
+  },
   /** [{ quelle: 'gruppe'|'dm', id, am, von }] — les messages épinglés que je vois. */
   angeheftetLesen: () => { const kw = kommWelt(); return kw ? Promise.resolve(kw.angeheftet) : still("dispo_chat_angeheftet_lesen", {}); },
   /** Épingler / détacher : `quelle` 'gruppe' (Ganzes Team) ou 'dm'. Lève sur refus. */

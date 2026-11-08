@@ -526,3 +526,23 @@ origin/claude/ma-design (require pngjs absolu) ; mesure = team-palette-porte.mjs
 `ecart-bandes.cjs ref app diff 6|11 120 60 24 --tolerance 3` ; coupe en colonnes x=470 pour séparer liste et fil.
 Bancs : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k3 rouges) ; vitest src/modules/dispoteam src/lib/demo src/modules/todo.
 App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
+
+## KOMM-DESIGN-7 (08.11) — API B.k7-s c, b, a, d câblée côté client ; garde nurLesen (condition C.aud-droits)
+- Tout dans src/modules/dispoteam/kommServer.js (décision de A : pas d'écriture dans chat/teamRechte.js). team_alle_lesen reste lu par teamServer.
+- Garde `nurAnsicht({ nurLesen })` : statusLesen (g), gruppeGelesen (f), alleSenden / alleErledigt (c), alleReaktionenLesen / alleReagieren (b),
+  gruppeErledigt (260970) → aucun appel, null. alleAnzeige sous nurLesen : rien des champs a/c/d/b (repli d'avant : « Dispo »). Banc
+  komm-design-7 (12) ; MUTANT garde retirée (nurAnsicht → false) : 1 rouge (le bloc « aucune lecture ni écriture »).
+- c : team_alle_senden(p_id, p_inhalt) d'abord ; absente (PGRST202/42883) → texte simple par (p_id, p_text) ; un contenu typé ne part jamais
+  amputé (lève → « nicht gesendet »). Erinnerung + Dringend offerts SEULEMENT si le serveur typé est reconnu (envoi typé réussi, ou un champ
+  art/dringend/frist/erledigt/drole/funktion/leser lu). « Als erledigt markieren » → team_alle_erledigt_setzen sur une Erinnerung vivante pas faite.
+- a : drole → DROLE_LABEL (code inconnu → « Dispo »), sinon funktion brute. d : coches bleues si leser ≥ dispo + baustelle − 1, sinon doubles grises ;
+  sans leser/zaehler, pas de coche. b : team_reaktionen_lesen/setzen('team:alle'), même emoji = retrait (null) ; RPC absente → pas de bouton Reagieren.
+- 260970 dispo_gruppe_erledigt_setzen(p_id) câblée (repli silencieux) ; bouton derrière GRUPPE_ERLEDIGT_SERVER = false (consigne : pas de bouton
+  avant la pose). À LA POSE : passer le drapeau à true et vérifier que dispo_gruppe_lesen/gruppeNormalisieren rend `erledigt` (signature supposée (p_id text)).
+- Seed komm : drole/funktion, Erinnerung (frist = mercredi suivant), Dringend, leser 26, réactions. ÉCART à décider (A) : la palette montre ✅,
+  que 260700 refuse (six emojis) → ❤️ semé à sa place.
+- Mesures (bandes 120, tol 3) : dk anforderungen 1,99 · antraege 3,54 · aufgaben 1,37 · chats 2,09 · cockpit 3,82 · einstellungen 1,28 ·
+  mitteilungen 2,29 · postfach 4,00 · profil 1,98 ; ph anforderungen 4,22 · antraege 5,39 · aufgaben 2,40 · chat-offen 9,78 → 8,39 · chats 4,51 ·
+  mitteilungen 4,33 · postfach 8,06. LES 16 SOUS LE SEUIL.
+- Bancs : team-taps VERT 0 ; vitest dispoteam+demo+todo 525/525 (+1 skip ; modern-browser ① ② rouges seulement sous charge parallèle, verts seuls
+  et sur la base) ; eslint dispoteam+demo 0. App.jsx 22520, jetons non utilisés.
