@@ -1,8 +1,8 @@
 // KOMM-DESIGN-9 08.11.2026 — verdict 76dedf795d : cibles 44 et menu de la bulle, sur l'app réelle (dev LOCAL, ?dev=dispo&welt=komm).
-// ① CIBLES : à 390×844, 768×1024 et 1440×900, bloc du haut montré, les puces de filtre, Einstellungen / Profil du rail et les
+// ① CIBLES : à 390×844, 768×1024 et 1440×900, et au toucher en paysage 844×390 (réserve dt 13:47Z), bloc du haut montré, les puces de filtre, Einstellungen / Profil du rail et les
 //    réactions sous une bulle du fil ont une cible RÉELLE ≥ 44 × 44 : les 9 points d'un carré de 44 centré sur l'élément tombent
 //    sur lui (9 points du disque de 44, elementFromPoint — un ::after qui déborde compte, un voisin qui le recouvre ne compte pas).
-// ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844, 320×568, 667×375 et 568×320, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
+// ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844, 320×568, 667×375, 568×320 et 844×390, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
 //    « Markieren » y est, il marque (toast), et ⌄ est visible avec une cible 44. MJ-B5b (souris, 1440×900) : le menu de la DERNIÈRE
 //    bulle reste entier dans #msgs (retourné vers le haut). Échap ferme le menu.
 // Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|menu] ; MUTANT=ziele | hoch (CSS) → le banc doit être rouge ;
@@ -45,15 +45,20 @@ async function team(w, h, touch) {
   return { ctx, pa };
 }
 
-// 9 points d'une cible de 44 centrée : le centre, ±21 sur les axes, ±14 en diagonale (dans le disque de 44 : une cible
-// ronde de 44 compte, le hit-test suit border-radius). Chacun doit tomber sur l'élément (ou dedans).
-const PUNKTE = [[0, 0], [-21, 0], [21, 0], [0, -21], [0, 21], [-14, -14], [14, -14], [-14, 14], [14, 14]];
+// L'étendue RÉELLE de la cible : depuis le centre, pixel par pixel, combien de points tombent sur l'élément (ou dedans) vers la gauche,
+// la droite, le haut et le bas (elementFromPoint : un ::after qui déborde compte, un voisin ou un séparateur qui le recouvre ne compte
+// pas) ; largeur et hauteur ≥ 44. Plus les 4 diagonales à ±15 (une cible ronde de 44 compte : le hit-test suit border-radius).
+const PUNKTE = [[-15, -15], [15, -15], [-15, 15], [15, 15]];
 const CIBLE = ([sel, PUNKTE]) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => {
   e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
   const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const auf = (x, y) => { const p = document.elementFromPoint(x, y); return !!p && (p === e || e.contains(p)); };
+  const weit = (dx, dy) => { let n = 0; while (n < 40 && auf(cx + dx * (n + 1), cy + dy * (n + 1))) n++; return n; };
+  const ausdehnung = auf(cx, cy) ? [weit(-1, 0) + weit(1, 0) + 1, weit(0, -1) + weit(0, 1) + 1] : [0, 0];
   const daneben = [];
-  for (const [dx, dy] of PUNKTE) { const p = document.elementFromPoint(cx + dx, cy + dy); if (!p || !(p === e || e.contains(p))) daneben.push([dx, dy, p ? (p.getAttribute("data-anker") || p.tagName + "." + String(p.className).slice(0, 24)) : "rien"]); }
-  return { was: e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.textContent.trim().slice(0, 12), box: [Math.round(r.width), Math.round(r.height)], daneben };
+  if (ausdehnung[0] < 44 || ausdehnung[1] < 44) { const p = document.elementFromPoint(cx, cy + 23) || document.elementFromPoint(cx, cy); daneben.push(["étendue", ausdehnung.join("×"), p ? (p.getAttribute("data-anker") || p.tagName + "." + String(p.className).slice(0, 24)) : "rien"]); }
+  for (const [dx, dy] of PUNKTE) if (!auf(cx + dx, cy + dy)) { const p = document.elementFromPoint(cx + dx, cy + dy); daneben.push([dx, dy, p ? (p.getAttribute("data-anker") || p.tagName + "." + String(p.className).slice(0, 24)) : "rien"]); }
+  return { was: e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.textContent.trim().slice(0, 12), box: [Math.round(r.width), Math.round(r.height)], ausdehnung, daneben };
 });
 
 // ② menu : appui long par de VRAIS événements tactiles (CDP), puis tap.
@@ -71,9 +76,9 @@ const blase = (pa, derniere) => pa.evaluate((d) => { const l = [...document.quer
   const t = e.querySelector(".bub .txt").getBoundingClientRect(); return { x: Math.round(t.left + Math.min(20, t.width / 2)), y: Math.round(t.top + t.height / 2), id: e.getAttribute("data-m") }; }, derniere);
 
 try {
-  if (!NUR || NUR === "ziele") for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
-    const { ctx, pa } = await team(w, h, false);
-    const g = `${w}x${h}`;
+  if (!NUR || NUR === "ziele") for (const [w, h, touch] of [[390, 844, false], [768, 1024, false], [1440, 900, false], [844, 390, true]]) {
+    const { ctx, pa } = await team(w, h, touch);
+    const g = `${w}x${h}${touch ? " toucher" : ""}`;
     const liste = [...await pa.evaluate(CIBLE, ["#komm-maquette .chips .chip", PUNKTE]), ...await pa.evaluate(CIBLE, ["#komm-maquette .rail .rb.sm", PUNKTE])];
     if (!liste.length) rot.push({ g, was: "chips/rail", art: "fehlt" });
     if (!(await klick(pa, "team.zeile.team"))) rot.push({ g, was: "fil", art: "fehlt" });
@@ -85,7 +90,7 @@ try {
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {
-    for (const [w, h] of [[390, 844], [320, 568], [667, 375], [568, 320]]) {
+    for (const [w, h] of [[390, 844], [320, 568], [667, 375], [568, 320], [844, 390]]) {
       const { ctx, pa } = await team(w, h, true);
       const g = `${w}x${h} toucher`;
       await klick(pa, "team.zeile.team"); await pa.waitForTimeout(900);
@@ -99,6 +104,8 @@ try {
       if (await menuDa(pa)) rot.push({ g, was: "appui-court", art: "ouvre-le-menu" });
       await appuiLong(cdp, b.x, b.y, 650); await pa.waitForTimeout(500);
       const m = await menuDa(pa);
+      if (m) { const mc = await pa.evaluate(CIBLE, ['#komm-maquette [data-anker="team.blase.menu"] button', PUNKTE]); for (const z of mc) if (z.daneben.length) rot.push({ g, was: "menu " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); }
+      { const rx = await pa.evaluate(CIBLE, ["#komm-maquette .msgs .reacts button", PUNKTE]); for (const z of rx) if (z.daneben.length) rot.push({ g, was: "réaction " + z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 2) }); }
       if (!m) rot.push({ g, was: "appui-long", art: "pas-de-menu" });
       else if (m.t < m.ft - 1 || m.u > m.fu + 1) rot.push({ g, was: "menu", art: "hors-du-fil", box: [m.t, m.u, m.ft, m.fu].map(Math.round) });
       else if (!m.mark) rot.push({ g, was: "menu", art: "sans-Markieren" });

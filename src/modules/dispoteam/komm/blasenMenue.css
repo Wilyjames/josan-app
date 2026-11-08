@@ -8,3 +8,10 @@
   #komm-maquette.teamapp .m .chev{display:grid}
   #komm-maquette.teamapp .m .chev::after{content:"";position:absolute;top:50%;left:50%;width:var(--tap);height:var(--tap);transform:translate(-50%,-50%)}
 }
+/* Réserve dt 13:47Z (paysage 844×390) : au toucher, les boutons du menu font 44 — réactions rapides 44 × 44 (la rangée passe à la
+   ligne si la place manque), lignes Anheften / Markieren à 44 de haut. */
+@media (hover:none),(pointer:coarse){
+  #komm-maquette.teamapp .km-menu .rx{flex-wrap:wrap}
+  #komm-maquette.teamapp .km-menu .rx button{width:var(--tap);height:var(--tap)}
+  #komm-maquette.teamapp .km-menu>button{height:auto;min-height:var(--tap)}
+}
