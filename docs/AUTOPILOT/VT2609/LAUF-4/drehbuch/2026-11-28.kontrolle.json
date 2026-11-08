@@ -762,7 +762,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1492"
+     "quelle": "src/modules/chat/repository.js:1494"
     }
    },
    "erwartet": {
@@ -855,7 +855,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:chatindex",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/chat/repository.js:1492"
+      "clefQuelle": "src/modules/chat/repository.js:1494"
      },
      {
       "was": "état final",
@@ -892,7 +892,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:chatindex",
-      "clefQuelle": "src/modules/chat/repository.js:1492"
+      "clefQuelle": "src/modules/chat/repository.js:1494"
      },
      "endzustand": "le rejeu de la file relit l'index frais et applique le second décalage après le premier : les fils de block 8 et plus sont décalés de +2, ceux de block 4 à 7 de +1 ; state:chatindex reste cohérent avec les clés ; deux lignes faeden_verschoben ; aucun message écrit entre-temps n'est perdu"
     }
