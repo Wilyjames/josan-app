@@ -82,3 +82,14 @@ Relecteur : C.rel-cets · 08.11.
   - kontrast-dunkel attend des délais fixes (2,5 s et 5 s) ;
   - compteurs d'onglets à 1,93:1 en sombre (A1, --mx-team-zahl), listés mais non jugés.
 - Verdict, pour ma part : ACCEPTÉ. La porte (7,06 %) et la réserve de 124 px relèvent de C.rel-k4.
+
+## B1-r6 bis · 93e6861387 (dub2) : B2 réconciliée (21d9304fbf) et coque bb8e
+- Contient bb8e336ce4, 21d9304fbf et e52ce1643f. Merge-tree contre la coque 5635f4d2a8 et contre la base 8af76ac805 : PROPRES.
+- Invariants 22520/1901/21440. ESLint 0 (maTeamB1, maTeamB2, seed-prod-banc). Build 0.
+- seed-prod-banc : 12 marques, union B1 + bobe + pal-chat-014, exit 0. Aucune chaîne du seed B1 ou B2 dans dist (10 sondées).
+- Charte : klassen 0, schrift 0. Le banc lit team-b1.css, team-b2.css et MQ2_CSS.
+- Bancs maTeamB1 + B2 + ma-design + maDesign2 + maHeute + charte : 303/303.
+- Mutants, 2 tués sur 2 (plus un essai B3 raté, non compté) :
+  - surcharge du dégradé 110deg remise → ⑤ rouge ;
+  - borne bureau `height:100vh;overflow:hidden` retirée → ⑧ rouge.
+- Verdict, pour ma part : ACCEPTÉ. La porte (6,27 / 5,71 %) relève de k4.
