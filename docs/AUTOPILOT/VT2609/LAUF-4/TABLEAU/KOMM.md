@@ -190,3 +190,16 @@ CE QUI FAIT L'ÉCART, dans l'ordre du gain :
 4. Fil Ganzes Team : Termin, épinglé, PDF absents (pas de serveur) — question posée à A (a : seed + affichage ; b : écart accepté) ; sans réponse = (b).
 5. Toast « Neue Benachrichtigung » de la démo d'app (seedeDemoNotifications, App.jsx L1481) à couper sous welt=komm (jeton A ou notifications/repository.js).
 Rouges : seulement les hérités + les 5 bancs !important signalés à A (B tranche). ESLint vert sur les fichiers touchés.
+ORDRES DE A REÇUS APRÈS LE RECYCLE (03:30–03:39Z), à exécuter par la suite, AVANT le reste :
+0. !important — voie 1b (règle permanente : jamais relever un plafond ni déroger). Script scripts/maquette/team-sans-important.mjs :
+   chaque déclaration `!important` sort de sa règle et est réémise SANS !important dans une règle jumelle, placée juste APRÈS, à spécificité
+   renforcée mécaniquement (ex. `.teamapp.teamapp.teamapp <sél>` ou :is() doublé), ordre relatif des surcharges conservé ; src/styles/team.js
+   régénéré par ce script. Vérifier : 0 !important ; p0/p1/p2/p3/charte4b verts SANS les toucher ; porte toujours sous la palette.
+   Si l'écart monte : envoyer à A les vues fautives + images des différences, et attendre son avis sur CE point seulement.
+   (Attention : team-kollision.js (0,1,0) et kommRahmen.css doivent rester sous les jumelles renforcées.)
+4'. Termin + épinglé = option (a) : serveur existant, pas encore posé — CH-13 migration 20261108240000 (branche team-dispo-server-k5, d64fee68f4,
+   droit schreiben.chat_anheften) ; AU-07 migration 20261108240400 umfragen_termine (0f68c278f4). Lire leurs RPC sur ces branches, brancher affichage
+   ET actions sur leurs vrais noms ; seed welt=komm porte les champs ; migration absente = échec propre affiché, aucune écriture de remplacement.
+   PDF dans un groupe Dispo = MANQUE SERVEUR (liste blanche dispo_gruppe_senden) : zone d'affichage prête, noté « manque serveur ». Porte mesurée avec ces zones.
+Ordre de Wilfrid : plus d'arrêt sur décision — option recommandée ou la plus réversible, une ligne « DÉCIDÉ : … parce que … » dans le RENDU.
+Interdits : relever une borne, DELETE, SQL, App.jsx sans jeton, fichiers d'une autre fenêtre, données d'exemple en prod.
