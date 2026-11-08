@@ -1,13 +1,7 @@
-SYNC A 11:40Z (Wilfrid, 3e) — état de référence.
-PROD = STAGING = 407c22c317 / index-CpR-vUW_.js ; base hotfix 789859abbb. Prochaine prod = phrase de Wilfrid.
-ORDRE WILFRID : corriger vite, une tête par lot ; les 5 rouges hérités TOUS corrigés (aucune borne montée, aucun masquage).
-
-TÊTES CHEZ C (à juger dès arrivée)
-- 1b claude/ma-design 82ae2c0030 : liste 12d7 complète + todoKarten/TabBadges/⑨ (vérifier que les ajouts aux listes du banc ne sont pas des bornes montées) ; .mc-frist vert.
-- 2b claude/ma-design-2 557db37105 : k4 ✓ ; Jetzt nachtragen absent, feuille sans saisie. Suite 2b : seed chat daté relativement à l'horloge du monde (« 09.11. »), refusion 82ae.
-- KOMM-10 claude/komm-design 0b1a9b660a : k4 15/16 ; suite : titre du fil rogné (masqué, 390), fil 32 px trop haut + carte Termin + chevron (dk-profil 6,52), ChatTermin, contraste rail/liste/fil, U1–U4/MJ-U1 restants, E9/E10/E13–E16.
-- KOMM-9 claude/komm-design-9 c2c9587db1 : rubriques E3–E20, D1, D5, T5, contraste palette corrigé ; E8 attend B.ks3 (270500).
-- ks2 6c7bfa72ae : rel-trig ✓ ; aud-droits en cours → A pose 270100–270400 en staging dès ✓ ; « for update » dû avant prod.
-- B : B1-r7 (tête finale B1 + MaTeamHeld), B3 fb132094f0+, c1 3d917726b0 / c2 55d0292753, k5 (--mx-ic-m), B.ks3 E8.
-
-ESSAI DE TRAIN : coord/essai-train-ma 140a246be8 (7 lots fusionnés, chaîne + 2 portes 0, build 0) ; suite complète en cours ; 82ae y entre ensuite. Au train réel, A recale kontrollen ①⑦ (citation drehbuch repository.js:574).
+SYNC A 11:52Z (Wilfrid) — delta depuis 11:40Z.
+- STAGING : komm-serveur-2 fusionné dans hotfix 0b072c4552 ; 270100–270400 posés en staging (relus). NOUVELLE BASE hotfix pour tous = 0b072c4552. Prod inchangée 407c22c317.
+- Numéros : 270500 (E8) et 270600 (verrou Prüfer) définitifs ; 270600 doit être en staging avant toute prod de 270100.
+- E8 « n von m » tranché (m = destinataires actifs, n = réponses faites selon la source ; serveur compte).
+- Têtes A chez C : 1b 82ae2c0030 (liste 12d7 + 3 rouges hérités : vérifier strictement les levées de banc) ; 2b 92e99f45b1 (seed relatif + 82ae ; file 2b vide) ; KOMM-9 992d3bdab4 (E8 lecture ; file vide) ; KOMM-10 0b1a9b660a (suite en cours : titre rogné, fil 32 px, ChatTermin, contraste, U1–U4/MJ-U1, E9–E16, E8 création).
+- Essai de train : 1b monte l'essai 3 sur 0b072c4552 avec 92e9, 992d, c1 3d91 / c2 55d0, k5 90bf, B3 le plus récent, B1-r7 dès son sha. Rouge vu sur l'essai 2 : v10.ladewache-echter-geste (origine en cours).
+- Attendu de B : B1-r7 (sha), B3 complet, verrou 270600, E8 aud-droits.
