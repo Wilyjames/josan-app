@@ -55,6 +55,14 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
 .maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
 .maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:${ZIEL};margin-top:var(--sp-2);align-self:center}
+/* M20 (A, inventaire MA) : cible 44 px dans Plan et Stunden, par le jeton --mx-ziel de la coque (1b) et la même zone
+   invisible centrée (::after) : pied du Plan « Wecker laden / Push aufs Handy / Notfall » (42 au bureau), liens du
+   panneau de la Schicht, « … kopieren » (.mx-cpy, 26 × 26, déjà en position absolue), « Tag / Woche / Monat » (25 au
+   bureau). Les segments se touchent : la zone d'un segment mordrait sur son voisin → largeur vraie --mx-ziel + --sp-1 (à 44 juste, le
+   point du bord tombe chez le voisin à l'arrondi). */
+.maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-seg.mx-q-rechts button){position:relative}
+.maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-cpy,.mx-seg.mx-q-rechts button)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+.maapp .mx-seg.mx-q-rechts button{min-width:calc(var(--mx-ziel) + var(--sp-1))}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 
