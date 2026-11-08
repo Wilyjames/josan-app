@@ -16,3 +16,10 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
 
 ## État
 - 08.11.2026 — RENDU adf873092b ; numéro 270500 confirmé définitif par A (vg6i).
+- 08.11.2026 — B.ks3-r : règle n/m A 8g45 appliquée dans 270500 (SQL CHANGÉ, team_anforderungen_lesen seule) :
+  m = destinataires actifs (team_ma_konto) au lieu de tous ; n = erledigt OU (Unterweisung) Lesebestätigung du
+  message source ; m = 0 → n = m = null. Pas de nouvelle fonction, manifeste inchangé (vergleich EXIT 0).
+  Banc 24/24 : « Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 » ; mutants M5 (m compte les
+  retirés), M6 (sans unterwiesen), M7 (sans garde m = 0) tués ; ancien 270500 → 6 rouges (5 von 10, 1 von 6, 0 von 1) ;
+  KE8_ROT=1 → 23 rouges. Fusion coord/hotfix-accueil 0b072c4552 (LIENS seul).
+REPRENDRE ICI : bancs de garde rejoués (voir RENDU) ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
