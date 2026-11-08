@@ -440,9 +440,9 @@ export const MA_APP_CSS = `
 .maapp .mx-srow.st:hover{background:none}
 .maapp .mx-srow.dim .mx-tx b{color:var(--tx-muted)}
 .maapp .mx-srow.dim .mx-hh{color:var(--tx-muted)}
-.maapp .mx-sdt{width:44px;flex:none;display:flex;flex-direction:column}
+.maapp .mx-sdt{width:50px;flex:none;display:flex;flex-direction:column}
 .maapp .mx-sdt small{font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--tx-muted);text-transform:uppercase}
-.maapp .mx-sdt b{font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
+.maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
 .maapp .mx-srow .mx-tx{flex:1;min-width:0}
 .maapp .mx-srow .mx-tx b{display:block;font-size:var(--fs-lg);font-weight:var(--fw-text)}
 .maapp .mx-srow .mx-tx small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:clip}

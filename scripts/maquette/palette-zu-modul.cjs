@@ -28,6 +28,9 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// Verlauf (Stunden) : « 09.11. » en graisse 800 mesure 46,8 px (Inter 15 px, chiffres tabulaires) ; 44 px le cassait (A, 08.11 04:08Z).
+ersetze(".maapp .mx-sdt{width:44px;", ".maapp .mx-sdt{width:50px;");
+ersetze(".maapp .mx-sdt b{font-size:var(--fs-lg);", ".maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);");
 ersetze("@media (max-width:1023px){\n", "@media (max-width:1023px){\n  .maapp .mx-side{display:none}\n");
 ersetze("@media (min-width:1024px){\n", "@media (min-width:1024px){\n  .maapp .mx-tabbar{display:none}\n");
 // Coquilles de préfixe : hors commentaires, sélecteur par sélecteur.
