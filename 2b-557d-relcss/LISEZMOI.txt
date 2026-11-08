@@ -1,0 +1,1 @@
+2b 557db37105 — C.rel-css. rs.cjs Plan + Stunden, 16 tailles en clair et 5 en sombre réel. Seul écart avec 2d81 (p2-light.log, sur coord/preuves-ma-design-2 d15ec45127) : Menü 44, venu de la coque. jn.cjs : la tuile « Jetzt nachtragen » reste rendue hors nurLesen (114×133, non couverte).

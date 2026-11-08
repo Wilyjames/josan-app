@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await ctx.newPage();
+await p.goto('http://localhost:5233/ma/heute?dev=ma&welt=palette&mid=ma-13');await p.waitForSelector('.maapp');await p.waitForTimeout(2500);await p.locator('.mx-tabbar button:has-text("Stunden")').first().tap();await p.waitForTimeout(1000);
+const j=p.locator('.maapp :text("Jetzt nachtragen")');console.log('Jetzt nachtragen',await j.count());if(await j.count()){const r=await j.first().evaluate(e=>{const b=e.closest('button,a,[role=button]')||e;b.scrollIntoView({block:'center'});const q=b.getBoundingClientRect();const c=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return Math.round(q.width)+'x'+Math.round(q.height)+(b.contains(c)?'':' COUVERT')});console.log(r)}
+await b.close()})();
