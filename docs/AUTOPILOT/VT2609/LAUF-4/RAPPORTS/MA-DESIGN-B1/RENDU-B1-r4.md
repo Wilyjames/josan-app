@@ -31,7 +31,7 @@ Exception tenue : cible tactile ≥ 44 px.
 
 Décisions validées par B, reprises : « Neue Nachricht » ouvre le fil Disposition ; Umfrage, Termin, Sprache et Korrektur restent dans ChatFil (« Alle Funktionen ») ; CH-03 en brouillon prérempli.
 
-## ÉCART PROPOSÉ — incohérence entre deux images (A décide ; B a tranché « 3 » provisoirement)
+## ÉCART TOLÉRÉ A 5rfs — incohérence entre deux images (BS-014 : 3 non-lus)
 Ligne BS-014 de Team : **3** non-lus, alors que team.png en montre **1** ; heute-vor.png montre « Schicht-Chat BS-014 · 3 ».
 C'est le même fil (b_09-11-15-11-26_b0) dans un seul monde de données : demande de A (6ak0), tranchée par B.
 Côte à côte : `b1r4-ecart-bs014-1-contre-3.png`.
