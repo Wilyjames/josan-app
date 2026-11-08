@@ -41,8 +41,8 @@
   "selecteur": "#wsheet",
   "prefixe": "c2-",
   "portee": "mac2",
-  "jsx": "src/modules/ma-design/MaC2Einreichen.jsx",
-  "css": "src/modules/ma-design/ma-c2-einreichen.css",
+  "jsx": "src/modules/ma-einreichen/MaC2Einreichen.jsx",
+  "css": "src/modules/ma-einreichen/ma-c2-einreichen.css",
   "viewport": [
     390,
     844

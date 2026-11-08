@@ -1,0 +1,28 @@
+{
+  "quelle": "Conversion brute team.html#ma (MaC2Einreichen.jsx) → composants de la palette (maquettes/palette/files/ma-app-komponenten.css). Choix au plus près, notés au RENDU.",
+  "klassen": {
+    "mac2": null,
+    "c2-ph-sheet": "mx-scrim on", "c2-sh": "mx-sheet on", "c2-sh-grab": null,
+    "c2-sh-h": "mx-sh-h", "c2-fh": "mx-sh-h", "c2-fh-ic": "mx-tic", "c2-fh-t": null,
+    "c2-ib": "mx-x", "c2-i": "mx-i", "c2-xs": "mx-xs", "c2-chv": "mx-chev",
+    "c2-sh-lead": "mx-lead", "c2-sh-lbl": "mx-eg-h", "c2-sh-quick": "mx-qt", "c2-qt": null, "c2-qi": "mx-tic",
+    "c2-sh-grp": "mx-eg", "c2-ar": "mx-erow", "c2-ai": "mx-tic", "c2-at": "mx-tx", "c2-sh-foot": "mx-hint2",
+    "c2-fh-route": "mx-info", "c2-sh-form": "mx-sh-b", "c2-f2": null,
+    "c2-fx": "mx-fld", "c2-fx-d": "mx-fld", "c2-bare": null, "c2-pair": null, "c2-fx-l": null, "c2-fx-in": null,
+    "c2-fx-sel": null, "c2-fx-sep": null, "c2-fx-wd": null, "c2-empty": null, "c2-eur": null,
+    "c2-seg2": "mx-seg", "c2-n4": null, "c2-fx-sum": "mx-hint2", "c2-fld-note": "mx-hint2", "c2-uk": null,
+    "c2-fx-file": "mx-file", "c2-ff-ic": "mx-tic", "c2-ff-t": "mx-tx", "c2-ff-p": null,
+    "c2-fx-tip": "mx-info", "c2-fx-foot": "mx-sh-f", "c2-sh-err": "mx-sd-warn sm", "c2-sh-go": "mx-btn gold",
+    "c2-wpk": "mx-eg", "c2-pk-r": "mx-erow", "c2-pk-c": null, "c2-pk-t": "mx-tx", "c2-pk-dis": "mx-hint2",
+    "c2-ckx": "mx-chk sm", "c2-or": null, "c2-ovf": null, "c2-ast": "mx-mst", "c2-rd": null, "c2-bl": null,
+    "c2-warn": "mx-sd-warn sm"
+  },
+  "farben": {
+    "#ea0038": ["--st-gefahr", "--st-gefahr-fl"],
+    "#e68a00": ["--st-warn", "--st-warn-fl"], "#b5651d": ["--st-warn", "--st-warn-fl"],
+    "#00a884": ["--st-ok", "--st-ok-fl"],
+    "#1f7aec": ["--st-info", "--mx-info-fl"], "#3d7a9c": ["--st-info", "--mx-info-fl"],
+    "#7b5cd6": ["--lila", "--lila-fl"], "#c87fd5": ["--lila", "--lila-fl"],
+    "#5f7ea0": ["--tx-body", "--grund"]
+  }
+}

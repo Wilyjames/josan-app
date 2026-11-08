@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { einreichenGruppen, einreichenZiel } from "../einreichen.js";
 import { einreichenAbteilungLabel } from "../einreichenZiel.js";
-import MaC2EinreichenBlatt from "../../ma-design/MaC2EinreichenBlatt.jsx";
+import MaC2EinreichenBlatt from "../../ma-einreichen/MaC2EinreichenBlatt.jsx";
 
 /** La feuille seule (étape 3) : les groupes, chaque ligne avec son icône de couleur, son titre,
  *  son destinataire (einreichenAbteilungLabel, table unique) et un chevron. */
