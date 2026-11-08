@@ -1,0 +1,1 @@
+KOMM-9 e9a3d8560c — C.rel-css. km9.cjs : chaque rubrique du rail, 7 tailles × clair/sombre (data-theme). Mesure : textes < 4,5:1 (fond opaque), débordements, cibles tactiles (zone 44 par 9 points). Base KOMM-8 4c6d83ca18 : k8-*.log.
