@@ -306,7 +306,7 @@ DÉCIDÉ :
 - Mitteilungen : « Verweis: Verweis: » gardé — la palette l'affiche ainsi (seule référence) ; ma correction de doublon retirée.
 - Pied « Vorschau: Neue Nachricht empfangen » non ajouté : le service worker (public/sw.js) montre le vrai titre et le vrai texte,
   la phrase serait fausse.
-- Jetons d'avatar de la palette gardés (AVC, « couleurs vives → statuts sourds, voulu » INTEGRATION.md) : le grand avatar de
+- [ANNULÉ 08.11 « tout corriger » → couleurs de la palette, jetons C.teamAv* en question chez A] Jetons d'avatar de la palette gardés (AVC, « couleurs vives → statuts sourds, voulu » INTEGRATION.md) : le grand avatar de
   dk-profil pèse 2,21 points à lui seul ((85,146,203) image / (104,135,171) jeton, 32 sur le bleu).
 - Règles des Anträge : les vrais droits du dev nomment plus de profils que l'image → 2 lignes de plus ; pas réécrites.
 RESTE (expliqué) : chaque vue dk porte ≈ 2,8–3,3 points dans le fil « Ganzes Team » de droite : la carte Erinnerung
@@ -348,7 +348,7 @@ le rail comme l'image ph-chat-offen (376 px de messages) ; ph-chat-offen revient
 ## KOMM-DESIGN-4 → KOMM-DESIGN-5 — RECYCLE (08.11, ~05:52Z), reprendre ICI
 Tête b696dcdf02 + cette passation. RENDU b696dcdf02 (seuil 389) chez C (bus yos8) : attendre le verdict relayé par A.
 Ordre de A en cours (05:51Z) : continuer les écarts KOMM qui ne touchent pas le serveur, sans toucher la règle 389 ; rendre chaque tête.
-Restent au-dessus du seuil (bandes+tol3) : dk-mitteilungen 6,26 · dk-antraege 7,64 · dk-profil 8,69 — écarts déjà ACCEPTÉS par A
+Restent au-dessus du seuil (bandes+tol3) : dk-mitteilungen 6,26 · dk-antraege 7,64 · dk-profil 8,69 — écarts autrefois acceptés — ANNULÉS (consigne « tout corriger », 08.11) : à corriger, voir la liste RESTE ci-dessous
 (Erinnerung du fil Ganzes Team refusée par le serveur ≈ 3 pts par vue dk, jeton AVC[0] 2,21 pts sur dk-profil, vrais droits du dev
 dans les Anträge). ph-* : tous sous 11 % sauf ph-chat-offen (manques serveur a–g confiés à B.k7). dk-cockpit : coque, hors porte.
 Pistes non serveur encore ouvertes :
@@ -366,7 +366,7 @@ Fait (aucun serveur touché, règle 389 intacte, App.jsx 22520) :
 - Mitteilungen : l'emoji de tête 🎤 / 📊 d'un aperçu devient l'icône de la palette (pvIcon : mic / poll), texte réel gardé ;
   une Umfrage compte dans « Aufgaben ». Banc komm-rubriken rouge → vert. ph-mitteilungen 6,55 → 6,46 ; dk 6,26 inchangé.
 - Bandes 240 et 720 de dk-mitteilungen : le recalage (dy −60…−128) suit le fil « Ganzes Team » de droite, collé en bas et plus
-  court de ≈ 95 px sans la carte Erinnerung (écart ACCEPTÉ) ; la liste de gauche, juste à dy 0, paie ce décalage
+  court de ≈ 95 px sans la carte Erinnerung (ex-écart accepté, ANNULÉ : Erinnerung des groupes → B.k7-s, MANQUE 5) ; la liste de gauche, juste à dy 0, paie ce décalage
   (≈ 1,9 pt). Couleurs d'avatar : jetons DÉCIDÉS. Rien d'autre de non serveur à prendre côté liste.
 - Sombre (kommRahmen.css, bloc KOMM-DESIGN-4 complété ; le clair ne bouge pas) : puces non pressées, icônes du rail non
   actives, boutons des en-têtes (✓✓, recherche, ⋮) en --tx-muted / --icon (avant (38,50,69) sur (20,25,34)) ; piste de
@@ -393,3 +393,10 @@ RESTE ph-chat-offen, pas à moi :
   du store (seed : « Einsatzplan KW 46 prüfen und freigeben », für mich, von MA-1, Frist Freitag, zugewiesen ; + 1 vergeben).
 - Serveur (B.k7-s) : MANQUES 1–4 ci-dessus (rôle, réactions, Erinnerung/Dringend, coches) + 6 (non-lus et auteur des groupes :
   Dispo « 4 », Einsatzleitung « 1 », préfixe « MA-1: », Chats 5 → 4).
+
+KOMM-DESIGN-5 · « tout corriger » (CONSIGNE-TOUT-CORRIGER.md) — plus aucun écart accepté dans cette page. RESTE, avec propriétaire :
+- Avatars / couleurs de nom = 12 couleurs de la palette : KOMM-5, en attente de A (hex dans C, tokens.js — fichier de la maison).
+- Aufgaben « 1 » + liste ph-aufgaben : propriétaire du store todo/koordination (seed monde komm).
+- Droits du dev dans le monde démo (Anträge comme l'image) : KOMM-5 après la coque (seed des droits du monde komm).
+- Serveur : MANQUES 1–7 → B.k7-s (numéros de migration par A) ; câblage client par KOMM-5 dès que les RPC existent.
+- dk-cockpit 16,00 % : coque Dispo (Kopfleiste une rangée, ordre du menu) — question posée à A (qui la prend).
