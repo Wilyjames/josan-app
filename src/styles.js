@@ -556,9 +556,9 @@ td.r,th.r{white-space:nowrap}
    vide un jour. Meme ambre que .wm-warn — le vocabulaire de l'avertissement
    existe deja dans cette mosaique, on ne lui en invente pas un second. */
 .wm-del.kaskade{color:#F0C674}
-/* 08.11.2026 · E1 (A 6e73, verdict C.rel-css d3du) : dès 600 px, le Kasten ouvert reste COLLÉ en bas de la fenêtre, là où la ligne a été tapée (il ne s'ouvre plus 4300 px plus bas) ; il défile dedans. Sous 600 px, rien ne change. */
-:root{--wm-kasten-hoch:62vh}
-@media (min-width:600px){.k2-detail{position:sticky;bottom:0;z-index:30;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;background:var(--flaeche);box-shadow:var(--sh-2)}}
+/* 08.11.2026 · E1 (A 6e73, verdict C.rel-css d3du) : dès 600 px, le Kasten ouvert reste COLLÉ en bas de la fenêtre, là où la ligne a été tapée (il ne s'ouvre plus 4300 px plus bas) ; il défile dedans. Sous 600 px de large, rien ne change. E2 (6ics) : fenêtre basse (< 600 px de haut, paysage) : la tête collée prend 178 px, il ne reste pas de quoi partager plan et Kasten → la feuille fixe du téléphone. E3 (6ics) : le coin du J (.jd-knopf, 56 px à 16 px du bord) reste vide dans le Kasten collé, aucun bouton dessous. */
+:root{--wm-kasten-hoch:62vh;--wm-j-raum:calc(56px + var(--sp-4) + var(--sp-2))}
+@media (min-width:600px) and (min-height:600px){.k2-detail{position:sticky;bottom:0;z-index:30;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;background:var(--flaeche);box-shadow:var(--sh-2);padding-right:var(--wm-j-raum)}}@media (min-width:600px) and (max-height:599px){.k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;z-index:70;background:var(--flaeche);border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:var(--sh-2);padding:10px 8px calc(18px + env(safe-area-inset-bottom))}}
 
 /* ---------- WhatsApp-Export (Premium) ---------- */
 .wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}

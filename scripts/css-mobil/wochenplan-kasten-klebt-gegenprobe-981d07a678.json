@@ -1,0 +1,379 @@
+{
+ "mutant": false,
+ "rot": 10,
+ "out": [
+  {
+   "w": 390,
+   "h": 844,
+   "abstand": 0,
+   "sprung": 0,
+   "mbB": 121,
+   "band": 135,
+   "kopf": 0,
+   "padR": "8px",
+   "j0": {
+    "j": [
+     342,
+     790,
+     386,
+     834
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     342,
+     790,
+     386,
+     834
+    ],
+    "n": 0,
+    "was": [],
+    "schritte": 90
+   },
+   "kTop": 135,
+   "kBottom": 844,
+   "kH": 709,
+   "zTop": 466,
+   "zBottom": 510,
+   "H": 844,
+   "pos": "fixed",
+   "scroll": 421,
+   "heute": [],
+   "R": []
+  },
+  {
+   "w": 600,
+   "h": 900,
+   "abstand": 0,
+   "sprung": 0,
+   "mbB": 125,
+   "band": 144,
+   "kopf": 0,
+   "padR": "8px",
+   "j0": {
+    "j": [
+     528,
+     828,
+     584,
+     884
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     528,
+     828,
+     584,
+     884
+    ],
+    "n": 0,
+    "was": [],
+    "schritte": 71
+   },
+   "kTop": 144,
+   "kBottom": 900,
+   "kH": 756,
+   "zTop": 494,
+   "zBottom": 538,
+   "H": 900,
+   "pos": "fixed",
+   "scroll": 430,
+   "heute": [],
+   "R": []
+  },
+  {
+   "w": 667,
+   "h": 375,
+   "abstand": 76,
+   "sprung": 129,
+   "mbB": 117,
+   "band": -35,
+   "kopf": 178,
+   "padR": "0px",
+   "j0": {
+    "j": [
+     595,
+     303,
+     651,
+     359
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     595,
+     303,
+     651,
+     359
+    ],
+    "n": 6,
+    "was": [
+     "INPUT",
+     "Soll",
+     "Kunde",
+     "Schicht-Details",
+     "wie gemeldet",
+     "Problem\n▾"
+    ],
+    "schritte": 59
+   },
+   "kTop": 143,
+   "kBottom": 375,
+   "kH": 233,
+   "zTop": 50,
+   "zBottom": 67,
+   "H": 375,
+   "pos": "sticky",
+   "scroll": 2254,
+   "heute": [
+    0
+   ],
+   "R": [
+    {
+     "art": "plan-verdeckt",
+     "was": "Band -35 px < 80"
+    },
+    {
+     "art": "niedrig-nicht-blatt",
+     "was": "sticky"
+    },
+    {
+     "art": "unter-j-defilement",
+     "was": "INPUT|Soll|Kunde|Schicht-Details|wie gemeldet|Problem\n▾"
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "abstand": 78,
+   "sprung": 134,
+   "mbB": 109,
+   "band": -9,
+   "kopf": 157,
+   "padR": "0px",
+   "j0": {
+    "j": [
+     772,
+     318,
+     828,
+     374
+    ],
+    "n": 1,
+    "was": [
+     "INPUT"
+    ]
+   },
+   "j1": {
+    "j": [
+     772,
+     318,
+     828,
+     374
+    ],
+    "n": 5,
+    "was": [
+     "INPUT",
+     "🧠 Assistent: 2",
+     "Schicht-Details",
+     "×",
+     "Problem\n▾"
+    ],
+    "schritte": 53
+   },
+   "kTop": 148,
+   "kBottom": 390,
+   "kH": 242,
+   "zTop": 53,
+   "zBottom": 70,
+   "H": 390,
+   "pos": "sticky",
+   "scroll": 1796,
+   "heute": [
+    0
+   ],
+   "R": [
+    {
+     "art": "plan-verdeckt",
+     "was": "Band -9 px < 80"
+    },
+    {
+     "art": "niedrig-nicht-blatt",
+     "was": "sticky"
+    },
+    {
+     "art": "unter-j-offen",
+     "was": "INPUT"
+    },
+    {
+     "art": "unter-j-defilement",
+     "was": "INPUT|🧠 Assistent: 2|Schicht-Details|×|Problem\n▾"
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "abstand": 244,
+   "sprung": 375,
+   "mbB": 117,
+   "band": 211,
+   "kopf": 178,
+   "padR": "0px",
+   "j0": {
+    "j": [
+     696,
+     952,
+     752,
+     1008
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     696,
+     952,
+     752,
+     1008
+    ],
+    "n": 4,
+    "was": [
+     "INPUT",
+     "Schicht-Details",
+     "wie gemeldet",
+     "Problem\n▾"
+    ],
+    "schritte": 52
+   },
+   "kTop": 389,
+   "kBottom": 1024,
+   "kH": 635,
+   "zTop": 129,
+   "zBottom": 145,
+   "H": 1024,
+   "pos": "sticky",
+   "scroll": 2305,
+   "heute": [
+    0
+   ],
+   "R": [
+    {
+     "art": "unter-j-defilement",
+     "was": "INPUT|Schicht-Details|wie gemeldet|Problem\n▾"
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "abstand": 57,
+   "sprung": 198,
+   "mbB": 105,
+   "band": 87,
+   "kopf": 205,
+   "padR": "0px",
+   "j0": {
+    "j": [
+     952,
+     696,
+     1008,
+     752
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     952,
+     696,
+     1008,
+     752
+    ],
+    "n": 4,
+    "was": [
+     "Kunde",
+     "INPUT",
+     "Schicht-Details",
+     "Problem\n▾"
+    ],
+    "schritte": 56
+   },
+   "kTop": 292,
+   "kBottom": 768,
+   "kH": 476,
+   "zTop": 218,
+   "zBottom": 235,
+   "H": 768,
+   "pos": "sticky",
+   "scroll": 1921,
+   "heute": [
+    0
+   ],
+   "R": [
+    {
+     "art": "unter-j-defilement",
+     "was": "Kunde|INPUT|Schicht-Details|Problem\n▾"
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "abstand": 91,
+   "sprung": 289,
+   "mbB": 93,
+   "band": 130,
+   "kopf": 212,
+   "padR": "0px",
+   "j0": {
+    "j": [
+     1368,
+     828,
+     1424,
+     884
+    ],
+    "n": 0,
+    "was": []
+   },
+   "j1": {
+    "j": [
+     1368,
+     828,
+     1424,
+     884
+    ],
+    "n": 5,
+    "was": [
+     "🧠 Assistent: 2",
+     "Schicht-Details",
+     "INPUT",
+     "×",
+     "Problem\n▾"
+    ],
+    "schritte": 49
+   },
+   "kTop": 342,
+   "kBottom": 900,
+   "kH": 558,
+   "zTop": 234,
+   "zBottom": 251,
+   "H": 900,
+   "pos": "sticky",
+   "scroll": 1779,
+   "heute": [
+    0
+   ],
+   "R": [
+    {
+     "art": "unter-j-defilement",
+     "was": "🧠 Assistent: 2|Schicht-Details|INPUT|×|Problem\n▾"
+    }
+   ]
+  }
+ ]
+}
