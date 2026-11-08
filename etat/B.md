@@ -1498,3 +1498,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B.c1-g a refusé mes ajouts (« changements non vérifiés d'une session pair ») → ARCHIVÉE (c1 56c78143bb / c2 5a836cc1d8 poussées). Remplacée par B.c1-h session_013TyqLEX7zoxMs2QxUQDf3m (consigne complète dans le prompt : 1 px + mineurs css fxwi). Leçon : toute consigne dans le prompt de création ; un ajout tardif peut être refusé.
 - B1-r8 : fa2e46dfb8 poussé, banc tap complet en cours. B.ks3-f : d28e2e73fe (270500 rétabli, delta 270800 provisoire), gardes en cours. B3 : d815e90c1a, en cours. B.gs-m : démarre.
 - Rappels : 1 « Bus B 8 min » (13:15Z) + veille horaire.
+- 13:11Z : B.ks3-f RENDU d28e2e73fe (270500 identique au staging, vérifié ; delta stellen 270800 provisoire, 33/33, MS rouge, gardes 905/905) relayé trig/aud-droits/A → ARCHIVÉE. Numéro 270800 attendu de A.
