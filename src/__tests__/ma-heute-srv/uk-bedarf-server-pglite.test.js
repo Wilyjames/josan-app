@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · B.k5 · lot ma-heute-srv — « Unterkunft-Bedarf offen » mené par le SERVEUR
-//  (migration 20261108250700_waechter_uk_bedarf.sql), PGlite, toutes les migrations.
+//  (migration 20261108250800_waechter_uk_bedarf.sql), PGlite, toutes les migrations.
 //  DONNÉES INVENTÉES. Conditions de B : ① plan borné, ② parité cas par cas, ③ les
 //  deux formes de clé, ④ inerte avant la passation, ⑤ 3 mutants tués.
 //   ① PARITÉ : pour le même plan (semaines PACKÉES au magasin, dépliées par

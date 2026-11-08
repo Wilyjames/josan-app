@@ -501,7 +501,7 @@ begin
     end;
   end if;
 
-  -- ⑤ 08.11.2026 (B.k5, 250700) : der Unterkunft-Bedarf — NUR wenn der Server die
+  -- ⑤ 08.11.2026 (B.k5, 250800) : der Unterkunft-Bedarf — NUR wenn der Server die
   --    Familie führt (uebernommen). Sonst führt sie der Browser (UnterkunftWaechter),
   --    und der Server schweigt.
   if 'uk-bedarf' = any (u.uebernommen) then
@@ -532,5 +532,5 @@ alter table public.waechter_uhr drop constraint if exists waechter_uhr_nur_gefue
 alter table public.waechter_uhr add constraint waechter_uhr_nur_gefuehrte
   check (uebernommen <@ array['ks-beleg-mahnung', 'uk-bedarf']::text[]);
 comment on constraint waechter_uhr_nur_gefuehrte on public.waechter_uhr is
-  'B.k5 (08.11.2026, 250500 puis 250700) : seule une famille que waechter_uhr_ticken() mène peut être uebernommen (aujourd''hui : ks-beleg-mahnung, uk-bedarf). '
+  'B.k5 (08.11.2026, 250500 puis 250800) : seule une famille que waechter_uhr_ticken() mène peut être uebernommen (aujourd''hui : ks-beleg-mahnung, uk-bedarf). '
   'Chaque migration qui fait mener une famille au serveur élargit ce CHECK à SA famille.';

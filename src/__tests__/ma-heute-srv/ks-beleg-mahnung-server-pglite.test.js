@@ -17,7 +17,7 @@
 //     meneur) ; une fois uebernommen (la passation), le tick mène la famille —
 //     MUTANT KS_MUTANT=3 (CHECK ôté) : ④ tombe
 //   ⑤ personne n'exécute ① ② ; le tick reste fermé à tous
-//  Le monde s'arrête à SA migration (20261108250500) : 20261108250700 élargit
+//  Le monde s'arrête à SA migration (20261108250500) : 20261108250800 élargit
 //  ensuite le CHECK à uk-bedarf (son propre banc, uk-bedarf-server-pglite).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
