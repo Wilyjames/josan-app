@@ -10,7 +10,9 @@ vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
   useMeineWoche: () => ({ weeksQ: { isLoading: false, isError: false, data: null }, wochen: null, laedt: false, fehler: false, w: null, z: null }),
 }));
 
+vi.mock("../../kraftstoff/components/KraftstoffBereich.jsx", () => ({ default: () => <i>ALTER-BEREICH</i> }));
 import TankMa from "../TankMa.jsx";
+import KraftstoffEinstieg from "../KraftstoffEinstieg.jsx";
 
 const alt = (tage) => new Date(Date.now() - tage * 864e5).toISOString();
 const frei = (id, tage, extra = {}) => ({
@@ -44,5 +46,16 @@ describe("TankMa", () => {
     const h = html();
     expect(h).toContain("Besonderheit");
     expect(h).toContain("Vorschlag");
+  });
+  // Contre-preuve du banc ④ (C.rel-cets) : le montage Tank rend TankMa, et aucun bouton « Zurück » sans action n'y paraît.
+  // Un TankMa muté avec « ← Zurück » sans gestionnaire fait ROUGIR ce test ; le « ‹ Tank » de la vue neuve/liste (setAnsicht) n'est pas dans la vue principale.
+  it("④ KraftstoffEinstieg ohneZurueck : l'écran palette, pas l'ancien, et pas de « Zurück » inerte", () => {
+    KF = { laedt: false, anfragen: [frei("a1", 8)], saldo: 0, bewegungen: [] };
+    const tank = renderToStaticMarkup(<KraftstoffEinstieg ohneZurueck me={{ id: "ma1" }} name="Test" sd={{}} toast={() => {}} />);
+    expect(tank).toContain("Erst anfragen,");
+    expect(tank).not.toContain("ALTER-BEREICH");
+    expect(tank).not.toMatch(/Zurück/);
+    const antr = renderToStaticMarkup(<KraftstoffEinstieg me={{ id: "ma1" }} name="Test" sd={{}} toast={() => {}} onZurueck={() => {}} />);
+    expect(antr).toContain("ALTER-BEREICH");
   });
 });

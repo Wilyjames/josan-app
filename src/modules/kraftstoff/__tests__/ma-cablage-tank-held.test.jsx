@@ -55,6 +55,7 @@ describe("Tank · héros et relances", () => {
   it("④ l'onglet Tank ne promet plus un retour inerte", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     // DÉCISION B3 (08.11.2026, jeton de A sur L21494) : le montage de l'onglet Tank n'est plus <KraftstoffBereich> en direct mais <KraftstoffEinstieg>, qui rend TankMa (repli KraftstoffBereich) ; ohneZurueck={!!nur} reste le garde. ROUGE sur l'ancien montage, ROUGE si le montage est cassé (autre nom, ohneZurueck perdu), VERT sur le nouveau.
+    // Rendu du montage + mutant « ← Zurück » : voir src/modules/maB3/__tests__/tank-ma.test.jsx ④ (C.rel-cets).
     // B3 : l'onglet Tank passe par KraftstoffEinstieg (TankMa, repli KraftstoffBereich) — mêmes props, même ohneZurueck.
     expect(app).toMatch(/<KraftstoffEinstieg onTeam=\{onTeam\} ohneZurueck=\{!!nur\}/);
     const einstieg = readFileSync(new URL("../../maB3/KraftstoffEinstieg.jsx", import.meta.url), "utf8");
