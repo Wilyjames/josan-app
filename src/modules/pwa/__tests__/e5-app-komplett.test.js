@@ -51,7 +51,19 @@ describe("retour de mise à jour", () => {
   it("main.jsx note le build au rechargement automatique et montre la pastille au démarrage", () => {
     const m = fs.readFileSync("src/main.jsx", "utf8");
     expect(m).toMatch(/vorNeuladenMerken\(e\.data\.build\);[^\n]*\n\s*nachDerEingabe\(\(\) => saisieLaeuftIrgendwo\(\), \(\) => window\.location\.reload\(\)\);/);
-    expect(m).toContain("updateHinweisZeigen(); ziehenZumAktualisierenInstallieren();");
+    expect(m).toContain("const e5Start = () => { updateHinweisZeigen(); };");
+  });
+  it("08.11 Wilfrid : aucun glissé du doigt ne recharge l'app (ni geste maison, ni geste natif)", () => {
+    const m = fs.readFileSync("src/main.jsx", "utf8");
+    expect(m).not.toMatch(/ziehenZumAktualisierenInstallieren\(/);
+    expect(m).not.toMatch(/from "\.\/modules\/pwa\/ziehenZumAktualisieren\.js"/);
+    const st = fs.readFileSync("src/styles.js", "utf8");
+    expect(st).toContain("html{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none}");
+    expect(st).toContain("body{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none}");
+    // personne d'autre ne pose le geste : aucun fichier de l'app n'importe le module
+    const quellen = fs.readdirSync("src", { recursive: true }).filter((f) => /\.(jsx?|mjs)$/.test(f) && !/__tests__/.test(f) && !/ziehenZumAktualisieren/.test(f));
+    const poseurs = quellen.filter((f) => /ziehenZumAktualisieren/.test(fs.readFileSync("src/" + f, "utf8")));
+    expect(poseurs).toEqual([]);
   });
 });
 
