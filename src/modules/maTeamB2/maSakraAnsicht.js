@@ -1,0 +1,41 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B2 — LE SAKRA-KANAL VU PAR LE MA (CH-05, LN-01).
+//  Modèle pur, posé sur kanalSichtFuerLeser (ln/kanal.js) : ce lecteur ne voit que les
+//  messages du canal, ceux qui le visent et les siens ; épinglé et non-lus sur la même liste.
+//  Aucune horloge lue ici (« jetzt » vient de l'écran), aucune écriture.
+// ============================================================
+import { kanalSichtFuerLeser, KANAL_ROLLEN } from "../ln/kanal.js";
+import { tagPille, uhrzeit } from "./maGruppeAnsicht.js";
+
+export const SAKRA_HINWEIS = "Sakra-Kanal: LN-Management schreibt hier allen Sakras.";
+
+/** Le libellé du rôle de l'auteur ; « Sakra » pour un Sakra, rien si inconnu. */
+export const rolleLabel = (r) => (r === "sakra" ? "Sakra" : ((KANAL_ROLLEN.find((x) => x.drole === r) || {}).label || ""));
+/** La teinte du nom, en jetons MA (m1, C.rel-k4) : les Sakras en bleu d'info, la direction en or. */
+export const senderFarbe = (r) => (r === "sakra" ? "var(--st-info)" : "var(--mx-gold-tief)");
+
+export function maSakraAnsicht(store, { michId = null, michName = "", baustelle = null, jetzt = null } = {}) {
+  const { nachrichten, gepinnt, bilanz } = kanalSichtFuerLeser(store, { michId, michName });
+  let tagVorher = null; let vonVorher = null;
+  const liste = nachrichten.map((m) => {
+    const tag = jetzt ? tagPille(m.ts, jetzt) : "";
+    const neuerTag = !!tag && tag !== tagVorher;
+    if (tag) tagVorher = tag;
+    const von = m.vonId || m.vonName;
+    const erste = neuerTag || von !== vonVorher;
+    vonVorher = von;
+    const mein = !!(michId && m.vonId === michId);
+    const ref = m.schichtRef || m.baustelleRef;
+    return {
+      id: m.id, mein, erste, tag: neuerTag ? tag : null, zeit: uhrzeit(m.ts),
+      wer: mein ? "Du" : m.vonName, rolle: rolleLabel(m.vonRolle), farbe: senderFarbe(m.vonRolle),
+      text: m.text, bezug: ref && ref.baustelle ? String(ref.baustelle) : null,
+    };
+  });
+  return {
+    name: "Sakra-Kanal", untertitel: "LN-Management und alle Sakras",
+    pin: gepinnt[0] ? gepinnt[0].text : null,
+    hinweis: SAKRA_HINWEIS + (baustelle ? ` Du bist Sakra auf ${baustelle} und für den Leistungsnachweis der Schicht verantwortlich.` : ""),
+    ungelesen: bilanz.ungelesen, nachrichten: liste,
+  };
+}

@@ -1,11 +1,11 @@
 // MA v22 · « Gesendet » — ce que le collaborateur a envoyé, en 3 étapes
-// (Eingereicht → In Bearbeitung → Ergebnis). Modèle pur : aucune horloge, aucune écriture.
+// (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Wilfrid 08.11). Modèle pur : aucune horloge, aucune écriture.
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
 import { ANTRAG_TIMELINE_WORT } from "../antraege/timeline.js";
 
 // Les 9 statuts canoniques (ANTRAG_TIMELINE_WORT) + les deux mots hérités (eingereicht, in_pruefung).
-// Étape 0 = Eingereicht ; étape 1 = encore entre des mains (le mot du serveur, ou « In Bearbeitung »
+// Étape 0 = Gesendet ; étape 1 = encore entre des mains (le mot du serveur, ou « In Bearbeitung »
 // pour pruefung) ; étape 2 = le résultat, avec le mot du serveur — rien n'est inventé côté client.
 const ZWISCHEN = { pruefung: "In Bearbeitung", in_pruefung: "In Bearbeitung", kollege: ANTRAG_TIMELINE_WORT.kollege, rueckfrage: ANTRAG_TIMELINE_WORT.rueckfrage };
 const ERGEBNIS = {
@@ -32,9 +32,11 @@ export function gesendetKarte(a) {
     id: a.id,
     titel: TITEL[norm(a.typ)] || (a.typ ? String(a.typ) : "Antrag"),
     zeile: zeitraum,
-    schritte: ["Eingereicht", mitte || "In Bearbeitung", res || "Erledigt"],
+    schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
     st,
     abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,
+    // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund)
+    grund: res === ANTRAG_TIMELINE_WORT.abgelehnt ? (String(a.bearbeitungNotiz || a.kollegeGrund || "").trim() || null) : null,
     am: datum(a.erstellt || a.ts),
   };
 }

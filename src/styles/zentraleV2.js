@@ -189,4 +189,14 @@ ${kopf("::after")}{content:none;display:none}
   .shell .plan-toolbar:has(>.conf-pill)>.addweek>*{min-height:48px;height:auto;margin:0;border-radius:14px;align-self:stretch}
   .shell .fsearch-fbtn{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
 }
+/* KOMM 08.11 : les onglets de Team (Chats · Mitteilungen) SOUS les cartes du Ressort (B1, C.rel-css) :
+   la bande est une rangée flex ; avec des onglets, elle passe à la ligne et la barre prend toute la largeur.
+   Jetons seuls ; un libellé = une ligne (aucun mot coupé, clause 270 ③) ; jamais de défilement de page (banc 320 px). */
+.shell .zentrale:has(>.zentrale-team){flex-wrap:wrap}
+.shell .zentrale .zentrale-team{position:relative;flex:1 0 100%;width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--nacht-gold) 24%,transparent);min-width:0}
+.shell .zentrale .zentrale-team-reiter{flex:0 0 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nacht-gold) 45%,transparent);background:transparent;color:var(--nacht-elfenbein);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;hyphens:none;max-width:100%;line-height:1.25}
+.shell .zentrale .zentrale-team-reiter:hover{background:color-mix(in srgb,var(--nacht-gold) 14%,transparent)}
+.shell .zentrale .zentrale-team-reiter:focus-visible{outline:2px solid var(--nacht-gold);outline-offset:2px}
+.shell .zentrale .zentrale-team-reiter.an{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--akzent-tinte);cursor:default}
+@media (max-width:480px){.shell .zentrale .zentrale-team{gap:6px;padding-top:10px}.shell .zentrale .zentrale-team-reiter{flex:1 1 0;padding:8px 12px;text-align:center}}
 `;

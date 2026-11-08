@@ -12,6 +12,7 @@
 //  chantiers. Seul l'emplacement a bougé.
 // ============================================================
 import { emptyBlock } from "./woche.js";
+import { kommWelt } from "./demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : le monde « komm » (DEV, ?welt=komm)
 import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
 // 03.09.2026 (Q23 bis) — `dayDate` : la SEULE façon de donner un jour de
 // calendrier à un index 0..6 de semaine. La démo se recale sur aujourd'hui à
@@ -38,7 +39,7 @@ import { planStatusSetzen } from "./nachweis.js";
 import { demoSchichtenDev } from "./demoSchichtenDev.js";
 import { wKey } from "../modules/bestaetigung/logic.js";
 
-export function demoData(){
+import { seedPalette } from "../modules/ma-design/seedPalette.js";export function demoData(){return seedPalette(demoDataBasis());}function demoDataBasis(){   // 08.11 MA-DESIGN (A) : le monde « palette », DEV + ?dev=ma&welt=palette seulement
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
   // 02.10.2026 · clause 345 — LE JOUR DE LA SEMAINE PAR SON INDEX. Les statuts
@@ -327,6 +328,7 @@ export function demoData(){
   abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Milan Alder":bi<=4?gemeldet:"");
   // w2 : rien — la semaine n'est pas encore facturée.
 
+  { const kw=kommWelt(); if(kw){ demoStates.dispoprofiles=kw.dispoprofiles; demoStates.dispomsgs=kw.dispomsgs; demoStates.showroom=kw.showroom; demoStates.dispopraesenz=[]; demoStates.antraege=kw.antraege; } }
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     // 02.10.2026 : les adresses de chantier de la démonstration, INVENTÉES
     // (Musterstraße, Beispielweg) : la vérification de l'Unterkunft et le relevé

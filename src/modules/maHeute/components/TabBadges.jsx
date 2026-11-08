@@ -8,8 +8,11 @@
 //    chats de Baustelle (useSchichtUnread) et fils d'Abteilung.
 //  Chaque pastille est un composant : ses hooks restent chez elle, la barre
 //  de App.jsx ne gagne aucune ligne. Lire un compte ne marque rien comme lu.
+//  B2 (08.11) : la classe vient de la navigation qui place la pastille
+//  (contexte PastilleKlasseKontext, fourni par maTabbar/MaNav.jsx : « mx-bdg » /
+//  « mx-bdg g ») ou de `klasse` ; sans l'un ni l'autre, « tab-badge » comme avant.
 // ============================================================
-import { useMemo } from "react";
+import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
 import { useBestaetigung } from "../../bestaetigung/hooks.js";
@@ -17,11 +20,13 @@ import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 import { teamUngelesenSumme } from "../logic.js";
+import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js";
 
-export function Pastille({ n, anker }) {
+export function Pastille({ n, anker, klasse = null }) {
+  const vomOrt = useContext(PastilleKlasseKontext);
   const z = Number(n) || 0;
   if (z <= 0) return null;
-  return <i className="tab-badge" data-anker={anker}>{z > 99 ? "99+" : z}</i>;
+  return <i className={klasse || vomOrt || "tab-badge"} data-anker={anker}>{z > 99 ? "99+" : z}</i>;
 }
 
 export function TankPastille({ me }) {

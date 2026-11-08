@@ -49,6 +49,7 @@ import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
 import { logEreignis } from "../../lib/verlauf.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -1303,6 +1304,7 @@ const _chatRepositoryRoh = {
   },
 
   async abteilungPosteingang({ drole = null, michId = null, abteilungIds = null } = {}) {
+    { const kw = kommWelt(); if (kw) return kw.postfach; }
     const erlaubt = abteilungIds
       ? CHAT_ABTEILUNGEN.filter((a) => abteilungIds.includes(a.id))
       : chatAbteilungenFuer(drole);

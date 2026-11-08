@@ -1,0 +1,24 @@
+/* ============================================================
+   08.11.2026 · LAUF 4 · B2 — sous-écrans Team MA (groupe, Sakra-Kanal, Schwarzes Brett).
+   Tout le reste vient de la palette MA (src/styles/ma-app.js, sections Team / Chat / Sheet :
+   .mx-chat .mx-ch-h .mx-cbar .mx-msgs .mx-sysm .mx-bm(.me) .mx-who .mx-bb .mx-txt .mx-tm2
+   .mx-acard .mx-btn.sm .mx-okl .mx-comp .mx-sendb .mx-ro .mx-scrim .mx-sheet .mx-sh-* .mx-sub .mx-av
+   .mx-cav .mx-ib0) ; la coque (bord à bord dans .macontent) vient de team-b1.css de B1-r2, sous
+   la racine .mx-team, chargée par son conteneur. Ici, à la main, seulement ce que la palette
+   ne dit pas — jetons MA seuls, aucune couleur en dur, aucun !important. Liste pour A1.
+   ============================================================ */
+/* le lieu d'un rapport, sous son texte (Sakra-Kanal) */
+.maapp .mx-team .mx-b2-ort{display:flex;align-items:center;gap:var(--sp-1);color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-team .mx-b2-ort svg{width:var(--sp-4);height:var(--sp-4)}
+/* le motif d'un geste refusé (viewAs, « verlassen »), sous le fil ou dans la fiche */
+.maapp .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
+/* teintes constantes des pastilles et du geste de départ (étaient des styles en ligne) */
+.maapp .mx-team .mx-b2-c-lila{--c:var(--lila)}
+.maapp .mx-team .mx-b2-c-muted{--c:var(--tx-muted)}
+.maapp .mx-team .mx-b2-c-ich{--c:var(--mx-gold-tief)}
+.maapp .mx-team .mx-b2-c-info{--c:var(--st-info)}
+.maapp .mx-team .mx-b2-gefahr{color:var(--st-gefahr)}
+/* B1-r7 (C.rel-k4 rh9k) : Sakra-Kanal et Gruppe en chat. Téléphone : plein écran, en-tête (retour, titre, « Angeheftet ») fixe, seul le fil défile.
+   Bureau : le sous-écran s'ouvre dans le panneau de droite (TeamMaB1, rechts=) ; les bulles sont bornées par le jeton de colonne --mx-team-liste-b (pas de jeton « bulle » : à demander à A1). */
+@media (max-width:63.9375em){.maapp .mx-team-sakra,.maapp .mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-bottom:env(safe-area-inset-bottom)}}
+.maapp .mx-team-sakra .mx-bm,.maapp .mx-team-gruppe .mx-bm{max-width:min(86%,var(--mx-team-liste-b))}

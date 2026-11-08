@@ -1,0 +1,236 @@
+/* 08.11.2026 · KOMM-DESIGN-2 — le cadre de l'écran Team. La feuille de Team elle-même est la palette
+   de Wilfrid (src/styles/team.js, TEAM_CSS sous .teamapp). Ici, seulement la place que Team prend :
+   la zone de contenu sous la Kopfleiste, avec une hauteur définie (exigence de la palette).
+   La barre latérale et la Kopfleiste de l'app restent comme elles sont (ordre de Wilfrid, 08.11).
+   Ces règles n'agissent QUE lorsque l'écran Team est ouvert (:has(.teamapp)). */
+#komm-maquette.teamapp{display:block;position:relative;width:auto;height:calc(100dvh - 113px);margin:-22px -26px 0;overflow:hidden}
+.content:has(#komm-maquette.teamapp){padding-bottom:0!important;overflow:hidden}
+.main:has(#komm-maquette.teamapp) .nav-faden{display:none!important}
+.content:has(#komm-maquette.teamapp) .zentrale-team{display:none!important}
+.content:has(#komm-maquette.teamapp)>.jd-band-ende{display:none!important}
+@media (max-width:760px){#komm-maquette.teamapp{margin-left:-14px;margin-right:-14px}}
+/* Collision avec la règle globale `.av` (styles.js) : la palette pose .av en grille et l'icône de groupe à 56 % ;
+   sans piste explicite, le pourcentage se résout contre une piste « auto » (≈ 14 px). La piste prend toute la pastille. */
+#komm-maquette.teamapp .av{grid-template-columns:100%;grid-template-rows:100%}
+
+/* 08.11 KOMM-DESIGN-4 · thème sombre (INTEGRATION.md, point ouvert 3) : la palette pose ses quatre variables de texte et de
+   trait sur des --tm-* FIXES (navy) ; en sombre, titres, noms, icônes et traits restaient navy sur fond sombre. Ils suivent ici
+   les jetons de la maison qui basculent (--tinte, --tx-muted, --flaeche) ; le clair est inchangé. */
+[data-theme=dark] .teamapp{--ink:var(--tinte);--icon:color-mix(in srgb,var(--tx-muted) 80%,var(--tinte));--faint:color-mix(in srgb,var(--tx-muted) 70%,var(--flaeche));--line:color-mix(in srgb,var(--tinte) 14%,var(--flaeche))}
+/* 08.11 KOMM-DESIGN-5 · sombre, suite : les règles de la palette qui posent une encre FIXE (--tm-tinte2, --tm-sand-fl) sans passer
+   par ces variables — puces non pressées, icônes du rail non actives, boutons des en-têtes (✓✓, recherche, ⋮), piste de
+   l'interrupteur, fond de l'épinglé — suivent aussi les jetons qui basculent. */
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .chip:not([aria-pressed="true"]){color:var(--tx-muted)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .rail .rb:not([aria-current="true"]) .rpill{color:var(--tx-muted)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .lh button, [data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .chead button{color:var(--icon)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .rail .rb .c.k{color:var(--tinte)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .switch{background:var(--linie-stark)}
+[data-theme=dark] .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .pinbar{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche))}
+
+/* 08.11 KOMM-DESIGN-4 · DÉCIDÉ de A (06:03Z) : sous 390 px (389 : la palette garde le rail à 390, ph-chat-offen ; seuil de A 400 abaissé sur sa demande), un fil ouvert garde la place pour les messages (≥ 300 px à 320×640).
+   Le retour passe par la flèche de l'en-tête du fil (ansicht « list »), qui rend rubriques et onglets. */
+@media (max-width:389px){
+  /* (0) la bande d'onglets Kommunikation (coque) se retire tant que le fil est ouvert — sans elle, 246 px au plus */
+  .content:has(#komm-maquette .app[data-view="thread"])>.zentrale{display:none}
+  /*    (la hauteur suit : useResthoehe remesure à chaque changement de vue, KommTeam.jsx) */
+  /* (1) le rail des rubriques se masque */
+  #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+  /* (2) l'épinglé : une ligne, coupée (le toucher mène au message) */
+  #komm-maquette.teamapp .app[data-view="thread"] .pinbar{height:auto;min-height:0;padding-top:5px;padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #komm-maquette.teamapp .app[data-view="thread"] .pinbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* (3) l'en-tête du fil sur une ligne : le nom seul, la liste des membres reste dans le menu */
+  #komm-maquette.teamapp .app[data-view="thread"] .chead{height:auto;min-height:0;padding-top:4px;padding-bottom:4px}
+  #komm-maquette.teamapp .app[data-view="thread"] .chead .who small{display:none}
+  #komm-maquette.teamapp .app[data-view="thread"] .chead .av{--s:36px}
+}
+
+/* 08.11 KOMM-DESIGN-5 · MJ-K3 (C.rel-dt qnxr) : en paysage bas (hauteur ≤ 520, la requête `mq` de la palette), un fil ouvert
+   tient sous la barre collante du haut (useResthoehe) ; la bande des rubriques s'y retire pour laisser la place aux messages
+   et à la saisie (568×320 : sans cela, la rangée d'envoi sortait du cadre). Le retour passe par ← (ansicht « list »). */
+@media (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+  /* KOMM-DESIGN-7 · MJ-K2b (C.rel-dt sbjt) : le fil ouvert calé EXACTEMENT sur la fenêtre (teamapp = 100dvh − mainbar) — la bande
+     d'onglets Kommunikation se retire tant que le fil est ouvert (comme sous 390 px de large) : plus de défilement de page, ➤ ne
+     glisse plus sous le bouton Josan. */
+  .content:has(#komm-maquette .app[data-view="thread"])>.zentrale{display:none}
+}
+/* MJ-K2b : sous 430 px de haut, le bouton Josan se range tant qu'un fil est ouvert (il couvrait l'envoi) ; il revient avec la liste. */
+@media (max-height:430px){
+  body:has(#komm-maquette .app[data-view="thread"]) [data-anker="josan-knopf"]{display:none}
+}
+
+/* 08.11 KOMM-DESIGN-6 · DÉCIDÉ de A : la Kopfleiste en UNE rangée, comme la palette (dk-cockpit), SUR L'ÉCRAN KOMMUNIKATION SEUL
+   (:has(#komm-maquette.teamapp) ; les autres écrans du Dispo n'y touchent pas). La barre du haut sort du flux et se pose, sans fond,
+   à droite de la bande d'onglets bleu nuit, qui monte en tête : une seule rangée. À droite restent la recherche (pastille), la cloche
+   et la sortie, comme l'image ; le titre de page doublait l'onglet actif. Les autres boutons de la barre restent sur tous les autres
+   écrans. Bureau seul : au téléphone (≤ 760 px de large, ou couché, < 600 px de haut : le bouton Josan couvrirait l'envoi, banc team-taps) la coque ne change pas. */
+@media (min-width:761px) and (min-height:600px){
+  .main:has(#komm-maquette.teamapp){position:relative}
+  .main:has(#komm-maquette.teamapp)>.mainbar{position:absolute;top:0;right:0;left:auto;z-index:22;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:57px;padding-top:0;padding-bottom:0;box-sizing:border-box;box-shadow:none}
+  .main:has(#komm-maquette.teamapp)>.mainbar>.mainbar-t{display:none}
+  .main:has(#komm-maquette.teamapp)>.mainbar .tut-anstoss,
+  .main:has(#komm-maquette.teamapp)>.mainbar .dt-kopf,
+  .main:has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none!important}
+  .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
+  .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 14px;border-radius:999px;border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
+  .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+  #komm-maquette.teamapp{height:calc(100dvh - 57px)}
+}
+
+/* 08.11 KOMM-DESIGN-7 · MJ-K4 (C.rel-dt 6zrh, DÉCIDÉ de A) : sous 430 px de haut (paysage bas : 568×320, 667×375, 844×390, 896×414),
+   le fil garde ≥ 150 px de messages. (1) La bande des types se replie derrière « + » (.typtog) ; le trombone passe dans la bande
+   (.typanh). (2) L'épinglé tient sur une ligne, repliable (×) ; repliée d'office sous 360 px, rouverte par l'épingle de l'en-tête.
+   (3) L'en-tête du fil sur une ligne, comme sous 390 px de large. Hors de ces hauteurs, rien ne change (16 vues de la porte). */
+#komm-maquette.teamapp .pinwer{color:var(--ink)}
+#komm-maquette.teamapp .typtog,
+#komm-maquette.teamapp .pintog,
+#komm-maquette.teamapp .pinzu,
+#komm-maquette.teamapp #typeRow .typanh{display:none}
+@media (max-height:430px){
+  #komm-maquette.teamapp .comp:not([data-typen="auf"]) #typeRow{display:none}
+  #komm-maquette.teamapp .comp .typtog{display:inline-flex}
+  #komm-maquette.teamapp .comp .typtog[aria-pressed="true"]{color:var(--akzent)}
+  #komm-maquette.teamapp .comp #attBtn{display:none}
+  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex}
+  #komm-maquette.teamapp .chead{height:auto;min-height:0;padding-top:0;padding-bottom:0}
+  #komm-maquette.teamapp .chead .who small{display:none}
+  #komm-maquette.teamapp .chead .av{--s:32px}
+  #komm-maquette.teamapp .chead .pintog{display:inline-flex}
+  #komm-maquette.teamapp .comp .crow{min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1)}
+  #komm-maquette.teamapp .comp .crow>.ib{margin-bottom:0}
+  #komm-maquette.teamapp .comp .crow>.field{margin-top:0;margin-bottom:0}
+  #komm-maquette.teamapp .comp .field textarea{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+  #komm-maquette.teamapp #pinned{position:relative}
+  #komm-maquette.teamapp #pinned[data-zu="ja"]{display:none}
+  #komm-maquette.teamapp #pinned .pinbar{height:auto;min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1);padding-right:var(--sp-7);white-space:nowrap;overflow:hidden}
+  #komm-maquette.teamapp #pinned .pinbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #komm-maquette.teamapp #pinned .pinzu{display:inline-flex;position:absolute;right:var(--sp-1);top:50%;transform:translateY(-50%)}
+}
+@media (max-height:360px){
+  #komm-maquette.teamapp #pinned:not([data-zu="nein"]){display:none}
+}
+
+/* 08.11 KOMM-DESIGN-7 · C.rel-cets : plus de styles en ligne en px — des classes et des jetons (--sp-* de la charte ; ceux de KOMM
+   ci-dessous là où la palette a une autre mesure). Mêmes valeurs qu'avant : les 16 vues ne bougent pas. */
+#komm-maquette.teamapp{--km-unter:6px;--km-eng:10px;--km-kopf:14px;--km-luft:18px;--km-rand:20px;--km-weit:30px;--km-halb:500;--km-menu-z:30}
+#komm-maquette.teamapp .km-fuss{padding:var(--sp-3) var(--km-rand);border-top:1px solid var(--line)}
+#komm-maquette.teamapp .km-block{display:block}
+#komm-maquette.teamapp .km-einst{padding:var(--km-luft) var(--sp-5);display:flex;flex-direction:column;gap:var(--km-luft)}
+#komm-maquette.teamapp .km-einst-kopf{display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-3)}
+#komm-maquette.teamapp .km-oben{margin-top:var(--sp-2)}
+#komm-maquette.teamapp .km-ri{padding:var(--sp-2) 0}
+#komm-maquette.teamapp .km-eigen{display:flex;gap:var(--km-eng);margin-top:var(--km-eng)}
+#komm-maquette.teamapp .km-hinweis{padding:var(--km-eng) var(--km-weit)}
+#komm-maquette.teamapp .km-secl{padding:var(--km-kopf) var(--km-rand) var(--km-unter)}
+#komm-maquette.teamapp .km-min0{min-width:0}
+#komm-maquette.teamapp .km-fuell{flex:1}
+#komm-maquette.teamapp .km-halbfett{font-weight:var(--km-halb)}
+#komm-maquette.teamapp .km-willkommen{margin:var(--km-weit) auto}
+#komm-maquette.teamapp .km-menu{position:absolute;z-index:var(--km-menu-z)}
+
+/* 08.11 KOMM-DESIGN-7 · K1/K2 (C.rel-css) : boîte FLUIDE (data-fluid, posé par useResthoehe) — une liste en une colonne dans peu de
+   hauteur : plus de défilement intérieur, la page défile ; en bas, la place de la barre du téléphone et du bouton Josan. */
+#komm-maquette.teamapp[data-fluid]{overflow:visible;height:auto}
+#komm-maquette.teamapp[data-fluid] .app,
+#komm-maquette.teamapp[data-fluid] .app>*,
+#komm-maquette.teamapp[data-fluid] #left,
+#komm-maquette.teamapp[data-fluid] #left .list{height:auto;max-height:none;overflow:visible;flex:none}
+#komm-maquette.teamapp[data-fluid] #left{padding-bottom:var(--km-unten,0px)}
+/* KOMM-DESIGN-10 · N1 (C.rel-css) : la boîte fluide ne rend pas au rail son défilement latéral (.app>* l'écrasait : 320–375, onglets hors d'atteinte). */
+#komm-maquette.teamapp[data-fluid] #rail{overflow-x:auto;overflow-y:hidden}
+#komm-maquette.teamapp .km-regeln-btn{display:none}
+#komm-maquette.teamapp[data-fluid] .km-regeln:not([data-auf]){display:none}
+#komm-maquette.teamapp[data-fluid] .km-regeln-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:var(--km-halb);cursor:pointer}
+
+/* 08.11 KOMM-DESIGN-7 · K4 (C.rel-css) : en sombre, la carte « Benachrichtigungen » passe sur les jetons sombres (comme l'épinglé) ;
+   texte et lien lisibles (lien ≥ 4,5:1 sur la carte, mesuré par le banc). */
+[data-theme=dark] #komm-maquette.teamapp .banner{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 30%,var(--flaeche));color:var(--ink)}
+[data-theme=dark] #komm-maquette.teamapp .banner .t{color:var(--ink)}
+[data-theme=dark] #komm-maquette.teamapp .banner :is(a,b,button:not(.ib)){color:var(--akzent)}
+
+/* 08.11 KOMM-DESIGN-7 · K3 (C.rel-css) : « Nach unten » au-dessus de la saisie (--km-comp-h, mesurée), jamais sur les puces. */
+#komm-maquette.teamapp #down{bottom:calc(var(--km-comp-h,68px) + var(--sp-2))}
+
+/* 08.11 KOMM-DESIGN-7 · K5 (C.rel-css) : au téléphone (rail en bande), ☀ et DU ont une cible tactile d'au moins 44 × 44. */
+@media (max-width:760px), (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp #rail .rb.sm{min-width:44px;min-height:44px;justify-content:center}
+}
+
+/* 08.11 KOMM-DESIGN-8 · B6–B9 : les menus de la palette (showMenu : fixe, placé sous son ancre par KommMenue.jsx) et le panneau
+   de droite (renderRight « info » / « search »). Invisible tant que la place n'est pas mesurée (pas de saut au premier rendu). */
+#komm-maquette.teamapp .km-pop{left:var(--km-mx,0px);top:var(--km-my,0px)}
+#komm-maquette.teamapp .km-pop:not([data-pos]){visibility:hidden}
+#komm-maquette.teamapp .km-rsuche{padding:var(--sp-2) 0;background:var(--panel)}
+#komm-maquette.teamapp .km-rsuche .search{margin:var(--sp-1) var(--sp-3)}
+#komm-maquette.teamapp .km-rweiss{background:var(--panel)}
+#komm-maquette.teamapp .km-rtext{font-size:var(--fs-lg)}
+/* 08.11 KOMM-DESIGN-8 · B14 / D1 : la pastille de fond prend sa couleur d'un jeton (--c), plus de background en ligne. */
+#komm-maquette.teamapp .wsw button{background:var(--c)}
+/* B14 : un fond choisi (≠ le 1er) teinte le fil ; en sombre, une teinte légère sur la surface sombre (pas de crème). */
+#komm-maquette.teamapp[style*="--wallc"] .msgs{background-color:var(--wallc)}
+[data-theme=dark] #komm-maquette.teamapp[style*="--wallc"] .msgs{background-color:color-mix(in srgb,var(--wallc) 10%,var(--flaeche))}
+/* B10 / D2 : la pastille rouge (Dringend non lu) par classe, plus de background en ligne. */
+#komm-maquette.teamapp .badge.urg{background:var(--crit)}
+/* B13 : les réponses d'une Frage (2 à 4) dans la barre de mode, en pastilles saisissables. */
+#komm-maquette.teamapp .km-antw input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:9ch;min-width:0}
+#komm-maquette.teamapp .km-antw .ib{width:var(--sp-5);height:var(--sp-5)}
+#komm-maquette.teamapp .mode button.sel{gap:var(--sp-1);padding-right:var(--km-eng);color:var(--link,var(--akzent))}
+/* B12 : la barre d'une option (part des votants, --w) et le formulaire « Umfrage erstellen » (newPoll). */
+#komm-maquette.teamapp .opt .bar i{width:var(--w,0%)}
+#komm-maquette.teamapp .opt:disabled{cursor:default}
+#komm-maquette.teamapp .km-umfrage{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--km-luft) var(--sp-5)}
+#komm-maquette.teamapp .km-mehr{display:flex;gap:var(--km-eng);align-items:center;margin-top:var(--sp-2)}
+#komm-maquette.teamapp .km-umfrage .btn{align-self:flex-start;margin-top:var(--sp-3)}
+/* E12 : au téléphone, le bandeau Push tient en 3 lignes comme ph-chats (texte un cran plus petit, lien collé au texte). */
+@media (max-width:760px){
+  #komm-maquette.teamapp .banner .t{font-size:var(--fs-md);line-height:1.2}
+  #komm-maquette.teamapp .banner .t button{margin-top:0;font-size:var(--fs-md);line-height:1.2}
+}
+
+/* 08.11 KOMM-DESIGN-10 · DEMANDE DE WILFRID : tout l'écran au chat. Le bloc du haut (rail des rubriques, bandeau Push, recherche,
+   puces, ligne « Archiviert ») se masque d'un bouton toujours visible (ligne « Chats » et en-tête du fil) : masqué par défaut,
+   mémorisé par appareil (KommTeam.jsx, data-kopf). Le bloc rendu glisse en place (court ; rien si prefers-reduced-motion). */
+#komm-maquette.teamapp .km-kopf{display:contents}
+#komm-maquette.teamapp .app[data-kopf="zu"] #rail,
+#komm-maquette.teamapp .app[data-kopf="zu"] .km-kopf,
+#komm-maquette.teamapp .app[data-kopf="zu"] #clist>.arch{display:none}
+#komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
+#komm-maquette.teamapp .km-kopfknopf>svg{transition:transform var(--km-kopf-zeit)}
+#komm-maquette.teamapp .km-kopfknopf[aria-expanded="true"]>svg{transform:rotate(180deg)}
+#komm-maquette.teamapp .km-kopfzahl{min-width:var(--sp-4);height:var(--sp-4);padding:0 var(--sp-1);border-radius:var(--sp-4);box-sizing:border-box;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xxs);font-weight:var(--fw-stark);line-height:var(--sp-4);text-align:center}
+#komm-maquette.teamapp .km-kopfzahl.urg{background:var(--crit)}
+#komm-maquette.teamapp{--km-kopf-zeit:.18s}
+@media (prefers-reduced-motion:no-preference){
+  #komm-maquette.teamapp .app[data-kopf="auf"] :is(#rail,.km-kopf>*,#clist>.arch){animation:km-kopf-ein var(--km-kopf-zeit) ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+  #komm-maquette.teamapp .km-kopfknopf>svg{transition:none}
+}
+@keyframes km-kopf-ein{from{opacity:0;transform:translateY(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
+/* au bureau (cartes), sans le rail la carte garde l'air du haut de la palette */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp .app[data-kopf="zu"]{padding-top:var(--sp-4)}
+}
+/* N2 (C.rel-css) : la ligne de chat suit la largeur de sa liste — la palette la pose à 100 % PLUS sa marge de 8 px (déborde de 8). */
+#komm-maquette.teamapp .row{width:calc(100% - 2 * var(--sp-2))}
+/* KOMM-DESIGN-10 : sous 390 px, l'en-tête du fil garde la place du nom — 🔍 passe au menu ⋮ (« Suchen » y est déjà) ; nom et
+   sous-titre (liste des membres) se coupent proprement (… ; ti4p : plus de coupe au milieu d'un caractère). */
+#komm-maquette.teamapp .chead .who .km-min0>:is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:389px){
+  #komm-maquette.teamapp .chead [data-anker="team.kopf.suchen"]{display:none}
+}
+/* ti4p (C) : l'avatar de groupe de l'en-tête du fil garde l'icône claire de la liste (la couleur des boutons de l'en-tête la grisait). */
+#komm-maquette.teamapp .chead .av.grp{color:var(--tm-auf-nacht)}
+/* E10 (inventaire) : au téléphone, l'onglet du rail est une pastille de 34 px dans l'image ; la loi du pouce (button min-height 44, styles.js)
+   la portait à 44. La cible garde 44 px, la pastille dessinée revient à 34 (bord transparent haut/bas, fond limité au rembourrage) ;
+   le libellé de l'onglet actif suit l'image (--fs-sm). */
+#komm-maquette.teamapp{--km-rail-chip:34px}
+@media (max-width:760px), (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp #rail .rb:not(.sm){min-height:var(--tap);border-style:solid;border-color:transparent;border-width:calc((var(--tap) - var(--km-rail-chip)) / 2) 0;background-clip:padding-box;box-sizing:border-box}
+  #komm-maquette.teamapp #rail .rb[aria-current="true"] .lb{font-size:var(--fs-sm)}
+}
+/* E16 (inventaire) : au bureau, la bulle garde la taille de la palette bureau (--fs-md, interligne 1.45 : team.js l.119) ; la règle téléphone
+   (--fs-lg, l.197) posée sans requête l'écrasait — texte plus large que l'image, l'heure de « Danke! » passait à la ligne. */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp .bub{font-size:var(--fs-md);line-height:1.45}
+}

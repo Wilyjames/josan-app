@@ -23,8 +23,7 @@ Forme servie à B3 : `rpc("kraftstoff_anfrage_nummern_lesen", { p_ids })` →
 - RENDU f0ea33e2f5 : 250900 delta (ordre du tableau ; bancs B, A, G, O), banc 11/11 ;
   250700 réserves D et P, banc 7/7 ; régression ciblée verte ; chaîne rc 0.
 - RENDU (fusion fcb152fd5a) : 250500–250800 identiques à la base, 250900 seul neuf ; bancs 49/49, chaîne rc 0.
-- REPRENDRE ICI : attendre le verdict de 250700 D/P (34qt).
-  Ensuite seulement : le jeton 18px d'A1 pour ma-v22-k5 (icônes .brk-ic / .mtk-ic,
-  aujourd'hui var(--fs-xl) = 17px ; l'image dit 18px), puis mesurer uk-leerstand
-  (≈ 3× uk-bedarf, risque d'arrondi euro) et uk-freigabe (≈ 200 lignes SQL) et en
-  donner la taille à B AVANT d'écrire.
+- RENDU k5-r : fusion claude/ma-design e3280666c5 + coord/hotfix-accueil 789859abbb ; .brk-ic/.mtk-ic = var(--mx-ic-m) ;
+  banc ma-design/__tests__/ma-v22-k5-icone-18px.test.js 3/3, mutant (--fs-xl) rouge 2/3 ; ESLint 0 ; invariants 22520/1901/21440.
+- REPRENDRE ICI : porte bandes 120 px + tol3 de uk-leerstand/uk-freigabe : pas de maquette palette dans le dépôt (écrans serveur) ;
+  attendre la décision de B. Verdict de 250700 D/P (34qt) toujours attendu.

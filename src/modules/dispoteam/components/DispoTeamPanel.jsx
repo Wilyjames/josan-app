@@ -632,7 +632,7 @@ function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
   );
 }
 
-export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined, setDispoProfiles = null, modus = "fenster" }) {
+export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined, setDispoProfiles = null, modus = "fenster" , seiteKopf = null, seiteInhalt = null, seiteFuss = null}) {
   // Nur die Tranchen, die ein Verweis liest — kein Memo auf `data` im Ganzen (Koordination 06.11).
   const weeks = data && data.weeks, mitarbeiter = data && data.stammdaten && data.stammdaten.mitarbeiter;
   const quellen = useMemo(() => ({ data: weeks || mitarbeiter ? { weeks, stammdaten: { mitarbeiter } } : null,
@@ -676,7 +676,12 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
         <div className="dt-panel-b">
           <aside className="dt-seite">
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
-            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} tab={tab} /></aside>
+            {tab && seiteKopf}
+            {/* 08.11.2026 · KOMM-2 : un panneau du rail de Team remplace la liste (la conversation ouverte reste montée). */}
+            {tab && seiteInhalt ? seiteInhalt
+              : <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} tab={tab} />}
+            {/* 08.11.2026 · KOMM K1 : dans Team, le bandeau des notifications (tête) et les Gruppen (pied) vivent DANS la liste. */}
+            {tab && seiteFuss}</aside>
           {inGruppe
             ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} VerweisWahl={VerweisWahl} quellen={quellen} onVerweis={onVerweis} onZurueck={() => setGewaehlt("")} />
             : kollege
