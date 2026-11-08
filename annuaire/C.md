@@ -7,7 +7,7 @@
 | C.rel-cets | session_01XpNVG7N5EWsBc4et1W2Yfr | CET-S1/S2/S3 (gabarits ; C.rel-cet garde CET) | coord/preuves-cets |
 | C.rel-dt | session_01XpNVG5bKAJ9LwaogRntaQd | team-chat : UI B.dispo (T2-a…) + principal B.t2k (T2-k, T2-n) | coord/preuves-dt-final |
 | C.ma-c1 | session_01XpNVG5b6zueKqev27pEq5n | LOT (écrit du code, ordre Wilfrid via A 8mdh) : écran MA Profil (14 sections) | claude/ma-design-c1 |
-| C.ma-c2 | session_01XpNVG6r4SpeEgdVo1DWUaL | LOT (écrit du code, ordre Wilfrid via A 8mdh) : MA Einreichen + formulaires + panneaux du bas | claude/ma-design-c2 |
+| C.ma-c2 | session_01XpNVG5GWZePHiPPcLzcHpB (reprise r2 ; ancienne session_01XpNVG6r4SpeEgdVo1DWUaL archivée 04:23Z, RECYCLE) | LOT (écrit du code, ordre Wilfrid via A 8mdh) : MA Einreichen + formulaires + panneaux du bas | claude/ma-design-c2 |
 Rouvert 23:16Z : C.rel-css (B.k5). Rouvert 22:43Z puis archivé 22:50Z : C.aud-gf (rollen-inventar 4e2a381a8c ACCEPTÉ). | C.rel-css | session_01XpNVG2vid4YRfZKi1Ktur3 | MA v22 : B.k5 (P1-P3) | — |
 Rouvert 21:05Z : C.rel-trig (kv-paritaet-bestaetigungen). | C.rel-trig | session_01XpNVG3KU7EMZqiaymi5hFP | B.trig : kv-paritaet-bestaetigungen 4c9183886b | — |
 | C.rel-k4 | session_01XpNVG3QTkEoTT14Eh2hyBq | MA v22 : B.k4 (k4-0/1/2) | coord/preuves-k4 |
