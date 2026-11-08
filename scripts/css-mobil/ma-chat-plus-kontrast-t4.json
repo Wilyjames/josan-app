@@ -1,0 +1,85 @@
+{
+ "rot": 0,
+ "out": [
+  {
+   "thema": "hell",
+   "sel": ".ter-text small",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-titel",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-abgesagt",
+   "k": 6.84
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-hinweis",
+   "k": 4.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-zahl",
+   "k": 8.18
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-fuss",
+   "k": 4.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".spr-dauer",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".cst-puce",
+   "k": 7.43
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-text small",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-titel",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-abgesagt",
+   "k": 7.63
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-hinweis",
+   "k": 4.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-zahl",
+   "k": 7.2
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-fuss",
+   "k": 4.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".spr-dauer",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".cst-puce",
+   "k": 6.33
+  }
+ ]
+}
