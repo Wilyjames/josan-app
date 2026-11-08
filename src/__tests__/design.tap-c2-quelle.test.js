@@ -16,6 +16,10 @@ export const kacheln = (css) => /\.mx-qt\{grid-template-columns:repeat\(2,minmax
 export const wort = (jsx) => jsx.includes("<b>Leistungs&shy;nachweis</b>");
 export const labels = (jsx) => /Krank von\s*<i>\*<\/i>/.test(jsx) && jsx.includes("<span>Bis (voraussichtlich)</span>");
 
+// audit-knopf-ohne-grund (ordre de Wilfrid) : tout bouton « disabled={nurLesen} » dit pourquoi (Nur-Ansicht), motif de lib/roles.js (allemand).
+const SPERR = ["src/modules/ma-einreichen/MaC2Einreichen.jsx", "src/modules/ma-einreichen/MaC2ProblemWahl.jsx"].map(lies);
+export const sperrMotiv = (srcs) => srcs.every((s) => (s.match(/disabled=\{nurLesen\}/g) || []).length === (s.match(/disabled=\{nurLesen\} title=\{nurLesen \? MA_ANSICHT_SPERRWORT : undefined\}/g) || []).length && /import \{ MA_ANSICHT_SPERRWORT \} from "\.\.\/\.\.\/lib\/roles\.js"/.test(s));
+
 describe("Einreichen · cibles et libellés (source)", () => {
   it("croix Schließen à --mx-ziel ; mutant 34 px ROUGE", () => {
     expect(kreuz(CSS)).toBe(true);
@@ -33,5 +37,13 @@ describe("Einreichen · cibles et libellés (source)", () => {
   it("libellés de la palette ; mutant « Ab » ROUGE", () => {
     expect(labels(JSX)).toBe(true);
     expect(labels(JSX.replace(/Krank von(\s*<i>)/, "Ab$1"))).toBe(false);
+  });
+  it("boutons nurLesen : chacun porte son title (Nur-Ansicht) ; mutant : un title retiré → ROUGE", () => {
+    expect(SPERR[0].match(/disabled=\{nurLesen\}/g)).toHaveLength(10);
+    expect(SPERR[1].match(/disabled=\{nurLesen\}/g)).toHaveLength(1);
+    expect(sperrMotiv(SPERR)).toBe(true);
+    const ohne = " title={nurLesen ? MA_ANSICHT_SPERRWORT : undefined}";
+    expect(sperrMotiv([SPERR[0].replace(ohne, ""), SPERR[1]])).toBe(false);
+    expect(sperrMotiv([SPERR[0], SPERR[1].replace(ohne, "")])).toBe(false);
   });
 });
