@@ -22,3 +22,12 @@ Relecteur : C.rel-cets · 08.11.
 | P4b | hex dans TIC.tausch | TUÉ (garde couleurs) |
 | P1b | `fontSize: 13` ajouté APRÈS `"--c": …` (TeamChats) | SURVIT : la regex ② `^\{ "--c": (g\.farbe\|r\.farbe\|soft \?\|)` accepte tout ce qui commence par `"--c":` (alternative vide) |
 | P3 | `style={{ color:"red" }}` dans TeamMaB1.jsx | SURVIT : ② ne lit que 5 fichiers nommés |
+
+## Delta 285e2e86ba → 70dcc0479a (4k9e : 534d81401e + 70dcc0479a)
+- Bancs maTeamB1 + B2 + ma-design + maDesign2 + chat : 554/555. Rouge : team-ma-t2a ① (barre L19915 → MaNav), hérité (déclaré par B.b1). App.jsx 22520.
+- MAJEUR-2 : le seed B1 est dans le bundle de PROD.
+  - chat/gruppen.js (module prod) importe statiquement maTeamB1/paletteTeam.js, qui importe SEED_MA_TEAM_B1. `paletteAktiv()` rend faux en prod, mais l'OBJET seed est embarqué.
+  - `vite build` de la tête : « Arbeiten im Gleisbereich », « Unterweisung Gleisbereich » dans dist/assets/geteilt-b-*.js et geteilt-spaet-*.js ; « g-unt-gleisbereich » dans geteilt-spaet-*.js. Ces chaînes sont absentes de src en prod 1e070f0f67 et à 285e2e86ba.
+  - seed-prod-banc reste à exit 0 : ses 6 marques ne couvrent pas le seed B1 → banc aveugle.
+- paletteVersen.js (fichier d'A) : clés `chat:` versées telles quelles. DEV seul, à valider par A.
+- MAJEUR-1 (klassen 83/62) : non touché par ce delta.
