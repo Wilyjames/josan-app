@@ -331,7 +331,8 @@ export function AllesZurSchichtKarte({ ms, chatUngelesen = 0, uebergaben = 0, on
 
 export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onPlan = null }) {
   const n = tage.reduce((s, t) => s + t.schichten.length, 0);
-  const kurz = (b) => { const m = /(\d{3})\D*$/.exec(String(b || "")); return m ? m[1] : (b || "—"); };
+  // « BS-014 · Nordring · Gleis 3 » → « 014 » : le code vit dans le premier segment (palette : 014 / 021 / 040).
+  const kurz = (b) => { const kopf = String(b || "").split(" · ")[0]; const m = /(\d{3})\D*$/.exec(kopf); return m ? m[1] : (kopf || "—"); };
   return (
     <section className="mx-card" data-anker="start.ma.woche">
       <div className="mx-sec-h"><h3>{tt(frei ? "Ab morgen" : "Diese Woche")}</h3>
