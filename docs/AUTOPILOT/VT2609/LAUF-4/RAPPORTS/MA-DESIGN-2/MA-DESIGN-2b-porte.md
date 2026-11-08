@@ -357,3 +357,16 @@ aria-label/title ; le panneau garde « digital erfasst ✓ »). Sonde au navigat
 entre 1024 et 1199 le Plan rendait son panneau à droite dans une grille à une colonne (empilé sous la liste, plus
 de panneau ouvrant) et Stunden gardait l'ordre du bureau. Vérifié 1024/1100/1199 (une colonne : Plan liste + panneau
 ouvrant, Stunden dans l'ordre du téléphone), 1200 (deux colonnes), sombre 1100 et 1440 : rendu correct.
+
+## Points ouverts levés (A 05:51Z) — sur 410d2a6bc3, commits par-dessus
+
+1. Titre STUNDENKONTO rogné (320/360 ; 390 tenait déjà grâce à la coque) : dans Stunden.jsx seulement, titres de
+   KPI avec césure douce (Stunden·konto, Rest·urlaub) et passage à la ligne ; le solde « −11:05 h » rapetisse avec la
+   largeur (`min(var(--fs-2xl), 4.85vw)` : 15,5 px à 320, 19 px dès 392). Mesuré au DOM : plus aucun titre rogné à
+   320/360/390/1024/1440 ; à 390 et plus, une seule ligne comme avant.
+   DÉCIDÉ : style en ligne dans mon JSX plutôt que la feuille de 1b, parce que c'est réversible et hors fichier d'autrui.
+2. Écart de palette Stunden, coque entière 390 (bandes 120 + tol3) : 9,57 %. Bandes au-dessus de 10 % : en-tête et
+   héros (Stundenkonto −11:05 / période « seit 17.08.26 » de la prod), Verlauf « geplant » (seules les Schichten
+   confirmées comptent : Mi/Fr/Sa absents, KW 46 = 17 h ; pause légale 8:30 contre 8:15 sur la maquette), puis
+   Urlaub & Stundenkonto décalé de ~150 px par ce Verlauf plus court. Tous des écarts acceptés (règles de prod, A) ;
+   plus aucune cause de style repérée. Les casses de palette (.mx-sc-a, .mx-mst, .mx-num) sont levées depuis b4caf65a6e.

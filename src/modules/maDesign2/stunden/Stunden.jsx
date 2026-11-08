@@ -42,6 +42,12 @@ export const MQ2_MANQUE_STUNDEN = Object.freeze([
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const p2 = (n) => String(n).padStart(2, "0");
 const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
+// Titres de KPI : la palette les tient sur une ligne avec « … » ; sous 390 px « STUNDENKONTO » serait rogné.
+// On laisse passer à la ligne aux césures douces (Stunden·konto, Rest·urlaub) ; à 390 et plus, rien ne change.
+const KPI_TITEL = { whiteSpace: "normal", overflow: "visible", textOverflow: "clip", hyphens: "manual" };
+// Le solde « −11:05 h » reste sur une ligne : sous 390 px il rapetisse avec la largeur au lieu de sortir de la tuile.
+const KPI_SALDO = { whiteSpace: "nowrap", fontSize: "min(var(--fs-2xl), 4.85vw)" };
+const trenne = (s) => String(s).replace("Stundenkonto", "Stunden\u00ADkonto").replace("Resturlaub", "Rest\u00ADurlaub");
 // SRC der Maquette : Pastille je Quelle
 const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"] };
 const CHEV = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
@@ -227,9 +233,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small>{tt("Stundenkonto")}</small><b style={saldo >= 0 ? { whiteSpace: "nowrap" } : { whiteSpace: "nowrap", color: "var(--st-gefahr)" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="mx-kpi"><small>{tt("Resturlaub")}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
-          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small>{tt("Ist-Zeit fehlt")}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
+          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small style={KPI_TITEL}>{trenne(tt("Stundenkonto"))}</small><b style={saldo >= 0 ? KPI_SALDO : { ...KPI_SALDO, color: "var(--st-gefahr)" }}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small style={KPI_TITEL}>{trenne(tt("Resturlaub"))}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small style={KPI_TITEL}>{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
         </div>
   );
   const balken = (
