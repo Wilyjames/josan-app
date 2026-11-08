@@ -454,6 +454,10 @@ for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new 
 // FIX-HEUTE ③ (inventaire n°41, A 16:11Z) : le chevron des tuiles « Meine Woche » (Tank) en jetons — taille --mx-ic-xs
 // (13 px, ma-app-tokens.js), position sur la marge intérieure de la tuile (--sp-3) au lieu de 11 / 10 px bruts.
 const FIX_HEUTE = [
+  // Recette APRÈS-A (A 17:20Z) : le bouton Menü (.mx-avb) prend une BOÎTE de --mx-ziel × --mx-ziel (il épousait l'avatar
+  // de 40 px : 40 × 44 au toucher) ; l'avatar reste centré, au même endroit (marge de −(44 − 40) / 2 de chaque côté).
+  [".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer}",
+    ".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center;flex:none;width:var(--mx-ziel);height:var(--mx-ziel);margin-inline:calc((var(--sp-6) + var(--sp-2) - var(--mx-ziel)) / 2)}"],
   // n°41 : le libellé ne passe plus sous le chevron (tank.png : un espace entre les deux).
   [".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}",
     ".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text);padding-right:calc(var(--mx-ic-xs) + var(--sp-1))}"],
