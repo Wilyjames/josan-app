@@ -1146,3 +1146,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 05:19Z
 - A 86v4 : Team = mise en page de l image, alignée par A1 dans la palette (.mx-trow ~77 px, .mx-cav rond 50 px, .mx-tseg en pilules) ; couleurs maison. Correctif envoyé à B1-r3 (9f4a) et B2 (a4mj) : aucune classe parallèle. Plan 2b ACCEPTÉ, C2 ACCEPTÉ, Profil ACCEPTÉ côté palette (cible tactile chez C.rel-css). Ce sont des lots de A, rien à faire pour B.
+
+## 05:25Z
+- B2 e9fda15485 : variante .mx-cav retirée, coque 7be359aa0b (A1 a03d5ff545) fusionnée. Le RENDU remplace swtt chez C.rel-k4. Pour A1 : centrage de .mx-sub dans la fiche Info.
+- Nouvelle coque à diffuser : claude/ma-design 7be359aa0b.
