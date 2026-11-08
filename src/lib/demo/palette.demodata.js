@@ -23,10 +23,14 @@ import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon } from "../../modules/projekte/qmFreigabe.js";
 
 const AKTEUR = "Demo";
+// Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
+// (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
+const wocheAb = (l, iso) => ((l.data && Array.isArray(l.data.weeks)) ? l.data.weeks : [])
+  .find((w) => w && w.monday && new Date(w.monday).toDateString() === new Date(`${iso}T12:00:00`).toDateString()) || null;
 const gruppeVon = (weeks, bs) => checklisteGrappen({ weeks }).find((g) => String(g.baustelle || "").startsWith(bs)) || null;
 
 async function ln021(l, sd) {
-  const weeks = [l.w0].filter(Boolean);
+  const weeks = [wocheAb(l, "2026-11-02")].filter(Boolean);
   const gruppe = gruppeVon(weeks, "BS-021");
   if (!gruppe) return "kein LN: BS-021 fehlt in KW 45";
   const k = kundeEntscheidung(sd, gruppe.kunde || "");
@@ -47,7 +51,7 @@ async function ln021(l, sd) {
 }
 
 async function checkliste014(l) {
-  const weeks = [l.w1].filter(Boolean);
+  const weeks = [wocheAb(l, "2026-11-09")].filter(Boolean);
   const gruppe = gruppeVon(weeks, "BS-014");
   if (!gruppe) return "keine Checkliste: BS-014 fehlt in KW 46";
   const bund = postfachDerGruppe(weeks, gruppe);
@@ -61,7 +65,7 @@ async function checkliste014(l) {
 }
 
 async function kontrolle014(l, sd) {
-  const week = l.w1;
+  const week = wocheAb(l, "2026-11-09");
   const bi = week && Array.isArray(week.blocks) ? week.blocks.findIndex((b) => String((b.titles || [])[0] || "").startsWith("BS-014")) : -1;
   if (bi < 0) return "keine Kontrolle: BS-014 fehlt in KW 46";
   const tag = weekEinsaetze(week).find((e) => e.block === bi && e.tag === 0 && /^1(50|75)\b/.test(String(e.funktion || "")));
