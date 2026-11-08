@@ -277,3 +277,7 @@ TESTS
 - Retenu : rouges-t4, à cause du banc ⑤ de ma-chat-termin.
 
 ## 07:31Z : STAGING 162c6977e6 / index-BO9UaAms.js (+250500/250600 SQL staging). KOMM-7 session_016ocQJcGzQWcyRcBYUqsEKj. Stunden presque accepté (bba02f9b21). B2-fix ad00a999b4 ACCEPTÉ.
+
+## 08.11 08:09Z
+- STAGING = fe359b50aa / index-iIjtqJfB.js (+ wache1 221000 posé staging, termin delta, kopfzeile-viewas, mein-konto, ma-v22-k5). PROD inchangée ed3ae15da2. ausstehend prod : 030100, 250500, 250600, 221000 (staging seul).
+- En attente : 250800 corrigé (B.k5) puis ma-heute-srv-k5 entier ; dispo-saldo E1 (Kasten collant, B.dispo) ; KOMM-7 MJ-K4 paysage + fusion fe359b50aa ; perf-b1-kosten 247abb614f chez C ; KOMM-7 d135318a7b chez C (a6bn) ; ✅ 260700 chez B.k7-s.
