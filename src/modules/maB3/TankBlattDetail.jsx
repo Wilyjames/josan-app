@@ -1,7 +1,16 @@
+import { euro } from "../../lib/format.js";
+import { anfrageFrise, anfrageTitel, anfrageBetrag } from "../kraftstoff/tankHeld.js";
+import { anfrageZeitpunkt, belegFehlt, routenPunkte } from "../kraftstoff/logic.js";
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkDet » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-export default function TankBlattDetail() {
+export default function TankBlattDetail({ anfrage: a, onClose, onTeam, onBeleg }) {
+  const frise = anfrageFrise(a.status);
+  const labels = { eingereicht: "eingereicht", angenommen: "angenommen", beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
+  const punkte = routenPunkte(a.entwurf || a).filter((x) => x.adresse);
+  const betrag = anfrageBetrag(a);
+  const fehlt = belegFehlt(a);
+  const zeit = anfrageZeitpunkt(a);
   return (
     <div>
       <div className="mx-sh-h">
@@ -12,13 +21,13 @@ export default function TankBlattDetail() {
         </span>
         <span>
           <b>
-            {"KA-118 · BS-021 · Hafenblock"}
+            {(a.nummer ? a.nummer + " · " : "") + anfrageTitel(a)}
           </b>
           <small>
-            {"Mo., 02.11. · 07:00 – 15:30"}
+            {zeit ? new Date(zeit).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
           </small>
         </span>
-        <button className="mx-x" data-a="close" aria-label="Schließen">
+        <button className="mx-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
@@ -26,67 +35,34 @@ export default function TankBlattDetail() {
       </div>
       <div className="mx-sh-b">
         <div className="mx-tkst">
-          <span className="mx-on">
-            <i />
-            {"eingereicht"}
-          </span>
-          <span className="mx-on">
-            <i />
-            {"angenommen"}
-          </span>
-          <span className="">
-            <i />
-            {"Beleg erhalten"}
-          </span>
-          <span className="">
-            <i />
-            {"abgeschlossen"}
-          </span>
+          {frise.schritte.map((k, n) => (
+            <span className={n <= frise.aktiv ? "mx-on" : ""} key={k}>
+              <i />
+              {labels[k] || k}
+            </span>
+          ))}
         </div>
         <div className="mx-nk-sum">
-          <div>
+          {punkte.length > 0 && <div>
             <small>
               {"Strecke"}
             </small>
-            <b>
-              {"Lindenallee 8, 67346 Speyer"}
-            </b>
-            <b>
-              {"→ Container am Tor 4, Hafenstraße"}
-            </b>
-            <span>
-              {"… und zurück · ≈ 352 km ⇄"}
-            </span>
-          </div>
-          <div>
+            {punkte.map((x, n) => (
+              <b key={n}>
+                {(n > 0 ? "→ " : "") + x.adresse}
+              </b>
+            ))}
+          </div>}
+          {betrag != null && <div className="mx-on">
             <small>
-              {"Fahrzeug"}
+              {(a.status === "abgelehnt" ? "Abgelehnt" : "✓ Freigegeben")}
             </small>
             <b>
-              {"FZ-07 · VW Crafter"}
+              {euro(betrag)}
             </b>
-          </div>
-          <div>
-            <small>
-              {"Vorschlag"}
-            </small>
-            <b>
-              {"64,97 €"}
-            </b>
-          </div>
-          <div className="mx-on">
-            <small>
-              {"✓ Freigegeben · gesendet am Mo., 02.11."}
-            </small>
-            <b>
-              {"68,40 €"}
-            </b>
-            <span>
-              {"Abweichung zum Vorschlag +3,43 € · Grund: Weiterfahrt BS-040 abends"}
-            </span>
-          </div>
+          </div>}
         </div>
-        <div className="mx-sd-warn sm">
+        {fehlt && <div className="mx-sd-warn sm">
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
             <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
@@ -94,17 +70,17 @@ export default function TankBlattDetail() {
           <span>
             {"Tankbeleg fehlt — bitte Foto + Betrag einreichen. Der Beleg geht in Team zu dieser Anfrage."}
           </span>
-        </div>
+        </div>}
       </div>
       <div className="mx-sh-f">
-        <button className="mx-btn line" data-a="chatOpen" data-v="kraft">
+        <button className="mx-btn line" data-a="chatOpen" onClick={onTeam}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
             <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
           </svg>
           {"Nachrichten zum Tankbeleg"}
         </button>
-        <button className="mx-btn gold" data-a="tkBeleg" data-v="KA-118">
+        <button className="mx-btn gold" data-a="tkBeleg" onClick={() => onBeleg && onBeleg(a.id)}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
             <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />

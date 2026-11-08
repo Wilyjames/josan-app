@@ -11,6 +11,9 @@ import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
 import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
+import Blatt from "./Blatt.jsx";
+import TankBlattKonto from "./TankBlattKonto.jsx";
+import TankBlattDetail from "./TankBlattDetail.jsx";
 import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
@@ -24,6 +27,7 @@ const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).re
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
+  const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id }
   const kf = useKraftstoff(me);
   const laedt = kf.laedt;
   const anfragen = kf.anfragen || [];
@@ -87,7 +91,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+            <button data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
               <b className={u.saldo < 0 ? "neg" : ""}>
                 {laedt ? "…" : euro(u.saldo)}
               </b>
@@ -117,7 +121,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
-              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => beleg(a.id)}>
+              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })}>
                 <span className="mx-ri r">
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
@@ -191,7 +195,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               const st = statusInfo(a.status);
               const fehlt = belegFehlt(a);
               return (
-                  <button key={a.id} className="mx-tkc" data-a="tkDet" data-v={a.id} onClick={() => setAnsicht("liste")}>
+                  <button key={a.id} className="mx-tkc" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })}>
                     <span className={"mx-tkc-i " + (a.besonderheit ? "bes" : "")}>
                       {a.besonderheit ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
@@ -261,7 +265,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="mx-tkk tkk" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+          <button className="mx-tkk tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             <b className={u.saldo < 0 ? "r" : ""}>
               {euro(u.saldo)}
             </b>
@@ -269,7 +273,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."}
             </span>
           </button>
-          <button className="mx-tkv" data-a="tkKonto" onClick={() => setAnsicht("liste")}>
+          <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
           </button>
         </section>
@@ -326,6 +330,15 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </>
         )}
       </div>
+      {blatt && (
+        <Blatt onClose={() => setBlatt(null)}>
+          {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []}
+            onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
+          {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)}
+            onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }}
+            onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
+        </Blatt>
+      )}
     </div>
   );
 }

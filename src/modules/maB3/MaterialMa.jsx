@@ -13,6 +13,9 @@ import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
 import { qrSvg, matDeepLink } from "../../lib/qr.js";
+import Blatt from "./Blatt.jsx";
+import MaterialBlattBs from "./MaterialBlattBs.jsx";
+import MaterialBlattPr from "./MaterialBlattPr.jsx";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
 
 const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
@@ -22,6 +25,7 @@ const springe = (id) => { const el = typeof document !== "undefined" ? document.
 export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false }) {
   const mat = useMaterial();
   const buero = useBuero();
+  const [blatt, setBlatt] = useState(null);   // "bs" | "pr"
   const [alt, setAlt] = useState(null);   // { id } : l'écran existant, ouvert sur un article éventuel
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
@@ -107,7 +111,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="mtBs" data-v="bs">
+            <button data-a="mtBs" data-v="bs" onClick={() => setBlatt("bs")}>
               <b>
                 {baustellenAnzahl}
               </b>
@@ -118,7 +122,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="mtPr" data-v="pr" onClick={() => setAlt({ id: null })}>
+            <button data-a="mtPr" data-v="pr" onClick={() => setBlatt("pr")}>
               <b>
                 {pruefung.length}
               </b>
@@ -361,6 +365,15 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           </>
         )}
       </div>
+      {blatt && (
+        <Blatt onClose={() => setBlatt(null)}>
+          {blatt === "bs" && <MaterialBlattBs mein={mein} artikelVon={artikelVon} onClose={() => setBlatt(null)}
+            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={() => { setBlatt(null); setAlt({ id: null }); }} />}
+          {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
+            entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
+            onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
+        </Blatt>
+      )}
     </div>
   );
 }
