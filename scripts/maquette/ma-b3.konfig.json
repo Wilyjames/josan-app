@@ -1,0 +1,18 @@
+{
+  "quelle": { "ref": "origin/coord/uebergabe", "pfad": "maquettes/ma-mitarbeiter-app.html" },
+  "hash": "",
+  "viewport": [390, 844],
+  "wurzel": ".screen > .app",
+  "warte": ".tabbar",
+  "huelle": ["ph", "screen"],
+  "praefix": ".mab3",
+  "ziel": "src/modules/maB3",
+  "css": "ma-b3.css",
+  "vues": [
+    { "name": "tank", "komponente": "TankRoh", "klicks": ["[data-a=\"tab\"][data-v=\"tank\"]"] },
+    { "name": "tankAnfrage", "komponente": "TankAnfrageRoh", "klicks": ["[data-a=\"tab\"][data-v=\"tank\"]", "[data-a=\"tkNew\"]"] },
+    { "name": "tankDetail", "komponente": "TankDetailRoh", "klicks": ["[data-a=\"tab\"][data-v=\"tank\"]", "[data-a=\"tkDet\"]"] },
+    { "name": "material", "komponente": "MaterialRoh", "klicks": ["[data-a=\"tab\"][data-v=\"material\"]"] },
+    { "name": "materialScan", "komponente": "MaterialScanRoh", "klicks": ["[data-a=\"tab\"][data-v=\"material\"]", "[data-a=\"mtScan\"]"] }
+  ]
+}

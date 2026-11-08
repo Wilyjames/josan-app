@@ -1,4 +1,4 @@
-/* Copié de origin/coord/uebergabe:maquettes/ma-mitarbeiter-app.html @ 78c2eecb84 (balises <style>), à l'octet près ; seuls les sélecteurs sont préfixés par « .mab3 » (scripts/maquette/umwandeln.mjs). */
+/* Copié de origin/coord/uebergabe:maquettes/ma-mitarbeiter-app.html @ 78c2eecb84 (balises <style>), à l'octet près ; seuls les sélecteurs sont préfixés par « .mab3 » (scripts/maquette/maquette-umwandeln.mjs). */
 .mab3{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.mab3{scroll-padding-top:env(safe-area-inset-top,0px)}.mab3{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}.mab3 img{max-width:100%}.mab3 [hidden]:not([hidden=until-found i]){display:none!important}
 
 /* Josan · Palette « Atelier » (src/styles/tokens.js): Navy-Schale, Gold, Elfenbein. Bewusst nur hell. */
@@ -38,13 +38,13 @@
 
 /* ---------- App-Gerüst ---------- */
 .mab3 .app{height:100%;display:flex;position:relative}
-.mab3.ph .app{flex-direction:column}
+.mab3 .ph .app{flex-direction:column}
 .mab3 .main{flex:1;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.mab3.ph .main{padding:0 0 96px}
+.mab3 .ph .main{padding:0 0 96px}
 .mab3 .status{height:52px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font-size:14px;font-weight:600;background:var(--paper)}
 .mab3 .status span:last-child{letter-spacing:2px;font-size:12px}
 .mab3 .top{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;background:var(--paper)}
-.mab3.ph .top{position:sticky;top:0;z-index:5}
+.mab3 .ph .top{position:sticky;top:0;z-index:5}
 .mab3 .top .hi{flex:1;min-width:0}
 .mab3 .top .hi small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
 .mab3 .top .hi b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
@@ -84,7 +84,7 @@
 .mab3 .dk .col{display:flex;flex-direction:column;gap:20px;min-width:0}
 .mab3 .dk .top{padding:24px 32px 14px}
 .mab3 .dk .top .hi b{font-size:26px}
-.mab3.ph .col{display:contents}
+.mab3 .ph .col{display:contents}
 
 /* Hero: die Schicht */
 .mab3 .hero{border-radius:24px;background:var(--shell);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 12px 30px -14px rgba(12,24,38,.55)}
@@ -456,10 +456,10 @@
 .mab3 .tph{display:flex;flex-direction:column;min-height:100%}
 .mab3 .tl-head{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
 .mab3 .tl-head b{flex:1;font-size:17px}
-.mab3.ph .tl-head b{display:none}.mab3.ph .tl-head{justify-content:flex-end;padding-top:0}
+.mab3 .ph .tl-head b{display:none}.mab3 .ph .tl-head{justify-content:flex-end;padding-top:0}
 .mab3 .einr{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:12px;background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;font-weight:700;font-size:13.5px;box-shadow:0 6px 14px -6px rgba(176,137,60,.7)}
 .mab3 .einr svg{width:17px;height:17px;stroke-width:2.4}
-.mab3.ph .tl-head{display:none}
+.mab3 .ph .tl-head{display:none}
 .mab3 .top .einr{height:40px}
 .mab3 .tseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 16px 10px;padding:4px;border-radius:14px;background:var(--line-s)}
 .mab3 .tseg button{height:34px;border-radius:10px;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -526,7 +526,7 @@
 .mab3 .fimg{width:220px;max-width:100%;aspect-ratio:4/3;border-radius:10px;background:#d8d2c5 center/cover}
 .mab3 .lnk{align-self:flex-start;color:var(--gold-d);font-weight:700;font-size:13px}
 .mab3 .comp{display:flex;align-items:center;gap:4px;padding:8px 10px 10px;background:var(--paper);box-shadow:0 -1px 0 var(--line);flex:none}
-.mab3.ph .comp{padding-bottom:26px}
+.mab3 .ph .comp{padding-bottom:26px}
 .mab3 .comp input{flex:1;min-width:0;height:42px;border-radius:21px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font-size:14.5px;outline:none}
 .mab3 .sendb{width:42px;height:42px;border-radius:50%;background:var(--shell);color:#fff;display:grid;place-items:center;flex:none}
 .mab3 .sendb svg{width:18px;height:18px}
