@@ -691,3 +691,29 @@ ph anf 4,22 antr 5,39 aufg 2,40 chat-offen 8,39 chats 4,51 mitt 4,33 post 8,06. 
 - Bancs tête 2 : team-taps VERT 0 (13 tailles ; T1–T3, T6, T7 compris) ; MUTANT t1 / t3 → ROUGE ; vitest dispoteam+demo+todo+chat+k7
   1030 (+1 skip) ; eslint 0 ; mesures 16 sous le seuil (dk max 4,00 ; ph chat-offen 8,39, post 8,06) ; App.jsx 22520, roles.js 1901 ;
   dist : 0 marque komm.
+
+## KOMM-DESIGN-8 · tête 3 (08.11) — E2 (texte du Postfach), E12 (bandeau Push au téléphone)
+- E2 : lead du Postfach pour un lecteur de tous les postes : « … Die Glocke läutet nur bei der zuständigen Abteilung (bei dir:
+  Geschäftsführung). » (postPanel de la palette). dk-postfach 4,00 → 2,11 ; ph-postfach 8,06 → 5,26.
+- E12 : < 760 px, texte du bandeau en --fs-md, interligne 1,2, lien collé : ph-chats 4,49 → 4,02.
+- Bancs : team-taps VERT 0 (13 tailles) ; eslint 0 ; vitest inchangé depuis la tête 2 (aucune logique touchée) ; mesures 16 sous le seuil :
+  dk 1,99 3,54 1,37 2,08 3,81 1,24 2,29 2,11 1,98 ; ph anf 4,22 antr 5,39 aufg 2,40 chat-offen 8,39 chats 4,02 mitt 4,33 post 5,26.
+
+## KOMM-DESIGN-8 → KOMM-DESIGN-9 — RECYCLE (08.11), reprendre ICI
+Têtes rendues à A : 493def34f3 (tête 1), 4c6d83ca18 (tête 2), tête 3 = ce commit.
+QUESTIONS OUVERTES À A (dans le RENDU de la tête 1) : (1) B11 — seed erledigt:false éteint (B11_SEED, kommWelt.js) : +42 px dans le fil,
+dk-profil 6,47 > 6 ; tolérer ou garder éteint ? (2) B10 — Alle rouge dans l'image alors que son non-lu n'est pas Dringend ; nom du champ
+serveur des groupes : le client lit `dringend_ungelesen` (team_gruppen_meine), à valider avec B. Verdicts de C sur a5844b2180 : pas reçus.
+RESTE DE LA FILE : E3 (en-tête MA-13 : fonction « Sakra » au lieu de « 3 ungelesen » — la fonction n'est pas dans les fils du Postfach :
+chercher la source réelle), E4 (icône boîte du Posteingang, couleurs d'avatars d'Abteilung, pastilles/heures dorées du seed — attention :
+la pastille du rail Postfach (3) en dépend), E5–E7 (Anträge : couleurs d'icône, « in Prüfung » bleu, règles en petit au téléphone),
+E8 (Anforderungen : libellé de la cible des demandes à plusieurs — aucun champ dans les données : demander à B/A), E9 (rail qui défile
+jusqu'à l'onglet actif), E10 (taille des onglets du rail au téléphone), E11 (ligne « Vorschau » de la carte Benachrichtigungen ; 08:12 lue),
+E13–E18, E20 ; dette D1–D5, D7 (TeamAppRoh à la fin) ; D8 garder leise. B4/B5 : attendre A.
+OUTILS (scratch, à recréer) : palette = `git archive origin/coord/uebergabe maquettes/palette-team maquettes/kommunikation/p/team-app.html
+| tar -x` ; ecart-bandes.cjs de origin/claude/ma-design (require pngjs en chemin absolu) ; cut.cjs (tiers 0 et 1 du triptyque) ;
+mesure.sh [--nur vues] = team-palette-porte.mjs puis ecart-bandes 6|11 120 60 24 --tolerance 3 ; sonde.cjs (vite :5198 lancé à part ;
+ACT = « CLICK sel | HOVER sel | FILL sel=>texte | JS », séparés par |||, Q = JS rendu, SHOT). Le chevron de ligne n'existe qu'au survol (HOVER).
+Ne pas éditer src pendant un banc : le vite du banc recharge à chaud (faux rouges).
+BANCS : team-taps (MUTANT=k1…css5|t1|t3|t6|t7) ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 --exclude modern-browser (1030) ;
+eslint dispoteam+demo ; banc klassen : rouge seulement sur .mc-frist (maHeute, pas KOMM).

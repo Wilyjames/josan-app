@@ -61,7 +61,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
   const gruppen = useMemo(() => posteingangNachMitarbeiter(faeden || []), [faeden]);
   const rolle = DROLE_LABEL[drole] || drole || "";
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
-    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer."
+    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (drole === "chefin" ? " (bei dir: Geschäftsführung)." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>

@@ -179,3 +179,8 @@
 #komm-maquette.teamapp .km-umfrage{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--km-luft) var(--sp-5)}
 #komm-maquette.teamapp .km-mehr{display:flex;gap:var(--km-eng);align-items:center;margin-top:var(--sp-2)}
 #komm-maquette.teamapp .km-umfrage .btn{align-self:flex-start;margin-top:var(--sp-3)}
+/* E12 : au téléphone, le bandeau Push tient en 3 lignes comme ph-chats (texte un cran plus petit, lien collé au texte). */
+@media (max-width:760px){
+  #komm-maquette.teamapp .banner .t{font-size:var(--fs-md);line-height:1.2}
+  #komm-maquette.teamapp .banner .t button{margin-top:0;font-size:var(--fs-md);line-height:1.2}
+}
