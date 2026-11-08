@@ -102,3 +102,49 @@ export const MARKIERT = Object.freeze({
 export const GRUPPE_ZEILE_VOR_270300 = Object.freeze(["bild", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
 export const GRUPPE_NACHRICHT = Object.freeze(["am", "bestaetigt", "bestaetigt_von", "bestaetigt_zahl", "bestaetigung", "dringend", "id", "mein", "text", "wer", "zurueckgezogen"]);
 export const GRUPPEN_DRINGEND = Object.freeze({ RPC: Object.freeze(["team_gruppe_dringend_senden(uuid, text, text)"]) });
+
+// ============================================================
+//  08.11.2026 · B.ks3 — KOMM E8 (A p9k5), pour KOMM-9. Ajout seul. 20261108270500 (définitif, A vg6i).
+// ============================================================
+
+/** E8 · le lien d'une Anforderung vers sa source (« Quelle · n von m »).
+ *  CRÉER : team_anforderung_stellen(…, p_details) (RPC existante, signature inchangée) avec
+ *    p_details.bezug.konv ∈ KONV_ARTEN : "brett" | "alle" | "dispo_gruppe" | "gruppe:<uuid team_gruppen>"
+ *    (+ p_details.bezug.nachricht? = l'id du message source, ^[A-Za-z0-9._:-]{1,80}$, sinon ignorée).
+ *    L'expéditeur doit POUVOIR LIRE la source (membre du groupe…) ; source inconnue / illisible / DM KV → 22023
+ *    « Quelle nicht verfügbar », rien n'est créé. Le serveur pose bezug.konv (normalisé), bezug.quelle (l'art),
+ *    bezug.nachricht. Sans konv : aucune de ces clés.
+ *  LIRE : team_anforderungen_lesen() (Dispo) et team_fuer_dich_lesen().offen[] (MA) : chaque Anforderung gagne
+ *    quelle = QUELLE | null. name = « Schwarzes Brett » | « Alle » | « Dispo-Gruppe » | le nom du groupe ;
+ *    gruppe_typ = team_gruppen.typ (art gruppe) sinon null ; n / m = Empfänger erledigt / gesamt au panneau Dispo,
+ *    null chez le MA. Lecteur qui ne peut pas lire la source MAINTENANT : quelle null ET details.bezug sans
+ *    konv / quelle / nachricht. Affichage : `${quelle.name} · ${quelle.n} von ${quelle.m}` (Dispo). */
+export const KOMM_E8 = Object.freeze({
+  KONV_ARTEN: Object.freeze(["brett", "alle", "dispo_gruppe", "gruppe"]),
+  BEZUG_SERVER: Object.freeze(["konv", "nachricht", "quelle"]),
+  QUELLE: Object.freeze(["art", "gruppe_typ", "konv", "m", "n", "nachricht", "name"]),
+});
+
+/** B.ks2-r · Postfach › Aktionen par « ma:<mitarbeiter_id> » — 20261108270700 (A p9g3, pour KOMM-9). AJOUT seul :
+ *  les mêmes RPC que POSTFACH, avec p_ma text au lieu de p_profil uuid (convention de team_anforderung_stellen p_an ;
+ *  un uuid de profil y est aussi accepté). Le serveur résout le profil puis appelle la fonction uuid : mêmes gardes,
+ *  mêmes refus, même rendu. ma inconnu ou mal formé → 22023 « Kein Mitarbeiter » pour qui a le droit, 42501 sinon.
+ *  Aucun résolveur ma → uuid n'est ouvert au client. Appel PostgREST : par noms (p_ma), jamais par position. */
+export const POSTFACH_MA = Object.freeze({
+  RPC: Object.freeze([
+    "team_checkin_protokoll(text, date)",
+    "team_checkin_korrigieren(text, text, text, text, timestamptz, text)",
+    "team_abwesenheit_erfassen(text, text, text, date, date, text)",
+    "team_schulung_zuweisen(text, text, text, date, text)",
+    "team_schulungen_lesen(text)",
+  ]),
+  // la fonction uuid que chaque surcharge appelle (même ordre)
+  UUID: Object.freeze([
+    "team_checkin_protokoll(uuid, date)",
+    "team_checkin_korrigieren(text, uuid, text, text, timestamptz, text)",
+    "team_abwesenheit_erfassen(text, uuid, text, date, date, text)",
+    "team_schulung_zuweisen(text, uuid, text, date, text)",
+    "team_schulungen_lesen(uuid)",
+  ]),
+  PRAEFIX: "ma:",
+});
