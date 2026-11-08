@@ -78,7 +78,7 @@ export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QU
 //
 
 export const css=`
-:root{--hd-nacht-1:#1b222d;--hd-nacht-2:#28323f;--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
+:root{--hd-nacht-1:#1b222d;--hd-nacht-2:#28323f;--hd-verlauf-prim:linear-gradient(180deg,${C.primSoft},${C.prim});--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
  --jf:${FONT_STACK};--jf-mono:${FONT_MONO};
  ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")};
  ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
@@ -631,7 +631,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .wm-slot-hn{color:${C.primSoft};font-size:var(--fs-sm);font-weight:800;letter-spacing:.2px}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
-.wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
+.wm-slot:hover .wm-slot-ic{background:var(--hd-verlauf-prim);color:var(--auf-akzent);border-color:${C.prim}}
 /* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
    ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
    Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
@@ -2535,7 +2535,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-meta{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:700}
 .nc-frist{background:${C.amberSoft};color:${C.amber};padding:2px 7px;border-radius:8px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nc-frist.ueber{background:${C.redSoft};color:${C.red}}
-.nc-ack{margin-top:7px;background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:7px 12px;border-radius:9px;font-weight:900;font-size:var(--fs-xs);box-shadow:0 3px 10px rgba(176,137,60,.3);transition:transform .13s}
+.nc-ack{margin-top:7px;background:var(--hd-verlauf-prim);color:#221A08;border:none;padding:7px 12px;border-radius:9px;font-weight:900;font-size:var(--fs-xs);box-shadow:0 3px 10px rgba(176,137,60,.3);transition:transform .13s}
 .nc-ack:hover{transform:translateY(-1px)}
 /* REFINEMENT #11 — Handlungen contextuelles au clic (registre typ→actions) */
 .nc-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
@@ -2543,7 +2543,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-akt:hover{transform:translateY(-1px)}
 .nc-akt.prim{border-color:transparent}
 .nc-akt-bestaetigen{color:${C.primDeep};border-color:${C.primSoft}}
-.nc-akt-bestaetigen.prim{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.3)}
+.nc-akt-bestaetigen.prim{background:var(--hd-verlauf-prim);color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.3)}
 .nc-akt-nav.prim{background:${C.blue};color:#fff;box-shadow:0 3px 10px rgba(60,101,152,.28)}
 .nc-akt-ablehnen{color:${C.red};border-color:${C.redSoft}}
 .nc-akt-ablehnen:hover{background:${C.redSoft}}
@@ -2695,7 +2695,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;padding:0;color:${C.slate2};font-weight:800}
 .kfs-dot i{font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);background:${C.lineSoft};color:var(--tx-muted);transition:background .2s,color .2s}
 .kfs-dot span{font-size:var(--fs-3xs);letter-spacing:.4px;text-transform:uppercase}
-.kfs-dot.on i{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.4)}
+.kfs-dot.on i{background:var(--hd-verlauf-prim);color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.4)}
 .kfs-dot.on{color:${C.prim}}
 .kfs-dot.done i{background:${C.greenSoft};color:${C.green}}
 .kfs-dot.done{color:${C.green};cursor:pointer}
@@ -3339,7 +3339,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .btn:hover{border-color:${C.slate2};transform:translateY(-1px)}
 .stk .btn:disabled{opacity:.45;transform:none;cursor:default}
 .stk .btn.sm{padding:7px 11px;font-size:var(--fs-sm)}
-.stk .btn.ok{background:linear-gradient(180deg,${C.primSoft},${C.prim});border-color:transparent;color:#221A08;box-shadow:0 4px 12px rgba(194,154,75,.28)}
+.stk .btn.ok{background:var(--hd-verlauf-prim);border-color:transparent;color:#221A08;box-shadow:0 4px 12px rgba(194,154,75,.28)}
 .stk .btn.ok:hover{transform:translateY(-1px)}
 .stk .btn.warn{border-color:${C.amber};color:${C.amber};background:${C.amberSoft}}
 .stk .btn.ghost{background:transparent;border-color:${C.line};color:var(--tx-muted)}
@@ -3398,7 +3398,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .mainbar{padding:15px 26px;background:linear-gradient(180deg,rgba(250,251,252,.93),rgba(243,245,248,.82));-webkit-backdrop-filter:saturate(1.35) blur(14px);backdrop-filter:saturate(1.35) blur(14px);border-bottom:1px solid rgba(19,26,38,.06);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 22px -16px rgba(16,26,44,.55)}
 .mainbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,154,75,.55),transparent);pointer-events:none}
 .mainbar-t{position:relative;display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.2px;color:${C.ink}}
-.mainbar-t:before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.5);flex:0 0 auto}
+.mainbar-t:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--hd-verlauf-prim);box-shadow:0 0 10px rgba(194,154,75,.5);flex:0 0 auto}
 /* --- Boutons-outils (pastilles raffinées, mobile) --- */
 .mainbar-tools{gap:7px}
 .burger,.mbt,.mbt-lang{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;transition:background .13s,border-color .13s!important}
@@ -4841,7 +4841,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
 .table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
-[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--hd-nacht-1)}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son
    prefixe de theme — en theme CLAIR, une notification qui prend le focus au
@@ -5671,9 +5671,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  --sh-1:0 1px 2px rgba(0,0,0,.28);
  --sh-2:0 1px 2px rgba(0,0,0,.30),0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
  --sh-3:0 2px 6px rgba(0,0,0,.35),0 24px 52px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.06);
- --bd:1px solid var(--hd-nacht-2);--bd-soft:1px solid #242E3B;--bd-strong:1px solid #3A4656;
+ --bd:1px solid #28323F;--bd-soft:1px solid #242E3B;--bd-strong:1px solid #3A4656;
  --ring:0 0 0 3px rgba(212,188,133,.26);
- --card:var(--hd-nacht-1);--green:#8FD19E;
+ --card:#1B222D;--green:#8FD19E;
  /* Texte secondaire du theme sombre. Mesure contre #1B222D, le fond le
     plus clair du theme : 5,84:1 pour le courant, 6,34:1 pour le
     libelle. Ils restent un cran SOUS le texte principal (#D8DFE9,
@@ -9472,11 +9472,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
     d information lisible sur du charbon (le bleu clair #E7EEF6 de la
     pastille restait une tache creme au milieu d un ecran sombre). */
  --grund:#141922;
- --flaeche:var(--hd-nacht-1);
+ --flaeche:#1B222D;
  --flaeche-hoch:#232C39;
  --flaeche-tief:#161C26;
  --tinte:#E4EAF2;
- --linie:var(--hd-nacht-2);
+ --linie:#28323F;
  --linie-weich:#242E3B;
  --linie-stark:#3A4656;--schleier:rgba(4,8,14,.62);
  --akzent:${C.primSoft};
