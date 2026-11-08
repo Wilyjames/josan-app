@@ -68,7 +68,13 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
   zuweisen / archivieren = team_dispo_konto OU schulungen.write (jamais un Testkonto, écart validé par B). Bases ca77b2a1fa,
   407c22c317, 789859abbb fusionnées (manifeste : base + 270100…270400, koerper team_gruppen_meine → 270300). Bancs 55/55,
   16/16, 11/11, 15/15 ; KS2_ROT=1 : 53/55, 16/16, 11/11, 13/15. vergleich EXIT 0. ESLint 0. RENDU 6c7bfa72ae à B (gardes en cours).
-- REPRENDRE ICI : (1) lire l'EXIT des bancs-gardes sur 6c7bfa72ae (liste du RENDU) et l'envoyer à B en un message court ;
-  (2) attendre les verdicts aud-droits / rel-trig sur 6c7bfa72ae ; A pose 270100…270400 au staging après les deux ACCEPTÉ.
-  Fenêtre RECYCLE (contexte > 300k) : la fenêtre neuve reprend ici.
-
+- (fait) 08.11 B.ks2-r : 270600 (DÉFINITIF, C 9nou / rel-trig fnq1) — team_checkin_pruefung_entscheiden verrouille
+  ma_checkin_status (for update) avant team_checkin_zeile. Banc checkin-entscheiden-verrou 4/4 ; KS2_ROT=1 3/4 rouges ; mutant
+  sans verrou tué. Base hotfix 0b072c4552 fusionnée. RENDU 00c875ca7c. Gardes EXIT 0 (178 fichiers, 2736 tests).
+- (fait) 08.11 B.ks2-r : 270700 (DÉFINITIF, A p9g3, pour KOMM-9) — surcharges p_ma « ma:<mitarbeiter_id> » de protokoll,
+  korrigieren, abwesenheit_erfassen, schulung_zuweisen, schulungen_lesen ; résolveur team_postfach_ma_ref service_role seul ;
+  délégation à la fonction uuid (inconnu → nil uuid : 22023 pour qui a le droit, 42501 sinon). _vertrag POSTFACH_MA (ajout).
+  Banc postfach-aktionen-ma 18/18 ; KS2_ROT=1 17/18 rouges ; mutants M1-M3 tués. vergleich EXIT 0. ESLint 0.
+  Gardes sur 978d4e8968 : 2753/2754, seul r332 (banc de temps, 100 ms contre 96) rouge sous charge, rejoué seul EXIT 0.
+- REPRENDRE ICI : RENDU 270700 (978d4e8968 + TABLEAU) envoyé à B. Attendre les verdicts rel-trig / aud-droits sur 270600 et
+  270700 ; A pose au staging. Rien à coder d'ici là.
