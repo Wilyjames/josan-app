@@ -152,6 +152,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-serveur-2 ds7y (6c28 + fusion de la base ca77) | 8925b30f1b | SOUS CONDITION tient | Ni SQL ni banc changés depuis a9cc ; 177/177 ; merge-tree contre ca77 propre ; 0 commit design. Les bancs M-entm-autre et DM-test restent dus |
 | ma-design-2 2b viewAs 7wro | cea7b4f426 | SOUS CONDITION | Feuille du jour : rien qu'une navigation vers un Plan qui refuse sous nurLesen ; lectures par clé seulement (aucune lecture auth.uid()) ; mq2-nurlesen-absent 81/81, semaine vide couverte, 4/4 mutants réels tués. Condition (décision C ③) : « Jetzt nachtragen › » absent sous nurLesen + banc |
 | komm-design KOMM-10 62mv (KOMM-8 t3) | 0b1a9b660a | ACCEPTÉ | U2 levée : garde nurAnsicht dans l'enveloppe des 3 écritures Umfrage + { nurLesen } ; 304/305 ; tués : E-* ×3, C-pass ×3, U-ende ; U-vote et U-neu équivalents (l'enveloppe refuse). Aucune nouvelle lecture ; localStorage komm.team.kopf = auf/zu seulement |
+| komm-serveur-2 cpgm (270100–270400) | 6c7bfa72ae (tête 5e47f00c73) | ACCEPTÉ | Conditions levées : M-entm-autre et DM-test tués ; OU schulungen.write (actif via rollen_von, Testkonto exclu) : S-or-recht/test/sansdroit/dispo tués ; E1-ordre tué ; 188/188 ; merge contre 789859abbb propre ; 0 commit design |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
