@@ -1,0 +1,6 @@
+320 👥 Schichten[141x44] Disposition[141x44] Für dich[141x44] Gesendet[141x44] rangées:2 hscfalse
+360 👥 Schichten[161x44] Disposition[161x44] Für dich[161x44] Gesendet[161x44] rangées:2 hscfalse
+390 👥 Schichten[117x44] Disposition[117x44] Für dich[117x44] Gesendet[117x44] rangées:2 hscfalse
+430 👥 Schichten[130x44] Disposition[130x44] Für dich[130x44] Gesendet[130x44] rangées:2 hscfalse
+480 👥 Schichten[147x44] Disposition[147x44] Für dich[147x44] Gesendet[147x44] rangées:2 hscfalse
+600 👥 Schichten[120x44] Disposition[120x44] Für dich[120x44] Gesendet[120x44] rangées:1 hscfalse
