@@ -1558,3 +1558,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B.sondes : ③ et ④ sont poussés (b0a9619077) ; RENDU attendu.
 - Attendus : RENDUS de B1-r8, B.droits, hex-digue et B.rouges ; numéro de migration de A pour wortlaut-532.
 - 15:10Z : blame klassen-existieren → c1-h dédoublonne dans c2 ; B3-r2 audit premium 0 écart, série 320–1920 demandée.
+- 15:12Z (veille) : migration 20261108270900 (A udd7) → B.sondes, pour wortlaut-532. B3 À REPRENDRE (css oepn, B3-5 titres < 360 et B3-6 code 104/76) → B3-r2. hex-digue : dégradés −4 + fusion 25e3. B.rouges : finir le tableau. Rappels : un seul « Bus B 8 min » (15:17Z) + la veille horaire.
