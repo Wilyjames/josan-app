@@ -1283,3 +1283,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:41Z
 - B1-r4 recyclée (304k), tête de0a05c0a7 poussée, archivée. B1-r5 ouverte (session_013TyqLJdCj5nq7KGbDqycxA, Sonnet) sur REPRENDRE ICI.
+
+## 07:42Z
+- 250900 BLOQUÉ (ld87) → tranché : table kraftstoff_anfrage_nummern + trigger AFTER + RPC kraftstoff_anfrage_nummern_lesen ; valeur intouchée. B.k5 : R8, RENDU 250700/250800, passation 250500 à A.
