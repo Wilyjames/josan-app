@@ -1150,3 +1150,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 05:25Z
 - B2 e9fda15485 : variante .mx-cav retirée, coque 7be359aa0b (A1 a03d5ff545) fusionnée. Le RENDU remplace swtt chez C.rel-k4. Pour A1 : centrage de .mx-sub dans la fiche Info.
 - Nouvelle coque à diffuser : claude/ma-design 7be359aa0b.
+
+## 05:26Z
+- A vgy1 (palette a03d5ff545) et la réserve C.rel-css tmcd (Gelesen sous .mx-comp, à prouver au montage) : transmises à B1-r3 (bus B.b1). B2 : T3 ACCEPTÉ sous réserve par C.rel-css.
