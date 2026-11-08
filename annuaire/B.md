@@ -83,3 +83,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B1-r | session_013TyqLEpdCtxtdqZJWTwsfS | Opus | claude/ma-design-b1 @ b8fa00aa75 | reprise B1 (B1 recyclé 387 k, archivé 03:43Z) : merge ma-design 6f72c5f69e, TEAM_CSS, Gesendet/Abgelehnt, Chats/Für dich/fil, bureau, seed fragment |
 | B.k7-r | session_013TyqLEzBC3SW3dwqV4udhR | Opus | coord/team-ma-dispo-k7 @ b723ab0ec1 | reprise B.k7 (recyclé 428 k) : RENDU 260100, 240500 sur 43f74928ae, bloc 260200+ |
 | B1-r2 | session_013TyqLGUSKkPUiKA5ZjUP9J | Opus | claude/ma-design-b1 @ e1e4eda742 | reprise de B1-r (recyclée, archivée 04:18Z) : porte (échelle DPR), bureau, Für dich, fil, Sakra/QM/Brett, CH-03 |
+| B1-r3 | session_013TyqLEzwa28Q2pdxHEPzVa | Opus | claude/ma-design-b1 @ 22714a6c99 | reprise de B1-r2 (recyclée, archivée 04:59Z) : Für dich + TS-02, fil ouvert, CH-03, montage des sous-écrans de B2 |
