@@ -104,7 +104,7 @@ const kopfMessen = (p) => p.evaluate(async () => {
     // seul compte ce qui colle EN HAUT : pas une barre collée en bas (.aktionen-unten), pas une colonne collée à gauche
     // (top:auto), pas les annonces passagères (.toasts, et le bandeau de la cloche .nbell-ruf, qu une croix ferme)
     const oben = k && (getComputedStyle(k).position === "fixed" ? getComputedStyle(k).bottom === "auto" || getComputedStyle(k).top !== "auto" : getComputedStyle(k).top !== "auto");
-    if (k && oben && !k.contains(z) && !z.contains(hit) && !k.closest(".toasts,.nbell-ruf") && k.getBoundingClientRect().top < innerHeight / 2) R.push({ ziel: name(z), text: (z.textContent || "").trim().slice(0, 30), unter: name(k), px: Math.round(k.getBoundingClientRect().bottom - r.top) });
+    if (k && oben && !k.contains(z) && !z.contains(hit) && !k.closest(".toasts,.nbell-ruf") && !hit.closest(".nbell-ruf,.nbell-panel") && k.getBoundingClientRect().top < innerHeight / 2) R.push({ ziel: name(z), text: (z.textContent || "").trim().slice(0, 30), unter: name(k), px: Math.round(k.getBoundingClientRect().bottom - r.top) });
   }
   scrollTo(0, 0); return R;
 });
