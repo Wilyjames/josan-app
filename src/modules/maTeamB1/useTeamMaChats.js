@@ -1,0 +1,77 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B1 — Team MA · « Chats » : les lectures, mêmes chemins que MaChatSchichten
+//  et MaTeamHeld (aucun magasin neuf). Écriture : seulement « Ich bin da » (porte unique
+//  checkinAusfuehren, D2) ; la quittance de lecture reste au fil ouvert (ChatFil), jamais à la liste.
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { useMaBaustellen, useMaSchichten, useSchichtUnread, useMeineAbteilungsFaeden } from "../chat/hooks.js";
+import { chatRepository, chatQK } from "../chat/repository.js";
+import { teamServer } from "../chat/teamRechte.js";
+import { gruppenServer } from "../chat/gruppen.js";
+import { heutigeSchicht } from "../chat/teamHeld.js";
+import { useSonstigeAntraege } from "../antraege/hooks.js";
+import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../antraege/logic.js";
+import { checkinAusfuehren } from "../maHeute/checkin.js";
+import { anforderungenRepository } from "../anforderungen/index.js";
+import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
+import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
+
+const letzteVon = (list) => {
+  const l = (list || []).filter(Boolean); const m = l[l.length - 1];
+  return m ? { text: String(m.text || ""), von: String(m.vonName || m.von || ""), ts: m.ts || null } : null;
+};
+
+/** La liste des Chats et ses compteurs. `marke` relit les fils (après fermeture d'un fil). */
+export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = null }) {
+  const michId = (me && me.id) || null;
+  const baustellen = useMaBaustellen(data, name);
+  const konvIds = useMemo(() => baustellen.map((b) => b.id), [baustellen]);
+  const unread = useSchichtUnread(konvIds, michId);
+  const faeden = useQueries({ queries: konvIds.map((id) => ({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id) })) });
+  const abtFaeden = useMeineAbteilungsFaeden(name, michId, marke);
+  const alle = useQuery({ queryKey: ["team-alle", "b1", marke], queryFn: () => teamServer.alleLesen(null).catch(() => null) });
+  const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke], queryFn: () => gruppenServer.meine().catch(() => null) });
+  const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
+  return useMemo(() => {
+    const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
+    const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data || null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
+      abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date() });
+    return { zeilen, zahlen: chatsZahlen(zeilen) };
+    // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds]);
+}
+
+/** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
+export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }) {
+  const alleSchichten = useMaSchichten(data, name);
+  const baustellen = useMaBaustellen(data, name);
+  const sa = useSonstigeAntraege();
+  const [offen, setOffen] = useState({ n: 0, ue: 0 });
+  const [busy, setBusy] = useState(false);
+  const s = useMemo(() => heutigeSchicht(alleSchichten), [alleSchichten]);
+  useEffect(() => {
+    let tot = false;
+    anforderungenRepository.fuerDich()
+      .then((l) => { if (!tot) { const a = fuerDichAnsicht(l); setOffen({ n: a.offen || 0, ue: a.ueberfaellig || 0 }); } })
+      .catch(() => { if (!tot) setOffen({ n: 0, ue: 0 }); });
+    return () => { tot = true; };
+  }, []);
+  // le fil Bau du jour : celui qui réunit ce Kasten (maBaustellen groupe par Baustelle, n°485)
+  const bau = s ? baustellen.find((b) => b.weekTag === s.weekTag && Array.isArray(b.blocks) && b.blocks.includes(s.block)) : null;
+  const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
+  const da = ref ? schonEingecheckt(sa.checkins, ref) : false;
+  const checkin = useCallback(async () => {
+    if (nurLesen || !ref || busy || !s) return;
+    setBusy(true);
+    try {
+      await checkinAusfuehren({ sa, me, nurLesen, toast, tagFehler: checkinTagFehler(s.datum),
+        schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
+    } finally { setBusy(false); }
+  }, [nurLesen, ref, busy, s, sa, me, toast]);
+  const held = !s && !offen.n ? null : {
+    konvId: bau ? bau.id : null, zeit: s ? s.uhrzeit || "" : "", titel: s ? String(s.baustelle || "") : "",
+    ort: s ? String(s.funktion || "") : "", offen: offen.n, ueberfaellig: offen.ue, da, busy };
+  return { held, checkin, offen };
+}

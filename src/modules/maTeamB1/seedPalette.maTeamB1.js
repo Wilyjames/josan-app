@@ -1,0 +1,51 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B1 — SEED de l'écran Team MA (données seules, ordre de B : « ton fragment
+//  seedPalette.<écran>.js dans ton module »). Les valeurs de team.html#ma (77c2eecb84 → 177b3409cb^),
+//  dans la FORME DES HOOKS DE PROD qui nourrissent l'écran :
+//   baustellen = maBaustellen ; unread = useSchichtUnread ; letzte = dernier message de chatRepository.nachrichten ;
+//   alle = team_alle_lesen ; gruppen = team_gruppen meine().gruppen ; abtFaeden = meineAbteilungsFaeden ;
+//   dispo = { maId, msgs } (state:msgs) ; held = useTeamMaHeld().held ; antraege = state:antraege.
+//  Personnes et lieux anonymisés (MA-n, BS-0nn). Aucun appel, aucune écriture : celui qui monte la
+//  démo (point d'appel commun de A) lit ces objets. demoData.js n'est pas touché.
+// ============================================================
+export const SEED_MA_TEAM_B1 = Object.freeze({
+  quelle: "maquettes/team.html#ma (177b3409cb^)",
+  jetzt: "2026-11-09T09:00:00",
+  ich: { id: "m13", name: "MA-13" },
+  baustellen: [
+    { id: "bs014", baustelle: "BS-014 Nordring", archiviert: false },
+    { id: "bs021", baustelle: "BS-021 Hafenblock", archiviert: false },
+    { id: "bs003", baustelle: "BS-003 Westkreuz", archiviert: true },
+    { id: "bs007", baustelle: "BS-007 Lindenhof", archiviert: true },
+  ],
+  unread: { bs014: 1 },
+  letzte: {
+    bs014: { von: "MA-17", text: "Signalhorn für Posten 2 fehlt noch.", ts: "2026-11-09T06:58:00" },
+    bs021: { von: "MA-7", text: "Ab Mo., 16.11. seid ihr hier eingeplant. Baustelleneinrichtung ab 7 Uhr.", ts: "2026-11-08T09:00:00" },
+  },
+  alle: { nachrichten: [{ id: "alle-1", text: "Verstanden, gebe ich an meine Kolonne weiter.", am: "2026-11-09T06:24:00", gelesen: false }] },
+  gruppen: [
+    { id: "g-unt", name: "Unterweisung Gleisbereich", typ: "unterweisung", verwalter: false, mitglieder: 14,
+      letzte: { von: "Disposition", text: "Unterweisung: Arbeiten im Gleisbereich", am: "2026-11-08T16:00:00" }, offen: 2 },
+  ],
+  abtFaeden: [
+    { konvId: "abt:ln:ma-13", abteilungId: "ln", abteilung: { id: "ln", label: "LN-Management" }, anzahl: 3, ungelesen: 1, letzteTs: "2026-11-08T14:00:00",
+      letzterText: "Leistungsnachweis abgelehnt: BS-014 Nordring · Fr., 06.11. · Grund: Unterschrift fehlt", letzterVon: "LN-Management", vomBuero: true, archiviert: false },
+    { konvId: "abt:kraftstoff:ma-13", abteilungId: "kraftstoff", abteilung: { id: "kraftstoff", label: "Kraftstoff" }, anzahl: 4, ungelesen: 2, letzteTs: "2026-11-09T08:01:00",
+      letzterText: "Tankbeleg fehlt noch: KA-121 · Werkstatt", letzterVon: "Kraftstoff", vomBuero: true, archiviert: false },
+    { konvId: "abt:einsatzleitung:ma-13", abteilungId: "einsatzleitung", abteilung: { id: "einsatzleitung", label: "Einsatzleitung" }, anzahl: 2, ungelesen: 1, letzteTs: "2026-11-09T07:05:00",
+      letzterText: "Stellungnahme erbeten: Fr., 06.11. · BS-014 Nordring · Verspätung", letzterVon: "Einsatzleitung", vomBuero: true, archiviert: false },
+    { konvId: "abt:material:ma-13", abteilungId: "material", abteilung: { id: "material", label: "Materialwirtschaft" }, anzahl: 2, ungelesen: 2, letzteTs: "2026-11-09T07:20:00",
+      letzterText: "Material-Rückgabe: 4 Absperrgitter von BS-007 bitte bis Fr., 13.11. zurückgeben", letzterVon: "Materialwirtschaft", vomBuero: true, archiviert: false },
+    { konvId: "abt:verwaltung:ma-13", abteilungId: "verwaltung", abteilung: { id: "verwaltung", label: "Verwaltung" }, anzahl: 1, ungelesen: 0, letzteTs: "2026-11-03T10:00:00",
+      letzterText: "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht, Rest 11 Tage.", letzterVon: "Verwaltung", vomBuero: true, archiviert: false },
+  ],
+  dispo: { maId: "m13", msgs: [
+    { id: "d1", maId: "m13", from: "dispo", topic: "allgemein", text: "Verfügbarkeit für KW 47 melden", ts: "2026-11-09T07:10:00", rm: false },
+  ] },
+  held: { konvId: "bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false },
+  zahlen: { fuerDich: 14, mitteilungen: 20 },
+  antraege: [
+    { id: "a-urlaub-1", typ: "urlaub", name: "MA-13", von: "2026-11-19", bis: "2026-11-20", status: "genehmigt", erstellt: "2026-11-02T09:00:00Z" },
+  ],
+});
