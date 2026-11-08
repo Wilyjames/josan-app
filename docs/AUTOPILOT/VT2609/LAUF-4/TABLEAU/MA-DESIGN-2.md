@@ -54,6 +54,12 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - Stunden : `.mx-q-ziel` (44×44, rond visible 32) rétabli tel que 844afa89d3 — A 07:11Z (1b ne touche plus .mx-mnav pour Stunden).
 
 ## Écarts tolérés (A)
+- T7 · Heute « Schichten bestätigen · 5 offen » (heute-waehrend/nach.png) contre « 3 Schichten warten auf deine Antwort »
+  (plan.png) — DÉCIDÉ A 08:54Z : les images se contredisent ; Plan et Heute lisent la même marque `unbestaetigt`
+  (porte weekEinsaetze → lageMitarbeiter) ; Plan fait foi, la donnée commune ne bouge pas (Heute affiche 3).
+  Côte à côte (heute-nach | plan) : `RAPPORTS/MA-DESIGN-2/t7-heute-nach-vs-plan.png`.
+- T1 (rappel A 08:54Z) : PSA & Kleidung / Präsenz retirés après la Schicht (maHeute/aufgabenQuellen.js:94, règle gardée) —
+  couvre aussi « 6 offen » contre 8 à nach. T2/T3 : cartes « Zur Unterschrift » à frei.
 - Plan 390 : rangées de réponse (bandes 960/1320/1680, ≈ 10 % chacune) — DÉCIDÉ A 07:59Z : l'image a des boutons plus larges et
   « Bestätigen » rogné par la carte ; l'app tient tout dans la carte, sans rien rogner. Rogner serait un défaut de beauté.
   Côte à côte (image | app) : `RAPPORTS/MA-DESIGN-2/plan-390-reponse-toleree.png`.
