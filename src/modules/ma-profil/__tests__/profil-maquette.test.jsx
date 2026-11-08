@@ -110,7 +110,7 @@ describe("MA-C1 · Profil de la palette", () => {
     expect(speichern.length).toBe(5);
     for (const k of speichern) { expect(k.props.disabled).toBe(true); expect(k.props.title).toMatch(/Nur-Ansicht/); }
     for (const id of ["pdA", "pdT", "pfGeb", "nfN", "nfT", "untTx"]) {
-      const [f] = alle(tree, (e) => (e.type === "input" || e.type === "textarea") && e.props.id === id);
+      const [f] = alle(tree, (e) => (e.type === "input" || e.type === "textarea" || typeof e.type === "function") && e.props.id === id);
       expect(f.props.readOnly).toBe(true);
     }
     spy.ref.value = "Neuer Weg 9";
@@ -210,7 +210,7 @@ describe("MA-C1 · Profil de la palette", () => {
     const p = props();
     let tree = Profil(p);
     alle(tree, (e) => e.type === "input" && e.props.id === "nwN")[0].props.onChange({ target: { value: "Sehtest G25" } });
-    alle(tree, (e) => e.type === "input" && e.props.id === "nwD")[0].props.onChange({ target: { value: "2027-09-04" } });
+    alle(tree, (e) => e.props && e.props.id === "nwD")[0].props.onChange({ target: { value: "2027-09-04" } });
     tree = Profil(p);
     await knopf(tree, /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
     const [[q]] = p.setQualis.mock.calls;
@@ -219,7 +219,7 @@ describe("MA-C1 · Profil de la palette", () => {
 
   it("⑤ classes : palette mx- seulement, chacune définie par la palette ou par le complément", () => {
     const src = readFileSync(new URL("../ProfilMaquette.jsx", import.meta.url), "utf8");
-    const erg = readFileSync(new URL("../profil-ergaenzung.css", import.meta.url), "utf8");
+    const erg = readFileSync(new URL("../profilStil.js", import.meta.url), "utf8");
     let pal = "";
     try { pal = execFileSync("git", ["show", "origin/coord/uebergabe:maquettes/palette/files/ma-app-komponenten.css"], { encoding: "utf8" }); } catch { pal = ""; }
     expect(src).not.toMatch(/\b(md|mc1|mq)-[a-z]/);

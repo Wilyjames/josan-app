@@ -5,7 +5,7 @@
 //  commit 308b053f4f), classes passées à la palette « mx- » par
 //  scripts/maquette/mx-zuordnung.mjs. Style : palette seule (MA_APP_CSS,
 //  intégrée par A1), plus les 9 règles de mise en page du Profil que la palette
-//  n'a pas reprises (profil-ergaenzung.css, jetons seulement — signalé à A).
+//  n'a pas reprises (profilStil.js, classes mx-prof-*, jetons seulement — décidé par A).
 //
 //  Logique : REPRISE À L'IDENTIQUE de l'ancien écran (App.jsx MaProfil,
 //  MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel) — mêmes
@@ -17,7 +17,6 @@
 //  Bureau (≥ 1024 px) : 2 colonnes, comme la maquette (col. 1 : Foto … Unterweisungen
 //  puis Fahrzeug, Unterkunft, Fahrgemeinschaft ; col. 2 : Anzeige … Passwort, pied).
 // ============================================================
-import "./profil-ergaenzung.css";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -46,6 +45,9 @@ import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import { PROFIL_STIL } from "./profilStil.js";
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x));
@@ -91,10 +93,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
   const [glocken, setGlocken] = useState([]);
+  const [gebV, setGebV] = useState(null);
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refGeb = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
@@ -144,7 +147,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
   const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
   const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
-  const saveGeb = () => { const v = refGeb.current ? refGeb.current.value : ""; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => feld(refGeb, me.geburtstag || "")); };
+  const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
   const saveNotfall = () => {
     const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
     if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
@@ -424,7 +427,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </label>
           <label className="mx-fld">
             {tt("Ablaufdatum")}
-            <input id="nwD" type="date" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
+            <DatumFeld id="nwD" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
           </label>
           <button className={"mx-file" + (qf ? " ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -471,15 +474,15 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <span>{tt("Schriftgröße")}</span>
           <span className="mx-seg">
             <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
-            <button disabled>{fs + " %"}</button>
+            <button disabled title={tt("Schriftgröße")}>{fs + " %"}</button>
             <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
           </span>
         </div>
         <div className="mx-prof-row">
           <span>{tt("Schriftart")}</span>
-          <select id="pfFont" className="mx-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
+          <JosanWahl id="pfFont" className="mx-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} title={tt("Schriftart")} aria-label={tt("Schriftart")} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
             {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
-          </select>
+          </JosanWahl>
         </div>
         <div className="mx-prof-row">
           <small className="mx-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
@@ -494,7 +497,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Geburtstag")}
-            <input id="pfGeb" type="date" ref={refGeb} defaultValue={me.geburtstag || ""} {...nurLesenFeld} />
+            <DatumFeld id="pfGeb" value={gebV == null ? (me.geburtstag || "") : gebV} onChange={(e) => setGebV(e.target.value)} {...nurLesenFeld} />
           </label>
           <button className="mx-btn line sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
         </div>
@@ -535,7 +538,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">
       <Kopf n="🔔" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
       <div className="mx-pfs-b">
-        <button className="mx-tgl" disabled={pushBusy || push === null} onClick={pushUmschalten}>
+        <button className="mx-tgl" disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
           <span className="mx-grow"><b>{push === "aktiv" ? "🔔 Push ist aktiv" : "🔕 Push aufs Handy"}</b></span>
           <span className="mx-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
         </button>
@@ -595,11 +598,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}
-            <select id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
+            <JosanWahl id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
               <option value="">— egal —</option>
               {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
                 .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
-            </select>
+            </JosanWahl>
           </label>
           <label className="mx-fld">
             Grund (Pflicht)
@@ -632,7 +635,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           ⚠ Problem in der Unterkunft melden
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} onChange={(e) => setUkText(e.target.value)} {...nurLesenFeld} />
         </label>
-        <button className="mx-btn line full" data-anker="ma-unterkunft-problem" {...gesperrt} disabled={ukSendet || !!gesperrt.disabled} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>
+        <button className="mx-btn line full" data-anker="ma-unterkunft-problem" {...gesperrt} disabled={ukSendet || !!gesperrt.disabled} title={ukSendet ? tt("Wird gesendet …") : (gesperrt.title || undefined)} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>
       </div>
     </section>);
   const sFg = (
@@ -683,6 +686,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
   return (
     <>
+      <style>{PROFIL_STIL}</style>
       {buero
         ? <div className="mx-page mx-prof-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
         : <div className="mx-page mx-prof-page">{A}{B}{fuss}<div style={{height: "6px"}} /></div>}

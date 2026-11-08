@@ -1,3 +1,8 @@
+// ============================================================
+//  PROFIL · feuille propre à l'écran, posée en <style> par ProfilMaquette
+//  (même manière que PW_STIL, App.jsx:3535), lue par design.klassen-existieren.
+// ============================================================
+export const PROFIL_STIL = `
 /* ============================================================
    PROFIL · les règles de mise en page que la palette n'a pas reprises.
    Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
@@ -29,3 +34,4 @@
 .maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
 /* 320 px : 7 cases sur ~33 px — la date passe au palier inférieur pour tenir. */
 @media (max-width:359px){.maapp .mx-prof-page .mx-vgrid{gap:3px}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+`;
