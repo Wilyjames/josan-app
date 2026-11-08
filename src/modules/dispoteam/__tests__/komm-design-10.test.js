@@ -119,4 +119,18 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
     expect(d).toMatch(/z\.quelle && <small data-anker=\{"team\.anforderung\.quelle\." \+ z\.id\}>/);
   });
+  it("270800 : stellen refusé (22023 « Quelle nicht verfügbar ») — le formulaire montre le message du serveur, il ne se ferme pas", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    vi.doMock("../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: { code: "22023", message: "Quelle nicht verfügbar" } }) } }));
+    const { anforderungenRepository } = await import("../../anforderungen/index.js");
+    await expect(anforderungenRepository.stellen({ id: "a1", typ: "ln_anfordern", frist: "2026-11-20T11:00:00.000Z", an: ["m1"], details: { bezug: { konv: "alle", nachricht: "x" } } }))
+      .rejects.toThrow("Quelle nicht verfügbar");
+    vi.doUnmock("../../../supabase.js");
+    const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
+    const senden = d.slice(d.indexOf("const senden = async"), d.indexOf("return (", d.indexOf("const senden = async")));
+    expect(senden).toMatch(/catch \(e\) \{ setFehler\(\[\(e && e\.message\) \|\| "Nicht gespeichert"\]\); \}/);
+    expect(senden.indexOf("onFertig()")).toBeLessThan(senden.indexOf("catch (e)"));
+    expect(d).toMatch(/fehler\.length > 0 && <p className="dt-anf-fehler" role="alert"/);
+  });
 });
