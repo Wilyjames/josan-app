@@ -222,3 +222,17 @@ Vraie app, `?dev=ma&welt=palette&mid=ma-13`, horloge figée lundi 09.11.2026 10:
 lu au démarrage (« Ist-Zeit fehlt 2 », démo). Au bureau, les bandes horizontales traversent trois colonnes
 (menu, liste, panneau) qui ne se décalent pas ensemble : un décalage d'une colonne compte sur toute la bande.
 `vergleich.py` : repli à la position valide la plus proche quand la dérive dépasse le bas de la référence.
+
+### Stunden téléphone : où se concentre l'écart (A 04:58Z)
+
+Par bandes de 120 px (image 530 px) : en-tête + héros 0–360 (17–30 %), barres 720–960 (23–33 %),
+Verlauf 1200–1440 (12–14 %), le reste 2–11 %.
+- Corrigé : légende et barre Urlaub — `i.mx-pl` / `i.mx-sl` de la palette (j'avais écrit `pl`/`sl`, sans style).
+- Marges : `.macontent` porte 14 px de côté sur Stunden (pas sur Plan) : `src/styles/maPremium.js:22`
+  (`.macontent:not([data-ma-tab=heute]):not([data-ma-tab=plan])`, même spécificité, plus tard) l'emporte sur
+  `.maapp .macontent:has(.mx-page)` (ma-app.js:1103, 1b). Sonde `PROBE_MARGE=1` : le héros tombe à 48 px
+  (référence 49, app 67) ; chiffre 11,15 % (10,92 sans) — la correction est juste, elle ne fait pas baisser le
+  chiffre seule. À corriger par 1b (spécificité), pas dans mes fichiers.
+- Prod (accepté) : « seit 17.08.26 », Stundenkonto −11:05, « Ist-Zeit fehlt 2 » ; KW 46/47 « geplant » 17 au lieu
+  de 40 et « geplant +34:00 » au lieu de +56:30 — la porte de confirmation ne compte que les Schichten confirmées
+  (Mi, Fr, Sa offen) ; Verlauf : nom complet de la Baustelle (retour à la ligne).

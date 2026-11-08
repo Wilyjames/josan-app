@@ -13,6 +13,9 @@ const [, , reiter, png, port = "5179", w = "390", dpr = "1", thema = "hell", woc
   await p.waitForSelector(".maapp", { timeout: 60000 });
   await p.waitForTimeout(2500);
   // ↑ paletteVersen (App.jsx, après les seedeDemo*) verse le monde au magasin de façon asynchrone : on ouvre l'onglet ensuite
+  // PROBE_MARGE=1 (mesure seulement, jamais une correction) : la marge unique de la palette appliquée comme si
+  // `.maapp .macontent:has(.mx-page)` (ma-app.js, 1b) l'emportait sur maPremium.js:22 — chiffre l'effet de la correction.
+  if (process.env.PROBE_MARGE === "1") await p.addStyleTag({ content: ".maapp .macontent:has(.mx-page){padding-left:0!important;padding-right:0!important}" });
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   if (reiter) { const t = p.locator(".maapp nav button, .maapp nav a, .maapp [role=tab]").filter({ hasText: reiter }).first(); if (await t.count()) await t.click(); else errs.push("reiter fehlt: " + reiter); }
   for (let i = 0; woche && i < 12 && !(await p.locator(".maapp").innerText()).includes(woche); i++) await p.getByRole("button", { name: "Nächste Woche" }).first().click();

@@ -100,7 +100,7 @@ function WeekChart({ ws, sollMin }) {
         </g>);
       })}
     </svg>
-    <div className="mx-wleg"><span><i className="mx-b" />{tt("geleistet")}</span><span><i className="pl" />{tt("geplant")}</span><span><i className="sl" />Soll {sH} h</span></div>
+    <div className="mx-wleg"><span><i className="mx-b" />{tt("geleistet")}</span><span><i className="mx-pl" />{tt("geplant")}</span><span><i className="mx-sl" />Soll {sH} h</span></div>
   </>);
 }
 
@@ -243,7 +243,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
-            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="pl" style={{ width: "0%" }} /></div>
+            <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: "0%" }} /></div>
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>

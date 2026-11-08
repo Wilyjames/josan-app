@@ -183,11 +183,11 @@ export function StundenSeiteTagBrut() {
               geleistet
             </span>
             <span>
-              <i className="pl" />
+              <i className="mx-pl" />
               geplant
             </span>
             <span>
-              <i className="sl" />
+              <i className="mx-sl" />
               Soll 40 h
             </span>
           </div>
@@ -486,7 +486,7 @@ export function StundenSeiteTagBrut() {
           {" "}
           <div className="mx-ubar">
             <i style={{ width: "54.166666666666664%" }} />
-            <i className="pl" style={{ width: "8.333333333333332%" }} />
+            <i className="mx-pl" style={{ width: "8.333333333333332%" }} />
           </div>
           {" "}
           <div className="mx-ur sep">
@@ -717,11 +717,11 @@ export function StundenSeiteWocheBrut() {
               geleistet
             </span>
             <span>
-              <i className="pl" />
+              <i className="mx-pl" />
               geplant
             </span>
             <span>
-              <i className="sl" />
+              <i className="mx-sl" />
               Soll 40 h
             </span>
           </div>
@@ -902,7 +902,7 @@ export function StundenSeiteWocheBrut() {
           {" "}
           <div className="mx-ubar">
             <i style={{ width: "54.166666666666664%" }} />
-            <i className="pl" style={{ width: "8.333333333333332%" }} />
+            <i className="mx-pl" style={{ width: "8.333333333333332%" }} />
           </div>
           {" "}
           <div className="mx-ur sep">
@@ -1133,11 +1133,11 @@ export function StundenSeiteMonatBrut() {
               geleistet
             </span>
             <span>
-              <i className="pl" />
+              <i className="mx-pl" />
               geplant
             </span>
             <span>
-              <i className="sl" />
+              <i className="mx-sl" />
               Soll 40 h
             </span>
           </div>
@@ -1240,7 +1240,7 @@ export function StundenSeiteMonatBrut() {
           {" "}
           <div className="mx-ubar">
             <i style={{ width: "54.166666666666664%" }} />
-            <i className="pl" style={{ width: "8.333333333333332%" }} />
+            <i className="mx-pl" style={{ width: "8.333333333333332%" }} />
           </div>
           {" "}
           <div className="mx-ur sep">
