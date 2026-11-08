@@ -14,6 +14,10 @@ export const schriftZiel = (sheet) => /\.mx-seg\.mx-prof-segf\{[^}]*gap:var\(--s
   && /\.mx-seg\.mx-prof-segfbutton\{[^}]*min-width:var\(--mx-ziel\)[^}]*min-height:var\(--mx-ziel\)[^}]*\}/.test(eng(sheet));   // eng() retire les espaces : « segf button » devient « segfbutton »
 export const segKlasse = (jsx) => /<span className="mx-seg mx-prof-segf">\s*<button aria-label=\{tt\("Schrift kleiner"\)\}/.test(jsx);
 
+// Charte premium (A l34o) : boutons, segments et liens du Profil à --mx-ziel de haut à toutes les largeurs (le bureau les laissait à 38 / 31 / 21 px).
+export const hoehe44 = (sheet) => /\.mx-prof-page:is\(\.mx-btn,\.mx-segbutton\)\{min-height:var\(--mx-ziel\)\}/.test(eng(sheet))
+  && /\.mx-prof-page\.mx-lnk\{[^}]*display:inline-flex[^}]*min-height:var\(--mx-ziel\)[^}]*\}/.test(eng(sheet));
+
 const JSX = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-profil/ProfilMaquette.jsx"), "utf8");
 
 describe("Profil · cibles tactiles (source)", () => {
@@ -38,5 +42,10 @@ describe("Profil · cibles tactiles (source)", () => {
     expect(schriftZiel(PROFIL_STIL.replace("min-width:var(--mx-ziel);", ""))).toBe(false);
     expect(schriftZiel(PROFIL_STIL.replace("gap:var(--sp-1)}\n.maapp .mx-prof-page .mx-seg.mx-prof-segf button", "}\n.maapp .mx-prof-page .mx-seg.mx-prof-segf button"))).toBe(false);
     expect(segKlasse(JSX.replace('<span className="mx-seg mx-prof-segf">', '<span className="mx-seg">'))).toBe(false);
+  });
+  it("charte : boutons, segments et liens à --mx-ziel de haut ; mutants (règle retirée, 38 px) ROUGES", () => {
+    expect(hoehe44(PROFIL_STIL)).toBe(true);
+    expect(hoehe44(PROFIL_STIL.replace(".mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}", ""))).toBe(false);
+    expect(hoehe44(PROFIL_STIL.replace(".mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}", ".mx-lnk{display:inline-flex;align-items:center;min-height:21px}"))).toBe(false);
   });
 });

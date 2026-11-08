@@ -59,6 +59,11 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
 .maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
 
+/* Charte premium (A l34o) : tout geste du Profil fait 44 px de haut au moins, à TOUTES les largeurs (au bureau, la règle maison de la palette
+   laissait .sm2 à 38 px, Hell/Dunkel à 31 px, les liens texte à 21 px). Le lien reste en ligne (inline-flex), centré. */
+.maapp .mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}
+.maapp .mx-prof-page .mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}
+
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
