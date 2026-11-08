@@ -226,4 +226,8 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
  .rf-verwaltung-tutorial .tut-kap-ic{width:34px;height:34px}
  .rf-verwaltung-tutorial .tut-zwischen{padding:12px 14px}
 }
+/* == ANKER-css-seite-stamm == La note sous les paramètres (« Verbrauch und Kraftstoffpreis werden … »)
+   occupait une case de la grille à trois colonnes, 206 px, en serpent ; elle court sous les champs. */
+.stamm-schirm .param-grid>.hint{grid-column:1/-1}
+/* ---- fin ANKER-css-seite-stamm ---- */
 `;

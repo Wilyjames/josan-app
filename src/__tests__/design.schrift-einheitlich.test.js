@@ -130,12 +130,19 @@ const DRUCK = ["legacy/App.jsx", "components/QrCode.jsx", "lib/files.js",
 // Les seules tailles brutes tolérées à l'écran : le hors-échelle
 // délibéré (logo de démarrage, chiffres héros, icônes d'état vide).
 const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
+// 08.11.2026 · décision de A (yazf, eyqb), relayée par B, puis M-1 de C.rel-cets : DEUX valeurs de plus, chacune
+// PAR FICHIER (jamais dans le Set global : un 10 px ou un 94 px ailleurs reste rouge), chacune citée.
+//  · AuthGate.jsx : 94, le titre de l'écran d'accueil au-dessus de 1440 px (`.jg-held h1`), posé par e485f97c96
+//    « accueil : textes un peu plus petits sur ordinateur (titre 94 px …) » — aucun palier de l'échelle (max 30).
+//  · styles/mobilFein.js : 10, le badge de la cloche sur téléphone (`.nbell-badge`) : 10 px EXACTS, pas
+//    var(--fs-xxs) (qui y rendait 12 px, soit plus de 1 px d'écart — C.rel-cets).
+const PRO_DATEI = { "styles/mobilFein.js": [10], "AuthGate.jsx": [94] };
 // 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
 // refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
 // Le reste de l'app garde l'échelle FS_SKALA.
 const REFONTE_PX = new Set([8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 30, 32, 34, 40]);
-const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
+const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (PRO_DATEI[rel] || []).includes(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
 
 describe("les tailles de texte suivent une échelle", () => {
   it("l'échelle a des paliers strictement croissants", () => {
@@ -186,5 +193,18 @@ describe("les tailles de texte suivent une échelle", () => {
     for (const [alt, neu] of [[12, "--fs-sm"], [12.5, "--fs-sm"], [13, "--fs-md"],
       [13.5, "--fs-md"], [11, "--fs-xs"], [11.5, "--fs-xs"], [10, "--fs-xxs"], [10.5, "--fs-xxs"]])
       expect(Math.abs(FS_SKALA[neu] - alt), `${alt}px → ${neu}`).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe("les deux Einzelstücke de 08.11.2026 sont PAR FICHIER (témoin négatif)", () => {
+  it("94 n'est permis que dans AuthGate.jsx, 10 que dans styles/mobilFein.js ; partout ailleurs ils restent rouges", () => {
+    expect(PRO_DATEI).toEqual({ "styles/mobilFein.js": [10], "AuthGate.jsx": [94] });
+    expect([...EINZELSTUECKE].sort((x, y) => x - y)).toEqual([38, 42, 44, 56, 72]);
+    expect(erlaubt("AuthGate.jsx", 94)).toBe(true);
+    expect(erlaubt("styles/mobilFein.js", 10)).toBe(true);
+    expect(erlaubt("modules/maHeute/stil.js", 10)).toBe(false);
+    expect(erlaubt("modules/maHeute/stil.js", 94)).toBe(false);
+    expect(erlaubt("styles/mobilFein.js", 94)).toBe(false);
+    for (const px of [95, 93, 11, 9]) expect(erlaubt("AuthGate.jsx", px), px + " px").toBe(false);
   });
 });

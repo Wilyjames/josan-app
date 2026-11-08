@@ -28,6 +28,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
+import { useTabbarHoehe, fadenEndeZeigen } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import { MaTeamHeld, TeamSuche } from "./MaTeamHeld.jsx";
 import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
@@ -39,11 +40,14 @@ import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStat
 // 07.11.2026 · B.ma2 t-2 : les Umfragen (ma_chat_umfragen) — la carte dans la bulle, le formulaire sous le fil.
 // 07.11.2026 · B.ma2 t-3 : les Sprachnachrichten (ma_chat_sprachnachrichten) — 🎤 dans la rangée d'envoi, le lecteur dans la bulle.
 import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spracheRepository } from "../sprache/repository.js";
-import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS } from "../sprache/vertrag.js";
+import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS, spracheAbgelaufen } from "../sprache/vertrag.js";
+// 07.11.2026 · B.ma2 t-4 : le Termin (RSVP, ma_chat_termine) — 📎 › 📅 Termin, la carte dans la bulle.
+import { TerminKarte, TerminErstellen } from "./ChatTermin.jsx"; import { useTermine } from "../useTermine.js"; import { neueTerminId, terminText } from "../termine.js";
 import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import MaTodoKarten from "../maKanaele/MaTodoKarten.jsx";   // ma-v22-k5 k5-3 : cartes à faire en tête du fil (préavis B.k6)
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -377,7 +381,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
-  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
+  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // MJ-V4   // étape 4
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
@@ -389,6 +393,11 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const [sprachPhase, setSprachPhase] = useState("bereit");
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
   const spracheIdRef = useRef(null);
+  // B.ma2 t-4 : les Termine du fil ; un refus du serveur se dit sous le fil (même ligne que les Umfragen).
+  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3
+    onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
+  const [terminNeu, setTerminNeu] = useState(false);
+  const terminIdRef = useRef(null);   // une rédaction, un Termin : le rejeu après coupure retombe sur le même
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
@@ -422,6 +431,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     el.click();
   };
   const endRef = useRef(null);
+  const eingabeEl = useRef(null); const tabbarRef = useTabbarHoehe();   // MJ-T2 : la saisie se montre au-dessus de la barre fixe
+  const eingabeRef = useCallback((el) => { eingabeEl.current = el; tabbarRef(el); }, [tabbarRef]);
   const anzahl = konv.list.length;
 
   // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
@@ -429,7 +440,11 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   // serveur refuse la quittance (hors ligne, 401) — cet effet n'attend rien,
   // il doit donc absorber le rejet plutôt que de le laisser filer.
   useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[chat] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen]);
-  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
+  // 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : `endRef.scrollIntoView` défilait AUSSI la page,
+  // jusqu'à poser la fin du fil au ras du bas de l'écran — la rangée 🎤 📎 ➤ tombait alors sous la barre
+  // d'onglets fixe (1280×800) ou sous le bord. On défile la liste des bulles en elle-même, puis la page
+  // juste assez pour que la saisie entière tienne AU-DESSUS de la barre (scroll-margin = sa hauteur).
+  useEffect(() => { fadenEndeZeigen(endRef.current, eingabeEl.current); }, [anzahl, aktiv.konvId]);
 
   // 04.09.2026 — R6 · LES DEUX GESTES QUE LA PHRASE PROMETTAIT.
   // Le verdict du repository est LU (R16 ② : « ce retour n'était lu par
@@ -578,6 +593,20 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     spracheIdRef.current = null;
   };
 
+  // B.ma2 t-4 : poser le Termin au serveur, puis la bulle qui le porte (même clé d'envoi au rejeu).
+  const terminSenden = async (wert) => {
+    if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
+    if (!terminIdRef.current) terminIdRef.current = neueTerminId();
+    const id = terminIdRef.current;
+    await ter.anlegen(id, wert);
+    const r = await konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,
+      baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
+      sendeSchluessel: "termin:" + id }, { nurLesen });
+    const verdikt = sendeGelungen(r);
+    if (!verdikt.gesendet) { sageRefus(verdikt.grund); return; }
+    terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText("");
+  };
+
   const titel = art === "abteilung"
     ? `${(abteilung && abteilung.ikone) || "✉"} ${tt((abteilung && abteilung.label) || "Abteilung")}`
     : art === "direkt"
@@ -655,7 +684,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
 
       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
-      <div className="bubbles">
+      <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
         {konv.list.length ? konv.list.map((m) => {
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
           // messages « miens » quand les deux côtés étaient nuls/vides — le
@@ -673,7 +702,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
           // pour que l'écran et le réseau refusent la même chose (Q30/A1).
           const korrigierbar = darfBearbeiten(m,
-            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
+            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache && !m.terminId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
               {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
@@ -684,9 +713,12 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
                     homme se souviendrait d'une consigne que plus personne ne
                     retrouve, et le doute retomberait sur lui. */}
-                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em>
+                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
                   : m.sprache && m.sprache.id
-                    ? <SpracheBlase sprache={m.sprache} tt={tt} />
+                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
+                  : m.terminId && ter.von(m.terminId)
+                    ? <TerminKarte termin={ter.von(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
+                        onZusagen={ter.zusagen} onAbsagen={ter.absagen} />
                   : m.umfrageId && um.von(m.umfrageId)
                     ? <UmfrageKarte um={um.von(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
                         onWaehlen={um.waehlen} onSchliessen={um.schliessen} />
@@ -741,7 +773,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       ) : nurLesen ? (
         <div className="chat-note">{tt(MA_ANSICHT_SPERRWORT)}</div>
       ) : (
-        <div className="chat-input big">
+        <div className="chat-input big ma-chat-eingabe" ref={eingabeRef}>
           {/* 03.09.2026 — R16 ② : un envoi refusé se DIT, et le brouillon reste.
               Les deux mots existent déjà à l'écran (l.243, l.247) : aucun texte
               neuf n'entre ici, donc aucune phrase allemande sans ses cinq
@@ -752,6 +784,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               : tt(MA_ANSICHT_SPERRWORT)}
           </div>}
           {umfrageNeu && <UmfrageErstellen tt={tt} onErstellen={umfrageSenden} onAbbrechen={() => { setUmfrageNeu(false); umfrageIdRef.current = null; }} />}
+          {terminNeu && <TerminErstellen tt={tt} onErstellen={terminSenden} onAbbrechen={() => { setTerminNeu(false); terminIdRef.current = null; }} />}
           {umfrageFehlerText && <div className="chat-note" role="alert">{umfrageFehlerText}</div>}
           {!nimmtAuf && <textarea className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
@@ -779,6 +812,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.dokument" onClick={() => anhWaehlen("dokument")}>📄 {tt("Dokument")}</button>
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.galerie" onClick={() => anhWaehlen("galerie")}>🖼 {tt("Galerie")}</button>
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.umfrage" onClick={() => { setAnhMenu(false); setUmfrageNeu(true); }}>📊 {tt("Umfrage")}</button>
+              <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.termin" onClick={() => { setAnhMenu(false); setTerminNeu(true); }}>📅 {tt("Termin")}</button>
             </span>}
             <span className="grow" />
             <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>

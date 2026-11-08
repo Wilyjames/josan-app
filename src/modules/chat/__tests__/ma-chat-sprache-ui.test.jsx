@@ -106,11 +106,14 @@ describe("Sprachnachrichten MA · écran", () => {
   it("⑥ le fil MA monte ; Team DISPO non touché", () => {
     const ma = lies("../components/MaChatSchichten.jsx");
     expect(ma).toContain("<SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />");
-    expect(ma).toContain("<SpracheBlase sprache={m.sprache} tt={tt} />");
-    expect(ma).toContain("&& !m.umfrageId && !m.sprache;");
+    expect(ma).toContain("<SpracheBlase sprache={m.sprache} tt={tt}");   // 08.11 : + abgelaufen (90 jours)
+    expect(ma).toContain("&& !m.umfrageId && !m.sprache");
     expect(ma).toContain("spracheRepository.archivieren(nachricht.sprache.id)");
     expect(ma).toContain('sendeSchluessel: "sprache:" + id');
-    const diff = execSync("git diff --name-only 09734a96e -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
+    // 08.11.2026 · KOMM (fenêtre KOMM-3, accord de A) : ce garde servait la « pause Dispo », que Wilfrid a
+    // levée le 08.11 pour l'onglet Team (refonte Team côté Dispo, ordre de Wilfrid). Il est réduit à ce que dit
+    // son intitulé : l'audio de Team (dispoteam/audio) et DispoChatFaeden ne sont pas touchés par ce lot.
+    const diff = execSync("git diff --name-only 09734a96e -- src/modules/dispoteam/audio src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
     expect(diff).toBe("");
   });
 });
