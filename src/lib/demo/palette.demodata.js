@@ -10,7 +10,8 @@
 //   · Checkliste BS-014 (KW 46), par l'Akte consolidée (aktenRepository.konsolidieren → checklisteEntwurf) ;
 //   · Baustellenkontrolle BS-014, lundi 09.11 (kontrolleVorbereiten, comme kontrolle.demodata.js), Vorlage libérée par la QM ;
 //   · Leistungsnachweis BS-014 (KW 46, Mo–Di), au brouillon : il attend « bis Uhrzeit Di., 10.11. ».
-//  PAR LES PORTES DE L'ÉCRAN, aucune signature posée, rien du Kontrolleur inventé.
+//  PAR LES PORTES : les signatures des AUTRES personnes de l'image (Einsatzleitung et Lager sur la Checkliste, le
+//  Kontrolleur après son passage de 09:00) passent par dokumentAblage.unterschreiben ; celle de MA-13, jamais.
 // ============================================================
 import { aktenRepository } from "../../modules/projekte/repository.js";
 import { dokumentAblage } from "../dokument/ablage.js";
@@ -25,8 +26,23 @@ import { VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
+import { gabaritFuerDokument } from "../dokument/gabarite.js";
 
 const AKTEUR = "Demo";
+// Le trait d'une signature de démo (1 px) : la signature des AUTRES personnes de l'image, posée par la porte
+// (dokumentAblage.unterschreiben), jamais écrite à la main dans le document.
+const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+async function andereUnterschreiben(dokId, paare) {
+  const d = (await dokumentAblage.liste() || []).find((x) => x && x.id === dokId);
+  const g = d ? gabaritFuerDokument(d) : null;
+  if (!g) return "ohne Gabarit";
+  const aus = [];
+  for (const [zone, person] of paare) {
+    const r = await dokumentAblage.unterschreiben(dokId, g, { zone, bild: STRICH, person, einsaetze: [] });
+    aus.push(r && r.refus ? `${zone}: ${r.refus.code || "refus"}` : zone);
+  }
+  return aus.join(", ");
+}
 // Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
 // (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
 // Le monde palette est figé (KW 45 = Mo. 02.11.2026, KW 46 = Mo. 09.11.2026) : ses lundis, en nombres (Wortlaut 484).
@@ -72,7 +88,12 @@ async function checkliste014(l) {
   const e = checklisteEntwurf(bund, { akte: k.eintrag.nummer });
   const r = await dokumentAblage.entwurfAnlegen({ vorlage: e.vorlage, vorlageVersion: e.vorlageVersion, akte: e.akte, baustelle: e.baustelle,
     zeitraum: e.zeitraum, felder: e.felder, tabellen: e.tabellen, zuErgaenzen: e.zuErgaenzen, von: AKTEUR, kennung: `palette-checkliste-${k.eintrag.nummer}-${e.anr}` });
-  return r && r.refus ? `Checkliste BS-014: ${r.refus.code || "refus"}` : "Checkliste BS-014";
+  if (!r || r.refus || !r.dokument) return `Checkliste BS-014: ${(r && r.refus && r.refus.code) || "refus"}`;
+  // heute-*.png « Version 1 · 2/3 unterschrieben · 1 zu unterschreiben » : l'Einsatzleitung et le Lager ont signé,
+  // la SA (MA-13) reste.
+  const u = await andereUnterschreiben(r.dokument.id, [["einsatzleitung", { name: "MA-2", maId: "ma-2", drole: "einsatzleiter" }],
+    ["lagerist", { name: "Lager", drole: "material" }]]);
+  return `Checkliste BS-014 (${u})`;
 }
 
 async function kontrolle014(l, sd) {
@@ -98,7 +119,10 @@ async function kontrolle014(l, sd) {
   const zuErgaenzen = [...(v.entwurf.zuErgaenzen || []),
     ...(kontrolleurDa ? [] : [zuErgaenzenEintrag({ feld: "feststellungen", label: "Feststellungen des Kontrolleurs", pflicht: true })])];
   const r = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, zuErgaenzen, von: AKTEUR, kennung: `palette-kontrolle-${week.tag}-${bi}-0` });
-  return !r || r.refus || !r.dokument ? `Kontrolle nicht angelegt: ${(r && r.refus && r.refus.code) || "?"}` : `Kontrolle BS-014${freigabe ? "" : " (ohne QM-Freigabe)"}`;
+  if (!r || r.refus || !r.dokument) return `Kontrolle nicht angelegt: ${(r && r.refus && r.refus.code) || "?"}`;
+  // heute-waehrend/nach.png « 1/2 unterschrieben » : passé 09:00, le Kontrolleur a signé ses Feststellungen.
+  const u = kontrolleurDa ? await andereUnterschreiben(r.dokument.id, [["kontrolleur", { name: "Kontrolleur QM", drole: "qm" }]]) : "";
+  return `Kontrolle BS-014${freigabe ? "" : " (ohne QM-Freigabe)"}${u ? ` (${u})` : ""}`;
 }
 
 // Le Josan-Hinweis de l'image (« Dein Führerschein-Nachweis läuft am 30.11. ab. ») : DÉCIDÉ A 06:48Z. Le dossier ne naît
