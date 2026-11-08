@@ -168,6 +168,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-e8-bezug E8 270800 rban | d28e2e73fe | ACCEPTÉ | stellen = 270500 + refus 22023 d'une nachricht hors du groupe de konv, après les gardes, sans oracle inter-groupe ; grants identiques ; 245/245 ; S8-sans, S8-groupe, S8-anon tués ; merge 1e64 propre |
 | komm-design KOMM-10 2b2s | 63c9c7c8a2 | ACCEPTÉ | Delta client : affichage de quelle déjà lue (team_anforderungen_lesen, Dispo) ; n/m seulement si ce sont des nombres ; rien sous viewAs ; 351/352 ; Q-nm-null tué |
 | komm-design-9 KOMM-9 htiu | be841c4380 | ACCEPTÉ | PostfachPanel monté avec nurLesen (B4 actif, gardé ×7, Schulungen via team_schulungen_lesen p_ma) ; Markierte absente sous nurLesen, MJ4 défaut fermé ; cache bekannt vidé au changement de compte ; liens http(s) seulement ; 323/324 ; 17/18 tués, E-entfernen équivalent |
+| komm-design-9 KOMM-9 3c1z/x48t | 0701234290 | ACCEPTÉ | = be84 + fusions 63c9 (accepté) et hotfix 98f6 (270800 accepté) ; fichiers B4/B5 identiques à be84 ; 361/362 |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
