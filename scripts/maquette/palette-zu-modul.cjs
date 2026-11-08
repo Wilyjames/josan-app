@@ -14,7 +14,14 @@
 //  · les COQUILLES de préfixe (A, 08.11, constat de B) : dans un sélecteur composé qui ne porte
 //    aucune classe mx- (button.tkk, button.on, i.due…), une classe X dont la palette définit la
 //    base .mx-X est une coquille et devient .mx-X ; accolée à une classe mx- (.mx-btn.gold,
-//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran.
+//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran ;
+//  · la collision « .sm » (styles.js : .sm{padding:9px 13px;font-size:var(--fs-sm)}, relevée par 2b) :
+//    pour chaque .mx-X.sm de la palette, padding et font-size que NI la base NI le .sm de la palette
+//    ne posent sont remis (padding 0, font-size inherit) — spécificité 0,3,0, sans !important ;
+//  · le voile .app-bg::after (écran incurvé, ≥ 1021 px) neutralisé sous la coque MA seulement
+//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z) ;
+//  · la COQUE MA (DÉCIDÉ A, 04:22Z) : marges du téléphone (.macontent + .mx-page), et sous le nouveau
+//    Heute les doublons de la palette masqués (Brett, LN fehlt, bouton J, bloc Abweichung d'avant).
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
@@ -28,6 +35,10 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// Charte 4b : un jeton de texte ne peint que « color ». Les étiquettes SVG du graphique (Stunden)
+// prennent donc la couleur du texte par color et la passent au tracé par currentColor — même rendu.
+ersetze(".mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);", ".mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;");
+ersetze(".mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);", ".mx-vl{font-size:var(--fs-3xs);color:var(--tx-body);fill:currentColor;");
 // Verlauf (Stunden) : « 09.11. » en graisse 800 mesure 46,8 px (Inter 15 px, chiffres tabulaires) ; 44 px le cassait (A, 08.11 04:08Z).
 ersetze(".maapp .mx-sdt{width:44px;", ".maapp .mx-sdt{width:50px;");
 ersetze(".maapp .mx-sdt b{font-size:var(--fs-lg);", ".maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);");
@@ -48,6 +59,15 @@ css = css.split(/(\/\*[\s\S]*?\*\/)/).map((teil) => teil.startsWith("/*") ? teil
   });
   return neu + "{";
 })).join("");
+// Collision « .sm » (après les coquilles : les sélecteurs sont alors définitifs).
+const regel = (sel) => [...css.matchAll(new RegExp("\\.maapp " + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}", "g"))].map((m) => m[1]).join(";");
+const smFix = [];
+for (const x of [...new Set([...css.matchAll(/\.mx-([A-Za-z0-9_-]+)\.sm\b/g)].map((m) => m[1]))].sort()) {
+  const basis = regel(".mx-" + x), sm = regel(".mx-" + x + ".sm"), decl = [];
+  if (!/(^|;)\s*padding\s*:/.test(basis) && !/(^|;)\s*padding\s*:/.test(sm)) decl.push("padding:0");
+  if (!/(^|;)\s*font-size\s*:/.test(basis) && !/(^|;)\s*font(-size)?\s*:/.test(sm)) decl.push("font-size:inherit");
+  if (decl.length) smFix.push(`.maapp .mx-${x}.sm{${decl.join(";")}}`);
+}
 const ring = `/* Anneau de progression en SVG (optional.css n'entre pas) :
    <span class="mx-ring"><svg viewBox="0 0 36 36"><circle class="mx-ring-f" cx="18" cy="18" r="16"/>
    <circle class="mx-ring-p" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="P 100"/></svg><b>…</b></span> */
@@ -67,7 +87,25 @@ const basis = `/* ---------- Base du prototype (absente de la palette) ---------
 .maapp :where([class*="mx-"]) :focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:8px}
 .maapp :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 `;
-css = basis + css;
+css = basis + css + `
+/* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
+${smFix.join("\n")}
+/* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
+/* UNE seule marge, celle de la palette (A 04:38Z) : quand .macontent porte un écran palette (.mx-page),
+   il ne pose plus de marge latérale ni de largeur maximale — .mx-page donne 16 px (téléphone) / 32 px (bureau). */
+.maapp .macontent:has(.mx-page){padding-left:0;padding-right:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-page){max-width:none}}
+/* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
+   (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
+   Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
+/* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+.maapp .mx-scrim{z-index:45}
+.maapp .mx-sheet{z-index:46}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"]){display:none}
+/* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
+@media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+`;
+console.log("collision .sm :", smFix.join(" ") || "aucune");
 for (const t of [css, druck]) if (/[`\\]|\$\{/.test(t)) throw new Error("caractère à échapper dans la palette");
 const kopf = `// ============================================================
 //  Mitarbeiter-App · feuille des composants (palette « Atelier », coord/uebergabe

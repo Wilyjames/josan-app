@@ -31,3 +31,7 @@ suit FS_SKALA (INTEGRATION.md : « il faut le remesurer dans l'app ») ; l'en-t�
 de la coque, pas de Heute ; quelques textes de données diffèrent (compteurs, avatars de Kontakte).
 
 Dernier état : 2026-11-08 ~05:00Z — palette 6f72c5f69e + c716bb694a poussées ; Heute palette commité, câblage App en attente.
+
+Dernier état : 2026-11-08 ~06:00Z — coque 3869d1c000 (une marge 16 px, titre d'écran hors Heute, pastille Material =
+Übergaben, charte 4b .mx-ax/.mx-vl) + 70a027a442 (MaNav de B2 : .mx-tabbar / .mx-side). Bandes + tol 3 : vor 4.74 %,
+läuft 4.37 %, nach 6.46 %, frei 6.05 % (halo). Attend paletteVersen (2b) pour la coque ?welt=palette mesurée.
