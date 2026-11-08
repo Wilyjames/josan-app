@@ -47,6 +47,14 @@ describe("groupe Dispo · pièce jointe PDF", () => {
     expect((await inhalt(e.id)).dateiId).toBe("pdf-1");
   });
 
+  it("A-kopf (C.aud-droits) : inhalt ne porte QUE dateiId et dateiName, rien du kopf stocké", async () => {
+    await ablegen("pdf-kopf", { ...PDF, name: "Kopf.pdf", sha256: "ab".repeat(32), groesse: 9 });
+    const g = await gruppe("tom", { text: "k", dateiId: "pdf-kopf", type: "image/png", sha256: "x", data: "y", name: "z", groesse: 1 });
+    const i = await inhalt(g.id);
+    expect(Object.keys(i).sort()).toEqual(["dateiId", "dateiName", "text"]);
+    expect(i).toEqual({ text: "k", dateiId: "pdf-kopf", dateiName: "Kopf.pdf" });
+  });
+
   it("② un dateiName forgé seul est jeté", async () => {
     const g = await gruppe("tom", { text: "ohne", dateiName: "x.pdf" });
     expect(await inhalt(g.id)).toEqual({ text: "ohne" });

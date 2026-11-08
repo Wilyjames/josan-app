@@ -180,7 +180,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-zeit,.spr-dauer{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .spr-pegel,.spr-welle{display:inline-flex;align-items:center;gap:1px;min-width:0;overflow:hidden;height:24px}
 .spr-pegel{flex:1 1 60px}
-.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--tx-muted)}
+.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--st-neutral)}   /* 08.11 B.design charte4b : jeton de statut, pas de texte (la barre est un état « inactif ») */
 .spr-welle i.an{background:var(--st-ok)}
 .spr-max,.spr-status{font-size:var(--fs-xxs);min-width:0}
 .spr-vorhoeren{flex:1 1 160px;min-width:0;max-width:100%;height:40px}
@@ -219,4 +219,10 @@ export const BAUSTELLEN_CHAT_CSS = `
 /* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
    largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
 .ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
+/* 08.11.2026 · B.ma2 · MJ-S2 (C.rel-dt nlb8) : .fns (gris) tombait à 3.12:1 sur le doré de la bulle de l'auteur (.bub.me, clair).
+   « Sprachnachricht abgelaufen » et « Gelöscht » prennent la couleur de la bulle, en italique ; l'indication et le pied
+   de l'Umfrage passent à --tinte dans la bulle de l'auteur. Mesuré : ma-chat-plus-kontrast.mjs, auteur et autrui. */
+.spr-abgelaufen{color:inherit;font-style:italic;font-size:var(--fs-xs)}
+.chat-geloescht{color:inherit;font-style:italic}
+.bub.me .umf-hinweis,.bub.me .umf-fuss{color:var(--tinte)}
 `;
