@@ -1543,3 +1543,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:53Z SYNC : B1 e6db REJ dt (bloc 512) → bloc intact + règle coarse ajoutée ; coque 4879a1eff6 (propre sur 4 têtes) → B1 et B3 la fusionnent et remesurent.
 - 14:55Z SYNC : hex-digue étendue (≥ −4 dégradés, cku7). 2e fenêtre cets ouverte (C). Fenêtres B : B1-r8 (L21403), B3-r2 (fusion 4879), c1-h (attend cets), B.rouges (shards), hex-digue.
 - 14:57Z : B3 85ad4efc0b (4879) relayé ; brut < 5 partout.
+- 14:58Z SYNC : coque 25e3b80555 (Team dégradés en jetons, hex −25), propre sur les 4 têtes ; B1-r8 la fusionne ; hex-digue mesure contre elle. B.rouges relancé (shard 1 long).
