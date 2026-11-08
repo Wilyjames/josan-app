@@ -404,3 +404,14 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp #typeRow[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 #komm-maquette.teamapp #typeRow[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 #komm-maquette.teamapp #typeRow[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+/* KOMM-11 · ⌄ du sondage dans MA bulle : l'heure (.meta, flottante, AVANT le sondage dans le DOM) montait en haut à droite, sous le ⌄
+   du menu de la bulle. Dans une bulle de sondage, l'heure se range sous le sondage, à droite, comme dans les autres bulles. */
+#komm-maquette.teamapp .bub:has(>.poll){display:flex;flex-direction:column}
+#komm-maquette.teamapp .bub:has(>.poll)>.poll{order:1}
+#komm-maquette.teamapp .bub:has(>.chev):has(>.poll)>.poll>.q{padding-right:var(--sp-6,28px)}
+#komm-maquette.teamapp .bub:has(>.poll)>.meta{order:2;float:none;align-self:flex-end;margin-top:var(--sp-1)}
+#komm-maquette.teamapp .bub:has(>.poll)>.qr{order:3}
+/* KOMM-11 · carte Termin à 320 : .event de la palette a min-width 270 ; dans une bulle de 262 (320 px) elle débordait de 24 px
+   (« Halle 1 » collé au bord, « 1 » seul à la ligne). Elle prend au plus la largeur de la bulle ; le texte passe à la ligne entre les mots. */
+#komm-maquette.teamapp .bub .event{min-width:min(270px,100%);max-width:100%;box-sizing:border-box}
+#komm-maquette.teamapp .bub .event>.t{min-width:0;overflow-wrap:break-word}
