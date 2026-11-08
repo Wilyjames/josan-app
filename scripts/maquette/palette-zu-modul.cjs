@@ -363,6 +363,9 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    bord bas de l\'en-tête ; au bureau, la colonne .mx-tl prend la dernière demi-ligne (cible réelle ≈ 43 px). La zone monte de
    2 px (--sp-1/2), entière dans l\'en-tête ; le bouton visible ne bouge pas. (0,3,1) > zone commune (0,2,3). */
 @media (min-width:1024px){.maapp .mx-top .mx-einr::after{transform:translate(-50%,calc(-50% - var(--sp-1)/2))}}   /* au téléphone le bouton fait déjà 44 */
+/* FIX-TEAM (porte MA Team bureau, dk-team.png à 1285 × 1373/1285) : les rangées de la liste Team au pas de l\'image
+   (79 px d\'image = 74 CSS ; la palette en donnait 76 : 13 px de bord haut et bas → 12). */
+@media (min-width:1024px){.maapp .mx-team-dk .mx-trow{padding-block:var(--sp-3)}.maapp .mx-team-dk .mx-team-push{padding-block:calc(var(--sp-2) + var(--sp-1)/4)}}
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
@@ -451,6 +454,10 @@ for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new 
 // FIX-HEUTE ③ (inventaire n°41, A 16:11Z) : le chevron des tuiles « Meine Woche » (Tank) en jetons — taille --mx-ic-xs
 // (13 px, ma-app-tokens.js), position sur la marge intérieure de la tuile (--sp-3) au lieu de 11 / 10 px bruts.
 const FIX_HEUTE = [
+  // Recette APRÈS-A (A 17:20Z) : le bouton Menü (.mx-avb) prend une BOÎTE de --mx-ziel × --mx-ziel (il épousait l'avatar
+  // de 40 px : 40 × 44 au toucher) ; l'avatar reste centré, au même endroit (marge de −(44 − 40) / 2 de chaque côté).
+  [".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer}",
+    ".maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center;flex:none;width:var(--mx-ziel);height:var(--mx-ziel);margin-inline:calc((var(--sp-6) + var(--sp-2) - var(--mx-ziel)) / 2)}"],
   // n°41 : le libellé ne passe plus sous le chevron (tank.png : un espace entre les deux).
   [".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}",
     ".maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text);padding-right:calc(var(--mx-ic-xs) + var(--sp-1))}"],

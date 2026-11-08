@@ -1,0 +1,24 @@
+{
+ "mutant": true,
+ "tailles": {
+  "390": {
+   "fehler": [
+    "feuille encore ouverte après Échap",
+    "2 champ(s) de date encore à l'écran"
+   ],
+   "offen": 1,
+   "nachEsc": 1,
+   "datumSichtbar": 2
+  },
+  "1440": {
+   "fehler": [
+    "feuille encore ouverte après Échap",
+    "2 champ(s) de date encore à l'écran"
+   ],
+   "offen": 1,
+   "nachEsc": 1,
+   "datumSichtbar": 2
+  }
+ },
+ "rot": 4
+}

@@ -11,7 +11,7 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2)}.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-md)}}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2);padding-left:calc(var(--sp-4) + var(--sp-1)*1.5);padding-right:var(--sp-3)}.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-md)}}
 .maapp .mx-team{position:relative;padding-bottom:calc(var(--sp-7)*2);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
@@ -59,7 +59,9 @@
 
 /* bureau (A sn0b, dk-team.png) : la tête et le panneau de droite restent fixes, SEULE la liste défile (.mx-tl de la palette : overflow-y:auto) ;
    la coque (colonne flex) est bornée à la fenêtre, la zone de contenu prend le reste (flex:1, min-height:0) et ne défile plus. */
-.maapp .mx-team-dk>.mx-tl{padding-top:var(--sp-3);margin-bottom:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75 + var(--sp-4)*2)}
+/* FIX-TEAM (porte MA Team bureau, dk-team.png) : la liste descend jusqu'en bas comme l'image, le bouton flottant par-dessus ;
+   la réserve du bouton passe DANS la liste (padding-bottom) : la dernière rangée défile toujours au-dessus de lui. Haut 12 → 5 (pas de l'image). */
+.maapp .mx-team-dk>.mx-tl{padding-top:calc(var(--sp-1)*1.25);padding-bottom:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75 + var(--sp-4)*2)}
 /* B1-r8 (css B1-m2) : à 1440 le FAB flottait sur la pastille de la ligne du dessous. Une bande réservée sous la liste
    (taille du FAB + 2 écarts, en jetons, portée par la marge basse de .mx-tl) : la liste défile au-dessus, le FAB s'y pose en
    position fixe dont le bloc conteneur est .mx-team-dk (contain:layout), pas la liste qui défile ; le filet de colonne et le fond continuent dans la bande. */

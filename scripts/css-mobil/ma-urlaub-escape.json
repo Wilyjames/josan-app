@@ -1,0 +1,18 @@
+{
+ "mutant": false,
+ "tailles": {
+  "390": {
+   "fehler": [],
+   "offen": 1,
+   "nachEsc": 0,
+   "datumSichtbar": 0
+  },
+  "1440": {
+   "fehler": [],
+   "offen": 1,
+   "nachEsc": 0,
+   "datumSichtbar": 0
+  }
+ },
+ "rot": 0
+}
