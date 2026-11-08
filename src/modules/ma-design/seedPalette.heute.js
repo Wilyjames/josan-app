@@ -54,4 +54,11 @@ export default function heute(welt, h) {
   for (const d of [0, 1]) if (b014.days[d]) b014.days[d].z = { ...z014, ...(b014.days[d].z || {}) };
   if (!Array.isArray(b014.mat) || !b014.mat.length) b014.mat = MAT.map(([artikelId, name, menge]) => ({ tag: 0, name, menge: String(menge), einheit: "Stk", artikelId }));
   if (!welt.demoStates.material) h.beitrag({ material: materialPalette(BS014) });
+  // Check-in (heute-waehrend.png « Vor Ort seit 06:52 · pünktlich ») : le monde dit ce qui s'est passé JUSQU'À
+  // MAINTENANT — posé seulement quand l'horloge a passé 06:52 le lundi (avant : « Ich bin vor Ort », heute-vor.png).
+  // Même forme que checkinBuchen (antraege/repository.js) ; référence = checkinRef(week, e, maId).
+  const ci = new Date("2026-11-09T06:52:00"); const bi = kw46.blocks.indexOf(b014);
+  if (Date.now() >= ci.getTime() && !welt.demoStates.sonstige_antraege) h.beitrag({ sonstige_antraege: { antraege: [], checkins: [{
+    id: "palette-ci-mo", zuweisungRef: `${kw46.tag}:${bi}:0:ma-13`, mitarbeiterId: "ma-13", am: ci.toISOString(),
+    startIso: new Date("2026-11-09T07:00:00").toISOString(), baustelle: BS014, minuten: -8, stufe: "puenktlich" }] } });
 }
