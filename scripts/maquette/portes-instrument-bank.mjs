@@ -8,7 +8,7 @@
 //    même géométrie) baisse strictement ; EXIT 1 sinon.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
-import { UHR, bureauGeometrie } from "./portes-geometrie.mjs";
+import { uhrFuer, bureauGeometrie } from "./portes-geometrie.mjs";
 const [ecrans, port = "5173", min = "3"] = process.argv.slice(2);
 if (!ecrans) { console.error("usage : portes-instrument-bank.mjs <dossier ecrans> [port] [ecart_min]"); process.exit(2); }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portes-bank-"));
@@ -18,12 +18,12 @@ const ALT_UHR = "2026-11-09T09:00:00Z";
 const faelle = [];
 { const ref = path.join(ecrans, "dk-team.png"), g = bureauGeometrie(ref);
   const a = path.join(tmp, "alt-bureau.png"), n = path.join(tmp, "neu-bureau.png");
-  if (cap(a, 1440, 1, ALT_UHR, 900) || cap(n, g.w, g.dpr, UHR.Team.iso, g.h)) { console.error("capture en échec"); process.exit(1); }
-  faelle.push(["Team bureau", +min, mess(ref, a), mess(ref, n), `1440×1 10:00 → ${g.w}×${g.dpr.toFixed(4)} h${g.h} ${UHR.Team.berlin}`]); }
+  if (cap(a, 1440, 1, ALT_UHR, 900) || cap(n, g.w, g.dpr, uhrFuer("Team", "bureau").iso, g.h)) { console.error("capture en échec"); process.exit(1); }
+  faelle.push(["Team bureau", +min, mess(ref, a), mess(ref, n), `1440×1 10:00 → ${g.w}×${g.dpr.toFixed(4)} h${g.h} ${uhrFuer("Team", "bureau").berlin}`]); }
 { const ref = path.join(ecrans, "team.png"), d = 530 / 390;
   const a = path.join(tmp, "alt-390.png"), n = path.join(tmp, "neu-390.png");
-  if (cap(a, 390, d, ALT_UHR, 900) || cap(n, 390, d, UHR.Team.iso, 900)) { console.error("capture en échec"); process.exit(1); }
-  faelle.push(["Team 390", 0.01, mess(ref, a), mess(ref, n), `horloge 10:00 → ${UHR.Team.berlin}`]); }
+  if (cap(a, 390, d, ALT_UHR, 900) || cap(n, 390, d, uhrFuer("Team", "390").iso, 900)) { console.error("capture en échec"); process.exit(1); }
+  faelle.push(["Team 390", 0.01, mess(ref, a), mess(ref, n), `horloge 10:00 → ${uhrFuer("Team", "390").berlin}`]); }
 let rot = 0;
 for (const [name, schwelle, alt, neu, wie] of faelle) {
   const ok = Number.isFinite(alt) && Number.isFinite(neu) && alt - neu >= schwelle;
