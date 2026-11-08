@@ -165,6 +165,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-design-b1 B1-r7 finale vznf | fdd44550ee | ACCEPTÉ | Contient b1-sous ; montage MaTeamUnterSchirm avec nurLesen aussi au panneau de droite ; 7 mutants B2-r rejoués et tués, 2 équivalents ; 139/139 ; aucun SQL |
 | komm-design KOMM-10 0t77 (fusion KOMM-9 8434, B4+B5) | b6117e0e70 | ACCEPTÉ | B4 postfachAktionen : 7 appels gardés nurAnsicht, défaut fermé, démo sans serveur ; B5 inchangé ; 313/314 ; 12 mutants tués, B-schulungen inatteignable ; remarque : PostfachPanel monté sans nurLesen → B4 inactif (à repasser à l'activation) |
 | komm-e8-bezug E8 condition 3wxy | 56f9ecb2c8 | CONDITION LEVÉE | 270500 = a860 ; N-gruppe et N-retire-msg tués (bancs G/Z) ; 223/223 ; merge 1c0e propre ; 270800 (d28e) à juger à son RENDU |
+| komm-e8-bezug E8 270800 rban | d28e2e73fe | ACCEPTÉ | stellen = 270500 + refus 22023 d'une nachricht hors du groupe de konv, après les gardes, sans oracle inter-groupe ; grants identiques ; 245/245 ; S8-sans, S8-groupe, S8-anon tués ; merge 1e64 propre |
+| komm-design KOMM-10 2b2s | 63c9c7c8a2 | ACCEPTÉ | Delta client : affichage de quelle déjà lue (team_anforderungen_lesen, Dispo) ; n/m seulement si ce sont des nombres ; rien sous viewAs ; 351/352 ; Q-nm-null tué |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
