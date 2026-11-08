@@ -81,6 +81,9 @@
     ],
     "20261108250200": [
       "constraint:waechter_uhr.waechter_uhr_nichts_uebernommen"
+    ],
+    "20261108260400": [
+      "koerper:dispo_gruppe_lesen(p_seit timestamp with time zone)"
     ]
   }
 }
