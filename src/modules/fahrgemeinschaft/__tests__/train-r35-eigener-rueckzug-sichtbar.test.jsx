@@ -47,12 +47,12 @@ async function profil(fg) {
   const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(MA, props)));
   let html = "";
   for await (const t of prelude) html += t;
-  const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  const text = html.replace(/<!--.*?-->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");   // FIX-TANK 08.11 : le séparateur <!-- --> de React n'est pas un espace affiché (« Abgesagt : » n'existait qu'ici)
   const i = text.indexOf("MEINE FAHRGEMEINSCHAFT");
   expect(i, "das Paneel ist gerendert").toBeGreaterThan(0);
   return text.slice(i);
 }
-const abgesagtZeile = (t) => (t.match(/↩ Abgesagt : [^—]*— Die Einsatzleitung organisiert neu; deine Zusage gilt weiter\./) || [""])[0];
+const abgesagtZeile = (t) => (t.match(/↩ Abgesagt: [^—]*— Die Einsatzleitung organisiert neu; deine Zusage gilt weiter\./) || [""])[0];
 
 beforeAll(async () => {
   const ls = new Map();
