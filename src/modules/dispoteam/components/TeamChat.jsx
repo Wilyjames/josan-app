@@ -15,12 +15,14 @@
 //  TeamPushHinweis — visible seulement tant que les notifications sont désactivées
 //  (règle de Wilfrid, 07.11), sans « Später » enregistré, aucune clé écrite.
 // ============================================================
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import KommTeam from "../komm/KommTeam.jsx";
+//  La conversion brute (scripts/maquette/team-app-jsx.mjs) : chargée seulement en dev, à la demande.
+const TeamAppRoh = lazy(() => import("../komm/roh/TeamAppRoh.jsx"));
 //  08.11.2026 · KOMM-DESIGN (ordre de Wilfrid) : l'écran Team EST la maquette (coord/uebergabe,
 //  maquettes/kommunikation/p/10-Team.html → team-app.html), transposée telle quelle dans
 //  komm/KommTeam.jsx et branchée sur les mêmes données que ci-dessus (Dispo-Team, Ganzes Team,
@@ -37,6 +39,8 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   const aufgabenIch = useMemo(() => ({ kontoId: email, drole: drole || "", name: ichName }), [email, drole, ichName]);
   const darfTodos = ((DISPO_ALLOW[drole] || [])).includes("todos");
   const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
+  // Dev seulement (`?dev=dispo&komm=roh`) : la conversion brute de la maquette, pour la comparer ; jamais au build.
+  if (import.meta.env.DEV && typeof location !== "undefined" && location.search.includes("komm=roh")) return <Suspense fallback={null}><TeamAppRoh /></Suspense>;
   return (
     <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
       toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} />

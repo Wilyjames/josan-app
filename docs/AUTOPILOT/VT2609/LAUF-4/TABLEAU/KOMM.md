@@ -125,7 +125,7 @@ claude/komm-cablage-2 (t1 Anforderungen, t2 Aufgaben ; cette passation par-dessu
 
 ## KOMM-DESIGN — écran Team = maquette 10-Team/team-app (08.11, ~03:05Z)
 État : écran Team transposé tel quel (src/modules/dispoteam/komm/ : KommTeam.jsx, kommMaquette.css généré par
-scripts/v10/komm-maquette-css.mjs depuis team-app.html, kommRahmen.css = coque de 10-Team), monté par TeamChat (aucune ligne d'App.jsx).
+scripts/maquette/team-app-css.mjs depuis team-app.html, kommRahmen.css = coque de 10-Team), monté par TeamChat (aucune ligne d'App.jsx).
 Branché : Ganzes Team (gruppe:dispo), Dispo-Team dispomsgs (senden/gelesen/reagieren/antworten/aufgabeErledigt), Alle Mitarbeiter (team_alle_*),
 Gruppen (team_gruppen, bestätigen ; « Neue Gruppe » dans « Neuer Chat »), Aufgaben, Anforderung ; Anträge / Mitteilungen / Postfach → leurs écrans (go).
 Archiv Showroom lecture seule (attend le jeton App.jsx L6136 `showroom={props.showroom}`).
@@ -133,3 +133,6 @@ Captures : docs/AUTOPILOT/VT2609/LAUF-4/KOMM-DESIGN/team-cote-{1440,390}.png (ma
 Bancs : vitest ciblé 93 fichiers verts ; komm-aller-retour (6 cas) ; 4 bancs d'ancienne mise en page réécrits sur la nouvelle structure (signalés à A).
 Reste : pastilles du rail (Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) ; Mitteilungen/Postfach dans le rail (aujourd'hui → écran) ;
 panneau droit (info/recherche), menus ⋮, épinglé, vocal, pièce jointe en groupe ; scripts/v10/komm-team-groessen.mjs (attend 2 onglets sous la bande) à refaire.
+Conversion brute (ordre de Wilfrid via A, 08.11) : scripts/maquette/team-app-jsx.mjs (DOM rendu → JSX) → komm/roh/TeamAppRoh.jsx ;
+scripts/maquette/team-app-css.mjs (CSS embarqué → kommMaquette.css). Visible en dev : ?dev=dispo&komm=roh. Captures roh-cote-{1440,390}.png.
+Archiv Showroom : jeton A L6136 posé (282deac1b2), banc komm-archiv-showroom.

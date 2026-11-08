@@ -5,7 +5,7 @@
 //   · les @media de largeur/hauteur → @container komm (la maquette vivait dans une iframe :
 //     ses requêtes mesuraient l'iframe, ici elles mesurent le conteneur) ;
 //   · la pile de polices → var(--jf) (Inter, la police unique de l'app ; la maquette = Inter).
-// Usage : node scripts/v10/komm-maquette-css.mjs <team-app.html> > src/modules/dispoteam/komm/kommMaquette.css
+// Usage : node scripts/maquette/team-app-css.mjs <team-app.html> > src/modules/dispoteam/komm/kommMaquette.css
 import fs from "node:fs";
 import postcss from "postcss";
 
@@ -25,7 +25,7 @@ const portee = (sel) => sel.split(",").map((s) => {
 }).join(",");
 const GROESSE = /(min|max)-(width|height)/;
 let out = "#komm-maquette :where(:not(svg *)),#komm-maquette :where(:not(svg *))::before,#komm-maquette :where(:not(svg *))::after{all:revert}\n";   // les tracés SVG (attributs de présentation) restent
-out = "/* Généré par scripts/v10/komm-maquette-css.mjs depuis la maquette team-app.html — ne pas éditer à la main. */\n" + out;
+out = "/* Généré par scripts/maquette/team-app-css.mjs depuis la maquette team-app.html — ne pas éditer à la main. */\n" + out;
 // Une « } » orpheline au niveau 0 : le navigateur en fait le début d'une règle et jette donc la
 // règle qui suit ; on reproduit ce comportement (sinon le rendu diffère de la maquette).
 const commeLeNavigateur = (css) => {

@@ -1,4 +1,4 @@
-/* Généré par scripts/v10/komm-maquette-css.mjs depuis la maquette team-app.html — ne pas éditer à la main. */
+/* Généré par scripts/maquette/team-app-css.mjs depuis la maquette team-app.html — ne pas éditer à la main. */
 #komm-maquette :where(:not(svg *)),#komm-maquette :where(:not(svg *))::before,#komm-maquette :where(:not(svg *))::after{all:revert}
 #komm-maquette .host{display:none!important}#komm-maquette *{scrollbar-width:thin;scrollbar-color:rgba(27,37,55,.22) transparent}#komm-maquette *::-webkit-scrollbar{width:8px;height:8px}#komm-maquette *::-webkit-scrollbar-thumb{background:rgba(27,37,55,.22);border-radius:8px}#komm-maquette *::-webkit-scrollbar-button{display:none}
 
