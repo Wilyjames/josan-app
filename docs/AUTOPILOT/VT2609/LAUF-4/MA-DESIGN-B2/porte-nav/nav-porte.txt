@@ -1,0 +1,5 @@
+ROUGE tel-heute : 12.92 % · sans le voile .app-bg::after de la maison : 12.92 % (530×78, 33 px du bas absents de la référence, facteur 1.3590, réf x=0 y=4227, seuil 5 %, tol 24)
+ROUGE tel-team : 12.77 % · sans le voile .app-bg::after de la maison : 12.77 % (530×78, 33 px du bas absents de la référence, facteur 1.3590, réf x=0 y=2170, seuil 5 %, tol 24)
+ROUGE tel-tank : 13.02 % · sans le voile .app-bg::after de la maison : 13.02 % (530×80, 31 px du bas absents de la référence, facteur 1.3590, réf x=0 y=3016, seuil 5 %, tol 24)
+ROUGE dk-heute : 7.94 % · sans le voile .app-bg::after de la maison : 4.43 % (248×877, facteur 1.0690, réf x=2 y=4, seuil 5 %, tol 24)
+ROUGE dk-team : 7.63 % · sans le voile .app-bg::after de la maison : 4.23 % (248×877, facteur 1.0690, réf x=2 y=2, seuil 5 %, tol 24)

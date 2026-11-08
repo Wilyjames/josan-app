@@ -8,6 +8,8 @@
 //    chats de Baustelle (useSchichtUnread) et fils d'Abteilung.
 //  Chaque pastille est un composant : ses hooks restent chez elle, la barre
 //  de App.jsx ne gagne aucune ligne. Lire un compte ne marque rien comme lu.
+//  B2 (08.11) : `klasse` optionnelle (défaut « tab-badge », inchangé) — la
+//  navigation de la palette (maTabbar/MaNav.jsx) y passe « mx-bdg » / « mx-bdg g ».
 // ============================================================
 import { useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
@@ -18,28 +20,28 @@ import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 import { teamUngelesenSumme } from "../logic.js";
 
-export function Pastille({ n, anker }) {
+export function Pastille({ n, anker, klasse = "tab-badge" }) {
   const z = Number(n) || 0;
   if (z <= 0) return null;
-  return <i className="tab-badge" data-anker={anker}>{z > 99 ? "99+" : z}</i>;
+  return <i className={klasse} data-anker={anker}>{z > 99 ? "99+" : z}</i>;
 }
 
-export function TankPastille({ me }) {
+export function TankPastille({ me, klasse }) {
   const kf = useKraftstoff(me);
   const n = useMemo(() => tankUebersicht({ anfragen: kf.anfragen }).fehlt.length, [kf.anfragen]);
-  return <Pastille n={n} anker="ma-tab-tank-badge" />;
+  return <Pastille n={n} anker="ma-tab-tank-badge" klasse={klasse} />;
 }
 
-export function TeamPastille({ data, name, me, dispo = 0 }) {
+export function TeamPastille({ data, name, me, dispo = 0, klasse }) {
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
   const abt = useMeineAbteilungsFaeden(name, michId, 0);
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" />;
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" klasse={klasse} />;
 }
 
-export function PlanPastille({ data, name, ausser = null, freigegeben = null }) {
+export function PlanPastille({ data, name, ausser = null, freigegeben = null, klasse }) {
   const week = useMemo(() => {
     const i = data && Array.isArray(data.weeks) ? weekIndexForDate(data, new Date()) : -1;
     return i >= 0 ? data.weeks[i] : null;
@@ -48,5 +50,5 @@ export function PlanPastille({ data, name, ausser = null, freigegeben = null }) 
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
   const offen = week && typeof freigegeben === "function" && !freigegeben(week) ? 0 : liste.faellige.length + liste.aktualisiert.length;
-  return <Pastille n={offen} anker="ma-tab-plan-badge" />;
+  return <Pastille n={offen} anker="ma-tab-plan-badge" klasse={klasse} />;
 }
