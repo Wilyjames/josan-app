@@ -80,3 +80,4 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 | B3 | session_013TyqLFqgjVHHfwswdepfiL | Sonnet | claude/ma-design-b3 · Tank + Material, conversion auto · créée 01:55Z |
 
 RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre ne s'arrête sur une décision (option la plus prudente, documentée dans le RENDU, puis on continue). Jetons, pose et prod restent à A.
+| B1-r | session_013TyqLEpdCtxtdqZJWTwsfS | Opus | claude/ma-design-b1 @ b8fa00aa75 | reprise B1 (B1 recyclé 387 k, archivé 03:43Z) : merge ma-design 6f72c5f69e, TEAM_CSS, Gesendet/Abgelehnt, Chats/Für dich/fil, bureau, seed fragment |
