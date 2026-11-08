@@ -42,3 +42,13 @@ Correctif demandé, en un banc :
 1. heuteBasis({lnFehlt:[…]}) → la ligne « ln » porte `seit` = la date montrée ;
 2. la ligne Tankbeleg de useHeuteAufgaben porte `seit` = gesendetAm, sinon erstelltAm ;
 3. sur des sources réelles, un LN et un Tankbeleg du même groupe g1/g2 s'ordonnent du plus ancien au plus récent.
+
+## Tête 5f42bc68c1 (ppoz), qui remplace 69ae et f1147cd749
+- Le delta ne touche que des jetons et règles sombres (ma-app-tokens.js, ma-app.js, palette-zu-modul.cjs) et le banc kontrast-dunkel.test.js.
+- aufgabenQuellen.js et heuteBasis.js sont INCHANGÉS. Les mutants D et E combinés restent VERTS (164/164). **Le Majeur seit n'est pas levé.**
+- kontrast-dunkel : 4/4. Mutants, 5 tués sur 6 :
+  - tués : K1 (bascule --mx-gold-tief retirée), K2 (.mx-bdg), K3 (--mx-team-zahl clair), K4 (.nbell-ruf-k retiré), K5 (--mx-team-aktion-b clair) ;
+  - K6 SURVIT : une surcharge plus loin dans la cascade (.nbell-ruf-k → --tx-gold). Le banc vérifie le texte de la règle, pas la valeur calculée. Mineur.
+- Invariants OK. ESLint 0. klassen et schrift verts. Bancs 174/174.
+- Mineur charte : 5 hex neufs dans ma-app-tokens.js (#087A60, #15803D, #137A3A, #0E7A5A, #0B6B50). La règle les veut dans tokens.js (C.*), comme 2b l'a fait pour teamMa*. Le fichier contient déjà 37 hex de jetons de la coque : c'est toléré, pas bloquant.
+- Verdict : REJETÉ maintenu, seul D/E reste ouvert. La partie contraste sombre est ACCEPTÉE.
