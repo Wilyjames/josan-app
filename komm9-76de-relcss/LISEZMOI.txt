@@ -1,0 +1,1 @@
+KOMM-9 76dedf795d — C.rel-css. mk.cjs : fil Ganzes Team → bouton Reagieren d une bulle → menu (emoji, Anheften, Markieren) → Markieren → Einstellungen → Markierte Nachrichten (liste et Entfernen). 6 tailles × clair/sombre. k9b-dark.log : contrastes inchangés par rapport à e9a3.
