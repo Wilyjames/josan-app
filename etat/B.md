@@ -1315,3 +1315,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:02Z
 - B.k5 : 18px sans jeton (17/19) → DEMANDE A1 via A ; .brk-* justifié (2 mutants) ; 250700 → C.rel-trig (kc62) ; 250800 delta d229a3acbd 11/11, RENDU après régression.
+
+## 08:09Z
+- Base fe359b50aa (staging) : wache1-klassen, termin delta 3830, kopfzeile 6f13, mein-konto d355, ma-v22-k5 a24f. B.kz ARCHIVÉE. perf 20261108251000 définitif, revue C. k5 : A prend 500Δ+700+800 ensemble une fois 800 accepté.
