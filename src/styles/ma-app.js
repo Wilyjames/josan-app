@@ -1339,6 +1339,9 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    bord bas de l'en-tête ; au bureau, la colonne .mx-tl prend la dernière demi-ligne (cible réelle ≈ 43 px). La zone monte de
    2 px (--sp-1/2), entière dans l'en-tête ; le bouton visible ne bouge pas. (0,3,1) > zone commune (0,2,3). */
 @media (min-width:1024px){.maapp .mx-top .mx-einr::after{transform:translate(-50%,calc(-50% - var(--sp-1)/2))}}   /* au téléphone le bouton fait déjà 44 */
+/* FIX-TEAM (porte MA Team bureau, dk-team.png à 1285 × 1373/1285) : les rangées de la liste Team au pas de l'image
+   (79 px d'image = 74 CSS ; la palette en donnait 76 : 13 px de bord haut et bas → 12). */
+@media (min-width:1024px){.maapp .mx-team-dk .mx-trow{padding-block:var(--sp-3)}.maapp .mx-team-dk .mx-team-push{padding-block:calc(var(--sp-2) + var(--sp-1)/4)}}
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
