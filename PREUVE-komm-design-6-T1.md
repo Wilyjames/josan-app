@@ -127,3 +127,16 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - E8 : ligne « Quelle · n von m » réduite au nom → rouge, tué ;
   - P1 (::after du pied retiré) et P2 (zone à 100 % au lieu de --tap) → VERTS. La cible 44 du pied Benachrichtigungen n'est éprouvée par aucun banc statique. Mineur, à mesurer par css.
 - Verdict : ACCEPTÉ pour ma part.
+
+## KOMM-9 B5 · 76dedf795d (d4bo annonce 5b97e6d7f7, qui N'EXISTE PAS sur origin ; la pointe de claude/komm-design-9 est 76dedf795d « tête 8 : B5 complet », qui contient e9a3)
+- Invariants 22520/1901/21440. KommTeam.jsx : 851 lignes (inchangé). klassen 1 et schrift 34 (base). ESLint 0. Build 0. Le seed komm est absent de dist.
+- dispoteam + chat + gate-sweep : 775 + 1 skip. **gate-sweep VERT.**
+- Mutants, 4 tués :
+  - M1 : garde de markieren retirée ;
+  - M2 : garde d'entmarkieren retirée ;
+  - M3 : défaut de MarkierenEintrag ouvert ;
+  - M5 : garde de lesen retirée.
+- **MAJEUR M4** : KommRubriken.jsx:183, retirer `nurLesen={nurLesen}` de <MarkiertListe> laisse tout VERT (332/333).
+  - MarkiertListe({ nurLesen, … }) n'a PAS de défaut fermé, contrairement à l'annonce. Sans la prop, elle lit (team_markierte_lesen) et montre « Entfernen », qui écrit (team_nachricht_entmarkieren) sous la vue empruntée.
+  - Remède : `nurLesen = true` dans MarkiertListe, et un banc qui rend EinstellungenPanel/MarkiertListe sous nurLesen (aucune lecture, pas d'« Entfernen »).
+- Verdict : REJETÉ (M4).
