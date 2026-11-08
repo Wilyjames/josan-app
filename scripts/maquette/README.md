@@ -26,6 +26,7 @@ et relier les boutons — sans toucher la structure ni les classes.
 
 Contre-preuve : `HeuteBrut.jsx` et `ma-maquette.css` régénérés sans option = `cmp` identiques.
 
+- `html-zu-jsx.cjs` : le style inline se découpe sur les « ; » hors parenthèses et guillemets (`stil-teilen.cjs`, 08.11 : `url(data:…;base64,…)`) ; sorties sans data-URL identiques à l octet (Heute, Team).
 - `html-zu-jsx.cjs … [--hash "#ma"] [--wurzel <sél>] [--klicks '<json>'] [--praefix tm-] [--scope mtm] [--body-klassen]`
   — onglet `-` : ni W ni render() (team.html). `--wurzel` convertit l'élément lui-même ;
   `--klicks` atteint une vue ou une feuille avant la lecture (B3 : `--klicks '["[data-a=\"tkNew\"]"]' --wurzel "#sheet"`).
