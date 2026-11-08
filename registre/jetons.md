@@ -133,3 +133,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 14:33Z B.hex-digue (session_013TyqLEfW3GEU1qDvAGodQy, coord/hex-digue) : styles.js sur place, 21440 lignes, uniquement pour remplacer des hex répétés par des jetons (var existant ou jeton déclaré une fois), rendu identique, sans rgb/hsl ni !important. Hors zones des lots en cours et hors L21403.
 - 15:08Z 2b App.jsx L20005 : permutation pure onProfil après lnZeile (r3637 ②), longueur égale, 0 ligne ajoutée.
 - 15:08Z MIGRATION 20261108270900 → B.sondes (correctif wortlaut-532 : create or replace, timestamptz at time zone 'Europe/Berlin'). Staging d'abord, prod sur ordre de Wilfrid.
+- 15:12Z KOMM-9 jeton KommTeam L51/L200/L205 REFUSÉ : déjà fait par KOMM-10 38f6 (ratifié a posteriori sous jeton KOMM-10) ; KOMM-9 fusionne 38f6.
