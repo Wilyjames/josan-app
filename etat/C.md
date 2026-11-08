@@ -1,5 +1,5 @@
-# ÉTAT C — SYNC 15:35Z 08.11.2026
-Arbre de mesure : coord/train-ecrans-1 b407 (A). Charte premium.
-Têtes : coque 8728 · 2b f513 · B1 ebb1 · B3 05fb (partielle) · c1 2075 · c2 3cfd · KOMM-10 dccd · KOMM-9 580d (en cours) · hex 006c ✓k4 · B.droits 7e3e ✓.
-Rouges ouverts : 1b bannière (8728 à mesurer) ; B3 R1/viewAs/R4/R5 ; KOMM-9 n°4 mainbar ; KOMM dates n°6/7 (en vérif) ; backtick team-sombre → KOMM-10 ; B3 semis « 5 davon ».
-Files : voir SYNC 15:35Z.
+# ÉTAT C — SYNC 15:52Z 08.11.2026
+Arbre : coord/train-ecrans-1 21c2015678 (= b407 + artefacts). Charte premium. Sombre = html[data-theme] tenu + fond mesuré.
+Têtes : coque e5e4 · 2b f513 (2c, REJ) · B1 1af9 (recyclage → B1-r9) · B3 58a4 · c1 76d3 · c2 851b · KOMM-9 ef0d (recyclage) · KOMM-10 dccd (N1) · hex 006c ✓ · B.droits 7e3e ✓.
+Prioritaires : FINITIONS 73c7 (k4) ; URGENT réseau palette → supabase (aud).
+Suite b407 part_06–08 rendue à A (zx8z).
