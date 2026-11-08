@@ -1,0 +1,18 @@
+# Lot team-dispo-server (part B.k7) — 240400 Umfrage et Termin dans les fils Dispo — voie HOTFIX
+
+Base : prod coord/hotfix-accueil 06626b3822 + coord/ma-chat-termin 75a9b81cb1 (220300, B.ma2, pas encore en prod).
+Commande : B (après la relecture en pair de 240100/240200 de B.k5). Contrat : TEAM-DISPO-SERVER-VERTRAG.md (B.k5).
+
+## Livré (branche coord/team-dispo-server-k7)
+- `supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql` :
+  - CHECK de `schluessel` de ma_chat_umfragen et de ma_chat_termine élargi à dispo:dm:<a>:<b> (trié), dispo:gruppe et team:gruppe:<uuid> ;
+  - porte _dispo_chat_faden_mitglied ;
+  - 8 RPC dispo_chat_*, de mêmes formes que ma_chat_*.
+  Aucune fonction ma_chat_* réécrite, aucune table neuve (classes déjà posées en 220100/220300), pas de DELETE, pas de trigger.
+- Banc : `src/__tests__/team-dispo-k7/umfragen-termine-pglite.test.js`, 19/19, 8 mutants tués.
+
+## Dépendances de pose
+APRÈS 220100 (prod), 220300 (B.ma2) et 220400 (B.ma2, archivage des vocaux : ne touche pas ces tables). Garde ① : arrêt net si 220300 est absente.
+
+## État
+- 08.11 : migration + banc verts ; bancs-gardes en cours.
