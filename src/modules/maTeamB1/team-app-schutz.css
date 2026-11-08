@@ -1,8 +1,8 @@
 /* Team MA (B1) — écrit à la main : protège la feuille convertie (team-maquette.css) des règles
    GLOBALES de l'app qui touchent ses éléments nus (relevées dans le navigateur, 08.11, 390 px) :
-   button{min-height:44px} (cible tactile du téléphone), b{font-weight:var(--fw-stark);hyphens:auto},
+   button{min-height:44px} (cible tactile du téléphone), b{font-weight:var(--fw-stark)} (hyphens:auto y est aussi celui de la maquette : non annulé, constat B2),
    [aria-pressed=true]{animation:j444-ja}. Spécificité (0,2,1) : bat la règle globale, jamais une règle
    de la feuille Team (.maapp .mx-team .mx-team-x = 0,3,0). Aucune couleur. */
 .maapp .mx-team button{min-height:0}
-.maapp .mx-team b,.maapp .mx-team strong{font-weight:bold;hyphens:manual}
+.maapp .mx-team b,.maapp .mx-team strong{font-weight:bold}
 .maapp .mx-team [aria-pressed="true"]{animation:none}
