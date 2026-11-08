@@ -1528,3 +1528,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:02Z : B3 cb637a569b relayé (Verlauf 7 j, beauté, brut T 3,1/3,4 M 3,6/4,7) ; fusion fa30 due (déjà demandée 13:56Z).
 - 14:04Z : B3 tête finale caa1cac27a (fa30) relayée ; B3-r2 ouverte (preuve MaTeamHeld via b1 + verdicts).
 - 14:05Z : B3 caa1 : MaTeamHeld vert avec b1 ; seul ChatTermin (KOMM-9). B3-r2 attend verdicts.
+- 14:06Z : B1 a2077dd746 (2 rouges Team corrigés) relayé.
