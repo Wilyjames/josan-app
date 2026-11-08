@@ -52,3 +52,22 @@ Correctif demandé, en un banc :
 - Invariants OK. ESLint 0. klassen et schrift verts. Bancs 174/174.
 - Mineur charte : 5 hex neufs dans ma-app-tokens.js (#087A60, #15803D, #137A3A, #0E7A5A, #0B6B50). La règle les veut dans tokens.js (C.*), comme 2b l'a fait pour teamMa*. Le fichier contient déjà 37 hex de jetons de la coque : c'est toléré, pas bloquant.
 - Verdict : REJETÉ maintenu, seul D/E reste ouvert. La partie contraste sombre est ACCEPTÉE.
+
+## Tête bb8e336ce4 (5ms5) = 5f42 + 6e5c971faa + 07d50cba5f + bb8e336ce4
+- Le nouveau banc heute-seit-quellen.test.jsx travaille sur des sources réelles : heuteBasis(lnFehlt) et le cache Kraftstoff passé par useHeuteAufgaben.
+- Il a trouvé un vrai bug, corrigé ici : `a0.erstelltAm` n'existe pas, le champ réel est `a0.createdAt`.
+- Mutants, 6/6 tués (170 → rouge) :
+  - D : sans seit sur LN ;
+  - E : sans seit sur Tankbeleg (2 rouges) ;
+  - E2 : retour à erstelltAm ;
+  - D2 : seit du mauvais LN ;
+  - K6 : surcharge en fin de cascade (.nbell-ruf-k), tuée par ⑥ ;
+  - K7 : avatars sans .mx-av-f.
+- **Majeur seit (6f41/s9tx) LEVÉ.** Le Mineur cascade est levé aussi.
+- Invariants OK ; ESLint 0 ; klassen et schrift verts ; bancs 170/170 ; build 0 ; seed-prod-banc (9 marques, dont pal-chat-014) exit 0.
+- Hex neufs : uniquement dans tokens.js (C.team*). Le Mineur ma-app-tokens est LEVÉ.
+- Mineurs, pour C.rel-css et A. Ce sont les couleurs de team.png, en clair :
+  - heure non lue #2DB257 sur blanc : 2,76:1 (texte) ;
+  - blanc sur « Einschalten » #1F7AEC : 4,16:1, si le libellé est blanc ;
+  - blanc sur rouge #EB003A : 4,57:1, OK.
+- Verdict : ACCEPTÉ.
