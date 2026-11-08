@@ -10,6 +10,8 @@
 //  Aucune donnée inventée : un champ absent laisse sa case vide.
 // ============================================================
 import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.js";
+import { ALLE_PROFILE } from "../../../lib/roles.js";
+import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 
 /** Le nom de l'expéditeur d'une notification : `daten.von`, sinon le titre avant « · ». */
 export const glockeAbsender = (n) => String((n && n.daten && (n.daten.vonName || n.daten.von)) || String((n && n.titel) || "").split(" · ")[0] || "Josan").trim();
@@ -94,9 +96,12 @@ export function antragZeile(a, jetzt = Date.now()) {
 /** 08.11 KOMM-DESIGN-4 · l'en-tête des Anträge de la palette (« Angemeldet als … Du entscheidest: … » + qui décide chaque type),
  *  tiré des droits réels (antraege/logic.js : kannBearbeiten, antragEntscheider — l'écran Rechte) : rien d'écrit à la main.
  *  `entscheidet(drole, typ)` et `entscheider(typ)` sont injectés (bancs) ; `label(drole)` = DROLE_LABEL. Types dans l'ordre d'ANTRAG_TYP. */
-/** L'ordre des profils dans la ligne des règles (palette) : du métier vers la direction ; les autres après, dans l'ordre alphabétique. */
-const RANG = ["einsatzleiter", "lohn", "verwaltung", "teamleiter", "chefin", "master"];
-const nachRang = (l) => [...l].sort((a, b) => ((RANG.indexOf(a) + 1 || 99) - (RANG.indexOf(b) + 1 || 99)) || String(a).localeCompare(String(b)));
+/** L'ordre des profils dans la ligne des règles (palette) : du métier vers la direction — l'ordre du CATALOGUE des profils
+ *  (lib/roles.js, ALLE_PROFILE : de la direction vers le métier) à l'envers ; aucun nom de profil écrit ici (rollen-inventar-wache). */
+const katalogRang = (d) => { const i = ALLE_PROFILE.indexOf(d); return i < 0 ? -1 : i; };
+const nachRang = (l) => [...l].sort((a, b) => (katalogRang(b) - katalogRang(a)) || String(a).localeCompare(String(b)));
+/** Les Abteilungen dont la cloche sonne chez CE profil (ceux qui répondent : abteilungEmpfaenger), pas celles qu'il peut seulement lire. */
+export const eigeneAbteilungen = (drole) => CHAT_ABTEILUNGEN.filter((a) => abteilungEmpfaenger(abteilungKonvId(a.id, "wer")).includes(drole));
 export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d } = {}) {
   const typen = Object.keys(ANTRAG_TYP).filter((k) => k !== "sonst").concat("sonstige");
   const name = (k) => (ANTRAG_TYP[k === "sonstige" ? "sonst" : k] || ANTRAG_TYP.sonst).l;
@@ -155,8 +160,7 @@ export function aufgabeZeile(z, t, ich = {}, { jetzt = Date.now(), label = (d) =
  *  Administrator, Geschäftsführung, Teamleiter. »), tirée des droits réels passés en listes de profils ; les gestes qui ont les
  *  mêmes porteurs sont regroupés. `label(drole)` = DROLE_LABEL. */
 export function profilRechteSatz(gesten, label = (d) => d) {
-  const ordre = ["master", "chefin", "teamleiter"];
-  const rang = (d) => (ordre.indexOf(d) + 1 || 99);
+  const rang = (d) => (ALLE_PROFILE.indexOf(d) + 1 || 99);   // l'ordre du catalogue des profils (direction d'abord), aucun nom écrit ici
   const gruppen = [];
   for (const [geste, wer] of gesten) {
     const l = [...new Set(wer || [])].sort((a, b) => rang(a) - rang(b) || String(a).localeCompare(String(b)));

@@ -20,7 +20,7 @@ import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -36,7 +36,7 @@ export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null, 
   const [zeigen, setZeigen] = useState(false);
   return (
     <div className="km-fuss">
-      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} data-anker="team.push.schalter">
+      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} title={an && !onDeaktivieren ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.push.schalter">
         <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small className="km-leise">{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
         <span className="switch" role="switch" aria-checked={an} />
       </button>
@@ -72,10 +72,11 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
     return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
   const meine = chatAbteilungenFuer(drole).map((a) => a.label);
+  const eigene = eigeneAbteilungen(drole).map((a) => a.label);   // où sonne la cloche (abteilungEmpfaenger), pas un nom de profil
   const gruppen = useMemo(() => posteingangNachMitarbeiter(faeden || []), [faeden]);
   const rolle = DROLE_LABEL[drole] || drole || "";
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
-    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (drole === "chefin" ? " (bei dir: Geschäftsführung)." : ".")   // E2 : le texte de postPanel
+    : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (eigene.length ? " (bei dir: " + eigene.join(", ") + ")." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
   if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)} />;
   return <>
@@ -145,7 +146,7 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
     <p className="rq-lead">{tt("Dieselbe Liste wie im Modul Aufgaben. Was hier oder im Chat zugewiesen wird, steht in beiden. Aufgaben an eine Abteilung sieht jeder in dieser Abteilung, bis einer sie übernimmt.")}</p>
     <Chips liste={TEAM_AUFGABEN_FILTER.map((x) => [x.k, x.label])} wert={f} setWert={setF} zahl={(k) => ansicht.zaehler[k] || 0} />
     <div className="list km-rubrik" data-anker="team.aufgaben">{zeilen.map((z) => (<div key={z.id} data-anker={"team.aufgabe." + z.id}>
-      <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen}>
+      <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen} title={!oeffnen ? tt("Diese Aufgabe lässt sich hier nicht öffnen") : ""}>
         <span className="an-av"><span className="av sm" style={{ "--ab": z.mein ? AVC[0] : avatarFarbe(z.name) }}>{z.ini}</span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
           <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>
@@ -191,7 +192,7 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
     <div className="list km-rubrik km-flaeche">
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
-        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
+        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
@@ -227,7 +228,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   };
   // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
-  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))
+  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))   // le repli = le standard du catalogue, lu (KOMM-11 : plus de copie)
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
   // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).
@@ -247,7 +248,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
         <div className="rq-hint km-oben">{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4>
-        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
+        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} title={!darf ? tt("Nur lesen") : ""} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
           <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span className="km-haken"><Ic n="check" /></span>}</button>)}
         {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
           <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />

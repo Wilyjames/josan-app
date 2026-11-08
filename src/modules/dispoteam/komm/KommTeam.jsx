@@ -54,7 +54,7 @@ import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
-const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
+const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx")); import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
 // E13 : le nom de l'Abteilung d'un Eingang (team_eingaenge_lesen rend son id) — les Abteilungen du chat (Posteingang).
@@ -197,12 +197,12 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
           <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
         <div className="cbar mode" id="modeBar" hidden={!modeAn}>
-          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><select aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)}>{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</select></label>}
+          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><JosanWahl aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)} data-anker="team.modus.faellig">{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</JosanWahl></label>}
           {typ === "q" && <><span className="mt"><Ic n="q" />{tt("Antworten")}</span>
             {antw.map((a, i) => <label key={i} className="sel km-antw"><input value={a} maxLength={40} placeholder={tt("Antwort") + " " + (i + 1)} aria-label={tt("Antwort") + " " + (i + 1)} onChange={(e) => antwSetzen(i, e.target.value)} data-anker={"team.frage.antwort." + i} />
               {antw.length > 2 && <button type="button" className="ib" aria-label={tt("Antwort entfernen")} onClick={() => setAntw((l) => l.filter((_, j) => j !== i))} data-anker={"team.frage.weg." + i}><Ic n="x" /></button>}</label>)}
             {antw.length < ANTWORTEN_MAX && <button type="button" className="sel" onClick={() => setAntw((l) => [...l, ""])} data-anker="team.frage.mehr"><Ic n="plus" />{tt("Antwort")}</button>}</>}
-          {typ === "ver" && <label className="sel"><Ic n="site" /><select aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)}><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></label>}
+          {typ === "ver" && <label className="sel"><Ic n="site" /><JosanWahl aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)} data-anker="team.modus.baustelle"><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</JosanWahl></label>}
           {extra && <><span className="km-fuell" /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
         </div>
         <div className="crow" id="crow" ref={crowRef}>
@@ -214,7 +214,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
           <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben")} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} /></div>
-          <button type="button" className="ib go" id="go" aria-label={tt(hat ? "Senden" : "Sprachnachricht aufnehmen")} disabled={busy || !hat} onClick={senden}><Ic n={hat ? "send" : "mic"} /></button>
+          <button type="button" className="ib go" id="go" aria-label={tt(hat ? "Senden" : "Sprachnachricht aufnehmen")} disabled={busy || !hat} title={busy ? tt("Wird gesendet …") : !hat ? tt("Erst eine Nachricht eingeben") : ""} onClick={senden}><Ic n={hat ? "send" : "mic"} /></button>
         </div>
         <div className="pop emojis" id="emojiPop" hidden={pop !== "emoji"}>{EMO.map((x) => <button key={x} type="button" onClick={() => { setText((t) => t + x); setPop(""); }}>{x}</button>)}</div>
         <input type="file" id="file" hidden ref={dateiRef} onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
@@ -257,16 +257,16 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
         {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
         <span className="meta">{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
-        {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
-        {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
+        {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
+        {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
         {m.best && m.best.art !== "offen" && <div className="subl"><span className="km-ok"><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
-        {ty === "rem" && m.erledigbar && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, m.erledigbar)} data-anker="team.erinnerung.erledigt"><Ic n="check" />{tt("Als erledigt markieren")}</button></div>}
+        {ty === "rem" && m.erledigbar && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onErledigt(m.roh, m.erledigbar)} data-anker="team.erinnerung.erledigt"><Ic n="check" />{tt("Als erledigt markieren")}</button></div>}
         {m.poll && <div className="poll" data-anker="team.umfrage"><div className="q">{m.poll.frage}</div>
           <div className="h"><Ic n="poll" />{tt(m.poll.geschlossen ? "Umfrage beendet" : m.poll.mehrfach ? "Wähle eine oder mehrere Optionen" : "Wähle eine Option")}</div>
-          {m.poll.optionen.map((o, i) => <button key={i} type="button" className={"opt" + (o.mein ? " mine" : "")} disabled={busy || m.poll.geschlossen || !onAbstimmen} aria-pressed={o.mein}
+          {m.poll.optionen.map((o, i) => <button key={i} type="button" className={"opt" + (o.mein ? " mine" : "")} disabled={busy || m.poll.geschlossen || !onAbstimmen} title={m.poll.geschlossen ? tt("Umfrage beendet") : !onAbstimmen ? tt("Nur Ansicht — abstimmen nicht möglich") : busy ? tt("Wird gespeichert …") : ""} aria-pressed={o.mein}
             onClick={() => onAbstimmen(m.roh, i)} data-anker={"team.umfrage.option." + i}><span className="r" /><span>{o.t}</span><span className="c">{o.n}</span><span className="bar"><i style={{ "--w": o.pct + "%" }} /></span></button>)}</div>}
-        {m.poll && m.poll.eigene && !m.poll.geschlossen && onUmfrageEnde && <div className="qr"><button type="button" disabled={busy} onClick={() => onUmfrageEnde(m.roh)} data-anker="team.umfrage.ende"><Ic n="check" />{tt("Umfrage beenden")}</button></div>}
-        {m.event && <div className="qr"><button type="button" disabled={busy || !onZusagen || m.event.abgesagt} onClick={() => onZusagen(m.roh)} data-anker="team.termin.zusagen">{m.event.meine ? tt("Zugesagt ✓") : tt("Zusagen")}</button></div>}
+        {m.poll && m.poll.eigene && !m.poll.geschlossen && onUmfrageEnde && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onUmfrageEnde(m.roh)} data-anker="team.umfrage.ende"><Ic n="check" />{tt("Umfrage beenden")}</button></div>}
+        {m.event && <div className="qr"><button type="button" disabled={busy || !onZusagen || m.event.abgesagt} title={m.event.abgesagt ? tt("Termin abgesagt") : !onZusagen ? tt("Nur Ansicht — zusagen nicht möglich") : busy ? tt("Wird gespeichert …") : ""} onClick={() => onZusagen(m.roh)} data-anker="team.termin.zusagen">{m.event.meine ? tt("Zugesagt ✓") : tt("Zusagen")}</button></div>}
         {reacts.length > 0 && <div className="reacts">{reacts.map((r) => <button key={r.emoji} type="button" title={r.namen && r.namen.length ? r.namen.join(", ") : undefined} onClick={() => onReagieren && onReagieren(m.roh, r.emoji)}>{r.emoji}</button>)}{summe > 1 && <b>{summe}</b>}</div>}
       </div>
       {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
