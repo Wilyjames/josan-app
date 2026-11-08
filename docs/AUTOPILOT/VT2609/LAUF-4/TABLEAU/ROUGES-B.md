@@ -24,10 +24,11 @@ Ordre de Wilfrid (14:00Z) : tous les rouges, d'avant ou d'après, sont corrigés
 | vitest shard 4/8 | 1 | 6 / 6 |
 | vitest shard 5/8 | 1 | 5 / 5 |
 | vitest shard 6/8 | 1 | 3 / 3 |
-| vitest shard 7/8 | en cours | — |
-| vitest shard 8/8 | en cours | — |
-| gate-sweep (résumé, --rot) | à faire | — |
-| ESLint | à faire | — |
+| vitest shard 7/8 | 1 | 3 / 5 |
+| vitest shard 8/8 | 1 | 3 / 4 |
+| gate-sweep résumé | 0 | portes 728, rot 55 |
+| gate-sweep --rot | 1 | 55 lignes (base 98f6 : 53 ; b407 : 55) |
+| ESLint `eslint .` (intégration) | 1 | 181 erreurs, 21 avertissements (non comparés à la base : arrêt au GEL) |
 
 Shards lancés l'un après l'autre (8 × ~13 min), dans un seul script de fond (aucun shard n'a dû mourir). Le premier plan est impossible ici : un appel au premier plan s'arrête à 600 s.
 
@@ -65,6 +66,60 @@ Shards lancés l'un après l'autre (8 × ~13 min), dans un seul script de fond (
 | 28 | src/lib/demo/__tests__/wortlaut-484-die-demo-erklaert-die-app.test.js | ④ aucun semis n'écrit une date en dur | V | V | R1 | R1 | **B1** | `maquetteB1.demodata.js` écrit `"2026-11-09"` | code : date relative à la semaine affichée |
 | 29 | src/modules/maB3/__tests__/palette-semis.test.js | Tank : Schätzung = 28,05 € · 1 Fahrt · 152 km | – | – | R1 | R1 | **B3** | rend « — » au lieu de 28,05 € (palette-semis.test.js:67) | code : l'estimation Tank lit le semis de la palette |
 
+## v2 — shards 7-8 (6 fichiers, 9 cas)
+| # | fichier | cas | base | coque | intég. | b407 | propriétaire | cause | correction / routé à-par |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 | src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js | ⑤ 66 déclencheurs | R1 | R1 | R1 | R1 | **pris par B.sondes** | 69 déclencheurs au lieu de 66 | B.sondes |
+| 31 | src/__tests__/lauf4/kontrollen.test.js | ① fichiers de jour = générateur (2026-11-26) | R1 | V | R1 | V | **A — connu** | jour non régénéré | A au train |
+| 32 | src/__tests__/lauf500.familie17.test.js | 57 domaines nommés (58) | R1 | R1 | R1 | R1 | **B.droits** (7e3e) | `chat_gruppen` | routé par B 15:50Z |
+| 33 | src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js | ×3 (nul ne peut ÉCRIRE… ; (139) ; (83) : 58≠57) | R3 | R3 | R3 | R3 | **pris par B.droits** | `chat_gruppen` | B.droits |
+| 34 | src/modules/fahrgemeinschaft/__tests__/train-r35-eigener-rueckzug-sichtbar.test.jsx | ① et ③ « Carla Clever » absente | V | V | R2 | R2 | **c1-h** | né de l'intégration | routé par B 15:50Z |
+| 35 | src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js | ② `{modal&&<AntragModal typ={modal}` absent | – | V | R1 | R1 | **c1-h** | né de l'intégration | routé par B 15:50Z |
+
+## gate-sweep --rot : 55 lignes
+- 53 sont déjà sur la base 98f6 (antraege 8, chat 2, dateien 2, datencenter 3, dispoteam 4, lib 2, notifications 11, todo 19, unterkunft 2). Liste : `node scripts/v10/gardes/gate-sweep.mjs --rot`. Propriétaire : B (gate-sweep), puis le lot de chaque module.
+- 2 sont nées de l'intégration : AUDIT P1 `planungRepository.writeIndex` (src/data/repositories/planung.js:1159) et `writeWeek` (:909). planung.js n'a pas bougé. C'est le balayage W0 (94ad6cf52f, alias d'import) qui voit maintenant ces appelants → **B**. Correction : poser l'audit sur les deux écritures. Ne pas ignorer l'alias.
+
+## ein-wort sur b407 (priorité A 79fu) : 29 trouvées, 19 autorisées, 10 en trop
+| sélecteur | fichier:ligne | origine | lot |
+|---|---|---|---|
+| .dt-anf-text b,.dt-anf-text small | src/styles/dispoTeam.js:410 | 0b2d129a23 komm-2 t1 | KOMM (komm-cablage-2) |
+| .dt-anf-notiz | dispoTeam.js:415 | 0b2d129a23 | KOMM |
+| .dt-anf-empf li | dispoTeam.js:418 | 0b2d129a23 (+37bddecc18) | KOMM |
+| .dt-anf-ma | dispoTeam.js:429 | 0b2d129a23 (+37bddecc18) | KOMM |
+| .dt-zeile-profil | dispoTeam.js:82 | a59052ce1a team-3css (dans la base) | corrigé par c1-h (encore là sur b407) |
+| .teamapp .bub | src/styles/team.js:309 | 7a19545c1f komm-design-2 (+37bddecc18) | KOMM-10 |
+| .teamapp .media div | team.js:498 | 7a19545c1f | KOMM-10 |
+| .teamapp .req .rh b | team.js:927 | 7a19545c1f | KOMM-10 |
+| .ter-titel | src/styles/baustellenChat.js:202 | 22595bea7f (base) | KOMM |
+| .ter-text small | baustellenChat.js:203 | 88a4a3ed5a (base) | KOMM |
+
+## design.* de t379 (B.k5)
+- Ce sont design.klassen-existieren (base : `.mc-frist` dans maHeute/components/HeuteKarten.jsx, à 1b) et design.schrift-einheitlich (base : 34 tailles hors échelle, maHeute/stil.js 25 → 1b, chat/components/MaTeamHeld.jsx 9 → KOMM). Les deux sont rouges sur la base 98f6, verts sur b407. Les 14 fichiers design.* passent sur l'intégration, sauf design.klassen (le doublon, ligne 4).
+
+## Rouges de la suite complète de A et C sur b407 (relayés par B 15:50Z, non mesurés par moi)
+| banc | routé à |
+|---|---|
+| train-r35 Carla Clever | c1-h |
+| josanwahl-459, wortlaut-512 | B1 (corrigés dans 2d64, à confirmer) |
+| z5-buero, kontrast-dunkel, mq2-kontrast-dunkel, messung-k1843 | hex-digue |
+| palette-semis 28,05 | B3 |
+| mq2-urlaub-app ② | c1-h |
+| p1.schirme-premium Material | hex-digue / B3 |
+| familie17 | B.droits 7e3e |
+| r25-r26 ⑥ (instable) | B.reseau |
+| palette qui joint *.supabase.co | B.reseau |
+| d2-aufgabe-panel-kette ④ | Y (A) |
+
+## Routage (relais de B)
+- 15:41Z, B : ma-weg-direkt, praefixliste ma.team, r35 → B1 ; palette-semis → B3 ; ein-wort → c1 ; les lignes 1b, 2b et KOMM et w2-datenschicht → A.
+- 15:50Z, B : la liste des rouges de A et C ci-dessus.
+
+## Non fait (GEL 16:20Z)
+- r332-spiegel (seul, puis sous charge) : non lancé → reste à A / SUITE-W.
+- ESLint : pas de comparaison à la base, ni de liste par propriétaire.
+- Colonne a2ab : remplacée par b407.
+
 ## Répartition provisoire (shards 1-6)
 - 2b : 1 (part), 3 (part), 17, 18 (part), 19, 20 (connu)
 - 1b : 1 (part), 15, 16, 22 (connu), 23, 26 (part)
@@ -75,4 +130,5 @@ Shards lancés l'un après l'autre (8 × ~13 min), dans un seul script de fond (
 - B.droits : 7, 8, 9 · B.sondes : 10, 11, 12, 13 · B : 14 · hex-digue : 24, 25 · A : 21
 
 ## État
-- 08.11 16:40 local : v1 du tableau (shards 1-6). À venir : shards 7-8, gate-sweep, ESLint, r332-spiegel (seul et sous charge), design.* t379.
+- 08.11 16:40 local : v1 (shards 1-6).
+- 08.11 17:25 local : v2 (shards 7-8, gate-sweep, ESLint, ein-wort b407, design.* t379, liste A/C). Total vitest : 35 fichiers, 47 cas. GEL : arrêt.
