@@ -139,10 +139,13 @@ export default function stammdatenPalette(welt, h) {
   // gilt im Palette-Welt das ganze Jahr ; der neue Stichtag (« über 9 h ») hier « aus ». Nur dieses Feld, nur DEV.
   if (!welt.stammdaten.pausenregelAb) welt.stammdaten.pausenregelAb = "aus";
   // Dans l'app, la porte de confirmation (BestaetigungsTor) ne compte qu'une Schicht confirmée : MA-13 a
-  // confirmé ses semaines KW 40–45 et 47 (le banc isolé n'a pas de porte). FUSION avec le conf2 du Plan
+  // confirmé ses semaines KW 40–45 et 47, sauf Di. 17.11 (KW47_OFFEN) (le banc isolé n'a pas de porte). FUSION avec le conf2 du Plan
   // (KW 46, posé avant : « …plan.js#planPalette » passe avant « …stunden.js ») — jamais d'écrasement.
   welt.demoStates.conf2 = { ...stundenConf2(), ...(welt.demoStates.conf2 || {}) };
 }
+
+/** La Schicht de KW 47 que MA-13 n'a pas encore confirmée (Di. 17.11). */
+export const KW47_OFFEN = Object.freeze({ woche: "16.11-22.11.26", tag: 1 });
 
 /** conf2 de MA-13 pour les semaines du fragment Stunden : chaque Schicht « bestaetigt » sur son instantané. */
 export function stundenConf2(weeks = stundenPalette().weeks) {
@@ -150,6 +153,10 @@ export function stundenConf2(weeks = stundenPalette().weeks) {
   for (const w of weeks) {
     const schichten = {};
     for (const e of weekEinsaetze(w).filter((x) => x.name === PALETTE_ICH)) {
+      // 2c (A, DÉCIDÉ (c)) : KW 47 Di. 17.11 attend encore la réponse de MA-13 — heute-nach.png « Schichten
+      // bestätigen · 5 offen » = KW 46 Mi/Fr/Sa + KW 47 Di + KW 49 Di (le Führerschein) ; le bandeau du Plan, lui,
+      // compte la semaine affichée (KW 46 : 3, plan.png).
+      if (w.tag === KW47_OFFEN.woche && e.tag === KW47_OFFEN.tag) continue;
       const snap = schnappschuss(e, w.monday);
       schichten[sKey(e)] = { st: "bestaetigt", ts: "2026-09-25T06:00:00.000Z", quelle: "app", v: fingerprint(snap), snap };
     }

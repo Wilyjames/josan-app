@@ -56,6 +56,11 @@ describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de l
   it("② Emo et sa règle", () => {
     expect(renderToStaticMarkup(createElement(Emo, { z: "⏳" }))).toBe('<span class="mx-emo" aria-hidden="true">⏳</span>');
     expect(geprueft(MQ2_CSS)).toBe(true);
+    // variante texte : ⚠ en glyphe noir comme dk-plan.png (sélecteur U+FE0E, police du texte, même boîte)
+    expect(renderToStaticMarkup(createElement(Emo, { z: "⚠", text: true }))).toBe('<span class="mx-emo mx-emo-t" aria-hidden="true">⚠\uFE0E</span>');
+    expect(MQ2_CSS).toContain(".maapp .mx-emo.mx-emo-t{font-family:inherit;font-size:inherit;color:currentColor}");
+    expect(MQ2_CSS.indexOf(".maapp .mx-emo.mx-emo-t{")).toBeGreaterThan(MQ2_CSS.indexOf(".maapp .mx-emo{"));   // après la règle de base : elle gagne
+    expect(PLAN).toContain('<Emo z="⚠" text />');
   });
   it("③ sonde navigateur : 0 rouge en clair et en sombre ; le mutant rouge", () => {
     const ok = json("ma-plan-ikonen.json"); const mu = json("ma-plan-ikonen-mutant.json");
@@ -67,6 +72,7 @@ describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de l
     expect(mu.rot).toBeGreaterThan(0);
   });
   it("④ mutants de source → rouge", () => {
+    expect(PLAN.replace('<Emo z="⚠" text />', '<Emo z="⚠" />')).not.toContain('<Emo z="⚠" text />');
     expect(nackt(PLAN.replace('<Emo z="⏳" />', "⏳")).length).toBeGreaterThan(0);
     const m1 = MQ2_CSS.replace(/(\.maapp \.mx-emo\{[^}]*)flex:none;?/, "$1"); expect(m1).not.toBe(MQ2_CSS); expect(geprueft(m1)).toBe(false);
     const m2 = MQ2_CSS.replace(/(\.maapp \.mx-emo\{[^}]*)font-family:[^;}]*;?/, "$1"); expect(m2).not.toBe(MQ2_CSS); expect(geprueft(m2)).toBe(false);
