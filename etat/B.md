@@ -1467,3 +1467,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B1-r7 RUNNING (bancs sur la tête fusionnée) ; B3 RUNNING (vitest complet) ; B.ks3 et B.k5-r PENDING (redémarrage du conteneur après désarchivage, messages en attente).
 - Rappels : un seul « Bus B 8 min » (12:14Z) + « Veille B horaire » ; aucun rappel de fenêtre.
 - 12:14Z : B.ks2-r RENDU a9d592ece7 (270600 + 270700, 18/18, rouge 17/18, gardes EXIT 0) relayé rel-trig/aud-droits/A (sha KOMM-9) → ARCHIVÉE.
+- 12:16Z : B.ks3 et B.k5-r jamais redémarrées après désarchivage (« Setup script failed », non récupérable) → ARCHIVÉES ; remplacées par B.ks3-r session_013TyqLFLqeFUJsmDk6NzSRf (Opus, E8 n/m) et B.k5-r2 session_013TyqLJgmnRRQHCW1dM7XDc (Sonnet, 36px). Leçon : préférer une fenêtre neuve au désarchivage.
