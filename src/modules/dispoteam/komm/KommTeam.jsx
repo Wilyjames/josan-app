@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick } from "./kommTeile.jsx";
 import { Menue, RechtsPanel } from "./KommMenue.jsx";
-import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel } from "./kommAnsicht.js";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten } from "../logic.js";
@@ -61,7 +61,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false }) {
+function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null }) {
   const [kopfMenue, setKopfMenue] = useState(null);   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
   const [text, setText] = useState("");
@@ -150,6 +150,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <button className="ib back" type="button" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button>
         <button type="button" className="who" onClick={() => onRechts("info")} data-anker="team.kopf.info"><Av z={zeile} cls="sm" /><span className="km-min0"><b>{tt(zeile.titel)}</b><small>{untertitel}</small></span></button>
         {pin && <button type="button" className="ib pintog" aria-label={tt("Angeheftete Nachricht")} title={tt("Angeheftete Nachricht")} onClick={pinUmschalten} data-anker="team.pin.umschalten"><Ic n="pin" /></button>}
+        {kopfKnopf}
         <button type="button" className="ib" aria-label={tt("Suchen")} title={tt("Suchen")} onClick={() => onRechts("search")} data-anker="team.kopf.suchen"><Ic n="search" /></button>
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!kopfMenue} onClick={(e) => { const a = e.currentTarget; setKopfMenue((x) => (x ? null : a)); }} data-anker="team.kopf.menue"><Ic n="dots" /></button>
       </header>
@@ -280,6 +281,17 @@ function blaseDaten(m, { mein, ich, kollege, mitglieder, profile, nurLesen = fal
   };
 }
 
+/** KOMM-DESIGN-10 · le bouton qui masque / démasque le bloc du haut (rail, bandeau Push, recherche, puces, « Archiviert ») :
+ *  toujours visible (ligne de titre « Chats », en-tête du fil). Masqué, il porte la somme des compteurs cachés. */
+function KopfKnopf({ zu, onUmschalten, summe, rot, wo }) {
+  const l = tt(zu ? "Bereiche einblenden" : "Bereiche ausblenden");
+  return (
+    <button type="button" className="ib km-kopfknopf" aria-expanded={!zu} aria-controls="rail km-kopf" aria-label={zu && summe ? l + " · " + summe : l} title={l}
+      onClick={onUmschalten} data-anker={"team.kopf.umschalten." + wo}>
+      <Ic n="down" />{zu && summe > 0 && <span className={"km-kopfzahl" + (rot ? " urg" : "")} data-anker="team.kopf.zahl">{summe}</span>}
+    </button>);
+}
+
 /** La hauteur : de son bord haut au bas de la fenêtre (l'iframe de la maquette : 100dvh − l'en-tête).
  *  Rend aussi `mobil` : la requête `mq` de la maquette ((max-width:720px),(max-height:520px) and (max-width:1000px)),
  *  mesurée sur le conteneur comme elle l'était sur l'iframe. */
@@ -369,6 +381,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [marke, setMarke] = useState(() => markeLesen());
   const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n); return n; });
   const [spaeter, setSpaeter] = useState(false);
+  // KOMM-DESIGN-10 · le bloc du haut, masqué par défaut, mémorisé par appareil (kommAnsicht.js KOPF_KEY).
+  const [kopfZu, setKopfZu] = useState(() => kopfZuLesen());
   const [busy, setBusy] = useState(false);
   // Le bandeau des notifications : la règle de TeamPushHinweis (visible tant qu'elles sont désactivées
   // sur CET appareil ; « × » pour la séance, aucune clé écrite), même chemin d'activation (subscribeToPush).
@@ -475,6 +489,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, filter, q]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
+  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
   const zeile = zeilenAlle.find((z) => z.id === cur) || (kollege ? { id: cur, art: "dm", titel: wer(kollege), farbe: avatarFarbe(kollege.email), ini: initialen(wer(kollege)) } : null);
@@ -659,9 +674,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     } else if (kollege) mit(() => dispoNachrichtenRepository.reagieren(m.id, emoji, { email: ich.email, id: ich.kontoId, name: ich.name }), "Reaktion nicht gespeichert");
   };
   const onAnheften = (cur === FIX.team || kollege) && !nurLesen ? (m, an) => mit(async () => { await kommServer.anheften(cur === FIX.team ? "gruppe" : "dm", m.id, an); await anheftLaden(); }, "Nicht gespeichert") : null;
-  const onAbstimmen = nurLesen || !uFaden ? null : (u, i) => mit(async () => { await kommServer.umfrageAbstimmen(u.id, umfrageWahl(u.meine, i, u.mehrfach)); await uLaden(); }, "Stimme nicht gespeichert");
-  const onUmfrageEnde = nurLesen || !uFaden ? null : (u) => mit(async () => { await kommServer.umfrageSchliessen(u.id); await uLaden(); }, "Nicht beendet");
-  const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach); await uLaden(); setRechts(""); }, "Umfrage nicht erstellt");
+  const onAbstimmen = nurLesen || !uFaden ? null : (u, i) => mit(async () => { await kommServer.umfrageAbstimmen(u.id, umfrageWahl(u.meine, i, u.mehrfach), { nurLesen }); await uLaden(); }, "Stimme nicht gespeichert");
+  const onUmfrageEnde = nurLesen || !uFaden ? null : (u) => mit(async () => { await kommServer.umfrageSchliessen(u.id, { nurLesen }); await uLaden(); }, "Nicht beendet");
+  const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach, { nurLesen }); await uLaden(); setRechts(""); }, "Umfrage nicht erstellt");
   const onZusagen = nurLesen ? null : (t) => mit(async () => { await kommServer.terminZusagen(t.id, !t.meine); await termLaden(); }, "Nicht gespeichert");
   const onAntwort = (m, wert) => mit(() => dispoNachrichtenRepository.antworten(m.id, wert, { email: ich.email, id: ich.kontoId, name: ich.name }), "Antwort nicht gesendet");
   const onErledigt = (m, wie) => (wie === "alle" ? mit(async () => { await kommServer.alleErledigt(m.id, { nurLesen }); await alleLaden(); }, "Nicht erledigt")
@@ -723,6 +738,17 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // Les rubriques sont DANS Team (palette de Wilfrid). Ce qui se décide ou se lit en entier (un Antrag, un fil du Postfach,
   // la cible d'une Mitteilung) s'ouvre sur son écran de prod : mêmes droits, mêmes portes.
   const panelWahl = (k) => { setPanel(k); setAnsicht("list"); };
+  // KOMM-DESIGN-10 : le bloc masqué ne vaut que pour Chats (et ses sous-pages Archiviert / Neuer Chat, qui ont leur ←) ; masquer
+  // depuis une autre rubrique (en-tête du fil au bureau) ramène à Chats — jamais une rubrique sans rail pour en sortir.
+  const KOPF_PANELS = ["chats", "archived", "new"];
+  const kopfAus = kopfZu && KOPF_PANELS.includes(panel);
+  const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuSchreiben(zu); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };
+  const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} wo={wo} />;
+  const kopfTaste = (e) => {   // Échap masque le bloc (sauf quand un menu ou le panneau de droite le prend)
+    if (e.key !== "Escape" || kopfAus || menue || rechts || e.defaultPrevented) return;
+    if (rahmen.current && rahmen.current.querySelector(".km-pop")) return;
+    kopfSetzen(true);
+  };
   const nach = (view) => { if (typeof go === "function" && view) go(view); };
   const mitteilungOeffnen = (z) => {
     if (z.ungelesen) Promise.resolve(glocke.markGelesen(z.id)).catch(() => {});
@@ -763,9 +789,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       {!personen.some((k) => k.email) && <div className="empty-l">{tt("Keine Kontakte")}</div>}</div></>;
   else links = <>
     <div className="lh"><h1>{tt("Chats")}</h1>
+      {kopfKnopf("liste")}
       <button className="ib" aria-label={tt("Neuer Chat")} title={tt("Neuer Chat")} onClick={() => setPanel("new")}><Ic n="newchat" /></button>
       <button className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!menue && menue.art === "links"} data-anker="team.links.menue"
         onClick={(e) => { const a = e.currentTarget; setMenue((x) => (x && x.art === "links" ? null : { art: "links", anker: a })); }}><Ic n="dots" /></button></div>
+    <div className="km-kopf" id="km-kopf">
     {teamPushHinweisSichtbar(pushStatus) && !spaeter && <div className="banner" data-anker="team.push"><span className="bi"><Ic n="bell" /></span><span className="t">{tt("Benachrichtigungen über neue Nachrichten erhalten")}
       {pushStatus === "verweigert" ? <span>{tt("Im Browser blockiert — in den Browser-Einstellungen erlauben.")}</span>
         : <button type="button" onClick={pushAktivieren} data-anker="team.push.ja">{tt("Auf diesem Gerät aktivieren ›")}</button>}</span>
@@ -773,6 +801,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     <label className="search"><Ic n="search" /><input id="lq" placeholder={tt("Suchen")} aria-label={tt("Chats durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>
     <div className="chips">{[["alle", "Alle"], ["ungelesen", "Ungelesen" + (chatsU ? " " + chatsU : "")], ["gruppen", "Gruppen"], ["aufgaben", "Aufgaben"]].map(([k, l]) => (
       <button key={k} className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{tt(l)}</button>))}</div>
+    </div>
     <div className="list" id="clist">
       {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
       {zeilen.map(zeileKnopf)}
@@ -785,9 +814,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) || (k === "outbox" && panel === "outboxVerwalten") ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
       <span className="rpill"><Ro n={k} /></span><span className="lb">{tt(lb)}</span>{c || pille(k)}</button>);
   return (
-    <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat" style={wand !== WALLS[0] ? { "--wallc": wand } : undefined}>
+    <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat" onKeyDown={kopfTaste} style={wand !== WALLS[0] ? { "--wallc": wand } : undefined}>
       <div className="shell">
-        <div className="app" id="app" data-view={ansicht}>
+        <div className="app" id="app" data-view={ansicht} data-kopf={kopfAus ? "zu" : "auf"}>
           <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
             {rb("chats", "Chats", chatsU ? <span className="c">{chatsU}</span> : null)}
             {rb("bell", "Mitteilungen")}
@@ -807,7 +836,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
                 dringendOk={cur !== FIX.alle || alleTyp} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
-                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} />
+                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}
           </main>
           <aside className="right" id="right" hidden={!(rechts && zeile)} aria-label={tt(rechts === "search" ? "Nachrichten durchsuchen" : rechts === "umfrage" ? "Umfrage erstellen" : "Info")}>

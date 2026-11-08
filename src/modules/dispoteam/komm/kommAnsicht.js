@@ -33,7 +33,20 @@ const ART_ZU_TY = Object.freeze({ nachricht: "msg", frage: "q", aufgabe: "task",
 export const tyVonArt = (art) => ART_ZU_TY[art] || "msg";
 /** Fälligkeiten der Maquette (DUES) → Datum (JJJJ-MM-TT). */
 export const DUES = Object.freeze(["Heute", "Morgen", "Freitag", "Nächste Woche"]);
-export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏"]);
+export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);   // 7 avec ✅, comme REAKTIONEN_SCHNELL (modern.js, décision A 08.11)
+
+/** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Wilfrid) : la pastille du bouton = la somme des compteurs que le bloc
+ *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
+ *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
+export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false } = {}) {
+  const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
+  const summe = n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox) + n(archivU);
+  return { summe, rot: summe > 0 && (!!dringend || n(zahl.outbox) > 0) };
+}
+export const KOPF_KEY = "komm.team.kopf";
+/** Masqué par défaut ; « auf » seul le montre (localStorage indisponible : masqué). */
+export function kopfZuLesen(speicher) { try { return (speicher || window.localStorage).getItem(KOPF_KEY) !== "auf"; } catch { return true; } }
+export function kopfZuSchreiben(zu, speicher) { try { (speicher || window.localStorage).setItem(KOPF_KEY, zu ? "zu" : "auf"); } catch { /* stockage indisponible : le choix vit pour la séance */ } }
 export const EMO = Object.freeze(["😀", "😂", "😊", "😍", "🤔", "😅", "😮", "😢", "🙏", "👍", "👎", "👏", "💪", "🙌", "🔥", "❤️", "✅", "❌", "⚠️", "👀", "📌", "⏰", "🚧", "🚚", "🏗️", "🔧", "📋", "📎", "☕", "🎉", "🌧️", "☀️", "📞", "💡", "🕐", "👷"]);
 
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];

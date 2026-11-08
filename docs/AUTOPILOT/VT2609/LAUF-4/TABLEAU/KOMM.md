@@ -737,3 +737,39 @@ glisse d'une ligne ; règles et en-tête désormais à la taille de l'image). So
   dorées 3,56, « offen ») → question à A.
 - E8 : aucun champ (la création ne pose pas details.bezug.konv) → question à A/B.
 Bancs : vitest dispoteam+demo+todo+chat+klassen 949/950 (rouge hérité .mc-frist) ; eslint 0 ; build vert ; App.jsx 22520, roles.js 1901.
+ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la tête 3) — ILS PASSENT AVANT la file ci-dessus :
+ 1) MASQUAGE DU BLOC DU HAUT (Wilfrid, message A 10:25:53Z, remplace la barre repliable) : un bouton chevron haut/bas toujours visible
+    (ligne de titre « Chats » à côté de nouveau chat et ⋮, ET en-tête d'une conversation ouverte) masque/démasque tout le bloc du haut de
+    Team : rail (Chats, cloche, Postfach, Aufgaben, Dokumente, Gesendet, soleil, avatar), bandeau Push, recherche, filtres, ligne Archiviert.
+    Masqué par défaut ; localStorage try/catch ; pastille de somme des compteurs cachés (rouge si dringend) ; aria-expanded + aria-controls,
+    44 px, Entrée/Espace, Échap masque ; animation courte (prefers-reduced-motion) ; jetons. 390 et bureau ; 320/375 sans débordement (N1).
+    Banc team-taps : masqué par défaut, clic visible, clic masqué, la zone chat gagne la hauteur du bloc, somme exacte, mutant « toujours
+    visible » → rouge. Mesures : brut + masqué sur la bande. RENDU avec captures masqué/démasqué 390 et 1440, liste ET fil ouvert.
+ 2) N2 (C.rel-css irar) : .row dépasse de 8 px à 320 (8..328) — critère team-taps « .row ≤ largeur » + mutant.
+    N1 (rail non défilable à 320/360/375) : réglé par 1) ou critère « dernier onglet du rail atteignable par glisser » + mutant.
+ 3) QUICK de kommAnsicht.js:34 à 7 avec ✅ (comme REAKTIONEN).
+ 4) B11 TRANCHÉ : remettre B11_SEED = true (kommWelt.js) ; dk-profil 6,47 TOLÉRÉ par A (capture qui coupe MA-7) — l'inscrire au TABLEAU.
+    B10 TRANCHÉ : Alle sans rouge en dev, TOLÉRÉ ; nom contrat `dringend_ungelesen` (nombre) donné à B. .mc-frist : confié à 1b, pas KOMM.
+ Une seule tête pour 1)+2)+3) (+4), RENDU à A. Ensuite : E9, E10, E12 (mesurer), E13–E16, D2, D3, D4, D6, D7.
+ KOMM-9 (claude/komm-design-9, depuis 4c6d83ca18) prend E2–E8, E11, E17, E18, E20, D1, D5 et KommRubriken.jsx — NE PAS toucher
+ KommRubriken.jsx sans prévenir A. ATTENTION : la tête 3 (8186283488) a déjà modifié KommRubriken.jsx pour E2 (lead du Postfach) :
+ conflit possible à la fusion de komm-design-9 → A décide (garder E2 de la tête 3 ou celui de KOMM-9).
+
+## KOMM-DESIGN-10 · tête 1 (08.11) — masquage du bloc du haut (Wilfrid), U2, N1, N2, QUICK 7, B11, ti4p
+- MASQUAGE : bouton chevron (KommTeam.jsx KopfKnopf ; ligne « Chats » et en-tête du fil) ; masque rail + bandeau Push + recherche + puces
+  + « Archiviert » (data-kopf sur .app, kommRahmen.css) ; masqué par défaut, localStorage `komm.team.kopf` (try/catch) ; pastille = somme
+  exacte des compteurs cachés (kommAnsicht.js kopfZahlen : rail + Archiviert, Chats une fois), rouge si Dringend non lu ou Anforderung en
+  retard ; aria-expanded + aria-controls="rail km-kopf", 44 px, Entrée/Espace, Échap masque ; animation .18s (rien si reduced-motion).
+  Masquer depuis une autre rubrique ramène à Chats (jamais de rubrique sans rail). Sous 390 px, 🔍 de l'en-tête passe au ⋮ (nom lisible).
+- N1 : la boîte fluide (.app>* overflow:visible) écrasait le défilement du rail à 320–375 → #rail overflow-x:auto. N2 : .row = 100 % − 2×--sp-2.
+- U2 : garde nurAnsicht(o) dans umfrageAnlegen/Abstimmen/Schliessen, { nurLesen } passé par KommTeam. komm-vertrag ⑦ (tous les arguments
+  SQL envoyés : mutant sans p_mehrfach tué) ⑧ (lecture seule : aucun rpc ; mutants garde serveur / garde KommTeam tués).
+- Mineurs C : .km-antw .ib → --sp-5 ; banc km-* (komm-design-10.test.js : classes multiples, mutant .km-umfrage tué) ; ti4p avatar de groupe
+  de l'en-tête = couleur de la liste (+ team-taps, mutant av) ; nom/sous-titre de l'en-tête en … . --mx-fs-* : aucun jeton de cette famille
+  ni --fs-* à 64 px ; rro8 levé → .av.xl reste calc(var(--s)*.32).
+- QUICK = 7 avec ✅. B11_SEED = true (dk-profil 6,50 TOLÉRÉ par A, 2,00 sans B11).
+- BANCS : team-taps 13 géométries VERT ; mutants kopf n1 n2 av css5 t7 t6 css1 → ROUGE ; vitest KOMM 1168 + 1 skip (seul rouge : klassen
+  .mc-frist, hérité) ; eslint 0. Porte (ecart-bandes 120/60/24 tol. 3), KOPF=auf : dk anf 5,46 antr 4,71 aufg 2,48 chats 4,52 cockpit 5,79
+  einst 3,68 mitt 4,97 post 4,44 profil 6,50 ; ph anf 5,51 antr 6,73 aufg 2,64 chat-offen 8,37 chats 4,94 mitt 4,95 post 5,44.
+  KOPF=zu (dessin de Wilfrid, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
+  Bande du haut (y 0–120) auf/zu : ph-chats 6,9/8,4 % ; dk-chats 2,0/8,9 % ; ph-chat-offen 7,5/29,7 %.

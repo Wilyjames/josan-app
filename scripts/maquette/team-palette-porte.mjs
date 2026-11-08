@@ -71,7 +71,11 @@ async function referenz(datei) {
 
 // Le jour des images : jeudi 12.11.2026, 10:00 (Montag/Dienstag/Gestern s'y rapportent).
 export const JOUR = "2026-11-12T10:00:00+01:00";
+// KOMM-DESIGN-10 : le bloc du haut (rail, recherche, puces…) est masqué par défaut ; la palette le dessine. KOPF=auf (défaut) = la mesure
+// BRUTE contre la palette ; KOPF=zu = l'écran tel qu'il s'ouvre (le dessin de Wilfrid change, la palette ne l'a pas).
+const KOPF = process.env.KOPF === "zu" ? "zu" : "auf";
 async function teamOeffnen(pa) {
+  await pa.addInitScript((k) => { try { localStorage.setItem("komm.team.kopf", k); } catch { /* sans stockage : masqué */ } }, KOPF);
   await pa.clock.setFixedTime(new Date(JOUR));
   await pa.goto(BASE + "/?dev=dispo&welt=komm", { waitUntil: "domcontentloaded", timeout: 120000 });
   await pa.waitForSelector(".pw-tile, .side-grp-items", { timeout: 120000 });
