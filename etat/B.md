@@ -952,3 +952,10 @@
 - kontrollen 676b73cdad ACCEPTÉ. KOMM 4235f3dd25 : REJETÉ par C.rel-k4 (Team ≠ chat pleine page) et À REPRENDRE par C.rel-css (onglets coupés ≤ 430 px). Ce sont des verdicts sur la fenêtre de A.
 - Part serveur team-app (A ubiu) → B.k5, plage 240000-240999 : points 1, 3, 4, 5, 6, 7. Points 2 et 8 attendent Wilfrid.
 - Session CSS de Wilfrid (session_013TyqLG3bMEJm14SVCmaycX) : message refusé (appareil non autorisé) ; consignes remises à Wilfrid pour qu'il les colle.
+
+## 00:59Z
+- viewAs prod 589a4bc02b ACCEPTÉ par C.aud-droits (bon à poser) ; il attend C.rel-dt, puis l'ordre de Wilfrid. k4 1d6df2129e et kontrollen 676b73cdad sont fusionnés chez A et attendent l'ordre de Wilfrid (200000 en fait partie).
+- t-4 37f95c22b0 REJETÉ (MJ-T3 : ➤ sous josan-knopf en portrait) → B.ma2 ; vocaux 20261108220400 (archivage) → B.ma2.
+- Tête 3 des rouges : conflit avec la prod sur MaChatSchichten → B.ma3 fusionne la prod.
+- Ordre de pose : 210000 puis 240000 ; KOMM n'a pas de SQL.
+- B.design = session CSS de Wilfrid : Wochenplan page 1, base correcte, pas de conflit.
