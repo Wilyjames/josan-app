@@ -48,4 +48,9 @@ export const PROFIL_STIL = `
    que les blocs mx- du Profil, sans toucher App.jsx. */
 .maapp .mx-prof-page ~ .sec{margin:14px 16px 0;border:0;border-radius:var(--mx-r);box-shadow:var(--sh-2);background:var(--flaeche)}
 @media (min-width:1024px){.maapp .mx-prof-page ~ .sec{margin:20px 32px 32px}}
+
+/* UNE seule marge (coque d'A1, 3869d1c000) : .maapp .macontent:has(.mx-page){padding-inline:0} est battue,
+   hors Heute/Plan, par maPremium.js:22 (.macontent:not([data-ma-tab=heute]):not([data-ma-tab=plan]), même
+   poids, plus tard) → 14 + 16 px. Le Profil la reprend avec un poids de plus ; la marge reste celle de .mx-page. */
+.maapp.maapp .macontent:has(> .mx-prof-page){padding-left:0;padding-right:0}
 `;

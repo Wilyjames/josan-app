@@ -10,7 +10,11 @@ const [, , png, uhr, w = "390", port = "5179"] = process.argv;
   await p.waitForSelector(".maapp", { timeout: 60000 });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2500);
   const av = p.locator('[data-anker="ma-avatar"], .mx-avb').first();
-  await av.click(); await p.waitForSelector(".mx-prof-page", { timeout: 15000 }).catch(() => errs.push("pas de .mx-prof-page"));
+  await av.click(); await p.waitForTimeout(600);
+  // coque d'A1 (3869d1c000) : l'avatar ouvre un menu — « Profil » y est le premier choix
+  const menu = p.locator('.mx-sheet.on button').filter({ hasText: /Profil/ }).first();
+  if (await menu.count()) await menu.click();
+  await p.waitForSelector(".mx-prof-page", { timeout: 15000 }).catch(() => errs.push("pas de .mx-prof-page"));
   await p.waitForTimeout(2500);
   await p.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button').forEach((x) => { try { x.click(); } catch { /* rien */ } }));
   // bannière d'appel de la cloche (« N neue Benachrichtigungen ») : un avis passager, absent des images palette — masqué dans le HARNAIS seulement
