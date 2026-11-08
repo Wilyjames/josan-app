@@ -106,7 +106,7 @@ describe("Sprachnachrichten MA · écran", () => {
   it("⑥ le fil MA monte ; Team DISPO non touché", () => {
     const ma = lies("../components/MaChatSchichten.jsx");
     expect(ma).toContain("<SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />");
-    expect(ma).toContain("<SpracheBlase sprache={m.sprache} tt={tt} />");
+    expect(ma).toContain("<SpracheBlase sprache={m.sprache} tt={tt}");   // 08.11 : + abgelaufen (90 jours)
     expect(ma).toContain("&& !m.umfrageId && !m.sprache");
     expect(ma).toContain("spracheRepository.archivieren(nachricht.sprache.id)");
     expect(ma).toContain('sendeSchluessel: "sprache:" + id');
