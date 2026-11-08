@@ -35,8 +35,8 @@ describe("MA-DESIGN · coque, passe f34eb et ancre profil", () => {
     expect(regel(".maapp .mx-tabbar")).not.toContain("--mx-auf-nacht");
     expect(regel(".maapp .mx-sysm")).toContain("var(--flaeche) 75%");
   });
-  it("fin de page · sous la mx-tabbar, le contenu mx-page finit un jeton (--sp-4) au-dessus de la barre ; rien sans elle", () => {
-    expect(regel(".maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page)")).toBe(".maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}");
+  it("fin de page · sous la mx-tabbar, le contenu mx-page finit un jeton (--sp-6, 32 px ; image 34) au-dessus de la barre ; rien sans elle", () => {
+    expect(regel(".maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page)")).toBe(".maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-6)}");
     expect(MA_APP_CSS).not.toMatch(/\n\.maapp \.macontent\.macontent:has\(\.mx-page\)\{[^}]*padding-bottom/);
   });
   it("Urlaub · .mx-ur reste sur une ligne (nowrap), passe à la ligne sous 360 px seulement", () => {
