@@ -14,7 +14,12 @@
 //  · les COQUILLES de préfixe (A, 08.11, constat de B) : dans un sélecteur composé qui ne porte
 //    aucune classe mx- (button.tkk, button.on, i.due…), une classe X dont la palette définit la
 //    base .mx-X est une coquille et devient .mx-X ; accolée à une classe mx- (.mx-btn.gold,
-//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran.
+//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran ;
+//  · la collision « .sm » (styles.js : .sm{padding:9px 13px;font-size:var(--fs-sm)}, relevée par 2b) :
+//    pour chaque .mx-X.sm de la palette, padding et font-size que NI la base NI le .sm de la palette
+//    ne posent sont remis (padding 0, font-size inherit) — spécificité 0,3,0, sans !important ;
+//  · le voile .app-bg::after (écran incurvé, ≥ 1021 px) neutralisé sous la coque MA seulement
+//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z).
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
@@ -48,6 +53,15 @@ css = css.split(/(\/\*[\s\S]*?\*\/)/).map((teil) => teil.startsWith("/*") ? teil
   });
   return neu + "{";
 })).join("");
+// Collision « .sm » (après les coquilles : les sélecteurs sont alors définitifs).
+const regel = (sel) => [...css.matchAll(new RegExp("\\.maapp " + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}", "g"))].map((m) => m[1]).join(";");
+const smFix = [];
+for (const x of [...new Set([...css.matchAll(/\.mx-([A-Za-z0-9_-]+)\.sm\b/g)].map((m) => m[1]))].sort()) {
+  const basis = regel(".mx-" + x), sm = regel(".mx-" + x + ".sm"), decl = [];
+  if (!/(^|;)\s*padding\s*:/.test(basis) && !/(^|;)\s*padding\s*:/.test(sm)) decl.push("padding:0");
+  if (!/(^|;)\s*font-size\s*:/.test(basis) && !/(^|;)\s*font(-size)?\s*:/.test(sm)) decl.push("font-size:inherit");
+  if (decl.length) smFix.push(`.maapp .mx-${x}.sm{${decl.join(";")}}`);
+}
 const ring = `/* Anneau de progression en SVG (optional.css n'entre pas) :
    <span class="mx-ring"><svg viewBox="0 0 36 36"><circle class="mx-ring-f" cx="18" cy="18" r="16"/>
    <circle class="mx-ring-p" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="P 100"/></svg><b>…</b></span> */
@@ -67,7 +81,13 @@ const basis = `/* ---------- Base du prototype (absente de la palette) ---------
 .maapp :where([class*="mx-"]) :focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:8px}
 .maapp :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 `;
-css = basis + css;
+css = basis + css + `
+/* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
+${smFix.join("\n")}
+/* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
+@media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+`;
+console.log("collision .sm :", smFix.join(" ") || "aucune");
 for (const t of [css, druck]) if (/[`\\]|\$\{/.test(t)) throw new Error("caractère à échapper dans la palette");
 const kopf = `// ============================================================
 //  Mitarbeiter-App · feuille des composants (palette « Atelier », coord/uebergabe
