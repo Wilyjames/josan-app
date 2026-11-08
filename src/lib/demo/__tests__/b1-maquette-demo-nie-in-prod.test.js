@@ -2,7 +2,7 @@
 //  ① aucun fichier de l'app (hors bancs) n'importe STATIQUEMENT maquetteB1.demodata.js :
 //     seul un import() à la demande, derrière la démo, peut le charger ;
 //  ② la porte d'entrée `?dev=ma` est fermée hors développement (import.meta.env.DEV = false).
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,5 +44,14 @@ describe("B1 · maquetteB1.demodata.js n'entre pas dans l'app", () => {
       expect(typeof v === "function", k).toBe(false);
       if (v && typeof v === "object") expect(Object.isFrozen(v), k).toBe(true);
     }
+  });
+});
+
+describe("B1-r8 (Wortlaut 484 ④) : le jour de la maquette suit l'horloge de la démo", () => {
+  it("à l'heure de l'image (lun. 09.11.2026 06:52) : le même jour ; dimanche 08.11 : le lundi qui vient ; lun. 16.11 : 16.11", () => {
+    const am = (d) => { vi.useFakeTimers(); vi.setSystemTime(d); try { return daten.MAQUETTE_B1_MOMENT.tag; } finally { vi.useRealTimers(); } };
+    expect(am(new Date(2026, 10, 9, 6, 52))).toBe("2026-11-09");
+    expect(am(new Date(2026, 10, 8, 9, 0))).toBe("2026-11-09");
+    expect(am(new Date(2026, 10, 16, 6, 52))).toBe("2026-11-16");
   });
 });

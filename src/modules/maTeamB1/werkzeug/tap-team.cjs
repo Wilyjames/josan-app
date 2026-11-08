@@ -144,11 +144,14 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       // (b) le fil ouvert sur la palette
       await tap('#b1-vue [data-a="w-open"][data-v="abt:lohn"]', "fil-tap");
       if (!(await p.locator('#b1-vue [data-anker="ma-team-b1.fil"] .mx-comp').count())) R.push({ art: "fil-tap" });
+      // B1-r8 (charte premium) : le champ du fil a sa cible tactile (≥ 44 px)
+      await zone('#b1-vue [data-anker="ma-team-b1.fil"] .mx-comp input:not([type=file])', "fil-eingabe");
       if (!mobil || w >= 1024) { /* bureau : le volet garde la liste */ } else await tap('#b1-vue [data-anker="ma-team-b1.fil"] [data-a="w-back"]', "fil-zurueck");
       // (c) CH-03 : Thema → fil d'Abteilung, brouillon prérempli
       await tap('#b1-vue [data-a="w-open"][data-v="dispo"]', "thema-abt");
       // B1-r8 (Wortlaut 459) : le Thema est un JosanWahl (bouton + feuille role=listbox), plus un <select> natif
       const sel = p.locator('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp [aria-haspopup="listbox"]');
+      await zone('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp input', "dispo-eingabe");
       if (!(await sel.count())) R.push({ art: "thema-abt", was: "pas de Dispo" });
       else {
         await tap('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp [aria-haspopup="listbox"]', "thema-abt"); await tap('[role="option"][data-wert="lohn"]', "thema-abt"); await p.locator('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp input').fill("Frage zum Lohn");

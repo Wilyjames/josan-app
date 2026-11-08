@@ -9,6 +9,7 @@
 import "./team-b1.css";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";   // B1-r8 (S38) : le motif d'un bouton refusé en Nur-Ansicht
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
@@ -88,7 +89,8 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <span className="mx-site">{held.ort}</span>
             </button>
             <div className="mx-acts">
-              <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={nurLesen || held.da || held.busy}>
+              <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={nurLesen || held.da || held.busy}
+                title={nurLesen ? MA_ANSICHT_SPERRWORT : held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
                 <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
               </button>
               <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>
