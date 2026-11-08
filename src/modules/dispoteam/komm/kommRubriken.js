@@ -155,3 +155,13 @@ export function profilRechteSatz(gesten, label = (d) => d) {
   const und = (x) => (x.length > 1 ? x.slice(0, -1).join(", ") + " und " + x[x.length - 1] : x[0]);
   return gruppen.map((g) => und(g.gesten) + " nur " + g.l.map(label).join(", ")).join(" · ");
 }
+
+/** 08.11 KOMM-DESIGN-6 · API g : MON statut dans la réponse de dispo_status_lesen ([{ id, wer, status }]). `undefined` = je n'y suis pas
+ *  (l'annuaire décide) ; `null` = je suis là sans statut (« Verfügbar »). Le serveur cache déjà les statuts expirés. */
+export function statusAusServer(liste, ich = {}) {
+  const ids = [ich.kontoId, ich.id].filter(Boolean).map(String);
+  const z = (Array.isArray(liste) ? liste : []).find((x) => x && ids.includes(String(x.id)));
+  if (!z) return undefined;
+  const st = z.status || null;
+  return st && (st.text || st.emoji) ? { text: st.text || "", emoji: st.emoji || "", bis: st.bis || null } : null;
+}

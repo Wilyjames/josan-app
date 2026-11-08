@@ -500,3 +500,5 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
 - Mesures (bandes 120, tol 3) : dk anforderungen 1,99 · antraege 3,54 · aufgaben 1,37 · chats 2,09 · cockpit 3,82 · einstellungen 1,28 ·
   mitteilungen 2,29 · postfach 4,00 · profil 1,98 ; ph anforderungen 4,22 · antraege 5,39 · aufgaben 2,40 · chat-offen 9,78 · chats 4,51 ·
   mitteilungen 4,33 · postfach 8,06. LES 16 SOUS LE SEUIL.
+- g complété : kommServer.statusLesen → dispo_status_lesen (260960), repli silencieux ; ProfilPanel lit mon entrée (statusAusServer,
+  par compte), sinon l'annuaire ; relit après dispo_status_setzen. Bancs komm-design-6 : API e (liste blanche), f (groupes), g (statut).

@@ -5,17 +5,18 @@
 //  Les décisions (Anträge), le fil d'un Postfach et la cible d'une Mitteilung
 //  restent sur leurs écrans de prod (`go`) : mêmes droits, mêmes portes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { DEMO } from "../../../lib/storage.js";
 import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from "../modern.js";
 import { dispoRpc } from "../nachrichtenRepository.js";
+import { kommServer } from "../kommServer.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -160,13 +161,19 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   const [lokal, setLokal] = useState(null);
   const [eigen, setEigen] = useState("");
   const sicht = lokal && lokal.basis === dispoProfiles ? lokal.sicht : dispoProfiles;
-  const jetzig = ich ? statusVon(sicht, { email: ich.email, id: ich.kontoId }) : null;
+  // API g : dispo_status_lesen d'abord (mon entrée : `id` = mon compte) ; sans RPC (null), l'annuaire.
+  const [server, setServer] = useState(null);
+  const [neu, setNeu] = useState(0);
+  useEffect(() => { let weg = false; kommServer.statusLesen().then((r) => { if (!weg) setServer(Array.isArray(r) ? r : null); }, () => {}); return () => { weg = true; }; }, [neu]);
+  const ausServer = server && ich ? statusAusServer(server, ich) : undefined;
+  const jetzig = ausServer !== undefined ? ausServer : ich ? statusVon(sicht, { email: ich.email, id: ich.kontoId }) : null;
   const aktuell = jetzig ? jetzig.text || "" : "Verfügbar";
   const darf = !!(ich && ich.email && !nurLesen && (DEMO ? typeof setDispoProfiles === "function" : true));
   const setzen = async (text) => {
     const status = text && text !== "Verfügbar" ? statusBauen({ text }) : null;
     try {
       await meinStatusSpeichern(meinStatusAufruf({ dispoProfiles, ich, status, setDispoProfiles, setLokal, rpc: DEMO ? null : dispoRpc }));
+      setNeu((x) => x + 1);
       if (toast) toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
     } catch (e) { if (toast) toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
   };

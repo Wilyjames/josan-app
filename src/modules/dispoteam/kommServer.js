@@ -30,6 +30,9 @@ const leise = async (name, args) => {
 };
 
 export const kommServer = {
+  /** API g (B.k7-s, 260960) : les statuts Dispo vivants [{ id, wer, status:{ text, emoji, bis } }] ; `null` hors Dispo ou tant que la RPC
+   *  n'existe pas (l'écran garde alors le statut de l'annuaire). Monde komm : null (l'annuaire de la démo le porte). */
+  statusLesen: () => (kommWelt() ? Promise.resolve(null) : leise("dispo_status_lesen", {})),
   /** API f (B.k7-s) : à l'ouverture d'un groupe Team, mes non-lus tombent à 0. `null` tant que la RPC n'existe pas. */
   gruppeGelesen: (gruppeId) => (kommWelt() ? Promise.resolve(new Date().toISOString()) : leise("team_gruppe_gelesen_setzen", { p_gruppe: gruppeId })),
   /** [{ quelle: 'gruppe'|'dm', id, am, von }] — les messages épinglés que je vois. */
