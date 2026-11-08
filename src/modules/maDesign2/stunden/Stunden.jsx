@@ -73,7 +73,7 @@ function StdRow({ r, onOpen }) {
   const [l, c] = r.today ? ["läuft heute", "o"] : SRC[r.src];
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
-      <span className="mx-sdt"><small>{r.d}</small><b style={{ whiteSpace: "nowrap" }}>{r.n}.{r.m}.</b>{/* 44 px (Palette) für Graisse 700 ; mit 800 (--fw-stark) bräche « . » um — an 1b gemeldet */}</span>
+      <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
       <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>

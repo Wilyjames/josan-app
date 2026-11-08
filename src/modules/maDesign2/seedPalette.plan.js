@@ -84,3 +84,16 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   const conf2 = { [wKey(week.tag, PALETTE_ICH)]: { ts: `${jour(0)}T06:10:00.000Z`, schichten, gedeckt } };
   return { week, conf2 };
 }
+
+/** « Plan senden » pour MA-13 (state:wa), KW 40–47 : depuis le hotfix du 06.11, une semaine
+ *  n'apparaît à l'homme que si elle lui a été envoyée. Envoi le Fr. avant chaque semaine
+ *  (KW 46 : 06.11., avant la confirmation du lundi). Une seule clé `wa` dans le monde : ici. */
+export function waPalette() {
+  const wa = {};
+  for (let k = -6; k <= 1; k++) {
+    const mo = new Date(`${PALETTE_MONTAG}T00:00:00`); mo.setDate(mo.getDate() + 7 * k);
+    const fr = new Date(mo); fr.setDate(fr.getDate() - 3); fr.setHours(15, 0, 0, 0);
+    wa[wKey(weekTagFor(mo.toISOString()), PALETTE_ICH)] = fr.toISOString();
+  }
+  return { wa };
+}
