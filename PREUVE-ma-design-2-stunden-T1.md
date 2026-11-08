@@ -43,3 +43,22 @@ Relecteur : C.rel-cets · 08.11. Points : jeton L1445 zeitbefunde, banc + mutant
   - L4 (garde DEV retirée) → TUÉ (①) ;
   - L3 (BS-021 « digital » retiré du seed) → SURVIT. Mineur : ligne du seed sans banc.
 - MAJEUR-1 inchangé : 12 `fontSize: "Npx"` toujours là (Stunden 4, StundenBrut 6, PlanBrut 2), banc toujours aveugle. 92 `style={{` inchangés.
+
+## Revue FINALE 844afa89d3 (C 306l / A 502p) — delta depuis 8eb8710914
+- Portes : invariants OK ; ESLint delta 0 ; seed-prod-banc exit 0 ; maDesign2 + ma-design 72/72 ; prod 1e070f0f67 non fusionnée (merge-tree propre).
+- Charte : schrift 49 = prod (0 nouveau) ; klassen 62 = prod (0 nouveau).
+- MAJEUR-1 LEVÉ : 0 `fontSize:"Npx"` dans src (ébauches PlanBrut/StundenBrut retirées, Stunden passé en classes). maDesign2 n'a plus que 2 `style={{`, les largeurs calculées des barres (L267). 0 `style={var}`.
+- stil.js : 0 px, 0 rem/em/pt, 0 hex, 0 rgba. Une seule valeur brute : `font-size:min(var(--mx-fs-2xl),4.85vw)` (.mx-q-saldo).
+- --mx-fs-* : 18 jetons, définis dans ma-app.js:9 (racine `.maapp`) ET redéfinis (11) dans ma-app.js:10 `@media (min-width:1024px){.maapp{…}}`. ma-app-tokens.js et stil.js n'en définissent aucun. Valeurs px seulement sur ces lignes de définition ; schrift ne les compte pas → pas de PRO_DATEI.
+
+### Mutants mq2-keine-px / stil.js / klassen
+| # | mutant | résultat |
+|---|---|---|
+| K1 | `style={{ color:"red" }}` dans Stunden | TUÉ (①) |
+| K7 | `style={{ fontSize: 13 }}` | TUÉ (①) |
+| K5 | stil.js `color:#777` | TUÉ (② + mq2-plan) |
+| K6 | `.mx-q-leer` retiré de stil.js (classe utilisée avec une autre) | klassen NE voit PAS (règle « classe seule ») ; TUÉ par mq2-stunden |
+| K6b | `.mx-q-luft2` retiré (classe utilisée seule) | TUÉ par klassen (62 → 63) : l'ajout MQ2_CSS à klassen agit |
+| K2 | `color:"red"` greffé dans le style de largeur de barre | SURVIT (le filtre ① écarte tout style qui COMMENCE par width) |
+| K3 | `const Z0={fontSize:13}` puis `style={Z0}` | SURVIT (① ne lit que `style={{`) |
+| K4 | stil.js `font-size:0.8rem` | SURVIT (② ne lit que px/hex/rgba) |
