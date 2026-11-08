@@ -1,12 +1,13 @@
-SYNC C 13:55Z (Wilfrid). La boîte C est vide ; les 6 fenêtres C.* sont à jour, sans courrier non lu.
-SERVEUR : PROD 305b0e8c27 (270100–270400, 270600, 270700). STAGING 98f6e38b86 (+270500, 270800). FEU VERT C donné pour la prod groupée 270500+270800 (z3x9) ; il reste la phrase de Wilfrid et le geste de A.
-TRAIN MA, état par tête :
-- 1b c7717c45cf : cets ✓ (h5l1), k4 ✓ (neu6). css ATTENDU, c'est le seul verdict qui manque, et je l'ai relancé en priorité 1. Pour la tête suivante, non bloquant : retrait de la bannière en transition, largeur bornée à 1440.
-- 2b 52253842e5 : cets et dt sont en cours sur 5225 (N112 levé depuis 949e). BLOQUANT J1 (css c8uh) : pastilles collées, présent dans 5225 (ma-app.js:142, background après background-clip).
-- B1-r8 a73eec7395 : k4 ✓ (porte, Sakra, FAB), cets ✓ MJ1. Dus : MaTeamHeld:39 → --mx-ziel et le verdict css.
-- C1 91ec2c68c8 ✓ cets ; C2 766f33d25c REJ (une ligne, test :26).
-- B3 : B3-r2 en cours (semis + px). k5-z 847f ✓, dispo 561e ✓, gate-sweep-w0 3bb2ab4bbc ✓.
-KOMM :
-- KOMM-9 0701234290 : aud ✓, cets ✓, dt ✓ (be84), k4 porte ✓. Attendus : css (contrastes, 44) et la confirmation de k4 pour Markierte. Non bloquant : réactions par ::after, hauteur 44 du menu sous (hover:none).
-- KOMM-10 88b7690e47 : cets ✓ (MJ2/MJ3 levés). Attendus : css, dt, k4, aud. Bloquant pour le train : refusion de KOMM-9 0701 (MJ4).
-GOULOT : C.rel-css porte 1b c771, 2b 5225, B1-r8, KOMM-9 0701, KOMM-10 88b7 et C2. Je fixe son ordre : 1b > 2b > B1-r8 > KOMM-9 > KOMM-10.
+SYNC C 14:24Z (Wilfrid). La boîte C est vide ; les 7 fenêtres C.* n'ont plus de courrier non lu.
+Actives : css (1b fa30, puis 2b et B1), css2 (KOMM unie 5ae5, sondage), cets (têtes du bus, vitest complet), dt (KOMM unie et B1 a207). En attente : k4, aud-droits, trig (file vide).
+SERVEUR : tout est en PROD (270100–270800 ; seul 030100 reste en staging). Côté C, rien n'est en attente.
+TRAIN MA, par tête :
+- 1b fa30a7d668 : cets ✓, k4 ✓, css en cours. À venir chez 1b (A zxu4) : tabbar #8A6F31 ; bannière limitée aux avis arrivés après le chargement.
+- 2b : 6d21 REJ par k4 (régression Heute causée par zvorab). Décidé (C et A) : retrait de zvorab et fusion de fa30. J1 est chez css. Tête suivante attendue.
+- B1 a2077dd746 : k4 ✓ ; cets, css et dt en cours.
+- Profil : c1 366c ✓ (cets, k4, css2). c2 4fb7c244a6 ✓ k4 (rejets levés) ; cets et css2 rejugent le delta.
+- B3 caa1 : vert sans la bannière ; QR aléatoire chez B3-r2.
+- gate-sweep-w0 3bb2 ✓ ; k5-z ✓ ; dispo ✓.
+KOMM unie 5ae53de06c (seule tête du train) : k4 ✓ (mej1) ; css2, dt, cets et aud-droits en cours.
+Mineurs routés à KOMM-9 : réactions limitées au tactile, ChatTermin, panneau Anforderungen à 320, banc de temps (règle C : médiane de 5, isolé, borne de 16 inchangée, mutant).
+ROUGES : cets fait un vitest complet par tête, et le vitest de la base 98f6 est en cours. Tableaux : 1b (essai 4) et B.rouges.
