@@ -1058,7 +1058,7 @@ export const MA_APP_CSS = `
 .maapp .mx-acts .mx-btn.gold{flex:1 1 150px;white-space:nowrap}
 /* Halo des Helden : Licht als innerer Schatten (wie ma-start.js), kein neuer Verlauf */
 .maapp .mx-hero{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
-.maapp .mx-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:calc(var(--sp-7) * 3);height:calc(var(--sp-7) * 3);right:calc(54px - calc(var(--sp-7) * 3) / 2);top:calc(26px - calc(var(--sp-7) * 3) / 2);border-radius:50%;background:color-mix(in srgb,var(--ma-gold-hell) 30%,transparent);filter:blur(calc(var(--sp-7)))}
+.maapp .mx-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:calc(var(--sp-7) * 3);height:calc(var(--sp-7) * 3);right:calc(var(--mx-halo-x) - calc(var(--sp-7) * 3) / 2);top:calc(var(--mx-halo-y) - calc(var(--sp-7) * 3) / 2);border-radius:50%;background:color-mix(in srgb,var(--ma-gold-hell) 30%,transparent);filter:blur(calc(var(--sp-7)))}
 
 /* ===== Telefon und Tablet bis 1023 px (im Prototyp: .ph) ===== */
 @media (max-width:1023px){
@@ -1170,7 +1170,7 @@ export const MA_APP_CSS = `
 /* läuft : le check-in devenu « Vor Ort seit … » (.here) prend toute la rangée ; Route et Chat partagent la suivante
    (heute-waehrend.png) — le saut de ligne ne sert que derrière deux actions (vor : check-in + Route). */
 .maapp .mx-hero .mx-acts .mx-btn.here~.mx-brk{display:none}
-/* Sur le Nachtblau du héros, le vert « läuft » est celui de l'image (point #6BCB84, « Vor Ort seit » menthe sur fond teinté). */
+/* Sur le Nachtblau du héros, le vert « läuft » est celui de l'image (point vert --mx-live-nacht, « Vor Ort seit » menthe sur fond teinté). */
 .maapp .mx-hero{--mx-live:var(--mx-live-nacht)}
 .maapp .mx-hero .mx-btn.here{color:color-mix(in srgb,var(--mx-live),white 62%)}
 /* Le pas du héros de l'image : le chantier 6 px plus bas que l'heure, des boutons de 48 px, et 8 px entre deux rangées
@@ -1286,7 +1286,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* Sombre (A 09:46Z, C1) : les pastilles de la barre posent un fond clair en sombre (--st-gefahr, --mx-gold-tief = or clair) ;
    le chiffre blanc y tombait à 1,9–2,3:1. Il prend la nuit, ≥ 7:1. */
 [data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}
-/* Sombre (A 09:55Z) : « Neue Benachrichtigung » (.nbell-ruf-k, styles.js:2475) lit --tx-gold (#6F5926, l'or de texte du
+/* Sombre (A 09:55Z) : « Neue Benachrichtigung » (.nbell-ruf-k, styles.js:2475) lit --tx-gold (l'or de texte du
    clair) : 2,6:1 sur le bandeau sombre. Dans la coque seulement, il prend l'or clair ; styles.js n'est pas touché. */
 [data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}
 /* M20 (A, inventaire MA, verdict 6s0s) : CIBLE 44 PX PARTOUT, à la souris comme au doigt, sans rien changer au dessin.
@@ -1310,8 +1310,11 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 [data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:var(--mx-team-held-b);box-shadow:inset calc(var(--sp-7) * 2) calc(var(--sp-7) * 2) calc(var(--sp-7) * 3) calc(0px - var(--sp-6)) var(--mx-team-held-a),0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:inset 0 calc(var(--sp-5) + var(--sp-1)) calc(var(--sp-5) + var(--sp-1)) calc(0px - var(--sp-4)) var(--mx-team-aktion-a),0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:var(--mx-grad-team-held);box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+/* La lueur dorée du héros (::before) n'est pas celle de Team : avant, son background: effaçait le radial ; le ::before
+   ne s'efface pas avec lui (k4 ki34, Team 390 5,23 → 6,50 %). */
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero::before,.maapp .mx-team .mx-hero::before{content:none}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}

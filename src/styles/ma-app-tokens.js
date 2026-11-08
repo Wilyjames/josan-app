@@ -22,15 +22,14 @@ import { C } from "./tokens.js";
 
 export const MA_APP_TOKENS_CSS = `
 .maapp{
-  /* Nachtblau-Schale (fest, kippt nicht mit dem Thema) */
-  --mx-nacht:${C.shell};
-  --ma-nacht:${C.shell2};
-  --mx-nacht3:${C.shell3};
-  --mx-auf-nacht:${C.card};
+  /* Nachtblau-Schale (fest, kippt nicht mit dem Thema) : --mx-nacht, --ma-nacht et --mx-nacht3 sont ceux de l'image,
+     posés UNE fois plus bas (« TOUT CORRIGER ») ; --mx-gold-tief l'est par thème (clair / sombre).
+     Digue wortlaut-444 (A 14:28Z) : une valeur que la maison déclare déjà une fois (--rfp-*, refonte/index.js, sur :root,
+     jamais redéfinie) se lit par var(), elle n'est pas écrite une seconde fois. */
+  --mx-auf-nacht:var(--rfp-ffffff);
   /* Gold */
-  --mx-gold-tief:${C.primDeep};
-  --ma-gold-hell:${C.primSoft};
-  --ma-gold-blass:${C.primPale};
+  --ma-gold-hell:var(--rfp-d4bc85);
+  --ma-gold-blass:var(--rfp-f8efd8);
   /* Neutrale */
   --mx-blass:${C.slate2};
   --mx-hover:color-mix(in srgb,var(--grund) 60%,var(--flaeche));
@@ -38,15 +37,17 @@ export const MA_APP_TOKENS_CSS = `
   /* Status, die der Maison fehlen */
   --mx-info-fl:color-mix(in srgb,var(--st-info) 12%,var(--flaeche));
   --mx-live:color-mix(in oklab,var(--st-ok),white 48%);
-  --mx-rot-nacht:${C.nachtRotText};
   /* Form */
   --mx-r:18px;
   /* Cible minimale d'un geste (A, M20 : 44 px partout, souris comme doigt). */
   --mx-ziel:44px;
+  /* Centre de la lueur du héros (image : 54 px du bord droit, 26 px du haut), en pas de la maison. */
+  --mx-halo-x:calc(var(--sp-7) + var(--sp-1) * 1.5);
+  --mx-halo-y:calc(var(--sp-5) + var(--sp-1) / 2);
 }
 /* ---------- TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les couleurs de l'IMAGE ----------
    ma-app-tokens.json « farben » donne, pour chaque couleur du prototype, le jeton de la maison qui la porte ; la
-   maison les rendait PROCHES (C.shell #1B2537 pour #0C1826, C.paper #F6F4EE pour #FAF8F4…), assez loin pour
+   maison les rendait PROCHES (C.shell pour le Nachtblau de l'image, C.paper pour son fond…), assez loin pour
    compter à chaque pixel. Ces valeurs sont celles du prototype, telles que la table les nomme, sous .maapp seulement.
    Nachtblau : fixe, dans les deux thèmes (la coque ne bascule pas). */
 .maapp{
@@ -68,10 +69,15 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-zahl:#1FD66A;
   --mx-team-aktion-a:#19BA88;
   --mx-team-aktion-b:#099274;
+  /* Les DEUX dégradés de team.png (A 14:38Z / 14:55Z), déclarés UNE fois : le bloc du haut (135°, held-a → held-b) et
+     « Einreichen » (180°, aktion-a → aktion-b). Calculés ici, sur .maapp, avec les valeurs du thème (le sombre redéfinit
+     a/b sur le même élément). Aucun autre dégradé dans la coque (banc coque-ohne-verlauf). */
+  --mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));
+  --mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));
   --mx-team-pille-aktiv:#D7FED1;
   /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
      pastille rouge vive, heure non lue. Lus par la coque sous .mx-team, en clair seulement. */
-  --mx-team-seite:${C.card};
+  --mx-team-seite:var(--rfp-ffffff);
   --mx-team-pille:${C.teamPilleInaktiv};
   --mx-team-push:${C.teamPush};
   --mx-team-rot:${C.teamRot};
@@ -85,15 +91,20 @@ export const MA_APP_TOKENS_CSS = `
   --mx-avatar-neu:${C.avatarNeu};
   --mx-avatar-see:${C.avatarSee};
   /* Avatars d'Abteilung (A 10:25Z) : fond et lettre, clair ; repris par B1. */
-  --mx-team-abt-kr-bg:${C.teamAbtKrBg};
+  --mx-team-abt-kr-hell:${C.teamAbtKrBg};
+  --mx-team-abt-kr-bg:var(--mx-team-abt-kr-hell);
   --mx-team-abt-kr-fg:${C.teamAbtKrFg};
-  --mx-team-abt-qu-bg:${C.teamAbtQuBg};
+  --mx-team-abt-qu-hell:${C.teamAbtQuBg};
+  --mx-team-abt-qu-bg:var(--mx-team-abt-qu-hell);
   --mx-team-abt-qu-fg:${C.teamAbtQuFg};
-  --mx-team-abt-ei-bg:${C.teamAbtEiBg};
+  --mx-team-abt-ei-hell:${C.teamAbtEiBg};
+  --mx-team-abt-ei-bg:var(--mx-team-abt-ei-hell);
   --mx-team-abt-ei-fg:${C.teamAbtEiFg};
-  --mx-team-abt-ma-bg:${C.teamAbtMaBg};
+  --mx-team-abt-ma-hell:${C.teamAbtMaBg};
+  --mx-team-abt-ma-bg:var(--mx-team-abt-ma-hell);
   --mx-team-abt-ma-fg:${C.teamAbtMaFg};
-  --mx-team-abt-ve-bg:${C.teamAbtVeBg};
+  --mx-team-abt-ve-hell:${C.teamAbtVeBg};
+  --mx-team-abt-ve-bg:var(--mx-team-abt-ve-hell);
   --mx-team-abt-ve-fg:${C.teamAbtVeFg};
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
@@ -104,10 +115,10 @@ html:not([data-theme="dark"]) .maapp{
   --linie:#EAE5DB;
   --linie-weich:#F1ECE2;
   --akzent:#B0893C;
-  --mx-gold:#B0893C;
+  --mx-gold:var(--akzent);
   --mx-gold-tief:#8A6F31; /* A 14:22Z (css2 46qc) : blanc des pastilles .mx-bdg.g 4,45 → 4,77:1 */
   --akzent-weich:#F4EBD6;
-  --ma-gold-blass:#F4EBD6;
+  --ma-gold-blass:var(--akzent-weich);
   --st-ok:#376E44;
   --st-ok-fl:#EAF2EB;
   --st-gefahr:#A2332F;
@@ -117,13 +128,13 @@ html:not([data-theme="dark"]) .maapp{
   --st-info:#3C6598;
   background:var(--grund);
 }
-/* Sombre (A 09:46Z, C1 C.rel-css + B3 6ejq) : l'or tief (#8A6A1F) restait celui du clair, 3,1 à 3,6:1 sur les fonds de nuit
+/* Sombre (A 09:46Z, C1 C.rel-css + B3 6ejq) : l'or tief (C.primDeep) restait celui du clair, 3,1 à 3,6:1 sur les fonds de nuit
    (« Zum Plan », codes de la bande semaine, « Im Profil ansehen », « 150 SA »). En sombre, il prend l'or clair (≈ 9:1). */
 [data-theme="dark"] .maapp{
   --mx-gold-tief:var(--ma-gold-hell);
   /* Team en sombre (A 09:46Z, C.rel-css jbnn) : les aplats verts de l'image portent du texte BLANC (compteurs, « Anträge &
      Belege », héros). Clairs, ils tombaient à 1,9–3,7:1 ; en sombre, la même teinte, assombrie, tient ≥ 5:1 sous le blanc.
-     held-a (#045244, 9,2:1) et la pilule active (#D7FED1 sous held-a, 8,3:1) tiennent déjà. */
+     held-a (9,2:1) et la pilule active (sous held-a, 8,3:1) tiennent déjà. */
   --mx-team-held-b:${C.teamHeldBNacht};
   --mx-team-zahl:${C.teamZahlNacht};
   --mx-team-neu:${C.teamNeuNacht};
@@ -133,14 +144,14 @@ html:not([data-theme="dark"]) .maapp{
   --mx-avatar-see:${C.avatarSeeNacht};
   /* Avatars d'Abteilung en sombre : fond de nuit teinté, lettre claire (≥ 9,5:1). */
   --mx-team-abt-kr-bg:${C.teamAbtKrNacht};
-  --mx-team-abt-kr-fg:${C.teamAbtKrBg};
+  --mx-team-abt-kr-fg:var(--mx-team-abt-kr-hell);
   --mx-team-abt-qu-bg:${C.teamAbtQuNacht};
-  --mx-team-abt-qu-fg:${C.teamAbtQuBg};
+  --mx-team-abt-qu-fg:var(--mx-team-abt-qu-hell);
   --mx-team-abt-ei-bg:${C.teamAbtEiNacht};
-  --mx-team-abt-ei-fg:${C.teamAbtEiBg};
+  --mx-team-abt-ei-fg:var(--mx-team-abt-ei-hell);
   --mx-team-abt-ma-bg:${C.teamAbtMaNacht};
-  --mx-team-abt-ma-fg:${C.teamAbtMaBg};
+  --mx-team-abt-ma-fg:var(--mx-team-abt-ma-hell);
   --mx-team-abt-ve-bg:${C.teamAbtVeNacht};
-  --mx-team-abt-ve-fg:${C.teamAbtVeBg};
+  --mx-team-abt-ve-fg:var(--mx-team-abt-ve-hell);
 }
 `;

@@ -16,7 +16,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
+import { MA_APP_TOKENS_CSS as ROH } from "../../../styles/ma-app-tokens.js";
+import { jetonsAufgeloest } from "./jetonsAufloesen.js";
+// La coque lit par var() les valeurs déjà déclarées une fois (digue wortlaut-444) : on les juge en valeurs.
+const MA_APP_TOKENS_CSS = jetonsAufgeloest(ROH);
 import { MA_APP_CSS } from "../../../styles/ma-app.js";
 import { C } from "../../../styles/tokens.js";
 import { QUALITAET_CSS } from "../../../styles/qualitaet.js";
@@ -72,7 +75,7 @@ describe("Contraste en sombre, lu des jetons", () => {
     const css = QUALITAET_CSS;
     const nachRegel = (regel) => { const i = css.lastIndexOf(regel); expect(i, regel).toBeGreaterThan(-1); return css.slice(i + regel.length); };
     // --mx-gold-tief : aucune affectation après le bloc sombre de ma-app-tokens
-    expect(nachRegel(dunkel)).not.toMatch(/--mx-gold-tief\s*:/);
+    expect(nachRegel(block(ROH, '[data-theme="dark"] .maapp'))).not.toMatch(/--mx-gold-tief\s*:/);
     for (const [regel, sel] of [
       ['[data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}', "\\.mx-bdg"],
       ['[data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}', "\\.nbell-ruf-k"],
