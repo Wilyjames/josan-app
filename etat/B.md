@@ -1563,3 +1563,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:15Z : RENDU B.droits 7e3ee10379 → cets, aud-droits, A ; réserve « 1 échec attendu » à nommer.
 - 15:19Z SYNC : arbre b407 relayé aux 7 fenêtres ; coque 8b4b (Team levé, Tank → 1b) ; B3 czob ×5 ; c2 viewAs ; B.droits finale (attend les verdicts).
 - 15:21Z : hex-digue 894485104b RENDU → cets/k4/A (candidate finale) ; c1 930c0e49bd premium → css2/k4 ; c2 viewAs + lesen dus ; question 556 à A.
+- 15:23Z : c2 3cfd52c873 (lesen dédoublonné + viewAs) → k4/css2/cets2/A ; c1-h fait (a) gesperrt/Verfügbarkeit en affichage seul et (b) MaEinreichen absent.
