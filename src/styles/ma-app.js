@@ -30,7 +30,7 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{width:30px;height:30px;font-size:var(--fs-xs);box-shadow:none}
 
 /* Tabbar Telefon */
-.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
+.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
 .maapp .mx-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-xxs);font-weight:500;color:var(--tx-muted);position:relative;padding:4px 0}
 .maapp .mx-tabbar button svg{width:23px;height:23px}
 .maapp .mx-tabbar button[aria-current="page"]{color:var(--tinte)}
@@ -533,7 +533,7 @@ export const MA_APP_CSS = `
 .maapp .mx-cbar button{height:28px;padding:0 12px;border-radius:9px;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-stark);font-size:var(--fs-sm)}
 .maapp .mx-cbar em{font-style:normal;color:var(--mx-live);font-weight:var(--fw-text)}
 .maapp .mx-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:6px}
-.maapp .mx-sysm{align-self:center;display:flex;gap:6px;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted);background:color-mix(in srgb,var(--mx-auf-nacht) 75%,transparent);padding:6px 12px;border-radius:12px;margin-bottom:6px;text-align:center}
+.maapp .mx-sysm{align-self:center;display:flex;gap:6px;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted);background:color-mix(in srgb,var(--flaeche) 75%,transparent);padding:6px 12px;border-radius:12px;margin-bottom:6px;text-align:center}
 .maapp .mx-sysm svg{width:14px;height:14px;flex:none}
 .maapp .mx-bm{display:flex;flex-direction:column;align-items:flex-start;max-width:86%}
 .maapp .mx-bm.me{align-self:flex-end;align-items:flex-end}
@@ -1111,6 +1111,17 @@ export const MA_APP_CSS = `
 /* L'emplacement d'action de l'en-tête (MaKopfSlot, A 05:12Z) : le geste de l'écran y est un enfant direct de .mx-top. */
 .maapp{--mx-gold:color-mix(in srgb,var(--akzent) 60%,var(--mx-gold-tief))}
 .maapp .mx-kopf-slot{display:contents}
+/* 1024–1199 px (menu de gauche + écran) : une colonne, lisible ; les deux colonnes de la palette dès 1200 px. */
+@media (min-width:1024px) and (max-width:1199px){.maapp .mx-page{grid-template-columns:minmax(0,1fr);max-width:760px}}
+/* Les sept jours se partagent la largeur sans jamais déborder (pistes minmax(0,…)). */
+.maapp .mx-week,.maapp .mx-vgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* 320 px (passe de contrôle) : « Abweichung melden » sortait de son bouton → chaque geste garde sa largeur et passe à
+   la ligne s'il ne tient pas ; les en-têtes de section gardent leur titre et leur lien sur une ligne, le sous-titre se rogne. */
+.maapp .mx-quiet button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+.maapp .mx-sec-h h3,.maapp .mx-sec-h .mx-r{white-space:nowrap;flex:none}
+.maapp .mx-sec-h small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
+[data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
    1. Ablehnen / Noch unsicher / Bestätigen : pistes minmax(0,…), « Bestätigen » jamais sous sa largeur ; les deux
       autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */

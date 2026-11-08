@@ -35,6 +35,10 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// Sombre (passe de contrôle 390 sombre, A 05:56Z) : --mx-auf-nacht est le blanc FIXE posé SUR la nuit ; en fond d'une
+// surface ordinaire (barre du bas, message système), il restait blanc en thème sombre → --flaeche, qui suit le thème.
+ersetze("background:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent)", "background:color-mix(in srgb,var(--flaeche) 92%,transparent)");
+ersetze("background:color-mix(in srgb,var(--mx-auf-nacht) 75%,transparent)", "background:color-mix(in srgb,var(--flaeche) 75%,transparent)");
 // L'or de la palette (#B0893C, tokens.json « --gold » → --akzent) est plus sombre que l'or de la maison (C.prim #C9A44C) :
 // les barres « geleistet », les puces et les boutons or sortaient plus clairs (2b, A 05:15Z). Aucun nouveau hex :
 // --mx-gold = 60 % --akzent + 40 % --mx-gold-tief (C.primDeep) ≈ #B08D3A, défini sur .maapp (bloc « coque »).
@@ -108,6 +112,17 @@ ${smFix.join("\n")}
 /* L'emplacement d'action de l'en-tête (MaKopfSlot, A 05:12Z) : le geste de l'écran y est un enfant direct de .mx-top. */
 .maapp{--mx-gold:color-mix(in srgb,var(--akzent) 60%,var(--mx-gold-tief))}
 .maapp .mx-kopf-slot{display:contents}
+/* 1024–1199 px (menu de gauche + écran) : une colonne, lisible ; les deux colonnes de la palette dès 1200 px. */
+@media (min-width:1024px) and (max-width:1199px){.maapp .mx-page{grid-template-columns:minmax(0,1fr);max-width:760px}}
+/* Les sept jours se partagent la largeur sans jamais déborder (pistes minmax(0,…)). */
+.maapp .mx-week,.maapp .mx-vgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* 320 px (passe de contrôle) : « Abweichung melden » sortait de son bouton → chaque geste garde sa largeur et passe à
+   la ligne s'il ne tient pas ; les en-têtes de section gardent leur titre et leur lien sur une ligne, le sous-titre se rogne. */
+.maapp .mx-quiet button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+.maapp .mx-sec-h h3,.maapp .mx-sec-h .mx-r{white-space:nowrap;flex:none}
+.maapp .mx-sec-h small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
+[data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
    1. Ablehnen / Noch unsicher / Bestätigen : pistes minmax(0,…), « Bestätigen » jamais sous sa largeur ; les deux
       autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */

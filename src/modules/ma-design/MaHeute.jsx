@@ -65,8 +65,10 @@ const berlinDatum = (iso) => { const d = iso ? new Date(`${String(iso).slice(0, 
 const kurzTag = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
 const dauer = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} ${tt("Std.")} ${m} ${tt("Min.")}` : `${m} ${tt("Min.")}`; };
 
+// Deux colonnes dès 1200 px : entre 1024 et 1199, à côté du menu de gauche, la colonne de droite (~270 px) cassait
+// la semaine et les titres de section (passe de contrôle 1024, A 05:56Z) → une seule colonne, l'ordre du téléphone.
 function useBreit() {
-  const q = "(min-width:1024px)";
+  const q = "(min-width:1200px)";
   const [breit, setBreit] = useState(() => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia(q).matches);
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
