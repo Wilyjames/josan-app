@@ -24,7 +24,7 @@ const letzteVon = (list) => {
 };
 
 /** La liste des Chats et ses compteurs. `marke` relit les fils (après fermeture d'un fil). */
-export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = null, nurLesen = false }) {
+export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = null, nurLesen = false, glocke = [] }) {
   const les = useMemo(() => teamLeser(nurLesen), [nurLesen]);   // M3 : rien sous auth.uid en Nur-Ansicht
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
@@ -44,11 +44,11 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data || null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
       abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
-      sakra: sakraJa ? { nachrichten: kanal.nachrichten, bilanz: kanal.bilanz } : null, brett: { liste: brett.liste, ungelesen: brett.ungelesen } });
+      sakra: sakraJa ? { nachrichten: kanal.nachrichten, bilanz: kanal.bilanz } : null, brett: { liste: brett.liste, ungelesen: brett.ungelesen }, glocke });
     return { zeilen, zahlen: chatsZahlen(zeilen) };
     // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen]);
+  }, [baustellen, unread, stand, alle.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke]);
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */

@@ -23,6 +23,25 @@ const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freita
 const zwei = (n) => String(n).padStart(2, "0");
 const tagAnfang = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
+/** U2 (B1-r2, serveur 20261108260300) : la cloche « Unterweisung » (typ team_unterweisung, ziel {team:'gruppe', gruppe},
+ *  texte fixe, jamais le message) croisée avec ce que rend team_gruppen : une Unterweisung est « bestätigt » quand
+ *  la cloche a sonné pour ce groupe et qu'il ne reste aucune confirmation due (offen 0), ou que la cloche est accusée.
+ *  Rend Map gruppeId → { glocken, bestaetigt }. Une Gruppe sans cloche n'a pas d'état (rien d'inventé). */
+export function unterweisungGlocke(glocke = [], gruppen = []) {
+  const g = new Map((gruppen || []).filter((x) => x && x.id).map((x) => [String(x.id), x]));
+  const m = new Map();
+  for (const n of glocke || []) {
+    if (!n || n.typ !== "team_unterweisung") continue;
+    const id = n.ziel && n.ziel.gruppe != null ? String(n.ziel.gruppe) : null;
+    if (!id) continue;
+    const e = m.get(id) || { glocken: 0, quittiert: true };
+    e.glocken++; if (!n.bestaetigt_am) e.quittiert = false;
+    m.set(id, e);
+  }
+  for (const [id, e] of m) { const gr = g.get(id); e.bestaetigt = (!!gr && Number(gr.offen || 0) === 0) || e.quittiert; delete e.quittiert; }
+  return m;
+}
+
 /** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine sous 7 jours, sinon « 06.11. ». */
 export function zeitWort(ts, jetzt) {
   const d = ts ? new Date(ts) : null;
@@ -38,7 +57,8 @@ const zeit = (x) => (x ? new Date(x).getTime() || 0 : 0);
 
 /** Les lignes de la liste Chats. Chaque ligne : { id, art, titel, vorschau, ts, zeit, ungelesen, dringend,
  *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | alle | gruppe | unterweisung | abt | dispo. */
-export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, jetzt = new Date() } = {}) {
+export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
+  const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
   for (const b of baustellen || []) {
     if (!b || !b.id) continue;
@@ -56,7 +76,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const unt = g.typ === "unterweisung";
     team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
       vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
-      ungelesen: Number(g.offen) || 0, archiviert: false });
+      ungelesen: Number(g.offen) || 0, archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
   }
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
