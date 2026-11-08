@@ -1,6 +1,6 @@
 -- =============================================================================
--- !!! NUMÉRO PROVISOIRE (B.sondes, 08.11.2026) — le vrai numéro est demandé à A
--- !!! par B. Ne pas appliquer, ne pas renuméroter soi-même.
+-- 20261108270900 · numéro de A (jeton udd7, relayé par B 15:10Z). Posé en staging
+-- par A seul ; ce lot n'applique rien.
 -- =============================================================================
 -- LAUF 4 · B.sondes · rouge wortlaut-532-k14 ① (relevé par B.rouges) —
 -- public._uk_js_berlin_tag DIT SON FUSEAU, SANS CHANGER SA RÉPONSE.

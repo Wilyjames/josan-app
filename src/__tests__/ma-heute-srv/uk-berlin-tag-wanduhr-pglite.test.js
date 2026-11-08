@@ -2,8 +2,8 @@
 //  B.sondes · 08.11.2026 — public._uk_js_berlin_tag : LE JOUR DE BERLIN,
 //  QUEL QUE SOIT LE FUSEAU DE LA SESSION.
 //
-//  La migration 20261108990000_provisoire_uk_berlin_tag_wanduhr (numéro
-//  provisoire, demandé à A) remplace l'expression de 20261108250800:132
+//  La migration 20261108270900_waechter_uk_bedarf_berlin (numéro
+//  de A, jeton udd7) remplace l'expression de 20261108250800:132
 //  `(p::timestamp)::date` par une forme qui dit son fuseau (wortlaut-532-k14 ①).
 //  Ce banc tient la RÉPONSE, monde complet (toutes les migrations) :
 //   ① une heure murale sans décalage (« …T23:30:00 ») est une heure de Berlin
@@ -27,7 +27,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, MIG, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const NEU = migrationsListe().find((f) => /_uk_berlin_tag_wanduhr\.sql$/.test(f));
+const NEU = migrationsListe().find((f) => /^20261108270900_waechter_uk_bedarf_berlin\.sql$/.test(f));
 let db;
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -47,8 +47,8 @@ const FUSEAUX = ["UTC", "Europe/Berlin", "Etc/GMT-1"];
 const unter = async (tz, f) => { await db.exec(`set timezone = '${tz}'`); try { return await f(); } finally { await db.exec("reset timezone"); } };
 
 describe("_uk_js_berlin_tag · le jour de Berlin, quel que soit le fuseau de la session", () => {
-  it("la redéfinition est posée (numéro provisoire)", () => {
-    expect(NEU).toMatch(/^20261108990000_provisoire_/);
+  it("la redéfinition est posée (20261108270900, numéro de A)", () => {
+    expect(NEU).toBe("20261108270900_waechter_uk_bedarf_berlin.sql");
   });
 
   it("① 23:30 heure murale, hiver et été : sa date", async () => {

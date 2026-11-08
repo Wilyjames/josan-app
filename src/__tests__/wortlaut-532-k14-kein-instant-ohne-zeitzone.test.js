@@ -81,9 +81,9 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
 // B.k5) porte `(p::timestamp)::date` dans public._uk_js_berlin_tag : une heure MURALE sans décalage, que
 // dates.js lit à Berlin — juste, mais sous le motif interdit. Migration posée : elle ne se réécrit pas.
 // La ligne est REMPLACÉE par une redéfinition qui dit le fuseau sans changer la réponse
-// (20261108990000_provisoire_…, numéro provisoire demandé à A). Le banc ne l'excuse pas : il exige que la
+// (20261108270900_waechter_uk_bedarf_berlin, numéro de A). Le banc ne l'excuse pas : il exige que la
 // DERNIÈRE définition de la fonction soit celle-là, sans la faute, et identique à sa source à cette ligne près.
-const UK_BERLIN = DATEIEN.find((f) => /_uk_berlin_tag_wanduhr\.sql$/.test(f));
+const UK_BERLIN = DATEIEN.find((f) => /^20261108270900_waechter_uk_bedarf_berlin\.sql$/.test(f));
 const ERSETZT = Object.freeze({
   "20261108250800_waechter_uk_bedarf.sql": { zeilen: 1, funktion: "_uk_js_berlin_tag", durch: UK_BERLIN },
 });
