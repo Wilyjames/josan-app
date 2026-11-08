@@ -18,7 +18,7 @@ export const SEED_MA_TEAM_B1 = Object.freeze({
     { id: "bs003", baustelle: "BS-003 Westkreuz", archiviert: true },
     { id: "bs007", baustelle: "BS-007 Lindenhof", archiviert: true },
   ],
-  unread: { bs014: 1 },
+  unread: { bs014: 3 },   // B1-r4 : un seul monde de données — le fil Schicht-Chat BS-014 KW 46 a 3 non-lus (A 6ak0, tranché par B)
   letzte: {
     bs014: { von: "MA-17", text: "Signalhorn für Posten 2 fehlt noch.", ts: "2026-11-09T06:58:00" },
     bs021: { von: "MA-7", text: "Ab Mo., 16.11. seid ihr hier eingeplant. Baustelleneinrichtung ab 7 Uhr.", ts: "2026-11-08T09:00:00" },

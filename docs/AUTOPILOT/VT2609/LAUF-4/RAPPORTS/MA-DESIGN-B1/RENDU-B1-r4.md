@@ -30,3 +30,11 @@ Exception tenue : cible tactile ≥ 44 px.
 5. **Sous-écrans de B2** : src/modules/maTeamB2/ pris de claude/ma-design-b2 eb4c056640 (ACCEPTÉ), plus src/modules/maTabbarB2/demoDaten.js de la même tête (le seed seedPalette.maTeamB2.js en dépend, chargé par le glob des seeds). Pas de fusion de toute la branche (198 fichiers, dont des migrations). Import STATIQUE dans TeamMaB1 (b2 toujours vrai ; groupe en viewAs : gesperrt). Banc dans l'app : werkzeug/sous-ecrans-recouvrement-app.cjs (coque réelle ?demo=ma, vrai tap sur la ligne gruppe / brett), 320×568, 568×320, 844×390, 390×844 → EXIT=0 : « Gelesen & verstanden » ne passe jamais sous .mx-comp/.mx-ro (4 boutons du Brett ; les groupes de ?demo=ma sont déjà confirmés, ils n'ont pas de bouton ouvert).
 
 Décisions validées par B, reprises : « Neue Nachricht » ouvre le fil Disposition ; Umfrage, Termin, Sprache et Korrektur restent dans ChatFil (« Alle Funktionen ») ; CH-03 en brouillon prérempli.
+
+## ÉCART PROPOSÉ — incohérence entre deux images (A décide ; B a tranché « 3 » provisoirement)
+Ligne BS-014 de Team : **3** non-lus, alors que team.png en montre **1** ; heute-vor.png montre « Schicht-Chat BS-014 · 3 ».
+C'est le même fil (b_09-11-15-11-26_b0) dans un seul monde de données : demande de A (6ak0), tranchée par B.
+Côte à côte : `b1r4-ecart-bs014-1-contre-3.png`.
+- Beauté : aucun défaut. Même pastille verte .mx-ub, même place et même taille qu'en image ; un chiffre comme en image, rien de rogné ni de serré.
+- Serveur : aucun problème. Le compte vient des données (chat:konv:*, gelesenVon) via useSchichtUnread, la même voie qu'en prod. Le monde palette est DEV seulement.
+- Plus tard : aucun problème. Heute et Team lisent le même fil, donc ils restent d'accord. Si A choisit 1, il suffit de deux messages marqués lus dans le seed, sans toucher au code.
