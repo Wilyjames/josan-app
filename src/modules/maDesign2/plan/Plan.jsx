@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
 import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js";
@@ -749,9 +749,9 @@ function LnBlatt({ k }) {
               <label className="mx-fld">{tt("A-Nummer")}
                 <input value={lnForm.anr || ""} onChange={(ev) => setLnForm({ ...lnForm, anr: ev.target.value })} placeholder={tt("A-Nr.")} /></label>
               <label className="mx-fld">{tt("Leistungszeitraum von")}
-                <input type="date" value={lnForm.von} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
+                <DatumFeld value={lnForm.von} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
               <label className="mx-fld">{tt("bis")}
-                <input type="date" value={lnForm.bis} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
+                <DatumFeld value={lnForm.bis} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
               <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
             </div>
             <div className="mx-sh-f">
