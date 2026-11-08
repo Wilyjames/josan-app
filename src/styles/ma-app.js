@@ -1133,6 +1133,11 @@ export const MA_APP_CSS = `
 .maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
 .maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
 .maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* A 13:34Z (« tout corriger ») : le salut de connexion (.wtoast, WelcomeSplash, fixed en haut, hors de .maapp) passait sur
+   le salut de l'en-tête et le héros. Dans l'app MA il s'affiche en bas : au-dessus de la barre d'onglets au téléphone
+   (60 px = --sp-7 + --sp-3), au bas de l'écran au bureau (pas de barre) — jamais sur le salut ni le héros. */
+.app-bg:has(.maapp) > .wtoast{top:auto;bottom:calc(var(--sp-7) + var(--sp-3) + var(--sp-3) + env(safe-area-inset-bottom))}
+@media (min-width:1024px){.app-bg:has(.maapp) > .wtoast{bottom:var(--sp-6)}}
 /* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
    maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
    finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
