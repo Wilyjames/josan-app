@@ -5,7 +5,8 @@
 //   ② chaque requête est valide sur le schéma migré, DANS une transaction read only ;
 //   ③ elles ne rendent que des comptes (aucune colonne de texte libre, d'e-mail ou d'id) ;
 //   ④ les comptes suivent des données inventées (client_fehler, zugriff_verweigert, demo exclue, fenêtre) ;
-//   ⑤ ref et jeton sont refusés AVANT tout appel réseau (gardes réutilisées de notif-kv-messung).
+//   ⑤ ref et jeton sont refusés AVANT tout appel réseau (gardes réutilisées de notif-kv-messung) ;
+//   ⑥ M5 ne compte QUE les messages écrits par des comptes mitarbeiter, dans la fenêtre (mutant : sans le filtre de rôle → ROUGE).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -41,9 +42,9 @@ describe("surveillance-comptes · comptes seulement, lecture seule", () => {
 
   it("② ③ valides sur le schéma migré en read only, et rien que des comptes ou des catégories", async () => {
     const l = await lesungNehmen(lesen, abfragen(60, 0));
-    const erlaubt = new Set(["n", "push", "schreibungen", "domaene", "rolle", "aktion"]);
+    const erlaubt = new Set(["n", "push", "schreibungen", "domaene", "rolle", "aktion", "gruppen"]);
     for (const rows of Object.values(l)) for (const r of rows) for (const k of Object.keys(r)) expect(erlaubt.has(k)).toBe(true);
-    expect(zeilen(l)).toHaveLength(6);
+    expect(zeilen(l)).toHaveLength(7);
   });
 
   it("④ les comptes suivent les données (demo et hors fenêtre exclus)", async () => {
@@ -70,5 +71,29 @@ describe("surveillance-comptes · comptes seulement, lecture seule", () => {
   it("⑤ ref inconnue → exit 2, jeton absent → exit 1, avant tout réseau", () => {
     expect(zugangPruefen(["--ref", "abcdefghijklmnopqrst"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
     expect(zugangPruefen(["--ref", PRODUKTION], {}).exit).toBe(1);
+  });
+  it("⑥ M5 : messages des MA seulement, dans la fenêtre (mutant sans filtre de rôle → ROUGE)", async () => {
+    const ma = "11111111-1111-4111-8111-111111111111", dispo = "22222222-2222-4222-8222-222222222222";
+    for (const [id, role] of [[ma, "mitarbeiter"], [dispo, "disposition"]]) {
+      await db.query("insert into auth.users (id) values ($1) on conflict do nothing", [id]);
+      await db.query("insert into public.profiles (id, role) values ($1, $2) on conflict (id) do update set role = excluded.role", [id, role]);
+    }
+    const k = (await db.query("insert into public.konversationen (typ) values ('schicht') returning id")).rows[0].id;
+    const g = (await db.query("insert into public.team_gruppen (name, typ) values ('Banc', 'allgemein') returning id")).rows[0].id;
+    const vorher = await lesungNehmen(lesen, abfragen(15, 0));
+    const nm = (autor, min) => db.query("insert into public.nachrichten (konversation_id, autor_id, text, created_at) values ($1, $2, 'x', now() - ($3 || ' minutes')::interval)", [k, autor, String(min)]);
+    const gm = (von, min, id) => db.query("insert into public.team_gruppen_nachrichten (id, gruppe, von, text, am) values ($1, $2, $3, 'x', now() - ($4 || ' minutes')::interval)", [id, g, von, String(min)]);
+    await nm(ma, 2); await nm(dispo, 2); await nm(ma, 90);
+    await gm(ma, 3, "banc-m5-a"); await gm(dispo, 3, "banc-m5-b");
+    const nachher = await lesungNehmen(lesen, abfragen(15, 0));
+    const v = (l, k2) => Number(l.ma_nachrichten[0][k2]);
+    expect(v(nachher, "n") - v(vorher, "n")).toBe(1);
+    expect(v(nachher, "gruppen") - v(vorher, "gruppen")).toBe(1);
+    // MUTANT : la même requête sans le filtre de rôle compterait aussi la Dispo — elle doit donner un AUTRE chiffre.
+    const mutant = abfragen(15, 0).ma_nachrichten.replaceAll(" and p.role = 'mitarbeiter'", "");
+    expect(mutant).not.toBe(abfragen(15, 0).ma_nachrichten);
+    const m = (await lesen(nurLesen(mutant)))[0];
+    expect(Number(m.n) - v(vorher, "n")).toBe(2);
+    expect(Number(m.n)).not.toBe(v(nachher, "n"));
   });
 });
