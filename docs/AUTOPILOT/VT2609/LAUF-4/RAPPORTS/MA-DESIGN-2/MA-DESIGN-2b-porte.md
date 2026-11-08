@@ -342,3 +342,11 @@ Stunden 390 (coque entière) : 9,20 % (10,63 avant).
 `seedPalette.stunden.js` : Mo 02.11 / Di 03.11 BS-021 « Hafenblock » portent maintenant le client InfraGo, A-2301
 (déclencheur du LN BS-021 « Zur Unterschrift » de Heute) ; nom gardé. Contrôle : captures coque entière Stunden 390
 et Plan 390 avant/après **identiques au pixel** (ImageChops : aucune différence).
+
+## C.rel-css M1 (relayé par A 05:53Z) — ligne LN de la carte, 320–375 px
+
+La rangée LN était dans la grille 3 colonnes de `.mx-sc-a` (pistes `minmax(0,1fr)`) : la puce et les boutons
+étaient coupés. Maintenant : `.mx-sc-a` (rembourrage de la carte) + une `span.mx-quiet` (flex-wrap de la palette)
+sur toute la largeur (`grid-column: 1 / -1` en ligne) ; libellé court « digital ✓ » sur la carte (texte complet en
+aria-label/title ; le panneau garde « digital erfasst ✓ »). Sonde au navigateur (bord de la carte + scrollWidth),
+320/360/375/390/1024/1150 : app (LN hochgeladen) et banc isolé (LN fehlt + 2 boutons) — tout « ok ».

@@ -366,6 +366,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
               passé, Schicht planifiée, et seulement pour qui dépose (pas de Sakra ou soi-même Sakra). Hors du
               bouton de la carte (pas de bouton dans un bouton). Aucun <div> dedans (banc coquille-app-schichtkarte). */}
           <div className="mx-sc-a" data-testid="mc-ln-nachweis">
+            <span className="mx-quiet" style={{ gridColumn: "1 / -1", alignItems: "center" }}>{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
               {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
             </span>
@@ -376,9 +377,11 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
                   const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                 }}>{tt("hochladen")}</button>
-                <button className="mx-mini" disabled={nurLesen} onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>
+                <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={tt("digital erfasst ✓")}
+                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>
               </>
             )}
+            </span>
           </div>
         </>
       )}
