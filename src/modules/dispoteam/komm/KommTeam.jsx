@@ -45,7 +45,7 @@ import { fristTag } from "./kommRubriken.js";
 import { josanPlatzSetzen } from "../../chat/useTabbarHoehe.js";
 import { useMeineTodos } from "../../todo/hooks.js";
 import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
-import { anforderungenRepository } from "../../anforderungen/index.js";
+import { anforderungenRepository } from "../../anforderungen/anforderungen.js";
 import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";

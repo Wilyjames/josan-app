@@ -13,7 +13,7 @@ import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
 import { isoDay } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
-import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/index.js";
+import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anforderungen.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";

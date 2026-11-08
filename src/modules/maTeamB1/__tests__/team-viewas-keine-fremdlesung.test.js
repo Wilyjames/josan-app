@@ -10,7 +10,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rufe = [];
-vi.mock("../../anforderungen/index.js", () => ({ anforderungenRepository: { fuerDich: () => { rufe.push("fuerDich"); return Promise.resolve([]); } } }));
+vi.mock("../../anforderungen/anforderungen.js", () => ({ anforderungenRepository: { fuerDich: () => { rufe.push("fuerDich"); return Promise.resolve([]); } } }));
 vi.mock("../../chat/gruppen.js", () => ({ gruppenServer: { meine: () => { rufe.push("gruppen.meine"); return Promise.resolve({ gruppen: [] }); } } }));
 vi.mock("../../chat/teamRechte.js", () => ({ teamServer: { alleLesen: () => { rufe.push("alleLesen"); return Promise.resolve({ nachrichten: [] }); } } }));
 vi.mock("../../anforderungen/tauschRepository.js", () => ({ tauschRepository: { lesen: () => { rufe.push("tausch.lesen"); return Promise.resolve([]); } } }));
