@@ -28,4 +28,23 @@ describe("Heute · Verfügbarkeit pflegen (M2 c)", () => {
     expect(verfuegbarkeitOffen({}, "ma-13", j)).toBe(true);
     expect(verfuegbarkeitOffen(C1, "", j)).toBe(false);
   });
+  it("③ C 11:21Z — W1 : un jour PASSÉ de la semaine en cours ne la tient pas (mer. 11.11, jour posé le 10.11)", () => {
+    const j = new Date(2026, 10, 11, 9, 0);
+    expect(verfuegbarkeitOffen({ "ma-13": { "2026-11-10": "nein", "2026-11-18": "plus", "2026-11-24": "nein" } }, "ma-13", j)).toBe(true);
+    expect(verfuegbarkeitOffen({ "ma-13": { "2026-11-12": "nein", "2026-11-18": "plus", "2026-11-24": "nein" } }, "ma-13", j)).toBe(false);
+  });
+  it("④ W2 : les semaines vont du LUNDI au dimanche (un dimanche, la semaine du lundi n'a plus que ce jour)", () => {
+    const so = new Date(2026, 10, 15, 9, 0);   // dim. 15.11 : semaines 09–15 (seul le 15 compte), 16–22, 23–29
+    const V = { "ma-13": { "2026-11-15": "nein", "2026-11-16": "plus", "2026-11-23": "nein" } };
+    expect(verfuegbarkeitOffen(V, "ma-13", so)).toBe(false);
+    // semaines du dimanche (15–21, 22–28, 29–05) : la 3e serait vide → true ; la règle du lundi dit false
+    const sonntagsWochen = (verf, j) => { const m = verf["ma-13"]; for (let w = 0; w < 3; w++) { let ok = false;
+      for (let i = 0; i < 7; i++) { const d = new Date(j); d.setDate(j.getDate() + w * 7 + i);
+        if (m[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`]) ok = true; }
+      if (!ok) return true; } return false; };
+    expect(sonntagsWochen(V, so)).toBe(true);
+  });
+  it("⑤ W3 : semaines 1 et 2 tenues, semaine 3 vide → la rangée reste", () => {
+    expect(verfuegbarkeitOffen({ "ma-13": { "2026-11-10": "nein", "2026-11-18": "plus" } }, "ma-13", new Date(2026, 10, 9, 9, 0))).toBe(true);
+  });
 });
