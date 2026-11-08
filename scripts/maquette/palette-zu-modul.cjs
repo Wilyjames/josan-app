@@ -117,9 +117,41 @@ ${smFix.join("\n")}
 .maapp .mx-ur{flex-wrap:wrap}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les
+   pastilles de non-lus passent au vert de statut (A 05:31Z, relevé B1-r2 ECARTS-POUR-A1.md). Les fenêtres B suivent
+   ces classes, sans classe parallèle.
+   Ligne ~77 px : avatar rond 50 px + 13,5 px dessus/dessous ; séparateur sous le texte (pas sous l'avatar). */
+.maapp .mx-trow{padding:13px 16px}
+.maapp .mx-trow+.mx-trow::before{content:"";position:absolute;left:78px;right:0;top:0;height:1px;background:var(--linie-weich)}
+.maapp .mx-trow.arch::before{content:none}
+/* Avatar : rond 50 px, teinte PLEINE de la catégorie (--c), icône claire ; initiales (LN/DI/KR/QU/EI/MA/VE) sur fond pâle. */
+.maapp .mx-cav{width:50px;height:50px;border-radius:50%;background:var(--c);color:var(--mx-auf-nacht)}
+.maapp .mx-cav svg{width:23px;height:23px}
+.maapp .mx-cav.t{background:color-mix(in srgb,var(--c) 14%,var(--flaeche));color:var(--c)}
+.maapp .mx-cav.lg{width:38px;height:38px;border-radius:50%}
+/* Texte de ligne : paliers FS_SKALA les plus proches de 17 / 15 px de l'image. */
+.maapp .mx-trow .mx-l1 b{font-size:var(--fs-xl);font-weight:var(--fw-stark)}
+.maapp .mx-trow .mx-l2 span{font-size:var(--fs-lg)}
+/* Pastilles de non-lus : vert de statut. */
+.maapp .mx-ub{background:var(--st-ok)}
+/* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
+.maapp .mx-tseg{display:flex;gap:8px;padding:0;background:none;border-radius:0;overflow-x:auto}
+.maapp .mx-tseg button{flex:none;height:40px;padding:0 14px;border-radius:999px;background:var(--linie-weich);color:var(--tx-body)}
+.maapp .mx-tseg button[aria-pressed="true"]{background:var(--akzent-weich);color:var(--tinte);box-shadow:none}
+.maapp .mx-tseg i{background:var(--st-ok)}
+/* Bureau (dk-team.png) : la colonne liste fait 450 px, et l'en-tête « Team » vit au-dessus d'ELLE seule. */
+@media (min-width:1024px){
+  .maapp .mx-tdk{grid-template-columns:450px minmax(0,1fr)}
+  .maapp .mx-top[data-tab="chat"]{max-width:450px;box-sizing:border-box;border-right:1px solid var(--linie)}
+}
+/* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
+   « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
+   Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
+.maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
 .maapp .mx-num:has(.mx-cpy){padding-right:38px}
-.maapp .mx-num b{overflow-wrap:anywhere}
+.maapp .mx-num b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* le numéro SAP sur UNE ligne, l'icône à côté (2b, A 05:36Z) */
 .maapp .mx-scrim{z-index:45}
 .maapp .mx-sheet{z-index:46}
 /* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
