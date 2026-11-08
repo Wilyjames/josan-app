@@ -12,6 +12,7 @@ const Z = {
 vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQuery: () => ({ data: { tag: "02.11-08.11.26" }, isLoading: false, isError: false }) }));
 vi.mock("../../kraftstoff/hooks.js", () => ({
   useKraftstoff: () => ({ laedt: false, anfragen: [], saldo: 0, bewegungen: [] }),
+  useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }),
   useVerbrauchsWochen: () => ({ wochen: [{ zeilen: [Z] }], laedt: false, fehler: false }),
 }));
 vi.mock("../../kraftstoff/verbrauchSchaetzung.js", async (orig) => ({ ...(await orig()), wochenTage: () => [], zeileDesMitarbeiters: (w) => w.zeilen[0] }));

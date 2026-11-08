@@ -4,7 +4,7 @@ import { anfrageZeitpunkt, belegFehlt, routenPunkte } from "../kraftstoff/logic.
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkDet » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-export default function TankBlattDetail({ anfrage: a, onClose, onTeam, onBeleg }) {
+export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, onTeam, onBeleg }) {
   const frise = anfrageFrise(a.status);
   const labels = { eingereicht: "eingereicht", angenommen: "angenommen", beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
   const punkte = routenPunkte(a.entwurf || a).filter((x) => x.adresse);
@@ -53,6 +53,22 @@ export default function TankBlattDetail({ anfrage: a, onClose, onTeam, onBeleg }
               </b>
             ))}
           </div>}
+          {fahrzeug && (fahrzeug.kennzeichen || fahrzeug.name) && <div>
+            <small>
+              {"Fahrzeug"}
+            </small>
+            <b>
+              {[fahrzeug.kennzeichen, fahrzeug.name].filter(Boolean).join(" · ")}
+            </b>
+          </div>}
+          {a.besonderheit && a.besonderheitGrund && <div>
+            <small>
+              {"Besonderheit"}
+            </small>
+            <b>
+              {a.besonderheitGrund}
+            </b>
+          </div>}
           {betrag != null && <div className="mx-on">
             <small>
               {(a.status === "abgelehnt" ? "Abgelehnt" : "✓ Freigegeben")}
@@ -60,6 +76,9 @@ export default function TankBlattDetail({ anfrage: a, onClose, onTeam, onBeleg }
             <b>
               {euro(betrag)}
             </b>
+            {a.bearbeitungNotiz && <span>
+              {a.bearbeitungNotiz}
+            </span>}
           </div>}
         </div>
         {fehlt && <div className="mx-sd-warn sm">

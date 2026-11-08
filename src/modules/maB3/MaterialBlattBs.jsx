@@ -8,7 +8,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
   const gruppen = [];
   for (const m of mein) {
     let g = gruppen.find((x) => x.baustelle === m.baustelle);
-    if (!g) { g = { baustelle: m.baustelle || "–", titel: m.baustellenName || "", items: [] }; gruppen.push(g); }
+    if (!g) { g = { baustelle: m.baustelle || "–", titel: "", items: [] }; gruppen.push(g); }
     g.items.push(m);
   }
   return (

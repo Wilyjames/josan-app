@@ -30,3 +30,15 @@ describe("feuilles B3", () => {
     expect(h).not.toContain("Kabeltrommel");
   });
 });
+
+describe("feuille Détail : champs réels", () => {
+  it("véhicule, motif de Freigabe, Besonderheit — jamais « Inspektion »", () => {
+    const h = renderToStaticMarkup(<TankBlattDetail fahrzeug={{ kennzeichen: "XX-JB 107", name: "VW Crafter" }}
+      anfrage={{ id: "a1", status: "angenommen", besonderheit: true, besonderheitGrund: "Werkstatt", betragFreigegeben: 42, bearbeitungNotiz: "ok, freigegeben", createdAt: "2026-11-02T08:00:00Z" }} />);
+    expect(h).toContain("XX-JB 107 · VW Crafter");
+    expect(h).toContain("Besonderheit");
+    expect(h).toContain("Werkstatt");
+    expect(h).toContain("ok, freigegeben");
+    expect(h).not.toContain("Inspektion");
+  });
+});

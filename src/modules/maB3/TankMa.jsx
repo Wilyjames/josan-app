@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
-import { useKraftstoff } from "../kraftstoff/hooks.js";
+import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
@@ -29,6 +29,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id }
   const kf = useKraftstoff(me);
+  const fz = useFahrzeuge();
   const laedt = kf.laedt;
   const anfragen = kf.anfragen || [];
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
@@ -334,7 +335,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         <Blatt onClose={() => setBlatt(null)}>
           {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
-          {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)}
+          {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
         </Blatt>

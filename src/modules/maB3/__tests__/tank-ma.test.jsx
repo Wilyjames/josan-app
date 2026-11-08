@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
-vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF }));
+vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF, useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }) }));
 vi.mock("../../kraftstoff/components/KraftstoffAnfrage.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/MeineAnfragen.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
