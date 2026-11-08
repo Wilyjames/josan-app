@@ -936,3 +936,11 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
 - dispoteam-modern-browser ① : VERT seul sur ma tête ET sur b407+ma tête (worktree) — à rejouer chez A.
 - vitest dispoteam+chat 1072/1073 : komm-aller-retour ⑥ attend MA-DESIGN-B1 (vert sur l'arbre d'intégration, KOMM-10).
 - RESTE : onglets 320, h5cg, ⌄ sondage MA, Termin 320, inventaire 29–40.
+- KOMM-11 · têtes 2–8 (GEL levé, accès complet) — dernière 160f4e5528 :
+  FAIT : W4 (littéral = catalogue, komm-11 ② + mutant) ; fusions fix-suite-w faa82f275e et train-ecrans-1 (jusqu'à c32ee43143+) ; Plan.jsx → DatumFeld ;
+  onglets 320 (fondu de la bande, gemeinsam/ueberlauf.js) ; inv. 29 (couloir du J), 30 (bande avant les outils à 768) ; R3/h5cg au toucher
+  (team-k9-ziele ④) ; rond ⌃ entier ; 33 (voile sombre) ; 37 (Aktionen à 44) ; 38 (schulDatum) ; Q32 = B10 tenu par banc ; 39 (usePlatzhalter) ;
+  40 (Push sur une ligne) ; 36 (fondu des types ; les types grisés = arten, pas un droit) ; ⌄ de mon sondage (heure sous le sondage) ; Termin à 320 ;
+  31 (avatars oklch : teinte gardée, 4,6:1). Chaque point : section team-taps + mutant ROUGE. audit-knopf déjà vert.
+  PORTE (ma tête = train-ecrans-1 + KOMM) : dk 2,80–5,93 · ph 2,81–8,48. team-taps complet VERT, team-k9-ziele VERT, modern-browser ① VERT.
+  SIGNALÉ : le mutant k10av de team-taps était VERT déjà avant moi (banc sans dents) ; le banc avatar de KOMM-11 le remplace pour les avatars.
