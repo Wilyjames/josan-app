@@ -344,3 +344,19 @@ Messages utiles : 320×640 et 360×640 : 172 → 326 px ; 390×844 : 376 → 530
 Effet sur la porte : ph-chat-offen (390, la palette garde le rail) bandes 23,53 → 22,04, strict 30,34 → 36,41 ; ph-chats inchangé.
 Seuil étroit passé à 389 px (demande de l'utilisateur, après le RENDU e44c5d1104) : 320/360 inchangés (326 px de messages) ; 390 garde
 le rail comme l'image ph-chat-offen (376 px de messages) ; ph-chat-offen revient à 23,53 | 30,33.
+
+## KOMM-DESIGN-4 → KOMM-DESIGN-5 — RECYCLE (08.11, ~05:52Z), reprendre ICI
+Tête b696dcdf02 + cette passation. RENDU b696dcdf02 (seuil 389) chez C (bus yos8) : attendre le verdict relayé par A.
+Ordre de A en cours (05:51Z) : continuer les écarts KOMM qui ne touchent pas le serveur, sans toucher la règle 389 ; rendre chaque tête.
+Restent au-dessus du seuil (bandes+tol3) : dk-mitteilungen 6,26 · dk-antraege 7,64 · dk-profil 8,69 — écarts déjà ACCEPTÉS par A
+(Erinnerung du fil Ganzes Team refusée par le serveur ≈ 3 pts par vue dk, jeton AVC[0] 2,21 pts sur dk-profil, vrais droits du dev
+dans les Anträge). ph-* : tous sous 11 % sauf ph-chat-offen (manques serveur a–g confiés à B.k7). dk-cockpit : coque, hors porte.
+Pistes non serveur encore ouvertes :
+- dk-mitteilungen : côté liste ≈ 3,4 pts — couleurs d'avatar (jetons), pied plus court que la palette (pas de ligne « Vorschau »,
+  DÉCIDÉ validé) ; regarder les bandes 240 et 720 (outil zonen.cjs ci-dessous).
+- Sombre : contraste des puces non pressées et des icônes de rail non actives (lisibles mais pâles) — à l'œil de Wilfrid.
+Outils (scratch, à recréer) : porte = scripts/maquette/team-palette-porte.mjs <palette-team> <sortie> [--nur …] (palette :
+`git archive origin/coord/uebergabe maquettes/palette-team`) ; mesure = ecart-bandes.cjs de origin/claude/ma-design (copie hors dépôt,
+ne jamais fusionner ma-design*) sur les tiers ref|app découpés de l'image porte, args `<ref> <app> <diff> <seuil> 120 60 24 --tolerance 3` ;
+sombre/largeurs = scripts/maquette/team-breiten.mjs <sortie>.
+Jetons App.jsx : L6139 utilisée (week, ziel), sur place, 22520 lignes ; L6136 non utilisée.
