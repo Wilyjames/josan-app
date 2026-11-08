@@ -1,0 +1,2 @@
+390 mx-ib0 "Schließen" 38x44 after:none
+1440 mx-ib0 "Schließen" 38x38 after:none

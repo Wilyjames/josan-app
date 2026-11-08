@@ -1,0 +1,3 @@
+badge avant 5
+8→9 keys id,an,typ,prioritaet,titel,created_at,deadline,text,ziel,gelesen_am
+nbell-ruf-b x3 w302 pad:0px | nbell-ruf-k x3 w173 pad:0px | nbell-ruf-t x3 w195 pad:0px | nbell-ruf-x x305 w44 pad:0px || ruf pad:0px
