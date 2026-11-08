@@ -143,6 +143,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | perf-b1-kosten 2qwu (251000 définitif) | 863089c7d2 | ACCEPTÉ, z5vj levée | SQL identique à 247abb614f ; sondes absolues P1/P2 + compteur namensschluessel ; P-lpt-null et P-id-tous tués sans banc de temps ; CORRECTION : ce sont des mutants équivalents en sortie (préfiltre), pas des fuites |
 | team-dispo-server-k7 260700 ✅ 49xm | 05354761be | ACCEPTÉ | Valeur permise ajoutée (fonction + CHECK rejouable), NULL toujours admis ; 94/94 ; 3/3 mutants tués |
 | SYNC (demande Wilfrid) | — | RENDU x36r/rt12/4l21 | Ouvert : KOMM M-info-rpc + garde ProfilPanel pour ⑤ (absente de 92e7ba8dc8) ; 250900 L-lesbar/L-aktiv |
+| komm-design KOMM ji66 | b74046c7f4 | ACCEPTÉ, 861l levée | M-info-rpc et setzen sans nurLesen tués ; garde ProfilPanel L170 ; ⑤ 13/13 dans k7-s 05354761be, rouge sans la garde ; KOMM et k7-s peuvent se poser ensemble |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
