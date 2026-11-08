@@ -787,3 +787,11 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   · mitt 2,29/1,96/5,72 · post 2,11/1,98/4,37 · profil 1,98/1,92/6,52 ROUGE ; ph anf 4,22/4,11/5,39 · antr 5,39/3,63/6,71 · aufg 2,40/2,62/3,17
   · chat-offen 8,39/8,33/8,32 · chats 4,02/3,83/4,75 · mitt 4,33/4,45/7,78 · post 5,26/5,52/5,95.
   dk-profil : fil de droite (KOMM-10) 32 px plus haut que l'image, carte Termin plus étroite, chevron (bandes y=240–840, dy +32 → −132).
+
+## KOMM-DESIGN-9 · tête 4 (08.11) — E8 branché sur B.ks3 adf873092b (270500)
+- AnforderungenPanel : `quelle` de team_anforderungen_lesen → « Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 »
+  (anforderungUnterzeile, kommRubriken.js) ; sans quelle ou n/m null : l'ancienne ligne. Seed komm-r7/r8 : quelle au format du serveur.
+- RESTE (pas à moi) : la création dans le chat (KommTeam.jsx, ＋ → « Anforderung an Mitarbeiter ») ne pose pas encore
+  details.bezug.konv → KOMM-10, sinon les nouvelles demandes n'auront pas de source. Le serveur 270500 n'est pas dans ma branche.
+- kommRubriken.css : plus aucun px (trait = thin, media 40em). Banc komm-design-9.test.js (E3/E4/E8/D1/contraste/seed), 6/6.
+- Porte officielle : dk-anf 5,45 · ph-anf 5,33 · ph-antr 6,71 · dk-mitt 5,72 (inchangés). vitest 964/965 (.mc-frist) ; eslint 0.

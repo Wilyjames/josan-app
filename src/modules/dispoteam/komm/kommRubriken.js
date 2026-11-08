@@ -178,3 +178,12 @@ export function statusAusServer(liste, ich = {}) {
   const st = z.status || null;
   return st && (st.text || st.emoji) ? { text: st.text || "", emoji: st.emoji || "", bis: st.bis || null } : null;
 }
+
+/** E8 (KOMM-DESIGN-9) · la deuxième ligne d'une Anforderung du panneau Dispo. Avec sa source (`quelle` de team_anforderungen_lesen,
+ *  B.ks3 20261108270500 : { name, n, m }) : « Schwarzes Brett · 4 von 8 » ; sinon l'unique destinataire, ou le libellé du type,
+ *  suivi de l'avancement « n erledigt » (comme avant). */
+export function anforderungUnterzeile(r, quelle, titel = (x) => x) {
+  if (quelle && quelle.name && Number.isFinite(quelle.n) && Number.isFinite(quelle.m)) return quelle.name + " · " + quelle.n + " von " + quelle.m;
+  const e = (r && r.empfaenger) || [];
+  return (e.length === 1 && e[0].name ? e[0].name : titel(r && r.titel)) + " · " + ((r && r.stand) || "") + " " + titel("erledigt");
+}

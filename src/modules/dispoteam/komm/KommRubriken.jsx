@@ -18,7 +18,7 @@ import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz, anforderungUnterzeile } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -240,12 +240,13 @@ export function AnforderungenPanel({ lesung, ansicht, onErinnern, onVerwalten, b
   const z = a.zaehler || {};
   const n = (a.ueberfaelligIds || []).length;
   const typVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.typ]));
+  const quelleVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.quelle || null]));
   const gruppeVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, (x.faelligkeit && x.faelligkeit.gruppe) || ""]));
   const zeile = (r, erledigt) => (
     <button key={r.id} className="row rq-row" onClick={onVerwalten} data-anker={"team.anf." + r.id}>
       <span className="sh-ic" style={{ "--c": ANF_FARBE[typVon[r.id]] || "var(--tm-gold-mitte)" }}><Ic n={ANF_IKONE[typVon[r.id]] || "task"} /></span>
       <span className="body"><span className="l"><span className="nm">{r.text || tt(r.titel)}</span><span className={"dp " + (erledigt ? "warm" : r.status === "ueberfaellig" ? "crit" : ANF_DP[gruppeVon[r.id]] || "")}>{tt(r.etikett)}</span></span>
-        <span className="l"><span className="pv">{(r.empfaenger.length === 1 && r.empfaenger[0].name ? r.empfaenger[0].name : tt(r.titel)) + " · " + r.stand + " " + tt("erledigt")}</span></span></span></button>);
+        <span className="l"><span className="pv">{anforderungUnterzeile(r, quelleVon[r.id], tt)}</span></span></span></button>);
   return <>
     <div className="lh"><h1>{tt("Anforderungen")}</h1></div>{/* KOMM-DESIGN-4 : la palette n'a pas de « + » ici — « Neu anlegen » passe par le chat (texte ci-dessous) ; une ligne ouvre le panneau de prod */}
     <p className="rq-lead">{tt("Was du von Mitarbeitern brauchst, sortiert nach Frist. Neu anlegen: im Chat über ＋ → „Anforderung an Mitarbeiter“.")}</p>

@@ -14,7 +14,7 @@
 /* E11 · Mitteilungen : la ligne « Vorschau » sous l'interrupteur, et l'aperçu qu'elle ouvre */
 #komm-maquette.teamapp .km-vorschau{margin-top:var(--sp-2);font-size:var(--km-fs-125);color:var(--muted)}
 #komm-maquette.teamapp .km-vorschau-btn{padding:0;border:0;background:none;font:inherit;font-weight:var(--fw-text);color:var(--green-d);cursor:pointer}
-#komm-maquette.teamapp .km-vorschau-karte{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--km-fs-125);color:var(--ink)}
+#komm-maquette.teamapp .km-vorschau-karte{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r);background:var(--panel);border:thin solid var(--line);font-size:var(--km-fs-125);color:var(--ink)}
 #komm-maquette.teamapp .km-vorschau-karte span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* E6 · Anträge : « in Prüfung » en bleu (AST bl de la palette), pas lavande */
@@ -22,7 +22,7 @@
 /* E7 · l'en-tête des rubriques à 13 (rq-lead de la palette ; au téléphone, l'échelle de l'app le mettait à 14) ; la ligne des règles
    est le <small> de la palette : plus petite, mais sur l'interligne du paragraphe */
 #komm-maquette.teamapp{--km-lead:var(--fs-md);--km-klein:.8}
-@media (max-width:640px){#komm-maquette.teamapp{--km-lead:var(--fs-sm);--km-klein:.84}}
+@media (max-width:40em){#komm-maquette.teamapp{--km-lead:var(--fs-sm);--km-klein:.84}}
 #komm-maquette.teamapp .rq-lead{font-size:var(--km-lead)}
 #komm-maquette.teamapp .km-regeln{font-size:calc(var(--km-lead) * var(--km-klein));line-height:calc(var(--km-lead) * 1.45)}
 

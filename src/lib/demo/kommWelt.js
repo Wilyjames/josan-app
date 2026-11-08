@@ -211,8 +211,11 @@ function bauen(jetzt) {
     F(4, "tankbeleg_anfordern", "Tankbeleg fehlt noch", 1, 0, 1, "dringend", "Überfällig", "Kraftstoff"),
     F(5, "schicht_bestaetigen", "Schicht bestätigen · geändert", 1, 0, 0, "dringend", "in 4 Std.", "MA-13"),
     F(6, "wochenplan_senden", "Dein Wochenplan · KW 46", 1, 0, 0, "heute_morgen", "morgen", "MA-13"),
-    F(7, "aushang_lesebestaetigung", "Aushang: Sicherheitsunterweisung", 8, 4, 0, "spaeter", "Mo. 09.11."),
-    F(8, "checkliste", "Unterweisung: Arbeiten im Gleisbereich", 5, 2, 0, "spaeter", "Mo. 09.11."),
+    // E8 (KOMM-DESIGN-9) : la source de la demande (quelle, B.ks3 270500 : n / m = Empfänger erledigt / gesamt, comme le serveur).
+    { ...F(7, "aushang_lesebestaetigung", "Aushang: Sicherheitsunterweisung", 8, 4, 0, "spaeter", "Mo. 09.11."),
+      quelle: { konv: "brett", art: "brett", name: "Schwarzes Brett", gruppe_typ: null, nachricht: null, n: 4, m: 8 } },
+    { ...F(8, "checkliste", "Unterweisung: Arbeiten im Gleisbereich", 5, 2, 0, "spaeter", "Mo. 09.11."),
+      quelle: { konv: "gruppe:komm-unt", art: "gruppe", name: "Unterweisung Gleisbereich", gruppe_typ: "unterweisung", nachricht: null, n: 2, m: 5 } },
     F(9, "checkliste", "✍️ STELLUNGNAHME ERBETEN", 1, 0, 0, "spaeter", "Di. 10.11.", "MA-4"),
     F(10, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 0, "spaeter", "Fr. 13.11."),
     F(11, "schicht_bestaetigen", "Schicht Mo., 16.11. bestätigen", 6, 4, 0, "spaeter", "Mo. 16.11."),
