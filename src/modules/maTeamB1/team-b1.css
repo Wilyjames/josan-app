@@ -115,3 +115,21 @@
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn{flex:none;width:auto;white-space:nowrap;border-radius:var(--sp-7)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{background:var(--flaeche);color:var(--tinte)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:last-child{background:transparent;color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--mx-auf-nacht) 40%,transparent)}
+
+/* B1-r6 (porte brute, bandes 120 + tol3, team.png) : le héros se lit comme sur l'image — surtitre en casse normale, blanc atténué ;
+   lieu en graisse normale ; pilules de 37 px ; pied plus bas. Surcharge sous .mx-team-held : la palette (.mx-hero) reste à A1. */
+.maapp .mx-team .mx-team-held .mx-k{font-size:var(--mx-fs-xs);font-weight:normal;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--mx-auf-nacht) 78%,transparent)}
+.maapp .mx-team .mx-team-held .mx-site{font-size:var(--mx-fs-lg);font-weight:normal}
+.maapp .mx-team .mx-team-held .mx-acts{margin-top:var(--sp-3)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn{height:calc(var(--sp-6) + var(--sp-1) + calc(var(--sp-1)/4));padding:0 var(--sp-3);font-size:var(--mx-fs-md)}
+/* dégradé du héros : sur l'image le vert FONCÉ est en haut à gauche, le clair à droite (la règle d'A1 ma-app.js L1254 les inverse : b→a). Mêmes jetons, ordre et angle de l'image. */
+.maapp .mx-team .mx-team-held.mx-hero{background:linear-gradient(110deg,var(--mx-team-held-a),var(--mx-team-held-b))}
+/* pied du héros et pilule « Ich bin da » comme sur l'image : compteur en disque blanc à chiffre vert, pied de 53 px, maison pleine et verte */
+.maapp .mx-team .mx-team-held-fuss{padding-block:calc(var(--sp-3) + calc(var(--sp-1)/2))}
+.maapp .mx-team .mx-team-held-fuss .mx-ub{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--sp-5) + calc(var(--sp-1)/4));height:calc(var(--sp-5) + calc(var(--sp-1)/4));border-radius:var(--sp-7);background:var(--flaeche);color:var(--mx-team-held-a)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{color:var(--mx-team-held-a)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child .mx-i{fill:currentColor}
+/* panneau « Wähle einen Chat » (bureau) : pastille verte de 56 px, bulle verte, texte plus petit — comme dk-team.png */
+.maapp .mx-tc .mx-tempty svg{box-sizing:content-box;width:calc(var(--sp-4) + var(--sp-1));height:calc(var(--sp-4) + var(--sp-1));padding:calc(var(--sp-4) + calc(var(--sp-1)/2));border-radius:var(--sp-4);color:var(--mx-team-held-b);background:color-mix(in srgb,var(--mx-team-held-b) 13%,var(--flaeche))}
+.maapp .mx-tc .mx-tempty small{font-size:var(--mx-fs-xs);line-height:1.5}
+.maapp .mx-tc .mx-tempty{padding-bottom:calc(var(--sp-7)*2 + var(--sp-3))}
