@@ -1,17 +1,33 @@
-# MA-DESIGN — Heute, en-tête, style commun de l'app MA
+# MA-DESIGN — palette MA (pour toutes les fenêtres) + Heute
 
-Source : coord/uebergabe · maquettes/ma-mitarbeiter-app.html.
-Périmètre (A, 08.11) : Heute, en-tête, ouverture, STYLE COMMUN. Plan/Stunden/Tank → MA-DESIGN-2 ;
-Team, Material, Profil, barre du bas → MA-DESIGN-3. Ordre A : transposition visuelle seule, aucun branchement neuf.
+Source unique (A, 08.11 reprise) : coord/uebergabe `maquettes/palette/` (INTEGRATION.md, ecrans/*.png).
+Le prototype MA (md-, ma-maquette.css, ma-shell.css) est RETIRÉ : il n'est plus une référence.
 
-Style commun (seul propriétaire : MA-DESIGN) — `import "../modules/ma-design/ma-stil.js"` :
-- `src/modules/ma-design/ma-maquette.css` : CSS de la maquette copié tel quel, classes préfixées `md-`, portée `.mad`.
-- `src/modules/ma-design/ma-shell.css` : jetons de la maquette sur `.maapp` (--shell, --gold, --paper, --card, --line…),
-  en-tête clair, Heute de la prod (mc-*, sm-*) habillé comme la maquette, mode sombre.
-- `src/modules/ma-design/icons.jsx` : les icônes IC de la maquette (`<Ic n="plan"/>`).
+## Palette (livrée, à prendre par toutes les fenêtres)
+- `src/styles/ma-app-tokens.js` (MA_APP_TOKENS_CSS) + `src/styles/ma-app.js` (MA_APP_CSS, MA_APP_DRUCK_CSS non branché),
+  branchés dans `QUALITAET_CSS` après MA_START_CSS. Classes `mx-` sous `.maapp`.
+- `ma-app.js` est FABRIQUÉ : `node scripts/maquette/palette-zu-modul.cjs <palette/files> src/styles/ma-app.js`
+  (fixed + safe-area pour barre/sheet/scrim/toast, .mx-side ≥ 1024, tabbar < 1024, anneau SVG, base du prototype sous :where()).
+- `scripts/maquette/md-zu-mx.cjs` : passe un JSX md- à la palette (mx-X si défini, sinon modificateur nu).
 
-| Écran | État | Captures |
+## Heute (palette)
+- `src/modules/ma-design/MaHeute.jsx` : 4 moments (vor / laeuft / nach / frei), données réelles (maHeute/logic,
+  useHeuteAufgaben, Sakra-Mappe, Aushänge, check-in par checkinAusfuehren D2), bureau 2 colonnes.
+- `MaHeuteTor.jsx` : la porte ; lit les props des éléments d'avant (Lage, SakraMappe) ; repli localStorage `ma.heute=alt`.
+- Seed de dev : `vorschau/heuteSeed.js` + `vorschau/HeuteVorschau.jsx` (jamais importés par l'app).
+- Banc : `src/modules/ma-design/__tests__/ma-heute-palette.test.jsx` (8).
+- App.jsx : EN ATTENTE du jeton L71 (import de MaHeuteTor) — question posée à A.
+
+## Mesures (seed, app à l'échelle des images 530/390, `ecart-bandes.cjs`, bandes 120 px recalées)
+| Moment | Écart par bandes | Image |
 |---|---|---|
-| Heute + en-tête | CSS livré ; App.jsx 3 lignes en attente du jeton (patch RAPPORTS/MA-DESIGN/heute-app-jsx.patch) | RAPPORTS/MA-DESIGN/heute-*.png |
+| vor | 12,48 % | RAPPORTS/MA-DESIGN/heute-palette-vor.jpg |
+| laeuft | 13,60 % | RAPPORTS/MA-DESIGN/heute-palette-laeuft.jpg |
+| nach | 13,69 % | RAPPORTS/MA-DESIGN/heute-palette-nach.jpg |
+| frei | 19,74 % | RAPPORTS/MA-DESIGN/heute-palette-frei.jpg |
+| bureau 1440 (zone de contenu) | 17,09 % | RAPPORTS/MA-DESIGN/heute-palette-dk.jpg |
+Porte < 5 % NON atteinte. Causes vues sur les images : les tailles des images sont celles du prototype en px, l'app
+suit FS_SKALA (INTEGRATION.md : « il faut le remesurer dans l'app ») ; l'en-tête (date, salut, cloche) est celui
+de la coque, pas de Heute ; quelques textes de données diffèrent (compteurs, avatars de Kontakte).
 
-Dernier état : 2026-11-08 — base coord/hotfix-accueil (App.jsx 22520), style commun poussé.
+Dernier état : 2026-11-08 ~05:00Z — palette 6f72c5f69e + c716bb694a poussées ; Heute palette commité, câblage App en attente.
