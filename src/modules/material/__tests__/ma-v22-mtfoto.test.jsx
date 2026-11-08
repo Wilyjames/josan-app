@@ -101,6 +101,10 @@ describe("MJ-F1 (C.rel-dt) · un nom de fichier LONG ne fait pas déborder la ca
     expect(regel(".ma-mat-foto-tx")).toMatch(/min-width:0/);
     expect(regel(".ma-mat-foto-tx b")).toContain("overflow-wrap:break-word");
   });
+  it("MJ-F1 (q3f3) : DANS la grille réelle, la piste et la carte peuvent rétrécir (.ma-mat-grid>*{min-width:0})", () => {
+    // la grille est en 1fr = minmax(auto,1fr) (styles.js) : sans ceci, le nom long élargit la piste (695 px à 320, mesuré).
+    expect(css()).toContain(".ma-mat-grid>*{min-width:0}");
+  });
   it("m-F2 : l'état « bereit » a aussi le fond vert doux de la maquette (jeton, pas de hex)", () => {
     expect(regel(".ma-mat-foto-btn.ok")).toContain("background:var(--st-ok-fl)");
   });

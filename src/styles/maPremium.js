@@ -99,6 +99,8 @@ ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
 .ma-mat-foto-ic{flex:0 0 auto;font-size:var(--fs-xl)}
 .ma-mat-foto-btn.ok .ma-mat-foto-ic{color:var(--st-ok)}
 .ma-mat-foto-tx{display:flex;flex-direction:column;min-width:0}
+/* MJ-F1 (C.rel-dt q3f3) : la grille 1fr = minmax(auto,1fr) et la carte garde min-width:auto — un nom long élargissait la piste (387 à 320). */
+.ma-mat-grid>*{min-width:0}
 .ma-mat-foto-tx b{font-size:var(--fs-md);overflow-wrap:break-word}
 .ma-mat-foto-tx small{font-size:var(--fs-xs);color:var(--tx-muted)}
 .ma-mat-foto-vorschau{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--linie)}
