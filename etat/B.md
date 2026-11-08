@@ -1413,3 +1413,4 @@ Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (R
 - 11:13Z B1-r6 RENDU aedec79603 (bureau 4,67 VERT, 390 5,96) relayé k4/css/cets/A ; M13 → 1b (useMemo deps) ; reste B1 : -bg avatars, pilule 390, typo, icône, sous-écrans B2, garde nurLesen, .seg2.
 - 11:14Z B2-r ouverte (session_013TyqLFJktetjcMTc4NDGF3, branche claude/ma-design-b1-sous) : sous-écrans B2 → palette + garde nurLesen ; B1-r6 (244k) finit petits points puis RECYCLE.
 - 11:15Z A : staging 2701–2704 dès ACCEPTÉ (fusion 7898) ; 18px OUI → jeton coque par 1b, puis nouvelle fenêtre k5 ; Profil : pas d'image (Wilfrid OK) → porte = conformité + beauté C. C : colonne = jeton 421 ; M2 cas W1–W3 → B.c1.
+- 11:17Z B3 RENDU 66ac4d3908 (M17, fusions, 64 cas) relayé css + A ; reste preuve rouges hérités, vitest complet, porte brute, KA, 7898.
