@@ -9,6 +9,8 @@
 //  maHeute/stil.js : la feuille de la coque (ma-app.js, 1b) n'est pas touchée.
 // ============================================================
 
+/** La cible tactile de 44 px (règle de la maison), en jetons : 48 − 4. */
+const ZIEL = "calc(var(--sp-7) - var(--sp-1))";
 
 export const MQ2_CSS = `
 .maapp .mq2-schirm{min-width:0}
@@ -33,10 +35,11 @@ export const MQ2_CSS = `
 .maapp details.mx-q-stretch{align-items:stretch}
 .maapp .mx-q-leer{padding:var(--sp-2) var(--sp-4)}
 .maapp .mx-kpi.mx-kpi.mx-kpi small.mx-q-titel{white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
-.maapp .mx-kpi.mx-kpi b.mx-q-saldo{white-space:nowrap;font-size:min(var(--mx-fs-2xl),4.85vw)}
+.maapp .mx-kpi.mx-kpi b.mx-q-saldo{white-space:nowrap;font-size:var(--mx-fs-2xl)}
 .maapp .mx-kpi.mx-kpi b.mx-q-neg,.maapp .mx-ur b.mx-q-neg{color:var(--st-gefahr)}
 .maapp .mx-seg.mx-q-rechts{margin-left:auto}
 .maapp .mx-info.mx-q-klein{font-size:var(--mx-fs-sm)}
+.maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 

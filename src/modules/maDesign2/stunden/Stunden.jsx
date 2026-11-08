@@ -225,9 +225,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
-            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat">{CHEV}</button>
+            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat" className="mx-q-ziel">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
-            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat">{CHEV}</button>
+            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat" className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
