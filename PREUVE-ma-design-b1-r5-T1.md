@@ -31,3 +31,19 @@ Relecteur : C.rel-cets · 08.11.
   - seed-prod-banc reste à exit 0 : ses 6 marques ne couvrent pas le seed B1 → banc aveugle.
 - paletteVersen.js (fichier d'A) : clés `chat:` versées telles quelles. DEV seul, à valider par A.
 - MAJEUR-1 (klassen 83/62) : non touché par ce delta.
+
+## Delta 2 · 2110f3dec9 (msxa)
+- Base fe359b50aa fusionnée. Invariants : App.jsx 22520.
+- klassen 0, schrift 33 contre la base 1/34 → MAJEUR-1 LEVÉ.
+  - team-b1.css et team-b2.css sont lues par le banc, avec témoin ;
+  - .ma-team-b1-* sont remplacées par .mx-team-huelle et .mx-team-fehler, définies.
+- Mineurs LEVÉS :
+  - ② exige l'objet entier : P1b (`…, fontSize: 13 }}`) → TUÉ ;
+  - ② balaie tout maTeamB1 : P3 (`style={{color:"red"}}` dans TeamMaB1) → TUÉ ;
+  - tailles en --mx-fs-*.
+- MAJEUR-2 (import du seed B1) LEVÉ pour le chemin B1 : gruppen.js → paletteLaden (import dynamique DEV). Aucune trace de « g-unt-gleisbereich », « unt-gleisbereich-ma13 », « team-unterweisungen » dans dist.
+- MAIS dist n'est PAS propre : dist/assets/App-*.js contient
+  - `Object.freeze({name:"MA-13",rolle:"Sakra",pastillen:…})` (SEED_PALETTE_NAV),
+  - et les données de src/modules/maTeamB2/seedPalette.maTeamB2.js (michId "ma-13", fil x44/x47 « Unterweisung: Arbeiten im Gleisbereich »).
+  La cause est le glob EAGER de la coque (seedPalette.js:93), corrigé sur claude/ma-design b2a76a1ed5 mais pas encore fusionné ici. seed-prod-banc (9 marques B1) ne voit ni rolle:`Sakra` ni le seed B2.
+- merge-tree avec claude/ma-design : CONFLIT dans scripts/maquette/seed-prod-banc.mjs (MARKEN) → union à faire (8 marques coque + 3 B1, avec la normalisation des citations).
