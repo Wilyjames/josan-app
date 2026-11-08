@@ -236,6 +236,13 @@
     ],
     "20261108250200": [
       "constraint:waechter_uhr.waechter_uhr_nichts_uebernommen"
+    ],
+    "20261108250500": [
+      "funktion:_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "funktion:ks_beleg_mahnungen_fuehren()",
+      "koerper:_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:ks_beleg_mahnungen_fuehren()",
+      "koerper:waechter_uhr_ticken()"
     ]
   }
 }
