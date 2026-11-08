@@ -2,7 +2,7 @@
 //  08.11.2026 · MA-DESIGN (A, inventaire MA M20, verdict 6s0s) — CIBLE 44 PX PARTOUT, à la souris comme au doigt.
 //  ① le jeton --mx-ziel (44 px) ; ② chaque geste trop bas reçoit une zone de clic invisible centrée, au moins --mx-ziel,
 //     sans toucher au dessin : Senden (.mx-mini / .mc-mini), « Verlauf ansehen » (.mx-tkv), boutons de Material (.mx-btn,
-//     .mx-mtu-f), barre latérale, pilules Team, « Anträge & Belege », « Zum Plan » / « Team öffnen » (.mx-r), semaine (.mx-ib) ;
+//     .mx-mtu-f), barre latérale, pilules Team, « Anträge & Belege », « Zum Plan » / « Team öffnen » (.mx-r), semaine (.mx-ib), avatar du bouton Menü (.mx-avb, C 11:06Z) ;
 //  ③ là où la zone ne suffit pas, la cible devient vraie (barre latérale, avis de notification) ou la rangée qui rogne
 //     garde sa place (pilules : 2 px de marge intérieure repris par la marge).
 //  Sonde (elementFromPoint à ±21,5 px du centre, 1374 px) : Team, Tank, Material sans cible trop petite chez la coque.
@@ -21,7 +21,7 @@ describe("Cible 44 px partout (M20)", () => {
   it("② la zone invisible couvre les gestes relevés", () => {
     const m = LISTE.exec(MA_APP_CSS);
     expect(m, "règle ::after de la cible").toBeTruthy();
-    for (const k of [".mx-mini", ".mc-mini", ".mx-tkv", ".mx-btn", ".mx-mtu-f", ".mx-side nav button", ".mx-tseg button", ".mx-einr", ".mx-r", ".mx-ib", ".nbell-ruf-b", ".nbell-ruf-x"])
+    for (const k of [".mx-mini", ".mc-mini", ".mx-tkv", ".mx-btn", ".mx-mtu-f", ".mx-side nav button", ".mx-tseg button", ".mx-einr", ".mx-r", ".mx-ib", ".mx-avb", ".nbell-ruf-b", ".nbell-ruf-x"])
       expect(m[1].split(","), k).toContain(k);
     expect(MA_APP_CSS).toContain(`.maapp :is(${m[1]}){position:relative}`);
   });
