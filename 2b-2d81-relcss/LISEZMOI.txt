@@ -1,0 +1,1 @@
+2b 2d81703b86 — C.rel-css. rs.cjs Plan + Stunden : 16 tailles × clair/sombre réel (cibles, débordements, rognés). vf.cjs : « Meine Verfügbarkeit » sur une semaine vide (mid=ma-2) 4 tailles × 2 thèmes, puis tap qui ouvre la Verfügbarkeit. p2m.cjs : fin de Plan à 32 px au-dessus de la barre (390) et au bas de l écran au bureau (padding 32).
