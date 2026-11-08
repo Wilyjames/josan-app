@@ -1,3 +1,4 @@
 # mutants C.rel-trig sur 250800 (bancs uk-bedarf + ks joués ensemble)
 # U1 verrou uk ôté → tué ; U2 CHECK + uk-leerstand → tué ; U3 CHECK sans ks → tué ; U8 demo:plan:index → tué
 # U4 retrait sans filtre → SURVIT ; U5 retrait par quelle seule → SURVIT ; U6 bloc ks ôté du tick → SURVIT ; U7 semaine finie +7 → SURVIT
+# ronde 2 (d229a3acbd) : U4 U5 U6 U7 J1 J2 tués ; J3 (regeln illisible = {}) survit, non bloquant
