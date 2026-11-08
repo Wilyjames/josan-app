@@ -38,6 +38,9 @@ const MA1 = "00000000-0000-4000-8000-0000035c0001";
 const MASTER = "00000000-0000-4000-8000-0000035c0002";
 const NAME = "Anna Muster";
 
+// Horloge fixée (un lundi) : sans elle, le banc dépend du jour de la semaine — le dimanche, les Schichten
+// lun.–mer. sont passées, donc archivées, et ① rougit pour une raison de calendrier. Seul Date est figé.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-10-26T09:00:00Z") });
 const montag = (() => { const d = new Date(); const t = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - t); return d.toISOString().slice(0, 10); })();
 const tagIso = (n) => { const d = new Date(montag + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -171,7 +174,7 @@ beforeAll(async () => {
   DISPO = await welt(MASTER);
   EIGEN = await welt(MA1);
 }, 600000);
-afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (db) await db.close(); });
+afterAll(async () => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); if (db) await db.close(); });
 
 describe("r35 A4/A8 · viewAsMa zeigt genau, was die MA-Sitzung zeigt", () => {
   it("die Dispo liest die Welt ganz, der MA nur seinen Teil (sonst wäre der Vergleich leer)", () => {
