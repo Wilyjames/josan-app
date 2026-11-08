@@ -58,3 +58,20 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 - 08.11 : d vert (260900) ; m02 vert.
 - 08.11 : f vert (260950) ; m02 vert ; wache1 = les 8 tables de la base.
 - 08.11 : base 9f5a2c069c fusionnée (CSS seul). a corrigé : code du drole au lieu du libellé (rechte vert).
+
+## API pour le client (KOMM-6, B1-r4) — rien n'est posé tant que A ne l'a pas fait
+- **e · groupe Dispo / « Ganzes Team »** — `dispo_gruppe_senden(p_id text, p_inhalt jsonb)` → `{id, neu}`. p_inhalt en plus de 240500 :
+  - `{art:'frage', text, antworten:[2..4 chaînes ≤ 40]}` ;
+  - `{art:'aufgabe', titel, faellig?:'AAAA-MM-JJ', text?}` (droit sonder.aufgabe_geben, sinon 42501) ;
+  - `{art:'erinnerung', text, sichtbarAb:<instant>}` (rendu en ISO UTC) ;
+  - `dringend:true` sur toute art.
+  Lecture : `dispo_gruppe_lesen` rend inhalt tel quel (art, antworten, faellig, sichtbarAb, dringend). 22023 = contenu refusé.
+- **c · fil Alle typé** — `team_alle_senden(p_id text, p_inhalt jsonb)` → `{id, neu}`, avec `{text, art?:'nachricht'|'erinnerung', frist?:'AAAA-MM-JJ' (obligatoire pour erinnerung, interdit sinon), dringend?:true}`. L'ancienne `team_alle_senden(p_id, p_text)` reste.
+  `team_alle_erledigt_setzen(p_id text)` → boolean (true si neu ; 22023 si ce n'est pas une Erinnerung vivante).
+- **team_alle_lesen(p_seit?)** → `{nachrichten:[…], zaehler:{dispo, baustelle}}`. Chaque message : `id, ts, wer, seite ('dispo'|'baustelle'), mein, text, zurueckgezogen, gelesen`, et en plus seulement quand c'est vrai :
+  - c : `art:'erinnerung', frist, erledigt` (le mien) ; `dringend:true` ;
+  - a : `drole` (auteur Dispo : le code, à écrire avec DROLE_LABEL) ou `funktion` (auteur MA : 1re funktion de sa fiche, brute, ex. « SAKRA ») ;
+  - d : `leser` (mes messages seulement) = nombre de lecteurs, l'auteur exclu. « Lu par tous » côté client : `leser >= zaehler.dispo + zaehler.baustelle - 1` (un lecteur parti depuis compte encore, d'où ≥).
+- **b · réactions sur Alle** — `team_reaktion_setzen('team:alle', <id message Alle>, emoji|null)` ; `team_reaktionen_lesen('team:alle')` → lignes `{nachricht_id, emoji, anzahl, meine, namen}`. Six emojis fixes ; null = retirer.
+- **f · liste des groupes Team** — `team_gruppen_meine()` : chaque groupe en plus `letzte:{text, am, wer, mein}` et `ungelesen` (int) ; `offen` = confirmations dues, inchangé. `team_gruppe_gelesen_setzen(p_gruppe uuid)` → timestamptz (à appeler à l'ouverture du fil).
+- **g · statut Dispo (Profil « Info »)** — écrire : `dispo_status_setzen(p_text, p_emoji, p_bis?)` (150050, existant) ; lire : `dispo_status_lesen()` → `[{id, wer, status:{text, emoji, bis}}]` ou null hors Dispo ; statut expiré caché. Sous viewAs : ne pas l'appeler pour écrire ; la lecture n'écrit rien.
