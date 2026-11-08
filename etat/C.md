@@ -1,5 +1,5 @@
-# ÉTAT C — SYNC 15:52Z 08.11.2026
-Arbre : coord/train-ecrans-1 21c2015678 (= b407 + artefacts). Charte premium. Sombre = html[data-theme] tenu + fond mesuré.
-Têtes : coque e5e4 · 2b f513 (2c, REJ) · B1 1af9 (recyclage → B1-r9) · B3 58a4 · c1 76d3 · c2 851b · KOMM-9 ef0d (recyclage) · KOMM-10 dccd (N1) · hex 006c ✓ · B.droits 7e3e ✓.
-Prioritaires : FINITIONS 73c7 (k4) ; URGENT réseau palette → supabase (aud).
-Suite b407 part_06–08 rendue à A (zx8z).
+# ÉTAT C — GEL 16:20Z 08.11.2026 (ordre de Wilfrid via A eh4s)
+- Revues lot par lot ARRÊTÉES. Fenêtres de revue gelées (verdict fini sous 10 min, puis stop).
+- Exception : aud poursuit l'URGENT réseau palette → supabase (bloque le staging).
+- Rendu à A : suite b407 part_06–08 (zx8z) ; FINITIONS par k4 (bi32) ; GEL (j9ih).
+- Prochaine tâche : UNE revue de l'arbre final envoyé par A, répartie sur k4, css1, css2, dt, cets1, cets2 et aud, puis verdict consolidé à A.
