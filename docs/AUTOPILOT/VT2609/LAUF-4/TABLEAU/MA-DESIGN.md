@@ -41,18 +41,34 @@ FG « MA-14 fährt », check-in 06:52, Zur Unterschrift 3, cloche 5, pastilles).
 vor 12.35 %, läuft 10.68 %, nach 12.45 %, frei 26.11 % — reste : liste « Für dich/Vor deiner Schicht » (magasins
 Plan/Tank/Team), Kontrolle BS-014 (aucun semis de Kontrolle hors Kaiserslautern), Josan-Hinweis (Nachweise du profil).
 
-Écarts acceptés (A) : Kontrolle 1/2 signable en läuft/nach (rien d'inventé) ; Josan-Hinweis Führerschein (le dossier
-ne naît que d'une pièce obligatoire expirée au jour d'une Schicht du plan — pas de type obligatoire ni de Schicht
-KW 49 fabriqués) ; poids 800, pouce 44 px, halo → ombre intérieure, FS_SKALA.
+## État (08.11, 07:15)
+- Fin de page : sous la mx-tabbar, `.macontent:has(.mx-page)` garde `--sp-4` (la safe-area est déjà dans le 84 px de `.maapp`) ; Heute à 390 : 17 px entre la dernière carte et la barre. Stunden/Plan ne sont pas encore en mx-page sur cette branche : 120/136 px, rien de caché.
+- `.mx-ur` nowrap, wrap sous 360 px (la carte Urlaub vient de 2b : non rendue ici).
+- Mineur-5 (⑤ en jsdom) : en attente, aucune bibliothèque DOM dans le dépôt.
 
-Écarts restants déclarés (verdict C.rel-k4, 08.11 ~06:15Z) — Heute coque entière, monde de MA-DESIGN seul :
-vor 10.51 · läuft 10.94 · nach 11.75 · frei 27.90 % (bandes 120 + tol 3). Causes, chacune acceptée ou hors de ce lot :
- · libellés des tâches : ceux de la maison (« Leistungsnachweis offen » 1 au lieu de « 3 Leistungsnachweise offen »,
-   « Einweisung · geplant · Pflicht » au lieu de « Einweisung SAS · 06:45 », « Schwarzes Brett » au lieu de
-   « Arbeiten im Gleisbereich », « Schicht bestätigen » + « 4 Schichten » au lieu de « 5 offen ») — même nombre (10) ;
- · Tankbeleg (magasin Tank), Fahrgemeinschaft « Ich komme? » du lundi (semis FG, 2b) ;
- · Kontrolle « QM-Freigabe der Vorlage » au lieu de « Feststellungen » (la Freigabe naît au semis « qualitaet », après) ;
- · Material, LN BS-021 (client de 2b) dans le monde complet ; Josan-Hinweis ; Kontrolle 1/2 (läuft/nach) ;
- · frei : la liste « Für dich » (sources des autres fenêtres) et la carte Josan ;
- · tolérés : FS_SKALA, 800, pouce 44 px (lien Fahrgemeinschaft du héros), halo → ombre intérieure.
+## État (08.11, ~07:50) — ordre « tout corriger » (plus aucun écart accepté)
+Mesure BRUTE, coque entière, 390 px à l'échelle 530/390, bandes 120 + tol 3 :
+vor 6.05 · läuft 5.82 · nach 10.03 · frei 10.00 %.
+Corrigé ici : couleurs de l'image (ma-app-tokens.js, sous .maapp), halo et or en dégradé, tailles mesurées sur l'image
+(--mx-fs-* à la racine .maapp), en-tête (pas, pastille dans la cloche), héros (Chat läuft, lien FG hors flux),
+Zur Unterschrift à 4 documents (Kontrolle et LN BS-014 en attente), titres courts, « Schichten bestätigen » en une ligne,
+Alles zur Schicht (BS-014, Kontakte, « N zu unterschreiben », Betra/SiPla, Schicht-Chat sur une ligne, ses non-lus),
+« ✓ 1 heute erledigt » (le check-in), barre du bas de 60 px, titres de carte sans la hauteur du pouce.
+Seule exception : les cibles de 44 px (RAPPORTS/MA-DESIGN/cibles-44px.png, image et app côte à côte).
+Reste, avec son propriétaire :
+ · MA-2 (maHeute/aufgabenQuellen.js) : libellés PSA / Einweisung SAS · 06:45 / Unterweisung / FG / Tankbeleg, ordre ;
+ · B3 : Tankbeleg KA-118 ; A2 : FG du mardi, Schichten confirmées en frei, « Nichts mit Frist heute » ;
+ · B1-r4 : 3 messages non lus de MA-13 dans le fil BS-014 KW 46 (le câblage les lit) ;
+ · Josan-Hinweis Führerschein : il faut une Schicht de MA-13 après le 30.11 et un type de document obligatoire (Plan) ;
+ · LN BS-021 « Version 2 · 2/5 », Checkliste « 2/3 », Kontrolle « 1/2 » : signatures d'autres personnes (à poser par la porte).
 
+État 08.11 · tête 7587b5ce0a : brut vor 5,16 · läuft 6,84 · nach 13,44 (7,97 si une Schicht finie garde PSA/Präsenz ouvertes, question posée à A) · frei 8,75 %.
+ · fait : liste Heute (aufgabenQuellen, ordre et libellés de la palette, bancs + mutants), LN abgelehnt d'abord, « 1 heute erledigt » = Einweisung Pflicht soldée, Josan Führerschein (KW 49 DEV + type obligatoire 150 SA) ;
+ · reste à moi : coque Plan (cloche/semaine, boutons 1128–1129, .acc, bureau), « Vor Ort seit » vert, frei KW 45 + NS, stil.js 10px, .mc-frist, --mx-team-*, signatures des autres.
+
+État 08.11 · tête b66d13eeb2 : brut vor 5,12 · läuft 6,81 · nach 13,18 (7,97 si PSA/Präsenz restent ouvertes après la Schicht — question à A) · frei 9,19 %.
+ · fait : « Vor Ort seit » vert de l'image, pas du héros, frei « KW 45 · 🌙 Nicht stören », bureau sans avatar dans l'en-tête (menu par le panneau),
+   barre du bas, stil.js sans 10px, .mc-frist, jetons --mx-team-*, signatures des autres (Checkliste 2/3, Kontrolle 1/2) ;
+ · .acc déjà neutre sous .maapp (ma-start.js r363.8) ; boutons Bestätigen / Noch unsicher / Ablehnen : libellé entier (passe à la ligne) ;
+ · reste : LN BS-021 « Version 2 · 2/5 » (5 zones : autre modèle ou feuilles), Unterweisung « Arbeiten im Gleisbereich · bis Di., 10.11. »
+   (source = l'Unterweisung de Team, pas l'Aushang), « Profil · Sakra » du panneau (rolle non passé par App.jsx).
