@@ -39,11 +39,13 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   const praesenz = useDispoPraesenz();
   return (
     <div className="dt-tab-rahmen">
-    <TeamPushHinweis toast={toast} />
-    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>
+    {/* 08.11.2026 · KOMM K1 (C.rel-k4) : Team = le chat seul, sur toute la page — rien au-dessus. Le bandeau
+        des notifications et les Gruppen entrent dans la colonne de la liste (seiteKopf / seiteFuss). */}
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
-      onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
+      onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles}
+      seiteKopf={<TeamPushHinweis toast={toast} />}
+      seiteFuss={<Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>} />
     </Suspense>
     <Suspense fallback={null}>
     <AlleMitarbeiterKanal tt={tt} nurLesen={!!nurLesen} toast={toast} />

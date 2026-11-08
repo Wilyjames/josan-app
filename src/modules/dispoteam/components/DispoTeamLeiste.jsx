@@ -4,11 +4,13 @@
 //  (grüner Punkt, Profil, seit wann) — NUR die Verbundenen (Inhaber). Ein
 //  Klick öffnet das Gespräch im Fenster der Kopfleiste (`dispoTeamOeffnen`).
 //  Nur auf den Schirmen der Kommunikation-Zentrale (gemeinsam/zentralen.js).
+//  08.11.2026 · KOMM K1 (C.rel-k4) : NICHT auf Team (`showroom`) — Team ist der Chat allein,
+//  auf der ganzen Seite ; « Team online » bleibt auf den anderen Schirmen (Maquette 10-Team).
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { zentraleBand } from "../../gemeinsam/zentralen.js";
+import { zentraleBand, TEAM_KOPF } from "../../gemeinsam/zentralen.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
@@ -20,7 +22,7 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
   const praesenz = useDispoPraesenz();
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, { email, kontoId: (account && account.id) || "" }), [dispoMsgs, email, account]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
-  if (!z || z.id !== "kommunikation" || !email) return null;
+  if (!z || z.id !== "kommunikation" || !email || view === TEAM_KOPF) return null;
   return (
     <section className="dt-leiste no-print" aria-label={tt("Dispo-Team")} data-anker="dispoteam.leiste">
       <div className="dt-leiste-kopf">
