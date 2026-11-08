@@ -38,7 +38,18 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [laeuft, setLaeuft] = useState(null);
   const [grund, setGrund] = useState(null);
   const [verlassen, setVerlassen] = useState(null);
-  if (fehler) return <div className="mx-team mx-team-embed"><p className="mx-team-sys" role="alert">{LADEFEHLER}</p></div>;
+  // m2 (C.rel-k4) : la voie d'erreur sur la palette (.mx-chat + .mx-sysm), comme les autres états.
+  if (fehler) {
+    return (
+      <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe.fehler">
+        <div className="mx-ch-h">
+          <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
+          <span className="mx-tx"><b>{"Gruppe"}</b></span>
+        </div>
+        <div className="mx-msgs"><div className="mx-sysm" role="alert"><TeamB2Icon id="info" />{LADEFEHLER}</div></div>
+      </div>
+    );
+  }
   const onBestaetigen = async (nid) => {
     setLaeuft(nid);
     try {

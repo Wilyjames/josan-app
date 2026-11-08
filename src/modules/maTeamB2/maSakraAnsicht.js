@@ -11,8 +11,8 @@ export const SAKRA_HINWEIS = "Sakra-Kanal: LN-Management schreibt hier allen Sak
 
 /** Le libellé du rôle de l'auteur ; « Sakra » pour un Sakra, rien si inconnu. */
 export const rolleLabel = (r) => (r === "sakra" ? "Sakra" : ((KANAL_ROLLEN.find((x) => x.drole === r) || {}).label || ""));
-/** La teinte du nom : la direction d'une couleur, les Sakras d'une autre (couleurs de la maquette). */
-export const senderFarbe = (r) => (r === "sakra" ? "var(--mx-team-texte-1)" : "var(--mx-team-b2-fest-2)");
+/** La teinte du nom, en jetons MA (m1, C.rel-k4) : les Sakras en bleu d'info, la direction en or. */
+export const senderFarbe = (r) => (r === "sakra" ? "var(--st-info)" : "var(--mx-gold-tief)");
 
 export function maSakraAnsicht(store, { michId = null, michName = "", baustelle = null, jetzt = null } = {}) {
   const { nachrichten, gepinnt, bilanz } = kanalSichtFuerLeser(store, { michId, michName });

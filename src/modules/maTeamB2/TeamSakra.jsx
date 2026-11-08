@@ -27,7 +27,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
           <Fragment key={n.id}>
             {n.tag && <div className="mx-sysm">{n.tag}</div>}
             <div className={"mx-bm" + (n.mein ? " me mx-me" : "")} data-mid={n.id}>
-              {!n.mein && n.erste && <div className="mx-who">{n.wer}{n.rolle && <small>{" · " + n.rolle}</small>}</div>}
+              {!n.mein && n.erste && <div className="mx-who" style={{ color: n.farbe }}>{n.wer}{n.rolle && <small>{" · " + n.rolle}</small>}</div>}
               <div className="mx-bb">
                 <span className="mx-txt">{n.text}</span>
                 {n.bezug && <span className="mx-b2-ort"><I id="ort" />{n.bezug}</span>}

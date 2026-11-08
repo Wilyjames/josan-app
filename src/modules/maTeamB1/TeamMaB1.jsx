@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7 ; MaFuerDich) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -15,6 +15,14 @@ import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
 import MaFuerDich from "../anforderungen/components/MaFuerDich.jsx";
+import SakraKanal from "../ln/components/SakraKanal.jsx";
+import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
+import { BrettAlsKanal } from "../anschlaege/brettKanal.js";
+import { istSakra } from "../ln/logic.js";
+import { maAnsichtLesequittung } from "../../lib/roles.js";
+import { useNotifications } from "../notifications/hooks.js";
+import { zaehleUngelesen } from "../notifications/logic.js";
+import DispoFaden from "./DispoFaden.jsx";
 import TeamChats from "./TeamChats.jsx";
 import TeamGesendet from "./TeamGesendet.jsx";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
@@ -24,22 +32,41 @@ function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
 }
 
-function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = false, einreichen = null, onDisposition = null, onMitteilungen = null, tt = (s) => s }) {
-  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen
+// bureau (≥ 1024 px, comme la palette) : liste | volet ; le fil s'ouvre dans le volet droit
+const BREIT = "(min-width: 1024px)";
+function useBreit() {
+  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT) : null;
+  const [b, setB] = useState(() => !!(mq && mq.matches));
+  useEffect(() => { if (!mq) return undefined; const f = (e) => setB(e.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, [mq]);
+  return b;
+}
+
+function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
+  // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
+  const quittiert = maAnsichtLesequittung(viewAs).quittiert;
+  // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
+  const glocke = useNotifications(me && me.id ? { art: "ma", id: me.id } : { art: "ma", id: null });
+  const mitteilungen = me && me.id ? zaehleUngelesen(glocke.list) : 0;
+  const [dispoThema, setDispoThema] = useState("allgemein");
+  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen | sakra | brett
   const [aktiv, setAktiv] = useState(null);
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const michId = (me && me.id) || null;
-  const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke });
+  const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
+
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const gesendet = useTeamMaGesendet(name);
+  const breit = useBreit();
   const zurueck = useCallback(() => { setAktiv(null); setAnsicht("list"); setMarke((m) => m + 1); }, []);
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
     if (z.art === "alle") return setAnsicht("alle");
     if (z.art === "gruppe" || z.art === "unterweisung") return setAnsicht("gruppen");
-    if (z.art === "dispo") return onDisposition && onDisposition();
+    if (z.art === "dispo") return setAnsicht("dispo");   // M4 : le fil MA ↔ Dispo (sendDispo de prod)
+    if (z.art === "sakra") return setAnsicht("sakra");
+    if (z.art === "brett") return setAnsicht("brett");
     if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
@@ -50,7 +77,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
       setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: z.titel }, archiviert: !!b.archiviert });
       setAnsicht("fil");
     }
-  }, [zeilen, onDisposition, tt]);
+  }, [zeilen, tt]);
 
   const tab = useCallback((v) => {
     if (v === "bell") return onMitteilungen && onMitteilungen();
@@ -59,12 +86,20 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
     setAnsicht("list");
   }, [onMitteilungen]);
 
-  if (ansicht === "fil" && aktiv) {
-    return <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-      onZurueck={zurueck} onDirekt={() => {}} onEinreichen={einreichen ? (e) => einreichen(e) : null} />;
-  }
+  const fil = ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onDirekt={() => {}} onEinreichen={(e) => {
+      // comme MaChat de prod : « an die Disposition » ouvre le fil Dispo sur son sujet
+      if (e && e.faden === "disposition") { setDispoThema(e.topic || "allgemein"); setAktiv(null); setAnsicht("dispo"); return; }
+      if (einreichen) einreichen(e);
+    }} /> : null;
+  const dispo = ansicht === "dispo" ? <DispoFaden me={me} name={name} msgs={msgs} setMsgs={setMsgs} toast={toast || (() => {})} tt={tt} nurLesen={nurLesen}
+    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} /> : null;
+  if (fil && !breit) return fil;
+  if (dispo && !breit) return dispo;
   if (ansicht === "alle") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
+  if (ansicht === "sakra") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
+  if (ansicht === "brett") return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   if (ansicht === "sent") return <TeamGesendet gruppen={gesendet || []} />;
   if (ansicht === "todo") {
     return <div className="ma-team-b1-fil"><Zurueck onZurueck={zurueck} tt={tt} />
@@ -73,9 +108,9 @@ function TeamMaB1Innen({ data, name, me, msgs = [], toast = null, nurLesen = fal
   }
   return (<>
     {fehler && <p className="ma-team-b1-fehler" role="alert">{fehler}</p>}
-    <TeamChats zeilen={zeilen} zahlen={{ ...zahlen, fuerDich: offen.n, mitteilungen: 0 }} held={held} nurLesen={nurLesen}
+    <TeamChats zeilen={zeilen} zahlen={{ ...zahlen, fuerDich: offen.n, mitteilungen }} held={held} nurLesen={nurLesen}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={() => einreichen && einreichen({ seg: "neu" })}
-      onAntraege={() => einreichen && einreichen({ tab: "antraege" })} />
+      onAntraege={() => einreichen && einreichen({ tab: "antraege" })} breit={breit} rechts={fil || dispo} />
   </>);
 }
 

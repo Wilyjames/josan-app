@@ -16,8 +16,8 @@ const datum = (iso) => {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
 };
 
-/** La teinte du nom de l'auteur (couleurs de la maquette : Verwaltung d'une couleur, la direction d'une autre). */
-export const autorFarbe = (r) => (r === "verwaltung" ? "var(--mx-team-b2-fest-1)" : "var(--mx-team-b2-fest-2)");
+/** La teinte du nom de l'auteur, en jetons MA (m1, C.rel-k4) : la Verwaltung en lila, la direction en or. */
+export const autorFarbe = (r) => (r === "verwaltung" ? "var(--lila)" : "var(--mx-gold-tief)");
 
 export function maBrettAnsicht(liste, { lesungen = {}, leserId = null, jetzt = null } = {}) {
   let vorher = null;

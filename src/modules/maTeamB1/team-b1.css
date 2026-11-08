@@ -1,0 +1,69 @@
+/* Team MA (B1-r2) — module ÉCRIT À LA MAIN, seulement pour ce que la palette MA n'a pas
+   (src/styles/ma-app.js, section « Team » : .mx-tph, .mx-tseg, .mx-trow, .mx-cav, .mx-ub, .mx-tdk…).
+   JETONS MA SEULEMENT (ma-app-tokens.js + tokens de la maison cités par la palette) : aucune couleur écrite,
+   aucun jeton --mx-team-* de couleur. Rejet C.rel-k4, M1/M2. */
+
+/* les règles globales de l'app sur les éléments nus (button min-height 44, aria-pressed animé) */
+.maapp .mx-team button{min-height:0}
+.maapp .mx-team [aria-pressed="true"]{animation:none}
+
+/* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
+.maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-team){max-width:none}}
+.maapp .mx-team{position:relative;padding-bottom:84px;background:var(--grund)}
+
+/* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
+.maapp .mx-team-push{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 10px 8px 8px;border-radius:14px;background:var(--mx-info-fl);color:var(--tinte);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-info) 18%,transparent)}
+.maapp .mx-team-push-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--st-info);flex:none}
+.maapp .mx-team-push-ic svg{width:18px;height:18px}
+.maapp .mx-team-push .mx-tx{flex:1;min-width:0;hyphens:manual}
+.maapp .mx-team-push b{display:block;font-size:var(--fs-sm);font-weight:var(--fw-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-team-push small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-team-push .mx-btn{height:32px;padding:0 10px;border-radius:999px;font-size:var(--fs-sm);background:var(--st-info);color:var(--mx-auf-nacht);flex:none}
+.maapp .mx-team-push .mx-ib0{width:28px;height:28px;flex:none}
+
+/* héros : la palette (.mx-hero) + un en-tête cliquable et un pied « offene Punkte » */
+.maapp .mx-team-held{margin:0 16px 10px}
+.maapp .mx-team-held-kopf{display:block;width:100%;text-align:left;color:inherit;background:none;padding:0}
+.maapp .mx-team-held-kopf>span{display:block}
+.maapp .mx-team-held-fuss{display:flex;align-items:center;gap:10px;width:calc(100% + 36px);margin:14px -18px -16px;padding:12px 18px;color:var(--mx-auf-nacht);
+  background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:1px solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
+.maapp .mx-team-held-fuss>span:first-of-type{flex:none}
+.maapp .mx-team-held-fuss>span:last-child{margin-left:auto}
+.maapp .mx-team-ueber{font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-stark);padding:2px 8px;border-radius:9px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+
+/* lignes : heure et pastille d'un fil non lu, coche « lu par tous » */
+.maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
+.maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
+.maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--st-info)}
+.maapp .mx-team .mx-trow.arch>small{margin-left:auto;color:var(--mx-gold-tief);font-weight:var(--fw-stark)}
+/* téléphone : la palette range « Anträge & Belege » dans l'en-tête (.mx-top .mx-einr) et cache .mx-tl-head ; tant que
+   l'en-tête de A1 ne porte pas ce bouton, la ligne reste montrée (sans le titre, comme la palette) pour ne pas perdre le geste */
+@media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head{display:flex}}
+.maapp .mx-team .mx-tseg button{white-space:nowrap}
+
+/* bouton flottant « Neue Nachricht » (au-dessus de la barre du bas) */
+.maapp .mx-team-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  background:var(--akzent);color:var(--auf-akzent);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--akzent) 80%,transparent)}
+.maapp .mx-team-fab svg{width:24px;height:24px}
+
+/* bureau : la palette (.mx-tdk) dans la page qui défile — le volet reste en vue */
+.maapp .mx-team-dk{height:auto;align-items:start}
+.maapp .mx-team-dk>.mx-tl{overflow:visible;padding-top:12px}
+.maapp .mx-team-dk>.mx-tc{position:sticky;top:0;min-height:min(760px,calc(100vh - 160px))}
+.maapp .mx-team-dk .mx-team-fab{position:sticky;bottom:84px;margin:0 16px 0 auto;display:grid}
+
+/* Gesendet : le second sélecteur (Offen | Gesendet) sur .mx-tseg à deux colonnes ; Abgelehnt grisé, sans bouton */
+.maapp .mx-team .mx-tseg.mx-team-seg2{grid-template-columns:repeat(2,1fr)}
+.maapp .mx-team .mx-team-abt{align-items:center;gap:10px}
+.maapp .mx-team .mx-sub.mx-team-aus{cursor:default;color:var(--tx-muted)}
+.maapp .mx-team .mx-sub.mx-team-aus .mx-cav{filter:grayscale(1);opacity:.55}
+.maapp .mx-team .mx-sub.mx-team-aus b{color:var(--tx-muted)}
+.maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on{color:var(--tx-muted)}
+.maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on i{background:var(--mx-blass)}
+.maapp .mx-team .mx-sub .mx-team-grund{white-space:normal;color:var(--tx-body);margin-top:2px}
+
+/* fil Disposition : le sujet (Thema) dans la barre d'écriture de la palette */
+.maapp .mx-team-dispo{min-height:60vh}
+.maapp .mx-team-dispo .mx-team-thema{height:42px;border:0;border-radius:21px;padding:0 10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte);font-size:var(--fs-md);max-width:110px}

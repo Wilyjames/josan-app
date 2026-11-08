@@ -1,0 +1,40 @@
+// 08.11.2026 · LAUF 4 · B1-r2 — les lignes Sakra-Kanal, Qualitätsstelle et Schwarzes Brett de la maquette,
+// nourries par les magasins de prod : Sakra-Kanal = kanalSichtFuerLeser (ln, membre Sakra seulement),
+// Qualitätsstelle = fil d'Abteilung « qm » (meineAbteilungsFaeden), Schwarzes Brett = useAnschlaege (liste + ungelesen).
+import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { chatsZeilen } from "../chatsZeilen.js";
+import TeamChats from "../TeamChats.jsx";
+
+const JETZT = new Date("2026-11-09T09:00:00");
+const EIN = {
+  sakra: { nachrichten: [{ vonName: "MA-9", text: "alt", ts: "2026-11-08T08:00:00" }, { vonName: "MA-20", text: "BS-033 ist hochgeladen.", ts: "2026-11-09T08:20:00" }], bilanz: { ungelesen: 2 } },
+  brett: { liste: [{ id: "a1", titel: "Neue Sicherheitsunterweisung", von: "MA-1", ts: "2026-11-09T07:30:00" }], ungelesen: 1 },
+  abtFaeden: [{ abteilungId: "qm", konvId: "k-qm", abteilung: { id: "qm", label: "Qualitätsstelle" }, letzterVon: "QM", letzterText: "Deine Erklärung ist gefragt", vomBuero: true, letzteTs: "2026-11-09T07:12:00", ungelesen: 1 }],
+  dispo: { maId: "ma-13", msgs: [] },
+  jetzt: JETZT,
+};
+
+describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
+  const z = chatsZeilen(EIN);
+  const titel = z.map((r) => r.titel);
+  it("trois lignes, dans l'ordre de la maquette (Disposition, Sakra-Kanal, Qualitätsstelle, Schwarzes Brett)", () => {
+    expect(titel).toEqual(["Disposition", "Sakra-Kanal", "Qualitätsstelle", "Schwarzes Brett"]);
+  });
+  it("Sakra-Kanal : dernier message « MA-20: … », heure, non lus du lecteur", () => {
+    const s = z.find((r) => r.art === "sakra");
+    expect(s).toMatchObject({ vorschau: "MA-20: BS-033 ist hochgeladen.", zeit: "08:20", ungelesen: 2 });
+  });
+  it("Schwarzes Brett : dernier Aushang « MA-1: Aushang: … », non lus", () => {
+    const b = z.find((r) => r.art === "brett");
+    expect(b).toMatchObject({ vorschau: "MA-1: Aushang: Neue Sicherheitsunterweisung", zeit: "07:30", ungelesen: 1 });
+  });
+  it("pas de Sakra-Kanal pour un non-Sakra (sakra null), pas de Brett sans Aushang", () => {
+    const t = chatsZeilen({ ...EIN, sakra: null, brett: { liste: [], ungelesen: 0 } }).map((r) => r.art);
+    expect(t).not.toContain("sakra"); expect(t).not.toContain("brett");
+  });
+  it("rendu : icônes (bouclier, punaise) sur le jeton MA --lila", () => {
+    const h = renderToStaticMarkup(<TeamChats zeilen={z} />);
+    expect((h.match(/--c:var\(--lila\)/g) || []).length).toBe(3);   // Sakra-Kanal, Brett, et Qualitätsstelle (Abteilung, même jeton)
+  });
+});

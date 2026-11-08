@@ -6,7 +6,9 @@
 //   · Gruppen (D8 / AU-05) : team_gruppen (gruppenServer.meine) ; un groupe `unterweisung` : le MA LIT
 //     et CONFIRME seulement (G7) — la pastille compte ses confirmations dues (`offen`) ;
 //   · Abteilungen (CH-03 / D1 / MT-06) : meineAbteilungsFaeden (fil par Abteilung, toujours montré) ;
-//   · Disposition : le fil msgs du MA (Dispo → MA : Mitteilungen ; non lu = from dispo && !rm).
+//   · Disposition : le fil msgs du MA (Dispo → MA : Mitteilungen ; non lu = from dispo && !rm) ;
+//   · Sakra-Kanal (B1-r2) : kanalSichtFuerLeser de ln (useSakraKanal) — passé seulement si le MA est membre Sakra ;
+//   · Schwarzes Brett (B1-r2) : useAnschlaege (liste visible du lecteur + ungelesen) ; Qualitätsstelle = fil d'Abteilung « qm ».
 //  Ordre : l'équipe d'abord (Bau, Alle, Gruppen : le plus récent en tête), puis les Stellen dans
 //  l'ordre de la maquette (DÉCIDÉ : la maquette ne trie pas les Stellen par heure).
 //  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
@@ -16,10 +18,29 @@ import { gruppenFarbe, gruppenKurz } from "./gesendetGruppen.js";
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
 const ABT_LABEL = { einsatzleitung: "Einsatzleitung", lohn: "Lohnbuchhaltung", kraftstoff: "Kraftstoff", material: "Materialwirtschaft",
-  fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", ln: "LN-Management", disposition: "Disposition" };
+  fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", ln: "LN-Management", disposition: "Disposition", qm: "Qualitätsstelle" };
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 const zwei = (n) => String(n).padStart(2, "0");
 const tagAnfang = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+/** U2 (B1-r2, serveur 20261108260300) : la cloche « Unterweisung » (typ team_unterweisung, ziel {team:'gruppe', gruppe},
+ *  texte fixe, jamais le message) croisée avec ce que rend team_gruppen : une Unterweisung est « bestätigt » quand
+ *  la cloche a sonné pour ce groupe et qu'il ne reste aucune confirmation due (offen 0), ou que la cloche est accusée.
+ *  Rend Map gruppeId → { glocken, bestaetigt }. Une Gruppe sans cloche n'a pas d'état (rien d'inventé). */
+export function unterweisungGlocke(glocke = [], gruppen = []) {
+  const g = new Map((gruppen || []).filter((x) => x && x.id).map((x) => [String(x.id), x]));
+  const m = new Map();
+  for (const n of glocke || []) {
+    if (!n || n.typ !== "team_unterweisung") continue;
+    const id = n.ziel && n.ziel.gruppe != null ? String(n.ziel.gruppe) : null;
+    if (!id) continue;
+    const e = m.get(id) || { glocken: 0, quittiert: true };
+    e.glocken++; if (!n.bestaetigt_am) e.quittiert = false;
+    m.set(id, e);
+  }
+  for (const [id, e] of m) { const gr = g.get(id); e.bestaetigt = (!!gr && Number(gr.offen || 0) === 0) || e.quittiert; delete e.quittiert; }
+  return m;
+}
 
 /** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine sous 7 jours, sinon « 06.11. ». */
 export function zeitWort(ts, jetzt) {
@@ -36,7 +57,8 @@ const zeit = (x) => (x ? new Date(x).getTime() || 0 : 0);
 
 /** Les lignes de la liste Chats. Chaque ligne : { id, art, titel, vorschau, ts, zeit, ungelesen, dringend,
  *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | alle | gruppe | unterweisung | abt | dispo. */
-export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, jetzt = new Date() } = {}) {
+export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
+  const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
   for (const b of baustellen || []) {
     if (!b || !b.id) continue;
@@ -54,7 +76,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const unt = g.typ === "unterweisung";
     team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
       vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
-      ungelesen: Number(g.offen) || 0, archiviert: false });
+      ungelesen: Number(g.offen) || 0, archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
   }
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
@@ -69,6 +91,16 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const l = ns[ns.length - 1] || null;
     stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", farbe: gruppenFarbe("Disposition"),
       vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false });
+  }
+  if (sakra && Array.isArray(sakra.nachrichten)) {
+    const l = sakra.nachrichten.filter(Boolean).slice().sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))).pop() || null;
+    stellen.push({ id: "sakra", art: "sakra", schluessel: "sakra", titel: "Sakra-Kanal", vorschau: l ? mitVon(l.vonName, l.text) : "", ts: l ? l.ts : null,
+      ungelesen: Number(sakra.bilanz && sakra.bilanz.ungelesen) || 0, archiviert: false });
+  }
+  if (brett && Array.isArray(brett.liste) && brett.liste.length) {
+    const l = brett.liste.filter(Boolean).slice().sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))).pop() || null;
+    stellen.push({ id: "brett", art: "brett", schluessel: "brett", titel: "Schwarzes Brett", vorschau: l ? mitVon(l.von, "Aushang: " + String(l.titel || "")) : "",
+      ts: l ? l.ts : null, ungelesen: Number(brett.ungelesen) || 0, archiviert: false });
   }
   team.sort((x, y) => zeit(y.ts) - zeit(x.ts));
   const rang = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i < 0 ? STELLEN_REIHE.length : i; };

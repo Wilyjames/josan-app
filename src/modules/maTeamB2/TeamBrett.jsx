@@ -26,7 +26,7 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
           <Fragment key={k.id}>
             {k.tag && <div className="mx-sysm">{k.tag}</div>}
             <div className="mx-bm" data-mid={k.id}>
-              <div className="mx-who">{k.wer}{k.rolle && <small>{" · " + k.rolle}</small>}</div>
+              <div className="mx-who" style={{ color: k.farbe }}>{k.wer}{k.rolle && <small>{" · " + k.rolle}</small>}</div>
               <div className="mx-bb">
                 <div className={"mx-acard" + (k.gelesen ? " ok" : "")}>
                   <b>{k.titel}</b>
