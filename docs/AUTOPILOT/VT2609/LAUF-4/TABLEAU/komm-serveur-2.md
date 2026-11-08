@@ -54,4 +54,13 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
 - 08.11 : delta DM (270400). Banc 13/13, 6 mutants ; KS2_ROT=1 : 11/13 rouges (restent verts : les refus et « jamais écrit »).
   Gardes EXIT 0 (m02, wache1, droits-fuites, dispomsgs-garde, rechte-niemand, team-dispo-server-k7, komm-serveur-2 : 29 fichiers, 386 tests).
   Manifeste vergleich EXIT 0. ESLint 0. RENDU delta à B.
-- REPRENDRE ICI (08.11, tête df69fe9c00) : lot complet. En attente des verdicts C.aud-droits / C.rel-trig (transmis par B), puis des numéros définitifs d'A (270100/270200/270300/270400 provisoires). Rien à coder d'ici là.
+- (fait) REPRENDRE ICI (08.11, tête df69fe9c00) : lot complet. En attente des verdicts C.aud-droits / C.rel-trig (transmis par B), puis des numéros définitifs d'A (270100/270200/270300/270400 provisoires). Rien à coder d'ici là.
+- 08.11 : verdict C.rel-trig kjyg (À CORRIGER) traité ; DM accepté (9as6) ; numéros DÉFINITIFS d'A (nv0a) = 270100/270200/270300/270400,
+  ceux déjà en place (aucun renommage, manifeste inchangé).
+  F1 : valeur effective = dernière correction CONFIRMÉE (übernommen) ; une ouverte → vorschlag par champ (korrektur, neu, wer, am) ;
+  une verworfen ne compte jamais ; zeile et korrigieren lisent la même valeur (alt, ordre). F2 : X8 (feierabend sans vor_ort) et
+  X9 (+30 h, ordre respecté) refusés au banc, leurs mutants tués. RESTRICT : korrekturen.profile_id et pruefungen.korrektur_id
+  (DELETE d'un profil corrigé → 23001). B10 : dringend_ungelesen integer ≥ 0 (contrat A 98kp, vérifié au banc).
+  Bancs 48/48, 14/14, 11/11, 13/13 ; KS2_ROT=1 : 46/48, 14/14, 11/11, 11/13 rouges. Gardes EXIT 0 (584 fichiers, 6113 tests,
+  bugs947 compris). Manifeste vergleich EXIT 0. ESLint 0. RENDU à B.
+- REPRENDRE ICI : attente des relectures C.rel-trig / C.aud-droits sur la tête de ce RENDU.
