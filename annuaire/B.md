@@ -128,3 +128,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 15:00Z : B.droits session_013TyqLGojwPNZKyrv5YD47H (coord/b-droits-chat-gruppen) ; B.sondes session_013TyqLJ4nabKqCWDVWQ3CTs (coord/b-rouges-sondes).
 | B.r33 (OUVERTE 15:22Z, Opus) | session_013TyqLF6pYexFEsTDH61TK3 | R3.3 geste lohnkosten_ablage dans statkosten, it.fails → it (A 3pms) | coord/b-r33-lohn-ablage depuis 1dcb21f581 | C.rel-cets, C.aud-droits | aucune migration |
 - 15:24Z : B.r33 ouverte ; hex-digue 894485104b (556 → 175 dû) ; c1 930c0e49bd ; c2 3cfd52c873 ; B.droits 7e3ee10379 finale.
+- 15:32Z : coque 872865e52e ; B3 05fb35390b ; c1 2075a7313e.
