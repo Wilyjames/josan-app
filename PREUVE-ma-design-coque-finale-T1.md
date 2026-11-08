@@ -122,3 +122,16 @@ Correctif demandé, en un banc :
   - le bouton Urlaub désactivé, et non absent (REJET 2b rzzw), est entré dans la coque par la fusion de fe4a0833f2.
 - Merge-tree contre B1 93e6861387 : CONFLIT App.jsx L20011–20016. B1 enveloppe Chat par teamAlt(), 2b ajoute onUrlaub à Stunden. Il faut une union à la main.
 - Verdict : REJETÉ, garde ESLint.
+
+## 692116408c (f7mx/tmmz) = b587 + 8a1f (M16/M17) + 2b d658 + avatars
+- Invariants OK. Bancs 221/221. Build 0. seed-prod-banc exit 0.
+- Contrastes : blanc/#5C6AD4 4,70 · blanc/#3C7B9D 4,65 · nuit/#A5AEF0 8,44 · nuit/#8CC0DC 9,10. Hex seulement dans tokens.js.
+- Mutants, 3/3 tués :
+  - V1 : avatarNeu éclairci (2 rouges) ;
+  - V2 : avatarSeeNacht assombri ;
+  - V3 : réserve M17 retirée.
+- **GARDE ESLint ROUGE, MAINTENUE (24pc)** : MaHeute.jsx:388 et :395, react-refresh/only-export-components (neuZeit, neuAvatar). Non corrigé.
+- Mineurs :
+  - `.macontent.macontent.macontent` : spécificité forcée par répétition de classe ;
+  - restes 2b entrés par la fusion, notés sans bloquer 1b (48pl) : Urlaub désactivé et non absent, et « Meine Verfügbarkeit » présent sous nurLesen (9c3d).
+- Verdict : REJETÉ, garde ESLint seule.
