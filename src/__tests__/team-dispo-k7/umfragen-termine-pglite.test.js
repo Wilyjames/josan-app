@@ -103,7 +103,21 @@ describe("Umfrage dans les fils Dispo", () => {
     expect((await als(db, "eva", () => ulesen(DM("tom", "eva"))))[0].geschlossen).toBe(true);
   });
 
+  it("une partie du DM désactivée ou Testkonto ne lit ni ne vote, même sur un sondage de SON DM (C.aud-droits 6d05)", async () => {
+    await db.query("insert into public.ma_chat_umfragen (id, schluessel, frage, optionen, von) values ('dm-probe-1', $1, 'x?', '{a,b}', $2), ('dm-alt-1', $3, 'x?', '{a,b}', $2)",
+      [DM("eva", "probe"), T.eva.sub, DM("eva", "alt")]);
+    for (const [w, f, id] of [["probe", DM("eva", "probe"), "dm-probe-1"], ["alt", DM("eva", "alt"), "dm-alt-1"]]) {
+      expect(await als(db, w, () => fehler(ulesen(f))), w).toBe("42501:Keine Berechtigung");
+      expect(await als(db, w, () => fehler(stimmen(id, [0]))), w).toBe("42501:Keine Berechtigung");
+      expect(await als(db, w, () => fehler(tlesen(f))), w).toBe("42501:Keine Berechtigung");
+    }
+  });
+
   it("le CHECK élargi tient la forme ; une clé hors forme est refusée par la table elle-même", async () => {
+    for (const k of ["team:gruppe:x", "dispo:dm:abc", "dispo:gruppe2", "dispo:dm:" + T.tom.sub, "team:gruppe:" + GRUPPE + ":x"]) {
+      expect(c(await fehler(db.query("insert into public.ma_chat_umfragen (id, schluessel, frage, optionen, von) values ('chk-u-x', $1, 'x', '{a,b}', $2)", [k, T.tom.sub]))), k).toBe("23514");
+      expect(c(await fehler(db.query("insert into public.ma_chat_termine (id, schluessel, titel, beginn, von) values ('chk-t-x', $1, 'x', now(), $2)", [k, T.tom.sub]))), k).toBe("23514");
+    }
     expect(c(await fehler(db.query("insert into public.ma_chat_umfragen (id, schluessel, frage, optionen, von) values ('chk-1', 'dispo:irgendwas', 'x', '{a,b}', $1)", [T.tom.sub])))).toBe("23514");
     expect(c(await fehler(db.query("insert into public.ma_chat_termine (id, schluessel, titel, beginn, von) values ('chk-2', 'team:gruppe:x', 'x', now(), $1)", [T.tom.sub])))).toBe("23514");
   });
@@ -191,6 +205,19 @@ describe("mutants (chacun tué)", () => {
   it("M7 fermer sans garde d'auteur : Tom ferme le sondage d'Eva", async () => {
     expect(await mutant("dispo_chat_umfrage_schliessen", "if not found or u.von <> ich or", "if not found or",
       () => als(db, "tom", () => fehler(schliessen("gr-umf-1"))))).toBe("ok");
+  });
+  it("M9 porte DM sans le membre actif : Probe (Testkonto) lit SON DM", async () => {
+    expect(await mutant("_dispo_chat_faden_mitglied", "if not public.dispo_gruppe_mitglied(p_profil) then return false; end if;", "",
+      () => als(db, "probe", () => fehler(ulesen(DM("eva", "probe")))))).toBe("ok");
+  });
+  it("M10 CHECK de ma_chat_umfragen relâché (team:gruppe:.*) : la table accepte « team:gruppe:x »", async () => {
+    await db.exec("begin");
+    try {
+      await db.exec(`alter table public.ma_chat_umfragen drop constraint ma_chat_umfragen_schluessel_check;
+        alter table public.ma_chat_umfragen add constraint ma_chat_umfragen_schluessel_check check (
+          schluessel ~ '^([a-z0-9_-]{1,40}:)?chat:konv:[^[:space:]]{1,200}$' or schluessel ~ '^dispo:' or schluessel ~ '^team:gruppe:.*$')`);
+      expect(await fehler(db.query("insert into public.ma_chat_umfragen (id, schluessel, frage, optionen, von) values ('m10-u-x', 'team:gruppe:x', 'x', '{a,b}', $1)", [T.tom.sub]))).toBe("ok");
+    } finally { await db.exec("rollback"); }
   });
   it("M8 forme du DM sans tri : la clé inversée devient un second fil", async () => {
     const unsortiert = "dispo:dm:" + [T.tom.sub, T.eva.sub].sort().reverse().join(":");
