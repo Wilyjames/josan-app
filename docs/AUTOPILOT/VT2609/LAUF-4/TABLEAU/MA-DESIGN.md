@@ -140,3 +140,47 @@ nach 3,65 · frei 3,43 %.
 - 08.11 · M2 option (c) (A 10:54Z) : « Verfügbarkeit pflegen » reste tant qu'une des 3 semaines calendaires à venir n'a aucun jour posé (logic.js verfuegbarkeitOffen, prod). Avec les jours de c1 (18/21/22.11, tous en KW 47), la rangée reste dans les 4 moments. Banc heute-verf-wochen (mutant = ancienne règle, tué). Sur tête fusionnée (+ 8d0a534cb7 + a614b55a58) : B heute-x-profil-seed 4/4 « la ligne reste » verts ; ses 4 contre-preuves et le ② / mutant « 12.11 » de 2b (mq2-seeds-kreuz) rouges — ils posent l'ancienne règle avec ces mêmes dates, à mettre à jour par leurs fenêtres.
 - 08.11 · Tête pour C (A 11:06Z/11:12Z) : ESLint 0 (neuZeit / neuAvatar dans neuInTeamAnzeige.js) ; neuZeit en jour LOCAL calendaire (banc 29/30.03 et 25/26.10, 2 mutants tués) ; 421 px → --mx-team-liste-b ; Menü (.mx-avb) dans les cibles 44 ; « Für dich » : squelette tant qu'une source manque (gelesen + Unterweisung de Team + Aushänge), banc fuer-dich-bereit (mutant tué) ; --mx-ic-m 18 px pour B (clair = sombre). Mesures inchangées.
 - 08.11 · Tête complète pour C (A 11:21Z/11:28Z) : bancs M2 W1 (jour passé de la semaine en cours), W2 (semaines du lundi), W3 (semaine 3 vide) — 3 mutants tués ; H1 : messages Neu in Team à --sp-4 du bord au bureau (0 avant) ; rouges hérités de 789859abbb levés : gesten ③ (faelligkeit prouvée côté SQL, team_anforderungen.sql:400), TabBadges (sans défaut, 4 pastilles nommées), portée ⑨ (6 écrans muets par dessein, nommés). Restent ChatTermin (KOMM-10) et MaTeamHeld (B1). « 09.11. » : horloge réelle (dim. 08.11) contre le seed chat 2b daté du lun. 09.11 06:31 — à l'horloge du monde, 06:31 / gestern / gestern. dk-heute 4,53 %.
+
+## Passation 08.11.2026 (arrêt quota, A) — 1b → compte B
+FAIT :
+- 13 : coord/train-ecrans-1 + hex-digue 006c42e32e fusionnés (9041c1d679) ; p0.design-premium et wortlaut-444 verts.
+- M1b-1 / P2 : tuile « 0 / 1 » (733928e0ed, banc kopf-tutorial-kachel + 2 mutants, mesuré 320–1440 clair+sombre).
+- 6 + 34 (PARTIEL, sans banc ni mutant, non mesuré) : MaAbweichungMelden prop `palette`/`onZu` (formulaire ouvert, titre non répété, boutons mx-btn line/pri, Abbrechen ferme) ; Sheet : croix mx-x (margin-left:auto) au lieu de mx-ib0. Cause n°6 : `.maapp :where(...)` = (0,1,0), égale à .mam-btn et déclarée plus tard. Tests audit/ma-cablage/mq2/ma-design verts (38 fichiers).
+- T1-b : non reproduit sur train-ecrans-1 (1 rangée, 360–1280).
+RESTE :
+- 6/34 : banc + mutant, compte « 4 » seul dans .mam-kopf en mode palette (libellé à donner), mesure 390/1440.
+- P1 marge bannière ; P4 croix menu (vérifier mx-x ≥ 44 à 1440) ; P6 emojis menu → icônes palette.
+- Krank/frei 2,48:1 → ≥ 4,5:1 ; r35 « Anna Muster » ; praefixliste à revérifier.
+- materialZeile 5 → 3 (MaHeute.jsx ~268) ; banc ④ réécrit (l'image prime sur L3, mutant).
+- LN BS-021 en FWD dans le semis palette (palette.demodata.js lnPalette) ; heute-nach/frei < 5 % (pm5 : frei 7,75 %).
+- cloche 1 px à 1440 ; inventaire 10, 11, 12, 23, 26, 41, 43.
+
+## Passation 2 — 08.11.2026 (après la levée du gel, accès complet) — tête bc… → cb68c64643
+FAIT (banc + mutant chacun, mesuré sur train-ecrans-1) :
+- n°6 / n°34 ef8552a99a : feuille Abweichung en palette (mx-btn line/pri, titre ×1, croix .mx-x à droite) — banc abweichung-palette.
+- P1 9d8c6e2bf2 : marge intérieure de .nbell-ruf-b dans l'en-tête (texte x15 au lieu de x3) — banc bannier-innenabstand.
+- P4 : croix du menu = .mx-x (34 visible, zone 44) — banc abweichung-palette ③. P6 86366aa7f2 : Tutorial → learn, Suchen → search — banc kopf-menu-ikonen.
+- C ehs4 7868544d18 : « frei » 2,48 → 5,53:1 en clair (--mx-blass = --tx-muted), sombre 6,68 — banc kontrast-blass.
+- praefixliste : ma.team (B1), komm.team.wand / komm.team.ungelesen-markiert (KOMM) ajoutées (réglages d'affichage, sans contenu).
+- materialZeile bc9a1991a8 : « 5 davon bei dir » → 3 (postes attendus seulement) — banc material-davon-bei-dir.
+- banc ④ cb68c64643 : REMPLACE L3 — PSA / Präsenz non faites restent dues après la Schicht — banc heute-nach-faellig-bleibt.
+- hex-digue 006c42e32e + train-ecrans-1 fusionnés : p0.design-premium et wortlaut-444 verts.
+CONSTATS (pas à moi) : r35 ① « Bert » absent de Team = rouge déjà sur train-ecrans-1 (Team/KOMM) ; mq2-woche-urlaub-app ② (App.jsx L20011) rouge sur la base.
+RESTE :
+- LN BS-021 en FWD (palette seule) : ESSAYÉ ET RETIRÉ. Passer `{ ...k.kunde, lnwTyp: LNW_FWD }` à lnwVorbereiten dans lnPalette
+  (palette.demodata.js, paramètre `typ`, appel KW45 BS-021) crée bien un LNW-FWD, mais il reste « Entwurf » (la libération
+  ne passe pas, cause à lire dans le retour de lnPalette) et la feuille ne porte que MA-13 : les 5 zones de heute-*.png
+  demandent 3 lignes de Mitarbeiter (zeilenZonen) — donc le semis Plan de BS-021 KW45 (2c) doit en porter 3, et une
+  Version 2 avec 2 signatures posées. heute-frei reste à 7,75 % (pm5).
+- cloche 1 px à 1440 pendant la bannière ; inventaire 10, 11, 12, 23, 26, 41, 43 (FINITIONS-PREMIUM.md, coord/uebergabe).
+AJOUTS d'A (16:11Z, pour la relève) :
+- viewAs sur Heute : en lecture seule les boutons sont ABSENTS (pas grisés « In dieser Ansicht nicht verfügbar », MaHeute.jsx / HeuteHeld.jsx) — même règle que Team et Profil ; banc + mutant (bouton présent → rouge).
+- n°19 : .mx-comp input à 42 px (ma-app.js ~566) → ≥ 44.
+- px bruts : n°10 (calc(… - 44px), .mx-hero .mx-meta .mx-hm) et n°41 (.mx-tkwk .mx-i top:11px / right:10px / 13px) → jetons.
+- Krank/frei (--mx-blass) : déjà FAIT (7868544d18, jeton clair) — L247/L250 lisent le jeton, Plan compris.
+- n°26 (MeineUnterschriften) part chez FIX-TANK : plus à MA-DESIGN.
+- 2c (82e5e0fba2, claude/ma-design-2) : ma-app.js L142, rayon .mx-day en var(--r-knopf) ; à garder si on régénère (générateur ZWEI_B déjà aligné chez 2c).
+
+## FIX-HEUTE (coord/fix-heute, depuis coord/train-ecrans-1)
+- ① a635da2de0 viewAs : check-in, Abweichung, « Nicht erhalten » ABSENTS sous nurLesen ; « Öffnen und unterschreiben » → « Öffnen » ; sans porte, ligne lisible (div), plus aucun « In dieser Ansicht nicht verfügbar » — banc heute-viewas-absent (mutant check-in grisé : rouge). Bancs adaptés à la règle : ma-cablage-checkin ③ (désarmé → absent, + garde checkinAusfuehren), knopf-mit-grund (≥ 6 → exactement 3 boutons désactivés à motif).
+- ② n°19 : .mx-comp input 42 → var(--mx-ziel) (rayon calc(--mx-ziel / 2)), réglé dans palette-zu-modul.cjs (FIX_TEAM) puis ma-app.js régénéré (régénération à l'identique vérifiée avant) — banc ziel-44-komponist (mutant 42px : rouge).

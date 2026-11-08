@@ -192,6 +192,13 @@ export function lageMitarbeiter({
       ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : LAGE_STAND.LEER)
       : LAGE_STAND.NICHT_GELESEN,
     heute, horizonte, dimensionen,
+    // 08.11 MA-DESIGN-2c (A, DÉCIDÉ (c)) — « Schichten bestätigen » de Heute compte TOUT ce qui attend la réponse du
+    // MA : les Schichten non confirmées de toutes les semaines publiées à venir (semaine en cours + suivantes), pas
+    // seulement les 7 jours. Les horizons ne changent pas (le bandeau du Plan compte la semaine affichée). Sans plan : null.
+    bestaetigen: planGelesen
+      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt).length,
+        geaendert: geaenderteSchichten(data, schichten.filter((e) => schichtTag(e) >= heute)) }
+      : null,
     // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`
     // oben schon gelesen hat (die erste ab heute), für die Begrüßung. Nichts
     // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).

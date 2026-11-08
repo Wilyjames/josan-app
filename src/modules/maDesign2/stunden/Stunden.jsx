@@ -32,6 +32,7 @@ import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -157,7 +158,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const mkNow = monthKey(new Date(jetztMin * 60000));
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
-  const monate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date)), ...teil.geplant.map((e) => monthKey(e.date))])].sort(), [teil, mkNow]);
+  const monate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date)), ...teil.geplant.map((e) => monthKey(e.date))])].filter((m) => m <= mkNow).sort(), [teil, mkNow]);   // 2c n°44 : pas d'avenir dans Stunden (stunden.png)
   const [mon, setMon] = useState(mkNow);
   const zu = useGeschlosseneMonate(monate);
   const mi = monate.indexOf(mon);
@@ -233,9 +234,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
-            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} aria-label="Vormonat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
-            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} aria-label="Nächster Monat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
@@ -309,9 +310,9 @@ export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan }) {
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
   // Sous la vue empruntée (nurLesen) : aucune invitation à saisir — seulement voir la Schicht dans le Plan (lecture).
   const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)
-    : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
-    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
-      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan || undefined} disabled={!onPlan}>{UHR}{tt("Zeiten erfassen")}</button> : null;
+    : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen")}</button>
+    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
+      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{UHR}{tt("Zeiten erfassen")}</button> : null;
   return (<>
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
     <div className="mx-sh-b">

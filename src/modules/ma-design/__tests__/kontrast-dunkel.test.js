@@ -34,7 +34,9 @@ const basis = MA_APP_TOKENS_CSS.split('[data-theme="dark"] .maapp')[0];
 const aufloesen = (v) => { const m = /^var\((--[a-z0-9-]+)\)$/.exec(v || ""); return m ? (wert(basis, m[1]) || "").replace(/^\$\{C\.(\w+)\}$/, (_, k) => C[k]) : v; };
 // Les fonds sombres : la carte de la maison en sombre (styles.js, bloc [data-theme=dark]) et la nuit de la coque.
 const stylesJs = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
-const KARTE = /\[data-theme=dark\]\{[\s\S]*?--card:(#[0-9A-Fa-f]{6})/.exec(stylesJs)[1];
+// le fond sombre peut passer par un jeton (hex-digue / KOMM : --card:var(--hd-nacht-1)) : on le résout jusqu'au hex (2c)
+const hexAus = (v) => { const m = /^var\((--[a-z0-9-]+)\)$/.exec(v); return m ? hexAus(new RegExp(`${m[1]}:(#[0-9A-Fa-f]{6}|var\\(--[a-z0-9-]+\\))`).exec(stylesJs)[1]) : v; };
+const KARTE = hexAus(/\[data-theme=dark\]\{[\s\S]*?--card:(#[0-9A-Fa-f]{6}|var\(--[a-z0-9-]+\))/.exec(stylesJs)[1]);
 const NACHT = wert(MA_APP_TOKENS_CSS.split("/* ---------- TOUT CORRIGER")[1], "--mx-nacht");
 
 describe("Contraste en sombre, lu des jetons", () => {

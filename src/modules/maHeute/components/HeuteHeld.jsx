@@ -11,7 +11,6 @@
 // ============================================================
 import { useEffect } from "react";
 import { tt } from "../../../i18n.js";
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../../antraege/logic.js";
@@ -30,8 +29,10 @@ export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
     return <span className="mc-btn here" data-anker="heute.checkin.ok" role="status">✓ {tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
   }
   const check = () => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast });
-  return <button type="button" className="mc-btn gold" data-anker="heute.checkin" disabled={nurLesen || !!tagFehler || sa.laedt}
-    title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
+  // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé.
+  if (nurLesen) return null;
+  return <button type="button" className="mc-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
+    title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
 export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true, zuUnterschrift = null, onUnterschrift = null }) {
@@ -54,8 +55,8 @@ export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast,
       {ph.prozent > 0 && <div className="mc-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div>}
       <div className="mc-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" && (zuUnterschrift > 0
-          ? <button type="button" className="mc-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} onClick={onUnterschrift || undefined}>✍ {tt("Zur Unterschrift")} · {zuUnterschrift}</button>
-          : <button type="button" className="mc-btn" data-anker="heute.zur-unterschrift" disabled>✓ {tt("Alles unterschrieben")}</button>)}
+          ? (onUnterschrift ? <button type="button" className="mc-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}>✍ {tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
+          : <button type="button" className="mc-btn" data-anker="heute.zur-unterschrift" disabled title={tt("Alles unterschrieben — nichts mehr offen")}>✓ {tt("Alles unterschrieben")}</button>)}
         {mitCheckin && ph.phase !== "nach" && <HeuteCheckin me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} />}
         {route && ph.phase !== "nach" && <a className="mc-btn" data-anker="heute.route" href={route} target="_blank" rel="noreferrer">🗺 {tt("Route")}</a>}
         {onFahrgemeinschaft && <button type="button" className="mc-btn" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>🚗 {tt("Fahrgemeinschaft")}</button>}

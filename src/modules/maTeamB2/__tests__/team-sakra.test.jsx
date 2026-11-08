@@ -68,3 +68,16 @@ describe("écran TeamSakra", () => {
     expect(h).not.toContain("<input");
   });
 });
+
+describe("B1-r8 (css B1-m3) : mes messages en bulle « me »", () => {
+  const store = { messages: [
+    { id: "a", text: "Ankündigung", vonName: "LN-Management", vonRolle: "lnb", ts: "2026-11-09T05:00:00.000Z" },
+    { id: "b", text: "Alles klar", vonName: "MA-13", vonRolle: "sakra", ts: "2026-11-09T05:10:00.000Z" },
+    { id: "c", text: "Andere", vonName: "MA-15", vonRolle: "sakra", vonId: "ma-15", ts: "2026-11-09T05:20:00.000Z" },
+  ] };
+  it("sans vonId (seed de démo), mon nom → mein ; avec vonId d'un autre → pas mein ; le DOM porte .me", () => {
+    const a = maSakraAnsicht(store, { michId: "ma-13", michName: "MA-13", jetzt: "2026-11-09T08:00:00Z" });
+    expect(a.nachrichten.map((n) => [n.id, n.mein])).toEqual([["a", false], ["b", true], ["c", false]]);
+    expect(renderToStaticMarkup(<TeamSakra ansicht={a} />)).toMatch(/class="mx-bm me mx-me" data-mid="b"/);
+  });
+});

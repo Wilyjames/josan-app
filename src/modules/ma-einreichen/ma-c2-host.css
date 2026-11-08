@@ -64,3 +64,10 @@
 
 /* Cibles tactiles (C.rel-css C2-2) : la croix « Schließen » de la feuille passe de 34×34 à 44×44 (jeton de cible de la palette). */
 .maapp .ma-c2-hote .mx-sh-h .mx-x{width:var(--mx-ziel);height:var(--mx-ziel)}
+
+/* Erreur d'UN champ (charte premium, B 15:25Z) : aria-invalid posé par MaC2Antrag sur le champ refusé → anneau --st-gefahr (focus compris). Le refus
+   global (fichier, serveur) n'a pas de champ : #wferr seul. La date est une enveloppe (DatumFeld) : l'anneau passe sur elle via :has(). */
+.maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date][aria-invalid="true"]{box-shadow:none}

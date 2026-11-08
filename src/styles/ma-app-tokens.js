@@ -112,6 +112,7 @@ html:not([data-theme="dark"]) .maapp{
   --grund:#FAF8F4;
   --tinte:#1A2738;
   --tx-muted:#5F656F;
+  --mx-blass:var(--tx-muted); /* C ehs4 (A 16:12Z) : « frei » (Woche, Plan) et les autres textes pâles à 2,48:1 sur --grund → 5,6:1 */
   --linie:#EAE5DB;
   --linie-weich:#F1ECE2;
   --akzent:#B0893C;

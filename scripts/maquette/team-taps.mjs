@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -567,6 +567,29 @@ try {
       if (!ti || ti[2] !== "zu" || ti[0] > ti[1] + 0.5) rot.push({ g: `${w}x${h}`, was: "faden-titel", art: "gekuerzt", sur: String(ti) });
       await klick(pa, "team.kopf.umschalten.faden");
       if (!st[1].includes("8 Uhr")) rot.push({ g: `${w}x${h}`, was: "fett", art: "fehlt", sur: st[1].join("|") });
+    }
+    // KOMM-11 (08.11) · onglets à 320 et inventaire 29 / 30. (a) La bande Kommunikation qui déborde porte un fondu (jamais coupée net) ;
+    // (b) elle ne passe jamais sous les outils de la mainbar (768, 1440) ; (c) le bouton Josan « J » ne couvre aucun champ ni bouton de la
+    // saisie, texte tapé (768, 1440). Mutants : fondu | bande | jd.
+    if ((w === 320 && h === 568) || (w === 390 && h === 844) || (w === 768 && h === 1024) || (w === 1440 && h === 900)) {
+      if (MUTANT === "fondu") await pa.addStyleTag({ content: ".zentrale-glieder{-webkit-mask-image:none!important;mask-image:none!important}" });
+      if (MUTANT === "bande") await pa.addStyleTag({ content: ".shell .content>.zentrale{padding-right:14px!important}.shell .content>.zentrale .zentrale-glieder{flex:0 0 auto!important;overflow:visible!important}" });
+      if (MUTANT === "jd") await pa.addStyleTag({ content: "#komm-maquette.teamapp #form{padding-right:0!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(300);
+      const tx = await pa.$("#komm-maquette #text"); if (tx) { await tx.fill("Test"); await pa.waitForTimeout(200); }
+      const z = await pa.evaluate(() => { const r = (e) => { if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+        const ueber = (a, b) => a && b && a[2] > b[0] + 0.5 && a[0] < b[2] - 0.5 && a[3] > b[1] + 0.5 && a[1] < b[3] - 0.5;
+        const g = document.querySelector(".zentrale-glieder"), t = r(document.querySelector(".mainbar-tools")), j = r(document.querySelector('[data-anker="josan-knopf"]'));
+        const gb = r(g), mehr = g ? g.scrollWidth - g.clientWidth : 0, maske = g ? getComputedStyle(g).maskImage || getComputedStyle(g).webkitMaskImage : "none";
+        const knoepfe = [...g.querySelectorAll(".zentrale-glied")].map(r).filter((b) => b && b[0] < gb[2] && b[2] > gb[0]).map((b) => [Math.max(b[0], gb[0]), b[1], Math.min(b[2], gb[2]), b[3]]);   // la part VISIBLE (la bande rogne)
+        const unter = t ? knoepfe.filter((b) => ueber(b, t)).length + (ueber(gb, t) ? 1 : 0) : 0;
+        const jd = j ? [...document.querySelectorAll("#komm-maquette #form :is(button,input,textarea)")].map(r).filter((b) => ueber(b, j)).length : 0;
+        return { mehr: Math.round(mehr), maske, unter, jd }; });
+      const gg = `${w}x${h}`;
+      if (z.mehr > 1 && (!z.maske || z.maske === "none")) rot.push({ g: gg, was: "bande", art: "coupee-sans-fondu", px: [z.mehr] });
+      if (z.unter) rot.push({ g: gg, was: "bande", art: "sous-outils", px: [z.unter] });
+      if (z.jd) rot.push({ g: gg, was: "jd", art: "couvre-saisie", px: [z.jd] });
+      if (tx) await tx.fill("");
     }
     await ctx.close();
     console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");

@@ -36,6 +36,10 @@ const istDekoAvatar = (k) => isValidElement(k) && k.props && "size" in k.props &
   && typeof k.props.onClick !== "function" && !k.props.title && !k.props["aria-label"];
 const istHaupt = (k) => isValidElement(k) && k.props && (k.props["data-anker"] === "ma-avatar" || (k.props.who && k.props.who.art === "ma"));
 
+// P6 (C coque 8728, A 16:12Z) : les gestes d'avant portaient des emojis (🎓 Tutorial, 🔎 Suchen) au milieu des SVG de la
+// palette : dans le menu, leur icône est celle de la palette. Les autres gardent la leur (SVG, initiale du Profil).
+const MENU_ICON = Object.freeze({ Tutorial: "learn", Suchen: "search" });
+
 /** Les lignes du menu de l'avatar (mx-sheet) : le Profil, puis les autres gestes d'avant, puis « Frag Josan ».
  *  Exporté pour le banc (css fxwi : chaque ligne a un mot lisible). */
 export function KopfGesten({ altEl = null, zu = () => {} }) {
@@ -53,7 +57,7 @@ export function KopfGesten({ altEl = null, zu = () => {} }) {
     if (typeof k.props.onClick !== "function" || !wort) return <div key={"r" + i} className="mx-row">{k}</div>;
     return (<button key={"g" + i} type="button" className="mx-row" data-anker={k.props["data-anker"] || undefined}
       onClick={(ev) => { zu(); k.props.onClick(ev); }}>
-      <span className="mx-ri" aria-hidden="true">{k.props.children}</span><span className="mx-tx"><b>{tt(wort)}</b></span><Ic n="chev" /></button>);
+      <span className="mx-ri" aria-hidden="true">{MENU_ICON[wort] ? <Ic n={MENU_ICON[wort]} /> : k.props.children}</span><span className="mx-tx"><b>{tt(wort)}</b></span><Ic n="chev" /></button>);
   };
   return (
     <div className="mx-rows" data-anker="ma-kopf-gesten">

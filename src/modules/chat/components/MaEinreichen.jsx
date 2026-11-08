@@ -6,7 +6,6 @@
 //  composant n'écrit rien, ne lit rien, ne garde rien hors de son état.
 // ============================================================
 import { useState } from "react";
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { einreichenGruppen, einreichenZiel } from "../einreichen.js";
 import { einreichenAbteilungLabel } from "../einreichenZiel.js";
 import MaC2EinreichenBlatt from "../../ma-einreichen/MaC2EinreichenBlatt.jsx";
@@ -22,8 +21,9 @@ export function EinreichenBlatt({ tt = (s) => s, nurLesen = false, onWahl, hierA
           <div className="chat-abt-gitter">{g.eintraege.map((e) => {
             const ziel = einreichenZiel(e);
             return (
-              <button key={g.id + e.id} type="button" className="chat-abt-karte" data-anker={"ma-einreichen." + e.id}
-                disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => onWahl && onWahl(e)}>
+              // règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE, pas désarmée
+              !nurLesen && <button key={g.id + e.id} type="button" className="chat-abt-karte" data-anker={"ma-einreichen." + e.id}
+                onClick={() => onWahl && onWahl(e)}>
                 <span className={"cak-ic ton-" + ((ziel && ziel.id) || "x")} aria-hidden="true">{e.ikone}</span>
                 <span className="cak-txt"><b>{tt(e.label)}</b><small>{"→ " + tt(einreichenAbteilungLabel(e.id))}</small></span>
               </button>
@@ -46,8 +46,8 @@ export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, 
         <b className="chat-team-titel">{tt("Team")}</b>
         {onMeineAntraege && <button type="button" className="btn-ghost sm" data-anker="ma-meine-antraege"
           onClick={onMeineAntraege}>📋 {tt("Meine Anträge")}</button>}
-        <button type="button" className="btn-prim" data-anker="ma-einreichen" aria-expanded={offen}
-          disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>
+        {!nurLesen && <button type="button" className="btn-prim" data-anker="ma-einreichen" aria-expanded={offen}
+          onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>}
       </div>
       {/* MA-C2 (8 nov.) : la feuille de la maquette (team.html#ma, conversion automatique), mêmes gestes. */}
       {offen && <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setOffen(false)} onWahl={(e) => { setOffen(false); onWahl && onWahl(e); }} />}

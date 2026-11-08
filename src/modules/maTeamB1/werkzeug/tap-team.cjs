@@ -122,6 +122,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       if (!f) R.push({ art: "fab-verdeckt", was: "absent" });
       else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" });
         const soll = f.breit ? 16 : 17; /* B1-r5 : l image team.png fait foi (17 px de la barre au téléphone) */ if (f.luecke != null && Math.abs(f.luecke - soll) > 2) R.push({ art: "fab-luecke", was: `${Math.round(f.luecke)} px (attendu ${soll})` }); }
+      // B1-r8 (css B1-m2) : le FAB contre les pastilles se prouve dans l'app réelle au seed de team.png (werkzeug/fab-pastille.cjs)
       await antraege("chats");
       await pille("pille-chats");
       // B1 : vrai tap sur « Für dich »
@@ -143,11 +144,14 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       // (b) le fil ouvert sur la palette
       await tap('#b1-vue [data-a="w-open"][data-v="abt:lohn"]', "fil-tap");
       if (!(await p.locator('#b1-vue [data-anker="ma-team-b1.fil"] .mx-comp').count())) R.push({ art: "fil-tap" });
+      // B1-r8 (charte premium) : le champ du fil a sa cible tactile (≥ 44 px)
+      await zone('#b1-vue [data-anker="ma-team-b1.fil"] .mx-comp input:not([type=file])', "fil-eingabe");
       if (!mobil || w >= 1024) { /* bureau : le volet garde la liste */ } else await tap('#b1-vue [data-anker="ma-team-b1.fil"] [data-a="w-back"]', "fil-zurueck");
       // (c) CH-03 : Thema → fil d'Abteilung, brouillon prérempli
       await tap('#b1-vue [data-a="w-open"][data-v="dispo"]', "thema-abt");
       // B1-r8 (Wortlaut 459) : le Thema est un JosanWahl (bouton + feuille role=listbox), plus un <select> natif
       const sel = p.locator('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp [aria-haspopup="listbox"]');
+      await zone('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp input', "dispo-eingabe");
       if (!(await sel.count())) R.push({ art: "thema-abt", was: "pas de Dispo" });
       else {
         await tap('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp [aria-haspopup="listbox"]', "thema-abt"); await tap('[role="option"][data-wert="lohn"]', "thema-abt"); await p.locator('#b1-vue [data-anker="ma-team-b1.dispo"] .mx-comp input').fill("Frage zum Lohn");
@@ -171,7 +175,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         if (rpc.length) R.push({ art: "ansicht-rpc", was: [...new Set(rpc)].slice(0, 5).join(",") });
       }
       // B1-r8 (C.rel-css r1ic) : sous-écrans de B2 (VGruppeB, VBrettB, au seed) — Zurück, Info et « Gelesen & verstanden » : zone de touche réelle ≥ 44 px (--tap)
-      for (const [vn, art] of [["VGruppeB", "gruppe"], ["VBrettB", "brett"]]) {
+      for (const [vn, art] of [["VGruppeB", "gruppe"], ["VBrettB", "brett"], ["VSakraB", "sakra"]]) {
         await p.evaluate(() => { document.getElementById("b2-host")?.remove(); });
         await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
           const w = document.createElement("div"); w.id = "b2-host"; w.style.cssText = "position:fixed;inset:0;z-index:99999;background:var(--grund,#fff)";
@@ -180,7 +184,9 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         await p.waitForFunction((n) => window.__b2Ok === n && document.querySelector("#b2-host .mx-ch-h"), vn, { timeout: 30000 });
         await zone('#b2-host .mx-ch-h [aria-label="Zurück"]', "b2-zurueck-" + art);
         if (art === "gruppe") await zone('#b2-host .mx-ch-h [data-a="w-ginfo"]', "b2-info-" + art);
-        await zone('#b2-host [data-a="w-todo"]', "b2-gelesen-" + art);
+        if (art !== "sakra") await zone('#b2-host [data-a="w-todo"]', "b2-gelesen-" + art);
+        // B1-r8 (css B1-m1) : le champ Nachricht du Sakra-Kanal a sa cible tactile (≥ 44 px)
+        else await zone('#b2-host .mx-comp input', "b2-nachricht-sakra");
       }
       await p.evaluate(() => { document.getElementById("b2-host")?.remove(); });
       // B1-r8 (C cdvt) : à < 1024 px, Sakra et Gruppe sont en plein écran FIXE — après défilement de la page, position fixed et en-tête à y=0 (mutant : la règle .maapp .mx-team{position:relative} gagne → ROUGE)

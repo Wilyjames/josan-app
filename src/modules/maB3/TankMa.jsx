@@ -1,8 +1,10 @@
 // BRANCHEMENTS (commit séparé) : tout ce qui suit la copie de TankBrut ne touche ni structure ni classes ;
 // valeurs réelles (useKraftstoff, tankUebersicht) et gestionnaires uniquement.
-// Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
-// en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
-import { useState } from "react";
+// Feuilles tkDet / tkKonto : converties (TankBlattDetail, TankBlattKonto). FIX-TANK 08.11 (inventaire n°8, n°9, n°21) :
+// « Neue Anfrage » ouvre l'assistant dans la feuille palette (TankBlattNeu, avec ✕) et « Beleg senden » la feuille
+// palette du Beleg (TankBlattBeleg) ; « liste » ne remplace plus la page par MeineAnfragen : elle mène à la liste
+// palette « Meine Anfragen » de cette page (#tk-liste). Banc : __tests__/tank-senden-palette.test.jsx.
+import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js";
 import { useBuero } from "./useBuero.js";
@@ -12,11 +14,11 @@ import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
-import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
 import Blatt from "./Blatt.jsx";
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
-import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
+import TankBlattBeleg from "./TankBlattBeleg.jsx";
+import TankBlattNeu from "./TankBlattNeu.jsx";
 import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
@@ -33,7 +35,7 @@ const minus = (t) => String(t).replace(/^-/, "\u2212");
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
-  const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id }
+  const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
   const kf = useKraftstoff(me);
   const fz = useFahrzeuge();
   const laedt = kf.laedt;
@@ -48,14 +50,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       : mw.laedt ? "Wird geladen …"
         : !mw.z ? "Diese Woche keine Fahrt mit Auto im Plan."
           : (pruef ? (pruef.nummer ? pruef.nummer + " " : "") + "wartet auf die Prüfung" + (pruef.betragVorschlag != null ? " (Vorschlag " + euro(pruef.betragVorschlag) + ")" : "") + ". " : "") + "Tippe auf eine Zahl für die Details.";
-  const beleg = (id) => { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); };
-  if (ansicht === "neu") return <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setAnsicht("bild")} />;
-  if (ansicht === "liste") return (
-    <div>
-      <button type="button" className="linkbtn" onClick={() => setAnsicht("bild")}>‹ Tank</button>
-      <MeineAnfragen me={me} toast={toast} nurLesen={nurLesen} />
-    </div>
-  );
+  const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); } else setBlatt({ art: "beleg", id }); };
+  // « liste » : la page reste, elle défile jusqu'à la liste palette (#tk-liste) — plus d'écran de remplacement.
+  useEffect(() => {
+    if (ansicht !== "liste") return undefined;
+    const t = setTimeout(() => { const el = typeof document !== "undefined" && document.getElementById("tk-liste"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); setAnsicht("bild"); }, 30);
+    return () => clearTimeout(t);
+  }, [ansicht]);
   const hero = (
         <section className="mx-hero mx-tkh">
           <div className="mx-k">
@@ -69,12 +70,12 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="mx-btn gold mx-hcta" data-a="tkNew" disabled={nurLesen} onClick={() => setAnsicht("neu")}>
+          {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
-          </button>
+          </button>}
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
@@ -146,9 +147,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                     {stufe.tage >= 14 ? "seit zwei Wochen offen" : stufe.tage >= 7 ? "seit einer Woche offen" : stufe.titel}
                   </span>
                 </span>
-                <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} disabled={nurLesen} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
+                {!nurLesen && <button className="mx-mini gold" data-a="tkBeleg" data-v={a.id} onClick={(e) => { e.stopPropagation(); beleg(a.id); }}>
                   {"Senden"}
-                </button>
+                </button>}
               </div>
             ))}
           </div>
@@ -344,6 +345,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
+          {blatt.art === "beleg" && anfragen.find((x) => x.id === blatt.id) && <TankBlattBeleg anfrage={anfragen.find((x) => x.id === blatt.id)}
+            onEinreichen={kf.belegEinreichen} onErgaenzen={kf.belegErgaenzen} toast={toast} onClose={() => setBlatt(null)} />}
+        </Blatt>
+      )}
+      {ansicht === "neu" && !nurLesen && (
+        <Blatt onClose={() => setAnsicht("bild")}>
+          <TankBlattNeu me={me} name={name} sd={sd} toast={toast} onClose={() => setAnsicht("bild")} />
         </Blatt>
       )}
     </div>

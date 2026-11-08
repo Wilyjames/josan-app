@@ -56,7 +56,11 @@ describe("MA-DESIGN-2b · Plan", () => {
     expect(s).toMatch(/!binSakra && k\.onChat \?/);
     const app = lies("../../../legacy/App.jsx");
     expect(app).toContain("lnZeile=null,josanZeile=null,onChat=null}){");
-    expect(app).toContain('onBeleg={()=>{setTab("tank");}}/>} onChat={()=>setTab("chat")}');
+    // MaPlan (ancien panneau, L20005) reçoit onChat, après la ligne LN (onProfil s'intercale depuis r3637 ②, jeton A)
+    const maPlan = (a) => { const z = a.split("\n")[20004]; const i = z.indexOf('<MaPlan '); const l = z.indexOf('onBeleg={()=>{setTab("tank");}}/>}', i); const c = z.indexOf(' onChat={()=>setTab("chat")}', i);
+      return i >= 0 && l > i && c > l; };
+    expect(maPlan(app)).toBe(true);
+    expect(maPlan(app.replace(' onChat={()=>setTab("chat")}', ""))).toBe(false);   // mutant : onChat retiré → rouge
     expect(app).toContain("MQ2.plan?<Plan k={{onChat,onProfil,data,name,me,");
   });
   it("Schreibweise der Palette : « 07:00 – 16:00 », « 09. – 15. Nov. 2026 »", () => {
@@ -68,7 +72,9 @@ describe("MA-DESIGN-2b · Plan", () => {
     expect(MQ2.plan).toBe(true);
     expect(MQ2_MANQUE_PLAN.length).toBeGreaterThan(0);
     const app = lies("../../../legacy/App.jsx");
-    expect(app).toContain("import { MQ2, Stunden, Plan } from \"../modules/maDesign2/index.js\";");
+    // 2c (ma-weg-direkt) : sans barrel, chaque module importé directement
+    expect(app).toContain('import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx";');
+    expect(app).not.toContain("maDesign2/index.js");
     expect(app).toMatch(/\n {2}return\(MQ2\.plan\?<Plan k=\{\{[^\n]*antworte,wocheOk,[^\n]*saveIst,[^\n]*\}\}\/>:\(<>/);
     expect(app).toContain("\n  </>));\n}");
     expect(app.split("\n").length).toBe(22521);
