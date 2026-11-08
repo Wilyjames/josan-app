@@ -108,7 +108,8 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-leute-n{flex:1 1 140px;min-width:0;font-size:var(--fs-sm);overflow-wrap:anywhere}
 .tg-weg .tg-leute-n{text-decoration:line-through;color:var(--tx-muted)}
 .tg-seite{font-size:var(--fs-xs);color:var(--tx-muted)}
-.tg-nachweise{display:flex;flex-direction:column;gap:8px}
+.tg-nachweise{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--flaeche);border:1px solid var(--linie);color:var(--tinte);min-width:0}
+.tg-nachweise .tg-leute-n{flex:none;font-weight:650}
 .tg-nachweise ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tg-nachweise li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:var(--flaeche-tief)}
 .tg-nw-t{font-size:var(--fs-sm);overflow-wrap:anywhere}
@@ -190,4 +191,32 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .spr-welle{flex:1 1 80px}
 .spr-nv{flex:1 1 100%}
+/* — 07.11.2026 · B.ma2 t-4 · Termin (ChatTermin.jsx), maquette Team partie MA : la carte au calendrier dans la bulle,
+   « Zusagen / Zugesagt ✓ » ; le formulaire reprend celui des Umfragen. Jetons seulement ; cibles ≥ 40 px. — */
+.ter-karte{display:flex;flex-direction:column;gap:8px;min-width:min(240px,100%);max-width:100%}
+.ter-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ter-blatt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-height:48px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);overflow:hidden}
+.ter-blatt b{display:block;width:100%;padding:2px 0;text-align:center;font-size:var(--fs-3xs);font-weight:800;letter-spacing:0;white-space:nowrap;hyphens:none;color:var(--flaeche);background:var(--st-gefahr)}
+.ter-blatt span{font-size:var(--fs-lg);font-weight:800;line-height:1.3;color:var(--tinte);font-variant-numeric:tabular-nums}
+.ter-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ter-titel{font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
+.ter-text small{font-size:var(--fs-xxs);color:var(--tinte);overflow-wrap:anywhere}   /* m-T1 (C.rel-dt) : 4.42:1 en clair sur la bulle teintée avec --tx-body */
+.ter-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ter-zusagen{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--st-ok);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.ter-zusagen.an{background:color-mix(in srgb,var(--st-ok) 16%,var(--flaeche))}
+.ter-zusagen:disabled{cursor:default;opacity:.7}
+.ter-zusagen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ter-absagen{min-height:32px}
+.ter-abgesagt{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.ter-karte.ist-abgesagt .ter-titel{text-decoration:line-through}
+.ter-form-zeit{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.ter-form-zeit .cst-label{flex:1 1 130px}
+/* 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : la barre d'onglets du MA est fixe en bas et
+   recouvrait, à l'ouverture du fil, la rangée 🎤 📎 ➤ (1280×800) ou la zone de texte (1024×768).
+   La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h
+   (0 si la barre n'est pas fixe) sert aussi de marge quand le navigateur l'amène à l'écran (focus). */
+.ma-chat-eingabe{scroll-margin-bottom:calc(var(--ma-tabbar-h,0px) + var(--sp-2))}
+/* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
+   largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
+.ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
 `;
