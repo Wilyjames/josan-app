@@ -43,3 +43,11 @@ export function nichtStoerenAbfrage({ alt = false, nurLesen = false, lesen } = {
   if (alt || nurLesen || typeof lesen !== "function") return null;
   return lesen();
 }
+
+/** Le prénom à dire dans un salut (A 13:34Z) : le premier mot du nom, jamais un identifiant (« MA-13 », « ma-13 »,
+ *  un e-mail, un nombre). Sans prénom lisible : "" — le salut n'a alors aucun suffixe. */
+export function grussVorname(name = "") {
+  const v = String(name || "").trim().split(/\s+/)[0] || "";
+  if (!v || /^[A-Za-z]{1,4}-?\d+$/.test(v) || /\d/.test(v) || v.includes("@")) return "";
+  return v;
+}
