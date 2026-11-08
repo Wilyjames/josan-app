@@ -1406,3 +1406,6 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - PROD = 407c22c317 / index-CpR-vUW_.js (hotfix Postfach) → base diffusée aux 5 fenêtres.
 - A tranche : schulungen.write OUI (OU) → B.ks2 ; C2 classes OK ; M2 (c) par 1b. cets REJETTE M22 C1/C2 (jetons --mx-px façade) → B.c1 vers --sp/--r/calc + mineurs. B3 : M17 marge fin Material, coque 8a1f5106f9.
 - 11:06Z B3 delta d95d1d984d relayé C.rel-css + A ; reste 407c, M17, porte brute, vitest complet, preuve des 5 rouges hérités, numéro KA.
+
+## 11:08Z — SYNCHRONISATION (Wilfrid)
+Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (RENDU imminent, recycle après), B1-r6 93e6861387 (k4 6,02/5,48 → coque + M27/M28/M24/M13/M16), B3 d95d1d984d (M17, 407c, vitest, KA), B.dispo (E2/E3 → css ; M1 chez cets), B.c1 c1 87c1339335 / c2 a12e87492a (M22 échelle, styles → classes, M2 contre-preuves 3 semaines). Synchro envoyée à A et C.
