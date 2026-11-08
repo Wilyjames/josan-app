@@ -43,3 +43,20 @@ Relecteur : C.rel-cets · 08.11
   alors que le même fichier sait employer var(--fs-xs|xxs|sm).
 - design.klassen-existieren : 62 = 62 (prod = branche), pas de dette ajoutée.
 - Demande : passer ces 35 tailles sur l'échelle --fs-*, ou une liste PRO_DATEI explicite signée A. Témoin : 84 → 49.
+
+## Tête 747388b13b (C 05:59Z, remplace f34eb327dd) — f79188f4ff + 747388b13b
+- Bancs ma-design/maHeute/maTabbar/hotfix-0211 : 16/107 VERTS (+ kopf-viewas 5 cas). seed-prod-banc exit 0. Invariants OK. ESLint delta 0 erreur.
+- merge-tree 1e070f0f67 × 747388b13b propre ; prod toujours NON fusionnée.
+- schrift-einheitlich : 84 (inchangé) → MAJEUR-1 maintenu.
+
+### kopf-viewas (5 cas) — mutants
+| # | mutant | résultat |
+|---|---|---|
+| K1 | kopfLogik : garde `nichtStoerenAbfrage` SANS nurLesen (demandé par C) | TUÉ (①) |
+| K2 | effet : `nurLesen: false` passé à la garde | TUÉ (③ regex) |
+| K3 | cloche palette : `nurLesen` retiré de la garde | TUÉ (③ regex) |
+| K4 | rendu : `!nurLesen &&` retiré devant « Nicht stören » | SURVIT |
+| K5 | App : `nurLesen={false}` | TUÉ (④) |
+| K6 | lecture directe ajoutée `(0, nichtStoerenLesen)()` | SURVIT (③ regex contournée) |
+- ⑤ est VIDE : rendu SSR sans effets → `ns` toujours null ; K1+K4 ensemble : ⑤ reste vert (seul ① tombe).
+  Mineur-5 : rendre ⑤ réel (render jsdom + vi.mock nichtStoeren → { moeglich:true, an:true }, nurLesen → lecture 0 fois, ancre absente ; sans nurLesen → présente).
