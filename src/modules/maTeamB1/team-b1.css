@@ -109,7 +109,9 @@
 .maapp .mx-team-huelle{padding:0 var(--sp-4) var(--sp-4)}
 .maapp .mx-team-fehler{margin:0 var(--sp-4) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--mx-fs-sm)}
 
-/* B1-r5 (B/zdou 1) : « Ich bin da » (ou « Vor Ort gemeldet ») et « Chat » dans la MÊME rangée, quel que soit le libellé */
-.maapp .mx-team-held .mx-acts{flex-wrap:nowrap}
-.maapp .mx-team-held .mx-acts>.mx-btn:first-child{flex:1 1 auto;min-width:0;white-space:nowrap}
-.maapp .mx-team-held .mx-acts>.mx-btn:last-child{flex:none}
+/* B1-r5 (B 08.11, synchro) : les boutons du héros = pilules COMPACTES alignées à gauche, de la largeur de leur contenu, sur une rangée :
+   « Ich bin da » blanche, « Chat » en contour (image team.png). Surcharge sous .mx-team : la coque les étire (.mx-btn en flex:1). */
+.maapp .mx-team .mx-team-held .mx-acts{flex-wrap:nowrap;justify-content:flex-start}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn{flex:none;width:auto;white-space:nowrap;border-radius:var(--sp-7)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child{background:var(--flaeche);color:var(--tinte)}
+.maapp .mx-team .mx-team-held .mx-acts>.mx-btn:last-child{background:transparent;color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--mx-auf-nacht) 40%,transparent)}

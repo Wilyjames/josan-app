@@ -44,9 +44,11 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/width:max\(100%,var\(--tap\)\);height:max\(100%,var\(--tap\)\)/);
     expect(c).toMatch(/\.mx-team-zurueck,[^{]*\{position:relative\}/);
   });
-  it("④ héros : « Ich bin da » / « Vor Ort gemeldet » et « Chat » dans la même rangée (flex nowrap, Chat ne rétrécit pas)", () => {
+  it("④ héros : pilules compactes à gauche (flex:none, largeur du contenu), « Ich bin da » blanche, « Chat » en contour, une rangée", () => {
     const c = ohneKommentar(lies("team-b1.css"));
-    expect(c).toMatch(/\.mx-team-held \.mx-acts\{flex-wrap:nowrap\}/);
-    expect(c).toMatch(/\.mx-team-held \.mx-acts>\.mx-btn:last-child\{flex:none\}/);
+    expect(c).toMatch(/\.mx-team \.mx-team-held \.mx-acts\{flex-wrap:nowrap;justify-content:flex-start\}/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn\{flex:none;width:auto;/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn:first-child\{background:var\(--flaeche\)/);
+    expect(c).toMatch(/\.mx-acts>\.mx-btn:last-child\{background:transparent;/);
   });
 });
