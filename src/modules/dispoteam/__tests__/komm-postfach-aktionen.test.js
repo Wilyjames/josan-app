@@ -58,6 +58,19 @@ describe("B4 · Postfach › Aktionen", () => {
     expect(s[1]).toMatchObject({ p_ma: "ma:m13", p_thema: "Gleis", p_datum: "2026-11-12" });
     expect(e).toEqual(["team_checkin_pruefung_entscheiden", { p_korrektur: "k1", p_ergebnis: "verworfen", p_notiz: null }]);
   });
+  it("Schulungen (serveur) : lues par la personne (p_ma), les archivées écartées, l'ordre du serveur gardé ; refus ou erreur → null", async () => {
+    rpc.mockResolvedValueOnce([{ id: "s2", thema: "Gleis", archiviert_am: null }, { id: "s1", thema: "Alt", archiviert_am: "2026-10-01T08:00:00Z" }, { id: "s3", thema: "Erste Hilfe", archiviert_am: null }]);
+    expect((await A.schulungen("m13", {})).map((x) => x.id)).toEqual(["s2", "s3"]);
+    expect(rpc).toHaveBeenLastCalledWith("team_schulungen_lesen", { p_ma: "ma:m13" });
+    rpc.mockResolvedValueOnce({ fehler: "x" });
+    expect(await A.schulungen("m13", {})).toBe(null);
+    rpc.mockRejectedValueOnce(new Error("Keine Berechtigung"));
+    expect(await A.schulungen("m13", {})).toBe(null);
+    rpc.mockClear();
+    expect(await A.schulungen("", {})).toBe(null);
+    expect(await A.schulungen("m13", { nurLesen: true })).toBe(null);
+    expect(rpc).not.toHaveBeenCalled();
+  });
   it("refus avant tout appel : Grund vide, champ inconnu, ergebnis inconnu, thème vide", async () => {
     await expect(A.korrigieren("m13", { ref: "c1", feld: "vor_ort", neu: iso(7, 2), grund: "  " }, {})).rejects.toThrow(/Grund/);
     await expect(A.korrigieren("m13", { ref: "c1", feld: "pause", neu: iso(7, 2), grund: "x" }, {})).rejects.toThrow();

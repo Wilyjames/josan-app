@@ -5,7 +5,9 @@
 // ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844, 320×568, 667×375, 568×320 et 844×390, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
 //    « Markieren » y est, il marque (toast), et ⌄ est visible avec une cible 44. MJ-B5b (souris, 1440×900) : le menu de la DERNIÈRE
 //    bulle reste entier dans #msgs (retourné vers le haut). Échap ferme le menu.
-// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|menu] ; MUTANT=ziele | hoch | breit (CSS) → le banc doit être rouge ;
+// ③ COMMANDES (dt svvg) : à 320×568 et 844×390 au toucher et à 1440, les onglets du rail et les boutons de l'en-tête du fil ≥ 44 × 44 ;
+//    la saisie vide, à 320 comme ailleurs : le texte indicatif sur UNE ligne (scrollHeight ≤ clientHeight).
+// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu] ; MUTANT=ziele | hoch | breit (CSS) → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import { chromium } from "playwright";
@@ -91,6 +93,21 @@ try {
     if (!touch) for (const z of rx) if (z.box[0] >= 40) rot.push({ g, was: "réaction " + z.was, art: "étirée-à-la-souris", box: z.box });
     for (const z of zuPruefen) if (z.daneben.length) rot.push({ g, was: z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 3) });
     console.log(`① ${g} : ${zuPruefen.length} cibles, ${zuPruefen.filter((z) => z.daneben.length).length} sous 44${touch ? "" : `, réactions ${rx.map((z) => z.box[0]).join("/")} de large (compactes)`}`);
+    await ctx.close();
+  }
+  if (!NUR || NUR === "kopf") for (const [w, h, touch] of [[320, 568, true], [844, 390, true], [1440, 900, false]]) {
+    const { ctx, pa } = await team(w, h, touch);
+    const g = `${w}x${h}${touch ? " toucher" : ""}`;
+    const rail = await pa.evaluate(CIBLE, ["#komm-maquette .rail .rb", PUNKTE]);
+    if (!rail.length) rot.push({ g, was: "rail", art: "fehlt" });
+    await klick(pa, "team.zeile.team"); await pa.waitForTimeout(900);
+    const kopf = await pa.evaluate(CIBLE, ["#komm-maquette .chead .ib", PUNKTE]);
+    if (kopf.length < 3) rot.push({ g, was: "en-tête", art: "fehlt", n: kopf.length });
+    for (const z of [...rail, ...kopf]) if (z.daneben.length) rot.push({ g, was: z.was, art: "cible<44", box: z.box, ausdehnung: z.ausdehnung, daneben: z.daneben.slice(0, 2) });
+    const ta2 = await pa.evaluate(() => { const t = document.querySelector("#komm-maquette #text"); return t ? { sh: t.scrollHeight, ch: t.clientHeight, h: Math.round(t.getBoundingClientRect().height) } : null; });
+    if (!ta2) rot.push({ g, was: "saisie", art: "fehlt" });
+    else if (ta2.sh > ta2.ch + 1) rot.push({ g, was: "texte indicatif", art: "deux-lignes", sh: ta2.sh, ch: ta2.ch });
+    console.log(`③ ${g} : rail ${rail.length} + en-tête ${kopf.length} commandes, ${[...rail, ...kopf].filter((z) => z.daneben.length).length} sous 44 ; saisie vide ${ta2 ? ta2.sh + "/" + ta2.ch : "?"}`);
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {
