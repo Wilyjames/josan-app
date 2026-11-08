@@ -1,0 +1,82 @@
+# Recette des écrans MA et KOMM (l'APRÈS du déploiement)
+
+Kit : `scripts/recette/ecrans-ma-komm.mjs`. Il ne fait que mesurer : il ne corrige rien et n'écrit rien dans le dépôt.
+
+## Ce que le kit garantit
+
+- **Uniquement en dev local.** Le kit lance son propre `vite` sur `127.0.0.1`, en vidant toutes les variables `VITE_SUPABASE_*`. Avec `--base`, il n'accepte que `127.0.0.1` ou `localhost`, et s'arrête (exit 2) pour tout autre hôte.
+- **Un pare-feu dans le navigateur.** Toute requête ou websocket vers un autre hôte que 127.0.0.1 / localhost est **bloquée avant de partir**, et la case passe au ROUGE (raison « RÉSEAU hors 127.0.0.1 »).
+- **Le build servi ne marche pas avec le kit.** Le harnais `?dev=` n'existe qu'en développement (`src/lib/dev-harnisch.js` : `harnischKonto` rend `null` hors `import.meta.env.DEV`). Un `vite preview` montrerait donc l'écran de connexion à tous les profils. Le kit sert avec `npm run dev`, ou avec le vite qu'il lance lui-même.
+- **Les captures vont hors du dépôt.** Le kit refuse (exit 2) un dossier de sortie qui se trouve dans le dépôt.
+
+## Lancer
+
+```bash
+git fetch origin coord/train-ecrans-1 && git checkout --detach origin/coord/train-ecrans-1   # ou la tête à recetter
+node scripts/recette/ecrans-ma-komm.mjs > /tmp/recette.log 2>&1; echo EXIT=$?
+# sortie par défaut : /tmp/recette-ecrans-ma-komm/<horodatage>/{tableau.md,resultats.json,png/}
+```
+
+Options :
+- `--sortie <dossier hors dépôt>` ;
+- `--profils ma,master,qm` : un sous-ensemble ;
+- `--tailles 390x844` : les tailles, par défaut `390x844,1440x900` ;
+- `--port 5233` : le port du vite lancé par le kit ;
+- `--base http://127.0.0.1:5173` : un `npm run dev` déjà lancé.
+
+Durée : environ 2 à 3 minutes par profil et par taille, soit à peu près 80 minutes pour 16 profils × 2 tailles.
+
+Codes de sortie :
+
+| Code | Sens |
+|---|---|
+| 0 | tout est vert (les refus vérifiés comptent comme verts) |
+| 1 | au moins une case rouge |
+| 2 | erreur d'usage, ou une garde a arrêté le kit |
+
+## Ce qui est joué
+
+**Les 16 profils** :
+- les 15 profils Dispo de « Profil wählen » (`HARNISCH_PROFILE` = master + `DROLE_ORDER`, `src/lib/roles.js`), ouverts par `?dev=dispo&welt=komm` ;
+- le Mitarbeiter, ouvert par `?dev=ma&welt=palette&mid=ma-13`.
+
+| Profil | Écrans | Gestes |
+|---|---|---|
+| Mitarbeiter | MA Heute, Plan, Stunden, Team, Tank, Material, Profil | Abweichung melden, saisie dans « Frag Josan » ; semaine ± ; Tag/Woche/Monat, Urlaub beantragen ; rubriques Für dich / Mitteilungen / Chats, puis le fil BS-014 où l'on **envoie** ; Neue Anfrage ; Nur teilweise ; Profil par le menu |
+| Mitarbeiter | KOMM | **Refus vérifié** : ni `#komm-maquette` ni la vue Kommunikation |
+| chacun des 15 profils Dispo | MA (7 écrans) | **Refus vérifié** : `/ma/heute` demandé, aucune barre MA |
+| chacun des 15 profils Dispo | KOMM Team et ses 8 rubriques (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderungen, Einstellungen, Profil) | ouvrir chaque rubrique |
+| chacun des 15 profils Dispo | KOMM : trois fils (Ganzes Team, Alle Mitarbeiter, Gruppe Disposition) | **envoyer** si l'écran offre la saisie, sinon vérifier le refus |
+| chacun des 15 profils Dispo | KOMM → Schwarzes Brett | la ligne doit mener hors de Team (vers Mitteilungen, `FIX.brett`) |
+
+**Les envois.** Quand l'écran offre la saisie, le texte envoyé doit apparaître dans le fil. Quand il dit « nur lesen » ou ne montre aucune saisie, le bouton ➤ doit être absent ou désactivé (REFUS✓). Deux cas sont ROUGES :
+- une saisie offerte dont l'envoi ne donne rien ;
+- un refus affiché alors que ➤ reste actif.
+
+**Les contrôles, à chaque case :**
+
+| Contrôle | Règle |
+|---|---|
+| console | aucune erreur console, aucune exception de page, aucune réponse HTTP ≥ 400 |
+| débordement | ni le document ni aucun élément visible ne dépasse la fenêtre, sauf dans un conteneur qui défile en x |
+| cibles | au téléphone (largeur < 600), chaque bouton, lien, champ ou onglet visible mesure **≥ 44 px dans les deux sens** |
+| natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible, aucune boîte confirm / alert / prompt |
+| réseau | rien vers un autre hôte que 127.0.0.1 |
+
+Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquette` dans KOMM et sur la page entière dans MA. Sur une case de refus, seuls le réseau, la console et les boîtes natives comptent, puisque l'écran affiché n'est alors pas celui que l'on recette.
+
+## Ce que A doit regarder, dans l'ordre
+
+1. **`RÉSEAU hors 127.0.0.1`.** Ce rouge passe avant tous les autres. Il veut dire qu'un écran, en dev local et sans variable Supabase, tente quand même de joindre un serveur. La seule adresse codée en dur dans `src/supabase.js` est celle de la **production** (repli de `WELTEN.produktion`). Le kit bloque l'appel, mais en production cet écran ferait un vrai appel dans un monde où il ne devrait pas en faire.
+2. **`envoi sans effet`, et un refus qui laisse ➤ actif** (section « Envois » du tableau). Une saisie offerte qui n'aboutit pas est un refus silencieux.
+3. **console / exception.** Une erreur sur un écran neuf, c'est ce qu'on verra en premier dans M1 de la surveillance (`client_fehler`).
+4. **natif, débordement.** Défauts d'écran nets, souvent faciles à corriger.
+5. **`cibles <44`.** Le relevé est volontairement strict : 44 × 44 dans les deux sens, pour tout élément cliquable. Les puces de filtre de 30 px et les emoji de réaction de 19 px y apparaissent. À trier : une vraie cible trop petite, ou une puce dont la zone cliquable dépasse le dessin.
+
+Pour chaque rouge, la raison complète est dans `tableau.md`, section « Rouges », et la capture dans `png/<profil>__<écran>__<taille>.png`.
+
+## Limites connues (dites, pas cachées)
+
+- Les mondes DEV (`palette`, `komm`) sont des données de démonstration. Un écran vert ici ne prouve rien sur les données réelles ni sur les droits du serveur (RLS). Le kit vérifie ce que l'**écran** offre et refuse.
+- Le Profil MA est ouvert par le menu (`ma-kopf-menu` → Profil). C'est la seule entrée qui existe.
+- Le kit ne compare rien aux maquettes : ce travail revient aux portes pixels de `scripts/maquette/` et `scripts/ma-nav/`.
