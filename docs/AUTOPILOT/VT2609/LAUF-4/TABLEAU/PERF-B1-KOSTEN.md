@@ -20,3 +20,14 @@ NON appliquée : A seul pose).
 - Bancs : droits-fuites + audit-droits + M02 + rollen-inventar EXIT=0 (20 fichiers, 227 cas) ; audit-g6
   EXIT=0 ; versions de migration uniques EXIT=0 ; ESLint EXIT=0. migrations-wache : code 2 (pas
   d'accès prod / powershell ici — non jugée).
+
+**08.11 · RENDU 2 (condition C.aud-droits z5vj)** ·
+- perf-b1-identite : deux semaines-sondes dans la fenêtre (+7, +8) ; un Block d'autrui sans l'id ni les
+  mots du nom ; un Block où Bert n'est désigné que par le nom. Assertions ABSOLUES : e / s / t de
+  wochen_kurz et part ist (bert, anna) ne contiennent rien du Block d'autrui ; le Block par le nom rend
+  exactement ses 5 cellules ; le Block d'autrui n'est pas découpé (0 appel de namensschluessel,
+  pg_stat_get_xact_function_calls).
+- Contre-preuve : P-lpt-null et P-id-tous → rouge (10 appels au lieu de 0). Sans le compteur, les deux
+  passent toutes les assertions de sortie : mutants équivalents en sortie (préfiltre plus large, la
+  décision « eigen » reste exacte en aval) — coût, pas fuite.
+- Numéro 20261108251000 définitif. Gardes EXIT=0 (20 fichiers, 228 cas) ; ESLint EXIT=0.
