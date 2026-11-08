@@ -54,6 +54,10 @@ describe("MA-DESIGN-2b · Plan", () => {
     const s = lies("../plan/Plan.jsx");
     expect(s).toContain("sel={!!(rechts && rechts.id === e.id)}");
     expect(s).toMatch(/!binSakra && k\.onChat \?/);
+    const app = lies("../../../legacy/App.jsx");
+    expect(app).toContain("lnZeile=null,josanZeile=null,onChat=null}){");
+    expect(app).toContain('onBeleg={()=>{setTab("tank");}}/>} onChat={()=>setTab("chat")}');
+    expect(app).toContain("MQ2.plan?<Plan k={{onChat,data,name,me,");
   });
   it("Schreibweise der Palette : « 07:00 – 16:00 », « 09. – 15. Nov. 2026 »", () => {
     expect(zeit("07:00-16:00")).toBe("07:00 – 16:00");
