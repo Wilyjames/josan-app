@@ -29,7 +29,7 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
   if (breit) {
     return (
       <aside className="mx-side" data-anker="ma-tabbar">
-        <div className="mx-brand"><LinienLogo farbe="weissgold" breite={168} mitSchrift /></div>
+        <div className="mx-brand"><LinienLogo farbe="weissgold" breite={96} mitSchrift style={{ gap: 4 }} /></div>
         <nav>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, true))}</nav>
         <button type="button" className="mx-me" data-anker="ma-tab-profil" aria-current={tab === "profil" ? "page" : undefined}
           onClick={() => (kopfMenuOeffnen() || (onProfil ? onProfil() : setTab && setTab("profil")))}>
