@@ -6,7 +6,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const rpcSpy = vi.fn();
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpcSpy(...a) } }));
 
-const { kommServer, alleAnzeige, alleInhalt, alleTypisiert, _alleTypisiertVergessen, GRUPPE_ERLEDIGT_SERVER } = await import("../kommServer.js");
+const { kommServer, alleAnzeige, alleInhalt, alleTypisiert, _alleTypisiertVergessen, gruppeErledigbar } = await import("../kommServer.js");
 const { QUICK } = await import("../komm/kommAnsicht.js");
 const { _kommWeltBauen } = await import("../../../lib/demo/kommWelt.js");
 
@@ -108,7 +108,17 @@ describe("komm-design-7 · API c, a, d, b", () => {
     expect(rpcSpy).toHaveBeenLastCalledWith("team_reaktion_setzen", { p_schluessel: "team:alle", p_nachricht: "a1", p_emoji: null });
     warn.mockRestore();
   });
-  it("260970 : pas de bouton tant que la RPC n'est pas posée", () => { expect(GRUPPE_ERLEDIGT_SERVER).toBe(false); });
+  it("260970 : bouton seulement si dispo_gruppe_lesen rend `erledigt` (RPC posée), pas fait, vivant, hors nurLesen", async () => {
+    const { gruppeNormalisieren } = await import("../gruppe.js");
+    const n = (x) => gruppeNormalisieren({ nachrichten: [{ id: "n1", von: "a@x", ts: "2026-11-10T08:02:00Z", inhalt: { art: "erinnerung", text: "t", sichtbarAb: "2026-11-13T09:00:00Z" }, ...x }] }).nachrichten[0];
+    expect(n({}).erledigt).toBeUndefined();
+    expect(gruppeErledigbar(n({}))).toBe(false);                       // serveur d'avant 260970 : pas de bouton
+    expect(gruppeErledigbar(n({ erledigt: false }))).toBe(true);
+    expect(gruppeErledigbar(n({ erledigt: true }))).toBe(false);
+    expect(gruppeErledigbar(n({ erledigt: false }), { nurLesen: true })).toBe(false);
+    expect(gruppeErledigbar({ art: "nachricht", erledigt: false })).toBe(false);
+    expect(n({ erledigt: "oui" }).erledigt).toBeUndefined();
+  });
   it("monde komm : le fil Alle de ph-chat-offen (rôles, Erinnerung, Dringend, lu par tous, réactions des six emojis)", () => {
     const w = _kommWeltBauen(new Date(2026, 10, 12, 9).getTime());   // jeudi
     const a = (id) => alleAnzeige(w.alle.nachrichten.find((n) => n.id === id), { zaehler: w.alle.zaehler, reaktionen: w.alleReaktionen, ordnung: QUICK });

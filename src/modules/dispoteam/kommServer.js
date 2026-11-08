@@ -78,9 +78,35 @@ export function alleInhalt(text, { art = "nachricht", frist = "", dringend = fal
   return { text, ...(art === "erinnerung" ? { art, frist } : {}), ...(dringend ? { dringend: true } : {}) };
 }
 
-/** Une Erinnerung du groupe « Ganzes Team » marquée erledigt : RPC 260970 dispo_gruppe_erledigt_setzen (B.k7-s), PAS ENCORE POSÉE.
- *  Tant que c'est `false`, aucun bouton (consigne de A) ; l'appel, lui, est câblé avec son repli silencieux. */
-export const GRUPPE_ERLEDIGT_SERVER = false;
+/** 260970 (B.k7-s) : « Als erledigt markieren » sur une Erinnerung du groupe « Ganzes Team ». La même migration fait rendre à
+ *  dispo_gruppe_lesen un booléen `erledigt` sur chaque Erinnerung vivante : sa PRÉSENCE dit que la RPC est posée. Sans lui (serveur
+ *  d'avant 260970, monde komm), aucun bouton — consigne de A, sans drapeau à basculer à la pose. Sous nurLesen, aucun bouton. */
+export function gruppeErledigbar(m, { nurLesen = false } = {}) {
+  return !nurLesen && !!m && m.art === "erinnerung" && typeof m.erledigt === "boolean" && !m.erledigt && !m.zurueckgezogen;
+}
+
+/** BANC DE CONTRAT (C.rel-k4) : les champs EXACTS que le client KOMM lit dans les réponses des RPC de B.k7-s, et leur type quand le
+ *  client en dépend. komm-vertrag.test.js les confronte au SQL de coord/team-dispo-server-k7 (ou des migrations posées) et à _vertrag.js
+ *  de B ; un champ renommé d'un côté ou de l'autre le met au rouge. */
+export const KOMM_LIEST = Object.freeze({
+  // e · 260500 + 260970 : le fil du groupe Dispo (gruppeNormalisieren)
+  dispo_gruppe_lesen: { nachricht: ["id", "von", "ts", "inhalt", "zurueckgezogen_am", "erledigt"], typ: { erledigt: "boolean" } },
+  dispo_gruppe_senden: { inhalt: ["antworten", "faellig", "sichtbarAb", "dringend"] },
+  // f · 260950 : la liste des groupes (chatZeilen) et « lu » à l'ouverture
+  team_gruppen_meine: { gruppe: ["id", "name", "offen", "ungelesen", "letzte"], letzte: ["text", "am", "wer", "mein"], typ: { ungelesen: "number", offen: "number", mein: "boolean" } },
+  team_gruppe_gelesen_setzen: { args: ["p_gruppe"] },
+  // g · 260960 : le statut « Info » (statusAusServer)
+  dispo_status_lesen: { zeile: ["id", "wer", "status"], status: ["text", "emoji", "bis"], typ: { wer: "string" } },
+  // c, a, d · 260600 / 260800 / 260900 : le fil Alle (alleAnzeige)
+  team_alle_lesen: { nachricht: ["id", "mein", "seite", "art", "frist", "erledigt", "dringend", "drole", "funktion", "leser"], zaehler: ["dispo", "baustelle"],
+    typ: { mein: "boolean", erledigt: "boolean", frist: "string", leser: "number", dispo: "number", baustelle: "number" } },
+  team_alle_senden: { args: ["p_id", "p_inhalt"] },
+  team_alle_erledigt_setzen: { args: ["p_id"] },
+  // b · 260700 : les réactions d'Alle
+  team_reaktionen_lesen: { spalten: ["nachricht_id", "emoji", "anzahl", "meine", "namen"], args: ["p_schluessel"] },
+  team_reaktion_setzen: { args: ["p_schluessel", "p_nachricht", "p_emoji"] },
+  dispo_gruppe_erledigt_setzen: { args: ["p_id"] },
+});
 
 export const kommServer = {
   /** API g (B.k7-s, 260960) : les statuts Dispo vivants [{ id, wer, status:{ text, emoji, bis } }] ; `null` hors Dispo ou tant que la RPC

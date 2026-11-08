@@ -71,6 +71,8 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
       to: [], ts: n.ts, readBy: [],
       ...(zugestellt[n.id] ? { zugestellt: zugestellt[n.id] } : {}), ...(gelesen[n.id] ? { gelesenAm: gelesen[n.id] } : {}),
       ...(reaktionen[n.id] ? { reaktionen: reaktionen[n.id] } : {}),
+      // 260970 : `erledigt` (le mien) à côté d'inhalt, seulement sur une Erinnerung vivante — passé tel quel s'il est booléen, sinon absent.
+      ...(typeof n.erledigt === "boolean" ? { erledigt: n.erledigt } : {}),
     };
   }).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   return { nachrichten, mitglieder, stumm: !!r.stumm };

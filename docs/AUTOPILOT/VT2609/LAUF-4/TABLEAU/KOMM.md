@@ -537,7 +537,7 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   art/dringend/frist/erledigt/drole/funktion/leser lu). « Als erledigt markieren » → team_alle_erledigt_setzen sur une Erinnerung vivante pas faite.
 - a : drole → DROLE_LABEL (code inconnu → « Dispo »), sinon funktion brute. d : coches bleues si leser ≥ dispo + baustelle − 1, sinon doubles grises ;
   sans leser/zaehler, pas de coche. b : team_reaktionen_lesen/setzen('team:alle'), même emoji = retrait (null) ; RPC absente → pas de bouton Reagieren.
-- 260970 dispo_gruppe_erledigt_setzen(p_id) câblée (repli silencieux) ; bouton derrière GRUPPE_ERLEDIGT_SERVER = false (consigne : pas de bouton
+- 260970 dispo_gruppe_erledigt_setzen(p_id) câblée (repli silencieux) ; bouton derrière GRUPPE_ERLEDIGT_SERVER = false [REMPLACÉ, tête 2 : détection par `erledigt`] (consigne : pas de bouton
   avant la pose). À LA POSE : passer le drapeau à true et vérifier que dispo_gruppe_lesen/gruppeNormalisieren rend `erledigt` (signature supposée (p_id text)).
 - Seed komm : drole/funktion, Erinnerung (frist = mercredi suivant), Dringend, leser 26, réactions. ÉCART à décider (A) : la palette montre ✅,
   que 260700 refuse (six emojis) → ❤️ semé à sa place.
@@ -546,3 +546,19 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   mitteilungen 4,33 · postfach 8,06. LES 16 SOUS LE SEUIL.
 - Bancs : team-taps VERT 0 ; vitest dispoteam+demo+todo 525/525 (+1 skip ; modern-browser ① ② rouges seulement sous charge parallèle, verts seuls
   et sur la base) ; eslint dispoteam+demo 0. App.jsx 22520, jetons non utilisés.
+
+## KOMM-DESIGN-7 · tête 2 — fusion coord/hotfix-accueil 362843df9b ; BANC DE CONTRAT (condition C.rel-k4) ; 260970 sans drapeau
+- Fusion simple de 362843df9b : conflits seulement sur les artefacts docs/ (ANKER-APP-A-POSER.md, LIENS-LAUF-4.json), pris côté
+  hotfix puis régénérés (liens.mjs, leser-anker-poser.mjs). ma-chat-termin-ui ⑤ : VERT (5/5).
+- Banc de contrat src/modules/dispoteam/__tests__/komm-vertrag.test.js : KOMM_LIEST (kommServer.js) = les champs EXACTS lus par le client
+  (e dispo_gruppe_lesen/senden, f team_gruppen_meine + gelesen_setzen, g dispo_status_lesen, c/a/d team_alle_lesen, b team_reaktionen_*,
+  260970). ① chaque champ est construit par la DERNIÈRE définition SQL, type quand le client en dépend (count → number, exists/= → boolean,
+  left/to_char → string) ; ② arguments nommés et colonnes ; ③ ⊆ _vertrag.js de B (prouvé sous PGlite) ; ④ une réponse à la forme du contrat
+  donne l'affichage attendu ; ⑤ mutants internes tués (champ renommé, type changé, argument renommé, côté serveur et côté client).
+  Source : supabase/migrations si 260970 y est posée, sinon git show origin/coord/team-dispo-server-k7 (ni l'un ni l'autre : rouge).
+  MUTANT externe (KOMM_LIEST « ungelesen » → « neu ») : 3 rouges (① ③ ⑤).
+- 260970 : la migration fait rendre à dispo_gruppe_lesen `erledigt` (booléen, à côté d'inhalt) ; gruppeNormalisieren le passe ;
+  gruppeErledigbar = sa PRÉSENCE (RPC posée) + pas fait + vivant + hors nurLesen. Le drapeau GRUPPE_ERLEDIGT_SERVER est SUPPRIMÉ :
+  rien à basculer à la pose. Signature vérifiée par le contrat : dispo_gruppe_erledigt_setzen(p_id text).
+- Mesures inchangées (16 sous le seuil, ph-chat-offen 8,39). Bancs : team-taps VERT 0 ; vitest dispoteam+demo+todo 530/530 (+1 skip) ;
+  eslint dispoteam+demo 0 ; ma-chat-termin-ui 5/5. App.jsx 22520.

@@ -49,7 +49,7 @@ import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
 import { antragZuEntscheiden, mitteilungenDesFadens } from "./kommRubriken.js";
-import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, GRUPPE_ERLEDIGT_SERVER, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
+import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
@@ -205,7 +205,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
 }
 
 /** Un message réel → les champs dont la bulle de la maquette a besoin. */
-function blaseDaten(m, { mein, ich, kollege, mitglieder, profile }) {
+function blaseDaten(m, { mein, ich, kollege, mitglieder, profile, nurLesen = false }) {
   const name = m.fromName || m.wer || "";
   const schl = em(m.fromId || m.from || name);
   const mit = (mitglieder || []).find((x) => em(x.id) === schl || em(x.email) === em(m.from)) || null;
@@ -220,8 +220,8 @@ function blaseDaten(m, { mein, ich, kollege, mitglieder, profile }) {
     verweis: m.verweis || null, datei,
     optionen: m.antworten || null, antwort: m.antwort ? m.antwort.wert : "", antwortGesehen: !!(m.antwort && m.antwort.gesehen),
     erledigt: m.art === "erinnerung" ? !!m.erledigt : !!(m.aufgabe && m.aufgabe.status === "erledigt"), aufgabeId: (m.aufgabe && m.aufgabe.id) || null,
-    // 260970 (B.k7-s, pas posée) : « Als erledigt markieren » sur une Erinnerung du groupe — aucun bouton tant que GRUPPE_ERLEDIGT_SERVER est faux.
-    erledigbar: GRUPPE_ERLEDIGT_SERVER && mitglieder && !mein && m.art === "erinnerung" && !m.erledigt && !m.zurueckgezogen ? "gruppe" : "",
+    // 260970 (B.k7-s) : « Als erledigt markieren » sur une Erinnerung du groupe — seulement si le serveur rend `erledigt` (gruppeErledigbar).
+    erledigbar: mitglieder && gruppeErledigbar(m, { nurLesen }) ? "gruppe" : "",
     reacts: reaktionenListe(m, ich),
     stand: mein ? (mitglieder ? gruppeHaken(m, mitglieder) : kollege ? hakenStand(m, kollege) : null) : null,
   };
@@ -413,7 +413,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   let eintraege = [], untertitel = "", sys = "", istGruppe = false, kannSchreiben = !nurLesen, sperre = "", arten = ORDER.map((k) => TY[k].art);
   if (cur === FIX.team) {
     istGruppe = true; arten = [...GRUPPE_ARTEN];
-    const msgs = (gruppe.nachrichten || []).map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich: meinIch, mitglieder: gruppe.mitglieder, profile: dispoProfiles }) }));
+    const msgs = (gruppe.nachrichten || []).map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich: meinIch, mitglieder: gruppe.mitglieder, profile: dispoProfiles, nurLesen }) }));
     const terminE = termine.filter((t) => t && !t.abgesagt).map((t) => {
       const p = Object.values(dispoProfiles || {}).find((x) => x && x.name === t.von_name) || {};
       const ev = terminAnzeige(t);
