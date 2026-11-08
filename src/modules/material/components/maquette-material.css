@@ -1,0 +1,304 @@
+/* ============================================================
+   LAUF 4 · MA-DESIGN-3 — MATERIAL (Mitarbeiter), À L IDENTIQUE DE LA MAQUETTE.
+   Source : coord/uebergabe · maquettes/ma-mitarbeiter-app.html (material(),
+   mtBsSheet, mtPrSheet, mtFotoSheet, mtUebSheet). Le CSS est celui de la
+   maquette, recopié tel quel et borné à .mq-mat (aucun style commun touché).
+   La maquette est « bewusst nur hell » : le sombre reprend les mêmes formes
+   avec les jetons sombres ci-dessous.
+   ============================================================ */
+/* --- jetons et base de la maquette (:root, *, button, svg.i, .seg) --- */
+.maapp .macontent.macontent .mq-mat{
+  --shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+  --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
+  --green:#376E44;--green-s:#EAF2EB;--red:#A2332F;--red-s:#F7E9E7;--amber:#8A5119;--amber-s:#F8EFE3;--blue:#3C6598;--blue-s:#E9EFF7;--lilac:#5B3E7A;--lilac-s:#F0EBF7;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06);
+  --mq-weiss:#fff;--mq-hover:#fcfbf8;--mq-file:#fffdf8;--mq-file-l:#d6ccb9;--mq-on:#fffaf0;
+  color:var(--ink);font:14px/1.45 var(--f);-webkit-font-smoothing:antialiased;background:var(--paper);
+}
+[data-theme=dark] .maapp .macontent.macontent .mq-mat{
+  --shell:#0A1420;--ink:#F2EEE6;--body:#C9CDD3;--muted:#A7ADB6;--faint:#7D8590;
+  --gold:#C9A45A;--gold-d:#D4BC85;--gold-s:#D4BC85;--gold-p:#2A2416;
+  --paper:#0F1C2E;--card:#16263C;--line:#24364F;--line-s:#1E3048;
+  --green:#7FC593;--green-s:#16301F;--red:#E58A84;--red-s:#3A1D1C;--amber:#E0A866;--amber-s:#33261A;--blue:#8FB3E3;--blue-s:#192B44;--lilac:#C2A6E3;--lilac-s:#2A2140;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --mq-weiss:#16263C;--mq-hover:#1B2D46;--mq-file:#16263C;--mq-file-l:#3A4E69;--mq-on:#2A2416;
+}
+.maapp .macontent.macontent .mq-mat *{box-sizing:border-box}
+.maapp .macontent.macontent .mq-mat button,.maapp .macontent.macontent .mq-mat input,.maapp .macontent.macontent .mq-mat textarea,.maapp .macontent.macontent .mq-mat select{font:inherit;color:inherit}
+.maapp .macontent.macontent .mq-mat button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;min-height:0}
+.maapp .macontent.macontent .mq-mat h2,.maapp .macontent.macontent .mq-mat h3,.maapp .macontent.macontent .mq-mat h4,.maapp .macontent.macontent .mq-mat p{text-transform:none;letter-spacing:normal}
+.maapp .macontent.macontent .mq-mat svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.maapp .macontent.macontent .mq-mat .seg{display:inline-flex;background:var(--mq-weiss);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.maapp .macontent.macontent .mq-mat .seg button{padding:6px 12px;border-radius:999px;font-weight:500;font-size:13px;color:var(--body);white-space:nowrap}
+.maapp .macontent.macontent .mq-mat .seg button[aria-pressed="true"]{background:var(--shell);color:#fff}
+/* --- règles de la maquette, telles quelles, sous .maapp .macontent.macontent .mq-mat --- */
+.maapp .macontent.macontent .mq-mat .page{padding:6px 16px 0;display:flex;flex-direction:column;gap:14px}
+.maapp .macontent.macontent .mq-mat .hero{border-radius:24px;background:var(--shell);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 12px 30px -14px rgba(12,24,38,.55)}
+.maapp .macontent.macontent .mq-mat .hero:after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,188,133,.28),transparent);pointer-events:none}
+.maapp .macontent.macontent .mq-mat .hero .k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-s)}
+.maapp .macontent.macontent .mq-mat .hero h2{margin:8px 0 2px;font-size:25px;font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.maapp .macontent.macontent .mq-mat .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:600;font-size:15px;white-space:nowrap}
+.maapp .macontent.macontent .mq-mat .btn svg{width:19px;height:19px}
+.maapp .macontent.macontent .mq-mat .btn.gold{background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;flex:1;box-shadow:0 6px 16px -6px rgba(176,137,60,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.maapp .macontent.macontent .mq-mat .btn.pri{background:var(--shell);color:#fff}
+.maapp .macontent.macontent .mq-mat .btn.line{background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.maapp .macontent.macontent .mq-mat .btn.full{width:100%}
+.maapp .macontent.macontent .mq-mat .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.maapp .macontent.macontent .mq-mat .sec-h{display:flex;align-items:baseline;gap:8px;padding:16px 16px 6px}
+.maapp .macontent.macontent .mq-mat .sec-h h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
+.maapp .macontent.macontent .mq-mat .sec-h small{color:var(--muted);font-size:12.5px}
+.maapp .macontent.macontent .mq-mat .sec-h .r{margin-left:auto;font-size:13px;color:var(--gold-d);font-weight:600}
+.maapp .macontent.macontent .mq-mat .tic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--c-s);color:var(--c)}
+.maapp .macontent.macontent .mq-mat .tic svg{width:19px;height:19px}
+.maapp .macontent.macontent .mq-mat .rows{padding:2px 0 6px}
+.maapp .macontent.macontent .mq-mat .row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 16px;position:relative}
+.maapp .macontent.macontent .mq-mat .row+.row:before{content:"";position:absolute;top:0;left:60px;right:14px;height:1px;background:var(--line-s)}
+.maapp .macontent.macontent .mq-mat .row:hover{background:var(--mq-hover)}
+.maapp .macontent.macontent .mq-mat .row .ri{width:32px;height:32px;border-radius:10px;background:var(--paper);display:grid;place-items:center;color:var(--gold-d);flex:none;box-shadow:inset 0 0 0 1px var(--line-s)}
+.maapp .macontent.macontent .mq-mat .row .ri svg{width:17px;height:17px}
+.maapp .macontent.macontent .mq-mat .row .tx{flex:1;min-width:0}
+.maapp .macontent.macontent .mq-mat .row .tx b{display:block;font-weight:600;font-size:14px}
+.maapp .macontent.macontent .mq-mat .row .tx small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.maapp .macontent.macontent .mq-mat .row .cnt{font-size:12px;font-weight:600;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .row .cnt.u{color:var(--red)}
+.maapp .macontent.macontent .mq-mat .scrim{position:absolute;inset:0;background:rgba(12,24,38,.38);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.maapp .macontent.macontent .mq-mat .scrim.on{opacity:1;pointer-events:auto}
+.maapp .macontent.macontent .mq-mat .sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--mq-weiss);border-radius:26px 26px 0 0;max-height:86%;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(12,24,38,.2)}
+.maapp .macontent.macontent .mq-mat .sheet.on{transform:none}
+.maapp .macontent.macontent .mq-mat .sheet:before{content:"";width:38px;height:5px;border-radius:3px;background:#d9d3c7;margin:8px auto 0;flex:none}
+.maapp .macontent.macontent .mq-mat .sh-h{display:flex;align-items:center;gap:12px;padding:14px 18px 10px}
+.maapp .macontent.macontent .mq-mat .sh-h .tic{width:42px;height:42px}
+.maapp .macontent.macontent .mq-mat .sh-h b{display:block;font-size:17px}
+.maapp .macontent.macontent .mq-mat .sh-h small{display:block;color:var(--muted);font-size:13px}
+.maapp .macontent.macontent .mq-mat .sh-h .x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
+.maapp .macontent.macontent .mq-mat .sh-b{padding:4px 18px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--body)}
+.maapp .macontent.macontent .mq-mat .sh-f{padding:10px 18px 28px;display:flex;gap:8px;flex:none}
+.maapp .macontent.macontent .mq-mat .sh-f .btn{flex:1}
+.maapp .macontent.macontent .mq-mat .info{padding:12px 14px;border-radius:14px;background:var(--paper);line-height:1.5}
+.maapp .macontent.macontent .mq-mat .file{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1.5px dashed var(--mq-file-l);background:var(--mq-file);color:var(--ink);width:100%}
+.maapp .macontent.macontent .mq-mat .file.ok{border-style:solid;border-color:#cfe0d3;background:var(--green-s)}
+.maapp .macontent.macontent .mq-mat .sd-warn{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--red-s);color:var(--red);font-size:13.5px;line-height:1.45}
+.maapp .macontent.macontent .mq-mat .sd-warn b{display:block;color:var(--red)}
+.maapp .macontent.macontent .mq-mat .sd-warn span{color:var(--body)}
+.maapp .macontent.macontent .mq-mat .fld{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:500}
+.maapp .macontent.macontent .mq-mat .fld input,.maapp .macontent.macontent .mq-mat .fld textarea{height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 12px;font-size:15px;color:var(--ink);background:var(--mq-weiss)}
+.maapp .macontent.macontent .mq-mat .fld textarea{height:auto;padding:10px 12px;resize:none}
+.maapp .macontent.macontent .mq-mat .fld input:focus,.maapp .macontent.macontent .mq-mat .fld textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}
+.maapp .macontent.macontent .mq-mat .mst{flex:none;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue-s);color:var(--blue);white-space:nowrap}
+.maapp .macontent.macontent .mq-mat .mst.g{background:var(--green-s);color:var(--green)}
+.maapp .macontent.macontent .mq-mat .mst.o{background:var(--amber-s);color:var(--amber)}
+.maapp .macontent.macontent .mq-mat .sd-warn.sm{padding:9px 12px;font-size:13px;align-items:flex-start}
+.maapp .macontent.macontent .mq-mat .sd-warn.sm span{color:var(--red);font-weight:600}
+.maapp .macontent.macontent .mq-mat .none{color:var(--muted);font-size:13px;padding:4px 0}
+.maapp .macontent.macontent .mq-mat .lead{margin:0 16px 4px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.maapp .macontent.macontent .mq-mat .mst.r{background:var(--red-s);color:var(--red)}
+.maapp .macontent.macontent .mq-mat .mst.p{background:var(--line-s);color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .btn.sm{height:36px;font-size:13px;padding:0 14px;align-self:flex-start}
+.maapp .macontent.macontent .mq-mat .inp2{height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 10px;font-size:15px;background:var(--mq-weiss);color:var(--ink)}
+.maapp .macontent.macontent .mq-mat .tkh h2,.maapp .macontent.macontent .mq-mat .mth h2{font-size:26px;line-height:1.15;margin:8px 0 6px}
+.maapp .macontent.macontent .mq-mat .hero .hp{margin:0;color:#c6cfdb;font-size:13.5px;line-height:1.5;max-width:46ch}
+.maapp .macontent.macontent .mq-mat .sh-f.stk{flex-direction:column-reverse}
+.maapp .macontent.macontent .mq-mat .sh-f.stk .btn{width:100%;flex:none}
+.maapp .macontent.macontent .mq-mat .tkm .ri{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.maapp .macontent.macontent .mq-mat .tkm .ri svg{width:18px;height:18px}
+.maapp .macontent.macontent .mq-mat .ri.r{background:var(--red-s);color:var(--red);box-shadow:none}
+.maapp .macontent.macontent .mq-mat .ri.g{background:var(--green-s);color:var(--green);box-shadow:none}
+.maapp .macontent.macontent .mq-mat .ri.b{background:var(--blue-s);color:var(--blue);box-shadow:none}
+.maapp .macontent.macontent .mq-mat .row.st{cursor:default}
+.maapp .macontent.macontent .mq-mat .row .tx{flex:1;min-width:0}
+.maapp .macontent.macontent .mq-mat .row .tx b{display:block;font-size:14px;font-weight:600}
+.maapp .macontent.macontent .mq-mat .row .tx small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.maapp .macontent.macontent .mq-mat .mst.b{background:var(--blue-s);color:var(--blue)}
+.maapp .macontent.macontent .mq-mat .nk-h{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.maapp .macontent.macontent .mq-mat .nk-sum{display:flex;flex-direction:column;border-radius:16px;background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.maapp .macontent.macontent .mq-mat .nk-sum>div{padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.maapp .macontent.macontent .mq-mat .nk-sum>div+div{border-top:1px solid var(--line-s)}
+.maapp .macontent.macontent .mq-mat .nk-sum small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .nk-sum b{font-size:14px;color:var(--ink);font-weight:600}
+.maapp .macontent.macontent .mq-mat .nk-sum span{font-size:12px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .nk-sum .on{background:var(--mq-on)}
+.maapp .macontent.macontent .mq-mat .nk-sum .big b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.maapp .macontent.macontent .mq-mat .mt-scan{display:flex;align-items:center;gap:12px;justify-content:flex-start;height:auto;padding:12px 16px;margin-top:14px;width:100%;text-align:left}
+.maapp .macontent.macontent .mq-mat .mt-scan svg{width:26px;height:26px}
+.maapp .macontent.macontent .mq-mat .mt-scan b{display:block;font-size:15.5px}
+.maapp .macontent.macontent .mq-mat .mt-scan small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.maapp .macontent.macontent .mq-mat .mtu{box-shadow:var(--sh),inset 0 0 0 1.5px var(--gold-s)}
+.maapp .macontent.macontent .mq-mat .mtu-c{margin:6px 16px 14px;padding:12px;border-radius:16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.maapp .macontent.macontent .mq-mat .mtu-h{display:flex;gap:10px;align-items:center}
+.maapp .macontent.macontent .mq-mat .mtu-h .tx{flex:1;min-width:0}
+.maapp .macontent.macontent .mq-mat .mtu-h b{display:block;font-size:14.5px}
+.maapp .macontent.macontent .mq-mat .mtu-h small{display:block;font-size:12px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .mtu-g{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.maapp .macontent.macontent .mq-mat .mtu-g div{background:var(--mq-weiss);border-radius:12px;padding:8px 10px}
+.maapp .macontent.macontent .mq-mat .mtu-g small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mtu-g b{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.maapp .macontent.macontent .mq-mat .mtu-f{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--mq-weiss);box-shadow:inset 0 0 0 1.5px var(--gold);font-size:13px;font-weight:600;color:var(--gold-d);text-align:left}
+.maapp .macontent.macontent .mq-mat .mtu-f svg{width:18px;height:18px;flex:none}
+.maapp .macontent.macontent .mq-mat .mtu-f.ok{box-shadow:inset 0 0 0 1.5px var(--green);color:var(--green)}
+.maapp .macontent.macontent .mq-mat .mtu-a{display:flex;flex-wrap:wrap;gap:6px}
+.maapp .macontent.macontent .mq-mat .mtu-a .btn{flex:1 1 auto;margin:0;height:40px;font-size:13px}
+.maapp .macontent.macontent .mq-mat .mtu-a .btn:disabled{opacity:.45}
+.maapp .macontent.macontent .mq-mat .mtu-a .no{color:var(--red)}
+.maapp .macontent.macontent .mq-mat .mtl{display:grid;grid-template-columns:1fr;gap:8px;padding:4px 16px 14px}
+.maapp .macontent.macontent .mq-mat .mtc{display:flex;gap:12px;align-items:stretch;text-align:left;padding:10px;border-radius:16px;background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line)}
+.maapp .macontent.macontent .mq-mat .mtc:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.maapp .macontent.macontent .mq-mat .mtc-q{display:flex;flex-direction:column;align-items:center;gap:3px;width:76px;flex:none;padding:6px;border-radius:12px;background:var(--paper)}
+.maapp .macontent.macontent .mq-mat .mtc-q small{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.maapp .macontent.macontent .mq-mat .seg.mtz{display:flex;flex-wrap:wrap;gap:6px;background:none;padding:0;box-shadow:none;margin-top:6px}
+.maapp .macontent.macontent .mq-mat .seg.mtz button{flex:none;height:36px;padding:0 14px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px}
+.maapp .macontent.macontent .mq-mat .seg.mtz button[aria-pressed=true]{background:var(--shell);color:#fff;box-shadow:none}
+.maapp .macontent.macontent .mq-mat .mtc-m i{display:inline-flex;align-items:center;gap:4px}
+.maapp .macontent.macontent .mq-mat .mtc-m svg{width:13px;height:13px}
+.maapp .macontent.macontent .mq-mat .qr{width:56px;height:56px;fill:#0C1826;display:block}
+.maapp .macontent.macontent .mq-mat .mtc .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.maapp .macontent.macontent .mq-mat .mtc b{font-size:15px}
+.maapp .macontent.macontent .mq-mat .mtc small{font-size:12px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .mtc-m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--body)}
+.maapp .macontent.macontent .mq-mat .mtc-m i{font-style:normal}
+.maapp .macontent.macontent .mq-mat .mtc-b{margin-top:auto;align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--gold-d);padding-top:6px}
+.maapp .macontent.macontent .mq-mat .mtc .mst{white-space:normal;margin-top:6px;align-self:flex-start}
+.maapp .macontent.macontent .mq-mat .mt-vf{position:relative;height:200px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#1f3147,#0C1826);display:grid;place-items:center;overflow:hidden}
+.maapp .macontent.macontent .mq-mat .mt-vf span{position:absolute;width:44px;height:44px;border:3px solid var(--gold-s)}
+.maapp .macontent.macontent .mq-mat .mt-vf span:nth-child(1){top:36px;left:calc(50% - 80px);border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.maapp .macontent.macontent .mq-mat .mt-vf span:nth-child(2){top:36px;right:calc(50% - 80px);border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.maapp .macontent.macontent .mq-mat .mt-vf span:nth-child(3){bottom:36px;left:calc(50% - 80px);border-right:0;border-top:0;border-radius:0 0 0 10px}
+.maapp .macontent.macontent .mq-mat .mt-vf span:nth-child(4){bottom:36px;right:calc(50% - 80px);border-left:0;border-top:0;border-radius:0 0 10px 0}
+.maapp .macontent.macontent .mq-mat .mt-vf p{position:absolute;bottom:8px;margin:0;color:#c6cfdb;font-size:12px}
+.maapp .macontent.macontent .mq-mat .mt-man{display:flex;gap:8px}
+.maapp .macontent.macontent .mq-mat .mt-man input{flex:1;min-width:0}
+.maapp .macontent.macontent .mq-mat .mt-man .btn{flex:none;margin:0;height:46px}
+.maapp .macontent.macontent .mq-mat .mt-try{display:flex;flex-wrap:wrap;gap:6px}
+.maapp .macontent.macontent .mq-mat .mt-try small{flex:1 1 100%;font-size:11.5px;font-weight:600;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .mt-try button{height:30px;padding:0 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:500}
+.maapp .macontent.macontent .mq-mat .mt-ah{display:flex;gap:14px;align-items:center}
+.maapp .macontent.macontent .mq-mat .mt-ah .qr{width:84px;height:84px;padding:6px;background:var(--mq-weiss);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.maapp .macontent.macontent .mq-mat .mt-ak{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.maapp .macontent.macontent .mq-mat .mt-ak div{background:var(--paper);border-radius:12px;padding:8px 10px}
+.maapp .macontent.macontent .mq-mat .mt-ak small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mt-ak b{display:block;font-size:16px}
+.maapp .macontent.macontent .mq-mat .mt-ak span{font-size:11px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .mtz{border-radius:14px;justify-content:flex-start}
+.maapp .macontent.macontent .mq-mat .mtz button{padding:7px 11px}
+.maapp .macontent.macontent .mq-mat .sh-f .btn:disabled{opacity:.45}
+.maapp .macontent.macontent .mq-mat .hst{display:grid;gap:6px;margin-top:10px}
+.maapp .macontent.macontent .mq-mat .hst.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.maapp .macontent.macontent .mq-mat .hst.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.maapp .macontent.macontent .mq-mat .hst button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:9px 10px 8px;border-radius:13px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:#fff;cursor:pointer;transition:background .15s,transform .1s,box-shadow .15s}
+.maapp .macontent.macontent .mq-mat .hst button:hover{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(214,178,102,.45)}
+.maapp .macontent.macontent .mq-mat .hst button:active{transform:scale(.97)}
+.maapp .macontent.macontent .mq-mat .hst button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.maapp .macontent.macontent .mq-mat .hst b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+.maapp .macontent.macontent .mq-mat .hst b.neg{color:#ff9b8f}
+.maapp .macontent.macontent .mq-mat .hst small{font-size:10.5px;color:#b8c3d1;line-height:1.25;margin-top:2px}
+.maapp .macontent.macontent .mq-mat .hst .i{position:absolute;top:9px;right:7px;width:12px;height:12px;color:rgba(255,255,255,.35)}
+.maapp .macontent.macontent .mq-mat .hst button.warn{box-shadow:inset 0 0 0 1px rgba(255,155,143,.55);background:rgba(214,72,60,.16)}
+.maapp .macontent.macontent .mq-mat .hst button.warn b{color:#ffb3a9}
+.maapp .macontent.macontent .mq-mat .wk-s{border-radius:16px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--line-s);scroll-margin-top:8px;transition:box-shadow .3s}
+.maapp .macontent.macontent .mq-mat .wk-s.hl{box-shadow:inset 0 0 0 1.5px var(--gold);background:var(--gold-p)}
+.maapp .macontent.macontent .mq-mat .wk-s h4{margin:0 0 4px;font-size:14px;font-weight:700}
+.maapp .macontent.macontent .mq-mat .wk-s h4 small{font-weight:500;color:var(--muted);margin-left:4px}
+.maapp .macontent.macontent .mq-mat .wk-s .rows{padding:0}
+.maapp .macontent.macontent .mq-mat .wk-s .row{padding-left:0;padding-right:0;background:none}
+.maapp .macontent.macontent .mq-mat .wk-s .nk-h{margin:2px 0 6px}
+.maapp .macontent.macontent .mq-mat .none.sm{padding:6px 0 2px;font-size:13px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .mtu-g button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--mq-weiss);border-radius:12px;padding:8px 10px;cursor:pointer;color:inherit;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
+.maapp .macontent.macontent .mq-mat .mtu-g button:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.maapp .macontent.macontent .mq-mat .mtu-g button small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mtu-g button b{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.maapp .macontent.macontent .mq-mat .mtu-g button span{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:6px;font-size:11.5px;font-weight:600;color:var(--gold-d)}
+.maapp .macontent.macontent .mq-mat .mtu-g button span svg{width:13px;height:13px}
+.maapp .macontent.macontent .mq-mat .mtc-m i.due{color:var(--amber);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mtc-m i.abh{color:var(--blue);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mt-ph{margin:0;border-radius:16px;overflow:hidden;background:var(--shell);box-shadow:var(--sh)}
+.maapp .macontent.macontent .mq-mat .mt-ph svg{display:block;width:100%;height:auto}
+.maapp .macontent.macontent .mq-mat .mt-ph figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 12px;color:#fff}
+.maapp .macontent.macontent .mq-mat .mt-ph figcaption b{font-size:14px}
+.maapp .macontent.macontent .mq-mat .mt-ph figcaption span{font-size:12px;color:#b8c3d1}
+.maapp .macontent.macontent .mq-mat .sh-b .row .tx small,.maapp .macontent.macontent .mq-mat #mt-verl .row .tx small,.maapp .macontent.macontent .mq-mat .wk-s .row .tx small{white-space:normal;overflow:visible;line-height:1.4}
+.maapp .macontent.macontent .mq-mat .wk-s .row,.maapp .macontent.macontent .mq-mat .sh-b .rows .row{align-items:center}
+.maapp .macontent.macontent .mq-mat .wk-s .row .mst,.maapp .macontent.macontent .mq-mat .wk-s .row .mini{flex:none}
+.maapp .macontent.macontent .mq-mat .sh-f:has(>.btn:nth-child(3)),.maapp .macontent.macontent .mq-mat .sd-f:has(>.btn:nth-child(3)){flex-wrap:wrap}
+.maapp .macontent.macontent .mq-mat .sh-f:has(>.btn:nth-child(3))>.btn,.maapp .macontent.macontent .mq-mat .sd-f:has(>.btn:nth-child(3))>.btn{flex:1 1 40%}
+.maapp .macontent.macontent .mq-mat .sh-f:has(>.btn:nth-child(3))>.btn.pri,.maapp .macontent.macontent .mq-mat .sd-f:has(>.btn:nth-child(3))>.btn.pri{flex-basis:100%;order:-1}
+.maapp .macontent.macontent .mq-mat .sh-f>.btn{min-width:0;white-space:normal;line-height:1.15;text-align:center}
+.maapp .macontent.macontent .mq-mat .btn.sm2{height:38px;padding:0 12px;font-size:13px}
+.maapp .macontent.macontent .mq-mat .row .tx,.maapp .macontent.macontent .mq-mat .task .tx{flex:1;min-width:0}
+.maapp .macontent.macontent .mq-mat .row .tx b,.maapp .macontent.macontent .mq-mat .task .tx b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.maapp .macontent.macontent .mq-mat .row>.cnt,.maapp .macontent.macontent .mq-mat .task>.due{flex:none;white-space:nowrap}
+/* --- adaptations à l'app (classes épinglées par les bancs, feuilles en position fixe) --- */
+.maapp .macontent.macontent .mq-mat{margin:0 -16px;padding:0 0 12px}
+.maapp .macontent.macontent .mq-mat .page{padding-top:6px}
+.maapp .macontent.macontent .mq-mat .scrim{position:fixed;z-index:9000}
+.maapp .macontent.macontent .mq-mat .sheet{position:fixed;z-index:9001;max-width:640px;margin:0 auto;background:var(--mq-weiss);color:var(--ink)}
+.maapp .macontent.macontent .mq-mat .sh-h .x svg{width:18px;height:18px}
+.maapp .macontent.macontent .mq-mat .hero h2{color:#fff}
+/* .ma-mat-scan = .btn.gold.mt-scan de la maquette (classe gardée : n°303) */
+.maapp .macontent.macontent .mq-mat .ma-mat-scan{display:flex;align-items:center;gap:12px;justify-content:flex-start;height:auto;padding:12px 16px;margin-top:14px;width:100%;text-align:left;border-radius:14px;font-weight:600;font-size:15px;white-space:nowrap;border:0;background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;box-shadow:0 6px 16px -6px rgba(176,137,60,.7),inset 0 1px 0 rgba(255,255,255,.3);position:relative;z-index:1;min-height:0}
+.maapp .macontent.macontent .mq-mat .ma-mat-scan svg{width:26px;height:26px}
+.maapp .macontent.macontent .mq-mat .ma-mat-scan b{display:block;font-size:15.5px}
+.maapp .macontent.macontent .mq-mat .ma-mat-scan small{display:block;font-size:12px;font-weight:500;opacity:.75;white-space:normal;color:inherit}
+.maapp .macontent.macontent .mq-mat .ma-mat-scan:disabled{opacity:.55;cursor:not-allowed}
+.maapp .macontent.macontent .mq-mat .hero .hst{position:relative;z-index:1}
+.maapp .macontent.macontent .mq-mat .hst button .i{position:absolute;top:9px;right:7px;width:12px;height:12px;color:rgba(255,255,255,.35)}
+/* les trois issues de la remise : .mtu-a .btn de la maquette */
+.maapp .macontent.macontent .mq-mat .mtu-a>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;margin:0;height:40px;padding:0 18px;border-radius:14px;font-weight:600;font-size:13px;white-space:nowrap;min-height:0;border:0}
+.maapp .macontent.macontent .mq-mat .mtu-a>button.ma-mat-return{background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;box-shadow:0 6px 16px -6px rgba(176,137,60,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.maapp .macontent.macontent .mq-mat .mtu-a>button.btn-ghost,.maapp .macontent.macontent .mq-mat .mtu-a>button.btn.line{background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.maapp .macontent.macontent .mq-mat .mtu-a>button.btn.no{color:var(--red)}
+.maapp .macontent.macontent .mq-mat .mtu-a>button:disabled{opacity:.45}
+.maapp .macontent.macontent .mq-mat .mtu-c>.hint{margin:0;font-size:12px;color:var(--muted);background:none;padding:0;border:0}
+.maapp .macontent.macontent .mq-mat .mtu-g button:disabled{cursor:default}
+.maapp .macontent.macontent .mq-mat .mt-ph img{display:block;width:100%;height:auto}
+.maapp .macontent.macontent .mq-mat .mt-ph .ma-mat-depot-photo{display:block;width:100%;padding:0;border:0;background:none}
+.maapp .macontent.macontent .mq-mat .mt-ph .ma-mat-depot-photo>span{display:none}
+/* les champs de la feuille « teilweise / ablehnen » : .fld de la maquette */
+.maapp .macontent.macontent .mq-mat .sh-b .lbl{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;margin:0}
+.maapp .macontent.macontent .mq-mat .sh-b .inp,.maapp .macontent.macontent .mq-mat .sh-b .josan-wahl,.maapp .macontent.macontent .mq-mat .sh-b select{height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 12px;font-size:15px;color:var(--ink);background:var(--mq-weiss);width:100%}
+.maapp .macontent.macontent .mq-mat .sh-b textarea.inp{height:auto;padding:10px 12px;resize:none}
+.maapp .macontent.macontent .mq-mat .sh-b input[type=file]{font-size:13px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .sh-b .ma-mat-handover-info{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);padding:0;background:none;border:0}
+.maapp .macontent.macontent .mq-mat .sh-b .ma-mat-handover-info .inp{height:46px;width:100%;margin-top:5px}
+.maapp .macontent.macontent .mq-mat .sh-b .fns{font-size:12px;color:var(--muted);line-height:1.45}
+.maapp .macontent.macontent .mq-mat .sh-f>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1;height:46px;padding:0 18px;border-radius:14px;font-weight:600;font-size:15px;min-height:0;border:0;min-width:0;white-space:normal;line-height:1.15;text-align:center}
+.maapp .macontent.macontent .mq-mat .sh-f>button.btn-ghost{background:linear-gradient(180deg,#C29A4B,var(--gold));color:#1b1408;box-shadow:0 6px 16px -6px rgba(176,137,60,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.maapp .macontent.macontent .mq-mat .sh-f>button:disabled{opacity:.45}
+/* « Noch bei mir » : la carte .mtc, son QR et son geste */
+.maapp .macontent.macontent .mq-mat .mtc{cursor:pointer}
+.maapp .macontent.macontent .mq-mat .mtc-q .qr-wrap svg{width:56px;height:56px;display:block}
+.maapp .macontent.macontent .mq-mat .mtc-q .qr-wrap>span{border-radius:0!important}
+.maapp .macontent.macontent .mq-mat .mtc-m.ma-mat-meta{margin:0;padding:0;background:none;border:0}
+.maapp .macontent.macontent .mq-mat .mtc-m .ma-mat-puce{display:inline-flex;align-items:center;gap:4px;font-style:normal;padding:0;background:none;border:0;border-radius:0;font-size:12px}
+.maapp .macontent.macontent .mq-mat .mtc-m .ma-mat-puce.frist{color:var(--amber);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mtc-m .ma-mat-puce.abh{color:var(--blue);font-weight:600}
+.maapp .macontent.macontent .mq-mat .mtc .ma-mat-return.mtc-b{margin-top:auto;align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--gold-d);padding:6px 0 0;background:none;border:0;box-shadow:none;height:auto;min-height:0;width:auto;border-radius:0}
+.maapp .macontent.macontent .mq-mat .mtc .ma-mat-return.mtc-b:disabled{opacity:.45;background:none}
+.maapp .macontent.macontent .mq-mat .mtl .skel-karte{border-radius:16px}
+/* « Mein Verlauf » : la liste ne se borne pas (maquette) */
+.maapp .macontent.macontent .mq-mat .rows.ma-mat-history{max-height:none;overflow:visible;display:block;gap:0;padding:2px 0 6px}
+.maapp .macontent.macontent .mq-mat .row .tx .ma-mat-history-storno,.maapp .macontent.macontent .mq-mat .row .tx .ma-mat-history-doc{display:block;color:var(--muted);font-size:12px}
+.maapp .macontent.macontent .mq-mat .row .tx .linkbtn{font-size:12px}
+.maapp .macontent.macontent .mq-mat .card{padding:0;border:0;margin:0}
+.maapp .macontent.macontent .mq-mat .sec-h{border:0;margin:0;background:none}
+.maapp .macontent.macontent .mq-mat .sec-h h3{color:var(--ink);text-transform:none}
+.maapp .macontent.macontent .mq-mat .lead{padding:0;background:none}
+.maapp .macontent.macontent .mq-mat .mtc-q>small{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.maapp .macontent.macontent .mq-mat .mtc-q .qr-wrap{gap:0!important}
+.maapp .macontent.macontent .mq-mat .mt-ah .mt-qr{flex:none;width:84px;height:84px;padding:6px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.maapp .macontent.macontent .mq-mat .mt-ah .mt-qr .qr-wrap svg{width:72px;height:72px;display:block}
+.maapp .macontent.macontent .mq-mat .sh-f>.btn{min-height:0;border:0}
+.maapp .macontent.macontent .mq-mat .sh-f>.btn.gold{color:#1b1408}
+.maapp .macontent.macontent .mq-mat .sh-f>.btn:disabled{opacity:.45}
+.maapp .macontent.macontent .mq-mat .fld .inp2{width:100%}
+.maapp .macontent.macontent .mq-mat .sh-b>.fns{font-size:13px;color:var(--muted)}
+.maapp .macontent.macontent .mq-mat .sh-b>.hint{margin:0;padding:12px 14px;border-radius:14px;background:var(--paper);border:0;color:var(--body)}
+.maapp .macontent.macontent .mq-mat .file svg{width:20px;height:20px;flex:none;color:var(--gold-d)}
+.maapp .macontent.macontent .mq-mat .mt-vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.maapp .macontent.macontent .mq-mat .mt-man .btn.pri{color:#fff}
+.maapp .macontent.macontent .mq-mat .mt-man .btn.pri:disabled{opacity:.45}
+.maapp .macontent.macontent .mq-mat .btn.line.full svg{width:19px;height:19px}
+.maapp .macontent.macontent .mq-mat .sh-b .lbl .inp,.maapp .macontent.macontent .mq-mat .sh-b .fld .inp{margin:0}
+.maapp .macontent.macontent .mq-mat .sh-b .inp.cell.r.w-menge{width:100%;text-align:left;height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 12px;font-size:15px;background:var(--mq-weiss);color:var(--ink)}
+.maapp .macontent.macontent .mq-mat .sh-b .lbl textarea.inp.ta{height:auto;min-height:0;padding:10px 12px;resize:none}

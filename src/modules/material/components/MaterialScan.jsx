@@ -13,7 +13,9 @@ import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
 import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstellen } from "../qrLeser.js"; // 11-M5 : BarcodeDetector ou jsQR
 import { bsQrTokenAusText, BS_QR_AUS, BS_QR_SCHALTER } from "../baustellenQrLogik.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 
-export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null }) {
+import { MqIc } from "../../maDesign3/MqIc.jsx";
+
+export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null, mq = false }) {
   const [code, setCode] = useState("");
   const [kamera, setKamera] = useState(false);
   // Clause 537 : la phrase d'un échec de la caméra et son code brut. Elle
@@ -108,6 +110,29 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
   useEffect(() => () => stopKamera(), []);
 
   const manuell = () => { if (treffer(code)) setCode(""); };
+
+  // LAUF 4 · MA-DESIGN-3 — la feuille « QR-Code scannen » de la maquette MA
+  // (mtScanSheet), pour le seul Mitarbeiter (`mq`). Mêmes gestes : la caméra,
+  // le code manuel, le refus caméra qui dit où. Les écrans Dispo gardent la boîte.
+  if (mq) {
+    const zu = () => { stopKamera(); onClose(); };
+    return (<>
+      <div className="scrim on" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) zu(); }} />
+      <div className="sheet on" role="dialog" aria-modal="true">
+        <div className="sh-h"><span className="tic" style={{ "--c": "var(--gold-d)", "--c-s": "var(--gold-p)" }}><MqIc n="cam" /></span><span><b>{tt("QR-Code scannen")}</b><small>{tt("Am Material oder an der Baustelle")}</small></span><button className="x" aria-label={tt("Schließen")} onClick={zu}><MqIc n="x" /></button></div>
+        <div className="sh-b">
+          <div className="mt-vf">{kamera ? <video ref={videoRef} playsInline muted /> : null}<span></span><span></span><span></span><span></span><p>{kameraFehler ? kameraFehler.text : tt("QR-Code in den Rahmen halten")}</p></div>
+          {kameraFehler && kameraFehler.code ? <p className="nk-h" role="alert" data-anker="material.kamera-fehler"><span data-anker="material.kamera-code">({kameraFehler.code})</span></p> : null}
+          {hatDetector && (!kamera
+            ? <button className="btn line full" onClick={() => { setKameraFehler(null); setKamera(true); }}><MqIc n="cam" />{tt("Kamera-Scanner öffnen")}</button>
+            : <button className="btn line full" onClick={() => { stopKamera(); setKamera(false); }}>{tt("Kamera stoppen")}</button>)}
+          <label className="fld">{tt("Oder Code manuell eingeben (steht unter dem QR, z. B. M-AB12CD)")}<span className="mt-man"><input className="inp2" value={code} autoFocus placeholder="M-…" autoCapitalize="characters"
+            onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") manuell(); }} /><button className="btn pri" disabled={!code.trim()} onClick={manuell}>{tt("Öffnen")}</button></span></label>
+          <p className="nk-h">{tt("Am einfachsten: mit der normalen Kamera-App (iPhone & Android) den QR scannen — sie öffnet die App direkt beim Artikel.")}</p>
+        </div>
+      </div>
+    </>);
+  }
 
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) { stopKamera(); onClose(); } }}>
