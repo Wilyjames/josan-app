@@ -41,36 +41,80 @@ async function oeffnen(param, breite = 1440, hoehe = 900, vorher = null) {
 }
 
 describe("Teil 4 · im Browser", () => {
+  // Règle C (h5cg, 08.11) : le chiffre est la MÉDIANE des p90 de 5 passes (chaque passe : la phrase tapée, ≥ 20 commits) ; le fichier
+  // est un banc de temps (projet « zeitbaenke » de vite.config.js : après le reste, seul, sans parallélisme). Borne inchangée : 16 ms.
+  // Le mutant ?bremse=30 (30 ms de travail dans l'arbre mesuré à chaque touche) doit faire franchir la borne (①b).
+  const PASSES = 5;
+  async function messen(page) {
+    await page.click(".dt-ta");
+    const p90s = [], alle = [];
+    let faden = 0;
+    const minute = () => page.evaluate(() => Math.floor(Date.now() / 60000));
+    for (let i = 0, versuch = 0; i < PASSES; i++) {
+      await page.fill(".dt-ta", "");
+      const m0 = await minute();
+      await page.evaluate(() => { window.__bank.faden = 0; window.__bank.commits = []; });
+      await page.keyboard.type("Hallo Ben, kurze Frage", { delay: 20 });
+      const b = await page.evaluate(() => ({ faden: window.__bank.faden, commits: window.__bank.commits }));
+      // Le fil se repeint À LA MINUTE (⑥ : un statut expiré disparaît) : une passe qui chevauche le changement de minute ne dit rien
+      // de la frappe — elle est refaite (3 fois au plus), jamais ignorée en silence.
+      if ((await minute()) !== m0 && versuch < 3) { versuch++; i--; continue; }
+      expect(b.commits.length).toBeGreaterThanOrEqual(20);
+      faden += b.faden;
+      const s = [...b.commits].sort((x, y) => x - y);
+      p90s.push(s[Math.floor(s.length * 0.9)]); alle.push(...b.commits);
+    }
+    const m = [...p90s].sort((x, y) => x - y)[Math.floor(PASSES / 2)];
+    const a = alle.sort((x, y) => x - y);
+    return { faden, median: m, p90s, mitte: a[Math.floor(a.length / 2)], max: a[a.length - 1] };
+  }
   it("① 1000 Nachrichten, 40 Profile : eine Taste malt den Faden nicht neu, Commit < 16 ms", async () => {
     const page = await oeffnen("szene=haken&n=1000&p=40");
     await page.waitForSelector(".dt-ta");
     expect(await page.locator(".dt-msg").count()).toBeGreaterThanOrEqual(1000);
-    await page.click(".dt-ta");
-    await page.evaluate(() => { window.__bank.faden = 0; window.__bank.commits = []; });
-    await page.keyboard.type("Hallo Ben, kurze Frage", { delay: 20 });
-    const b = await page.evaluate(() => ({ faden: window.__bank.faden, commits: window.__bank.commits }));
-    expect(b.commits.length).toBeGreaterThanOrEqual(20);
-    expect(b.faden, "der Faden wird je Taste NICHT neu gemalt").toBe(0);
-    // p90 statt max : im vollen Lauf teilen sich vier Arbeiter den Prozessor — ein einzelner
-    // Ausreißer ist die Maschine, nicht das Fenster. Der Faden selbst wird NIE gemalt (oben, 0).
-    const sortiert = [...b.commits].sort((x, y) => x - y);
-    const p90 = sortiert[Math.floor(sortiert.length * 0.9)];
-    console.log("[bank] Commit je Taste ms : median", sortiert[Math.floor(sortiert.length / 2)].toFixed(2), "p90", p90.toFixed(2), "max", sortiert[sortiert.length - 1].toFixed(2));
-    expect(p90, "Commit je Taste, p90 (ms)").toBeLessThan(16);
+    const r = await messen(page);
+    expect(r.faden, "der Faden wird je Taste NICHT neu gemalt").toBe(0);
+    console.log("[bank] Commit je Taste ms : p90 je Durchgang", r.p90s.map((x) => x.toFixed(2)).join(" / "), "· Median der p90", r.median.toFixed(2), "· Median aller", r.mitte.toFixed(2), "· max", r.max.toFixed(2));
+    expect(r.median, "Commit je Taste, Median der p90 über " + PASSES + " Durchgänge (ms)").toBeLessThan(16);
     await page.close();
-  }, 180000);
+  }, 120000);
+
+  it("①b le banc VOIT une frappe lente : ?bremse=30 (mutant) franchit la borne de 16 ms", async () => {
+    const page = await oeffnen("szene=haken&n=1000&p=40&bremse=30");
+    await page.waitForSelector(".dt-ta");
+    const r = await messen(page);
+    console.log("[bank] mutant bremse=30 : Median der p90", r.median.toFixed(2));
+    expect(r.median, "le mutant à 30 ms doit rougir le banc ①").toBeGreaterThanOrEqual(16);
+    await page.close();
+  }, 120000);
 
   it("② « ↓ neue Nachrichten », Zitat rollt zum Original, Reaktionen beim Überfahren, Emoji-Suche", async () => {
     const page = await oeffnen("szene=haken&n=60");
-    await page.evaluate(() => { document.querySelector(".dt-faden").scrollTop = 0; });
-    await page.waitForTimeout(100);
+    // 08.11.2026 · instable sous charge (A eprq) : on n attend plus un délai fixe, on attend des ÉTATS.
+    // (1) le fil a reçu SON évènement de défilement (le composant ne sait qu il n est plus en bas qu à
+    //     ce moment-là, onScroll → untenRef) ; une image de plus pour que React l ait traité.
+    await page.evaluate(() => new Promise((fertig) => {
+      const f = document.querySelector(".dt-faden");
+      if (f.scrollTop === 0) return fertig();
+      f.addEventListener("scroll", () => requestAnimationFrame(() => fertig()), { once: true });
+      f.scrollTop = 0;
+    }));
+    expect(await page.evaluate(() => { const f = document.querySelector(".dt-faden"); return f.scrollTop === 0 && f.scrollHeight - f.clientHeight > 80; }), "le fil est en haut, loin du bas").toBe(true);
     await page.evaluate(() => window.__bank.neu({ id: "neu1", from: "ben.bauer@example.test", fromId: "k-0", to: ["ida@example.test"], toIds: ["k-ida"], text: "Neu!", ts: new Date().toISOString(), readBy: [] }));
     await page.waitForSelector('[data-anker="dispoteam.neu-unten"]');
     await page.click('[data-anker="dispoteam.neu-unten"]');
     await page.waitForSelector('[data-anker="dispoteam.neu-unten"]', { state: "detached" });
     // Zitat → Original
     await page.click('[data-anker="dispoteam.zitat.a4"]');
-    await page.waitForTimeout(700);
+    // (2) le défilement doux vers l original est TERMINÉ : la position ne bouge plus pendant 5 images.
+    //     Mesuré sous charge : 770 à 2216 ms après le clic (620 ms seul) ; l ancien délai fixe de 700 ms
+    //     laissait le fil encore en mouvement pour l assertion « im Blick » et pour le survol qui suit.
+    await page.waitForFunction(() => {
+      const f = document.querySelector(".dt-faden"); const w = window.__dtRuhe || (window.__dtRuhe = { pos: -1, still: 0 });
+      if (Math.abs(f.scrollTop - w.pos) < 0.5) w.still += 1; else { w.still = 0; w.pos = f.scrollTop; }
+      return w.still >= 5;
+    }, null, { polling: "raf" });
+    await page.evaluate(() => { delete window.__dtRuhe; });
     expect(await page.locator('[data-msg-id="a4"]').isVisible()).toBe(true);
     const imBlick = await page.evaluate(() => { const f = document.querySelector(".dt-faden").getBoundingClientRect(); const r = document.querySelector('[data-msg-id="a4"]').getBoundingClientRect(); return r.top >= f.top && r.bottom <= f.bottom; });
     expect(imBlick).toBe(true);

@@ -10,6 +10,7 @@
 //     actif.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { C2_ANTRAG_TYPEN } from "../../ma-einreichen/ma-c2-verdrahtung.js";
 import { readFileSync } from "node:fs";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { weekTagFor } from "../../../lib/dates.js";
@@ -51,7 +52,9 @@ describe("MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub)", (
     const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>')
       && !/<MaStunden[^>]*onUrlaub/.test(z);
     expect(ok(l)).toBe(true);
-    expect(APP).toContain("{modal&&<AntragModal typ={modal}");
+    // C2 (ma-design-c2) aiguille krank/gespraech/sonstige/vorschuss vers MaC2Antrag ; Urlaub n'y est pas → AntragModal
+    expect(APP).toContain("{modal&&!(MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal))&&<AntragModal typ={modal}");
+    expect(C2_ANTRAG_TYPEN).not.toContain("urlaub");
     // sous nurLesen : onUrlaub = null → le bouton est ABSENT (k4 48pl), aucun setModal ; rendu réel : mq2-nurlesen-absent
     const knopf = '{onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>';
     expect(STUNDEN).toContain(knopf);

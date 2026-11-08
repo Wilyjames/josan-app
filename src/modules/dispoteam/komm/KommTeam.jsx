@@ -1,0 +1,884 @@
+// ============================================================
+//  08.11.2026 · KOMM-DESIGN — l'écran « Team » (Kommunikation, côté Dispo) =
+//  la maquette de Wilfrid (coord/uebergabe, maquettes/kommunikation/p/10-Team.html,
+//  dont le contenu est team-app.html), TRANSPOSÉE TELLE QUELLE : même structure,
+//  mêmes classes, mêmes textes (rail · liste · conversation · saisie), sa feuille
+//  sa feuille = la PALETTE TEAM de Wilfrid (src/styles/team.js, TEAM_CSS sous `.teamapp`, 08.11 KOMM-DESIGN-2).
+//
+//  Les valeurs de démo sont remplacées par les données et les gestes RÉELS, avec
+//  les branchements déjà écrits (passation KOMM-3, TABLEAU/KOMM.md) :
+//   · « Ganzes Team »  = le groupe gruppe:dispo (useDispoGruppe, dispoGruppeRepository) ;
+//   · une personne      = le fil Dispo-Team dispomsgs (faden, dispoNachrichtenRepository :
+//                         senden, gelesen, reagieren, antworten, aufgabeErledigt) — le même
+//                         serveur que dispo_nachricht_senden ;
+//   · « Alle Mitarbeiter » = team_alle_* (teamServer, alleKanal.js), le même fil que l'app MA ;
+//   · « Archiv Showroom » = l'ancien fil du Showroom, LECTURE SEULE (décision #48 en attente) ;
+//   · rail : Aufgaben (TeamAufgaben/useMeineTodos), Anforderung (DispoAnforderungen,
+//     team_anforderung_*), Anträge / Mitteilungen / Postfach → leurs écrans (`go`).
+//  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
+// ============================================================
+import { createElement, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import "./kommRahmen.css";
+import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { Ic, Ro, Av, Tick } from "./kommTeile.jsx";
+import { Menue, RechtsPanel } from "./KommMenue.jsx";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js";
+import { dispoNachrichtenRepository } from "../repository.js";
+import { dispoKontenLesen } from "../kontenLeser.js";
+import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten } from "../logic.js";
+import { hakenStand, reaktionenListe } from "../modern.js";
+import { useSichtbar, useMinute } from "../hooks.js";
+import { dispoGruppeRepository, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
+import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js";
+import { teamServer } from "../../chat/teamRechte.js";
+import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js";
+import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand } from "../../chat/gruppen.js";
+import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
+import { useNotifications } from "../../notifications/hooks.js";
+import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js";
+import { useQueries } from "@tanstack/react-query";
+import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN } from "../../chat/logic.js";
+import { chatRepository, chatQK } from "../../chat/repository.js";
+import { kommWelt, kommTodos, kommGruppen } from "../../../lib/demo/kommWelt.js";
+import { fristTag } from "./kommRubriken.js";
+import { josanPlatzSetzen } from "../../chat/useTabbarHoehe.js";
+import { useMeineTodos } from "../../todo/hooks.js";
+import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
+import { anforderungenRepository } from "../../anforderungen/index.js";
+import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
+import { useAnschlaege } from "../../anschlaege/hooks.js";
+import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";
+import { antragZuEntscheiden, mitteilungenDesFadens } from "./kommRubriken.js";
+import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
+import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
+import { teamPushHinweisSichtbar } from "../modern.js";
+//  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
+const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx")); import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
+
+// E13 : le nom de l'Abteilung d'un Eingang (team_eingaenge_lesen rend son id) — les Abteilungen du chat (Posteingang).
+const abteilungName = (id) => { const a = CHAT_ABTEILUNGEN.find((x) => x.id === id); return a ? a.label : ""; };
+const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
+
+/** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
+function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null }) {
+  const [kopfMenue, setKopfMenue] = useState(null);
+  const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
+  const [typ, setTyp] = useState("msg");
+  const [text, setText] = useState("");
+  const [dringend, setDringend] = useState(false);
+  const [due, setDue] = useState("Heute");
+  const [ref, setRef] = useState("");
+  const [antw, setAntw] = useState(() => [...FRAGE_STANDARD]);   // B13 : les réponses d'une Frage, 2 à 4 (logic.js antwortenNorm, ANTWORTEN_MAX)
+  const [pop, setPop] = useState("");   // "emoji" | "attach" | ""
+  const [reakt, setReakt] = useState(null);
+  const [datei, setDatei] = useState(null);
+  // MJ-K4 (C.rel-dt 6zrh, décision A) : sous 430 px de haut, la bande des types se replie derrière « + » et l'épinglé tient sur une
+  // ligne repliable (repliée d'office sous 360 px : `pinZu` null = la feuille décide, "ja"/"nein" = le choix fait au toucher).
+  const [typenAuf, setTypenAuf] = useState(false);
+  const [pinZu, setPinZu] = useState(null);
+  const pinUmschalten = () => setPinZu((x) => {
+    const zu = x ? x === "ja" : typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-height:360px)").matches;
+    return zu ? "nein" : "ja";
+  });
+  const typeRef = useRef(null);
+  // K3 (C.rel-css) : « Nach unten » se pose AU-DESSUS de la saisie, quelle que soit sa hauteur (bande des types, barres de mode) :
+  // 768 et 1024 de large, la saisie dépasse les 76 px de la palette et le bouton couvrait les puces.
+  const downRef = useRef(null);
+  const formRef = useRef(null);
+  useEffect(() => {
+    const d = downRef.current, f = formRef.current;
+    if (!d || !f) return undefined;
+    const setzen = () => d.style.setProperty("--km-comp-h", Math.ceil(f.getBoundingClientRect().height) + "px");
+    setzen();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+    if (ro) ro.observe(f);
+    return () => { if (ro) ro.disconnect(); };
+  }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la saisie renaît avec le fil ou le verrou
+  const msgsRef = useRef(null);
+  const taRef = useRef(null);
+  const dateiRef = useRef(null);
+  const [unten, setUnten] = useState(true);
+  const anzahl = eintraege.length;
+  // Le défilement de la palette (renderMsgs) : à l'ouverture d'un fil, la barre « ungelesen » en haut s'il y en a une
+  // (scrollIntoView block:start, borné par la fin du fil), sinon la fin ; un message de plus ramène à la fin.
+  const offenId = useRef(null);
+  useEffect(() => {
+    const b = msgsRef.current; if (!b) return;
+    const neu = offenId.current !== zeile.id; if (anzahl) offenId.current = zeile.id;   // le fil chargé (pas la coquille vide) compte comme ouvert
+    const u = neu ? b.querySelector(".unreadbar") : null;
+    b.scrollTop = u ? u.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop : b.scrollHeight;
+  }, [anzahl, zeile.id]);
+  // MJ-K2 (C.rel-dt qnxr) : le bouton flottant Josan (fixe, en bas à droite) recouvrait ➤ — un tap ouvrait Josan.
+  // Comme MJ-T3 du chat MA : s'il chevauche la rangée d'envoi, elle lui laisse sa largeur à droite (+ 8 px).
+  const crowRef = useRef(null);
+  useEffect(() => {
+    const el = crowRef.current;
+    if (!el || typeof window === "undefined") return undefined;
+    const tr = typeRef.current;
+    const setzen = () => {
+      el.style.paddingRight = ""; const p = josanPlatzSetzen(el); if (p) el.style.paddingRight = p + "px";
+      // MJ-K4 : la bande des types (défilante) se raccourcit devant le bouton Josan — la marge, pas le padding, borne la zone de défilement.
+      if (tr) { tr.style.marginRight = ""; const q = josanPlatzSetzen(tr); if (q) tr.style.marginRight = q + "px"; }
+    };
+    setzen();
+    window.addEventListener("resize", setzen);
+    window.addEventListener("scroll", setzen, { passive: true });   // le bouton est fixe : la page qui défile change le chevauchement
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+    if (ro) ro.observe(el.closest("#komm-maquette") || el);
+    return () => { window.removeEventListener("resize", setzen); window.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
+  }, [zeile.id, !!sperre, typenAuf]);   // eslint-disable-line react-hooks/exhaustive-deps -- la rangée renaît avec le fil, le verrou ou la bande des types
+  // « 1 ungelesene Nachricht » (.unreadbar de la palette) : avant la première bulle d'autrui que le serveur dit non lue (`neu`).
+  // E15 : figée à l'ouverture du fil (S.unreadFrom de la palette) — la lecture posée ensuite ne l'efface pas sous les yeux.
+  const [neuStand, setNeuStand] = useState(null);
+  const neuJetzt = eintraege.filter((e) => !e.tag && e.m && e.m.neu);
+  const stand = neuStand || (anzahl ? { id: neuJetzt.length ? neuJetzt[0].m.id : null, n: neuJetzt.length } : null);
+  if (!neuStand && stand) setNeuStand(stand);   // l'état figé au premier rendu du fil chargé (motif « état d'un rendu précédent »)
+  const erstNeu = stand && stand.id ? eintraege.findIndex((e) => !e.tag && e.m && e.m.id === stand.id) : -1;
+  const nNeu = stand ? stand.n : 0;
+  const grow = () => { const t = taRef.current; if (!t) return; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
+  const kandidaten = useMemo(() => (typ === "ver" ? verweisKandidaten(quellen || {}, "", 60).filter((k) => k.typ === "baustelle") : []), [typ, quellen]);
+  const hat = !!(text.trim() || datei || (typ === "ver" && ref));
+  const zuruecksetzen = () => { setTyp("msg"); setDringend(false); setRef(""); setDue("Heute"); setAntw([...FRAGE_STANDARD]); };
+  const senden = async () => {
+    if (!kannSchreiben || busy) return;
+    if (typ === "q" && antw.map((a) => a.trim()).filter(Boolean).length < 2) { if (toast) toast(tt("Zwei bis vier Antworten"), "warn"); return; }
+    const ok = await onSenden({ typ, text: text.trim(), dringend: dringend && dringendOk, due, verweis: ref ? kandidaten.find((k) => k.id === ref) || null : null, datei, antworten: typ === "q" ? antw : null });
+    if (ok) { setText(""); setDatei(null); zuruecksetzen(); setPop(""); if (taRef.current) taRef.current.style.height = "auto"; }
+  };
+  const extra = typ !== "msg" || dringend || ref;
+  const antwSetzen = (i, v) => setAntw((l) => l.map((x, j) => (j === i ? v.slice(0, 40) : x)));
+  const anhaengen = () => { if (istGruppe && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (dateiRef.current) dateiRef.current.click(); };
+  const modeAn = ["task", "rem", "ver", "q"].includes(typ);
+  return (
+    <>
+      <header className="chead" id="chead">
+        <button className="ib back" type="button" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button>
+        <button type="button" className="who" onClick={() => onRechts("info")} data-anker="team.kopf.info"><Av z={zeile} cls="sm" /><span className="km-min0"><b>{tt(zeile.titel)}</b><small>{untertitel}</small></span></button>
+        {pin && <button type="button" className="ib pintog" aria-label={tt("Angeheftete Nachricht")} title={tt("Angeheftete Nachricht")} onClick={pinUmschalten} data-anker="team.pin.umschalten"><Ic n="pin" /></button>}
+        {kopfKnopf}
+        <button type="button" className="ib" aria-label={tt("Suchen")} title={tt("Suchen")} onClick={() => onRechts("search")} data-anker="team.kopf.suchen"><Ic n="search" /></button>
+        <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!kopfMenue} onClick={(e) => { const a = e.currentTarget; setKopfMenue((x) => (x ? null : a)); }} data-anker="team.kopf.menue"><Ic n="dots" /></button>
+      </header>
+      {attMenue && <Menue anker={attMenue} label="Anhängen" onZu={() => setAttMenue(null)} punkte={[
+        { k: "datei", i: "doc", l: "Dokument", tun: anhaengen },
+        { k: "anforderung", i: "req", l: "Anforderung an Mitarbeiter", tun: () => onAnforderung() }]} />}
+      {kopfMenue && <Menue anker={kopfMenue} onZu={() => setKopfMenue(null)} punkte={[
+        { k: "info", i: "info", l: istGruppe ? "Gruppeninfo" : "Kontaktinfo", tun: () => onRechts("info") },
+        { k: "suchen", i: "search", l: "Suchen", tun: () => onRechts("search") },
+        ...(umfrageNeu && !sperre ? [{ k: "umfrage", i: "poll", l: "Umfrage erstellen", tun: () => onRechts("umfrage") }] : []),
+        { k: "schliessen", i: mobil ? "back" : "x", l: "Chat schließen", tun: mobil ? onZurueck : onSchliessen }]} />}
+      <div id="pinned" data-zu={pinZu || undefined}>{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
+        <Ic n="pin" /><span><b className="pinwer km-halbfett">{pin.name}:</b> {ohneZeichen(pin.text)}</span></button>}
+        {pin && <button type="button" className="ib pinzu" aria-label={tt("Einklappen")} title={tt("Einklappen")} onClick={() => setPinZu("ja")} data-anker="team.pin.zu"><Ic n="x" /></button>}</div>
+      <div className="msgs" id="msgs" aria-live="polite" ref={msgsRef} onScroll={(e) => { const b = e.currentTarget; setUnten(b.scrollHeight - b.scrollTop - b.clientHeight < 140); }}>
+        <div className="sys"><Ic n="lock" />{sys}</div>
+        {!eintraege.length && <div className="welcome km-willkommen"><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}
+        {eintraege.map((e, i) => e.tag
+          ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
+          : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} nurLesen={!kannSchreiben} toast={toast} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
+              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} />])}
+      </div>
+      <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
+      {sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
+        : <form className="comp" id="form" ref={formRef} autoComplete="off" data-typen={typenAuf ? "auf" : undefined} onSubmit={(e) => { e.preventDefault(); senden(); }}>
+        <div className="types" id="typeRow" ref={typeRef} role="group" aria-label={tt("Art der Nachricht")}>
+          {ORDER.map((k) => {
+            const erlaubt = arten.includes(TY[k].art);
+            return <button key={k} type="button" aria-pressed={typ === k} disabled={!erlaubt} title={erlaubt ? undefined : tt("In diesem Chat nicht möglich")}
+              onClick={() => setTyp(k)}><Ic n={TY[k].i} />{tt(TY[k].l)}</button>;
+          })}
+          <button type="button" className="urgb" aria-pressed={dringend && dringendOk} disabled={!dringendOk} title={dringendOk ? undefined : tt("In diesem Chat nicht möglich")} onClick={() => setDringend((x) => !x)}><Ic n="warn" />{tt("Dringend")}</button>
+          <button type="button" className="typanh" aria-haspopup={onAnforderung ? "menu" : undefined} onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>
+        </div>
+        <div className="cbar" id="replyBar" hidden />
+        <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
+          <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
+        <div className="cbar mode" id="modeBar" hidden={!modeAn}>
+          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><JosanWahl aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)} data-anker="team.modus.faellig">{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</JosanWahl></label>}
+          {typ === "q" && <><span className="mt"><Ic n="q" />{tt("Antworten")}</span>
+            {antw.map((a, i) => <label key={i} className="sel km-antw"><input value={a} maxLength={40} placeholder={tt("Antwort") + " " + (i + 1)} aria-label={tt("Antwort") + " " + (i + 1)} onChange={(e) => antwSetzen(i, e.target.value)} data-anker={"team.frage.antwort." + i} />
+              {antw.length > 2 && <button type="button" className="ib" aria-label={tt("Antwort entfernen")} onClick={() => setAntw((l) => l.filter((_, j) => j !== i))} data-anker={"team.frage.weg." + i}><Ic n="x" /></button>}</label>)}
+            {antw.length < ANTWORTEN_MAX && <button type="button" className="sel" onClick={() => setAntw((l) => [...l, ""])} data-anker="team.frage.mehr"><Ic n="plus" />{tt("Antwort")}</button>}</>}
+          {typ === "ver" && <label className="sel"><Ic n="site" /><JosanWahl aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)} data-anker="team.modus.baustelle"><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</JosanWahl></label>}
+          {extra && <><span className="km-fuell" /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
+        </div>
+        <div className="crow" id="crow" ref={crowRef}>
+          <button type="button" className="ib typtog" aria-expanded={typenAuf} aria-pressed={!!extra} aria-label={tt("Art der Nachricht")} title={tt("Art der Nachricht")}
+            onClick={() => setTypenAuf((x) => !x)} data-anker="team.typen.umschalten"><Ic n="plus" /></button>
+          <button type="button" className="ib" id="attBtn" aria-expanded={!!attMenue} aria-haspopup={onAnforderung ? "menu" : undefined} aria-label={tt("Anhängen")} title={tt("Anhängen")}
+            onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="plus" /></button>
+          <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
+          <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben")} aria-label={tt("Nachricht")} value={text}
+            onChange={(e) => { setText(e.target.value); grow(); }}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} /></div>
+          <button type="button" className="ib go" id="go" aria-label={tt(hat ? "Senden" : "Sprachnachricht aufnehmen")} disabled={busy || !hat} title={busy ? tt("Wird gesendet …") : !hat ? tt("Erst eine Nachricht eingeben") : ""} onClick={senden}><Ic n={hat ? "send" : "mic"} /></button>
+        </div>
+        <div className="pop emojis" id="emojiPop" hidden={pop !== "emoji"}>{EMO.map((x) => <button key={x} type="button" onClick={() => { setText((t) => t + x); setPop(""); }}>{x}</button>)}</div>
+        <input type="file" id="file" hidden ref={dateiRef} onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
+      </form>}
+    </>
+  );
+}
+
+/** E14 : le texte riche d'une bulle (fmt de la palette), en éléments React. */
+function Reich({ text }) {
+  return textTeile(text).map(([t, x], i) => (t === "a" ? <a key={i} href={x} target="_blank" rel="noopener noreferrer">{x}</a>
+    : t === "mention" ? <span key={i} className="mention">{x}</span>
+    : t ? createElement(t, { key: i }, x) : x));
+}
+
+/** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
+function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null }) {
+  const { m, mein, first } = e;
+  const ty = m.verweis && m.text ? "msg" : tyVonArt(m.art);
+  const reacts = m.reacts || [];
+  const summe = reacts.reduce((s, r) => s + r.zahl, 0);
+  if (m.zurueckgezogen) return (
+    <div className={"m " + (mein ? "me " : "") + (first ? "first" : "")} data-m={m.id}><div className="bub">
+      {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}</div>}
+      <span className="txt del"><em>{tt("Gelöscht")}</em></span><span className="meta">{uhr(m.ts)}</span></div></div>);
+  return (
+    <div className={"m " + (mein ? "me " : "") + (first ? "first " : "") + (reacts.length ? "has-r" : "")} data-m={m.id} {...langDruck(onReaktMenu)}>
+      {!mein && istGruppe && <span className="gav">{first && <span className="av xs" style={{ "--ab": m.ac }}>{m.ini}</span>}</span>}
+      <div className={"bub " + (m.dringend ? "urgent" : "")}>
+        <button type="button" className="chev" aria-label={tt("Nachrichtenmenü")} onClick={onReaktMenu}><Ic n="chev" /></button>
+        {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
+        {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
+        {m.datei && <div className="doc"><span className="fi">{m.datei.ext}</span><span><b>{m.datei.name}</b><small>{m.datei.ext}</small></span><span className="dl"><Ic n="dl" /></span></div>}
+        {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
+        {m.verweis && !m.text && <span className="refcard"><Ic n="site" /><span><b>{m.verweis.label}</b><small>{tt("Baustelle · in der Disposition öffnen")}</small></span><Ic n="back" /></span>}
+        {ty === "task" && !mein
+          ? <label className={"todo " + (m.erledigt ? "done" : "")}><input type="checkbox" checked={!!m.erledigt} disabled={busy || m.erledigt || !m.aufgabeId} aria-label={tt("Erledigt")} onChange={() => onErledigt(m.roh)} /><span className="txt">{m.text}</span></label>
+          : m.text ? <span className="txt"><Reich text={m.text} /></span> : null}
+        {m.verweis && m.text && <div className="subl"><span><Ic n="site" />{m.verweis.label}</span></div>}
+        {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
+        {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
+        <span className="meta">{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
+        {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
+        {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
+        {m.best && m.best.art !== "offen" && <div className="subl"><span className="km-ok"><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
+        {ty === "rem" && m.erledigbar && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onErledigt(m.roh, m.erledigbar)} data-anker="team.erinnerung.erledigt"><Ic n="check" />{tt("Als erledigt markieren")}</button></div>}
+        {m.poll && <div className="poll" data-anker="team.umfrage"><div className="q">{m.poll.frage}</div>
+          <div className="h"><Ic n="poll" />{tt(m.poll.geschlossen ? "Umfrage beendet" : m.poll.mehrfach ? "Wähle eine oder mehrere Optionen" : "Wähle eine Option")}</div>
+          {m.poll.optionen.map((o, i) => <button key={i} type="button" className={"opt" + (o.mein ? " mine" : "")} disabled={busy || m.poll.geschlossen || !onAbstimmen} title={m.poll.geschlossen ? tt("Umfrage beendet") : !onAbstimmen ? tt("Nur Ansicht — abstimmen nicht möglich") : busy ? tt("Wird gespeichert …") : ""} aria-pressed={o.mein}
+            onClick={() => onAbstimmen(m.roh, i)} data-anker={"team.umfrage.option." + i}><span className="r" /><span>{o.t}</span><span className="c">{o.n}</span><span className="bar"><i style={{ "--w": o.pct + "%" }} /></span></button>)}</div>}
+        {m.poll && m.poll.eigene && !m.poll.geschlossen && onUmfrageEnde && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onUmfrageEnde(m.roh)} data-anker="team.umfrage.ende"><Ic n="check" />{tt("Umfrage beenden")}</button></div>}
+        {m.event && <div className="qr"><button type="button" disabled={busy || !onZusagen || m.event.abgesagt} title={m.event.abgesagt ? tt("Termin abgesagt") : !onZusagen ? tt("Nur Ansicht — zusagen nicht möglich") : busy ? tt("Wird gespeichert …") : ""} onClick={() => onZusagen(m.roh)} data-anker="team.termin.zusagen">{m.event.meine ? tt("Zugesagt ✓") : tt("Zusagen")}</button></div>}
+        {reacts.length > 0 && <div className="reacts">{reacts.map((r) => <button key={r.emoji} type="button" title={r.namen && r.namen.length ? r.namen.join(", ") : undefined} onClick={() => onReagieren && onReagieren(m.roh, r.emoji)}>{r.emoji}</button>)}{summe > 1 && <b>{summe}</b>}</div>}
+      </div>
+      {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
+      {reaktOffen && (onReagieren || (onAnheften && !m.event)) && <BlasenMenue onZu={onReaktMenu}>
+        {onReagieren && <div className="rx">{QUICK.map((x) => <button key={x} type="button" onClick={() => { onReagieren(m.roh, x); onReaktMenu(); }}>{x}</button>)}</div>}
+        {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></BlasenMenue>}
+    </div>);
+}
+
+/** Un message réel → les champs dont la bulle de la maquette a besoin. */
+function blaseDaten(m, { mein, ich, kollege, mitglieder, profile, nurLesen = false }) {
+  const name = m.fromName || m.wer || "";
+  const schl = em(m.fromId || m.from || name);
+  const mit = (mitglieder || []).find((x) => em(x.id) === schl || em(x.email) === em(m.from)) || null;
+  const drole = (mit && mit.drole) || ((profile || {})[em(m.from)] || {}).drole || "";
+  const datei = m.dateiId ? { name: m.dateiName || "Datei", ext: String((m.dateiName || "").split(".").pop() || "").toUpperCase().slice(0, 4) } : null;
+  return {
+    id: m.id, ts: m.ts, art: m.art, dringend: !!m.dringend, zurueckgezogen: !!m.zurueckgezogen, roh: m,
+    text: m.art === "audio" ? "🎤 " + tt("Sprachnachricht") : (m.titel && m.text && m.titel !== m.text ? m.titel + " — " + m.text : (m.titel || m.text || "")),
+    name: String(name).split(" ")[0] || name, rolle: drole ? DROLE_LABEL[drole] || drole : "", nc: nameFarbe(schl), ac: avatarFarbe(schl), ini: initialen(name),
+    // KOMM-DESIGN-6 : l'échéance comme la palette (« Freitag », « Morgen »… — fristTag, comme aufgPanel)
+    due: m.faellig ? fristTag(m.faellig) : m.sichtbarAb && m.art === "erinnerung" ? fristTag(m.sichtbarAb) : "",
+    verweis: m.verweis || null, datei,
+    optionen: m.antworten || null, antwort: m.antwort ? m.antwort.wert : "", antwortGesehen: !!(m.antwort && m.antwort.gesehen),
+    erledigt: m.art === "erinnerung" ? !!m.erledigt : !!(m.aufgabe && m.aufgabe.status === "erledigt"), aufgabeId: (m.aufgabe && m.aufgabe.id) || null,
+    // 260970 (B.k7-s) : « Als erledigt markieren » sur une Erinnerung du groupe — seulement si le serveur rend `erledigt` (gruppeErledigbar).
+    erledigbar: mitglieder && gruppeErledigbar(m, { nurLesen }) ? "gruppe" : "",
+    reacts: reaktionenListe(m, ich),
+    stand: mein ? (mitglieder ? gruppeHaken(m, mitglieder) : kollege ? hakenStand(m, kollege) : null) : null,
+  };
+}
+
+/** KOMM-DESIGN-10 · le bouton qui masque / démasque le bloc du haut (rail, bandeau Push, recherche, puces, « Archiviert ») :
+ *  toujours visible (ligne de titre « Chats », en-tête du fil). Masqué, il porte la somme des compteurs cachés. */
+function KopfKnopf({ zu, onUmschalten, summe, rot, wo }) {
+  const l = tt(zu ? "Bereiche einblenden" : "Bereiche ausblenden");
+  return (
+    <button type="button" className="ib km-kopfknopf" aria-expanded={!zu} aria-controls="rail km-kopf" aria-label={zu && summe ? l + " · " + summe : l} title={l}
+      onClick={onUmschalten} data-anker={"team.kopf.umschalten." + wo}>
+      <Ic n="down" />{zu && summe > 0 && <span className={"km-kopfzahl" + (rot ? " urg" : "")} data-anker="team.kopf.zahl">{summe}</span>}
+    </button>);
+}
+
+/** La hauteur : de son bord haut au bas de la fenêtre (l'iframe de la maquette : 100dvh − l'en-tête).
+ *  Rend aussi `mobil` : la requête `mq` de la maquette ((max-width:720px),(max-height:520px) and (max-width:1000px)),
+ *  mesurée sur le conteneur comme elle l'était sur l'iframe. */
+function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` — sous 390 px, ouvrir un fil retire la bande d'onglets (kommRahmen.css) : on remesure
+  const [mobil, setMobil] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof window === "undefined") return undefined;
+    const mess = () => {
+      // MJ-K1 (C.rel-dt qnxr) : Team déborde de .content d'autant que son padding (qui change avec la largeur : 26, 14, 10 px…) ;
+      // une marge fixe plus grande était rognée par l'overflow-x:clip de .content. La marge suit le padding mesuré.
+      const c = el.parentElement && el.closest(".content");
+      if (c) { const cs = getComputedStyle(c); el.style.marginLeft = -parseFloat(cs.paddingLeft || 0) + "px"; el.style.marginRight = -parseFloat(cs.paddingRight || 0) + "px"; }
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      // Une barre fixe en bas de l'app (navigation du téléphone) ne doit pas recouvrir la saisie.
+      let unten = window.innerHeight;
+      const x = typeof document.elementFromPoint === "function" ? document.elementFromPoint(window.innerWidth / 2, window.innerHeight - 2) : null;
+      for (let e = x; e && e !== document.body; e = e.parentElement) {
+        if (el.contains(e)) break;
+        if (getComputedStyle(e).position === "fixed") { unten = Math.min(unten, e.getBoundingClientRect().top); break; }
+      }
+      // MJ-K3 (C.rel-dt qnxr) : en paysage bas (667×375, 844×390), le plancher de 420 px dépassait la fenêtre ; la page défilait
+      // jusqu'à la saisie et l'en-tête du fil (←) passait sous la barre collante du haut. Le plancher tient sous cette barre.
+      let oben = 0;
+      const k = typeof document.elementFromPoint === "function" ? document.elementFromPoint(window.innerWidth / 2, 1) : null;
+      for (let e = k; e && e !== document.body; e = e.parentElement) {
+        if (el.contains(e)) break;
+        const p = getComputedStyle(e).position;
+        if (p === "fixed" || p === "sticky") { oben = Math.max(0, e.getBoundingClientRect().bottom); break; }
+      }
+      const h = Math.max(Math.min(420, unten - oben), unten - top);
+      // KOMM-DESIGN-7 · K1/K2 (C.rel-css) : en une colonne, une LISTE (pas le fil) dans moins de 520 px de reste (320×568, paysage bas)
+      // ne tient pas dans une boîte fixe (Chats 96 px, Anträge 26 px) : la boîte devient fluide (au moins h, la page défile) et garde en
+      // bas la place de la barre fixe du téléphone et du bouton Josan (--km-unten), pour que la dernière ligne reste atteignable.
+      const breite = el.clientWidth;
+      const fluid = ansicht !== "thread" && unten - top < 520 && (breite <= 720 || (h <= 520 && breite <= 1000));
+      if (fluid) {
+        let frei = window.innerHeight - unten;
+        const jk = document.querySelector('[data-anker="josan-knopf"]');
+        if (jk && getComputedStyle(jk).display !== "none") { const j = jk.getBoundingClientRect(); if (j.width > 0) frei = Math.max(frei, Math.ceil(window.innerHeight - j.top) + 8); }
+        el.style.height = ""; el.style.minHeight = h + "px"; el.style.setProperty("--km-unten", frei + "px"); el.dataset.fluid = "1";
+      } else {
+        el.style.minHeight = ""; el.style.height = h + "px"; el.style.removeProperty("--km-unten"); delete el.dataset.fluid;
+      }
+      // un fil ouvert qui tient dans la fenêtre : la page se cale pour le montrer entier, sous la barre du haut
+      if (ansicht === "thread") {
+        const r = el.getBoundingClientRect();
+        if (h <= unten - oben + 1 && (r.top < oben - 1 || r.bottom > unten + 1)) window.scrollBy({ top: Math.round(r.top - oben), behavior: "instant" });
+      }
+      const w = el.clientWidth;
+      setMobil(w <= 720 || (h <= 520 && w <= 1000));
+    };
+    mess();
+    window.addEventListener("resize", mess);
+    return () => window.removeEventListener("resize", mess);
+  }, [ref, ansicht]);
+  return mobil;
+}
+
+const MARKE_KEY = "komm.team.ungelesen-markiert";
+const WAND_KEY = "komm.team.wand";
+function wandLesen() { try { const w = window.localStorage.getItem(WAND_KEY); return WALLS.includes(w) ? w : WALLS[0]; } catch { return WALLS[0]; } }
+function markeLesen() { try { const a = JSON.parse(window.localStorage.getItem(MARKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.map(String) : []); } catch { return new Set(); } }
+function markeSchreiben(s) { try { window.localStorage.setItem(MARKE_KEY, JSON.stringify([...s])); } catch { /* stockage indisponible : la marque vit pour la séance */ } }
+
+export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null }) {
+  const rahmen = useRef(null);
+  // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
+  // KOMM-DESIGN-4 : l'annuaire des couleurs = les profils Dispo PUIS les Mitarbeiter (comme la palette : MA-13… après MA-25) ;
+  // sans eux, un Mitarbeiter prenait une couleur de hachage. Monde komm (DEV) : les Mitarbeiter des images.
+  const kwVerz = kommWelt();
+  const verzMa = kwVerz ? kwVerz.verzeichnis : Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  const verzSchluessel = verzMa.map((m) => (m && (m.id || m.name)) || "").join("|");   // `mitarbeiter` vaut [] neuf à chaque rendu : la clé dit s'il a changé
+  useMemo(() => verzeichnisSetzen([...Object.values(dispoProfiles || {}), ...verzMa]), [dispoProfiles, verzSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps -- verzMa est résumé par verzSchluessel
+  const jetzt = useMinute();
+  const sichtbar = useSichtbar();
+  const [panel, setPanel] = useState("chats");
+  const [filter, setFilter] = useState("alle");
+  const [q, setQ] = useState("");
+  const [cur, setCur] = useState(start || FIX.team);
+  const [ansicht, setAnsicht] = useState("list");
+  const mobil = useResthoehe(rahmen, ansicht);
+  // B6–B9 (KOMM-DESIGN-8) : le panneau de droite (« info » | « search » | "") et les menus de la liste (leftMenu, chatMenu).
+  const [rechts, setRechts] = useState("");
+  const [menue, setMenue] = useState(null);   // { art: "links" | "zeile", anker, z }
+  // « Als ungelesen markieren » (chatMenu) : une marque de CET appareil, comme la palette (c.markUnread) — levée à l'ouverture du fil.
+  const [marke, setMarke] = useState(() => markeLesen());
+  const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n); return n; });
+  const [spaeter, setSpaeter] = useState(false);
+  // KOMM-DESIGN-10 · le bloc du haut, masqué par défaut, mémorisé par appareil (kommAnsicht.js KOPF_KEY).
+  const [kopfZu, setKopfZu] = useState(() => kopfZuLesen());
+  const [busy, setBusy] = useState(false);
+  // Le bandeau des notifications : la règle de TeamPushHinweis (visible tant qu'elles sont désactivées
+  // sur CET appareil ; « × » pour la séance, aucune clé écrite), même chemin d'activation (subscribeToPush).
+  const [pushStatus, setPushStatus] = useState(null);
+  useEffect(() => { let lebt = true; getPushStatus().then((x) => { if (lebt) setPushStatus(x); }, () => {}); return () => { lebt = false; }; }, []);
+  const pushAktivieren = async () => {
+    try {
+      const r = await subscribeToPush();
+      if (r && r.ok) { setPushStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓")); return; }
+      if (r && r.grund === "verweigert") setPushStatus("verweigert");
+      if (toast) toast(tt(r && r.grund === "verweigert" ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."
+        : "Aktivierung fehlgeschlagen — im Profil unter « Benachrichtigungen » erneut versuchen."), "warn");
+    } catch (err) { if (toast) toast(String((err && err.message) || err), "err"); }
+  };
+  // T6 : l'interrupteur « Ein » n'était pas un contrôle mort qu'en apparence — il désactive (unsubscribeFromPush, même chemin que le Profil).
+  const pushDeaktivieren = async () => {
+    try {
+      const r = await unsubscribeFromPush();
+      if (r && r.ok) { setPushStatus(await getPushStatus().catch(() => null)); if (toast) toast(tt("Benachrichtigungen auf diesem Gerät deaktiviert")); return; }
+      if (toast) toast(tt("Deaktivierung fehlgeschlagen"), "warn");
+    } catch (err) { if (toast) toast(String((err && err.message) || err), "err"); }
+  };
+  // --- Gruppen (team_gruppen, 20261108203200) : le serveur juge (membre, Verwalter, Bestätigung). ---
+  const [gStand, setGStand] = useState(null);
+  const gLaden = useCallback(() => gruppenServer.meine().then((r) => setGStand(r || null), () => setGStand(null)), []);
+  useEffect(() => { gLaden(); }, [gLaden]);
+  const [gOffen, setGOffen] = useState(null);
+
+  // --- Les rubriques (08.11 KOMM-DESIGN-3) : la cloche Dispo, le Posteingang des Abteilungen, Aufgaben, Anforderungen, Anträge. ---
+  const wer0 = useMemo(() => glockeWer || { art: "dispo", drole: ich.drole, kontoId: ich.kontoId || null }, [glockeWer, ich.drole, ich.kontoId]);
+  const glocke = useNotifications(wer0);
+  const postFaeden = useAbteilungPosteingang(ich.drole, ich.kontoId || null);
+  // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine affichée (le même fil que DispoChatFaeden et l'app MA) :
+  // dernier message lu dans le cache du fil (chatQK), non-lus du même compteur ; ouverture = l'écran de prod (Nachrichten, konvId).
+  const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
+  const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), ich.kontoId || null);
+  const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
+  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(",");
+  const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
+  const baustellen = useMemo(() => (bsKomm ? bsKomm.baustellen : bsFaeden.map((f, i) => {
+    const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
+    return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
+  })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
+  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
+  // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
+  const [kommAufg, setKommAufg] = useState(null);
+  const todos = useMemo(() => kommTodos(todosEcht, bsKomm, kommAufg, setKommAufg), [todosEcht, bsKomm, kommAufg]);
+  const [anfLesung, setAnfLesung] = useState(null);
+  useEffect(() => { let lebt = true; anforderungenRepository.lesen().then((d) => { if (lebt) setAnfLesung(d || null); }, () => {}); return () => { lebt = false; }; }, []);
+  // B14 : le Chat-Hintergrund de CET appareil (store.set('wall') de la palette), le 1er par défaut ; posé sur le fil par --wallc.
+  const [wand, setWandRoh] = useState(() => wandLesen());
+  const setWand = (w) => { setWandRoh(w); try { window.localStorage.setItem(WAND_KEY, w); } catch { /* stockage indisponible : le fond vit pour la séance */ } };
+  const brett = useAnschlaege(useMemo(() => ({ istDispo: true, drole: ich.drole }), [ich.drole]));
+  const [eingaenge, setEingaenge] = useState(null);
+  useEffect(() => { let lebt = true; Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (lebt) setEingaenge(Array.isArray(r) ? r : null); }, () => {}); return () => { lebt = false; }; }, []);
+  const zahl = {
+    bell: (glocke.list || []).filter((n) => !n.gelesen_am).length,
+    post: (postFaeden || []).filter((f) => !f.archiviert && Number(f.ungelesen) > 0).length,
+    aufg: teamAufgabenPastille(todos.alleTodos, { kontoId: (aufgabenIch && aufgabenIch.kontoId) || "", drole: ich.drole || "" }),
+    antr: (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a)).length,
+    outbox: anfLesung ? anforderungenPastille(anfLesung) : 0,
+  };
+
+  // --- Dispo-Team (dispomsgs) : les mêmes calculs que DispoTeamPanel. ---
+  const [konten, setKonten] = useState(null);
+  useEffect(() => { let lebt = true; dispoKontenLesen().then((r) => { if (lebt) setKonten(r.konten); }, () => {}); return () => { lebt = false; }; }, []);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
+  const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
+  const alleK = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition")), konten }), [team, dispoMsgs, ich, konten]);
+  const personen = useMemo(() => [...alleK.gespraeche, ...alleK.online, ...alleK.team, ...alleK.ehemalige], [alleK]);
+
+  // --- Ganzes Team (gruppe:dispo) ---
+  const gruppe = useDispoGruppe();
+  const meinIch = useMemo(() => ({ email: ich.email, id: ich.kontoId, name: ich.name }), [ich.email, ich.kontoId, ich.name]);
+  const gruppeU = gruppe.bereit ? gruppeUngelesen(gruppe.nachrichten, meinIch) : 0;
+
+  // --- L'épinglé et les Termine (RPC 20261108240000 / 240400, staging) : absent = rien d'affiché. ---
+  const [angeheftet, setAngeheftet] = useState([]);
+  const anheftLaden = useCallback(() => kommServer.angeheftetLesen().then((r) => setAngeheftet(Array.isArray(r) ? r : []), () => setAngeheftet([])), []);
+  useEffect(() => { anheftLaden(); }, [anheftLaden]);
+  const [termine, setTermine] = useState([]);
+  const termLaden = useCallback(() => kommServer.termineLesen(FADEN_GRUPPE).then((r) => setTermine(Array.isArray(r) ? r : []), () => setTermine([])), []);
+  useEffect(() => { termLaden(); }, [termLaden]);
+
+  // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---
+  const [alleAntwort, setAlleAntwort] = useState(undefined);
+  const alleLaden = useCallback(() => teamServer.alleLesen(null).then((r) => setAlleAntwort(r || null), () => setAlleAntwort(null)), []);
+  useEffect(() => { alleLaden(); }, [alleLaden]);
+  const alleZ = alleKanalZustand(alleAntwort, { nurLesen });
+  // KOMM-DESIGN-7 · API b/c : réactions d'Alle et serveur typé. Sous nurLesen, rien n'est lu (kommServer) et rien ne s'affiche.
+  const [alleReakt, setAlleReakt] = useState(null);
+  const alleReaktLaden = useCallback(() => kommServer.alleReaktionenLesen({ nurLesen }).then((r) => setAlleReakt(Array.isArray(r) ? r : null), () => setAlleReakt(null)), [nurLesen]);
+  useEffect(() => { alleReaktLaden(); }, [alleReaktLaden]);
+  const alleTyp = !nurLesen && alleTypisiert(alleAntwort);
+  const alleInfo = { ...alleZ, fehlt: alleAntwort === null, ungelesen: alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).length, dringendU: !nurLesen && alleDringendUngelesen(alleZ.nachrichten),
+    nachrichten: alleZ.nachrichten.map((n) => ({ ...n, ts: n.ts || n.erstellt_am || n.am || "" })) };
+
+  // KOMM-DESIGN-6 · API f : le monde komm pose letzte.wer/mein + ungelesen (kommGruppen, en mémoire) ; ailleurs, la réponse du serveur.
+  const [gGelesen, setGGelesen] = useState(() => new Set());
+  const tGruppen = kommGruppen(gStand && Array.isArray(gStand.gruppen) ? gStand.gruppen : [], bsKomm, gGelesen);
+  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, filter, suche: q, archiv: q ? null : false,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, filter, q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
+  const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
+  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });
+  // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
+  const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
+  const zeile = zeilenAlle.find((z) => z.id === cur) || (kollege ? { id: cur, art: "dm", titel: wer(kollege), farbe: avatarFarbe(kollege.email), ini: initialen(wer(kollege)) } : null);
+
+  // --- le fil ouvert ---
+  const gId = cur.startsWith("g:") ? cur.slice(2) : "";
+  // API f : ouvrir un groupe le marque lu (team_gruppe_gelesen_setzen) ; repli silencieux tant que la RPC n'est pas posée.
+  useEffect(() => {
+    if (!gId) return;
+    let weg = false;
+    if (nurLesen) return;
+    kommServer.gruppeGelesen(gId, { nurLesen }).then((am) => { if (weg || !am) return; setGGelesen((x) => new Set(x).add(gId)); if (!bsKomm) gLaden(); }, () => {});
+    return () => { weg = true; };
+  }, [gId]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gOeffnen = useCallback((id) => gruppenServer.lesen(id).then((r) => setGOffen(r || false), () => setGOffen(false)), []);
+  useEffect(() => { if (gId) gOeffnen(gId); }, [gId, gOeffnen]);
+  const kf = useMemo(() => (kollege ? { email: kollege.email, id: kollege.id, kontoId: kollege.kontoId, name: kollege.name, drole: kollege.drole, kennung: kollege.kennung } : null),
+    [kollege && kollege.email, kollege && kollege.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const dmMsgs = useMemo(() => (kf ? faden(dispoMsgs, ich, kf, jetzt) : []), [dispoMsgs, ich, kf, jetzt]);
+  const istMeinDm = (m) => [ich.email, ich.kontoId].filter(Boolean).map(em).some((x) => x === em(m.from) || x === em(m.fromId));
+  // B12 · les Umfragen du fil ouvert (240400) : groupe Dispo, groupe team, DM.
+  const uFaden = umfrageFaden({ cur, gruppeId: gId, ichId: ich.kontoId || "", kollegeId: (kf && (kf.kontoId || kf.id)) || "" });
+  const [uStand, setUStand] = useState({ faden: "", liste: [] });
+  const uLaden = useCallback(() => (uFaden ? kommServer.umfragenLesen(uFaden).then((r) => setUStand({ faden: uFaden, liste: Array.isArray(r) ? r : [] }), () => setUStand({ faden: uFaden, liste: [] })) : Promise.resolve()), [uFaden]);
+  useEffect(() => { uLaden(); }, [uLaden]);
+  const umfragen = uFaden && uStand.faden === uFaden ? uStand.liste : [];
+  const umfrageE = umfragen.map((u) => {
+    const p = Object.values(dispoProfiles || {}).find((x) => x && x.name === u.von_name) || {};
+    const wer = p.email || u.von_name;
+    return { id: u.id, ts: u.am, from: u.eigene ? ich.email : wer, fromId: u.eigene ? ich.kontoId : undefined, fromName: u.von_name, wer: u.von_name, _mein: !!u.eigene,
+      _d: { id: u.id, ts: u.am, text: "", name: u.von_name, rolle: p.drole ? DROLE_LABEL[p.drole] || p.drole : "", nc: nameFarbe(wer), ac: avatarFarbe(wer), ini: initialen(u.von_name), reacts: [], poll: umfrageAnzeige(u), roh: u } };
+  });
+  const nachZeit = (l) => l.slice().sort((a, b) => String(new Date(a.ts).toISOString()).localeCompare(String(new Date(b.ts).toISOString())));
+  const quellen = useMemo(() => ({ data: data ? { weeks: data.weeks, stammdaten: data.stammdaten } : null }), [data]);
+
+  let eintraege = [], untertitel = "", sys = "", istGruppe = false, kannSchreiben = !nurLesen, sperre = "", arten = ORDER.map((k) => TY[k].art);
+  if (cur === FIX.team) {
+    istGruppe = true; arten = [...GRUPPE_ARTEN];
+    const msgs = (gruppe.nachrichten || []).map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich: meinIch, mitglieder: gruppe.mitglieder, profile: dispoProfiles, nurLesen }) }));
+    const terminE = termine.filter((t) => t && !t.abgesagt).map((t) => {
+      const p = Object.values(dispoProfiles || {}).find((x) => x && x.name === t.von_name) || {};
+      const ev = terminAnzeige(t);
+      return { id: t.id, ts: t.am || t.beginn, from: p.email || t.von_name, fromName: t.von_name, _mein: !!t.eigene,
+        _d: { id: t.id, ts: t.am || t.beginn, text: "", name: t.von_name, rolle: p.drole ? DROLE_LABEL[p.drole] || p.drole : "", nc: nameFarbe(p.email || t.von_name), ac: avatarFarbe(p.email || t.von_name), ini: initialen(t.von_name),
+          reacts: [], event: ev ? { ...ev, titel: t.titel, meine: !!t.meine, abgesagt: !!t.abgesagt } : null, roh: t } };
+    });
+    const alle = nachZeit([...msgs, ...terminE, ...umfrageE]);
+    eintraege = blasen(alle, { istMein: (m) => (m._d && (m._d.event || m._d.poll) ? m._mein : istMeinDm(m)), jetzt });
+    untertitel = (gruppe.mitglieder || []).filter((x) => em(x.email) !== em(ich.email)).map((x) => String(x.name || "").split(" ")[0]).filter(Boolean).join(", ") + ", " + tt("Du");
+    sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.") + " " + tt("Alles, was hier geschrieben wird, sieht das ganze Dispo-Team.");
+    if (!gruppe.bereit) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
+  } else if (cur === FIX.alle) {
+    istGruppe = true; arten = alleTyp ? ["nachricht", "erinnerung"] : ["nachricht"];
+    eintraege = blasen(alleInfo.nachrichten.map((n) => {
+      const a = alleAnzeige(n, { nurLesen, zaehler: alleZ.zaehler, reaktionen: alleReakt, ordnung: QUICK });
+      return { id: n.id, ts: n.ts, from: n.wer, fromName: n.wer, wer: n.wer, text: n.text, zurueckgezogen: n.zurueckgezogen, _mein: n.mein,
+        _d: { id: n.id, ts: n.ts, text: n.text, name: n.wer, rolle: a.rolle, nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer), reacts: a.reacts, zurueckgezogen: n.zurueckgezogen, roh: n, neu: !n.gelesen && !n.mein,
+          art: a.art, dringend: a.dringend, due: a.frist ? fristTag(/^\d{4}-\d{2}-\d{2}$/.test(a.frist) ? a.frist + "T12:00" : a.frist) : "", erledigt: a.erledigt, erledigbar: a.erledigbar && alleZ.darfSchreiben ? "alle" : "", stand: a.stand } };
+    }), { istMein: (m) => m._mein, jetzt });
+    untertitel = alleUntertitel(alleZ.zaehler);
+    sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.") + " " + tt("Alles, was hier geschrieben wird, sehen alle Mitarbeiter aus Dispo und Baustelle.");
+    if (!alleZ.mitglied) sperre = tt("Alle Mitarbeiter ist gerade nicht lesbar.");
+    else if (!alleZ.darfSchreiben) sperre = tt("Nur lesen.");
+  } else if (gId) {
+    istGruppe = true; arten = ["nachricht"];
+    const g = gOffen && gOffen.id === gId ? gOffen : null;
+    eintraege = blasen(nachZeit([...(g ? g.nachrichten || [] : []).map((n) => ({ id: n.id, ts: n.am, from: n.wer, wer: n.wer, _mein: n.mein,
+      _d: { id: n.id, ts: n.am, text: n.text || "", name: String(n.wer || "").split(" ")[0], rolle: "", nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer),
+        reacts: [], zurueckgezogen: n.zurueckgezogen, best: bestaetigungZustand(n), roh: n } })), ...umfrageE]), { istMein: (m) => m._mein, jetzt });
+    untertitel = g ? (g.mitglieder || []).filter((x) => !x.ich).map((x) => String(x.name || "").split(" ")[0]).join(", ") + ", " + tt("Du") : "";
+    sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.");
+    if (gOffen === false) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
+  } else if (cur === FIX.archiv) {
+    istGruppe = true;
+    const posts = (Array.isArray(showroom) ? showroom : []).slice().sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    eintraege = blasen(posts.map((p) => ({ id: p.id, ts: p.ts, from: p.email || p.from, fromName: p.fromName, text: p.text,
+      _d: { id: p.id, ts: p.ts, text: p.text, name: String(p.fromName || "").split(" ")[0], rolle: p.drole ? DROLE_LABEL[p.drole] || p.drole : "", nc: nameFarbe(p.email || p.from), ac: avatarFarbe(p.email || p.from), ini: initialen(p.fromName), reacts: [], roh: p } })),
+      { istMein: (m) => !!m.from && em(m.from) === em(ich.email), jetzt });
+    untertitel = tt("Alte Beiträge des Showrooms · nur lesen");
+    sys = tt("Archiv des Showrooms: nur lesen. Neue Nachrichten an das Dispo-Team gehen über „Ganzes Team“.");
+    sperre = tt("Archiv: nur lesen.");
+  } else if (kollege) {
+    eintraege = blasen(nachZeit([...dmMsgs.map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich, kollege: kf, profile: dispoProfiles }) })), ...umfrageE]),
+      { istMein: (m) => (m._d && m._d.poll ? m._mein : istMeinDm(m)), jetzt });
+    untertitel = kollege.online ? tt("online") : kollege.zuletzt ? tt("zuletzt online") + " " + uhr(kollege.zuletzt) : tt(DROLE_LABEL[kollege.drole] || "Disposition");
+    sys = tt("Nur Mitglieder dieses Chats sehen diese Nachrichten.");
+  }
+  if (nurLesen && !sperre) sperre = tt("Nur-Ansicht: hier wird nichts geschrieben.");
+  const ansichtE = eintraege.map((e) => (e.tag ? e : { ...e, m: e.m._d || e.m }));
+  const pinA = (cur === FIX.team || kollege) ? angeheftet.find((a) => ansichtE.some((e) => !e.tag && e.m.id === a.id)) : null;
+  const pinM = pinA ? ansichtE.find((e) => !e.tag && e.m.id === pinA.id).m : null;
+  const pin = pinM ? { id: pinM.id, name: pinM.name || tt("Du"), text: pinM.text } : null;
+
+  // Lu à l'ouverture, tant que le fil est ouvert et l'onglet visible (DispoTeamPanel / DispoGruppe).
+  const markiert = useRef(new Set());
+  const dmZuLesen = useMemo(() => (kf && sichtbar && !nurLesen ? zuMarkieren(dispoMsgs, ich, kf).join(",") : ""), [dispoMsgs, ich, kf, sichtbar, nurLesen]);
+  useEffect(() => {
+    if (!dmZuLesen) return;
+    const ids = dmZuLesen.split(",").filter((id) => !markiert.current.has(id));   // M3 : la ref se lit dans l'effet
+    if (!ids.length) return;
+    ids.forEach((id) => markiert.current.add(id));
+    dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, ids, kf)
+      .then((r) => { if (r && r.liste) onListe(r.liste); })
+      .catch((e) => { ids.forEach((id) => markiert.current.delete(id)); console.warn("[komm] gelesen", e); });
+  }, [dmZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gZuLesen = cur === FIX.team && sichtbar && !nurLesen && gruppe.bereit ? gruppeZuLesen(gruppe.nachrichten, meinIch).join(",") : "";
+  useEffect(() => {
+    if (!gZuLesen) return;
+    dispoGruppeRepository.vermerken(meinIch, gZuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[komm] Gruppe gelesen", e));
+  }, [gZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const alleZuLesen = cur === FIX.alle && sichtbar && !nurLesen ? alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id).join(",") : "";
+  // E15 : la lecture posée, le fil relu — la pastille de la ligne et le compteur Chats tombent (la barre « ungelesen » du fil reste, figée à l'ouverture).
+  useEffect(() => { if (alleZuLesen) Promise.resolve(teamServer.alleGelesen(alleZuLesen.split(","))).then(() => alleLaden(), () => {}); }, [alleZuLesen, alleLaden]);
+  // Le fil ouvert et visible lit aussi ses Mitteilungen (daten.chat) — en une colonne, seulement une fois ouvert.
+  const glockeZuLesen = sichtbar && !nurLesen && (ansicht === "thread" || !mobil) ? mitteilungenDesFadens(glocke.list, cur).join(",") : "";
+  useEffect(() => { if (glockeZuLesen) for (const id of glockeZuLesen.split(",")) Promise.resolve(glocke.markGelesen(id)).catch(() => {}); }, [glockeZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps -- glocke change à chaque lecture ; la liste des ids suffit
+
+  // --- les gestes ---
+  const mit = async (lauf, fehler) => {
+    if (busy) return false;
+    setBusy(true);
+    try { const r = await lauf(); if (r && r.liste) onListe(r.liste); return true; }
+    catch (e) { if (toast) toast(tt((e && e.message) || fehler), "err"); return false; }
+    finally { setBusy(false); }
+  };
+  const gruppeId = useRef({ id: null, schluessel: null });
+  const alleId = useRef(null);
+  const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null }) => {
+    const art = TY[typ].art;
+    if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
+    if (!text && !datei && art !== "verweis") { if (toast) toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return false; }
+    // Titel : la première ligne (Aufgabe, Empfehlung exigent un titre côté dépôt).
+    const [titel, ...rest] = String(text).split("\n");
+    if (cur === FIX.team) {
+      const eingabe = { text: art === "empfehlung" ? rest.join("\n").trim() : text, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat: null };
+      return mit(async () => {
+        await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
+        gruppeId.current.id = null; gruppeAnkuendigen(); await gruppeLaden();
+      }, "Nicht gesendet");
+    }
+    if (cur === FIX.alle) {
+      const t = alleKanalText(text);
+      if (!t) return false;
+      if (!alleId.current) alleId.current = neueAlleId();
+      const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
+      const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, alleInhalt(tx, wie), { nurLesen }) };
+      return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: alleId.current }); if (r.gesendet) { alleId.current = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
+    }
+    if (gId) {
+      const t = gruppenText(text);
+      if (!t) return false;
+      return mit(async () => { await gruppenServer.senden(gId, neueGruppenNachrichtId(), t, false); await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
+    }
+    if (!kollege) return false;
+    const eingabe = {
+      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: [{ email: kollege.email, id: kollege.id }],
+      text: art === "aufgabe" || art === "empfehlung" ? rest.join("\n").trim() : text, art,
+      titel: art === "aufgabe" || art === "empfehlung" ? titel : "", zitat: null, bezug: null,
+      antworten: art === "frage" ? (Array.isArray(antworten) ? antworten : [...FRAGE_STANDARD]) : null,   // B13 : normalisées par nachrichtBauen (antwortenNorm)
+      faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T23:59" : "",
+      verweis: art === "verweis" ? verweis : null,
+      sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T08:00" : "",
+      dringend, kontext: "",
+      ...(art === "aufgabe" ? { aufgabeFuer: { drole: kollege.drole, name: wer(kollege), vonDrole: ich.drole || null, dispoProfiles } } : {}),
+    };
+    return mit(async () => {
+      let dateiId = null, dateiName = null;
+      if (datei) {
+        const { prepFile, saveFile } = await import("../../../lib/files.js");
+        const pf = await prepFile(datei, 1600); dateiId = neueId(); await saveFile(dateiId, pf); dateiName = pf.name || datei.name;
+      }
+      const r = await dispoNachrichtenRepository.senden({ ...eingabe, dateiId, dateiName });
+      if (r && r.aufgabeFehler && toast) toast(tt("Nachricht gesendet — die Aufgabe wurde nicht angelegt"), "warn");
+      return r;
+    }, "Nicht gesendet");
+  };
+  const onReagieren = (m, emoji) => {
+    if (nurLesen || !m) return;
+    if (cur === FIX.team) mit(async () => { await dispoGruppeRepository.reagieren(meinIch, m.id, emoji, m); gruppeAnkuendigen(); await gruppeLaden(); }, "Reaktion nicht gespeichert");
+    else if (cur === FIX.alle) {
+      const meine = alleAnzeige(m, { zaehler: alleZ.zaehler, reaktionen: alleReakt }).reacts.find((r) => r.mein);
+      mit(async () => { await kommServer.alleReagieren(m.id, meine && meine.emoji === emoji ? null : emoji, { nurLesen }); await alleReaktLaden(); }, "Reaktion nicht gespeichert");
+    } else if (kollege) mit(() => dispoNachrichtenRepository.reagieren(m.id, emoji, { email: ich.email, id: ich.kontoId, name: ich.name }), "Reaktion nicht gespeichert");
+  };
+  const onAnheften = (cur === FIX.team || kollege) && !nurLesen ? (m, an) => mit(async () => { await kommServer.anheften(cur === FIX.team ? "gruppe" : "dm", m.id, an); await anheftLaden(); }, "Nicht gespeichert") : null;
+  const onAbstimmen = nurLesen || !uFaden ? null : (u, i) => mit(async () => { await kommServer.umfrageAbstimmen(u.id, umfrageWahl(u.meine, i, u.mehrfach), { nurLesen }); await uLaden(); }, "Stimme nicht gespeichert");
+  const onUmfrageEnde = nurLesen || !uFaden ? null : (u) => mit(async () => { await kommServer.umfrageSchliessen(u.id, { nurLesen }); await uLaden(); }, "Nicht beendet");
+  const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach, { nurLesen }); await uLaden(); setRechts(""); }, "Umfrage nicht erstellt");
+  const onZusagen = nurLesen ? null : (t) => mit(async () => { await kommServer.terminZusagen(t.id, !t.meine); await termLaden(); }, "Nicht gespeichert");
+  const onAntwort = (m, wert) => mit(() => dispoNachrichtenRepository.antworten(m.id, wert, { email: ich.email, id: ich.kontoId, name: ich.name }), "Antwort nicht gesendet");
+  const onErledigt = (m, wie) => (wie === "alle" ? mit(async () => { await kommServer.alleErledigt(m.id, { nurLesen }); await alleLaden(); }, "Nicht erledigt")
+    : wie === "gruppe" ? mit(async () => { await kommServer.gruppeErledigt(m.id, { nurLesen }); await gruppeLaden(); }, "Nicht erledigt")
+    : wie === "bestaetigen"
+    ? mit(async () => { await gruppenServer.bestaetigen(m.id); await gOeffnen(gId); await gLaden(); }, "Nicht bestätigt")
+    : mit(() => dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId }), "Nicht erledigt"));
+  const oeffnen = (id) => {
+    // Schwarzes Brett et Eingänge s'ouvrent sur leurs écrans (Aushänge, Anträge) : leurs droits, leurs gestes.
+    if (id === FIX.brett) { if (typeof go === "function") go("msgs"); return; }
+    if (id === FIX.eingang) { setPanel("antr"); setAnsicht("list"); return; }
+    if (String(id).startsWith("bs:")) { const k = String(id).slice(3); if (typeof ziel === "function") ziel({ view: "msgs", konvId: k }); else if (typeof go === "function") go("msgs"); return; }   // KOMM-DESIGN-4 : le fil de chantier sur son écran de prod
+    if (marke.has(id)) markeSetzen(id, false);
+    if (id !== cur) setRechts("");
+    setCur(id); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); };
+  // chatMenu / leftMenu « als gelesen markieren » : le même chemin que l'ouverture du fil (chaque fil a sa RPC de lecture).
+  const gelesenKann = (z) => !nurLesen && z.u > 0 && (z.id === FIX.alle || z.id === FIX.team || z.id.startsWith("g:") || z.id.startsWith("dm:"));
+  const gelesenSetzen = async (z) => {
+    if (z.id === FIX.alle) {
+      const ids = alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id);
+      if (ids.length) { await teamServer.alleGelesen(ids); await alleLaden(); }
+    } else if (z.id === FIX.team) {
+      const ids = gruppeZuLesen(gruppe.nachrichten, meinIch);
+      if (ids.length) { await dispoGruppeRepository.vermerken(meinIch, ids, true); gruppeAnkuendigen(); await gruppeLaden(); }
+    } else if (z.id.startsWith("g:")) {
+      const g = z.id.slice(2), am = await kommServer.gruppeGelesen(g, { nurLesen });
+      if (am) { setGGelesen((x) => new Set(x).add(g)); if (!bsKomm) await gLaden(); }
+    } else if (z.id.startsWith("dm:")) {
+      const k = personen.find((p) => p.email === z.id.slice(3));
+      if (!k) return;
+      const an = { email: k.email, id: k.id, kontoId: k.kontoId, name: k.name, drole: k.drole, kennung: k.kennung };
+      const ids = zuMarkieren(dispoMsgs, ich, an);
+      if (ids.length) { const r = await dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, ids, an); if (r && r.liste) onListe(r.liste); }
+    }
+  };
+  const zeileGelesen = (z) => { if (marke.has(z.id)) markeSetzen(z.id, false); if (gelesenKann(z)) mit(() => gelesenSetzen(z), "Nicht gespeichert"); };
+  const alleGelesenSetzen = () => {
+    for (const z of zeilenAlle) if (marke.has(z.id)) markeSetzen(z.id, false);
+    const offen = zeilenAlle.filter((z) => !z.archiviert && gelesenKann(z));
+    if (offen.length) mit(async () => { for (const z of offen) await gelesenSetzen(z); }, "Nicht gespeichert");
+    else if (toast) toast(tt("Keine ungelesenen Chats"), "info");
+  };
+  const zeilenPunkte = (z) => {
+    const ungelesen = z.u > 0 || marke.has(z.id);
+    return [{ k: "oeffnen", i: "chats", l: "Chat öffnen", tun: () => oeffnen(z.id) },
+      ungelesen ? (gelesenKann(z) || marke.has(z.id) ? { k: "gelesen", i: "checks", l: "Als gelesen markieren", tun: () => zeileGelesen(z) } : null)
+        : { k: "ungelesen", i: "unread", l: "Als ungelesen markieren", tun: () => markeSetzen(z.id, true) }].filter(Boolean);
+  };
+  const linksPunkte = () => [
+    { k: "neu", i: "group", l: "Neue Gruppe", tun: () => setPanel("new") },
+    { k: "archiv", i: "archive", l: "Archiviert", tun: () => panelWahl("archived") },
+    ...(nurLesen ? [] : [{ k: "allegelesen", i: "checks", l: "Alle als gelesen markieren", tun: alleGelesenSetzen }]),
+    { k: "einstellungen", i: "gear", l: "Einstellungen", tun: () => panelWahl("set") }];
+  const springen = (id) => {
+    const el = rahmen.current && rahmen.current.querySelector('#msgs [data-m="' + id + '"]');
+    if (el) el.scrollIntoView({ block: "center" });
+    if (mobil) setRechts("");
+  };
+  // Les rubriques sont DANS Team (palette de Wilfrid). Ce qui se décide ou se lit en entier (un Antrag, un fil du Postfach,
+  // la cible d'une Mitteilung) s'ouvre sur son écran de prod : mêmes droits, mêmes portes.
+  const panelWahl = (k) => { setPanel(k); setAnsicht("list"); };
+  // E8 (KOMM-10, 270500) : ＋ → « Anforderung an Mitarbeiter » ouvre le formulaire d'Anforderung avec la source du fil (bezug.konv).
+  const [anfBezug, setAnfBezug] = useState(null);
+  const onAnforderung = nurLesen ? null : () => { setAnfBezug(anforderungBezug(cur)); setRechts(""); setPanel("outboxNeu"); setAnsicht("list"); };
+  // KOMM-DESIGN-10 : le bloc masqué ne vaut que pour Chats (et ses sous-pages Archiviert / Neuer Chat, qui ont leur ←) ; masquer
+  // depuis une autre rubrique (en-tête du fil au bureau) ramène à Chats — jamais une rubrique sans rail pour en sortir.
+  const KOPF_PANELS = ["chats", "archived", "new"];
+  const kopfAus = kopfZu && KOPF_PANELS.includes(panel);
+  const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuSchreiben(zu); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };
+  const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} wo={wo} />;
+  // E9 (inventaire) : au téléphone, le rail défile jusqu'à l'onglet actif (« Anforderung » restait coupé) — le rail seul, jamais la page.
+  useEffect(() => {
+    const r = rahmen.current && rahmen.current.querySelector("#rail");
+    const a = r && r.querySelector('.rb[aria-current="true"]');
+    if (!a || r.scrollWidth <= r.clientWidth + 1) return;
+    const ra = r.getBoundingClientRect(), aa = a.getBoundingClientRect();
+    if (aa.left >= ra.left && aa.right <= ra.right) return;
+    r.scrollTo({ left: r.scrollLeft + aa.left - ra.left - (ra.width - aa.width) / 2, behavior: "instant" });
+  }, [panel, kopfAus, mobil]);
+  const kopfTaste = (e) => {   // Échap masque le bloc (sauf quand un menu ou le panneau de droite le prend)
+    if (e.key !== "Escape" || kopfAus || menue || rechts || e.defaultPrevented) return;
+    if (rahmen.current && rahmen.current.querySelector(".km-pop")) return;
+    kopfSetzen(true);
+  };
+  const nach = (view) => { if (typeof go === "function" && view) go(view); };
+  const mitteilungOeffnen = (z) => {
+    if (z.ungelesen) Promise.resolve(glocke.markGelesen(z.id)).catch(() => {});
+    if (z.chat) oeffnen(z.chat); else nach((z.ziel && z.ziel.view) || "msgs");
+  };
+
+  // --- la colonne gauche (renderLeft) ---
+  const zeileKnopf = (z) => (
+    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
+      <Av z={z} />
+      <span className="body">
+        <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
+        <span className="l"><span className="pv">{z.mein && z.stand ? <span className={"km-tick" + (z.stand === "gelesen" ? " km-gelesen" : "")}><Tick stand={z.stand} /></span> : z.wer}{ohneZeichen(tt(z.pv))}</span>
+          <span className="ics">{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
+            <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
+              onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>
+      </span>
+    </button>);
+  let links;
+  if (panel === "aufg") links = <AufgabenPanel todos={todos} ich={{ ...(aufgabenIch || {}), drole: ich.drole || "" }} jetzt={jetzt} darfModul={darfTodos} go={go} nurLesen={!!nurLesen} toast={toast} />;
+  else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => setPanel("outboxVerwalten")}
+    onErinnern={(ids) => mit(async () => { await anforderungenRepository.erinnern(ids); setAnfLesung(await anforderungenRepository.lesen()); if (toast) toast(tt("Erinnerung gesendet")); }, "Nicht gesendet")} />;
+  else if (panel === "outboxVerwalten") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("outbox")}><Ic n="back" /></button><h1>{tt("Anforderungen")}</h1></div>
+    <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense></div></>;
+  else if (panel === "outboxNeu") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => { setPanel("chats"); if (zeile) setAnsicht("thread"); }}><Ic n="back" /></button><h1>{tt("Neue Anforderung")}</h1></div>
+    <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} bezug={anfBezug} startNeu /></Suspense></div></>;
+  else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} />;
+  else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("msgs")} mitarbeiter={verzMa} nurLesen={!!nurLesen} toast={toast} />;
+  else if (panel === "antr") links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("antr")} rechte={(bsKomm && bsKomm.antragRechte) || null} />;
+  else if (panel === "set") links = <EinstellungenPanel name={ich.name} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} onArchiv={() => panelWahl("archived")} onProfil={() => panelWahl("me")} wand={wand} setWand={setWand} nurLesen={!!nurLesen} toast={toast} />;
+  else if (panel === "me") links = <ProfilPanel name={ich.name} drole={ich.drole} onKonto={() => nach("konto")} ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} nurLesen={!!nurLesen} />;
+  else if (panel === "archived") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => panelWahl("chats")}><Ic n="back" /></button><h1>{tt("Archiviert")}</h1></div>
+    <div className="list" id="clist">{zeilenArchiv.map(zeileKnopf)}{!zeilenArchiv.length && <div className="empty-l">{tt("Keine Chats")}</div>}</div></>;
+  else if (panel === "new") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("chats")}><Ic n="back" /></button><h1>{tt("Neuer Chat")}</h1></div>
+    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense>
+    <div className="list">{personen.filter((k) => k.email).map((k) => (
+      <button key={k.email} className="row" onClick={() => oeffnen("dm:" + k.email)}><span className="av" style={{ "--ab": avatarFarbe(k.email) }}>{initialen(wer(k))}</span>
+        <span className="body"><span className="l"><span className="nm">{wer(k)}</span></span><span className="l"><span className="pv">{tt(DROLE_LABEL[k.drole] || "Disposition")}{k.online ? " · " + tt("online") : ""}</span></span></span></button>))}
+      {!personen.some((k) => k.email) && <div className="empty-l">{tt("Keine Kontakte")}</div>}</div></>;
+  else links = <>
+    <div className="lh"><h1>{tt("Chats")}</h1>
+      {kopfKnopf("liste")}
+      <button className="ib" aria-label={tt("Neuer Chat")} title={tt("Neuer Chat")} onClick={() => setPanel("new")}><Ic n="newchat" /></button>
+      <button className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!menue && menue.art === "links"} data-anker="team.links.menue"
+        onClick={(e) => { const a = e.currentTarget; setMenue((x) => (x && x.art === "links" ? null : { art: "links", anker: a })); }}><Ic n="dots" /></button></div>
+    <div className="km-kopf" id="km-kopf">
+    {teamPushHinweisSichtbar(pushStatus) && !spaeter && <div className="banner" data-anker="team.push"><span className="bi"><Ic n="bell" /></span><span className="t">{tt("Benachrichtigungen über neue Nachrichten erhalten")}
+      {pushStatus === "verweigert" ? <span>{tt("Im Browser blockiert — in den Browser-Einstellungen erlauben.")}</span>
+        : <button type="button" onClick={pushAktivieren} data-anker="team.push.ja">{tt("Auf diesem Gerät aktivieren ›")}</button>}</span>
+      <button className="ib x" aria-label={tt("Später")} onClick={() => setSpaeter(true)} data-anker="team.push.zu"><Ic n="x" /></button></div>}
+    <label className="search"><Ic n="search" /><input id="lq" placeholder={tt("Suchen")} aria-label={tt("Chats durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>
+    <div className="chips">{[["alle", "Alle"], ["ungelesen", "Ungelesen" + (chatsU ? " " + chatsU : "")], ["gruppen", "Gruppen"], ["aufgaben", "Aufgaben"]].map(([k, l]) => (
+      <button key={k} className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{tt(l)}</button>))}</div>
+    </div>
+    <div className="list" id="clist">
+      {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
+      {zeilen.map(zeileKnopf)}
+      {!zeilen.length && <div className="empty-l">{tt(q ? "Keine Chats, Kontakte oder Nachrichten gefunden" : "Keine Chats")}</div>}
+    </div></>;
+
+  // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---
+  const pille = (k) => (zahl[k] ? <span className={"c" + (["bell", "post"].includes(k) ? "" : " k")} data-r={k === "outbox" ? "1" : undefined}>{zahl[k]}</span> : null);
+  const rb = (k, l, c = null, lb = l) => (
+    <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) || (k === "outbox" && ["outboxVerwalten", "outboxNeu"].includes(panel)) ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
+      <span className="rpill"><Ro n={k} /></span><span className="lb">{tt(lb)}</span>{c || pille(k)}</button>);
+  return (
+    <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat" onKeyDown={kopfTaste} style={wand !== WALLS[0] ? { "--wallc": wand } : undefined}>
+      <div className="shell">
+        <div className="app" id="app" data-view={ansicht} data-kopf={kopfAus ? "zu" : "auf"}>
+          <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
+            {rb("chats", "Chats", chatsU ? <span className="c">{chatsU}</span> : null)}
+            {rb("bell", "Mitteilungen")}
+            {rb("post", "Postfach")}
+            <span className="rsep" />
+            {rb("aufg", "Aufgaben")}
+            {rb("antr", "Anträge")}
+            {rb("outbox", "Anforderungen", null, "Anforderung")}
+            <span className="sp" />
+            <button className="rb sm" aria-label={tt("Einstellungen")} title={tt("Einstellungen")} aria-current={panel === "set" ? "true" : "false"} onClick={() => panelWahl("set")} data-anker="team.rail.set"><span className="rpill"><Ro n="gear" /></span></button>
+            <button className="rb sm me" aria-label={tt("Profil")} title={tt("Profil")} aria-current={panel === "me" ? "true" : "false"} onClick={() => panelWahl("me")} data-anker="team.rail.me"><span className="av xs" style={{ "--ab": AVC[0] }}>DU</span></button>
+          </nav>
+          <aside className="left" id="left" aria-label={tt("Chats")}>{links}</aside>
+          <main className="chat" id="chat" aria-label={tt("Gespräch")}>
+            {zeile ? <Gespraech key={zeile.id} zeile={zeile} eintraege={ansichtE} untertitel={untertitel} sys={sys} istGruppe={istGruppe} kannSchreiben={kannSchreiben} sperre={sperre}
+                arten={arten} onSenden={onSenden} onAntwort={onAntwort} onErledigt={onErledigt} onZurueck={() => setAnsicht("list")} quellen={quellen} busy={busy}
+                pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
+                dringendOk={cur !== FIX.alle || alleTyp} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
+                onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
+                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} />
+              : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}
+          </main>
+          <aside className="right" id="right" hidden={!(rechts && zeile)} aria-label={tt(rechts === "search" ? "Nachrichten durchsuchen" : rechts === "umfrage" ? "Umfrage erstellen" : "Info")}>
+            {rechts && zeile && <RechtsPanel key={zeile.id + rechts} art={rechts} zeile={zeile} istGruppe={istGruppe} untertitel={untertitel} sys={sys} eintraege={ansichtE} uhr={uhr}
+              onArt={setRechts} onZu={() => setRechts("")} onSprung={springen} onUmfrageNeu={onUmfrageNeu} busy={busy} />}
+          </aside>
+          {menue && <Menue anker={menue.anker} onZu={() => setMenue(null)} label={menue.art === "links" ? "Menü" : "Chat-Menü"} punkte={menue.art === "links" ? linksPunkte() : zeilenPunkte(menue.z)} />}
+        </div>
+      </div>
+    </div>
+  );
+}

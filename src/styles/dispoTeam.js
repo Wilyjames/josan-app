@@ -79,7 +79,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zeile.dt-aus .dt-av{background:var(--flaeche-tief);color:var(--tx-muted)}
 .dt-zeile-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .dt-zeile-name{font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--tinte);white-space:normal;overflow-wrap:break-word;hyphens:auto}
-.dt-zeile-profil{font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-zeile-profil{font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-zeile-rechts{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto;min-height:40px}
 .dt-zeile-zeit{font-size:var(--fs-xxs);line-height:1.3;color:var(--tx-body);white-space:nowrap;font-variant-numeric:tabular-nums}
 .dt-hinweis{text-wrap:pretty;display:flex;align-items:flex-start;gap:8px;margin:auto 0 0;padding:16px 12px 4px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
@@ -391,4 +391,43 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
   .dt-panel.dt-tab.dt-mit-faden{height:calc(100dvh - 48px);min-height:0}
   .dt-faden{padding:8px 12px;gap:8px}
 }
+/* — 08.11.2026 · KOMM-2 (a) : le rail de Team (Chats · Anforderungen …), en tête de la colonne liste (K1),
+   et le panneau Anforderungen, qui prend la place de la liste. Jetons seuls ; rien ne défile en largeur. */
+.dt-rail{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-3) 0}
+.dt-rail-k{flex:0 1 auto;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:break-word}
+.dt-rail-k[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.dt-rail-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.dt-anforderungen{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);color:var(--tinte);min-width:0;overflow-y:auto}
+.dt-anf-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.dt-anf-leiste h2{margin:0;font-size:var(--fs-lg)}
+.dt-anforderungen .btn{min-height:var(--tap)}
+.dt-anf-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.dt-anf{border:1px solid var(--linie);border-radius:var(--sp-3);background:var(--flaeche-tief);min-width:0}
+.dt-anf.u{border-color:color-mix(in srgb,var(--st-gefahr) 40%,var(--linie))}
+.dt-anf-kopf{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:52px;padding:var(--sp-2) var(--sp-3);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.dt-anf-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px;border-radius:var(--sp-3)}
+.dt-anf-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dt-anf-text b,.dt-anf-text small{overflow-wrap:break-word}
+.dt-anf-text small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.dt-anf-frist{flex:0 0 auto;padding:2px 10px;border-radius:999px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
+.dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}
+.dt-anf-detail{display:flex;flex-direction:column;gap:var(--sp-2);padding:0 var(--sp-3) var(--sp-3)}
+.dt-anf-notiz{margin:0;overflow-wrap:break-word}
+.dt-anf-lead{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.4}
+.dt-anf-empf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.dt-anf-empf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-3);overflow-wrap:break-word}
+.dt-anf-empf li small{color:var(--tx-muted)}
+.dt-anf-empf li[data-status=ueberfaellig] small{color:var(--st-gefahr)}
+.dt-anf-empf li[data-status=erledigt] small{color:var(--st-ok)}
+.dt-anf-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.dt-anf-neu{display:flex;flex-direction:column;gap:10px;padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--sp-3);min-width:0}
+.dt-anf-neu h3{margin:0;font-size:var(--fs-md)}
+.dt-feld{display:flex;flex-direction:column;gap:4px;min-width:0;border:0;padding:0;margin:0}
+.dt-feld>span,.dt-feld>legend{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);padding:0}
+.dt-feld select,.dt-feld input,.dt-feld textarea{min-height:44px;max-width:100%;min-width:0;font:inherit}
+.dt-anf-kand{display:flex;flex-direction:column;max-height:240px;overflow-y:auto;margin-top:6px}
+.dt-anf-ma{display:flex;align-items:center;gap:10px;min-height:var(--tap);overflow-wrap:break-word}
+.dt-anf-ma input{width:20px;height:20px;min-height:0;flex:0 0 auto}
+.dt-anf-fehler{margin:0;color:var(--st-gefahr);font-weight:600}
+.dt-anf-erledigt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 `;

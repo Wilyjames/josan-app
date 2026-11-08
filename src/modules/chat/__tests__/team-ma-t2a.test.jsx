@@ -65,14 +65,15 @@ describe("T2-a · écran Team MA", () => {
     // MJ-A2 : « Meine Anträge » ({tab:"antr"}) marche aussi en vue empruntée ; les dépôts, non.
     expect(z[20011]).toContain('einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);');
     expect(z[20011]).toContain('setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()})');
-    expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege key={tab} nur={tab==="tank"?"kraftstoff":null}');
+    // DÉCISION B3 (08.11.2026, jeton de A L20023/L21467/L21494) : MaAntraege reçoit onTeam (Tank → Team) ; le bench reste un bench de ligne exacte : ROUGE sur l'ancienne ligne, VERT sur la nouvelle.
+    expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={()=>setTab("chat")} key={tab} nur={tab==="tank"?"kraftstoff":null}');
     expect(z[20022]).toContain('oeffne={tab==="tank"?null:antrOeffne}');
     expect(z.some((l) => l.includes('{tab==="profil"&&<MaProfil'))).toBe(true);
     expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
     expect(z[21384]).toContain("einreichen=null,viewAs,nurLesen=false}){");
     // E2 : « disposition » ouvre le segment Disposition de MaChat, avec son topic
     expect(z[21431]).toContain('einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>');
-    expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){");
+    expect(z[21466]).toContain("function MaAntraege({onTeam,antraege,"); expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){"); // B3 : + onTeam en tête (montage Tank)
     expect(z[21473]).toContain("const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b);");
     const { MA_ADRESS_TABS, maAdresseLesen } = await import("../../../lib/navigation/adresse.js");
     expect([...MA_ADRESS_TABS]).toEqual(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);
@@ -106,10 +107,11 @@ describe("T2-a · écran Team MA", () => {
     expect(liste).toContain("Einreichen");
     // 07.11 étape 3 (recalage nommé, Wilfrid v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
     const blatt = renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />);
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.schicht"');
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.weitere"');
-    expect(blatt).toContain('data-anker="ma-einreichen.krank"');
-    expect(blatt).toContain("→ Verwaltung");
+    // MA-C2 (8 nov.) : la feuille est celle de la maquette (team.html#ma, conversion automatique) : Häufig + deux groupes.
+    expect(blatt).toContain('data-anker="ma-einreichen.blatt"');
+    expect(blatt).toContain("Häufig");
+    expect(blatt).toContain('data-a="w-form" data-v="krank"');
+    expect(blatt).toContain('data-a="w-form" data-v="sonst"');
   });
 
   it("③ le fil ouvert par Einreichen est celui de l'Abteilung, avec son début de message", () => {
@@ -134,7 +136,7 @@ describe("T2-a · écran Team MA", () => {
   it("⑤ lecture seule : « Einreichen » est désarmé", () => {
     const html = renderToStaticMarkup(<MaEinreichen nurLesen offenAnfang onWahl={() => {}} />);
     expect(html).toMatch(/data-anker="ma-einreichen"[^>]*disabled=""/);
-    expect(html).toMatch(/data-anker="ma-einreichen.krank"[^>]*disabled=""/);
+    expect(html).toMatch(/data-v="krank"[^>]*disabled=""/);
   });
 
   it("⑦ v20 : les demandes ouvrent le formulaire actuel quand App.jsx le confie", () => {

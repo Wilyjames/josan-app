@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
 import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js";
@@ -31,7 +31,6 @@ import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 import { Emo } from "../Emo.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx";
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */

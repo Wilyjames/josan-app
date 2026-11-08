@@ -1,0 +1,19 @@
+/* B3 (C.rel-css) — feuille ÉCRITE À LA MAIN, pour ce que la palette MA (src/styles/ma-app.js, fichier fabriqué) ne dit pas.
+   Jetons seulement : échelle --sp-*, --mx-ziel, --mx-fs-* ; aucun px (les bornes de @media sont admises). */
+/* héros Material en 2×2 sous 390 px, titre de Übergabe qui passe à la ligne */
+@media (max-width:389px){.maapp .mx-mth .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.maapp .mx-hst.c3 button{padding-left:calc(var(--sp-1) * 1.5);padding-right:calc(var(--sp-1) * 1.5)}.maapp .mx-hst.c3 b{font-size:var(--mx-fs-xl)}}
+/* héros Material : les 4 tuiles tiennent sans coupe (« 4 offene Positionen » en 2 lignes, comme material.png) — 11, pas 12 ; jamais de césure */
+.maapp .mx-mth .mx-hst small{font-size:var(--mx-fs-3xs);overflow-wrap:break-word;hyphens:none}
+.maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+/* fx90 : « Meine Anfragen » 320–480 px — le titre finit par « … » au lieu d'être coupé net */
+.maapp .mx-tkc .mx-l1 b{text-overflow:ellipsis}
+/* Material au bureau (dk-material.png) : « Noch bei mir » tient « Kommunikation · 1 Stück » et « BS-014 · seit 02.11. » sur une ligne */
+@media (min-width:1024px){.maapp .mx-mtc{gap:calc(var(--sp-2) + var(--sp-1) / 2)}.maapp .mx-mtc-m{column-gap:var(--sp-2)}.maapp .mx-mtc .mx-tx small{letter-spacing:-.012em}}
+/* M20 : zone de clic invisible --mx-ziel pour le lien « Kraftstoff » (le visuel ne bouge pas) */
+.maapp .mx-lead b[role=button]{position:relative;cursor:pointer}
+.maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* Schließen-Knopf der B3-Feuilles : Zielgröße --mx-ziel (44), nicht 34 */
+.maapp .mx-sh-h .mx-x.mxb3-x{width:var(--mx-ziel);height:var(--mx-ziel)}
+/* B3-2 : unter 360 px (Pille nimmt Platz) bricht der Titel der Anfrage-Karte um, statt « Beson… » — sonst bleibt es eine Zeile mit « … » (fx90) */
+@media (max-width:359px){.maapp .mx-tkc .mx-l1{align-items:flex-start}.maapp .mx-tkc .mx-l1 b{white-space:normal;text-overflow:clip;overflow-wrap:anywhere}}

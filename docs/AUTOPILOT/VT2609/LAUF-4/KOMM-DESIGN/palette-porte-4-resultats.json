@@ -1,0 +1,98 @@
+{
+ "dk-chats": {
+  "strict": 10.53,
+  "bandes_tol3": 5.56,
+  "seuil": 6,
+  "ok": true
+ },
+ "dk-mitteilungen": {
+  "strict": 10.1,
+  "bandes_tol3": 6.26,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-postfach": {
+  "strict": 10.85,
+  "bandes_tol3": 5.83,
+  "seuil": 6,
+  "ok": true
+ },
+ "dk-aufgaben": {
+  "strict": 8.39,
+  "bandes_tol3": 5.45,
+  "seuil": 6,
+  "ok": true
+ },
+ "dk-antraege": {
+  "strict": 13.12,
+  "bandes_tol3": 7.64,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-anforderungen": {
+  "strict": 9.16,
+  "bandes_tol3": 5.75,
+  "seuil": 6,
+  "ok": true
+ },
+ "dk-einstellungen": {
+  "strict": 7.35,
+  "bandes_tol3": 5.39,
+  "seuil": 6,
+  "ok": true
+ },
+ "dk-profil": {
+  "strict": 10.35,
+  "bandes_tol3": 8.69,
+  "seuil": 6,
+  "ok": false
+ },
+ "dk-cockpit": {
+  "strict": 28.04,
+  "bandes_tol3": 15.98,
+  "seuil": 6,
+  "ok": false
+ },
+ "ph-chats": {
+  "strict": 19.84,
+  "bandes_tol3": 5.92,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-chat-offen": {
+  "strict": 30.33,
+  "bandes_tol3": 23.53,
+  "seuil": 11,
+  "ok": false
+ },
+ "ph-mitteilungen": {
+  "strict": 12.91,
+  "bandes_tol3": 6.55,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-postfach": {
+  "strict": 15.98,
+  "bandes_tol3": 8.01,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-aufgaben": {
+  "strict": 6.96,
+  "bandes_tol3": 4.07,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-antraege": {
+  "strict": 24.62,
+  "bandes_tol3": 7.33,
+  "seuil": 11,
+  "ok": true
+ },
+ "ph-anforderungen": {
+  "strict": 19.73,
+  "bandes_tol3": 4.94,
+  "seuil": 11,
+  "ok": true
+ }
+}
