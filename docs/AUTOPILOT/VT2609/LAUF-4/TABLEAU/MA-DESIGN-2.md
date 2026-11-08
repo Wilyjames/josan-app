@@ -18,6 +18,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · décisions A 04:08Z : ecart.cjs --tolerance (b937a3e4f9), avatars par jetons, seed Stunden (Ist KW40–44, Urlaub/Krank AU, Vertrag 40 h), Verlauf nowrap. Porte bandes+tol3 : Plan 6,58/10,00 %, Stunden 5,38/7,16 % — toujours > 5 %. Contrôles sombre/768/1024 OK.
 - 08.11 · MA-DESIGN-2b · claude/ma-design fusionnée (assembleur, .mx-sdt 50 px → nowrap en ligne retiré). Harnais coque entière `captures/app-uhr.cjs` (?dev=ma&welt=palette&mid=ma-13, horloge figée). Fragment `waPalette` (Plan senden KW 40–47). Bloqué : le chargeur démo d'App.jsx ne verse pas conf2 / zeitbefunde / urlaubKonto / vertragsWochenstunden du monde palette (et seedeDemoBestaetigung écrase state:conf2) → Plan tout « offen », Stunden 0 Einsätze. Demandé à A.
 - 08.11 · MA-DESIGN-2b · « Meine Fahrgemeinschaft » en palette (Plan.jsx + gestes planGesten, seed Mi. 11.11.), pastille auto masquée. Porte bandes120+tol3 : Plan 6,58/9,72 %, Stunden 5,61/7,02 %. Images app|palette.
+- 08.11 · MA-DESIGN-2b · jeton A : App.jsx L1458 → paletteVersen.js (générique, DEV + paletteWelt). conf2 Stunden fusionné. Bancs prod-bundle/contre-preuve verts. Coque entière tél. : Plan 16,97 %, Stunden 10,42 % (en-tête 1b, sakraTeil, zeitbefunde au démarrage).
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et

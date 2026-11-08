@@ -143,3 +143,24 @@ fahrgemeinschaften du monde palette (et `seedeDemoBestaetigung` écrase state:co
   dk-plan.png.
 - DÉCIDÉ : Abfahrt = `abfahrtZeit`, sinon `abfahrtEmpfohlen`, sinon `uhrzeit`, parce que `uhrzeit`
   d'une proposition est le début de Schicht, pas le départ.
+
+## Mise à jour 08.11 (jeton A 04:24Z : paletteVersen)
+
+App.jsx L1458 (une modification, 22520 lignes) : en fin de `seedeDemoBestaetigung(…);` →
+`if(import.meta.env.DEV&&d.paletteWelt)import("../modules/maDesign2/paletteVersen.js").then(m=>m.paletteVersen(d)).catch(…)`.
+`src/modules/maDesign2/paletteVersen.js` : générique — toute clé de `d.demoStates` hors de celles que
+le chargeur pose (VOM_LADER) → `state:<clé>` ; `urlaubKonto` fondu dans state:verwaltung ;
+`antraege` aussi au magasin (le chargeur ne la pose qu'en React) ; stammdaten.* à l'assemblage
+(fragment par défaut de seedPalette.stunden.js : vertragsWochenstunden). conf2 Stunden (KW 40–45, 47)
+fusionné avec celui du Plan (la porte de confirmation de l'app ne compte qu'une Schicht confirmée).
+
+Bancs : seed-prod-banc (marques + paletteVersen, palette-fg-mi) EXIT 0 ; seed-palette ④ étendu ;
+mq2-palette-versen (contre-preuve sans monde palette, générique, conf2 fusionné, ligne App.jsx) ;
+navigateur : ?dev=ma ne charge pas paletteVersen, ?dev=ma&welt=palette le charge.
+
+Coque entière, téléphone (app-uhr.cjs, bandes 120 + tol3, image entière) : Plan 16,97 %, Stunden 10,42 %.
+Écarts lus : en-tête MaKopf (1b) ≠ titre « Plan »/« Stunden » ; Plan : « Zeiterfassung — mein Team »
+(sakraTeil de la prod, MA-13 est 150 SA) et « Leistungsnachweis fehlt (1) » en bas, bandeau
+« Du fährst diese Woche » absent (`me.start` non lu par la coque) ; Stunden : Gutschrift des
+zeitbefunde non relue (App.jsx lit ZEITBEFUND_KEY au démarrage seulement → « Ist-Zeit fehlt 2 »).
+Bureau : la coque de l'app n'a pas encore le menu latéral .mx-side (1b) — non comparable.

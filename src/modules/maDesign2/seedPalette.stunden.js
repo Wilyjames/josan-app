@@ -16,7 +16,8 @@
 //  32 · 40 · 37 · 32 ; KW 45 : Mo Ist, Di Ist fehlt, Do Ist, Fr abgerechnet).
 //  La semaine KW 46 (geplant) vient du fragment Plan (seedPalette.plan.js).
 // ============================================================
-import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
+import { emptyBlock, weekEinsaetze, schnappschuss, fingerprint } from "../../lib/woche.js";
+import { sKey, wKey } from "../bestaetigung/logic.js";
 import { leereZeile } from "../einsatzsteuerung/logic.js";
 import { weekTagFor } from "../../lib/dates.js";
 import { befundKarte } from "../zeitbefund/leser.js";
@@ -89,7 +90,7 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   const zeitbefunde = { [zbId]: { korrekturen: [
     { id: "palette-abr-1", art: "abrechnung", minuten: 480, kategorie: "sonstiges", text: "laut Leistungsnachweis", von: "Lohn", ts: ts(6) },
   ] } };
-  const mitarbeiter = { id: PALETTE_MA_ID, name: PALETTE_ICH, funktion: "150 SA", urlaubTage: 24 };
+  const mitarbeiter = { id: PALETTE_MA_ID, name: PALETTE_ICH, funktion: "150 SA", urlaubTage: 24, start: "Depot Nord, Halle 2" };   // start : « Fahrzeug-Start » du Plan (plan.png)
   // Urlaubskonto : 14 gebucht ; der Krank-Tag am 14.10. verdrängt den Urlaubstag (« −1 verdrängt »).
   const urlaubKonto = { [PALETTE_MA_ID]: { jahr: 2026, anspruch: 24, uebertrag: 0, genommen: 14,
     gebuchteAntraege: { "palette-urlaub-1410": { von: "2026-10-14", bis: "2026-10-14" } } } };   // verdraengteUrlaubstage liest hier
@@ -102,4 +103,28 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   // stammdaten.vertragsWochenstunden : « Vertrag 40 h/Woche » (sonst Standard + Hinweis « fehlen »)
   const vertragsWochenstunden = { [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
   return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden };
+}
+
+/** Assemblage (seedPalette.js de 1b) : `stammdaten.vertragsWochenstunden` se pose dans les stammdaten du
+ *  monde, que l'écran reçoit avant tout versement au magasin (paletteVersen ne peut plus l'y mettre). */
+export default function stammdatenPalette(welt) {
+  welt.stammdaten.vertragsWochenstunden = { ...(welt.stammdaten.vertragsWochenstunden || {}), [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
+  // Dans l'app, la porte de confirmation (BestaetigungsTor) ne compte qu'une Schicht confirmée : MA-13 a
+  // confirmé ses semaines KW 40–45 et 47 (le banc isolé n'a pas de porte). FUSION avec le conf2 du Plan
+  // (KW 46, posé avant : « …plan.js#planPalette » passe avant « …stunden.js ») — jamais d'écrasement.
+  welt.demoStates.conf2 = { ...stundenConf2(), ...(welt.demoStates.conf2 || {}) };
+}
+
+/** conf2 de MA-13 pour les semaines du fragment Stunden : chaque Schicht « bestaetigt » sur son instantané. */
+export function stundenConf2(weeks = stundenPalette().weeks) {
+  const conf2 = {};
+  for (const w of weeks) {
+    const schichten = {};
+    for (const e of weekEinsaetze(w).filter((x) => x.name === PALETTE_ICH)) {
+      const snap = schnappschuss(e, w.monday);
+      schichten[sKey(e)] = { st: "bestaetigt", ts: "2026-09-25T06:00:00.000Z", quelle: "app", v: fingerprint(snap), snap };
+    }
+    if (Object.keys(schichten).length) conf2[wKey(w.tag, PALETTE_ICH)] = { ts: "2026-09-25T06:00:00.000Z", schichten };
+  }
+  return conf2;
 }
