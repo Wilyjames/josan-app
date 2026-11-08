@@ -1,0 +1,7 @@
+KOMM-8 tête 2 4c6d83ca18 — Umfrage + T6 (C.rel-css)
+uf.cjs (320/390/768/1440 × clair/sombre) : fil Ganzes Team → ⋮ → Umfrage erstellen → saisie → Senden → vote (aria-pressed=true) → Umfrage beenden → « Umfrage beendet » : OK partout, aucune erreur de page.
+U1 clair : bulle « moi » --tm-nacht ; team.js:127 met .poll en color:var(--tm-nacht) sans fond → question et options 1.0:1 (invisibles), compteurs 2.7:1. Sombre OK.
+U2 ≥1024 (1024/1280/1440/1920) : .right du formulaire Umfrage déborde de 23 px du parent (overflow hidden) → champs rognés à droite ; la Suche, même panneau, tient (−68).
+U3 Senden 123×38 en tactile (320/390/768).
+U4 « Markierte Nachrichten » disabled : opacity 1, cursor pointer → identique à « Archivierte Chats ».
+T6 tailles : team.push.schalter 280×72/350×51, team.set.push 44 en tactile, aucun couvert ni hors champ.
