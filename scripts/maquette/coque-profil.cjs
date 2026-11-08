@@ -9,6 +9,8 @@ const [, , png, uhr, w = "390", port = "5179"] = process.argv;
   await p.goto(`http://localhost:${port}/ma/heute?dev=ma&welt=palette&mid=ma-13`, { waitUntil: "domcontentloaded" });
   await p.waitForSelector(".maapp", { timeout: 60000 });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2500);
+  // THEME=dark : le sombre de la maison (html[data-theme=dark]) — pour les relecteurs (beauté, 390 et 1440, clair et sombre)
+  if (process.env.THEME === "dark") { await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await p.waitForTimeout(600); }
   // < 1024 px : l'avatar de l'en-tête ; ≥ 1024 px : .mx-avb est caché, le bouton « me » de la colonne latérale (ma-tab-profil) ouvre la même feuille.
   const auf = +w < 1024 ? p.locator('[data-anker="ma-avatar"], .mx-avb').first() : p.locator('[data-anker="ma-tab-profil"]').first();
   await auf.click({ timeout: 5000 }); await p.waitForTimeout(600);
