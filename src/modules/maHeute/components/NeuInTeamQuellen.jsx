@@ -1,0 +1,31 @@
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA — « NEU IN TEAM » MÊLÉ (maquette v22).
+//
+//  Trois sources, LUES SEULEMENT, chacune par la porte qui en garde les droits :
+//   · Disposition : ses propres messages (l'hôte, `msgs` filtré par maId) ;
+//   · Baustellen : les fils de SES Schichten seulement (useMaBaustellen — ses
+//     Kästen, rien d'autre), lus par chatRepository.nachrichten sous la clé du
+//     cache de l'écran Team (chatQK) ; aucun `alsGelesen` ;
+//   · Abteilungen : chatRepository.meineAbteilungsFaeden (ses fils, côté porte).
+//  Le compte « ungelesen » est le même que la pastille Team.
+// ============================================================
+import { useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
+import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
+import { chatRepository, chatQK } from "../../chat/repository.js";
+import { neuInTeamGemischt, teamUngelesenSumme } from "../logic.js";
+import { NeuInTeam } from "./HeuteKarten.jsx";
+
+const MAX_FAEDEN = 6;
+
+export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngelesen = 0, onTeam }) {
+  const michId = (me && me.id) || null;
+  const baustellen = useMaBaustellen(data, name);
+  const offen = useMemo(() => (baustellen || []).filter((b) => !b.archiviert).slice(0, MAX_FAEDEN), [baustellen]);
+  const qs = useQueries({ queries: offen.map((b) => ({ queryKey: chatQK(b.id), queryFn: () => chatRepository.nachrichten(b.id) })) });
+  const unread = useSchichtUnread(offen.map((b) => b.id), michId);
+  const abt = useMeineAbteilungsFaeden(name, michId, 0);
+  const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || "", michId, name, abteilungen: abt,
+    baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });
+  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt })} onTeam={onTeam} />;
+}

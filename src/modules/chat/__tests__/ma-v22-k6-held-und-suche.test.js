@@ -22,8 +22,10 @@ describe("ma-v22-k6 · héros et recherche", () => {
     const src = readFileSync(new URL("../components/MaTeamHeld.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/disabled=\{nurLesen \|\| busy\}/);
     expect(src).toMatch(/if \(nurLesen \|\| !ref \|\| busy\) return;/);
-    expect(src).toMatch(/sa\.checkinBuchen/);
-    expect(src).toMatch(/statusMelden\(\{ ref, status: "vorort"/);
+    expect(src).toMatch(/checkinAusfuehren\(\{ sa, me, nurLesen, toast,/);
+    expect(src).toMatch(/tagFehler: checkinTagFehler\(s\.datum\)/);
+    expect(src).toMatch(/checkinRef\(\{ tag: s\.weekTag \}/);
+    expect(src).not.toMatch(/\$\{s\.weekTag\}:/);   // m2 : plus de format de clé recopié
   });
   it("BS-Nr extraite, sinon le libellé tel quel", () => {
     expect(bsKurz("BS-014 Nordring")).toBe("BS-014");

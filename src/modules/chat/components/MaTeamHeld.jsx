@@ -5,7 +5,7 @@
 //  « Ich bin da » ne crée AUCUN chemin neuf : c'est le geste de
 //  MaSonstigeAntraege (CheckinBlock) — `sa.checkinBuchen` (ses gardes : seulement
 //  le jour de la Schicht, une Schicht annulée n'a pas de « vor Ort »), puis
-//  `statusMelden("vorort")`. Même ref de Zuweisung, mêmes mots.
+//  `statusMelden("vorort")` — via `checkinAusfuehren` (maHeute/checkin.js), la clé par `checkinRef`.
 //  Aucune donnée nouvelle, aucun droit neuf : lecture du plan (`maSchichten`) et de
 //  « Für dich » (`anforderungenRepository.fuerDich`, comme MaFuerDich).
 // ============================================================
@@ -13,9 +13,9 @@ import { useEffect, useMemo, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { useSonstigeAntraege } from "../../antraege/hooks.js";
-import { schichtStartIso, schonEingecheckt } from "../../antraege/logic.js";
+import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../../antraege/logic.js";
+import { checkinAusfuehren } from "../../maHeute/checkin.js";
 import { heutigeSchicht, bsKurz } from "../teamHeld.js";
-import { statusMelden } from "../../antraege/checkinStatus.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { fuerDichAnsicht } from "../../anforderungen/fuerDichAnsicht.js";
 
@@ -60,18 +60,18 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
     return () => { tot = true; };
   }, []);
   if (!s && !offen.n) return null;
-  const ref = s && me ? `${s.weekTag}:${s.block}:${s.tag}:${me.id}` : null;
+  // m2 (C.rel-k4) : la clé de Zuweisung vient de `checkinRef`, pas d'un format recopié.
+  const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
   const da = ref ? schonEingecheckt(sa.checkins, ref) : false;
   const ich = async () => {
     if (nurLesen || !ref || busy) return;
     setBusy(true);
-    const startIso = schichtStartIso(s.datum, s.uhrzeit);
+    // m1 : le geste de Heute (`checkinAusfuehren`) — garde, checkinBuchen, statusMelden ; « Status nicht gespeichert » se lit.
     try {
-      await sa.checkinBuchen({ zuweisungRef: ref, mitarbeiterId: me.id, startIso, baustelle: s.baustelle });
-      toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-      await statusMelden({ ref, status: "vorort", startIso, baustelle: s.baustelle });
-    } catch (e) { toast && toast(tt((e && e.message) || "Check-in nicht gespeichert"), "err"); }
-    setBusy(false);
+      await checkinAusfuehren({ sa, me, nurLesen, toast,
+        tagFehler: checkinTagFehler(s.datum),
+        schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
+    } finally { setBusy(false); }
   };
   return (
     <section className="mth" data-anker="ma-team.held" aria-label={tt("Heute")}>
