@@ -1421,3 +1421,10 @@ Base 789859abbb (407c + banc) ; coque 8f4f3740cb. Ouvertes : B.ks2 69fa42ad6e (R
 
 ## 11:25Z — SYNCHRONISATION (Wilfrid)
 Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-r6 aedec79603 (cets ✓), B2-r 6b6d15249a (+Sakra), B3 fb132094f0 (Material dk 5,7, fin Tank, vitest), B.dispo (E2/E3 imminent), B.c1 4987c99a20/8191d7e2af, B.ks3 (E8), B.k5-r NOUVELLE (18px). Synchro envoyée A et C ; C dqii concordant.
+
+## 11:30Z — PASSE BUS
+- B2-r 2b78a0868a relayée (C.rel-k4, C.rel-css, C.aud-droits, A) → ARCHIVÉE.
+- B1-r6 RECYCLE 1b596b978f (bureau 4,58 ✓, 390 5,80 ✗) relayée (k4, cets, A) → ARCHIVÉE ; B1-r7 session_013TyqLF93yex7H1defK77X1 ouverte : b1-sous + MaTeamHeld/schrift 34 (rouges hérités B1) + avatars -bg/LN + pilules + porte 390.
+- B.dispo E2+E3 2c6e70127c RENDU à C.rel-css → ARCHIVÉE (à rouvrir si refus).
+- B.ks3 : 270500 DÉFINITIF (A vg6i) transmis. B.ks2 : rel-trig ACCEPTÉ (bwst) ; attend aud-droits.
+- Rouges hérités (A vg6i/pf1t) : 1b = todoKarten:59, TabBadges, portée ⑨, .mc-frist ; B1 = MaTeamHeld+schrift 34 ; KOMM-10 = ChatTermin. Tous VERTS avant train MA.
