@@ -18,6 +18,7 @@ import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
 import { gruppenServer } from "../chat/gruppen.js";
+import { lnRepository } from "../ln/repository.js";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
@@ -79,7 +80,11 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const qc = useQueryClient();
   const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
   // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi — sauf en vue empruntée, où elle n'est jamais lue.
-  const gelesen = !!basisGelesen && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
+  // A 12:28Z (css 9nzm, S1) : le Leistungsnachweis aussi. L'hôte (useMaLnOffen) rend une liste — vide — avant que
+  // state:ln soit lu, donc basisGelesen passait vrai ~600 ms trop tôt (« 3 offen · 0/3 » puis « 4 offen · 0/4 »).
+  // La même lecture, la même clé, le même cache que l'hôte (useMaLnOffen / useSakraLn) : aucun appel de plus.
+  const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
+  const gelesen = !!basisGelesen && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.
@@ -155,7 +160,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
       sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => onProfil("ma-verfuegbarkeit") : null });
     return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basis, basisErledigt, kf.anfragen, fgQ.data, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
+  }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
   return { liste, erledigt, gelesen };
 }
 
