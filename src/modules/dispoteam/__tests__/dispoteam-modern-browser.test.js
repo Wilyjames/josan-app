@@ -162,6 +162,51 @@ describe("Teil 4 · im Browser", () => {
     await page.close();
   }, 60000);
 
+  it("⑧ M1 hérité (C.rel-cets y5e6) : le clic sur une citation LOIN de son original fait défiler jusqu'à lui et le met en évidence", async () => {
+    const page = await oeffnen("szene=haken&n=60");
+    // L original : le PREMIER message du fil (tout en haut), la citation : un message neuf tout en bas.
+    const ziel = await page.evaluate(() => document.querySelector(".dt-faden [data-msg-id]").getAttribute("data-msg-id"));
+    const zielText = await page.locator('[data-msg-id="' + ziel + '"] .dt-blase').first().innerText();
+    await page.evaluate(([id, text]) => window.__bank.neu({ id: "zit1", from: "ben.bauer@example.test", fromId: "k-0", fromName: "Ben Bauer", to: ["ida@example.test"], toIds: ["k-ida"],
+      text: "Dazu noch eine Frage.", ts: new Date().toISOString(), readBy: ["k-0", "k-ida"], zitat: { id, von: "k-0", name: "Ben Bauer", text: text.slice(0, 60) } }), [ziel, zielText]);
+    const knopf = page.locator('[data-msg-id="zit1"] [data-anker="dispoteam.zitat.' + ziel + '"]');
+    await knopf.waitFor();
+    // Le fil est posé TOUT EN BAS (évènement de défilement reçu, une image de plus).
+    await page.evaluate(() => new Promise((fertig) => {
+      const f = document.querySelector(".dt-faden"); const bas = f.scrollHeight - f.clientHeight;
+      if (Math.abs(f.scrollTop - bas) < 1) return requestAnimationFrame(() => fertig());
+      f.addEventListener("scroll", () => requestAnimationFrame(() => fertig()), { once: true });
+      f.scrollTop = bas;
+    }));
+    const imBlick = (id) => page.evaluate((i) => { const f = document.querySelector(".dt-faden").getBoundingClientRect(); const e = document.querySelector('[data-msg-id="' + i + '"]'); if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= f.top && r.bottom <= f.bottom; }, id);
+    expect(await imBlick(ziel), "avant le clic : l original est HORS du champ").toBe(false);
+    expect(await imBlick("zit1"), "avant le clic : la citation est dans le champ").toBe(true);
+    // Témoins posés AVANT le clic : quels messages reçoivent dt-blitz ; à quelle image le fil se met à défiler.
+    await page.evaluate(() => {
+      const w = window.__dtSprung = { blitz: [], bilder: 0, ersteBewegung: -1, start: document.querySelector(".dt-faden").scrollTop };
+      new MutationObserver((l) => { for (const x of l) { const e = x.target; if (e.classList && e.classList.contains("dt-blitz") && e.getAttribute("data-msg-id") && !w.blitz.includes(e.getAttribute("data-msg-id"))) w.blitz.push(e.getAttribute("data-msg-id")); } })
+        .observe(document.querySelector(".dt-faden"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", () => { const zaehlen = () => { w.bilder += 1; if (w.ersteBewegung < 0 && Math.abs(document.querySelector(".dt-faden").scrollTop - w.start) >= 1) w.ersteBewegung = w.bilder; if (w.bilder < 600) requestAnimationFrame(zaehlen); }; requestAnimationFrame(zaehlen); }, { capture: true, once: true });
+    });
+    await knopf.click();
+    // On attend un ÉTAT : l original est dans le champ ET le fil ne bouge plus depuis 5 images (aucun délai fixe).
+    await page.waitForFunction((id) => {
+      const f = document.querySelector(".dt-faden"); const w = window.__dtRuhe || (window.__dtRuhe = { pos: -1, still: 0 });
+      if (Math.abs(f.scrollTop - w.pos) < 0.5) w.still += 1; else { w.still = 0; w.pos = f.scrollTop; }
+      const e = document.querySelector('[data-msg-id="' + id + '"]'); if (!e) return false;
+      const a = f.getBoundingClientRect(), r = e.getBoundingClientRect();
+      return w.still >= 5 && r.top >= a.top && r.bottom <= a.bottom;
+    }, ziel, { polling: "raf" });
+    const w = await page.evaluate(() => { delete window.__dtRuhe; return window.__dtSprung; });
+    expect(await imBlick(ziel), "après le clic : l original est dans le champ").toBe(true);
+    expect(w.blitz, "seul l original est mis en évidence").toEqual([ziel]);
+    // Le saut part tout de suite : le fil bouge dans les 5 premières images après le clic. Mesuré : image 3 avec
+    // et sans charge (8/8) ; un saut retardé de 400 ms bouge à l image 10 à 12 → rouge.
+    expect(w.ersteBewegung, "image du premier mouvement du fil").toBeGreaterThanOrEqual(1);
+    expect(w.ersteBewegung, "image du premier mouvement du fil").toBeLessThanOrEqual(5);
+    await page.close();
+  }, 120000);
+
   it("kein Netz außer localhost", () => { expect(fremd).toEqual([]); });
 
   it.runIf(process.env.DT_FOTOS === "1")("Aufnahmen 1440 / 390", async () => {
