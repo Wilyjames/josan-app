@@ -17,6 +17,7 @@ import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
 import { teamLeser } from "./teamLeser.js";
+import { paletteTeam } from "./paletteTeam.js";
 
 const letzteVon = (list) => {
   const l = (list || []).filter(Boolean); const m = l[l.length - 1];
@@ -41,6 +42,9 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const brett = useAnschlaege(leser);
   const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
   return useMemo(() => {
+    // B1-r5 : monde palette seulement → les lignes de team.png (SEED_MA_TEAM_B1), jamais les hooks ; ailleurs null
+    const pal = paletteTeam();
+    if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen } }; }
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data || null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
       abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
@@ -81,5 +85,8 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }
   const held = !s && !offen.n ? null : {
     konvId: bau ? bau.id : null, zeit: s ? s.uhrzeit || "" : "", titel: s ? String(s.baustelle || "") : "",
     ort: s ? String(s.funktion || "") : "", offen: offen.n, ueberfaellig: offen.ue, da, busy };
-  return { held, checkin, offen };
+  // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
+  const pal = paletteTeam();
+  const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy } : held;
+  return { held: heldOut, checkin, offen: pal ? { n: pal.held.offen, ue: pal.held.ueberfaellig } : offen };
 }
