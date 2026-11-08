@@ -141,3 +141,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 16:10Z APRÈS (A zml2/qpmh) : 1 fenêtre B.apres session_013TyqLH1sCHd6Db4sYAa24k (Opus) — 0 banc réseau palette (coord/b-palette-reseau), 1 kit 270900 (coord/apres-pose-270900), 2 portes (coord/apres-portes), 3 texte Wilfrid (coord/apres-texte-wilfrid). Consigne renvoyée par send_message (non reçue à la création). Rappel 8 min désactivé ; veille horaire.
 - 16:14Z : B.apres sans point 0 (A jbl8). B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (Sonnet) sur coord/css-mobile-b (A olt9).
 - 16:38Z : B.apres ARCHIVÉE (finale : 270900 6d9656ff10, portes 9099850f2e, texte 92dc2c6228). Seule active : B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (coord/css-mobile-b, rien poussé).
+- 16:59Z : css-mobile-b @ 79f1dd2572 (RENDU 1) ; décision B loupe→☰ <360. A x4nn : apres+r33 fusionnés, sondes/droits exclues.
+- 17:22Z : B.css-mobile ARCHIVÉE (finale d1743d00aa). AUCUNE fenêtre B active.
