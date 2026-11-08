@@ -15,7 +15,7 @@ import { dispoRpc } from "../nachrichtenRepository.js";
 import { kommServer } from "../kommServer.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
-import "./kommRubriken.css"; import "./kommKontrast.css";
+import "./kommRubriken.css"; import "./kommZiele.css";
 import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx";
