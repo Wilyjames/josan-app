@@ -7,12 +7,13 @@ import "../ma-design/ma-stil.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
+import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
+import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
 import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
 import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
 
 const STATUS_KLASSE = { eingereicht: "md-o", angenommen: "md-g", ausgezahlt: "md-g", beleg_erhalten: "md-b", abgeschlossen: "md-p", abgelehnt: "md-r" };
-const MEINE_WOCHE_BEREIT = false;   // manque : la ligne « Meine Woche » (VerbrauchMeineWoche) n'est pas extraite en données
 const tagKurz = (a) => {
   const t = anfrageZeitpunkt(a);
   const d = t ? new Date(t) : null;
@@ -27,6 +28,14 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const anfragen = kf.anfragen || [];
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
   const n = u.fehlt.length;
+  const mw = useMeineWoche({ me, name, sd });
+  const kacheln = meineWocheKacheln(mw.z);
+  const pruef = anfragen.find((x) => x.status === "eingereicht");
+  const wocheLead = mw.weeksQ.isError || mw.fehler ? "Dieser Bereich konnte nicht geladen werden."
+    : !mw.weeksQ.data ? "Keine Woche im Plan."
+      : mw.laedt ? "Wird geladen …"
+        : !mw.z ? "Diese Woche keine Fahrt mit Auto im Plan."
+          : (pruef ? (pruef.nummer ? pruef.nummer + " " : "") + "wartet auf die Prüfung" + (pruef.betragVorschlag != null ? " (Vorschlag " + euro(pruef.betragVorschlag) + ")" : "") + ". " : "") + "Tippe auf eine Zahl für die Details.";
   const beleg = (id) => { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); };
   if (ansicht === "neu") return <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setAnsicht("bild")} />;
   if (ansicht === "liste") return (
@@ -160,90 +169,36 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
         </section>
         )}
-        {MEINE_WOCHE_BEREIT && (
+        {!mw.weeksQ.isLoading && (
         <section className="md-card">
           <div className="md-sec-h">
             <h3>
               {"Meine Woche · Kraftstoff"}
             </h3>
             <small>
-              {"KW 46"}
+              {kwLabel(mw.w && mw.w.tag)}
             </small>
           </div>
           <div className="md-tkwk">
-            <button className="" data-a="tkWk" data-v="schaetz">
-              <small>
-                {"Schätzung"}
-              </small>
-              <b>
-                {"28,05 €"}
-              </b>
-              <span>
-                {"1 Fahrt mit Auto · 152 km"}
-              </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="" data-a="tkWk" data-v="ausg">
-              <small>
-                {"Ausgezahlt (Schicht)"}
-              </small>
-              <b>
-                {"0,00 €"}
-              </b>
-              <span>
-                {"noch nichts ausgezahlt"}
-              </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="" data-a="tkWk" data-v="ohne">
-              <small>
-                {"Ausgezahlt (ohne Auto)"}
-              </small>
-              <b>
-                {"0,00 €"}
-              </b>
-              <span>
-                {"Schicht ohne „Du fährst“"}
-              </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="" data-a="tkWk" data-v="auss">
-              <small>
-                {"Außerhalb des Plans"}
-              </small>
-              <b>
-                {"0,00 €"}
-              </b>
-              <span>
-                {"Besonderheiten"}
-              </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <button className="md-on" data-a="tkWk" data-v="rest">
-              <small>
-                {"Rest"}
-              </small>
-              <b>
-                {"—"}
-              </b>
-              <span>
-                {"noch nichts ausgezahlt"}
-              </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
+            {kacheln.map((k) => (
+              <button key={k.key} className={k.key === "rest" ? "md-on" : ""} data-a="tkWk" data-v={k.key}>
+                <small>
+                  {k.label}
+                </small>
+                <b className={k.neg ? "md-neg" : ""}>
+                  {k.wert}
+                </b>
+                <span>
+                  {k.sub}
+                </span>
+                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            ))}
           </div>
           <p className="md-lead">
-            {"KA-124 wartet auf die Prüfung (Vorschlag 14,77 €). Tippe auf eine Zahl für die Details."}
+            {wocheLead}
           </p>
         </section>
         )}

@@ -7,6 +7,9 @@ vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF }));
 vi.mock("../../kraftstoff/components/KraftstoffAnfrage.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/MeineAnfragen.jsx", () => ({ default: () => null }));
 vi.mock("../../ma-design/ma-stil.js", () => ({}));
+vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
+  useMeineWoche: () => ({ weeksQ: { isLoading: false, isError: false, data: null }, wochen: null, laedt: false, fehler: false, w: null, z: null }),
+}));
 
 import TankMa from "../TankMa.jsx";
 
@@ -26,6 +29,7 @@ describe("TankMa", () => {
     expect(h).not.toContain("28,05");
     expect(h).not.toContain("Tankbeleg fehlt (");
     expect(h).toContain("Erst anfragen,");
+    expect(h).toContain("Keine Woche im Plan.");
   });
   it("un Beleg manquant depuis 8 jours : carte « Tankbeleg fehlt (1) », relance d'une semaine, compteur 1", () => {
     KF = { laedt: false, anfragen: [frei("a1", 8)], saldo: -3.2, bewegungen: [] };
