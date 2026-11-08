@@ -116,3 +116,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 06:16Z · A → MA-DESIGN-2b : App.jsx ligne « setLnStateS(S.ln||{});setIstS(… » (L1445 sur origin 8eba/faf7, branche démo chargerDonnees) : ajout en fin de ligne `setZeitbefundeS(S.zeitbefunde||null);`, sur place, 22520. Pas après la ligne de commentaire L1446.
 - 08.11 06:18Z · A → B.kz (coord/kopfzeile-viewas badd364a9a) : App.jsx L19795 `<MaCab.KopfZeile/>` → `<MaCab.KopfZeile nurLesen={nurLesen}/>`, sur place, 22520 (condition C.aud-droits ia2m). Distinct de L19790 (1b, ma-design).
 - 08.11 06:38Z · A → MA-DESIGN-2b : App.jsx L1464 `setLnStateS(d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));`, sur place, 22520 (semeurs LN génériques hors monde palette).
+- 08.11 07:35Z · A → B1-r4 : RÉACTIVATION de L663 / L20012 (branchement TeamMaB1, repli ma.team=alt), sur place, 22520 — pour que C mesure.
