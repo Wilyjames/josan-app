@@ -400,3 +400,29 @@ KOMM-DESIGN-5 · « tout corriger » (CONSIGNE-TOUT-CORRIGER.md) — plus aucun 
 - Droits du dev dans le monde démo (Anträge comme l'image) : KOMM-5 après la coque (seed des droits du monde komm).
 - Serveur : MANQUES 1–7 → B.k7-s (numéros de migration par A) ; câblage client par KOMM-5 dès que les RPC existent.
 - dk-cockpit 16,00 % : coque Dispo (Kopfleiste une rangée, ordre du menu) — question posée à A (qui la prend).
+
+## KOMM-DESIGN-5 → KOMM-DESIGN-6 — RECYCLE (08.11, ~06:55Z), reprendre ICI
+Tête : celle de ce commit (après 7a2bc4beb4). Têtes rendues à A : 29db38c7c0 (icônes mic/poll, contraste sombre), 46df8bf8a8 (MJ-K1/K2/K3
++ banc team-taps), 8ea5c833ec (ph-chat-offen : défilement, Mitteilungen du fil lues, seed 19 Dispo / cloche).
+EN ATTENTE DE A (deux questions posées, réponses à lire dans les notifications) :
+ 1. Avatars : poser les 12 couleurs AVC / NAMEC de la palette (#5B8FC7 #ff8f6b #A8822F #a791f6 #D9AE54 #02a698 #fd6c96 #5f9ea0 #B7832F
+    #7b8cde #00a5f4 #9A7BB0 ; noms #2C5F9E #d35400 #A8822F #8e44ad #c8901c #029d8f #e91e63 #3E6680 #b5651d #4E5D94 #0288d1 #a854b5)
+    en C.teamAv* (tokens.js, maison) + --tm-av-* (team-tokens.js), puis AVC/NAMEC de kommAnsicht.js → var(--tm-av-i). Qui pose C ?
+ 2. dk-cockpit 16,00 % brut = la COQUE : Kopfleiste en UNE rangée (onglets Kommunikation à gauche, « ☰ Alle Schirme », cloche, sortie)
+    et l'ordre du menu Dispo (Disposition, LN, Unterkunft, Fahrgemeinschaften, Kommunikation, Kraftstoff, Personal, Projekte, Assistenz,
+    Koordination, Controlling, Material, Fuhrpark ; pied « Abmelden » seul). Proposé : Kopfleiste sur Kommunikation seule (L6136 +
+    kommRahmen.css), ordre du menu à son propriétaire.
+ENSUITE (à moi) : Anträge comme l'image dk/ph-antraege — « Angemeldet als Geschäftsführung » (l'app : Administrator, drole du
+harnais ?dev=dispo = master) et la ligne des règles de la palette (« Urlaub, Mitarbeitergespräch und Sonstiges: Geschäftsführung oder
+Administrator · Krankmeldung: Einsatzleitung oder Geschäftsführung · Schicht-Tausch: Einsatzleitung, nachdem der Kollege zugesagt hat ·
+Vorschuss: Lohnbuchhaltung, Geschäftsführung oder Administrator. Der Teamleiter entscheidet keine Anträge. ») : droits du monde komm
+= seed de la matrice (lib/rechteSpeicher.js, antraege/logic.js : fichiers d'autres lots → demander le jeton/propriétaire à A) + la
+génération de la phrase (kommRubriken.js antragRegeln, à moi : « nachdem der Kollege zugesagt hat », « Der … entscheidet keine Anträge »).
+Puis dk-mitteilungen / dk-profil sous 6 % (avatars + serveur), ph-chats (bandeau push plus haut que l'image ≈ 45 px : texte sur 3 lignes
+serrées dans la palette).
+Outils (scratch, à recréer) : palette = `git archive origin/coord/uebergabe maquettes/palette-team | tar -x` ; ecart-bandes.cjs de
+origin/claude/ma-design (copie hors dépôt, require pngjs absolu) sur ref|app découpés du triptyque porte, `6|11 120 60 24 --tolerance 3` ;
+banc de taps : node scripts/maquette/team-taps.mjs (MUTANT=k1|k2|k3 doit rougir) ; sombre : scripts/maquette/team-breiten.mjs.
+Mesures brutes à cette tête : dk chats 5,58 · mitteilungen 6,26 · postfach 5,83 · aufgaben 5,45 · antraege 7,66 · anforderungen 5,75 ·
+einstellungen 5,39 · profil 8,69 · cockpit 16,00 ; ph chats 5,92 · chat-offen 23,39 · mitteilungen 6,31 · postfach 8,01 · aufgaben 4,07 ·
+antraege 7,33 · anforderungen 4,94. App.jsx 22520 lignes ; L6139 utilisé, L6136 libre.
