@@ -32,6 +32,7 @@ import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
