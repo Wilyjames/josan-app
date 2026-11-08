@@ -94,7 +94,16 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 }
 @media print{.content .qmu .qmu-raum>.qmu-liste{max-height:none;overflow:visible}}
 
-/* MEIN KONTO — 08.11.2026 (B, DÉCIDÉ) : un seul bandeau navy. L'onglet « Mein Konto » de la Kopfleiste (en-tête gelé) reste ; la bande de la Zentrale de l'écran ne se peint plus, ici seulement (spécificité 0,4,0 : elle doit battre « .shell .content .zentrale{display:flex} » de refonte/szene.js, posé après). */
-.shell .content .konto-schirm>.zentrale{display:none}
+/* MEIN KONTO — 08.11.2026 (B, DÉCIDÉ ; Wilfrid : « aucune fonction manquante ») : UN seul bandeau navy, et les sauts restent.
+   L'onglet « Mein Konto » de la Kopfleiste (en-tête gelé, la bande navy de la Ressort TEAM) reste seul en navy ; la bande
+   de l'écran perd son fond navy et son titre en double, et ses quatre sauts (Zugang, Benachrichtigungen, Team & Rollen,
+   Anzeige) deviennent une rangée compacte de liens clairs juste dessous. Spécificité 0,4,0 / 0,5,0 : elle doit battre
+   « .shell .content .zentrale » de refonte/szene.js (0,3,0), posé après. */
+.shell .content .konto-schirm>.zentrale{background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:0;margin:0 0 var(--sp-4);gap:0}
+.shell .content .konto-schirm>.zentrale>.zentrale-kopf{display:none}
+.shell .content .konto-schirm>.zentrale .zentrale-glieder{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+.shell .content .konto-schirm>.zentrale .zentrale-glied{color:var(--tinte);background:var(--flaeche);border:1px solid var(--linie);min-height:var(--tap,44px);height:auto}
+.shell .content .konto-schirm>.zentrale .zentrale-glied:hover{color:var(--tinte);background:var(--flaeche-tief);border:1px solid var(--linie-stark)}
+.shell .content .konto-schirm>.zentrale .zentrale-glied:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .konto-schirm .sec{scroll-margin-top:calc(var(--sp-7) + var(--sp-6))}
 `;

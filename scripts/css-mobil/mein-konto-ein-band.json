@@ -4,12 +4,69 @@
   {
    "w": 390,
    "h": 844,
+   "theme": "light",
    "baender": [
     {
      "cls": "zentrale no-print",
      "anker": "zentrale.team",
      "top": 116,
      "h": 56
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 156
     }
    ],
    "R": []
@@ -17,6 +74,7 @@
   {
    "w": 768,
    "h": 1024,
+   "theme": "light",
    "baender": [
     {
      "cls": "zentrale no-print",
@@ -25,11 +83,68 @@
      "h": 56
     }
    ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 362
+    }
+   ],
    "R": []
   },
   {
    "w": 1024,
    "h": 768,
+   "theme": "light",
    "baender": [
     {
      "cls": "zentrale no-print",
@@ -38,17 +153,470 @@
      "h": 56
     }
    ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 160
+    }
+   ],
    "R": []
   },
   {
    "w": 1440,
    "h": 900,
+   "theme": "light",
    "baender": [
     {
      "cls": "zentrale no-print",
      "anker": "zentrale.team",
      "top": 57,
      "h": 56
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 16.34,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 198
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "theme": "dark",
+   "baender": [
+    {
+     "cls": "mainbar no-print",
+     "anker": null,
+     "top": 0,
+     "h": 61
+    },
+    {
+     "cls": "nav-faden no-print",
+     "anker": "nav.faden",
+     "top": 61,
+     "h": 55
+    },
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 116,
+     "h": 56
+    },
+    {
+     "cls": "sec-h",
+     "anker": null,
+     "top": 293,
+     "h": 53
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 156
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 156
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "theme": "dark",
+   "baender": [
+    {
+     "cls": "mainbar no-print",
+     "anker": null,
+     "top": 0,
+     "h": 61
+    },
+    {
+     "cls": "nav-faden no-print",
+     "anker": "nav.faden",
+     "top": 61,
+     "h": 55
+    },
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 116,
+     "h": 56
+    },
+    {
+     "cls": "sec-h",
+     "anker": null,
+     "top": 249,
+     "h": 57
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 80
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 362
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "theme": "dark",
+   "baender": [
+    {
+     "cls": "mainbar no-print",
+     "anker": null,
+     "top": 0,
+     "h": 57
+    },
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 86,
+     "h": 56
+    },
+    {
+     "cls": "sec-h",
+     "anker": null,
+     "top": 225,
+     "h": 57
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 160
+    }
+   ],
+   "R": []
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "theme": "dark",
+   "baender": [
+    {
+     "cls": "mainbar no-print",
+     "anker": null,
+     "top": 0,
+     "h": 57
+    },
+    {
+     "cls": "zentrale no-print",
+     "anker": "zentrale.team",
+     "top": 57,
+     "h": 56
+    },
+    {
+     "cls": "sec-h",
+     "anker": null,
+     "top": 196,
+     "h": 57
+    }
+   ],
+   "glieder": [
+    {
+     "t": "Mein ZugangName, Foto, Telefon",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "BenachrichtigungenMitteilungen",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "AnzeigeSchrift und Größe als S",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    },
+    {
+     "t": "Team & RollenZugänge, Rollen u",
+     "sichtbar": true,
+     "hoehe": 44,
+     "kontrast": 13.21,
+     "imBild": true
+    }
+   ],
+   "tasten": [
+    {
+     "i": 0,
+     "label": "Mein Zugang",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 1,
+     "label": "Benachrichtigungen",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 2,
+     "label": "Anzeige",
+     "fokus": true,
+     "zielTop": 160
+    },
+    {
+     "i": 3,
+     "label": "Team & Rollen",
+     "fokus": true,
+     "zielTop": 198
     }
    ],
    "R": []
