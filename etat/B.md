@@ -1447,3 +1447,9 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - STAGING : 270100–270400 posés (A 11:45Z) ; NOUVELLE BASE hotfix 0b072c4552 ; coque 10789cc699. Prod 407c22c317.
 - 270600 DÉFINITIF (B.ks2-r). E8 n/m TRANCHÉ A → B.ks3 DÉSARCHIVÉE (banc 4/8, 2/5 + mutant). k5 36px → jetons → B.k5-r DÉSARCHIVÉE.
 - Ouvertes : B1-r7, B3, B.ks2-r, B.ks3, B.k5-r, B.c1.
+
+## 11:55Z — SYNCHRONISATION
+- E8 e6a6778f52 ACCEPTÉ aud-droits (ps8o) + rel-trig ; B.ks3 vérifie n/m (banc seul si conforme).
+- 270600 poussé coord/komm-serveur-2 00c875ca7c (B.ks2-r), RENDU attendu.
+- B1-r7 INTERROMPUE : ajout chat/MaTeamHeld + chat/ChatTermin à SANS_DEFAUT (masquage) → annuler ; ChatTermin = KOMM-10 ; MaTeamHeld corriger ou entrée justifiée (comme TabBadges) + mutant.
+- B3 relancée (fb132094f0 toujours). Consigne « 0 entrée ajoutée » à toutes les fenêtres.
