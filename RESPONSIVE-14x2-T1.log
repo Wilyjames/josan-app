@@ -1,0 +1,142 @@
+light 320x568 BLATT {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Tankbeleg,Krankmeldung"}
+light 320x568 krank {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@937","cut":""}
+light 320x568 clavier krank {"champ":"wf-bem","box":[297,355],"vh":312,"vis":false}
+light 320x568 gespraech {"sheet":[0,120,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+light 320x568 clavier gespraech {"champ":"wf-thema","box":[297,355],"vh":312,"vis":false}
+light 320x568 sonst {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@581","cut":""}
+light 320x568 clavier sonst {"champ":"wf-anl","box":[298,356],"vh":312,"vis":false}
+light 360x640 BLATT {"sheet":[0,90,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Tankbeleg,Krankmeldung"}
+light 360x640 krank {"sheet":[0,90,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@930","cut":""}
+light 360x640 clavier krank {"champ":"wf-bem","box":[293,351],"vh":352,"vis":true}
+light 360x640 gespraech {"sheet":[0,231,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+light 360x640 clavier gespraech {"champ":"wf-thema","box":[294,352],"vh":352,"vis":false}
+light 360x640 sonst {"sheet":[0,118,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 360x640 clavier sonst {"champ":"wf-anl","box":[294,352],"vh":352,"vis":true}
+light 375x667 BLATT {"sheet":[0,93,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+light 375x667 krank {"sheet":[0,93,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@934","cut":""}
+light 375x667 clavier krank {"champ":"wf-bem","box":[301,359],"vh":367,"vis":true}
+light 375x667 gespraech {"sheet":[0,258,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+light 375x667 clavier gespraech {"champ":"wf-thema","box":[296,354],"vh":367,"vis":true}
+light 375x667 sonst {"sheet":[0,160,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 375x667 clavier sonst {"champ":"wf-anl","box":[304,362],"vh":367,"vis":true}
+light 390x844 BLATT {"sheet":[0,118,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+light 390x844 krank {"sheet":[0,118,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@922","cut":""}
+light 390x844 clavier krank {"champ":"wf-bem","box":[338,396],"vh":464,"vis":true}
+light 390x844 gespraech {"sheet":[0,435,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+light 390x844 clavier gespraech {"champ":"wf-thema","box":[310,368],"vh":464,"vis":true}
+light 390x844 sonst {"sheet":[0,337,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 390x844 clavier sonst {"champ":"wf-anl","box":[317,375],"vh":464,"vis":true}
+light 412x915 BLATT {"sheet":[0,128,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+light 412x915 krank {"sheet":[0,128,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+light 412x915 clavier krank {"champ":"wf-bem","box":[359,417],"vh":503,"vis":true}
+light 412x915 gespraech {"sheet":[0,521,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 412x915 clavier gespraech {"champ":"wf-thema","box":[339,397],"vh":503,"vis":true}
+light 412x915 sonst {"sheet":[0,408,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 412x915 clavier sonst {"champ":"wf-anl","box":[323,381],"vh":503,"vis":true}
+light 430x932 BLATT {"sheet":[0,130,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+light 430x932 krank {"sheet":[0,130,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+light 430x932 clavier krank {"champ":"wf-bem","box":[366,424],"vh":513,"vis":true}
+light 430x932 gespraech {"sheet":[0,538,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 430x932 clavier gespraech {"champ":"wf-thema","box":[349,407],"vh":513,"vis":true}
+light 430x932 sonst {"sheet":[0,436,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 430x932 clavier sonst {"champ":"wf-anl","box":[324,382],"vh":513,"vis":true}
+light 568x320 BLATT {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+light 568x320 krank {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@815","cut":""}
+light 568x320 clavier krank {"champ":"wf-bem","box":[161,219],"vh":176,"vis":false}
+light 568x320 gespraech {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:hors-vue@378","cut":""}
+light 568x320 clavier gespraech {"champ":"wf-thema","box":[162,220],"vh":176,"vis":false}
+light 568x320 sonst {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@458","cut":""}
+light 568x320 clavier sonst {"champ":"wf-anl","box":[162,220],"vh":176,"vis":false}
+light 667x375 BLATT {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+light 667x375 krank {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@800","cut":""}
+light 667x375 clavier krank {"champ":"wf-bem","box":[191,249],"vh":206,"vis":false}
+light 667x375 gespraech {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 667x375 clavier gespraech {"champ":"wf-thema","box":[191,249],"vh":206,"vis":false}
+light 667x375 sonst {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@466","cut":""}
+light 667x375 clavier sonst {"champ":"wf-anl","box":[192,250],"vh":206,"vis":false}
+light 844x390 BLATT {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+light 844x390 krank {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@781","cut":""}
+light 844x390 clavier krank {"champ":"wf-bem","box":[200,258],"vh":215,"vis":false}
+light 844x390 gespraech {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 844x390 clavier gespraech {"champ":"wf-thema","box":[201,259],"vh":215,"vis":false}
+light 844x390 sonst {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@447","cut":""}
+light 844x390 clavier sonst {"champ":"wf-anl","box":[201,259],"vh":215,"vis":false}
+light 768x1024 BLATT {"sheet":[0,212,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+light 768x1024 krank {"sheet":[0,236,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+light 768x1024 clavier krank {"champ":"wf-bem","box":[383,441],"vh":563,"vis":true}
+light 768x1024 gespraech {"sheet":[0,651,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 768x1024 clavier gespraech {"champ":"wf-thema","box":[399,457],"vh":563,"vis":true}
+light 768x1024 sonst {"sheet":[0,548,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 768x1024 clavier sonst {"champ":"wf-anl","box":[319,377],"vh":563,"vis":true}
+light 1024x768 BLATT {"sheet":[252,61,772,707],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+light 1024x768 krank {"sheet":[252,61,772,707],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@816","cut":""}
+light 1024x768 gespraech {"sheet":[252,198,772,571],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 1024x768 sonst {"sheet":[252,158,772,611],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 1280x800 BLATT {"sheet":[380,64,900,736],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+light 1280x800 krank {"sheet":[380,64,900,736],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@811","cut":""}
+light 1280x800 gespraech {"sheet":[380,215,900,585],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 1280x800 sonst {"sheet":[380,175,900,625],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 1440x900 BLATT {"sheet":[460,72,980,828],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+light 1440x900 krank {"sheet":[460,72,980,828],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+light 1440x900 gespraech {"sheet":[460,265,980,635],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 1440x900 sonst {"sheet":[460,225,980,675],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+light 1920x1080 BLATT {"sheet":[700,152,1220,928],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+light 1920x1080 krank {"sheet":[700,139,1220,941],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+light 1920x1080 gespraech {"sheet":[700,355,1220,725],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+light 1920x1080 sonst {"sheet":[700,315,1220,765],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 320x568 BLATT {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Tankbeleg,Krankmeldung"}
+dark 320x568 krank {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@937","cut":""}
+dark 320x568 gespraech {"sheet":[0,120,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+dark 320x568 sonst {"sheet":[0,80,320,568],"w":320,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@581","cut":""}
+dark 360x640 BLATT {"sheet":[0,90,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Tankbeleg,Krankmeldung"}
+dark 360x640 krank {"sheet":[0,90,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@930","cut":""}
+dark 360x640 gespraech {"sheet":[0,231,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+dark 360x640 sonst {"sheet":[0,118,360,640],"w":360,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 375x667 BLATT {"sheet":[0,93,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+dark 375x667 krank {"sheet":[0,93,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@934","cut":""}
+dark 375x667 gespraech {"sheet":[0,258,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+dark 375x667 sonst {"sheet":[0,160,375,667],"w":375,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 390x844 BLATT {"sheet":[0,118,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+dark 390x844 krank {"sheet":[0,118,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@922","cut":""}
+dark 390x844 gespraech {"sheet":[0,435,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":"Mitarbeitergespr"}
+dark 390x844 sonst {"sheet":[0,337,390,844],"w":390,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 412x915 BLATT {"sheet":[0,128,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+dark 412x915 krank {"sheet":[0,128,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+dark 412x915 gespraech {"sheet":[0,521,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 412x915 sonst {"sheet":[0,408,412,915],"w":412,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 430x932 BLATT {"sheet":[0,130,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei,Krankmeldung"}
+dark 430x932 krank {"sheet":[0,130,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+dark 430x932 gespraech {"sheet":[0,538,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 430x932 sonst {"sheet":[0,436,430,932],"w":430,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 568x320 BLATT {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+dark 568x320 krank {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@815","cut":""}
+dark 568x320 gespraech {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:hors-vue@378","cut":""}
+dark 568x320 sonst {"sheet":[0,45,568,320],"w":568,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@458","cut":""}
+dark 667x375 BLATT {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+dark 667x375 krank {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@800","cut":""}
+dark 667x375 gespraech {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 667x375 sonst {"sheet":[0,53,667,375],"w":667,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@466","cut":""}
+dark 844x390 BLATT {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+dark 844x390 krank {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@781","cut":""}
+dark 844x390 gespraech {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 844x390 sonst {"sheet":[0,55,844,390],"w":844,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:hors-vue@447","cut":""}
+dark 768x1024 BLATT {"sheet":[0,212,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":""}
+dark 768x1024 krank {"sheet":[0,236,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+dark 768x1024 gespraech {"sheet":[0,651,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 768x1024 sonst {"sheet":[0,548,768,1024],"w":768,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 1024x768 BLATT {"sheet":[252,61,772,707],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+dark 1024x768 krank {"sheet":[252,61,772,707],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@816","cut":""}
+dark 1024x768 gespraech {"sheet":[252,198,772,571],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 1024x768 sonst {"sheet":[252,158,772,611],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 1280x800 BLATT {"sheet":[380,64,900,736],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+dark 1280x800 krank {"sheet":[380,64,900,736],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:hors-vue@811","cut":""}
+dark 1280x800 gespraech {"sheet":[380,215,900,585],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 1280x800 sonst {"sheet":[380,175,900,625],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 1440x900 BLATT {"sheet":[460,72,980,828],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+dark 1440x900 krank {"sheet":[460,72,980,828],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+dark 1440x900 gespraech {"sheet":[460,265,980,635],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 1440x900 sonst {"sheet":[460,225,980,675],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
+dark 1920x1080 BLATT {"sheet":[700,152,1220,928],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"-","cut":"Leistungsnachwei"}
+dark 1920x1080 krank {"sheet":[700,139,1220,941],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Krankmeldung s:ok","cut":""}
+dark 1920x1080 gespraech {"sheet":[700,355,1220,725],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Gespräch anfra:ok","cut":""}
+dark 1920x1080 sonst {"sheet":[700,315,1220,765],"w":520,"cx":0,"pb":"0px","hs":"","x":"ok","envoyer":"Antrag senden:ok","cut":""}
