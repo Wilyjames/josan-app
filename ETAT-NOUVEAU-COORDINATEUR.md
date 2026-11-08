@@ -287,3 +287,8 @@ TESTS
 - Fenêtres A : 1b session_016ocQJXfnjAiFHTAGUfzv1Y (coque b2a76a1ed5 : geaendert gardé, thème Team, fin de page, Führerschein, Für dich ordre, Treffpunkt, schrift/t2a) ; 2b session_016ocQJYjP3XRH3ybaqJXdDg (Plan 153535077e rel-cets ACCEPTÉ, rel-k4 PSA à l'œil ; seed nach Heute) ; KOMM-7 session_016ocQJcGzQWcyRcBYUqsEKj (tête 3 dfea08a45e chez C, tête 4 en cours).
 - Tolérés Heute : T1, T2, T3, T4 (cause überfällig), T5. Check-in palette : chaque écran à l'heure de son image (Team = lun. 06:30).
 - Décisions prod 08:46Z : zeitWort <=7 (B1) OUI.
+
+## 08.11 09:53Z (veille)
+- STAGING 8af76ac805 / index-iIjtqJfB.js : + serveur KOMM 260500–260970 (✅), 250700/800/900, 251000. PROD inchangée ed3ae15da2.
+- Fenêtres A : 1b session_016ocQJXfnjAiFHTAGUfzv1Y ; 2b session_016ocQJYjP3XRH3ybaqJXdDg (Plan ACCEPTÉ FINAL) ; KOMM-8 session_016ocQJXq9HkkmxHvz3Bhmxg (remplace KOMM-7, recyclé) ; INVENTAIRE-MA session_016ocQJZqH2dY5NTSJCLrt3z. INVENTAIRE-KOMM fini (coord/inventaire-komm 0dc156c785) et archivé.
+- Lot serveur neuf chez B : komm-serveur-2 (B.ks2, 270000–270999) = Postfach Aktionen, Markierte Nachrichten, dringend non lu des groupes.
