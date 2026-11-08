@@ -8,9 +8,12 @@
 //                   horloge figée lundi 09.11.2026 10:00 Berlin, police Inter vérifiée, page entière) ;
 //  · capture KOMM : scripts/maquette/team-palette-porte.mjs (?dev=dispo&welt=komm, 16 vues, triptyque image|app|diff) ;
 //  · mesure       : scripts/maquette/ecart-bandes.cjs, bandes 120 px recalées (fenêtre 60), --tolerance 3.
+// Horloge MA : celle de CHAQUE image (UHR de portes-geometrie.mjs, sources nommées) — AVANT : 10:00 pour toutes.
 // Règle MA brute : < 5 %, et DEUX captures doivent donner le même chiffre (sinon ROUGE « instable »).
 // Règle KOMM : les seuils de sa porte (team-palette-porte.mjs : < 6 % bureau, < 11 % téléphone), même mesure par bandes.
-// Viewports : 390 (dpr 530/390, l'échelle des images), 1440 (dpr 1), sombre 390 (aucune image sombre dans la palette :
+// Viewports : 390 (dpr 530/390, l'échelle des images), bureau (FIX-TEAM, ordre de A 17:26Z : 1285 CSS × DPR = largeur de
+// dk-*.png / 1285, fenêtre = hauteur du PNG / DPR — scripts/maquette/portes-geometrie.mjs ; AVANT : 1440 × DPR 1, l'app ~7 %
+// plus petite que l'image), sombre 390 (aucune image sombre dans la palette :
 // la colonne dit seulement si les deux captures sombres sont stables, avec le % contre l'image claire, pour info).
 // Références : coord/uebergabe maquettes/palette/ecrans/*.png (MA) et maquettes/palette-team/img (KOMM).
 // Réseau : le serveur vite reçoit une adresse et une clé Supabase INVENTÉES (porte-erfunden.supabase.co) — sans .env,
@@ -25,6 +28,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
+import { UHR, bureauGeometrie } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
 
 const ICI = fileURLToPath(new URL("..", import.meta.url));
 const args = process.argv.slice(2);
@@ -58,6 +62,10 @@ const kopf = (() => { try { return execFileSync("git", ["-C", ARBRE, "rev-parse"
 const OUTIL = (p) => path.join(ARBRE, p);
 for (const p of ["scripts/maquette/captures/app-uhr.cjs", "scripts/maquette/team-palette-porte.mjs", "scripts/maquette/ecart-bandes.cjs"])
   if (!fs.existsSync(OUTIL(p))) { console.error(`outil absent de l'arbre : ${p}`); process.exit(2); }
+// FIX-TEAM : un app-uhr.cjs d'avant ignorerait l'horloge et la hauteur passées (capture à 10:00, sans le dire) — refusé.
+if (NUR !== "komm" && !/uhr = "2026-11-09T09:00:00Z", hauteur = "900"/.test(fs.readFileSync(OUTIL("scripts/maquette/captures/app-uhr.cjs"), "utf8"))) {
+  console.error("app-uhr.cjs de l'arbre ne prend ni horloge ni hauteur (antérieur à FIX-TEAM) : fusionner coord/fix-team"); process.exit(2);
+}
 
 // ── les références ──────────────────────────────────────────────────────────────────────────────
 const REF = path.join(tmp, "ref");
@@ -84,7 +92,7 @@ if (!SANS_BUILD) {
 
 // ── MA ──────────────────────────────────────────────────────────────────────────────────────────
 const MA = [["Heute", "heute-waehrend"], ["Plan", "plan"], ["Stunden", "stunden"], ["Team", "team"], ["Tank", "tank"], ["Material", "material"]];
-const VP = [["390", "390", String(530 / 390), "hell", ""], ["1440", "1440", "1", "hell", "dk-"], ["sombre 390", "390", String(530 / 390), "dunkel", ""]];
+const VP = [["390", "390", String(530 / 390), "hell", ""], ["bureau", "bureau", "", "hell", "dk-"], ["sombre 390", "390", String(530 / 390), "dunkel", ""]];
 if (NUR !== "komm") {
   const PORT = 5179;
   const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ARBRE, env: ENV, stdio: "ignore" });
@@ -92,13 +100,15 @@ if (NUR !== "komm") {
     let up = false;
     for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(`http://127.0.0.1:${PORT}/`)).ok; } catch { /* pas encore */ } if (!up) await new Promise((r) => setTimeout(r, 500)); }
     if (!up) throw new Error("vite ne répond pas");
-    for (const [reiter, bild] of MA) for (const [vpName, w, dpr, thema, pre] of VP) {
+    for (const [reiter, bild] of MA) for (const [vpName, w0, dpr0, thema, pre] of VP) {
       const ref = path.join(REF, "maquettes/palette/ecrans", (pre === "dk-" ? "dk-" + bild.replace("heute-waehrend", "heute") : bild) + ".png");
+      const geo = pre === "dk-" ? bureauGeometrie(ref) : { w: +w0, dpr: +dpr0, h: 900 };
+      const w = String(geo.w), dpr = String(geo.dpr), uhr = UHR[reiter].iso;
       const nom = `ma-${reiter}-${vpName.replace(" ", "-")}`.toLowerCase();
       const pct = [];
       for (const n of [1, 2]) {
         const png = path.join(SORTIE, `${nom}-${n}.png`);
-        const r = lauf("node", [OUTIL("scripts/maquette/captures/app-uhr.cjs"), reiter, png, String(PORT), w, dpr, thema]);
+        const r = lauf("node", [OUTIL("scripts/maquette/captures/app-uhr.cjs"), reiter, png, String(PORT), w, dpr, thema, "", uhr, String(geo.h)]);
         pct.push(r.status === 0 && fs.existsSync(png) ? bandes(ref, png, path.join(SORTIE, `${nom}-${n}-diff.png`), 5) : NaN);
       }
       const stabil = Number.isFinite(pct[0]) && pct[0] === pct[1];
@@ -131,7 +141,7 @@ if (NUR !== "ma") {
 
 // ── le tableau ──────────────────────────────────────────────────────────────────────────────────
 const md = [`# Portes pixel MA + KOMM · arbre ${kopf} (${cible})`, "",
-  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA 09.11.2026 10:00 Berlin · deux captures par case MA`, ""];
+  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA : celle de chaque image (${Object.entries(UHR).map(([k, v]) => `${k} ${v.berlin.replace(/^lun\. 09\.11 /, "")}`).join(", ")}, lun. 09.11, Berlin) · bureau : 1285 CSS × largeur dk/1285 · deux captures par case MA`, ""];
 for (const porte of ["MA", "KOMM"]) {
   const z = zellen.filter((c) => c.porte === porte); if (!z.length) continue;
   const vps = [...new Set(z.map((c) => c.vp))], ecrans = [...new Set(z.map((c) => c.ecran))];
