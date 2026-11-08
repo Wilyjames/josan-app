@@ -1,0 +1,85 @@
+// MA v22 · mtTFoto — la photo jointe à la réception d'une Übergabe : « photo jointe → état bereit ».
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+
+vi.mock("../../../lib/files.js", () => ({
+  prepFile: vi.fn(async (f) => {
+    if (f.name === "gross.jpg") throw new Error("Datei zu groß (max. ~2,5 MB)");
+    return { name: f.name, type: f.type, data: "data:" + f.type + ";base64,AAAA" };
+  }),
+}));
+import { fotoAnhangZustand } from "../maFotoAnhang.js";
+import MaterialFotoAnhang from "../components/MaterialFotoAnhang.jsx";
+
+const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+const BILD = { name: "Foto_Ablageort.jpg", type: "image/jpeg", data: "data:image/jpeg;base64,AAAA" };
+const PDF = { name: "Lieferschein.pdf", type: "application/pdf", data: "data:application/pdf;base64,AAAA" };
+
+function finde(el, test, acc = []) {
+  if (!el || typeof el !== "object") return acc;
+  if (Array.isArray(el)) { el.forEach((k) => finde(k, test, acc)); return acc; }
+  if (test(el)) acc.push(el);
+  if (el.props) finde(el.props.children, test, acc);
+  return acc;
+}
+
+describe("fotoAnhangZustand (règle pure)", () => {
+  it("rien → pas prêt ; image → prête avec aperçu ; PDF → prêt sans aperçu", () => {
+    expect(fotoAnhangZustand(null)).toEqual({ bereit: false, name: "", istBild: false });
+    expect(fotoAnhangZustand({ name: "x.jpg" }).bereit).toBe(false);
+    expect(fotoAnhangZustand(BILD)).toEqual({ bereit: true, name: "Foto_Ablageort.jpg", istBild: true });
+    expect(fotoAnhangZustand(PDF)).toEqual({ bereit: true, name: "Lieferschein.pdf", istBild: false });
+  });
+});
+
+describe("MaterialFotoAnhang", () => {
+  it("sans photo : bouton « Foto oder Dokument », sous-ligne, input réel dans le DOM, aucun retrait", () => {
+    const h = renderToStaticMarkup(<MaterialFotoAnhang />);
+    expect(h).toContain("Foto oder Dokument");
+    expect(h).toContain("zeigt, was wirklich da ist");
+    expect(h).toContain('data-bereit="0"');
+    expect(h).toMatch(/<input[^>]*type="file"[^>]*accept="image\/\*,application\/pdf"/);
+    expect(h).not.toContain("material-ma-foto-entfernen");
+    expect(h).not.toContain("<img");
+  });
+  it("photo jointe : « ✓ <nom> · bereit », aperçu, retrait", () => {
+    const h = renderToStaticMarkup(<MaterialFotoAnhang foto={BILD} />);
+    expect(h).toContain('data-bereit="1"');
+    expect(h).toContain("✓");
+    expect(h).toContain("Foto_Ablageort.jpg");
+    expect(h).toContain("bereit");
+    expect(h).toContain('class="ma-mat-foto-vorschau"');
+    expect(h).toContain("material-ma-foto-entfernen");
+  });
+  it("PDF joint : prêt, mais pas d'aperçu", () => {
+    const h = renderToStaticMarkup(<MaterialFotoAnhang foto={PDF} />);
+    expect(h).toContain("Lieferschein.pdf"); expect(h).not.toContain("<img");
+  });
+  it("choisir un fichier appelle onFoto avec l'objet préparé ; une erreur appelle onFehler ; le retrait rend null", async () => {
+    const onFoto = vi.fn(); const onFehler = vi.fn();
+    const baum = MaterialFotoAnhang({ foto: BILD, onFoto, onFehler });
+    const input = finde(baum, (e) => e.type === "input")[0];
+    await input.props.onChange({ target: { files: [{ name: "neu.jpg", type: "image/jpeg" }], value: "x" } });
+    expect(onFoto).toHaveBeenCalledWith({ name: "neu.jpg", type: "image/jpeg", data: "data:image/jpeg;base64,AAAA" });
+    await input.props.onChange({ target: { files: [{ name: "gross.jpg", type: "image/jpeg" }], value: "x" } });
+    expect(onFehler).toHaveBeenCalledWith("Datei zu groß (max. ~2,5 MB)");
+    const weg = finde(baum, (e) => e.type === "button")[0];
+    weg.props.onClick(); expect(onFoto).toHaveBeenLastCalledWith(null);
+  });
+  it("lecture seule : l'input est désarmé ; la photo reste FACULTATIVE (aucune règle de décision ne la lit)", () => {
+    expect(renderToStaticMarkup(<MaterialFotoAnhang nurLesen />)).toMatch(/<input[^>]*disabled/);
+    const src = lies("../components/MaterialMaBereich.jsx");
+    expect(src).toContain("<MaterialFotoAnhang foto={uebergabeDetails[b.id]?.foto||null}");
+    expect(src).not.toMatch(/disabled=\{[^}]*\.foto\b/);   // aucun bouton de décision ne dépend de la photo
+    expect((src.match(/fotoId,fotoName:d\.foto\?d\.foto\.name:null/g) || []).length).toBe(3);   // voll / teilweise / abgelehnt l'envoient toujours
+  });
+  it("pas d'attribut capture (il fermerait galerie et PDF) ; cible 44 px ; aucune couleur en dur", () => {
+    expect(lies("../components/MaterialFotoAnhang.jsx")).not.toMatch(/capture=\{?["']/);
+    const css = lies("../../../styles/maPremium.js");
+    const bloc = css.slice(css.indexOf(".ma-mat-foto{"), css.indexOf(".ma-mat-foto-weg{") + 80);
+    expect(bloc).toContain("min-height:44px");
+    expect(bloc).toContain(".ma-mat-foto-weg{min-width:44px;min-height:44px");
+    expect(bloc).not.toMatch(/#[0-9a-fA-F]{3,8}\b|!important/);
+  });
+});
