@@ -36,7 +36,7 @@ const stunden = (p) => renderToStaticMarkup(qc(createElement(Stunden, { befund: 
 const plan = (k) => renderToStaticMarkup(createElement(Plan, { k: { data: { weeks: [], stammdaten: {} }, name: "MA-13", me: { id: "ma-13", name: "MA-13" },
   week: null, wi: 0, abs: new Map(), eins: [], all: [], karten: [], hinweise: [], onProfil: () => {}, wocheFreigegeben: true,
   best: { neueSeit: () => ({ neue: [] }), statusVon: () => ({}), faellige: [] }, ...k } }));
-const SPEICHERN = /<button className="mx-mini gold" disabled=\{nurLesen\} onClick=\{\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)/;
+const SPEICHERN = /<button className="mx-mini gold" disabled=\{nurLesen\} title=\{lesenGrund\(nurLesen\)\} onClick=\{\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)/;
 const KACHEL = '{nurLesen && miss.length ? null : <span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}';
 const FUSS = 'const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)';
 
@@ -66,7 +66,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
   it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", () => {
     expect(PLAN).toContain('value={von} readOnly={nurLesen}'); expect(PLAN).toContain('value={bis} readOnly={nurLesen}');
     expect(PLAN).toMatch(SPEICHERN);
-    expect(PLAN).toContain('<button className="mx-mini gold" disabled={nurLesen} onClick={() => setIstAuf((v) => !v)}>');
+    expect(PLAN).toContain('<button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>');
     // le geste, exécuté : sous nurLesen saveIst n'est jamais appelé
     const geste = /onClick=\{(\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)[\s\S]*?setIstAuf\(false\); \})\}/.exec(PLAN)[1];
     for (const nurLesen of [true, false]) {
@@ -102,7 +102,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(STUNDEN.replace(FUSS, "const fuss = false ? null")).not.toContain(FUSS);
     expect(STUNDEN.replace(KACHEL, '<span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>')).not.toContain(KACHEL);
     expect(APP[20010].replace(" nurLesen={nurLesen}/>", "/>")).not.toContain("nurLesen={nurLesen}/>");
-    expect(PLAN.replace("disabled={nurLesen} onClick={() => { if (nurLesen) return; ", "onClick={() => { ")).not.toMatch(SPEICHERN);
+    expect(PLAN.replace("disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; ", "onClick={() => { ")).not.toMatch(SPEICHERN);
     expect(PLAN.replace("value={von} readOnly={nurLesen}", "value={von}")).not.toContain("value={von} readOnly={nurLesen}");
     expect(STUNDEN.replace("const ma = maByName(sd, name);", 'const ma = maByName(sd, "MA-2");')).not.toContain("const ma = maByName(sd, name);");
   });

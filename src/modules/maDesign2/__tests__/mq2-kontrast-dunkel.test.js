@@ -15,7 +15,9 @@ import { C } from "../../../styles/tokens.js";
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const stylesJs = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
-const INITIALE = /\[data-theme=dark\]\{[\s\S]*?--flaeche:(#[0-9A-Fa-f]{6})/.exec(stylesJs)[1];
+// le fond sombre peut passer par un jeton (KOMM : --flaeche:var(--hd-nacht-1)) : on le résout jusqu'au hex
+const aufloesen = (v) => { const m = /^var\((--[a-z0-9-]+)\)$/.exec(v); return m ? aufloesen(new RegExp(`${m[1]}:(#[0-9A-Fa-f]{6}|var\\(--[a-z0-9-]+\\))`).exec(stylesJs)[1]) : v; };
+const INITIALE = aufloesen(/\[data-theme=dark\]\{[\s\S]*?--flaeche:(#[0-9A-Fa-f]{6}|var\(--[a-z0-9-]+\))/.exec(stylesJs)[1]);
 
 /** Le fond de chaque classe d'avatar EN SOMBRE : la classe → sa variable → la valeur du bloc sombre de MQ2_CSS. */
 const dunkelFond = (css) => {

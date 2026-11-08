@@ -1,0 +1,37 @@
+/* ============================================================
+   08.11 · MA-DESIGN-2c (inventaire premium n°7, BLOQUANT) — « Urlaub beantragen » : la modale d'App.jsx
+   (AntragModal, typ="urlaub", L21984-21987) devient une FEUILLE de la palette, comme les feuilles MA
+   (.mx-sheet / .mx-sh-h de la coque) : fond --flaeche, coins hauts arrondis, poignée, en-tête clair avec la
+   tuile d'icône et la croix ronde, pied « Abbrechen » au trait / « Urlaub beantragen » or. Seules les classes
+   changent (mx-q-ub*, posées quand typ === "urlaub") : comportement identique. Jetons seulement, clair = sombre
+   par les jetons de .maapp. Chargée par Stunden.jsx (importé directement par App.jsx).
+   Banc : src/modules/maDesign2/__tests__/mq2-urlaub-blatt.test.js.
+   ============================================================ */
+.maapp .modal-bg.mx-q-ub-bg{background:color-mix(in srgb,var(--mx-nacht) 38%,transparent);backdrop-filter:none;align-items:flex-end;padding:0}
+.maapp .modal.mx-q-ub{background:var(--flaeche);color:var(--tinte);max-width:calc(var(--sp-7) * 11);max-height:92%;border-radius:calc(var(--r-l) + var(--sp-1) * 1.5) calc(var(--r-l) + var(--sp-1) * 1.5) 0 0;box-shadow:0 calc(var(--sp-2) * -1.25) calc(var(--sp-6) + var(--sp-2)) color-mix(in srgb,var(--mx-nacht) 20%,transparent);display:flex;flex-direction:column;padding-bottom:0}
+.maapp .modal.mx-q-ub::before{content:"";display:block;flex:none;width:calc(var(--sp-6) + var(--sp-1) * 1.5);height:calc(var(--sp-1) * 1.25);border-radius:var(--r-voll);background:var(--mx-linie-stark);margin:var(--sp-2) auto 0}
+.maapp .modal.mx-q-ub>.modal-h.mx-q-ub-h{background:var(--flaeche);color:var(--tinte);display:flex;align-items:center;gap:var(--sp-3);padding:calc(var(--sp-3) + var(--sp-1) / 2) calc(var(--sp-4) + var(--sp-1) / 2) calc(var(--sp-2) + var(--sp-1) / 2);border-bottom:0;overflow:visible}
+.maapp .modal.mx-q-ub>.modal-h.mx-q-ub-h::before,.maapp .modal.mx-q-ub>.modal-h.mx-q-ub-h::after{display:none}
+.maapp .modal.mx-q-ub>.modal-h.mx-q-ub-h b{color:var(--tinte);font-size:var(--fs-xl)}
+.maapp .modal.mx-q-ub>.modal-h.mx-q-ub-h .antrag-an{display:block;color:var(--tx-muted);font-size:var(--fs-md);font-weight:400}
+.maapp .modal.mx-q-ub .mx-q-ub-ic{--c:var(--st-info);--c-s:var(--mx-info-fl);width:calc(var(--sp-7) - var(--sp-1) - var(--sp-1) / 2);height:calc(var(--sp-7) - var(--sp-1) - var(--sp-1) / 2);border-radius:var(--sp-3)}
+.maapp .modal.mx-q-ub .mx-q-ub-ic svg{width:var(--mx-ic-m);height:var(--mx-ic-m)}
+.maapp .modal.mx-q-ub .m-x.mx-q-ub-x{flex:none;margin-left:auto;width:var(--mx-ziel);height:var(--mx-ziel);min-width:var(--mx-ziel);min-height:var(--mx-ziel);padding:calc((var(--mx-ziel) - var(--sp-6)) / 2);border-radius:var(--r-voll);background:var(--grund);background-clip:content-box;color:var(--tinte);display:grid;place-items:center}
+.maapp .modal.mx-q-ub .m-x.mx-q-ub-x:hover{background-color:var(--mx-hover);color:var(--tinte)}
+.maapp .modal.mx-q-ub .m-x.mx-q-ub-x:focus-visible,.maapp .modal.mx-q-ub button:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--akzent);outline-offset:calc(var(--sp-1) / 2)}
+.maapp .modal.mx-q-ub .lbl{color:var(--tx-muted)}
+.maapp .modal.mx-q-ub .linkbtn{color:var(--mx-gold-tief);display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel)}
+.maapp .modal.mx-q-ub .linkbtn svg{flex:none}
+.maapp .modal.mx-q-ub .datum-feld:focus-within{outline:calc(var(--sp-1) / 2) solid var(--akzent);outline-offset:calc(var(--sp-1) / -2)}
+.maapp .modal.mx-q-ub .datum-feld .datum-anzeige{color:var(--tinte)}
+.maapp .modal.mx-q-ub .datum-feld.leer .datum-anzeige{color:var(--tx-muted)}
+.maapp .modal.mx-q-ub .datum-feld input[type=date]:focus{background:var(--flaeche);color:var(--tinte)}
+.maapp .modal.mx-q-ub .m-actions{gap:var(--sp-2);padding:var(--sp-2) calc(var(--sp-4) + var(--sp-1) / 2) calc(var(--sp-5) + env(safe-area-inset-bottom));background:var(--flaeche);box-shadow:none;border-top:0}
+.maapp .modal.mx-q-ub .m-actions :is(.btn-ghost,.btn-prim){display:inline-flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:var(--fs-lg)}
+.maapp .modal.mx-q-ub .m-actions .btn-ghost{background:var(--flaeche);color:var(--tinte);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);border-radius:var(--r-m);min-height:calc(var(--mx-ziel) + var(--sp-1) / 2)}
+.maapp .modal.mx-q-ub .m-actions .btn-prim{background:var(--akzent);color:var(--auf-akzent);border:0;border-radius:var(--r-m);min-height:calc(var(--mx-ziel) + var(--sp-1) / 2)}
+.maapp .modal.mx-q-ub .m-actions :is(.btn-ghost,.btn-prim):disabled{opacity:.55;cursor:not-allowed}
+@media (min-width:768px){
+  .maapp .modal-bg.mx-q-ub-bg{align-items:center;padding:var(--sp-4)}
+  .maapp .modal.mx-q-ub{border-radius:calc(var(--r-l) + var(--sp-1) * 1.5)}
+}
