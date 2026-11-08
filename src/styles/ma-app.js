@@ -33,7 +33,7 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{width:30px;height:30px;font-size:var(--mx-fs-xs);box-shadow:none}
 
 /* Tabbar Telefon */
-.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
+.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(var(--sp-1),env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
 .maapp .mx-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--mx-fs-xxs);font-weight:500;color:var(--tx-muted);position:relative;padding:4px 0}
 .maapp .mx-tabbar button svg{width:23px;height:23px}
 .maapp .mx-tabbar button[aria-current="page"]{color:var(--tinte)}
@@ -1137,6 +1137,8 @@ export const MA_APP_CSS = `
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
 .maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+/* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */

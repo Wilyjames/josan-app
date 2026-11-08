@@ -38,8 +38,10 @@ const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "u
 const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
 css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
 ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
+// Barre du bas de l'image : 8 px dessus, 49 px de boutons, presque rien dessous (60 px en tout) ; la zone du geste
+// d'accueil (safe-area) reste réservée sur un vrai téléphone.
 ersetze(".maapp .mx-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px 26px;",
-  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
+  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(var(--sp-1),env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
 ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;");
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
@@ -154,6 +156,8 @@ ${smFix.join("\n")}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
 .maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+/* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */

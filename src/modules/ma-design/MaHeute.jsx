@@ -427,6 +427,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const schichtFaden = ms && ms.einsatz ? (baustellenFaeden || []).find((g) => g && g.weekTag === ms.einsatz.weekTag && [...(g.blocks || [])].map(Number).includes(Number(ms.einsatz.block))) || null : null;
   const fadenUngelesen = useSchichtUnread(schichtFaden ? [schichtFaden.id] : [], meId || null, { aktiv: !(q && q.nurLesen) });
   const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0;
+  // « ✓ 1 heute erledigt » (heute-waehrend/nach.png, anneau 1/10) : le check-in de la Schicht est le geste du jour déjà fait.
+  const saHeute = useSonstigeAntraege();
+  const eingecheckt = !!(s0 && s0.ref && (saHeute.checkins || []).some((c) => c && c.zuweisungRef === s0.ref));
   const zuZeigen = () => { try { const el = document.querySelector('[data-anker="sakra-mappe-zur-unterschrift"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
   const leser = q ? { id: meId || null, name, istSakra: !!q.istSakra } : null;
@@ -438,7 +441,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
   const aushaenge = V.aushaenge ? <AushaengeKarte offen={V.aushaenge} onLesen={onAushaenge} /> : leser && (leser.id || leser.name) ? <AushaengeGelesen leser={leser} onLesen={onAushaenge} /> : null;
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
+  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt + (eingecheckt ? 1 : 0)} titel={titel}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
