@@ -4,10 +4,13 @@
 //     « vorbei », liens or de B3) : sur la carte sombre (--card) ET sur la nuit (--mx-nacht) ;
 //  ② les pastilles de la barre (.mx-bdg, fond --st-gefahr ou or) écrivent en nuit ;
 //  ③ Team : chaque aplat vert qui porte du blanc (compteurs, « Anträge & Belege », héros) tient ≥ 4,5:1 ;
-//  ④ (A 09:55Z) « Neue Benachrichtigung » (.nbell-ruf-k) : or clair dans la coque en sombre, 2,6 → 9,3:1 à l'écran.
+//  ④ (A 09:55Z) « Neue Benachrichtigung » (.nbell-ruf-k) : or clair dans la coque en sombre, 2,6 → 9,3:1 à l'écran ;
+//  ⑤ (A 09:59Z) avatars des Kontakte (MaHeute.jsx AV_FARBE, fonds --lila / --st-info / --st-ok / --st-warn, clairs en sombre) :
+//     initiale en nuit (.mx-av-f), « 14 » 1,95 → 9,15 et « 17 » 1,88 → 9,49:1 à l'écran.
 //  Mesuré à l'écran (sonde de contraste, 390 px, Heute 06:40 et Plan) : 3,1–3,6 → ≈ 9:1.
 //  Mutants tués : la bascule sombre de --mx-gold-tief retirée (①) ; .mx-bdg sans couleur sombre (②) ; un vert clair
-//  de l'image remis en sombre, p. ex. --mx-team-zahl:#1FD66A (③) ; la règle sombre de .nbell-ruf-k retirée (④).
+//  de l'image remis en sombre, p. ex. --mx-team-zahl:#1FD66A (③) ; la règle sombre de .nbell-ruf-k retirée (④) ;
+//  la classe .mx-av-f retirée des avatars colorés, ou sa règle sombre retirée (⑤).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -53,5 +56,13 @@ describe("Contraste en sombre, lu des jetons", () => {
     expect(MA_APP_CSS).toContain('[data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}');
     expect(kontrast(C.primSoft, KARTE)).toBeGreaterThanOrEqual(4.5);
     expect(kontrast(C.primSoft, NACHT)).toBeGreaterThanOrEqual(4.5);
+  });
+  it("⑤ avatars colorés des Kontakte : initiale en nuit en sombre, ≥ 4,5:1 sur --lila sombre", () => {
+    expect(MA_APP_CSS).toContain('[data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}');
+    const heute = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
+    expect(heute).toContain('className={AV_FARBE[i] ? "mx-av sm mx-av-f" : "mx-av sm"}');
+    const lila = /\[data-theme=dark\]\{--lila:(#[0-9A-Fa-f]{6})/.exec(stylesJs)[1];
+    expect(kontrast(NACHT, lila)).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast("#FFFFFF", lila)).toBeLessThan(4.5);   // le blanc d'avant n'y tenait pas
   });
 });

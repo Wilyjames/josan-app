@@ -244,6 +244,7 @@ export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
 
 // Kontakte : la rangée d'avatars de la palette (2, 14, 17) ; couleurs des canaux d'équipe par jetons
 // (ma-app-tokens.json, js_farbzuordnung) — le premier garde le nachtblau de .mx-av.
+// Fonds sémantiques : clairs en sombre (ce sont des couleurs de TEXTE de la maison) → l'initiale y passe en nuit (.mx-av-f, A 09:59Z).
 const AV_FARBE = [null, "var(--lila)", "var(--st-info)", "var(--st-ok)", "var(--st-warn)"];
 const kontaktZeile = (L) => {
   const gr = []; for (const k of L) { const lab = k.label || ""; const g = gr.find((x) => x.lab === lab); if (g) g.n.push(k.name); else gr.push({ lab, n: [k.name] }); }
@@ -349,7 +350,7 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
             <span className="mx-tx"><b>{z.k === "chat" ? z.t : tt(z.t)}</b><small>{(z.k === "kontakte" && kontakte.length ? kontaktZeile(kontakte) : z.k === "massnahme" ? massnahmeZeile(ms.einsatz || {}, zusatz)
               : z.k === "material" ? materialZeile(ms.material || {}, uebergaben) : "") || z.s}</small></span>
             {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
-              <span key={i} className="mx-av sm" style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
+              <span key={i} className={AV_FARBE[i] ? "mx-av sm mx-av-f" : "mx-av sm"} style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
             : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
             <Ic n="chev" />
           </button>))}
