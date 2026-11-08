@@ -275,3 +275,19 @@ gauche ; Plan et Stunden diffèrent entre eux de 14 px à cause de maPremium.js:
 - Téléphone : 12,11 % ; bandes de 240 px : en-tête/héros 19 %, barres 22 %, Verlauf bas 14–17 % (la palette
   liste 5 Schichten « geplant » de KW 46 avant les « geleistet », l'app 2 + 2 de KW 47 → tout le Verlauf décale).
 - Bureau par colonne : Stunden liste 7,66 %, panneau 9,39 %.
+
+## Contrôle sans seuil (A 05:15Z) — coque complète, sombre 390/1440, clair 768/1024
+
+Images `kontrolle-{plan,stunden}-dunkel-390-1440.jpg`, `kontrolle-{plan,stunden}-hell-768-1024.jpg`.
+Sombre : rendu correct (contrastes, avatars, puces, héros, barres). Ce qui casse, tout dans la feuille de la
+palette (1b), rien dans mon JSX :
+- `.mx-sc-a` (Ablehnen / Noch unsicher / Bestätigen) : déborde à 390 (« Bestätigen » coupé — plan.png est coupé
+  au même endroit) et se chevauche à 1024 (colonne étroite) ; pistes `1fr 1fr 1.35fr` sans `minmax(0,…)`.
+- 1024, Stunden : la puce « gebucht 14 · −1 verdrängt » (`.mx-mst`, nowrap) sort de la carte Urlaub.
+- 1024, Plan : l'icône « kopieren » chevauche le numéro SAP (`.mx-num`).
+
+## Lignes App.jsx de MA-DESIGN-2b (pour le train)
+
+L376 (import MQ2, Stunden, Plan) · L1458 (paletteVersen, DEV + paletteWelt) · L20005 (onChat sur MaPlan) ·
+L20011 (Stunden derrière MQ2.stunden, repli MaStunden) · L20494 (signature MaPlan : onChat=null) ·
+L20784 (`return(MQ2.plan?<Plan k={{…}}/>:(<>`) · L21217 (`</>));`). 22520 lignes.
