@@ -26,3 +26,16 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - dist : seed-prod-banc à 8 marques, exit 0. 0 trace de rolle:"Sakra", SEED_PALETTE, KA-118, pal-kf, MA-13. palette.demodata-*.js = bouchon de prod.
 - Mutant : glob eager remis → exit 1 (App-*.js : rolle:"Sakra") → TUÉ.
 → MAJEUR bobe LEVÉ sur 2b.
+
+## Contrôle court · e19ce129c4 (9hdj)
+- Delta propre depuis f1147cd749 : tokens.js (teamMa15Nacht, teamMa17Nacht), stil.js, Plan.jsx et deux bancs.
+- Hex neufs seulement dans tokens.js. Les hex de MaTeamHeld et de ma-app-tokens viennent de la coque, jugée à part.
+- Invariants OK ; ESLint 0 ; maDesign2 + ma-design + klassen + schrift : 111/111.
+- Mutants, 3/3 tués :
+  - P1 : ma15 Nacht retiré ;
+  - P2 : teinte ma17 Nacht foncée ;
+  - P3 : av2 remis sur --mx-team-unterweisung.
+- Notes :
+  - la coque incluse est f114, la coque finale est bb8e336ce4 ;
+  - la branche a avancé à 9a4402f8a6 (inventaire MA, jetons App.jsx L1442/L20011), non jugée ici.
+- Verdict : ACCEPTÉ.
