@@ -18,6 +18,9 @@ import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
 
+// « Do., 05.11. 09:10 » (maquette) : jour abrégé + date + heure de Berlin.
+const wochenZeit = (iso) => { const d = iso ? new Date(iso) : null; if (!d || isNaN(d.getTime())) return "";
+  const o = { timeZone: "Europe/Berlin" }; return d.toLocaleDateString("de-DE", { ...o, weekday: "short" }).replace(/\.?$/, ".") + ", " + d.toLocaleDateString("de-DE", { ...o, day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("de-DE", { ...o, hour: "2-digit", minute: "2-digit" }); };
 const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -54,7 +57,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
   // Maquette v22 : une Übergabe pas encore confirmée a sa carte, elle n'est pas (encore) une ligne du Verlauf.
-  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id)), [bewegungen, rueckgaben, maId, maName, uebergaben]);
+  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id))
+    // une Rückgabe acceptée apparaît déjà comme ligne « Rückgabe akzeptiert » : sa ligne « zurückgebracht » (même article, même chantier) double l'événement
+    .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle))), [bewegungen, rueckgaben, maId, maName, uebergaben]);
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>
@@ -308,7 +313,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
                     </b>
                     <small>
-                      {berlinZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
+                      {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
                   <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? "g" : "")}>

@@ -38,11 +38,12 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = (y * W + x) 
 const total = W * H;
 const strict = zaehle(0, H, 0, false) / total * 100;
 const tolOnly = zaehle(0, H, 0, true) / total * 100;
-let sum = 0;
+let sum = 0; const rows = [];
 for (let y0 = 0; y0 < H; y0 += BAND) {
   const y1 = Math.min(H, y0 + BAND); let best = Infinity, bd = 0;
   for (let dy = -DM; dy <= DM; dy += 2) { const n = zaehle(y0, y1, dy, false); if (n < best) { best = n; bd = dy; } }
-  sum += zaehle(y0, y1, bd, true, D);
+  const nb = zaehle(y0, y1, bd, true, D); sum += nb; rows.push({ y: Math.round(y0 / S), dy: Math.round(bd / S), pct: nb / (W * (y1 - y0)) * 100, anteil: nb });
 }
+if (process.env.BANDEN) for (const r of rows) console.log(`  y=${String(r.y).padStart(4)} css  décalage ${String(r.dy).padStart(3)}  écart ${r.pct.toFixed(1).padStart(5)} %  (${(r.anteil / total * 100).toFixed(2)} % du total)`);
 fs.writeFileSync(out, PNG.sync.write(D));
 console.log(`STRICT ${strict.toFixed(1)} % · TOL${R} ${tolOnly.toFixed(1)} % · BANDES+TOL${R} ${(sum / total * 100).toFixed(1)} %  → ${out}`);

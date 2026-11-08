@@ -42,6 +42,14 @@ export async function seedTank() {
   return tag(MA);
 }
 
+/** Die Uhr der Demo steht auf dem Zeitpunkt der Bildvorlage, solange `fn` läuft (die Dépôts stempeln `new Date()`). */
+async function mitUhr(iso, fn) {
+  const Echt = globalThis.Date; const fest = new Echt(iso).getTime();
+  class Fest extends Echt { constructor(...a) { if (a.length) super(...a); else super(fest); } static now() { return fest; } }
+  globalThis.Date = Fest;
+  try { return await fn(); } finally { globalThis.Date = Echt; }
+}
+
 /** Material : 4 Positionen bei dir (8 Teile, 2 Baustellen), 1 Übergabe am Einsatzort, Verlauf (mitgenommen / Rückgabe akzeptiert / abgelehnt). */
 export async function seedMaterial() {
   const { materialRepository } = await import("../material/repository.js");
@@ -50,11 +58,17 @@ export async function seedMaterial() {
   const raus = (a, menge, baustelle, extra = {}) => materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", menge, baustelle, wer: NAME, empfaenger: NAME, empfaengerId: MA, ...extra });
   const lampe = await art("Handlampe", "werkzeug"), horn = await art("Signalhorn", "signalmittel"), funk = await art("Funkgerät", "sonstiges");
   const gitter = await art("Absperrgitter", "absperrung"), kabel = await art("Kabeltrommel 25 m", "werkzeug"), bake = await art("Absperrbake", "absperrung");
-  await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); await raus(funk, 1, "BS-014"); await raus(gitter, 4, "BS-007");
+  // Daten wie auf material.png : Handlampe / Signalhorn Mo. 02.11. 06:20, Funkgerät Fr. 06.11. 06:40, Absperrgitter seit 28.10. mit Rückgabe bis Fr. 13.11.
+  await mitUhr("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
+  await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014"));
+  await mitUhr("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
   for (const [ok, grund] of [[true, "neues Foto"], [false, "Foto unscharf, bitte erneut senden"]]) {
-    await raus(kabel, 1, "BS-021");
-    const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
-    await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
+    const wann = ok ? "2026-11-05T08:10:00Z" : "2026-11-04T14:40:00Z";   // Do. 05.11. 09:10 / Mi. 04.11. 15:40 (Berlin)
+    await mitUhr(wann, async () => {
+      await raus(kabel, 1, "BS-021");
+      const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
+      await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
+    });
   }
   { // l'image ne montre, pour la Kabeltrommel, que les deux lignes de Prüfung (pas les deux sorties qui les précèdent)
     const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
