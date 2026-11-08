@@ -1363,3 +1363,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 08:52Z — SYNCHRONISATION (Wilfrid)
 Base fe359b50aa ; coque d90560a4d6. Ouvertes : B.k5 (250900 v3 bancs + ordre), B.perf (perf ACCEPTÉ xw88 ; ✅ 260700 05354761be en re-revue), B1-r5 (coque + .mx-team + pilules héros + FAB ; porte 19,80/14,08), B3 (3 correctifs c7374d0bbd en preuve), B.dispo (E1 + ② stable 12/12, 422k → recycler à 490k).
 Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoyée à A et C.
+
+## 09:00Z
+- B.perf ARCHIVÉE (perf 863089c7d2 + ✅ 260700 05354761be ACCEPTÉS kpwh). 250700 ACCEPTÉ 2/2 (amta) → prise k5 débloquée ; réserves D/P → B.k5 avec 250900 v3. KOMM b74046c7f4 ACCEPTÉ droits (y65l), ⑤ levée. B3 preuve en cours. Réponse A k3ye.
+- Ouvertes : B.k5, B1-r5, B3, B.dispo.
