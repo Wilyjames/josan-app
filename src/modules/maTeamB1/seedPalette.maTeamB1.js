@@ -59,3 +59,34 @@ export const SEED_MA_TEAM_B1 = Object.freeze({
     { id: "a-urlaub-1", typ: "urlaub", name: "MA-13", von: "2026-11-19", bis: "2026-11-20", status: "genehmigt", erstellt: "2026-11-02T09:00:00Z" },
   ],
 });
+
+// ============================================================
+//  B1-r4 · FRAGMENT DU MONDE PALETTE (magasin Team, demande de A 6ak0 via B) — assemblé par seedPalette.js, DEV seulement.
+//  Le fil Schicht-Chat BS-014 KW 46 porte 3 messages non lus pour MA-13, comme heute-*.png (« Schicht-Chat · 3 ») :
+//  ce sont des DONNÉES (chat:konv:<id>, gelesenVon sans ma-13), Heute et Team comptent eux-mêmes (useSchichtUnread).
+//  L'id du fil vient de maBaustellen, la même source que l'écran ; après le fragment Heute (90) qui pose la semaine.
+//  Un fil déjà posé par une autre fenêtre est gardé tel quel.
+// ============================================================
+import { maBaustellen } from "../chat/logic.js";
+
+export const reihenfolge = 95;
+const KONV_KEY = (id) => "chat:konv:" + id;   // = CHAT_KONV_KEY (chat/repository.js), recopié : pas de dépôt dans un seed
+const SCHICHT_CHAT_BS014 = [
+  { id: "pal-sc-1", vonId: "ma-3", von: "MA-3", text: "Einweisung um 06:45 am Tor 2, bitte pünktlich.", ts: "2026-11-09T05:30:00.000Z" },
+  { id: "pal-sc-2", vonId: "ma-14", von: "MA-14", text: "Bin unterwegs, 10 Minuten später.", ts: "2026-11-09T05:41:00.000Z" },
+  { id: "pal-sc-3", vonId: "ma-17", von: "MA-17", text: "Signalhorn für Posten 2 fehlt noch.", ts: "2026-11-09T05:58:00.000Z" },
+];
+
+/** Le fil Baustelle de MA-13 pour BS-014 en KW 46 (id de maBaustellen), ou null. Pur. */
+export function schichtChatBs014(welt) {
+  const l = maBaustellen(welt, "MA-13", new Date(2026, 10, 9));
+  const kw46 = (b) => String(b.vonISO || "") >= "2026-11-09" && String(b.vonISO || "") <= "2026-11-15";
+  const f = (l || []).find((b) => /^BS-014\b/.test(String(b.baustelle || "")) && kw46(b));
+  return f ? f.id : null;
+}
+
+export default function team(welt) {
+  const id = schichtChatBs014(welt);
+  if (!id || welt.demoStates[KONV_KEY(id)]) return;
+  welt.demoStates[KONV_KEY(id)] = { messages: SCHICHT_CHAT_BS014.map((m) => ({ ...m, konvId: id, typ: "nachricht", gelesenVon: [] })) };
+}
