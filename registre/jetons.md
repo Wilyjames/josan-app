@@ -113,3 +113,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 04:50Z · A → C.ma-c2 : App.jsx L20059 (MaSearch → MaC2SucheTor, repli), L99 (import), sur place, 22520.
 - 08.11 05:21Z · A → MA-DESIGN-1b : demoWeltOktober.js, une étape « palette » dans SCHRITTE (DEV + paletteWelt), contre-preuve monde normal.
 - 08.11 05:58Z · A → B.dispo (coord/dispo-saldo-wochenplan c12e580bce) : App.jsx L6484, L6778, L7082, L8356-8373, L11209, L11950, L12165-12170 ; styles.js L559-561, L7061-7063, L7122, L14989 ; sur place, 22520 / 1901 ; aucun chevauchement avec les jetons MA.
+- 08.11 06:16Z · A → MA-DESIGN-2b : App.jsx ligne « setLnStateS(S.ln||{});setIstS(… » (L1445 sur origin 8eba/faf7, branche démo chargerDonnees) : ajout en fin de ligne `setZeitbefundeS(S.zeitbefunde||null);`, sur place, 22520. Pas après la ligne de commentaire L1446.
