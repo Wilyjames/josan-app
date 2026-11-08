@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { fgOffen, verfuegbarkeitOffen, schichtPhase } from "./logic.js";
+import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
@@ -118,7 +118,9 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         tuer: () => { try { const el = document.querySelector('[data-anker="sakra-mappe-einweisung-stand"],[data-anker="sakra-mappe"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } } });
     }
     for (const s of heute) {
-      if (schichtPhase(s, zeit).phase === "nach") continue;   // une Schicht finie ne demande plus de PSA ni de Präsenz
+      // A 15:43Z (DÉCIDÉ, remplace L3 36b808c3a5) : c'est l'image qui fait foi (heute-nach.png). Une PSA ou une Präsenz
+      // jamais confirmée reste DUE après la fin de la Schicht — sinon l'app cache une obligation non remplie. Ce qui
+      // disparaît, c'est ce qui a été FAIT (psaq / anwesen), à toute heure.
       if (psaq && psaq[s.id]) done++;
       else {
         // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).

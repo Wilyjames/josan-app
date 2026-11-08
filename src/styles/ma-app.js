@@ -1127,6 +1127,14 @@ export const MA_APP_CSS = `
    rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
+/* M1b-1 (A 15:36Z, css1 ic-320.png) : dans la tuile de 32 px, l'amorce empilait 🎓 et « 0 / 1 » sur 3 lignes (48 px dans
+   32). Le bouton de l'amorce couvre désormais TOUTE la ligne (sa cible ≥ 44 px, y compris sous la règle tablette R35) ;
+   son icône se pose sur la tuile vide (16 px de marge de ligne + la moitié de 32 − 17), et le compte se range au bout de
+   la ligne, sur une ligne, comme les compteurs des autres lignes (.mx-cnt). Rien ne déborde de la tuile. */
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;gap:0;width:auto;height:auto;min-width:0;min-height:0;padding:0 0 0 calc(16px + (32px - 17px) / 2);border:0;border-radius:0;background:transparent;color:var(--mx-gold-tief);box-shadow:none}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss:focus-visible{box-shadow:var(--ring)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"] .mx-ri .tut-anstoss-stand{position:absolute;top:50%;right:var(--sp-3);bottom:auto;left:auto;transform:translateY(-50%);min-width:0;padding:0;background:none;box-shadow:none;white-space:nowrap;font-size:var(--mx-fs-sm);font-weight:var(--fw-text);line-height:1.2;color:var(--tx-muted)}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:has(.tut-anstoss-stand){padding-right:calc(var(--sp-3) + 4em)}
 /* C ebhm (A 13:30Z) : « Neue Benachrichtigung » (.nbell-ruf de NotificationBell, position fixed au téléphone, absolute au
    bureau) recouvrait le héros à 10:00. Dans l'en-tête de la palette elle entre DANS LE FLUX : une ligne pleine sous le
    salut, qui pousse le contenu, rien de masqué (320 / 390 / 1440). L'enveloppe de la cloche s'efface (display:contents)
@@ -1134,6 +1142,10 @@ export const MA_APP_CSS = `
 .maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
 .maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
 .maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* P1 (C coque 8728, A 16:12Z) : dans l'en-tête (.mx-top), la remise à zéro « .maapp :where([class*="mx-"] button,…) »
+   (0,1,0, plus tardive) effaçait la marge intérieure du corps de la bannière (.nbell-ruf-b, styles.js) : texte à 3 px du
+   bord. La palette la rend, en jetons. */
+.maapp .mx-top .nbell-ruf-b{padding:var(--sp-2) var(--sp-3)}
 /* A 14:22Z (DÉCIDÉ) : elle se retire seule, sans bloquer — entrée puis repli en douceur, calés sur les 9 s de la cloche
    (RUF_MS, NotificationBell.jsx) : à 9 s elle est déjà repliée quand React la retire. Sans mouvement si l'appareil le demande. */
 @keyframes mx-ruf{0%{opacity:0;max-height:0;margin-top:0}6%,88%{opacity:1;max-height:calc(var(--sp-7) * 3);margin-top:var(--sp-2)}100%{opacity:0;max-height:0;margin-top:0}}

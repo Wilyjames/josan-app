@@ -143,9 +143,11 @@ describe("Heute · écrans", () => {
     expect(MA_CABLAGE_CSS).toContain("@media (max-width:360px)");
     expect(MA_CABLAGE_CSS).not.toMatch(/[;{]min-width:\s*(3[3-9]\d|[4-9]\d\d)px/);
   });
-  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach ; calcul dans aufgabenQuellen.js depuis le 08.11)", () => {
+  // A 15:43Z (DÉCIDÉ) : remplace L3 (36b808c3a5) — l'image prime. Le comportement se juge dans
+  // heute-nach-faellig-bleibt.test.jsx (une PSA / Präsenz non faite reste due après la fin de la Schicht).
+  it("④ une Schicht finie ne fait PAS disparaître un dû non fait (l'image prime sur L3)", () => {
     const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
-    expect(q).toContain('if (schichtPhase(s, zeit).phase === "nach") continue;');
+    expect(q).not.toMatch(/phase === "nach"\) continue/);
   });
   it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");

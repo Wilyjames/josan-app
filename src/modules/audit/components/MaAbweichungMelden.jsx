@@ -55,12 +55,16 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 export default function MaAbweichungMelden({
   me = null, weeks = null, toast = null, nurLesen = false, onFoto = null, jetzt = null,
+  // 08.11.2026 · MA-DESIGN (inventaire n°6 et n°34) : `palette` = monté dans la feuille « Abweichung melden » de l'app MA.
+  // Cette feuille porte déjà le titre : le formulaire s'ouvre directement, sans répéter le titre ni le bouton d'ouverture,
+  // avec les boutons de la palette (.mx-btn line / pri). Abbrechen, comme un envoi réussi, ferme la feuille (onZu).
+  palette = false, onZu = null,
 }) {
   const qc = useQueryClient();
   const name = txt(me && me.name);
   const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
 
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(!!palette);
   const [titel, setTitel] = useState("");
   // `null` = il n a pas touche au champ, et la proposition du jour tient ;
   // une CHAINE VIDE = il l a efface expres. Les confondre rendait le champ
@@ -99,7 +103,8 @@ export default function MaAbweichungMelden({
   const schliessen = useCallback(() => {
     setOffen(false); setTitel(""); setOrt(null); setWann(heute);
     setBeschreibung(""); setFoto(null);
-  }, [heute]);
+    if (palette && typeof onZu === "function") onZu();
+  }, [heute, palette, onZu]);
 
   const senden = useCallback(async () => {
     if (!kannSenden || busy) return;
@@ -153,7 +158,7 @@ export default function MaAbweichungMelden({
   return (
     <div className="mam" data-anker="ma.abweichung">
       <div className="mam-kopf">
-        <b className="mam-t">{tt("Abweichung melden")}</b>
+        <b className="mam-t">{palette ? tt("Gemeldet") : tt("Abweichung melden")}</b>
         <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
       </div>
       <p className="mam-s">
@@ -161,7 +166,7 @@ export default function MaAbweichungMelden({
       </p>
 
       {!offen
-        ? <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.oeffnen"
+        ? <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
           onClick={() => setOffen(true)} disabled={nurLesen}
           title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
           {tt("Abweichung melden")}</button>
@@ -212,9 +217,9 @@ export default function MaAbweichungMelden({
               : null}
 
             <div className="mam-akt">
-              <button type="button" className="mam-btn" data-anker="ma.abweichung.abbrechen"
+              <button type="button" className={palette ? "mx-btn line" : "mam-btn"} data-anker="ma.abweichung.abbrechen"
                 onClick={schliessen} disabled={busy}>{tt("Abbrechen")}</button>
-              <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.senden"
+              <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.senden"
                 onClick={senden} disabled={busy || !kannSenden}
                 title={kannSenden ? "" : tt(grund)}>{tt("Melden")}</button>
             </div>
