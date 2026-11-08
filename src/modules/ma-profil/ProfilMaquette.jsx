@@ -81,6 +81,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ui = uiRoh || {};
   const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   const nurLesenFeld = nurLesen ? { readOnly: true, disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
+  // États d'erreur des champs (charte premium) : un champ obligatoire refusé reçoit aria-invalid (anneau --st-gefahr, profilStil.js) en plus du toast ;
+  // il s'efface dès qu'on le retape.
+  const [bad, setBad] = useState({});
+  const markBad = (id) => setBad((b) => ({ ...b, [id]: true }));
+  const klar = (id) => setBad((b) => (b[id] ? { ...b, [id]: false } : b));
   const sperrHinweis = () => toast(tt(MA_ANSICHT_SPERRWORT), "warn");
   const meId = me ? me.id : null;
   const nm = (me && me.name) || name;
@@ -165,7 +170,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const meineQ = qualisVon(qualis, me.id);
   const addQuali = async () => {
     if (nurLesen) return sperrHinweis();
-    const n = clean(qn); if (!n) return toast(tt("Bezeichnung angeben"), "warn");
+    const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
     try {
       let fileId, fname;
@@ -197,8 +202,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
     if (viewAs) return sperrHinweis();
-    if (p1.length < 6) return toast(tt("Passwort: mindestens 6 Zeichen"), "warn");
-    if (p1 !== p2) return toast(tt("Passwörter stimmen nicht überein"), "warn");
+    if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
+    if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
     setBusyPw(true); const { error } = await supabase.auth.updateUser({ password: p1 }); setBusyPw(false);
     if (error) return toast(error.message, "warn");
     setP1(""); setP2(""); toast(tt("Passwort geändert"));
@@ -261,7 +266,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
   const problemMelden = async () => {
     if (nurLesen) return sperrHinweis();
-    const text = clean(ukText); if (!text) return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn");
+    const text = clean(ukText); if (!text) { markBad("untTx"); return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn"); }
     if (ukSendetRef.current) return;
     ukSendetRef.current = true; setUkSendet(true);
     try {
@@ -424,7 +429,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Bezeichnung (z. B. Sehtest G25)")}
-            <input id="nwN" value={qn} onChange={(e) => setQn(e.target.value)} {...nurLesenFeld} />
+            <input id="nwN" value={qn} aria-invalid={bad.nwN ? "true" : undefined} onChange={(e) => { setQn(e.target.value); klar("nwN"); }} {...nurLesenFeld} />
           </label>
           <label className="mx-fld">
             {tt("Ablaufdatum")}
@@ -559,11 +564,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       <div className="mx-pfs-b">
         <label className="mx-fld">
           {tt("Neues Passwort")}
-          <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
+          <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} aria-invalid={bad.pw1 ? "true" : undefined} onChange={(e) => { setP1(e.target.value); klar("pw1"); }} />
         </label>
         <label className="mx-fld">
           {tt("Wiederholen")}
-          <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
+          <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} aria-invalid={bad.pw2 ? "true" : undefined} onChange={(e) => { setP2(e.target.value); klar("pw2"); }} />
         </label>
         <div className="mx-prof-row">
           <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
@@ -634,7 +639,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
         <label className="mx-fld">
           ⚠ Problem in der Unterkunft melden
-          <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} onChange={(e) => setUkText(e.target.value)} {...nurLesenFeld} />
+          <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
         <button className="mx-btn line full" data-anker="ma-unterkunft-problem" {...gesperrt} disabled={ukSendet || !!gesperrt.disabled} title={ukSendet ? tt("Wird gesendet …") : (gesperrt.title || undefined)} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>
       </div>

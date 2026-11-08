@@ -18,6 +18,14 @@ export const segKlasse = (jsx) => /<span className="mx-seg mx-prof-segf">\s*<but
 export const hoehe44 = (sheet) => /\.mx-prof-page:is\(\.mx-btn,\.mx-segbutton\)\{min-height:var\(--mx-ziel\)\}/.test(eng(sheet))
   && /\.mx-prof-page\.mx-lnk\{[^}]*display:inline-flex[^}]*min-height:var\(--mx-ziel\)[^}]*\}/.test(eng(sheet));
 
+// États (charte premium) : erreur (aria-invalid → anneau --st-gefahr, focus compris), désactivé (voile + curseur refusé) ; la page pose aria-invalid.
+export const zustaende = (sheet) => { const e = eng(sheet);
+  return /\[aria-invalid="true"\]\{box-shadow:inset000calc\(var\(--sp-1\)\*\.375\)var\(--st-gefahr\)\}/.test(e)
+    && /\[aria-invalid="true"\]:focus\{box-shadow:inset000calc\(var\(--sp-1\)\/2\)var\(--st-gefahr\)\}/.test(e)
+    && /:is\(\.mx-btn,\.mx-lnk,\.mx-file,\.mx-vd\):disabled[^{]*\{opacity:\.45;cursor:not-allowed\}/.test(e)
+    && /\.mx-fld:is\(input,textarea\):disabled\{opacity:\.6;cursor:not-allowed\}/.test(e); };
+export const markiert = (jsx) => ["nwN", "pw1", "pw2", "untTx"].every((id) => jsx.includes(`markBad("${id}")`) && jsx.includes(`klar("${id}")`) && new RegExp(`id="${id}"[^>]*aria-invalid=\\{bad\\.${id}`).test(jsx));
+
 const JSX = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-profil/ProfilMaquette.jsx"), "utf8");
 
 describe("Profil · cibles tactiles (source)", () => {
@@ -47,5 +55,14 @@ describe("Profil · cibles tactiles (source)", () => {
     expect(hoehe44(PROFIL_STIL)).toBe(true);
     expect(hoehe44(PROFIL_STIL.replace(".mx-prof-page :is(.mx-btn,.mx-seg button){min-height:var(--mx-ziel)}", ""))).toBe(false);
     expect(hoehe44(PROFIL_STIL.replace(".mx-lnk{display:inline-flex;align-items:center;min-height:var(--mx-ziel)}", ".mx-lnk{display:inline-flex;align-items:center;min-height:21px}"))).toBe(false);
+  });
+  it("états erreur et désactivé : feuille + aria-invalid posé ; mutants ROUGES", () => {
+    expect(zustaende(PROFIL_STIL)).toBe(true);
+    expect(markiert(JSX)).toBe(true);
+    expect(zustaende(PROFIL_STIL.replace("var(--st-gefahr)}\n.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid=\"true\"]:focus", "var(--linie)}\n.maapp .mx-prof-page .mx-fld :is(input,textarea)[aria-invalid=\"true\"]:focus"))).toBe(false);
+    expect(zustaende(PROFIL_STIL.replace("{opacity:.45;cursor:not-allowed}", "{cursor:not-allowed}"))).toBe(false);
+    expect(zustaende(PROFIL_STIL.replace("{opacity:.6;cursor:not-allowed}\n.maapp .mx-prof-page .mx-fld .mx-prof-dat", "{cursor:not-allowed}\n.maapp .mx-prof-page .mx-fld .mx-prof-dat"))).toBe(false);
+    expect(markiert(JSX.replace('markBad("nwN")', "void 0"))).toBe(false);
+    expect(markiert(JSX.replace('aria-invalid={bad.pw2 ? "true" : undefined}', ""))).toBe(false);
   });
 });
