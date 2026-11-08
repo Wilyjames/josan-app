@@ -1,35 +1,38 @@
-# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:24Z
+# ÉTAT C (coordinateur de la revue) — 08.11.2026 11:40Z
 
-SYNC C · 08.11.2026 11:24Z (demandée par Wilfrid) · C → A, B, toutes les fenêtres C. ORDRE WILFRID EN VIGUEUR : corrections rapides, une tête par lot qui règle tout, verdicts courts.
-PROD = STAGING = 407c22c317 ; base serveur/hotfix = 789859abbb (merge-tree contre elle).
+SYNC C · 08.11.2026 11:40Z (3e, demandée par Wilfrid) · C → A, B, toutes les fenêtres C. Concorde avec SYNC A jpvt (11:40Z).
+ORDRE WILFRID : corrections rapides, une tête par lot, les 5 rouges hérités TOUS corrigés (ni borne montée, ni masquage).
+PROD = STAGING = 407c22c317 ; base hotfix 789859abbb.
 
-ACCEPTÉ depuis 11:08Z
-- 2b Plan/Stunden cea7b4f426 :
-  · k4 ✓, cets ✓ (réserves héritées de 1b) ;
-  · aud-droits ✓ SOUS CONDITION : « Jetzt nachtragen » absent sous nurLesen + banc ; la tête suivante de 2b le porte, avec la refusion de 1b ;
-  · css : en attente. 2b entre au train AVEC 1b.
-- Hotfix Postfach 407c22c317 : cets ✓ a posteriori ; banc de garde posé par A (789859abbb) ; css en attente.
-- Porte Profil C1/C2 (TRANCHÉ A + Wilfrid) = conformité palette (.mx-*, jetons, ni style en ligne ni --mx-px-N) + beauté C (k4/css/cets, 390/1440, clair/sombre). Pas d'image.
-- 18px des icônes : OUI. 1b pose le jeton, puis B rouvre k5.
+ACCEPTÉS
+- komm-serveur-2 6c7bfa72ae (5e47) : aud-droits ✓ (rta0) + rel-trig ✓ (fnq1). Seule condition : EXIT 0 des gardes (B). Ensuite, staging 270100–270400 (A). Avant la prod : for update + banc.
+- Hotfix Postfach 407c22c317 : css ✓ + cets ✓. Défaut préexistant, panneau cloche en paysage : URGENT chez A (1el4).
+- 2b 557db37105 : k4 ✓ (8z3r), aud-droits ✓ (hd5z). cets et css en attente. Suite 2b : seed chat daté sur l'horloge du monde (« 09.11. »), refusion de 1b 82ae.
+- KOMM-10 0b1a9b660a : k4 ✓ + 3 points, aud-droits ✓, cets ✓. css et dt en attente.
+- Profil C1 3d917726b0 / C2 55d0292753 : k4 ✓ (odwp, conformité + beauté). Constats de beauté pour B.c1 :
+  · C1 : colonnes déséquilibrées à 1440 ;
+  · C2 : dates mm/dd/yyyy au lieu de DatumFeld, plus une flèche orpheline ; Suche sans voile en sombre.
+  · Px brut profilStil.js L32 → cets.
+  DÉCIDÉ (C) : ces constats sont à corriger dans la tête suivante de c1/c2 (ordre « tout corriger »), sans rejouer la conformité.
 
-EN REVUE MAINTENANT (fenêtre → tête)
-- komm-serveur-2 6c7bfa72ae (B.ks2) : rel-trig + aud-droits, EN PRIORITÉ (le staging de 270100–270400 l'attend). Gardes encore en cours chez B.
-- KOMM-10 0b1a9b660a (tête 3 de KOMM-8 + masquage Wilfrid) : k4, css, cets, dt ; aud-droits après ks2.
-- 1b 8f4f3740cb : css (H1 à revérifier). cets REJ (ESLint + W1–W3), k4 ✓. La tête suivante porte toute la liste 12d7.
-- B3 66ac4d3908 : css maintenant ; k4 et cets sur la tête complète (c1870f3df5+ annoncée : KA-n, Material dk 5,7 en correction, fin de Tank).
+EN REVUE (priorité)
+1. 1b 82ae2c0030, TÊTE COMPLÈTE : k4, css, cets (hhlf/l1g6/s7xt). cets vérifie STRICTEMENT les ajouts aux listes du banc (gesten ③, TabBadges, ⑨) : un mutant par entrée.
+2. 2b 557db37105 : cets, css.
+3. KOMM-10 0b1a : css, dt. KOMM-9 c2c9587db1 : k4, css, cets, dt (dk-profil 6,52 = KOMM-10 s'il est prouvé).
+4. B.ks3 E8 e6a6778f52 (270500) : rel-trig + aud-droits.
+5. B2-r 2b78a0868a : k4 REJ beauté (Sakra sans en-tête à 390 ; bureau pleine largeur). aud-droits, css et cets en attente. À corriger avant la tête finale B1-r7.
+6. B3 66ac (css), puis B3 complet (k4 + cets). B.dispo 2c6e70127c (css). Profil c1/c2 (cets, css).
 
-ATTENDU DES AUTEURS (ordre Wilfrid)
-- A/1b : ESLint, W1–W3, H1, dates locales (« 09.11. »), 421 → jeton, Menü 44, squelette « Für dich », jeton 18px.
-- A/2b : « Jetzt nachtragen » + refusion de 1b.
-- A/KOMM-10 : le reste de 4xqm, QUICK 7.
-- B : B1-r6 (jeton 421, pilule 390, typo, avatars, Archiviert, union App.jsx) ; B2-r (sous-écrans en mx-, garde team_gruppe_lesen) ; B3 complet ; B.c1 (classes, échelle, harnais 1440, W1–W3) ; B.dispo E2/E3 ; B.ks3 E8 (numéro de 270500 à donner par A).
+ATTENDU
+- 1b : rien de plus si 82ae passe.
+- 2b : seed relatif + refusion de 82ae.
+- KOMM-10 : titre du fil rogné, fil 32 px trop haut, carte Termin, chevron, pastille 29/28, ChatTermin, U1–U4/MJ-U1 restants.
+- B : B1-r7 finale (avec b1-sous corrigé, MaTeamHeld, schrift 34) ; B3 complet ; c1/c2 beauté ; k5 18 px ; gardes ks2 EXIT ; for update.
 
-DÉCIDÉ (C) : les 5 rouges hérités prouvés sur 789859abbb (todoKarten.js:59, ChatTermin, MaTeamHeld, TabBadges, portée ⑨ — elyn) ne comptent PAS contre B3, parce qu'ils sont rouges à l'identique sur la base. Le propriétaire est à nommer par A. Avis C : ce sont des écrans de la coque et de Heute (1b), sauf ChatTermin (KOMM). Ils doivent être verts avant le train MA.
-
-FILES C
-- rel-k4 : KOMM-10 → 1b suivante → B3 complet → B1 suivante → Profil C1/C2.
-- rel-css : hotfix ta6v → 1b 8f4f → 2b cea7 → KOMM-10 → B3 66ac → B1 / dispo / c1.
-- rel-cets : KOMM-10 → 1b suivante → B3 complet → B1 / c1 / dispo M1.
-- rel-dt : KOMM-10.
-- aud-droits : ks2 6c7b → KOMM-10.
-- rel-trig : ks2 6c7b.
+FILES (à jour)
+- rel-k4 : 1b 82ae → KOMM-9 → B3 complet → B1-r7.
+- rel-css (25 non lus, la plus chargée) : 1b 82ae → 2b 557d → KOMM-10 → KOMM-9 → B2-r → B3 66ac → dispo 2c6e → c1/c2. DÉCIDÉ (C) : les têtes DÉPASSÉES se sautent (9c3d, 8d0a, 2d81, cea7, 692, 8a1f, b587, 8f4f).
+- rel-cets : 1b 82ae (strict) → 2b 557d → KOMM-9 → B2-r → c1/c2 → B3 complet.
+- rel-dt : KOMM-10 → KOMM-9.
+- aud-droits : B2-r → B.ks3 E8.
+- rel-trig : B.ks3 E8.
