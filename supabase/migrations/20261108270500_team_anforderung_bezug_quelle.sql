@@ -24,11 +24,23 @@
 --  ③ team_anforderungen_lesen (Dispo) et team_fuer_dich_lesen (MA) (recopiées de
 --    203000, seuls ajouts les blocs « 270500 ») : chaque Anforderung gagne
 --    'quelle' = { konv, art, name, gruppe_typ, nachricht, n, m } ou null ;
---    n = Empfänger erledigt, m = Empfänger gesamt — rendus au panneau Dispo seul
---    (il les lit déjà : erledigt / gesamt) ; chez le MA n = m = null (jamais le
---    statut des collègues). Lecteur sans droit sur la source : quelle = null ET
+--    n / m comptés CÔTÉ SERVEUR à la lecture (règle A 8g45), dans
+--    team_anforderungen_lesen :
+--      m = destinataires ACTIFS (team_anforderung_empfaenger dont le compte est
+--          encore un compte MA actif, team_ma_konto : ni retiré/ausgetreten, ni
+--          archivé/désactivé, ni Testkonto) ;
+--      n = parmi eux, ceux dont la réponse est faite au sens de la source :
+--          Schwarzes Brett → lecture confirmée = Anforderung erledigt
+--            (aushang_lesebestaetigung ; la lecture Brett elle-même vit en KV) ;
+--          groupe Unterweisung → unterwiesen (Lesebestätigung du message source
+--            bezug.nachricht, team_gruppen_bestaetigungen, message du groupe,
+--            avec bestaetigung, non retiré) OU signée = erledigt ;
+--          autre → erledigt.
+--      m = 0 → n = m = null : pas de « n von m », la ligne d'avant reste.
+--    Rendus au panneau Dispo seul ; chez le MA n = m = null (jamais le statut
+--    des collègues). Lecteur sans droit sur la source : quelle = null ET
 --    details.bezug sans konv / quelle / nachricht (aucune trace de la source).
--- DROITS : aucun grant élargi. La nouvelle fonction est fermée au client
+-- DROITS : aucun grant élargi. Les nouvelles fonctions sont fermées au client
 -- (revoke public, anon, authenticated ; service_role). Les trois RPC gardent
 -- leurs grants. Pas de table, pas de DELETE, pas de trigger.
 -- Banc : src/__tests__/komm-e8-bezug/anforderung-bezug-pglite.test.js (KE8_ROT=1 : rouge).
@@ -198,11 +210,21 @@ begin
       'erledigt', (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id and e.status = 'erledigt'),
       'ueberfaellig', (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id and e.status = 'offen' and a.frist <= now()),
       'erinnert', (select coalesce(sum(e.erinnert_zahl), 0) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id),
-      -- 270500 : la source, si ICH peut la lire ; n / m = erledigt / gesamt.
-      'quelle', (select q || jsonb_build_object(
-          'n', (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id and e.status = 'erledigt'),
-          'm', (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id))
-        from (select public.team_anforderung_quelle(a.details -> 'bezug', ich) as q) s where q is not null),
+      -- 270500 : la source, si ICH peut la lire ; n / m selon la règle A 8g45.
+      -- m = destinataires actifs (team_ma_konto) ; n = réponse faite au sens de la source ; m = 0 → n = m = null.
+      'quelle', (select q || case when z.m > 0 then jsonb_build_object('n', z.n, 'm', z.m) else jsonb_build_object('n', null, 'm', null) end
+        from (select public.team_anforderung_quelle(a.details -> 'bezug', ich) as q) s
+        cross join lateral (select count(*) as m,
+                 count(*) filter (where e.status = 'erledigt'
+                   or (s.q ->> 'gruppe_typ' = 'unterweisung' and s.q ->> 'nachricht' is not null
+                       and exists (select 1 from public.team_gruppen_bestaetigungen b
+                                     join public.team_gruppen_nachrichten gn on gn.id = b.nachricht
+                                    where b.nachricht = s.q ->> 'nachricht' and b.profil = e.profil
+                                      and gn.gruppe::text = substr(s.q ->> 'konv', 8)
+                                      and gn.bestaetigung and gn.zurueckgezogen is null))) as n
+            from public.team_anforderung_empfaenger e
+           where e.anforderung_id = a.id and public.team_ma_konto(e.profil)) z
+        where q is not null),
       'empfaenger', (select coalesce(jsonb_agg(jsonb_build_object(
           'profil', e.profil, 'name', public.team_anzeige_name(p.name, p.email), 'mitarbeiter_id', p.mitarbeiter_id,
           'status', case when e.status = 'offen' and a.frist <= now() then 'ueberfaellig' else e.status end,
