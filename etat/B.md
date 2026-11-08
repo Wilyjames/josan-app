@@ -1209,3 +1209,8 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - ACCEPTÉS : design-css a06b9cc63e (C.rel-css 3wd8) ; kopfzeile-viewas 6f13c44ce5 (C.aud-droits vvbg, final ; C.rel-dt attendu) ; r3638 2d28a2055b (C.rel-dt arxy). Pose chez A.
 - Relance (hrvz) : aucune fenêtre B coupée à reprendre ; liste envoyée à A.
 - Wilfrid (vg7k) : écart toléré si aucun défaut de beauté, aucun problème serveur, aucun problème plus tard.
+
+## 06:36Z
+- Base coord/hotfix-accueil 9f5a2c069c (design-css de Wilfrid fusionné). Transmise à B.dispo, B.k5 et B.k7-s.
+- B.dispo : jeton appliqué (35ad4e4481) ; Mein Konto refait (8d0a7249e9 : 1 bandeau, 4 sauts) ; refusion sur 9f5a2c069c ; RENDU à venir chez C.rel-css.
+- B.k7-s : a, d, f faits (260800, 260900, 260950) ; g = 260960 dispo_status_lesen (accord B).
