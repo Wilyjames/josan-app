@@ -18,7 +18,8 @@ const [, , png, uhr, tab = "heute", w = "390", port = "5173", echelle = "1"] = p
   const wort = { heute: "Heute", plan: "Plan", stunden: "Stunden", team: "Team", tank: "Tank", material: "Material" }[tab] || tab;
   const knopf = p.locator(".tabbar button, .mx-tabbar button, nav button").filter({ hasText: new RegExp("^\\s*" + wort) }).last();
   if (await knopf.count()) await knopf.click();
-  await p.waitForTimeout(2500);
+  // la bannière « Neue Benachrichtigung » du harnais de dev reste ~5 s : on attend qu'elle parte (A, 04:24Z)
+  await p.waitForTimeout(6500);
   await p.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button').forEach((x) => { try { x.click(); } catch { /* rien */ } }));
   await p.waitForTimeout(600);
   const h = await p.evaluate(() => document.documentElement.scrollHeight);
