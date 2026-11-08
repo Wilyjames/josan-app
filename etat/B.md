@@ -1045,3 +1045,18 @@
 - 09nv : 1a (dérogation !important bornée à .teamapp, compteur figé) ; 2 voie 2.
 - Demandé à A : SHA du style de A1, jetons B1/B3.
 - B.design : fusionner d74040e7a0, et vérifier les collisions de basis.js.
+
+## 03:41Z — DÉCISIONS DE WILFRID : « décide tout selon ton vorschlag »
+- 13 points envoyés à A, dont :
+  - Ist ±15 min toujours « prüf » (sans auto) ;
+  - Team MA en (a) ;
+  - Gesendet : libellé « Gesendet », « abgelehnt » en couleur de refus ;
+  - palettes : voie 2 / 1a / voie 2 ;
+  - reset de base et préfixes corrigés par A1 ;
+  - unentziehbar : le client s'aligne sur le serveur ;
+  - CHECK Tank → B.k5 ;
+  - plages : k5 250xxx, k7 260xxx ;
+  - jeton B2 étendu ;
+  - G7 : lecture et confirmation seulement ;
+  - D4, D6 et D8 selon la carte.
+- Numéros, jetons, pose et déploiement : A seul.
