@@ -32,9 +32,12 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 import { Emo } from "../Emo.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import ZeitFeld from "../../../components/ZeitFeld.jsx";
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
+/** « 7:00 » → « 07:00 » : l'input time (ZeitFeld) ne lit que HH:MM. */
+const hhmm = (v) => (/^\d:\d\d$/.test(String(v || "")) ? "0" + v : String(v || ""));
 
 /** Was die Palette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -471,8 +474,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const binSakra = !!(sak && gleicherName(sak.name, name));
   const geplant = geplanteSchicht(e);
   const [istAuf, setIstAuf] = useState(false);
-  const [von, setVon] = useState(() => (ist[e.id] && ist[e.id].von) || e.von || "");
-  const [bis, setBis] = useState(() => (ist[e.id] && ist[e.id].bis) || e.bis || "");
+  const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
+  const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
   const psa = useMemo(() => psaFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
   const safe = useMemo(() => safeFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
   const t = treffpunktTeile(e.tp);
@@ -638,8 +641,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             </div>
             {istAuf && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
-                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
-                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
                 <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}

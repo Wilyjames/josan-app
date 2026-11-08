@@ -2,7 +2,7 @@
 //  08.11 · MA-DESIGN-2c (A 15:05Z / 16:12Z, CHARTE PREMIUM) — formulaires et flèches de Plan et Stunden.
 //   ① aucun contrôle natif hors palette : ni `<input type="date"`, ni `<select`, ni `confirm(` / `alert(` dans Plan.jsx
 //      et Stunden.jsx ; le LN (feuille « Leistungsnachweis hochladen ») prend von/bis par DatumFeld, le champ de date
-//      de la maison (inventaire n°4, agenten-datumfeld ③) ;
+//      de la maison (inventaire n°4, agenten-datumfeld ③) ; Ist von/bis par ZeitFeld (KOMM-11) ;
 //   ② LN : « bis » avant « von » → aria-invalid, message role=alert, envoi désactivé AVEC son motif (title) ;
 //   ③ stil.js : le champ de date dans .mx-fld a la forme de la palette (46, rayon 12, cible ≥ --mx-ziel) et les états
 //      focus (--akzent), erreur (--st-gefahr), désactivé (--grund / --tx-muted), lecture seule — jetons seulement ;
@@ -42,11 +42,11 @@ const pfeile = (src) => {
 };
 const regel = (css, sel) => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i + sel.length + 1, css.indexOf("}", i)); };
 const zustaende = (css) => ({
-  form: /height:calc\(var\(--mx-ziel\) \+ var\(--sp-1\) \/ 2\)/.test(regel(css, ".maapp .mx-fld .mx-q-datum")) && /min-height:var\(--mx-ziel\)/.test(regel(css, ".maapp .mx-fld .mx-q-datum")) && /border-radius:calc\(\(var\(--r-s\) \+ var\(--r-m\)\) \/ 2\)/.test(regel(css, ".maapp .mx-fld .mx-q-datum")),
-  focus: /--akzent/.test(regel(css, ".maapp .mx-fld .mx-q-datum:focus-within")),
-  fehler: /--st-gefahr/.test(regel(css, '.maapp .mx-fld :is(input,textarea)[aria-invalid="true"],.maapp .mx-fld .mx-q-datum:has(input[aria-invalid="true"])')),
-  aus: /--grund/.test(regel(css, ".maapp .mx-fld :is(input,textarea):disabled,.maapp .mx-fld .mx-q-datum.aus")),
-  lesen: /dashed/.test(regel(css, ".maapp .mx-fld :is(input,textarea):read-only:not([type=date]):not(:disabled)")),
+  form: /height:calc\(var\(--mx-ziel\) \+ var\(--sp-1\) \/ 2\)/.test(regel(css, ".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit)")) && /min-height:var\(--mx-ziel\)/.test(regel(css, ".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit)")) && /border-radius:calc\(\(var\(--r-s\) \+ var\(--r-m\)\) \/ 2\)/.test(regel(css, ".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit)")),
+  focus: /--akzent/.test(regel(css, ".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):focus-within")),
+  fehler: /--st-gefahr/.test(regel(css, '.maapp .mx-fld :is(input,textarea)[aria-invalid="true"],.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[aria-invalid="true"])')),
+  aus: /--grund/.test(regel(css, ".maapp .mx-fld :is(input,textarea):disabled,.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit).aus")),
+  lesen: /dashed/.test(regel(css, ".maapp .mx-fld :is(input,textarea):read-only:not([type=date]):not(:disabled)")) && /dashed/.test(regel(css, ".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly])")),
   hex: !/#[0-9a-fA-F]{3,8}\b/.test(css.slice(css.indexOf("MA-DESIGN-2c (CHARTE PREMIUM) : les champs"), css.indexOf(".maapp .mx-q-fehler"))),
 });
 
@@ -56,6 +56,11 @@ describe("MA-DESIGN-2c · formulaires et flèches de Plan et Stunden", () => {
     expect(nativ(STUNDEN)).toEqual([]);
     expect(PLAN).toContain('import DatumFeld from "../../../components/DatumFeld.jsx";');
     expect(PLAN.split('<DatumFeld className="mx-q-datum"').length - 1).toBe(2);
+    // Ist von/bis : ZeitFeld (KOMM-11), en lecture sous nurLesen ; l'heure « 7:00 » lue en « 07:00 »
+    expect(PLAN).toContain('import ZeitFeld from "../../../components/ZeitFeld.jsx";');
+    expect(PLAN).toContain('<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen}');
+    expect(PLAN).toContain('<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen}');
+    expect(PLAN).not.toMatch(/<input inputMode="numeric" placeholder="(07|16):00"/);
   });
   it("② LN : bis avant von → erreur visible, envoi désactivé avec son motif", () => {
     expect(PLAN).toContain('const lnFehler = lnForm && lnForm.von && lnForm.bis && String(lnForm.bis) < String(lnForm.von) ? tt("Bis-Datum liegt vor Von-Datum.") : "";');
@@ -71,8 +76,9 @@ describe("MA-DESIGN-2c · formulaires et flèches de Plan et Stunden", () => {
     expect(pfeile(STUNDEN)).toEqual([["Vormonat", true, true], ["Nächster Monat", true, true]]);
   });
   it("⑤ mutants → rouge", () => {
+    expect(PLAN.replace('<ZeitFeld className="mx-q-zeit" value={von}', '<input inputMode="numeric" placeholder="07:00" value={von}')).toMatch(/<input inputMode="numeric" placeholder="07:00"/);
     expect(nativ(PLAN.replace('<DatumFeld className="mx-q-datum" value={lnForm.von || ""}', '<input type="date" value={lnForm.von || ""}')).length).toBe(1);
-    expect(zustaende(MQ2_CSS.replace(".maapp .mx-fld .mx-q-datum:focus-within{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--akzent)}", "")).focus).toBe(false);
+    expect(zustaende(MQ2_CSS.replace(".maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):focus-within{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--akzent)}", "")).focus).toBe(false);
     expect(zustaende(MQ2_CSS.replace("box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--st-gefahr)", "box-shadow:none")).fehler).toBe(false);
     expect(zustaende(MQ2_CSS.replace("var(--tinte);font-size:var(--fs-lg);font-weight:400}", "#123456;font-size:var(--fs-lg);font-weight:400}")).hex).toBe(false);
     expect(pfeile(PLAN.replace(': tt("Vorherige Woche")}', ': ""}'))[0][1]).toBe(false);
