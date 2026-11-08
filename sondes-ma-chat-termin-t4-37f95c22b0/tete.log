@@ -1,0 +1,39 @@
+OUV light 320x568 ROUGE {"scrollY":528,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":351}
+OUV light 568x320 vert {"scrollY":389,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":103}
+OUV light 360x640 ROUGE {"scrollY":390,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":423}
+OUV light 375x667 ROUGE {"scrollY":341,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":450}
+OUV light 667x375 vert {"scrollY":371,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":166}
+OUV light 390x844 ROUGE {"scrollY":187,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":627}
+OUV light 844x390 vert {"scrollY":361,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":185}
+OUV light 414x896 ROUGE {"scrollY":116,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":680}
+OUV light 896x414 vert {"scrollY":351,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":210}
+OUV light 768x1024 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":670}
+OUV light 1024x768 vert {"scrollY":78,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":559}
+OUV light 1280x800 vert {"scrollY":24,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":579}
+OUV light 1440x900 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":603}
+OUV light 1920x1080 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":603}
+OUV dark 320x568 ROUGE {"scrollY":528,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":351}
+OUV dark 568x320 vert {"scrollY":389,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":103}
+OUV dark 360x640 ROUGE {"scrollY":390,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":423}
+OUV dark 375x667 ROUGE {"scrollY":341,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":450}
+OUV dark 667x375 vert {"scrollY":371,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":166}
+OUV dark 390x844 ROUGE {"scrollY":187,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":627}
+OUV dark 844x390 vert {"scrollY":361,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":185}
+OUV dark 414x896 ROUGE {"scrollY":116,"hscroll":false,"mikro":"ok","anh":"ok","senden":"RECOUVERT [object","ta":"ok","taTop":680}
+OUV dark 896x414 vert {"scrollY":351,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":210}
+OUV dark 768x1024 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":670}
+OUV dark 1024x768 vert {"scrollY":78,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":559}
+OUV dark 1280x800 vert {"scrollY":24,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":579}
+OUV dark 1440x900 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":603}
+OUV dark 1920x1080 vert {"scrollY":0,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":603}
+LISTE 1024x768 ma-chat.fil.a_chefin_fabian-nack vert {"scrollY":322,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":315}
+MSG 1024x768 [{"dScroll":0,"dTa":37,"rangee":"ok"},{"dScroll":0,"dTa":133,"rangee":"ok"},{"dScroll":0,"dTa":229,"rangee":"ok"}] remonté-120: 202 -> 402 rangée ok
+LISTE 1280x800 ma-chat.fil.a_chefin_fabian-nack vert {"scrollY":259,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":344}
+MSG 1280x800 [{"dScroll":0,"dTa":36,"rangee":"ok"},{"dScroll":0,"dTa":131,"rangee":"ok"},{"dScroll":0,"dTa":225,"rangee":"ok"}] remonté-120: 139 -> 344 rangée ok
+LISTE 1440x900 ma-chat.fil.a_chefin_fabian-nack vert {"scrollY":159,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":444}
+MSG 1440x900 [{"dScroll":0,"dTa":36,"rangee":"ok"},{"dScroll":0,"dTa":131,"rangee":"ok"},{"dScroll":0,"dTa":225,"rangee":"ok"}] remonté-120: 39 -> 244 rangée ok
+LISTE 390x844 ma-chat.fil.a_chefin_fabian-nack vert {"scrollY":397,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":417}
+MSG 390x844 [{"dScroll":0,"dTa":37,"rangee":"ok"},{"dScroll":0,"dTa":133,"rangee":"ok"},{"dScroll":18,"dTa":211,"rangee":"ok"}] remonté-120: 295 -> 511 rangée ok
+LISTE 320x568 ma-chat.fil.a_chefin_fabian-nack vert {"scrollY":738,"hscroll":false,"mikro":"ok","anh":"ok","senden":"ok","ta":"ok","taTop":141}
+MSG 320x568 [{"dScroll":0,"dTa":36,"rangee":"ok"},{"dScroll":0,"dTa":132,"rangee":"ok"},{"dScroll":18,"dTa":210,"rangee":"ok"}] remonté-120: 636 -> 801 rangée ok
+ROUGES 10
