@@ -19,3 +19,5 @@
 /* Bandeau d'information : l'icône à distance du texte, comme sur les autres écrans (m2). */
 .maapp .ma-c2-hote .mx-info{display:flex;gap:8px;align-items:flex-start}
 .maapp .ma-c2-hote .mx-info svg{flex:none;width:18px;height:18px;margin-top:2px}
+/* Feuille Suche : la ligne choisie au clavier (aria-selected) prend le survol de la palette. */
+.maapp .ma-c2-hote .mx-row[aria-selected="true"]{background:var(--mx-hover)}

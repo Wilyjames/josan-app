@@ -17,22 +17,12 @@ import { lesbar } from "../lib/farbeLesbar.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
-export default function MaSearch({ data, name, antraege = [], onNavigate, onClose }) {
-  const material = useMaterial();
-  const [q, setQ] = useState("");
-  const [sel, setSel] = useState({ q: "", i: 0 });
-  const inputRef = useRef();
-  useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
+/** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
+ *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
+ *  appellent la MÊME logique. → [{ art, ic, titel, sub, tab, ziel }], 40 au plus. */
+// eslint-disable-next-line react-refresh/only-export-components -- la logique reste dans ce fichier (bancs n°300, S024-1 lisent sa source)
+export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {} } = {}) {
   const query = norm(q).trim();
-  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
-
-  const results = useMemo(() => {
     if (query.length < 2) return [];
     const out = [];
     const add = (art, ic, titel, sub, tab, ziel) => out.push({ art, ic, titel, sub, tab, ziel });
@@ -87,10 +77,29 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
         add(tt("Antrag"), "📩", a.typ || tt("Antrag"), [a.status, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
     }
     return out.slice(0, 40);
+}
+
+export default function MaSearch({ data, name, antraege = [], onNavigate, onClose }) {
+  const material = useMaterial();
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState({ q: "", i: 0 });
+  const inputRef = useRef();
+  useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const query = norm(q).trim();
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
+
+  const results = useMemo(() => {
+    return maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } });
     // `q` BRUT en dépendance, pas seulement `query` : l'autorité de lecture
     // distingue la casse sur l'id complet — « ab » et « AB » donnent le même
     // `query` mais pas le même verdict de scan.
-  }, [q, query, weeks, name, antraege, material.inventar, material.bewegungen]);
+  }, [q, weeks, name, antraege, material.inventar, material.bewegungen]);
 
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
