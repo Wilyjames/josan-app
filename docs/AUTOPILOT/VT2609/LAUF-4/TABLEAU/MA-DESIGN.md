@@ -48,11 +48,12 @@ Plan/Tank/Team), Kontrolle BS-014 (aucun semis de Kontrolle hors Kaiserslautern)
 
 ## État (08.11, ~07:50) — ordre « tout corriger » (plus aucun écart accepté)
 Mesure BRUTE, coque entière, 390 px à l'échelle 530/390, bandes 120 + tol 3 :
-vor 6.63 · läuft 6.67 · nach 9.19 · frei 10.28 %.
+vor 6.05 · läuft 5.82 · nach 10.03 · frei 10.00 %.
 Corrigé ici : couleurs de l'image (ma-app-tokens.js, sous .maapp), halo et or en dégradé, tailles mesurées sur l'image
 (--mx-fs-* à la racine .maapp), en-tête (pas, pastille dans la cloche), héros (Chat läuft, lien FG hors flux),
 Zur Unterschrift à 4 documents (Kontrolle et LN BS-014 en attente), titres courts, « Schichten bestätigen » en une ligne,
-Alles zur Schicht (BS-014, Kontakte, « N zu unterschreiben », Betra/SiPla, Schicht-Chat sur une ligne, ses non-lus).
+Alles zur Schicht (BS-014, Kontakte, « N zu unterschreiben », Betra/SiPla, Schicht-Chat sur une ligne, ses non-lus),
+« ✓ 1 heute erledigt » (le check-in), barre du bas de 60 px, titres de carte sans la hauteur du pouce.
 Seule exception : les cibles de 44 px (RAPPORTS/MA-DESIGN/cibles-44px.png, image et app côte à côte).
 Reste, avec son propriétaire :
  · MA-2 (maHeute/aufgabenQuellen.js) : libellés PSA / Einweisung SAS · 06:45 / Unterweisung / FG / Tankbeleg, ordre ;
