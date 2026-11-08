@@ -150,4 +150,15 @@ ${k(".tbl td.b")}{color:var(--tinte)}
  ${k(".kf-lt-betraege>.kf-lt-b>b")}{font-size:var(--fs-2xl)}
 }
 @media print{.shell ${R} .sec,.shell .sec${R}{box-shadow:none}}
+/* == ANKER-css-seite-fuhrpark == Les chiffres (Fahrten, Kilometer, Kraftstoff ; Gesamt, Kfz-Steuer, …) : une
+   bande à filets au lieu de tuiles séparées dont la première peinte en beige, la même que Material et
+   Kraftstoff. Le chiffre mis en avant (.frei) garde son étiquette en or et son chiffre en couleur ;
+   seul l aplat disparaît. Au téléphone, deux par rangée. */
+${k(".kf-lt-betraege")}{gap:0;border:1px solid var(--linie);border-radius:16px;background:var(--flaeche);overflow:hidden}
+${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{margin:0;border:0;border-left:1px solid var(--linie-weich);border-radius:0;background:transparent}
+${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
+@media (max-width:640px){
+ ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
+}
+/* ---- fin ANKER-css-seite-fuhrpark ---- */
 `;
