@@ -17,6 +17,8 @@ import { TerminKarte, TerminErstellen } from "../components/ChatTermin.jsx";
 import { baueChatNachricht } from "../logic.js";
 
 const tt = (s) => s;
+/** Un fichier du lot référence-t-il le module dispoteam (import, require, nom du panneau) ? */
+const bezugAufDispoteam = (src) => /dispoteam|DispoTeamPanel/i.test(src);
 const SQL = readFileSync(new URL("../../../../supabase/migrations/20261108220300_ma_chat_termine.sql", import.meta.url), "utf8");
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const B = new Date(2026, 10, 8, 7, 0).toISOString();
@@ -84,7 +86,19 @@ describe("Termin MA · écran", () => {
     expect(ma).toContain("&& !m.terminId;");
     expect(ma).toContain('sendeSchluessel: "termin:" + id');
     expect(ma).toContain('data-anker="ma-chat.anhaengen.termin"');
-    const diff = execSync("git diff --name-only d853e899c1 -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
+    // 08.11.2026 · garde réécrit (décision B ; comme ⑥ de ma-chat-sprache-ui) : l'ancien `git diff d853e899c1 --
+    // src/modules/dispoteam` mesurait un COMMIT FIXE, donc tout changement de dispoteam par un AUTRE lot (rouges de
+    // bancs : DatumFeld, titres S38 ; KOMM) le rougissait. L'intention de ⑤ : le lot TERMIN ne touche pas Team DISPO.
+    // Mesuré sur les fichiers de CE lot : aucun ne référence dispoteam ; DispoChatFaeden reste identique à d853e899c1.
+    for (const f of ["../termine.js", "../components/ChatTermin.jsx", "../../../../supabase/migrations/20261108220300_ma_chat_termine.sql"])
+      expect(bezugAufDispoteam(lies(f)), f + " ne référence pas dispoteam").toBe(false);
+    const diff = execSync("git diff --name-only d853e899c1 -- src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
     expect(diff).toBe("");
+  });
+  it("⑤bis témoin : le garde voit un import ou une mention de dispoteam par un fichier du lot (mutants)", () => {
+    expect(bezugAufDispoteam('import { x } from "../../dispoteam/hooks.js";')).toBe(true);
+    expect(bezugAufDispoteam('const p = require("../dispoteam/logic");')).toBe(true);
+    expect(bezugAufDispoteam("// appelle DispoTeamPanel")).toBe(true);
+    expect(bezugAufDispoteam('import { baueChatNachricht } from "../logic.js";')).toBe(false);
   });
 });
