@@ -563,9 +563,11 @@ export const MA_APP_CSS = `
 .maapp .mx-fimg{width:220px;max-width:100%;aspect-ratio:4/3;border-radius:10px;background:var(--mx-linie-stark) center/cover}
 .maapp .mx-lnk{align-self:flex-start;color:var(--mx-gold-tief);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-md)}
 .maapp .mx-comp{display:flex;align-items:center;gap:4px;padding:8px 10px 10px;background:var(--grund);box-shadow:0 -1px 0 var(--linie);flex:none}
-.maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius:21px;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
-.maapp .mx-sendb{width:42px;height:42px;border-radius:50%;background:var(--mx-nacht);color:var(--mx-auf-nacht);display:grid;place-items:center;flex:none}
+.maapp .mx-comp input{flex:1;min-width:0;height:42px;text-overflow:ellipsis;border-radius:21px;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
+.maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);border-radius:50%;background:var(--mx-nacht);color:var(--mx-auf-nacht);display:grid;place-items:center;flex:none}
 .maapp .mx-sendb svg{width:18px;height:18px}
+/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */
+[data-theme="dark"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}
 .maapp .mx-ro{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px 28px;background:var(--grund);color:var(--tx-muted);font-size:var(--mx-fs-md);box-shadow:0 -1px 0 var(--linie);flex:none}
 .maapp .mx-ro svg{width:16px;height:16px}
 
@@ -1118,6 +1120,8 @@ export const MA_APP_CSS = `
    de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* FIX-TEAM inv. 20 : le fil Disposition de Team (DispoFaden) remplit .macontent jusqu'à la barre d'onglets — saisie collée en bas. (0,7,0) > la ligne ci-dessus. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo){display:flex;flex-direction:column;padding-bottom:0}
 /* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
    mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
    ne tient même pas seul sur sa ligne finit par « … ». */
