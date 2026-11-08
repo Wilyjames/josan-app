@@ -26,3 +26,34 @@ Aucune ligne d'App.jsx ni de roles.js ; aucun SQL ; aucun droit : les onglets su
 
 ## État
 - t1 : bande + onglets Team, banc `komm-team-ersetzt` (15 cas, ROUGE sur e8154a83a5, VERT ici), banc responsive `scripts/v10/komm-team-groessen.mjs`.
+- t1 RENDU : responsive 0 défaut sur 15 tailles × 4 écrans (Team, Mitteilungen, Anträge, WhatsApp) ; fusion prod fa52d75a50.
+
+## Showroom (question de A)
+La vue `showroom` EST Team : le menu la nomme « Team » (App.jsx:3459) et elle monte `TeamChat` (App.jsx:6136) depuis
+le lot team-chat du 07.11. L'id ne change pas : tout lien profond `showroom`, toute pastille et les droits (`showroom`
+dans DISPO_ALLOW de chaque profil Dispo) mènent au chat Team, onglet « Chats ». Aucun accès retiré. Les anciens posts
+`state:showroom` sont gardés et ne sont plus affichés (DÉCISION #48 de TEAM-CHAT-ECARTS.md, toujours ouverte).
+
+## team-app ↔ chat Team Dispo en prod (mesuré sur fa52d75a50) — pour B, phase 2
+| Fonction team-app | Prod (dispoteam, TeamGruppen, AlleMitarbeiterKanal) |
+|---|---|
+| DM, « Ganzes Team », groupes (créer, renommer, membres, image, types Allgemein/Unterweisung/Projekt) | EXISTE |
+| Lesebestätigung → Nachweis (groupe Unterweisung) | EXISTE (team_gruppen) |
+| « Alle Mitarbeiter » | EXISTE (team_alle) |
+| Types Nachricht / Frage / Aufgabe / Empfehlung / Verweis / Erinnerung, Dringend | EXISTE en DM ; en groupe : DÉCISION #14 (refusés par dispo_gruppe_senden) |
+| Réactions, citer, coches de lecture, « schreibt … », audio, pièces jointes, mise en forme, recherche de liste, puces | EXISTE |
+| Info personnelle (Verfügbar, Auf der Baustelle…) | EXISTE (MeinStatus) |
+| Sourdine | EXISTE (groupe) ; DM : MANQUE |
+| Rail **Aufgaben** (liste « Für mich / Von mir vergeben / An Abteilungen ») | MANQUE dans Team (l'écran Meine Aufgaben existe ; `todo/teamAufgabe.js` est pur, pas câblé) |
+| Rail **Anforderungen** (« Anforderung an Mitarbeiter », relances, frist) | MANQUE |
+| Rail **Mitteilungen** (cloche filtrée Alle/Ungelesen/Erwähnungen/Aufgaben) | MANQUE dans Team (la cloche de l'en-tête existe) ; cloche « Erwähnung » : MANQUE (serveur) |
+| Rail **Postfach** (Abteilungs-Post + Posteingang MA) | dans l'onglet Mitteilungen (DispoPosteingang) — pas dans la liste des chats |
+| Rail **Anträge** dans le chat (cartes à décider) | dans l'onglet Anträge (écran de prod) — pas dans la liste des chats |
+| **Status 24 h** (stories) | MANQUE (serveur, P2-6) |
+| **Sondage** et **Termin** (RSVP) en DM / groupe Dispo | MANQUE (existent seulement dans les fils MA : ma_chat_umfragen) |
+| **Épingler** un message, **Modifier** (fenêtre), **Transférer**, **Contact** | MANQUE (P2-4, P2-3 DÉCISION, P2-8) |
+| **Markieren** (étoile), **Archiver** un chat, **fond** du fil, supprimer pour moi | MANQUE (UI, cet appareil) |
+| Sélecteur @-mention, appareil photo (`capture`), recherche dans un fil | MANQUE (UI) |
+| Baustellen-Chats dans la liste, « Vor Ort n/m » (check-in) | MANQUE dans Team (les fils de chantier sont dans l'onglet Mitteilungen, DispoChatFaeden) |
+| Fiche MA « Aktionen » : corriger un check-in, Abwesenheit, Dokument/Schulung anfordern | MANQUE dans Team (les gestes existent dans leurs écrans) |
+| Schwarzes Brett comme chat | dans l'onglet Mitteilungen (MitteilungenZentrale) |
