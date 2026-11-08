@@ -1,0 +1,26 @@
+/* ============================================================
+   LAUF 4 · MA-DESIGN-3 — LA BARRE DU BAS, À L'IDENTIQUE DE LA MAQUETTE.
+   Source : coord/uebergabe · maquettes/ma-mitarbeiter-app.html, l.59–66
+   (.tabbar, .tabbar button, svg, [aria-current], .bdg, .bdg.g).
+   Valeurs recopiées telles quelles ; la position (sticky en bas) reste
+   celle de l'app. Sombre : mêmes formes, couleurs de la palette sombre.
+   ============================================================ */
+.maapp>nav.tabbar.mq-tabbar{
+  --mq-ink:#1A2738;--mq-muted:#5F656F;--mq-gold:#B0893C;--mq-gold-d:#8F7434;--mq-line:#EAE5DB;--mq-red:#A2332F;--mq-bar:rgba(255,255,255,.92);--mq-ring:#fff;
+  display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px 26px;
+  background:var(--mq-bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 -1px 0 var(--mq-line);border-top:0;z-index:8;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.maapp>nav.tabbar.mq-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;line-height:1.45;font-weight:500;letter-spacing:normal;color:var(--mq-muted);position:relative;padding:4px 0;min-height:0;background:none;border:0;transition:none}
+.maapp>nav.tabbar.mq-tabbar button svg.i{box-sizing:border-box;width:23px;height:23px;padding:0;border-radius:0;background:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;filter:none}
+.maapp>nav.tabbar.mq-tabbar button>span{font-size:10.5px;font-weight:500}
+.maapp>nav.tabbar.mq-tabbar button[aria-current="page"]{color:var(--mq-ink);font-weight:500}
+.maapp>nav.tabbar.mq-tabbar button[aria-current="page"] svg.i{color:var(--mq-gold-d);stroke-width:2.1;background:none}
+.maapp>nav.tabbar.mq-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-8px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--mq-gold)}
+.maapp>nav.tabbar.mq-tabbar button:after{content:none}
+.maapp>nav.tabbar.mq-tabbar .tab-badge{position:absolute;top:0;left:calc(50% + 6px);right:auto;min-width:17px;height:17px;padding:0 5px;border-radius:9px;border:0;background:var(--mq-red);color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 2px var(--mq-ring)}
+.maapp>nav.tabbar.mq-tabbar [data-anker="ma-tab-material"] .tab-badge,
+.maapp>nav.tabbar.mq-tabbar [data-anker="ma-tab-tank"] .tab-badge{background:var(--mq-gold-d)}
+[data-theme=dark] .maapp>nav.tabbar.mq-tabbar{--mq-ink:#F2EEE6;--mq-muted:#A7ADB6;--mq-gold:#C9A45A;--mq-gold-d:#D4BC85;--mq-line:#24364F;--mq-red:#C8504A;--mq-bar:rgba(19,35,58,.92);--mq-ring:#13233A}
+[data-theme=dark] .maapp>nav.tabbar.mq-tabbar [data-anker="ma-tab-material"] .tab-badge,
+[data-theme=dark] .maapp>nav.tabbar.mq-tabbar [data-anker="ma-tab-tank"] .tab-badge{background:#8F7434}

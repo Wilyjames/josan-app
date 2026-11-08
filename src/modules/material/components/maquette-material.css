@@ -27,7 +27,7 @@
   --mq-weiss:#16263C;--mq-hover:#1B2D46;--mq-file:#16263C;--mq-file-l:#3A4E69;--mq-on:#2A2416;
 }
 .maapp .macontent.macontent .mq-mat *{box-sizing:border-box}
-.maapp .macontent.macontent .mq-mat button,.maapp .macontent.macontent .mq-mat input,.maapp .macontent.macontent .mq-mat textarea,.maapp .macontent.macontent .mq-mat select{font:inherit;color:inherit}
+.maapp .macontent.macontent .mq-mat button,.maapp .macontent.macontent .mq-mat input:not([type=date]),.maapp .macontent.macontent .mq-mat textarea,.maapp .macontent.macontent .mq-mat select{font:inherit;color:inherit}
 .maapp .macontent.macontent .mq-mat button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;min-height:0}
 .maapp .macontent.macontent .mq-mat h2,.maapp .macontent.macontent .mq-mat h3,.maapp .macontent.macontent .mq-mat h4,.maapp .macontent.macontent .mq-mat p{text-transform:none;letter-spacing:normal}
 .maapp .macontent.macontent .mq-mat svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}

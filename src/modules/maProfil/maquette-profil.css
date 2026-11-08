@@ -1,0 +1,114 @@
+/* ============================================================
+   LAUF 4 · MA-DESIGN-3 — PROFIL (Mitarbeiter), voie (b) : CSS SEULE.
+   Source : coord/uebergabe · maquettes/ma-mitarbeiter-app.html (profil(),
+   .pfs, .pf-*, .mat, .fld, .vgrid, .btn). Bornée à l onglet Profil par
+   [data-ma-tab="profil"] : MaProfil (App.jsx) n est pas touché. Les classes
+   de l app (Sec, drow, lbl…) reçoivent les valeurs de la maquette.
+   ============================================================ */
+/* --- jetons et base de la maquette (:root, *, button, svg.i, .seg) --- */
+.maapp .macontent.macontent[data-ma-tab="profil"]{
+  --shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+  --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
+  --green:#376E44;--green-s:#EAF2EB;--red:#A2332F;--red-s:#F7E9E7;--amber:#8A5119;--amber-s:#F8EFE3;--blue:#3C6598;--blue-s:#E9EFF7;--lilac:#5B3E7A;--lilac-s:#F0EBF7;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06);
+  --mq-weiss:#fff;--mq-hover:#fcfbf8;--mq-file:#fffdf8;--mq-file-l:#d6ccb9;--mq-on:#fffaf0;
+  color:var(--ink);font:14px/1.45 var(--f);-webkit-font-smoothing:antialiased;background:var(--paper);
+}
+[data-theme=dark] .maapp .macontent.macontent[data-ma-tab="profil"]{
+  --shell:#0A1420;--ink:#F2EEE6;--body:#C9CDD3;--muted:#A7ADB6;--faint:#7D8590;
+  --gold:#C9A45A;--gold-d:#D4BC85;--gold-s:#D4BC85;--gold-p:#2A2416;
+  --paper:#0F1C2E;--card:#16263C;--line:#24364F;--line-s:#1E3048;
+  --green:#7FC593;--green-s:#16301F;--red:#E58A84;--red-s:#3A1D1C;--amber:#E0A866;--amber-s:#33261A;--blue:#8FB3E3;--blue-s:#192B44;--lilac:#C2A6E3;--lilac-s:#2A2140;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --mq-weiss:#16263C;--mq-hover:#1B2D46;--mq-file:#16263C;--mq-file-l:#3A4E69;--mq-on:#2A2416;
+}
+.maapp .macontent.macontent[data-ma-tab="profil"] *{box-sizing:border-box}
+.maapp .macontent.macontent[data-ma-tab="profil"] button,.maapp .macontent.macontent[data-ma-tab="profil"] input:not([type=date]),.maapp .macontent.macontent[data-ma-tab="profil"] textarea,.maapp .macontent.macontent[data-ma-tab="profil"] select{font:inherit;color:inherit}
+.maapp .macontent.macontent[data-ma-tab="profil"] button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;min-height:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] h2,.maapp .macontent.macontent[data-ma-tab="profil"] h3,.maapp .macontent.macontent[data-ma-tab="profil"] h4,.maapp .macontent.macontent[data-ma-tab="profil"] p{text-transform:none;letter-spacing:normal}
+.maapp .macontent.macontent[data-ma-tab="profil"] svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .seg{display:inline-flex;background:var(--mq-weiss);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .seg button{padding:6px 12px;border-radius:999px;font-weight:500;font-size:13px;color:var(--body);white-space:nowrap}
+.maapp .macontent.macontent[data-ma-tab="profil"] .seg button[aria-pressed="true"]{background:var(--shell);color:#fff}
+/* --- règles de la maquette, telles quelles, sous .maapp .macontent.macontent[data-ma-tab="profil"] --- */
+/* --- adaptations à l'app (classes épinglées par les bancs, feuilles en position fixe) --- */
+/* --- la page : .page.pf-page de la maquette --- */
+.maapp .macontent.macontent[data-ma-tab="profil"]{padding:6px 16px 12px}
+.maapp .macontent.macontent[data-ma-tab="profil"]>div:first-child{display:flex;flex-direction:column;gap:14px}
+.maapp .macontent.macontent[data-ma-tab="profil"]>div:first-child+*{margin-top:14px}
+.maapp .macontent.macontent[data-ma-tab="profil"]>section.sec+section.sec{margin-top:14px}
+/* --- chaque Sec = section.card.pfs (pfs-h · pfs-n · h3 · p · pfs-b) --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:0;border:0;margin:0;overflow:visible}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec>.sec-h{display:contents}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec .sec-n{grid-column:1;grid-row:1/span 2;align-self:start;flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--gold-p);color:var(--gold-d);font-size:15px;margin:0;padding:0;box-shadow:none;border:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec .sec-n .sec-ic,.maapp .macontent.macontent[data-ma-tab="profil"] section.sec .sec-n svg{width:16px;height:16px;color:var(--gold-d);background:none;box-shadow:none;border:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec .sec-t{grid-column:2;grid-row:1;margin:3px 0 0;font-size:12.5px;line-height:1.45;letter-spacing:.06em;font-weight:700;color:var(--ink);text-transform:none;padding:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec>.sec-sub{grid-column:2;grid-row:2;margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4;padding:0;border:0;background:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec>.sec-b{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column;gap:8px;min-width:0;margin:10px 0 0;padding:0;border:0;background:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec .sec-act{display:none}
+/* --- textes : .hint2, .none, .lnk, .mst --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .sec-b .hint,.maapp .macontent.macontent[data-ma-tab="profil"] .sec-b>div>.hint{margin:2px 0 4px;font-size:12px;color:var(--muted);line-height:1.45;padding:0;border:0;background:none;border-radius:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .sec-b .empty{color:var(--muted);font-size:13px;padding:4px 0;background:none;border:0;text-align:left;min-height:0;box-shadow:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .sec-b .empty:before,.maapp .macontent.macontent[data-ma-tab="profil"] .sec-b .empty:after{content:none;display:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .linkbtn{align-self:flex-start;color:var(--gold-d);font-weight:600;font-size:12.5px;padding:2px 0;background:none;border:0;text-decoration:none;min-height:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .wchip{flex:none;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue-s);color:var(--blue);white-space:nowrap;border:0;filter:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .wchip.green{background:var(--green-s);color:var(--green)}P .wchip.amber{background:var(--amber-s);color:var(--amber)}P .wchip.red{background:var(--red-s);color:var(--red)}
+/* --- boutons : .btn.line / .btn.pri / .btn.line.sm2 --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:600;font-size:15px;white-space:nowrap;background:var(--shell);color:#fff;border:0;box-shadow:none;width:100%!important;min-height:0;margin-top:0!important}
+.maapp .macontent.macontent[data-ma-tab="profil"] .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 12px;border-radius:14px;font-weight:600;font-size:13px;white-space:nowrap;background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);border:0;min-height:0;width:auto}
+.maapp .macontent.macontent[data-ma-tab="profil"] .btn-ghost svg,.maapp .macontent.macontent[data-ma-tab="profil"] .btn-prim svg{width:19px;height:19px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .btn-prim:disabled,.maapp .macontent.macontent[data-ma-tab="profil"] .btn-ghost:disabled{opacity:.45}
+/* --- champs : .fld --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .lbl{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;margin:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .lbl .inp,.maapp .macontent.macontent[data-ma-tab="profil"] .fin-form .inp,.maapp .macontent.macontent[data-ma-tab="profil"] .lbl .datum-feld{height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 12px;font-size:15px;color:var(--ink);background:var(--mq-weiss);width:100%;min-height:0;margin:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}
+/* --- PROFILFOTO : .pf-foto (av.xl + pf-ac + hint2) --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec>.sec-b:has(>.prof-photo){display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:center}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo{display:contents}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo>.av{grid-column:1;grid-row:1/span 2;width:64px!important;height:64px!important;font-size:22px!important;border-radius:50%;background:var(--shell3)!important;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold-s)!important;border:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo>label,.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo>button{grid-column:2;grid-row:1;justify-self:start;align-self:end}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo>button{justify-self:end}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-photo~.hint{grid-column:2;grid-row:2;align-self:start;margin:0}
+/* --- JOSAN FOLGEN : .pf-soc --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .soc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .soc-row .soc{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 6px;border-radius:14px;font-weight:600;font-size:13px;background:var(--mq-weiss)!important;box-shadow:inset 0 0 0 1px var(--line)!important;color:var(--ink)!important;border:0;min-width:0;width:auto}
+.maapp .macontent.macontent[data-ma-tab="profil"] .soc-row .soc svg{display:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .soc-row .soc:after{content:attr(aria-label)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .soc-row .soc>span{display:none}
+/* --- listes : .mat (lohn, nachweise, unterweisungen, unterschriften) --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .drow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;border-radius:13px;background:var(--paper);border:0;margin:0;min-height:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .drow .b{flex:1 1 100%;color:var(--ink);font-weight:600;font-size:14px;width:auto;max-width:none}
+.maapp .macontent.macontent[data-ma-tab="profil"] .drow .mono,.maapp .macontent.macontent[data-ma-tab="profil"] .drow .fns{color:var(--muted);font-size:12.5px;font-family:inherit}
+.maapp .macontent.macontent[data-ma-tab="profil"] .drow .linkbtn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:10px;background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .drow .edp-del{margin-left:auto;color:var(--red);background:none;border:0}
+/* --- formulaire « Nachweis » : .pf-add --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .fin-form{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--line-s);margin-top:0!important}
+.maapp .macontent.macontent[data-ma-tab="profil"] .fin-form .filebtn{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:auto;padding:14px;border-radius:14px;border:1.5px dashed var(--mq-file-l);background:var(--mq-file);color:var(--ink);width:100%;box-shadow:none;font-size:14px}
+/* --- MEINE DATEN : Name, Meine Angaben --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;padding:0;border:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .prof-row span{color:var(--muted)}
+/* --- ANZEIGE : .pf-row + .seg --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec:has(.fs-grp) .lbl{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--ink)}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec:has(.fs-grp) .lbl>.btn-ghost{width:auto!important}
+.maapp .macontent.macontent[data-ma-tab="profil"] .fs-grp{display:inline-flex;background:var(--mq-weiss);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line);border:0;gap:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .fs-grp .fs-btn,.maapp .macontent.macontent[data-ma-tab="profil"] .fs-grp .fs-wert{padding:6px 12px;border-radius:999px;font-weight:500;font-size:13px;color:var(--body);white-space:nowrap;background:none;border:0;min-height:0;min-width:0;height:auto}
+.maapp .macontent.macontent[data-ma-tab="profil"] section.sec:has(.fs-grp) .lbl>.jw{max-width:170px;height:46px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--mq-weiss)}
+/* --- VERFÜGBARKEIT : .vgrid / .vd --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:10px;background:var(--mq-weiss);box-shadow:inset 0 0 0 1px var(--line);font-size:11px;min-width:0;border:0;min-height:0;height:auto;color:var(--ink)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day .vd-w{font-size:11px;color:var(--muted)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day .vd-d{font-size:12px;font-weight:700}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day .vd-s{font-style:normal;font-size:13px;font-weight:700;color:var(--green)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day.vp{background:var(--blue-s)}P .verf-day.vp .vd-s{color:var(--blue)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .verf-day.vx{background:var(--red-s)}P .verf-day.vx .vd-s{color:var(--red)}
+/* --- FAHRZEUG, UNTERKUNFT, FAHRGEMEINSCHAFT --- */
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-item{padding:10px 12px;border-radius:13px;background:var(--paper);border:0;box-shadow:none;margin:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-item-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-item-t{color:var(--ink);font-weight:600;font-size:14px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue-s);color:var(--blue);border:0}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-chip.gruen{background:var(--green-s);color:var(--green)}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-lt-akt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.maapp .macontent.macontent[data-ma-tab="profil"] .kf-lt-akt .btn-ghost{flex:1;min-width:140px;height:46px;font-size:15px}
