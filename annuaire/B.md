@@ -104,3 +104,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.k5-r2 (ARCHIVÉE 12:25Z, f8d5fc1c12) | session_013TyqLJgmnRRQHCW1dM7XDc | .brk-ic/.mtk-ic 36px → jetons | coord/ma-heute-srv-k5 depuis 90bf09cc52 | ouverte 12:15Z |
 | B.ks2-f | session_013TyqLEfEfDuS7c4jrSEYCx | 270700 résolveur filtré team_postfach_ma (doublon mitarbeiter_id) | coord/komm-serveur-2 depuis a9d592ece7 | ouverte 12:25Z |
 | B.c1-f | session_013TyqLGmP3oQy7kfahALfXY | Profil 1px bruts → calc(--sp-1*.375) | c1 4604 / c2 261d | ouverte 12:25Z |
+| B1-r8 | session_013TyqLGnCB9wq5FZinHF9LA | B1 : n0→x44 (cets 3l3i) + css r1ic | claude/ma-design-b1 depuis fdd44550ee | ouverte 12:35Z |
+| B.gs | session_013TyqLJ8WaM8cQtqNXfQEaM | gate-sweep W0 casse (*.demodata.js), C.rel-cets | coord/gate-sweep-w0 depuis 0b072c4552 | ouverte 12:35Z |
