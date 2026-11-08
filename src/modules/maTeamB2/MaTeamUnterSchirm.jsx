@@ -1,15 +1,11 @@
 // ============================================================
 //  08.11.2026 · LAUF 4 · B2 — LES SOUS-ÉCRANS TEAM DU MA, montés dans le conteneur de B1-r
 //  (MONTAGE-SOUS-ECRANS.md) : `art` = "gruppe" (fil + fiche Info) | "sakra" (Sakra-Kanal)
-//  | "brett" (Schwarzes Brett). Feuilles de B1-r importées sans modification.
+//  | "brett" (Schwarzes Brett). Composants de la palette MA, jetons MA seuls (M1/M2 de C.rel-k4).
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import "../maTeamB1/team-tokens.css";
-import "../maTeamB1/team-maquette.css";
-import "../maTeamB1/team-abteilungen.css";
-import "../maTeamB1/team-app-schutz.css";
-import "./team-b2-tokens.css";
+import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
 import TeamGruppe from "./TeamGruppe.jsx";
 import { useMaGruppe } from "./useMaGruppe.js";
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
@@ -24,7 +20,7 @@ export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
 
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const { ansicht, fehler, bestaetigen } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  const { ansicht, fehler, bestaetigen, verlassen: verlassenGeste } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
   const [info, setInfo] = useState(false);
   const [laeuft, setLaeuft] = useState(null);
   const [grund, setGrund] = useState(null);
@@ -42,7 +38,14 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   return (
     <TeamGruppe ansicht={ansicht} infoOffen={info} laeuft={laeuft} hinweis={grund}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
-      verlassenHinweis={verlassen} onVerlassen={() => ansicht && !ansicht.verlassen.aktiv && setVerlassen(ansicht.verlassen.grund)} />
+      verlassenHinweis={verlassen} onVerlassen={async () => {
+        if (!ansicht) return;
+        if (!ansicht.verlassen.aktiv) { setVerlassen(ansicht.verlassen.grund); return; }
+        const r = await frage({ titel: "Gruppe verlassen?", text: ansicht.name, gefahr: true, okLabel: "Ja, verlassen" });
+        if (!r || !r.ok) return;
+        const v = await verlassenGeste();
+        if (v.ok) { if (onZurueck) onZurueck(); } else setVerlassen(v.grund);
+      }} />
   );
 }
 

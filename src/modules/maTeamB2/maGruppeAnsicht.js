@@ -9,6 +9,9 @@
 // ============================================================
 
 export const VERLASSEN_FEHLT = "Gruppe verlassen ist noch nicht freigeschaltet.";
+export const VERLASSEN_UNTERWEISUNG = "Aus einer Unterweisung kannst du nicht austreten.";
+/** Test de présence : le client du serveur porte-t-il le geste (team_gruppe_verlassen, 260200) ? */
+export const verlassenVerfuegbar = (server) => !!(server && typeof server.verlassen === "function");
 
 /** Le MA peut-il écrire dans ce groupe ? Jamais dans une Unterweisung (G7). */
 export const darfSchreiben = (g) => !!(g && g.typ !== "unterweisung" && g.verwalter);
@@ -68,7 +71,7 @@ export function titelUndText(text) {
 }
 
 /** L'en-tête et le fil, tels que l'écran les dessine. */
-export function maGruppeAnsicht(g, { jetzt = null } = {}) {
+export function maGruppeAnsicht(g, { jetzt = null, verlassenDa = false } = {}) {
   if (!g) return null;
   let vorher = null;
   const nachrichten = (Array.isArray(g.nachrichten) ? g.nachrichten : []).map((n) => {
@@ -97,6 +100,7 @@ export function maGruppeAnsicht(g, { jetzt = null } = {}) {
     offen: nachrichten.filter((n) => n.knopf).length,
     schreiben: darfSchreiben(g),
     mitglieder: infoMitglieder(g),
-    verlassen: { aktiv: false, grund: VERLASSEN_FEHLT },
+    verlassen: g.typ === "unterweisung" ? { aktiv: false, grund: VERLASSEN_UNTERWEISUNG }
+      : verlassenDa ? { aktiv: true, grund: null } : { aktiv: false, grund: VERLASSEN_FEHLT },
   };
 }

@@ -7,7 +7,7 @@
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { gruppenServer } from "../chat/gruppen.js";
-import { maGruppeAnsicht, wartetAufMich } from "./maGruppeAnsicht.js";
+import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
 
 export const NUR_LESEN_GRUND = "Nur lesen: Diese Ansicht bestätigt nichts.";
 
@@ -18,6 +18,15 @@ export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachric
   if (!wartetAufMich(n)) return { ok: false, grund: "Keine Bestätigung offen." };
   await server.bestaetigen(nachrichtId);
   return { ok: true, gruppe: await server.lesen(gruppe.id) };
+}
+
+/** « Gruppe verlassen » (260200 team_gruppe_verlassen, acceptée, pas encore posée) : le geste ne part
+ *  que si le client porte `verlassen` (test de présence), jamais en viewAs, jamais en Unterweisung (G7). */
+export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen = false }) {
+  if (nurLesen) return { ok: false, grund: NUR_LESEN_GRUND };
+  if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: VERLASSEN_UNTERWEISUNG };
+  if (!verlassenVerfuegbar(server)) return { ok: false, grund: VERLASSEN_FEHLT };
+  try { await server.verlassen(gruppe.id); return { ok: true }; } catch { return { ok: false, grund: VERLASSEN_FEHLT }; }
 }
 
 export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false, jetzt = null } = {}) {
@@ -36,5 +45,6 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
     return r;
   }, [server, roh, nurLesen, gruppeId]);
-  return { ansicht: maGruppeAnsicht(roh, { jetzt }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
+  const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
+  return { verlassen, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
 }

@@ -40,7 +40,7 @@ describe("modèle du Sakra-Kanal vu par le MA", () => {
     const n = a.nachrichten.find((x) => x.id === "eigen");
     expect(n).toMatchObject({ mein: true, wer: "Du" });
     const h = html({}, a);
-    expect(h).toContain("mx-team-m mx-team-me");
+    expect(h).toContain("mx-b2-row mx-me");
     expect(rolleLabel("unbekannt")).toBe("");
   });
 });
@@ -55,14 +55,14 @@ describe("écran TeamSakra", () => {
     expect(h).toContain("BS-021 Hafenblock");
   });
 
-  it("saisie : micro inactif quand vide, « Senden » dès qu'il y a du texte", () => {
-    expect(html()).toMatch(/aria-label="Sprachnachricht aufnehmen" disabled/);
-    expect(html({ text: "Hallo" })).toMatch(/type="submit"[^>]*aria-label="Senden"/);
+  it("saisie : « Senden » inactif quand vide, actif dès qu'il y a du texte", () => {
+    expect(html()).toMatch(/aria-label="Senden" disabled/);
+    expect(html({ text: "Hallo" })).toMatch(/type="submit"[^>]*aria-label="Senden"(?! disabled)/);
   });
 
   it("viewAs : la saisie est fermée et dit pourquoi", () => {
     const h = html({ nurLesen: true, text: "Hallo" });
-    expect(h).toMatch(/<textarea[^>]*disabled/);
+    expect(h).toMatch(/<input[^>]*disabled/);
     expect(h).toContain(`title="${NUR_LESEN_SENDEN}"`);
     expect(h).toMatch(/aria-label="Senden" disabled/);
   });

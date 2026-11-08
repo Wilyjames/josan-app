@@ -1,6 +1,6 @@
 // 08.11.2026 · LAUF 4 · B2 — groupe côté MA (CH-06, AU-05) : modèle et aller-retour.
 import { describe, it, expect } from "vitest";
-import { maGruppeAnsicht, darfSchreiben, infoMitglieder, wartetAufMich, VERLASSEN_FEHLT } from "../maGruppeAnsicht.js";
+import { maGruppeAnsicht, darfSchreiben, infoMitglieder, wartetAufMich, VERLASSEN_UNTERWEISUNG } from "../maGruppeAnsicht.js";
 import { bestaetigenGeste, NUR_LESEN_GRUND } from "../useMaGruppe.js";
 import { SEED_GRUPPE_LESEN } from "../seedPalette.maTeamB2.js";
 
@@ -37,7 +37,7 @@ describe("modèle du groupe vu par le MA", () => {
     expect(a.mitglieder.map((m) => m.name)).toEqual(["Du", "Disposition", "MA-4", "MA-14", "MA-15", "MA-17"]);
     expect(a.nachrichten[0]).toMatchObject({ unterweisung: true, knopf: true, bestaetigt: false });
     expect(a.offen).toBe(1);
-    expect(a.verlassen).toEqual({ aktiv: false, grund: VERLASSEN_FEHLT });
+    expect(a.verlassen).toEqual({ aktiv: false, grund: VERLASSEN_UNTERWEISUNG });
   });
 
   it("G7 : jamais d'écriture du MA dans une Unterweisung, même Verwalter ; ailleurs, le Verwalter seul", () => {

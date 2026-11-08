@@ -2,7 +2,8 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import TeamGruppe, { SCHREIBEN_GRUND } from "../TeamGruppe.jsx";
-import { maGruppeAnsicht, tagPille, kuerzelVon, VERLASSEN_FEHLT } from "../maGruppeAnsicht.js";
+import { maGruppeAnsicht, tagPille, kuerzelVon, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "../maGruppeAnsicht.js";
+import { verlassenGeste } from "../useMaGruppe.js";
 import { SEED_GRUPPE_LESEN } from "../seedPalette.maTeamB2.js";
 
 const JETZT = "2026-11-08T06:42:00Z"; // 07:42 à Berlin, l'heure des vues de référence
@@ -28,7 +29,7 @@ describe("TeamGruppe branché", () => {
 
   it("G7 : la saisie est inactive en Unterweisung et dit pourquoi", () => {
     const h = html(SEED_GRUPPE_LESEN);
-    expect(h).toMatch(/<textarea[^>]*disabled/);
+    expect(h).toMatch(/<input[^>]*disabled/);
     expect(h).toContain("Nur lesen · Unterweisung");
     expect(h).toContain(SCHREIBEN_GRUND);
   });
@@ -42,20 +43,38 @@ describe("TeamGruppe branché", () => {
 
   it("le motif d'un geste refusé (viewAs) s'affiche ; la fiche Info n'existe que si elle est ouverte", () => {
     expect(html(SEED_GRUPPE_LESEN, { hinweis: "Nur lesen: Diese Ansicht bestätigt nichts." })).toContain("Diese Ansicht bestätigt nichts.");
-    expect(html(SEED_GRUPPE_LESEN)).not.toContain('id="wsheet"');
+    expect(html(SEED_GRUPPE_LESEN)).not.toContain('data-a="sheet"');
     const i = html(SEED_GRUPPE_LESEN, { infoOffen: true });
-    expect(i).toContain('id="wsheet"');
+    expect(i).toContain('data-a="sheet"');
     expect(i).toContain("6 Mitglieder");
-    expect(i.indexOf(">Du<")).toBeLessThan(i.indexOf(">Disposition<"));
+    const sheet = i.slice(i.indexOf(`data-a="sheet"`));
+    expect(sheet.indexOf(">Du<")).toBeGreaterThan(0);
+    expect(sheet.indexOf(">Du<")).toBeLessThan(sheet.indexOf(">Disposition<"));
     expect(i).toContain(">Verwalter<");
     expect(i).not.toMatch(/Geschäftsführung|Einsatzleitung|Sicherungsposten/); // aucun rôle inventé
   });
 
-  it("« Gruppe verlassen » : inactif, avec son mot, et le mot paraît au toucher", () => {
+  it("« Gruppe verlassen » : inactif en Unterweisung (G7) ; ailleurs inactif tant que la RPC manque, actif quand elle est là", () => {
     const i = html(SEED_GRUPPE_LESEN, { infoOffen: true });
     expect(i).toMatch(/data-a="w-gleave"[^>]*aria-disabled="true"/);
-    expect(i).toContain(`title="${VERLASSEN_FEHLT}"`);
+    expect(i).toContain(`title="${VERLASSEN_UNTERWEISUNG}"`);
+    const projekt = { ...SEED_GRUPPE_LESEN, typ: "projekt" };
+    expect(maGruppeAnsicht(projekt).verlassen).toEqual({ aktiv: false, grund: VERLASSEN_FEHLT });
+    expect(maGruppeAnsicht(projekt, { verlassenDa: true }).verlassen).toEqual({ aktiv: true, grund: null });
     expect(html(SEED_GRUPPE_LESEN, { infoOffen: true, verlassenHinweis: VERLASSEN_FEHLT })).toContain(`>${VERLASSEN_FEHLT}<`);
+  });
+
+  it("le geste « verlassen » : rien ne part en viewAs, en Unterweisung, ni sans la RPC ; sinon il part une fois", async () => {
+    const rufe = [];
+    const mit = { verlassen: async (id) => { rufe.push(id); } };
+    const projekt = { ...SEED_GRUPPE_LESEN, typ: "projekt" };
+    expect(await verlassenGeste({ server: mit, gruppe: projekt, nurLesen: true })).toMatchObject({ ok: false });
+    expect(await verlassenGeste({ server: mit, gruppe: SEED_GRUPPE_LESEN })).toEqual({ ok: false, grund: VERLASSEN_UNTERWEISUNG });
+    expect(await verlassenGeste({ server: {}, gruppe: projekt })).toEqual({ ok: false, grund: VERLASSEN_FEHLT });
+    expect(rufe).toEqual([]);
+    expect(verlassenVerfuegbar(mit)).toBe(true);
+    expect(await verlassenGeste({ server: mit, gruppe: projekt })).toEqual({ ok: true });
+    expect(rufe).toEqual(["g-unt"]);
   });
 
   it("un message retiré ne montre pas son texte", () => {
