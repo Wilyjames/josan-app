@@ -1,0 +1,11 @@
+/* ============================================================
+   MA-DESIGN-2 · VOR dem CSS der Maquette laden (von Hand, kurz).
+   Die App setzt Regeln auf nackte Elemente (button{min-height:44px},
+   h2, p, small, [aria-pressed] …). In der Maquette gelten sie nicht.
+   Im Bereich .mad fällt darum jedes Element zuerst auf den Browser zurück
+   (Spezifität 0,1,0 : schlägt jede Element-Regel der App, unterliegt jeder
+   Regel der Maquette, die alle ≥ 0,1,1 sind). Ausgenommen : SVG (Geometrie
+   ist dort CSS) und .mq2-alt (Werkzeuge des Hauses mit eigenem Stil).
+   ============================================================ */
+.mad :where(:not(svg,svg *,.mq2-alt,.mq2-alt *)),.mad :where(:not(svg,svg *,.mq2-alt,.mq2-alt *))::before,.mad :where(:not(svg,svg *,.mq2-alt,.mq2-alt *))::after{all:revert}
+.mad :where(*){box-sizing:border-box}

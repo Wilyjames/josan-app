@@ -1,0 +1,32 @@
+/* ============================================================
+   MA-DESIGN-2 · NACH dem CSS der Maquette laden (von Hand, kurz).
+   Nur, was das Telefon der Maquette anders hat als die App :
+   1. der Schirm liegt in .macontent (Rand 16px 14px) — die Maquette rechnet
+      ab dem Fensterrand, Grund --paper (.screen) ;
+   2. das Blatt liegt über dem Fenster, nicht im .screen ;
+   3. im scrollenden Blattkörper schrumpft nichts (Inhalt länger als in der Maquette) ;
+   4. Dunkel : die Maquette ist « bewusst nur hell » — dieselben Namen auf die
+      Jetons des Hauses ([data-theme=dark], src/styles.js), und die festen
+      Weißflächen der Maquette auf --card.
+   ============================================================ */
+.mad.mq2-schirm{margin:-16px -14px 0;background:var(--paper);padding-bottom:8px}
+.mad.mq2-blatt{position:fixed;inset:0;z-index:1200;pointer-events:none;background:none}
+.mad.mq2-blatt .md-scrim,.mad.mq2-blatt .md-sheet{position:fixed}
+.mad.mq2-blatt .md-sheet{max-width:640px;margin:0 auto}
+.mad .md-sh-b>*{flex-shrink:0}
+.mad .mq2-alt{display:flex;flex-direction:column;gap:10px}
+
+[data-theme=dark] .mad{
+  color-scheme:dark;
+  --ink:var(--tinte,#E4EAF2);--body:#B9C2D0;--muted:#9AA4B2;--faint:#6B7584;
+  --gold-d:var(--akzent-tx,#D4BC85);--gold-p:var(--akzent-weich,#26221A);
+  --paper:var(--grund,#141922);--card:var(--flaeche,#1B222D);--line:var(--linie,#28323F);--line-s:var(--linie-weich,#242E3B);
+  --green:var(--st-ok,#8FD19E);--green-s:var(--st-ok-fl,#16261A);--red:var(--st-gefahr,#E39A96);--red-s:var(--st-gefahr-fl,#2A1614);
+  --amber:var(--st-warn,#D9A05B);--amber-s:var(--st-warn-fl,#2E2213);--blue:var(--st-info,#9CC0EA);--blue-s:var(--st-info-fl,#16212E);
+  --lilac:#C9B3E6;--lilac-s:#241C2F;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+[data-theme=dark] .mad .md-seg,[data-theme=dark] .mad .md-btn.md-line,[data-theme=dark] .mad .md-kpi,[data-theme=dark] .mad .md-sheet,
+[data-theme=dark] .mad .md-ib,[data-theme=dark] .mad .md-nk-sum{background:var(--flaeche-hoch,#232C39)}
+[data-theme=dark] .mad .md-sheet:before{background:#3A4656}
+[data-theme=dark] .mad .md-srow:hover{background:var(--flaeche-hoch,#232C39)}

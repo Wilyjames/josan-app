@@ -38,6 +38,7 @@
 .mad .md-sec-h h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
 .mad .md-sec-h small{color:var(--muted);font-size:12.5px}
 .mad .md-sec-h .md-r{margin-left:auto;font-size:13px;color:var(--gold-d);font-weight:600}
+.mad .md-grp-l{padding:10px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .mad .md-tic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--c-s);color:var(--c)}
 .mad .md-tic svg{width:19px;height:19px}
 .mad .md-scrim{position:absolute;inset:0;background:rgba(12,24,38,.38);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -63,6 +64,7 @@
 .mad .md-mst.md-o{background:var(--amber-s);color:var(--amber)}
 .mad .md-sd-warn.md-sm{padding:9px 12px;font-size:13px;align-items:flex-start}
 .mad .md-sd-warn.md-sm span{color:var(--red);font-weight:600}
+.mad .md-none{color:var(--muted);font-size:13px;padding:4px 0}
 .mad .md-sh2 h2{font-size:40px;margin:4px 0 2px}
 .mad .md-sh2 h2 small{font-size:18px;color:var(--gold-s);font-weight:600}
 .mad .md-mnav{display:flex;align-items:center;gap:8px;margin-bottom:12px;position:relative;z-index:1}
@@ -132,6 +134,7 @@
 .mad .md-sh-f .md-btn:disabled{opacity:.45}
 .mad button.md-tkk{width:100%;text-align:left;cursor:pointer;background:none;color:inherit;border-radius:12px}
 .mad button.md-tkk:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.mad .md-none.md-sm{padding:6px 0 2px;font-size:13px;color:var(--muted)}
 .mad button.md-mst{cursor:pointer;border:0}
 .mad .md-btn.md-full{width:100%}
 .mad .md-sh-f .md-btn.md-sm{flex:0 0 52px;padding:0}

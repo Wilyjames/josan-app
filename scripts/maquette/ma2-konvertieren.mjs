@@ -57,6 +57,10 @@ const ZUSTAENDE = {
   ],
 };
 
+// Klassen, die das Template der Maquette für leere Zustände schreibt, die im
+// Beispiel aber nicht sichtbar sind (stunden() : '<div class="none" …>').
+const EXTRA = { stunden: ["none"], plan: ["none"] };
+
 const schirm = process.argv[2];
 if (!ZUSTAENDE[schirm]) { console.error("Schirm ?", Object.keys(ZUSTAENDE).join(", ")); process.exit(2); }
 const Gross = schirm[0].toUpperCase() + schirm.slice(1);
@@ -117,7 +121,7 @@ const browser = await chromium.launch();
 const seite = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await seite.goto("file://" + datei);
 await seite.waitForTimeout(300);
-const teile = []; const alleKlassen = new Set();
+const teile = []; const alleKlassen = new Set(EXTRA[schirm] || []);
 for (const [name, ziel, js] of ZUSTAENDE[schirm]) {
   await seite.evaluate((js) => { W.sheet = null; render(); eval(js); render(); }, js);
   const r = await seite.evaluate(domZuJsx, { ziel, praefix: PRAEFIX });
@@ -137,7 +141,7 @@ writeFileSync(join(ausDir, `${Gross}Brut.jsx`),
 // ---------- 3 : CSS — Regeln unverändert, Selektoren mit Präfix ----------
 const css = html.split("<style>")[2].split("</style>")[0];
 const wurzel = postcss.parse(css);
-const AUSSER = /\.(dk|desktop|demo|device|stage|screen|tabbar|side|status|app|main|top|tlayer|grp|lbl|ver|brand|me|avb|einr|offb)\b/;
+const AUSSER = /\.(dk|desktop|demo|device|stage|screen|tabbar|side|status|app|main|top|tlayer|grp|lbl|ver|brand|me|avb|einr|offb)(?![\w-])/;
 const GRUND = { ":root": BEREICH, body: BEREICH, "*": `${BEREICH} *` };
 function selektor(s) {
   s = s.trim();
