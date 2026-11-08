@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T08:15:52.049Z",
+ "erzeugtAm": "2026-11-08T08:31:54.808Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3253,
+  "ancresDansLeCode": 3254,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -21782,7 +21782,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 86
+    "zeile": 112
    },
    {
     "anker": "pdf-seiten",
@@ -21807,17 +21807,22 @@
    {
     "anker": "team.ma.brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 163
+    "zeile": 190
    },
    {
     "anker": "team.ma.brett.fenster",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 171
+    "zeile": 198
+   },
+   {
+    "anker": "team.ma.brett.gelesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 31
    },
    {
     "anker": "team.ma.brett.nur-lesen",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 176
+    "zeile": 203
    },
    {
     "anker": "team.ma.todo-karte",
@@ -23269,7 +23274,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 86
+    "zeile": 112
    },
    {
     "anker": "pdf-seiten",
@@ -23669,17 +23674,22 @@
    {
     "anker": "team.ma.brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 163
+    "zeile": 190
    },
    {
     "anker": "team.ma.brett.fenster",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 171
+    "zeile": 198
+   },
+   {
+    "anker": "team.ma.brett.gelesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 31
    },
    {
     "anker": "team.ma.brett.nur-lesen",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 176
+    "zeile": 203
    },
    {
     "anker": "vorlage-unterschrift",
@@ -40653,7 +40663,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 83,
+    "ancresDeLaVue": 84,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40741,7 +40751,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 83,
+    "ancresDeLaVue": 84,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
