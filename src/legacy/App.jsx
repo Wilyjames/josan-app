@@ -19959,7 +19959,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
       {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={maLnOffen}
-        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,msgs,teamUngelesen:dispoUnread,istSakra:istSakra(data,name),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,t:Date.now()});},onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
+        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,msgs,teamUngelesen:dispoUnread,istSakra:istSakra(data,name),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,t:Date.now()});},onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
@@ -20042,7 +20042,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {tab==="antr"&&<MaNkErklaerungen me={me} toast={toast} nurLesen={nurLesen}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
-      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
+      {tab==="profil"&&<MaProfil onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
       ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
@@ -20897,10 +20897,10 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null}; /* W3 : la RAISON du verrou voyage avec le statut (la ligne de la carte et son `busy` sont épinglés) */
-            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")+((mcAuf[e.block+"-"+e.tag]??isToday)?" mc-auf":" mc-zu")}>
+            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")+((mcAuf[e.block+"-"+e.tag]??(isToday||bst.st==="offen"||bst.st==="geaendert"))?" mc-auf":" mc-zu")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&!(e.unbestaetigt&&(abwT||bst.st==="bestaetigt"||bst.st==="abgelehnt"))&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
-              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span><button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded={!!(mcAuf[e.block+"-"+e.tag]??isToday)} onClick={()=>setMcAuf(p=>({...p,[e.block+"-"+e.tag]:!(p[e.block+"-"+e.tag]??isToday)}))}>{(mcAuf[e.block+"-"+e.tag]??isToday)?tt("Weniger"):tt("Details")} <span aria-hidden="true">{(mcAuf[e.block+"-"+e.tag]??isToday)?"▴":"▾"}</span></button></div>
+              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span><button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded={!!(mcAuf[e.block+"-"+e.tag]??(isToday||bst.st==="offen"||bst.st==="geaendert"))} onClick={()=>setMcAuf(p=>({...p,[e.block+"-"+e.tag]:!(p[e.block+"-"+e.tag]??(isToday||bst.st==="offen"||bst.st==="geaendert"))}))}>{(mcAuf[e.block+"-"+e.tag]??(isToday||bst.st==="offen"||bst.st==="geaendert"))?tt("Weniger"):tt("Details")} <span aria-hidden="true">{(mcAuf[e.block+"-"+e.tag]??(isToday||bst.st==="offen"||bst.st==="geaendert"))?"▴":"▾"}</span></button></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile"><MaIcon n="ort"/>{ohneEmoji(tt("📍 Treffpunkt:"))} {t.text&&<b>{t.text}</b>}
                   {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer"><MaIcon n="karte"/>{tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer"><MaIcon n="karte"/>{ohneEmoji(tt("🗺 Route"))}</a>}
@@ -21421,7 +21421,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
   return(<div className="chatwrap">
     <div className="seg2 wide">
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
-      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button><button className={seg==="fd"?"on":""} onClick={()=>setSeg("fd")}>{tt("Für dich")}</button></div>
+      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button><button className={seg==="fd"?"on":""} onClick={()=>setSeg("fd")}>{tt("Für dich")}</button><button className={seg==="gs"?"on":""} onClick={()=>setSeg("gs")}>{tt("Gesendet")}</button></div>
     {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
     {/* n°303 : le « gelesen & verstanden ✓ » est DÉJÀ désarmé ici — le n°302
         ne monte pas le bouton quand `quittiert` est faux, et `quittiert` est
@@ -21429,8 +21429,8 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
         la bonne, et la redoubler ferait deux règles pour un seul fait. */}
     <BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/></BrettAlsKanal>{seg==="team"&&<MaTeamKanaele data={data} name={name} me={me} toast={toast} nurLesen={nurLesen}/>}{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}
     {seg==="team"?(
-      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
-    ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
+    ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):seg==="gs"?(<MaChatSchichten gesendet data={data} name={name} me={me} msgs={msgs} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";
           const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
@@ -21559,7 +21559,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,nurLesen=false}){
+export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,onTutorial=null,nurLesen=false}){
   // 24.09.2026 : les reglages d'affichage vivent ici. Sans valeur par defaut
   // dans la signature (n303 lit que le drapeau y est le DERNIER parametre) ;
   // un appelant qui oublierait `ui` ne ferait pas tomber le Profil.
@@ -21854,7 +21854,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       <PushOptIn toast={toast}/></Sec>}
     {!viewAs&&typeof onProfilwahl==="function"&&<Sec n="🔀" t={tt("Profil wechseln")} anker="ma-profil.profilwahl"
       sub={tt("Dein Konto hat auch ein Dispositions-Profil.")}>
-      <button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button></Sec>}
+      <button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button></Sec>}{!viewAs&&typeof onTutorial==="function"&&<Sec n="🎓" t={tt("Ersteinrichtung")} anker="ma-profil.tutorial" sub={tt("Die erste Anmeldung Schritt für Schritt, im Tutorial.")}><button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profil-tutorial" onClick={onTutorial}>🎓 {tt("Ersteinrichtung ansehen")}</button></Sec>}
     {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>
       <label className="lbl">{tt("Neues Passwort")}<input className="inp" type={showP?"text":"password"} value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
       <label className="lbl">{tt("Wiederholen")}<input className="inp" type={showP?"text":"password"} value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>

@@ -21,6 +21,7 @@ import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBas
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx";
+import AnfrageFrise from "./AnfrageFrise.jsx";   // 07.11 LAUF 4 MA : la frise de la maquette v22
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -482,6 +483,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>
+            <AnfrageFrise status={a.status} />
             {a.besonderheit && a.besonderheitGrund && <div className="kf-item-g">„{a.besonderheitGrund}“</div>}
             {!a.besonderheit && a.schichtInfo &&
               <div className="kf-item-g">{tt(a.schichtInfo.tagLabel || "")} {a.schichtInfo.datum || ""} · {a.schichtInfo.uhrzeit || ""}</div>}

@@ -1553,7 +1553,7 @@ export const SCHREIB_BEREICHE = {
   //  personne l'ait décidé. Le domaine des MESSAGES s'appelle donc
   //  `nachrichten` ; la clé `chat` reste libre pour le jour où Wilfrid
   //  tranchera le fil de chantier.
-  nachrichten: { label: "Nachrichten & Abteilungs-Postfach", standard: ALLE_PROFILE },
+  nachrichten: { label: "Nachrichten & Abteilungs-Postfach", standard: ALLE_PROFILE }, chat_gruppen: { label: "Chat-Gruppen (anlegen, umbenennen, Mitglieder)", standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },   // ghbb (A, 07.11) : 20261108203200 sème la même liste
   //  vue « wa » — le canal Sakra, tenu par la coordination.
   //  18.10.2026 — LE LN-MANAGEMENT ENTRE, par décision de Wilfrid (« AJOUTE
   //  lnb au domaine sakra (le canal Sakra est son métier écrit) ») : la porte

@@ -3,7 +3,8 @@
 //
 //  La Schicht du jour : horaire, Baustelle, Treffpunkt, équipe, Sakra, la
 //  barre « läuft », puis les gestes : « 📍 Ich bin vor Ort » (ou « Vor Ort
-//  seit … · pünktlich »), Route, Fahrgemeinschaft, Schicht-Chat.
+//  seit … · pünktlich »), Route, Fahrgemeinschaft, Schicht-Chat ; après la
+//  Schicht, « Zur Unterschrift · n » (ou « Alles unterschrieben »).
 //  LE CHECK-IN N'EST PAS RÉÉCRIT : même porte que MaSonstigeAntraege
 //  (`checkinBuchen` puis `statusMelden(…, "vorort")`), même clé, mêmes
 //  gardes (seulement le jour de la Schicht ; rien en lecture seule).
@@ -33,7 +34,7 @@ export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
     title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true }) {
+export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true, zuUnterschrift = null, onUnterschrift = null }) {
   useEffect(() => { stilEinsetzen(); }, []);
   if (!schicht) return null;
   const ph = schichtPhase(schicht, jetzt || new Date());
@@ -52,6 +53,9 @@ export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast,
       </div>
       {ph.prozent > 0 && <div className="mc-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div>}
       <div className="mc-acts">
+        {ph.phase === "nach" && typeof zuUnterschrift === "number" && (zuUnterschrift > 0
+          ? <button type="button" className="mc-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} onClick={onUnterschrift || undefined}>✍ {tt("Zur Unterschrift")} · {zuUnterschrift}</button>
+          : <button type="button" className="mc-btn" data-anker="heute.zur-unterschrift" disabled>✓ {tt("Alles unterschrieben")}</button>)}
         {mitCheckin && ph.phase !== "nach" && <HeuteCheckin me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} />}
         {route && ph.phase !== "nach" && <a className="mc-btn" data-anker="heute.route" href={route} target="_blank" rel="noreferrer">🗺 {tt("Route")}</a>}
         {onFahrgemeinschaft && <button type="button" className="mc-btn" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>🚗 {tt("Fahrgemeinschaft")}</button>}

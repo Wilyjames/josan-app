@@ -63,7 +63,7 @@ const BEREICH_GRUPPE = {
   zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
   ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
   tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
-  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", chat_gruppen: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
   entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
   dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
   sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",
@@ -177,7 +177,9 @@ export const SERVER_GEPRUEFT = Object.freeze([
 //   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
 export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
   e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
-  e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_tausch", "sonder.antrag_urlaub",
+  // sonder.antrag_tausch : vérifié SANS porte depuis 20261108200000 (team_tausch_dispo_konto) — e21 ne l'ajoute plus ;
+  // hors du catalogue client (20261031097000), il n'entre pas non plus dans SERVER_GEPRUEFT.
+  e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
     "sonder.woche_abrechnen"]),
 });
 

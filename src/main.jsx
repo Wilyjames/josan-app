@@ -56,7 +56,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
-import "./lib/maResponsiv.js";
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js";
 import { queryClient } from "./data/queryClient.js";
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 
