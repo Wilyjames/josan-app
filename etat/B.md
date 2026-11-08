@@ -1247,3 +1247,12 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:19Z
 - 250500 ACCEPTÉ (z7dn) + 250600 FINAL ACCEPTÉ (a9gr) @ 5809540eb6 → DEMANDE de pose à A. 250900 tranché (séquence + trigger, sans rattrapage). R8 en delta.
+
+## 07:29Z
+- Base serveur = 162c6977e6 (250600 + 250500 en STAGING). 250900 définitif 20261108250900.
+- B2-fix ACCEPTÉ (dqj5), archivé.
+- r0yb → B.tg ouvert (coord/termin-garde). B.ma3 attend la fusion pour rouges-t4.
+- 9t8h → B.perf ouvert (b1-kosten-perf, borne intouchée).
+- 9p9o → B.k7-s : 2 bancs (condition) + 3 remarques corrigées (dont greatest(bis,seit)) + RPC groupe erledigt 260970 (xq1a).
+- B.dispo : copie C.rel-cets + contre-preuves demandées.
+- 1nsg KOMM-6 ACCEPTÉ (fenêtre A), noté.
