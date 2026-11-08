@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T07:38:19.743Z",
+ "erzeugtAm": "2026-11-08T08:10:22.655Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -1621,12 +1621,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "fz-prot-ma-unbekannt",
@@ -1711,7 +1711,7 @@
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "heute.gruppe",
@@ -4833,12 +4833,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "fuhrpark-anfrage-ma",
@@ -4938,7 +4938,7 @@
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "heute.gruppe",
@@ -5258,12 +5258,12 @@
    {
     "anker": "kraftstoff.beleg-fehlt",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kraftstoff.beleg-fehlt.zeile",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kraftstoff.besonderheit-ziel",
@@ -5278,27 +5278,27 @@
    {
     "anker": "kraftstoff.held",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 20
+    "zeile": 21
    },
    {
     "anker": "kraftstoff.held.belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 31
+    "zeile": 32
    },
    {
     "anker": "kraftstoff.held.konto",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 34
+    "zeile": 35
    },
    {
     "anker": "kraftstoff.held.neu",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 25
+    "zeile": 26
    },
    {
     "anker": "kraftstoff.held.pruefung",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 29
+    "zeile": 30
    },
    {
     "anker": "kraftstoff.meine-anfragen",
@@ -21487,12 +21487,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "gesendet-karte",
@@ -21502,7 +21502,7 @@
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "lade.wache",
@@ -21702,57 +21702,57 @@
    {
     "anker": "ma-einreichen",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 47
+    "zeile": 48
    },
    {
     "anker": "ma-einreichen.",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 23
+    "zeile": 24
    },
    {
     "anker": "ma-einreichen.blatt",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 16
+    "zeile": 17
    },
    {
     "anker": "ma-einreichen.gruppe.",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 18
+    "zeile": 19
    },
    {
     "anker": "ma-meine-antraege",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 45
+    "zeile": 46
    },
    {
     "anker": "ma-team.held",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "ma-team.held.chat",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 88
+    "zeile": 89
    },
    {
     "anker": "ma-team.held.da",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 86
+    "zeile": 87
    },
    {
     "anker": "ma-team.held.ich-bin-da",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 87
+    "zeile": 88
    },
    {
     "anker": "ma-team.held.punkte",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "ma-team.kopf",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 43
+    "zeile": 44
    },
    {
     "anker": "ma-team.neu",
@@ -21777,7 +21777,7 @@
    {
     "anker": "ma-team.suche",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 112
+    "zeile": 113
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
