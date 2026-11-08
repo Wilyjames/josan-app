@@ -1,0 +1,712 @@
+{
+ "basis": "http://localhost:5202",
+ "rot": 38,
+ "out": [
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 320,
+   "h": 568,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 568,
+   "h": 320,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      508,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 360,
+   "h": 640,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 375,
+   "h": 667,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 667,
+   "h": 375,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 390,
+   "h": 844,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 844,
+   "h": 390,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 414,
+   "h": 896,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 896,
+   "h": 414,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 768,
+   "h": 1024,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 1024,
+   "h": 768,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 1280,
+   "h": 800,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 1440,
+   "h": 900,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "hell",
+   "w": 1920,
+   "h": 1080,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 320,
+   "h": 568,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 568,
+   "h": 320,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      508,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 360,
+   "h": 640,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 375,
+   "h": 667,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 667,
+   "h": 375,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 390,
+   "h": 844,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 844,
+   "h": 390,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 414,
+   "h": 896,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 896,
+   "h": 414,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 768,
+   "h": 1024,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 1024,
+   "h": 768,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 1280,
+   "h": 800,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 1440,
+   "h": 900,
+   "R": []
+  },
+  {
+   "szene": "A",
+   "thema": "dunkel",
+   "w": 1920,
+   "h": 1080,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 320,
+   "h": 568,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      260,
+      448
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 568,
+   "h": 320,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      508,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 360,
+   "h": 640,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      300,
+      520
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 375,
+   "h": 667,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      315,
+      547
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 667,
+   "h": 375,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 390,
+   "h": 844,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      330,
+      724
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 844,
+   "h": 390,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 414,
+   "h": 896,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      354,
+      776
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 896,
+   "h": 414,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 768,
+   "h": 1024,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 1024,
+   "h": 768,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 1280,
+   "h": 800,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 1440,
+   "h": 900,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "hell",
+   "w": 1920,
+   "h": 1080,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 320,
+   "h": 568,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      260,
+      448
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 568,
+   "h": 320,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      508,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 360,
+   "h": 640,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      300,
+      520
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 375,
+   "h": 667,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      315,
+      547
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 667,
+   "h": 375,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 390,
+   "h": 844,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      330,
+      724
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 844,
+   "h": 390,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 414,
+   "h": 896,
+   "R": [
+    {
+     "wann": "ouverture",
+     "art": "verdeckt",
+     "was": "senden",
+     "von": "josan-knopf"
+    },
+    {
+     "wann": "ouverture",
+     "art": "unter-josan",
+     "was": "senden",
+     "josan": [
+      354,
+      776
+     ]
+    },
+    {
+     "wann": "tap",
+     "art": "tap-senden",
+     "was": {
+      "fil": false,
+      "text": "",
+      "gesendet": false
+     }
+    }
+   ]
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 896,
+   "h": 414,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 768,
+   "h": 1024,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 1024,
+   "h": 768,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 1280,
+   "h": 800,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 1440,
+   "h": 900,
+   "R": []
+  },
+  {
+   "szene": "B",
+   "thema": "dunkel",
+   "w": 1920,
+   "h": 1080,
+   "R": []
+  }
+ ]
+}

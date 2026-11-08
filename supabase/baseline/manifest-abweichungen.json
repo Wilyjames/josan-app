@@ -25,6 +25,65 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261108240500": [
+      "koerper:dispo_gruppe_senden(p_id text, p_inhalt jsonb)"
+    ],
+    "20261108260100": [
+      "constraint:team_anforderung.team_anforderung_typ_check",
+      "koerper:team_anforderung_fluss(p_typ text)",
+      "koerper:team_anforderung_titel(p_typ text)"
+    ],
+    "20261108260200": [
+      "funktion:team_gruppe_verlassen(p_gruppe uuid)",
+      "koerper:team_gruppe_darf_verwalten(p_gruppe uuid, p_profil uuid)",
+      "koerper:team_gruppe_lesen(p_gruppe uuid)",
+      "koerper:team_gruppe_mitglied(p_gruppe uuid, p_profil uuid)",
+      "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
+      "koerper:team_gruppe_verlassen(p_gruppe uuid)",
+      "koerper:team_gruppen_meine()",
+      "spalte:team_gruppen_mitglieder.ausgetreten_am"
+    ],
+    "20261108260300": [
+      "koerper:team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)"
+    ],
+    "20261108250100": [
+      "constraint:ma_fg_antwort.ma_fg_antwort_anzahl_check",
+      "constraint:ma_fg_antwort.ma_fg_antwort_baustelle_check",
+      "constraint:ma_fg_antwort.ma_fg_antwort_check",
+      "constraint:ma_fg_antwort.ma_fg_antwort_check1",
+      "constraint:ma_fg_antwort.ma_fg_antwort_grund_check",
+      "constraint:ma_fg_antwort.ma_fg_antwort_pkey",
+      "constraint:ma_fg_antwort.ma_fg_antwort_profile_id_fkey",
+      "constraint:ma_fg_antwort.ma_fg_antwort_zuweisung_ref_check",
+      "funktion:fg_antworten_lesen(p_seit date)",
+      "funktion:ma_fg_antwort_meine(p_seit date)",
+      "funktion:ma_fg_antworten(p_ref text, p_kommt boolean, p_grund text)",
+      "index:ma_fg_antwort_geaendert",
+      "index:ma_fg_antwort_pkey",
+      "koerper:fg_antworten_lesen(p_seit date)",
+      "koerper:ma_fg_antwort_meine(p_seit date)",
+      "koerper:ma_fg_antworten(p_ref text, p_kommt boolean, p_grund text)",
+      "recht:ma_fg_antwort anon",
+      "recht:ma_fg_antwort authenticated",
+      "recht:ma_fg_antwort service_role",
+      "spalte:ma_fg_antwort.anzahl",
+      "spalte:ma_fg_antwort.baustelle",
+      "spalte:ma_fg_antwort.erstmals_am",
+      "spalte:ma_fg_antwort.geaendert_am",
+      "spalte:ma_fg_antwort.grund",
+      "spalte:ma_fg_antwort.kommt",
+      "spalte:ma_fg_antwort.mitarbeiter_id",
+      "spalte:ma_fg_antwort.profile_id",
+      "spalte:ma_fg_antwort.start_am",
+      "spalte:ma_fg_antwort.zuweisung_ref",
+      "tabelle:ma_fg_antwort"
+    ],
+    "20261108250200": [
+      "constraint:waechter_uhr.waechter_uhr_nichts_uebernommen"
+    ],
+    "20261108260400": [
+      "koerper:dispo_gruppe_lesen(p_seit timestamp with time zone)"
     ]
   }
 }
