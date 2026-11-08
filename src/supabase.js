@@ -57,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => globalThis.fetch) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js";   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)) } }); import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js";   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
