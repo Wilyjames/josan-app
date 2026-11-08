@@ -88,6 +88,10 @@ export function maGruppeAnsicht(g, { jetzt = null } = {}) {
     id: g.id, name: g.name, typ: g.typ,
     untertitel: `Gruppe · ${zahl} ${zahl === 1 ? "Mitglied" : "Mitglieder"}`,
     infoUntertitel: g.typ === "unterweisung" ? "Gruppe · Unterweisung" : "Gruppe",
+    // Le prototype écrit « Du hast die Gruppe … erstellt » : faux pour le MA (la Dispo l'a créée).
+    // Vrai pour tout membre qui n'est pas Verwalter : il y a été ajouté.
+    beitritt: g.verwalter ? null
+      : `Du wurdest zur Gruppe „${g.name}“ hinzugefügt${g.typ === "unterweisung" ? " · Unterweisung" : ""}`,
     mitgliederZahl: `${zahl} ${zahl === 1 ? "Mitglied" : "Mitglieder"}`,
     nachrichten,
     offen: nachrichten.filter((n) => n.knopf).length,

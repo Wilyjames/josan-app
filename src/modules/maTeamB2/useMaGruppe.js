@@ -20,7 +20,7 @@ export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachric
   return { ok: true, gruppe: await server.lesen(gruppe.id) };
 }
 
-export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false } = {}) {
+export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false, jetzt = null } = {}) {
   // L'état est rattaché à l'id lu : un autre groupe ouvert ne montre jamais l'ancien.
   const [stand, setStand] = useState({ id: null, gruppe: null, fehler: null });
   useEffect(() => {
@@ -36,5 +36,5 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
     return r;
   }, [server, roh, nurLesen, gruppeId]);
-  return { ansicht: maGruppeAnsicht(roh), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
+  return { ansicht: maGruppeAnsicht(roh, { jetzt }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
 }

@@ -25,7 +25,7 @@ export const SEED_GRUPPE_LESEN = Object.freeze({
     { id: "ma-17", name: "MA-17", verwalter: false, ich: false },
   ]),
   nachrichten: Object.freeze([
-    { id: "x44", am: "2026-11-07T16:05:00.000Z", mein: false, wer: "Disposition",
+    { id: "x44", am: "2026-11-07T15:05:00.000Z", mein: false, wer: "Disposition",
       text: "Unterweisung: Arbeiten im Gleisbereich — Neue Regeln für Sperrpausen und Posten ab 09.11.",
       zurueckgezogen: false, bestaetigung: true, bestaetigt: false, bestaetigt_zahl: 0, bestaetigt_von: null },
   ]),
