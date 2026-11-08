@@ -3,6 +3,7 @@
 //  DEV seulement et ?dev=ma&welt=palette seulement (paletteAktiv) : en production, `import.meta.env.DEV` vaut
 //  false, les deux fonctions rendent l'original et le reste est éliminé du bundle (banc seed-prod-banc).
 //   · palettePastille(echt) : les pastilles de la barre suivent les captures (Plan 5, Team 7, Tank 2, Material 4) ;
+//   · nichtStoerenPaletteLeser(lesen, frei) : « 🌙 Nicht stören » allumé les jours sans Schicht (heute-frei.png), éteint sinon ;
 //   · glockePalette(who)    : la cloche garde 5 non lues — VRAIE lecture (markGelesen) des plus anciennes, rien d'inventé.
 // ============================================================
 import { createElement } from "react";
@@ -26,4 +27,11 @@ export async function glockePalette(who, behalten = 5) {
   for (const n of offen.slice(Math.max(0, offen.length - zuViel))) await notificationsRepository.markGelesen(who, n.id);
   try { const { queryClient } = await import("../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["notifications"] }); } catch { /* hors React */ }
   return zuViel;
+}
+
+// Le monde palette n'a pas de serveur (nichtStoerenLesen rend null en démo) : le réglage y est « an », et l'en-tête
+// le dit les jours sans Schicht (heute-frei.png « · KW 45 · 🌙 Nicht stören »), pas un jour de Schicht (heute-vor.png).
+export function nichtStoerenPaletteLeser(lesen, frei) {
+  if (!import.meta.env.DEV || !paletteAktiv()) return lesen;
+  return async () => ({ an: frei === true, moeglich: true });
 }

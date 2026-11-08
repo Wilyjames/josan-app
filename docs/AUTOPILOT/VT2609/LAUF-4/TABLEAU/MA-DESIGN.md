@@ -61,3 +61,14 @@ Reste, avec son propriétaire :
  · B1-r4 : 3 messages non lus de MA-13 dans le fil BS-014 KW 46 (le câblage les lit) ;
  · Josan-Hinweis Führerschein : il faut une Schicht de MA-13 après le 30.11 et un type de document obligatoire (Plan) ;
  · LN BS-021 « Version 2 · 2/5 », Checkliste « 2/3 », Kontrolle « 1/2 » : signatures d'autres personnes (à poser par la porte).
+
+État 08.11 · tête 7587b5ce0a : brut vor 5,16 · läuft 6,84 · nach 13,44 (7,97 si une Schicht finie garde PSA/Präsenz ouvertes, question posée à A) · frei 8,75 %.
+ · fait : liste Heute (aufgabenQuellen, ordre et libellés de la palette, bancs + mutants), LN abgelehnt d'abord, « 1 heute erledigt » = Einweisung Pflicht soldée, Josan Führerschein (KW 49 DEV + type obligatoire 150 SA) ;
+ · reste à moi : coque Plan (cloche/semaine, boutons 1128–1129, .acc, bureau), « Vor Ort seit » vert, frei KW 45 + NS, stil.js 10px, .mc-frist, --mx-team-*, signatures des autres.
+
+État 08.11 · tête b66d13eeb2 : brut vor 5,12 · läuft 6,81 · nach 13,18 (7,97 si PSA/Präsenz restent ouvertes après la Schicht — question à A) · frei 9,19 %.
+ · fait : « Vor Ort seit » vert de l'image, pas du héros, frei « KW 45 · 🌙 Nicht stören », bureau sans avatar dans l'en-tête (menu par le panneau),
+   barre du bas, stil.js sans 10px, .mc-frist, jetons --mx-team-*, signatures des autres (Checkliste 2/3, Kontrolle 1/2) ;
+ · .acc déjà neutre sous .maapp (ma-start.js r363.8) ; boutons Bestätigen / Noch unsicher / Ablehnen : libellé entier (passe à la ligne) ;
+ · reste : LN BS-021 « Version 2 · 2/5 » (5 zones : autre modèle ou feuilles), Unterweisung « Arbeiten im Gleisbereich · bis Di., 10.11. »
+   (source = l'Unterweisung de Team, pas l'Aushang), « Profil · Sakra » du panneau (rolle non passé par App.jsx).

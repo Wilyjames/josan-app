@@ -15,11 +15,23 @@ import { isoDay } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/index.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
+import { psaFuer } from "../../lib/psa.js";
+import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
+
+/** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
+const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
+
+/** « Di., 10.11. » : le jour court de la palette (jamais l'ISO). */
+export function tagKurz(iso) {
+  const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return String(iso || "");
+  return `${d.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".")}, ${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".")}`;
+}
 
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
  *  Un seul calcul, partagé par la liste (HeuteAufgabenQuellen) et par « Heute frei » (le compte des Fristen du jour). */
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
-  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge }) {
+  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null }) {
   const zeit = jetzt || new Date();
   const kf = useKraftstoff(me);
   const leser = useMemo(() => ({ istDispo: false, istSakra: !!istSakra, id: (me && me.id) || null, name: (me && me.name) || name || "" }), [me, istSakra, name]);
@@ -32,40 +44,77 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const kfStatus = qc.getQueryState(["kraftstoff", "uebersicht", (me && me.id) || "?"]);
   const gelesen = !!basisGelesen && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success";
   const { liste, erledigt } = useMemo(() => {
-    const L = [...basis]; let done = basisErledigt;
+    // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
+    // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.
+    const vorne = basis.filter((z) => z && z.id === "unterschreiben");
+    const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
+    const L = [...vorne]; let done = basisErledigt;
     const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
+    const schicht = [], einweisungen = [];
+    for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
+      const e = ms && ms.einweisung && ms.einweisung.einweisung;
+      // Une Einweisung obligatoire soldée (Nachweis erhalten) est le geste du jour déjà fait (« ✓ 1 heute erledigt »).
+      if (e && e.pflicht && !e.offen) { done++; continue; }
+      if (!(e && e.offen && e.pflicht)) continue;
+      // « Einweisung SAS · 06:45 » / « am Stellwerk · MA-3 · Pflicht für diese Schicht » / « geplant » : l'Einweisung du
+      // Zusatz (zeit) et son contact (art einweisung_sas / _flapo, name, ort) ; un champ absent se tait.
+      const roh = (typeof zusatzFuer === "function" && ms.einsatz ? zusatzFuer(ms.einsatz) : null) || {};
+      const ew = (roh && roh.einweisung) || {};
+      const wer = (Array.isArray(roh.kontakte) ? roh.kontakte : []).find((k) => k && /^einweisung_/.test(k.art || "")) || {};
+      const um = ew.zeit || wer.zeit || "";
+      einweisungen.push({ id: "einweisung-" + ((ms.einsatz && ms.einsatz.id) || ""), g: 0, ic: "lernen", ton: "info",
+        verb: [tt("Einweisung"), EINWEISUNG_ART[wer.art] || ""].filter(Boolean).join(" ") + (um ? ` · ${um}` : ""),
+        sub: [wer.ort ? `${tt("am")} ${wer.ort}` : null, wer.name || null, tt("Pflicht für diese Schicht")].filter(Boolean).join(" · "),
+        due: e.status === "geplant" ? "geplant" : (e.label || "Pflicht"),
+        tuer: () => { try { const el = document.querySelector('[data-anker="sakra-mappe-einweisung-stand"],[data-anker="sakra-mappe"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } } });
+    }
     for (const s of heute) {
       if (schichtPhase(s, zeit).phase === "nach") continue;   // une Schicht finie ne demande plus de PSA ni de Präsenz
       if (psaq && psaq[s.id]) done++;
-      else L.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
-        sub: [s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht(s) : null });
+      else {
+        // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).
+        const punkte = psaFuer(sd, s.funktion, s.zweitfunktion).length;
+        schicht.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
+          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht(s) : null });
+      }
       if (s.binSakra && s.team.length) {
         const gemeldet = s.team.filter((t) => anwesen && anwesen[t.id]).length;
-        if (gemeldet < s.team.length) L.push({ id: "praesenz-" + s.id, g: 0, ic: "team", ton: "gelb", verb: "Präsenz deines Teams melden",
+        if (gemeldet < s.team.length) schicht.push({ id: "praesenz-" + s.id, g: 0, ic: "team", ton: "gelb", verb: "Präsenz deines Teams melden",
           sub: `${tt("Zeiterfassung — mein Team")} · ${gemeldet} ${tt("von")} ${s.team.length}`, due: "Schichtbeginn", tuer: onSchicht ? () => onSchicht(s) : null });
         else done++;
       }
     }
-    for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
-      const e = ms && ms.einweisung && ms.einweisung.einweisung;
-      if (e && e.offen && e.pflicht) L.push({ id: "einweisung-" + ((ms.einsatz && ms.einsatz.id) || ""), g: 0, ic: "lernen", ton: "info",
-        verb: "Einweisung", sub: [ms.einsatz && ms.einsatz.baustelle, e.label].filter(Boolean).join(" · "), due: "Pflicht",
-        tuer: () => { try { const el = document.querySelector('[data-anker="sakra-mappe-einweisung-stand"],[data-anker="sakra-mappe"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } } });
-    }
+    // L'Einweisung se fait avant le début : elle vient après la PSA et avant la Präsenz (heute-vor.png).
+    const iPraesenz = schicht.findIndex((z) => z.id.startsWith("praesenz-"));
+    schicht.splice(iPraesenz < 0 ? schicht.length : iPraesenz, 0, ...einweisungen);
+    L.push(...schicht);
     if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
     const fg = fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) });
+    // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ.
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
-      sub: [fg[0].datum, fg[0].baustelle, fg[0].abfahrtZeit ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit}` : null].filter(Boolean).join(" · "), due: "bis heute Abend", heute: true,
-      tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
+      sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, fg[0].abfahrtZeit ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit}` : null].filter(Boolean).join(" · "),
+      due: "bis heute Abend", heute: true, tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
+    L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });
-    if (tank.fehlt.length) { const f0 = tank.fehlt[0]; L.push({ id: "tankbeleg", g: f0.stufe.dringend ? 0 : 1, ic: "beleg", ton: "rot", verb: "Tankbeleg fehlt", zahl: tank.fehlt.length > 1 ? tank.fehlt.length : null,
-      sub: [anfrageTitel(f0.anfrage), tt(f0.stufe.titel)].join(" · "), due: f0.stufe.dringend ? "überfällig" : "offen", tuer: onTab ? () => onTab("tank") : null }); }
+    if (tank.fehlt.length) {
+      const f0 = tank.fehlt[0]; const a0 = f0.anfrage || {}; const t0 = a0.transaktion || {};
+      const tage = belegFehltSeitTagen(a0, zeit);
+      const betrag = Number.isFinite(Number(t0.betrag)) && t0.betrag !== null && t0.betrag !== "" ? `${Number(t0.betrag).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : null;
+      // « Tankbeleg seit einer Woche offen » / « KA-118 · 68,40 € gesendet am Mo., 02.11. · +1 weiterer » / « seit 7 Tagen ».
+      // Le numéro KA n'est montré que s'il existe (champ serveur à venir) : rien d'inventé.
+      L.push({ id: "tankbeleg", g: f0.stufe.dringend ? 0 : 1, ic: "beleg", ton: "rot",
+        verb: tage != null && tage >= 7 ? "Tankbeleg seit einer Woche offen" : "Tankbeleg fehlt",
+        sub: [a0.nummer || null, [betrag, t0.gesendetAm ? `${tt("gesendet am")} ${tagKurz(t0.gesendetAm)}` : null].filter(Boolean).join(" ") || null,
+          tank.fehlt.length > 1 ? `+${tank.fehlt.length - 1} ${tt(tank.fehlt.length === 2 ? "weiterer" : "weitere")}` : null].filter(Boolean).join(" · ") || [anfrageTitel(a0), tt(f0.stufe.titel)].join(" · "),
+        due: tage != null ? `${tt("seit")} ${tage} ${tt(tage === 1 ? "Tag" : "Tagen")}` : (f0.stufe.dringend ? "überfällig" : "offen"), tuer: onTab ? () => onTab("tank") : null });
+    }
+    L.push(...hinten.filter((z) => (z.g ?? 1) !== 0));
     if (verfuegbarkeitOffen(verf, me && me.id, zeit)) L.push({ id: "verfuegbarkeit", g: 2, ic: "inbox", ton: "info", verb: "Verfügbarkeit pflegen",
       sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => onProfil("ma-verfuegbarkeit") : null });
     return { liste: L, erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basis, basisErledigt, kf.anfragen, fgQ.data, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me]);
+  }, [basis, basisErledigt, kf.anfragen, fgQ.data, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
   return { liste, erledigt, gelesen };
 }
 

@@ -33,12 +33,12 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{width:30px;height:30px;font-size:var(--mx-fs-xs);box-shadow:none}
 
 /* Tabbar Telefon */
-.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(var(--sp-1),env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
+.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
 .maapp .mx-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--mx-fs-xxs);font-weight:500;color:var(--tx-muted);position:relative;padding:4px 0}
 .maapp .mx-tabbar button svg{width:23px;height:23px}
 .maapp .mx-tabbar button[aria-current="page"]{color:var(--tinte)}
 .maapp .mx-tabbar button[aria-current="page"] svg{color:var(--mx-gold-tief);stroke-width:2.1}
-.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-8px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--mx-gold)}
+.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-10px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--mx-gold)}
 .maapp .mx-bdg{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--st-gefahr);color:var(--mx-auf-nacht);font-size:var(--mx-fs-xxs);font-weight:var(--mx-fw-stark);display:grid;place-items:center;box-shadow:0 0 0 2px var(--flaeche)}
 .maapp .mx-bdg.g{background:var(--mx-gold-tief)}
 
@@ -1134,6 +1134,17 @@ export const MA_APP_CSS = `
 /* läuft : le check-in devenu « Vor Ort seit … » (.here) prend toute la rangée ; Route et Chat partagent la suivante
    (heute-waehrend.png) — le saut de ligne ne sert que derrière deux actions (vor : check-in + Route). */
 .maapp .mx-hero .mx-acts .mx-btn.here~.mx-brk{display:none}
+/* Sur le Nachtblau du héros, le vert « läuft » est celui de l'image (point #6BCB84, « Vor Ort seit » menthe sur fond teinté). */
+.maapp .mx-hero{--mx-live:var(--mx-live-nacht)}
+.maapp .mx-hero .mx-btn.here{color:color-mix(in srgb,var(--mx-live),white 62%)}
+/* Le pas du héros de l'image : le chantier 6 px plus bas que l'heure, des boutons de 48 px, et 8 px entre deux rangées
+   d'actions — le saut de ligne (.mx-brk, une rangée vide) ne double plus l'écart. */
+.maapp .mx-hero h2{margin-bottom:6px}
+.maapp .mx-hero .mx-acts .mx-btn{height:48px}
+.maapp .mx-hero .mx-acts{row-gap:0}
+.maapp .mx-hero .mx-hp{margin-top:3px}
+.maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
+.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
 .maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
@@ -1149,6 +1160,9 @@ export const MA_APP_CSS = `
    palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
    .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
 .maapp .mx-top{padding-top:16px;padding-bottom:10px}
+/* Bureau (dk-*.png) : l'en-tête garde son pas d'avant (24 / 14), et pas d'avatar — « MA-13 · Profil » du panneau ouvre
+   le même menu (kopfMenu.js), aucun geste perdu. */
+@media (min-width:1024px){.maapp .mx-top{padding-top:24px;padding-bottom:14px}.maapp .mx-top .mx-avb{display:none}}
 .maapp .macontent.macontent:has(.mx-page){padding-top:0}
 /* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
 [data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
@@ -1203,6 +1217,9 @@ export const MA_APP_CSS = `
 /* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
    il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
 .maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+/* Heute palette : « Josan denkt mit » est la carte de la page (heute-*.png) ; le bandeau Josan de la maison, quand il ne
+   dit QUE ce même signal (une seule phrase, pas de « +N »), ne se répète pas en bas de page. Avec d'autres phrases, il reste. */
+.maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}

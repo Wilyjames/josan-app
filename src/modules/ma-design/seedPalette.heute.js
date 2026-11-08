@@ -10,8 +10,13 @@ const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechs
   hinweise: [{ text: "Gleis 4 bleibt befahren", kategorie: "sicherheit", kritisch: true }, { text: "Zufahrt Ladestraße über Tor 2", kategorie: "organisation" }],
   // L'appartenance de la mesure : sans elle, Checkliste et Leistungsnachweis attendent « Eigentum der Maßnahme ».
   eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" },
-  // Einweisung SAS à 06:45, obligatoire pour cette Schicht, planifiée (heute-vor.png, tâche « Einweisung … geplant »).
-  einweisung: { pflicht: true, status: "geplant", zeit: "06:45", akteur: "MA-3" } };
+  // Einweisung SAS à 06:45, obligatoire pour cette Schicht, planifiée (heute-vor.png « Einweisung SAS · 06:45 /
+  // am Stellwerk · MA-3 · Pflicht für diese Schicht / geplant ») : l'Einweisung du Zusatz, et son contact (art
+  // einweisung_sas, comme la Dispo le saisit).
+  // Le monde dit ce qui s'est passé jusqu'à maintenant : à 06:45 lundi, l'Einweisung est faite et son Nachweis reçu
+  // (heute-waehrend/nach.png : la ligne quitte la liste, « ✓ 1 heute erledigt »).
+  einweisung: { pflicht: true, status: Date.now() >= new Date(2026, 10, 9, 6, 45).getTime() ? "nachweis_erhalten" : "geplant", zeit: "06:45" },
+  kontakte: [{ art: "einweisung_sas", name: "MA-3", ort: "Stellwerk", zeit: "06:45", quelle: "hand" }] };
 const z021 = { eigentum: z014.eigentum };
 
 // Material de BS-014 (heute-*.png « 6 Positionen · 3 davon bei dir », pastille 1) : six postes au plan (block.mat),
@@ -47,6 +52,10 @@ export default function heute(welt, h) {
     h.block(kw46, "BS-021 · Hafenblock · Weiche 12", { 2: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] }, 4: { u: "07:00-16:00", k: "InfraGo", a: "A-2301", p: [["150 SA", "MA-13"]] } });
     h.block(kw46, "BS-040 · BÜ Lindenweg", { 5: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
   }
+  // KW 49 : la Schicht du Di. 01.12 (BS-040, 150 SA), le jour où le Führerschein de MA-13 n'est plus valable
+  // (DÉCIDÉ A 06:48Z, Josan-Hinweis de l'image). KW 46/47 du Plan ne bougent pas.
+  const kw49 = h.woche("2026-11-30");
+  if (!kw49.blocks.length) h.block(kw49, "BS-040 · BÜ Lindenweg", { 1: { u: "06:00-14:00", k: "DB Netz", a: "A-2410", p: [["150 SA", "MA-13"]] } });
   // Ce que Heute lit sur la cellule du lundi, posé AUSSI quand une autre fenêtre (Plan) a déjà dessiné KW 46 :
   // Zusatz (Hinweise, Eigentum, Arbeit) complété sans rien écraser, et le Material du Kasten.
   // Fahrgemeinschaft (heute-vor.png « MA-14 fährt ») : posée par le semis de la démo (demoWeltRest.js), qui fait
