@@ -1548,3 +1548,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:00Z : routage A 0q2c. B.droits session_013TyqLGojwPNZKyrv5YD47H (chat_gruppen ×5) ; B.sondes session_013TyqLJ4nabKqCWDVWQ3CTs (kv-spiegel, wache-sonden, c-eventlog, port 4173, r332, design.*) ; B1-r8 +5 rouges ; B.rouges : les 3 « ? ». B3 85ad k4 OK.
 - 15:01Z : hex-digue 3afb (−148 hex) relayé ; dégradés + 25e3 dus. Port 4173 : NODE_ENV=test hérité par le build → B.sondes.
 - 15:03Z : 3 « ? » attribués. audit-knopf → B1-r8 (6), c1-h (11), B3-r2 (6) ; 2b, 1b et KOMM-9 → A. wortlaut-532 → B.sondes (nouvelle migration, numéro demandé à A). flex-zeilen → KOMM-9. klassen-existieren (const lesen ×2, union c1 + c2) → c1-h.
+- 15:05Z : B3 7c3954f7e7 (audit-knopf B3) relayé.
