@@ -1529,3 +1529,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:04Z : B3 tête finale caa1cac27a (fa30) relayée ; B3-r2 ouverte (preuve MaTeamHeld via b1 + verdicts).
 - 14:05Z : B3 caa1 : MaTeamHeld vert avec b1 ; seul ChatTermin (KOMM-9). B3-r2 attend verdicts.
 - 14:06Z : B1 a2077dd746 (2 rouges Team corrigés) relayé.
+- 14:10Z : B3 caa1 VERT k4 sauf la matrice QR aléatoire (a.id) → B3-r2 avec les mineurs kzxl. Bannière de la coque (brut 5,23/5,70) → 1b via A. r332 + design.* → B.rouges. Profil c1/c2 ✓ cets ; k4 maintient 2 rejets sur c2.
