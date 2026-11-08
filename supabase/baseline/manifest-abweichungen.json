@@ -224,6 +224,32 @@
       "spalte:team_schulungen.von",
       "tabelle:team_checkin_korrekturen",
       "tabelle:team_schulungen"
+    ],
+    "20261108270200": [
+      "constraint:team_markierungen.team_markierungen_nachricht_id_check",
+      "constraint:team_markierungen.team_markierungen_pkey",
+      "constraint:team_markierungen.team_markierungen_profil_fkey",
+      "constraint:team_markierungen.team_markierungen_quelle_check",
+      "funktion:team_markierte_lesen()",
+      "funktion:team_markierung_lesbar(p_quelle text, p_id text, p_profil uuid)",
+      "funktion:team_nachricht_entmarkieren(p_quelle text, p_id text)",
+      "funktion:team_nachricht_markieren(p_quelle text, p_id text)",
+      "index:team_markierungen_aktiv",
+      "index:team_markierungen_pkey",
+      "koerper:team_markierte_lesen()",
+      "koerper:team_markierung_lesbar(p_quelle text, p_id text, p_profil uuid)",
+      "koerper:team_nachricht_entmarkieren(p_quelle text, p_id text)",
+      "koerper:team_nachricht_markieren(p_quelle text, p_id text)",
+      "policy:team_markierungen.team_markierungen_eigene",
+      "recht:team_markierungen anon",
+      "recht:team_markierungen authenticated",
+      "recht:team_markierungen service_role",
+      "spalte:team_markierungen.am",
+      "spalte:team_markierungen.entfernt_am",
+      "spalte:team_markierungen.nachricht_id",
+      "spalte:team_markierungen.profil",
+      "spalte:team_markierungen.quelle",
+      "tabelle:team_markierungen"
     ]
   }
 }

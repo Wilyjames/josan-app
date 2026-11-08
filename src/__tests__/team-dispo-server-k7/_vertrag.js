@@ -56,3 +56,17 @@ export const POSTFACH = Object.freeze({
   ABWESENHEIT_TYPEN: Object.freeze(["krank", "abwesend"]),
   SCHULUNG: Object.freeze(["am", "archiviert_am", "datum", "id", "notiz", "thema", "von_name"]),
 });
+
+/** B5 · Markierte Nachrichten — 20261108270200. Compte Team actif (Dispo ou MA), jamais un Testkonto.
+ *   team_nachricht_markieren(p_quelle ∈ QUELLEN, p_id)    → MARKIEREN  (22023 : message illisible, retiré ou inconnu)
+ *   team_nachricht_entmarkieren(p_quelle, p_id)           → { quelle, id, markiert: false } (idempotent)
+ *   team_markierte_lesen()                                → ZEILE[] (les plus récentes d'abord ; nachricht null + verfuegbar false
+ *                                                            quand le message n'est plus lisible ou a été retiré)
+ *   NACHRICHT.ort : { gruppe, name } pour quelle « gruppe », sinon null. Les DM (KV) ne sont pas couverts. */
+export const MARKIERT = Object.freeze({
+  RPC: Object.freeze(["team_nachricht_markieren(text, text)", "team_nachricht_entmarkieren(text, text)", "team_markierte_lesen()"]),
+  QUELLEN: Object.freeze(["gruppe", "alle", "dispo_gruppe"]),
+  MARKIEREN: Object.freeze(["am", "id", "markiert", "quelle"]),
+  ZEILE: Object.freeze(["am", "id", "nachricht", "quelle", "verfuegbar"]),
+  NACHRICHT: Object.freeze(["ort", "text", "ts", "wer"]),
+});
