@@ -33,7 +33,8 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts } from "../woche.js";
+import { nextShifts, bestaetigungsTorLesen } from "../woche.js";
+import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
 import { auftraegeLage } from "../assistent/auftraege.js";
@@ -100,6 +101,23 @@ const schichtTag = (e) => isoDay(dayDate(e.monday, e.tag));
  *  @param dossiers  les pièces de la personne, déjà filtrées (facultatif ;
  *                   sinon lues dans `vorschau` par son nom et son id)
  */
+// 08.11.2026 · MA-DESIGN (A 07:59Z) — « Schichten bestätigen · 5 offen · eine davon geändert » (heute-*.png) : les
+// Schichten dont la confirmation ne vaut plus (statut « geaendert », le même que Plan affiche). Lu du client seulement :
+// la porte de confirmation déjà chargée (conf / conf2, bestaetigungsTorLesen) et wochenStatus — aucun appel serveur.
+// Porte non chargée → 0 (rien d'inventé).
+export function geaenderteSchichten(data, schichten, tor = bestaetigungsTorLesen()) {
+  if (!tor || !data || !Array.isArray(data.weeks)) return 0;
+  const karten = new Map();
+  let n = 0;
+  for (const e of schichten || []) {
+    if (!e || e.wi == null) continue;
+    if (!karten.has(e.wi)) karten.set(e.wi, wochenStatus(data.weeks[e.wi], tor.conf || null, tor.conf2 || null));
+    const st = karten.get(e.wi).get(e.id);
+    if (st && st.st === "geaendert") n += 1;
+  }
+  return n;
+}
+
 export function lageMitarbeiter({
   data = null, person = null, jetzt = null, welt = null,
   vorschau = null, auftraege = null, dossiers = undefined,
@@ -128,7 +146,7 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, unbestaetigt: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
     const nachweise = nachweiseBis(meine, bis);
@@ -142,6 +160,7 @@ export function lageMitarbeiter({
       id: h.id, wort: h.wort, von: heute, bis,
       stand: etwas ? LAGE_STAND.OFFEN : LAGE_STAND.LEER,
       schichten: drin.length, unbestaetigt,
+      geaendert: geaenderteSchichten(data, drin),
       offen: kompass.punkte.length + unbestaetigt,
       kompass,
       nachweise,

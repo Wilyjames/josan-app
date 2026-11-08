@@ -33,7 +33,7 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{width:30px;height:30px;font-size:var(--mx-fs-xs);box-shadow:none}
 
 /* Tabbar Telefon */
-.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
+.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(1px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
 .maapp .mx-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--mx-fs-xxs);font-weight:500;color:var(--tx-muted);position:relative;padding:4px 0}
 .maapp .mx-tabbar button svg{width:23px;height:23px}
 .maapp .mx-tabbar button[aria-current="page"]{color:var(--tinte)}
@@ -1150,8 +1150,16 @@ export const MA_APP_CSS = `
 .maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
 .maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
-/* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux. */
-.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}
+/* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
+   téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+/* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
+   (0 -10px 40px) remontait sur la barre du bas et la grisait. */
+.maapp .mx-sheet:not(.on){box-shadow:none}
+/* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
+   une zone de tap transparente (::after), hors du flux. */
+.maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
+.maapp .mx-zu-i .mx-mini::after{content:"";position:absolute;left:0;right:0;top:-5.5px;bottom:-5.5px}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
@@ -1162,6 +1170,8 @@ export const MA_APP_CSS = `
    palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
    .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
 .maapp .mx-top{padding-top:16px;padding-bottom:10px}
+/* La date et le salut / le titre 1,5 px plus haut que la cloche (heute-*.png, plan.png, mesuré ligne à ligne). */
+.maapp .mx-top .mx-hi{position:relative;top:-1.5px}
 /* Bureau (dk-*.png) : l'en-tête garde son pas d'avant (24 / 14), et pas d'avatar — « MA-13 · Profil » du panneau ouvre
    le même menu (kopfMenu.js), aucun geste perdu. */
 @media (min-width:1024px){.maapp .mx-top{padding-top:24px;padding-bottom:14px}.maapp .mx-top .mx-avb{display:none}}

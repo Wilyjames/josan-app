@@ -25,7 +25,13 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
   const weitere = hWoche && hWoche.stand !== "nicht_gelesen" ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
   const offenSchichten = (roh && roh.unbestaetigt ? 1 : 0) + Math.max(0, weitere);
   if (offenSchichten === 1 && roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", verb: "Schicht bestätigen", sub: [bsKurz(roh.baustelle), n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
-  else if (offenSchichten > 0) tun.push({ id: "bestaetigen", verb: offenSchichten === 1 ? "Schicht bestätigen" : "Schichten bestätigen", sub: `${offenSchichten} ${tt("offen")}`, tuer: onPlan });
+  else if (offenSchichten > 0) {
+    // « 5 offen · eine davon geändert » (heute-*.png) : les Schichten dont la confirmation ne vaut plus (lageMitarbeiter).
+    const g = hWoche && hWoche.stand !== "nicht_gelesen" ? Math.min(hWoche.geaendert || 0, offenSchichten) : 0;
+    const geaendert = g === 1 ? tt("eine davon geändert") : g > 1 ? `${g} ${tt("davon geändert")}` : null;
+    tun.push({ id: "bestaetigen", verb: offenSchichten === 1 ? "Schicht bestätigen" : "Schichten bestätigen",
+      sub: [`${offenSchichten} ${tt("offen")}`, geaendert].filter(Boolean).join(" · "), tuer: onPlan });
+  }
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste) ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.UNTERSCHREIBEN) : [];
   if (zuListe.length) tun.push({ id: "unterschreiben", verb: zuListe.length === 1 ? "Dokument zur Unterschrift" : "Dokumente zur Unterschrift", zahl: zuListe.length > 1 ? zuListe.length : null,
     sub: zuListe.map((d) => [tt(d.wort || "Dokument"), bsKurz(d.baustelle)].filter(Boolean).join(" ")).slice(0, 2).join(" · "), tuer: zeige('[data-anker="sakra-mappe-zur-unterschrift"]') });
