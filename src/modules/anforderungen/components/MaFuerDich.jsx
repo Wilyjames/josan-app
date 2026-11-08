@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { anforderungenRepository } from "../index.js";
 import { fuerDichAnsicht } from "../fuerDichAnsicht.js";
 import { tauschRepository, tauschFuerDich } from "../tauschRepository.js";
@@ -108,8 +109,8 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
         <div key={t.id} className="fd-tausch" data-anker="fuer-dich-tausch">
           <span className="fd-text"><b>{tt(t.titel)}</b><small>{t.von}{t.schicht ? " · " + t.schicht : ""}{t.grund ? " · " + t.grund : ""}</small></span>
           <div className="fd-tausch-a">
-            <button type="button" className="btn" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
-            <button type="button" className="btn line" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
+            <button type="button" className="btn" disabled={nurLesen || !!sendet[t.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
+            <button type="button" className="btn line" disabled={nurLesen || !!sendet[t.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
           </div>
         </div>
       ))}
@@ -129,7 +130,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
                     <li key={i}><label className="fd-punkt"><input type="checkbox" disabled={nurLesen}
                       checked={(haken[k.id] || new Set()).has(i)} onChange={() => umschalten(k.id, i)} /><span>{p}</span></label></li>
                   ))}
-                  <li><button type="button" className="btn fd-senden" disabled={nurLesen} onClick={() => senden(k)}>{tt("Senden")}</button></li>
+                  <li><button type="button" className="btn fd-senden" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => senden(k)}>{tt("Senden")}</button></li>
                 </ul>
               )}
             </div>

@@ -84,7 +84,17 @@ describe("Termin MA · écran", () => {
     expect(ma).toContain("&& !m.terminId;");
     expect(ma).toContain('sendeSchluessel: "termin:" + id');
     expect(ma).toContain('data-anker="ma-chat.anhaengen.termin"');
-    const diff = execSync("git diff --name-only d853e899c1 -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
-    expect(diff).toBe("");
+    // Garde figé sur le LOT TERMIN seul : chaque commit de sa plage (liste explicite de SHA :
+    // 22595bea7f introduit termine.js, ChatTermin.jsx et le câblage MaChatSchichten ; 9ab2a37c32 = MJ-V3)
+    // ne touche ni src/modules/dispoteam ni DispoChatFaeden.jsx. Les évolutions ultérieures de Team DISPO restent libres.
+    const TERMIN_PLAGE = ["22595bea7f", "9ab2a37c32"];
+    for (const sha of TERMIN_PLAGE) {
+      let da = true;
+      try { execSync(`git cat-file -e ${sha}^{commit}`, { stdio: "ignore" }); } catch { da = false; }
+      // SHA absent (clone superficiel) : ROUGE explicite, jamais vert à vide, jamais de skip.
+      expect(da, `commit Termin ${sha} absent : clone superficiel : lancer git fetch --unshallow`).toBe(true);
+      const diff = execSync(`git diff-tree --no-commit-id --name-only -r -m ${sha} -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx`, { encoding: "utf8" }).trim();
+      expect(diff, `commit Termin ${sha} touche Team DISPO`).toBe("");
+    }
   });
 });
