@@ -17,7 +17,7 @@ export default function TeamBrett({ ansicht: a, laeuft = null, hinweis = null, n
     <div className="mx-chat mx-team mx-team-brett" data-anker="team.ma.brett">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
-        <span className="mx-cav lg" style={{ "--c": "var(--lila)" }}><I id="brett" /></span>
+        <span className="mx-cav lg voll" style={{ "--c": "var(--lila)" }}><I id="brett" /></span>
         <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
       </div>
       <div className="mx-msgs">
