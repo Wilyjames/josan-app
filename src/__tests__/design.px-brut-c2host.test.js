@@ -23,7 +23,7 @@ describe("Einreichen-Hôte · 0 px brut", () => {
     expect(pxBrut(CSS + ".maapp .ma-c2-hote .mx-info{gap:8px}")).toEqual(["8px"]);
     expect(pxBrut(CSS.replace("calc(var(--sp-4) + var(--sp-1)/2)", "18px"))).toEqual(["18px"]);
     expect(pxBrut(".maapp{--mx-px-8:8px}")).toEqual(["8px"]);
-    expect(pxBrut(CSS.replace("0 0 0 calc(var(--sp-1)*.375) color-mix", "0 0 0 1px color-mix"))).toEqual(["1px"]);   // le trait 1px n'est plus toléré
+    expect(pxBrut(CSS.replace("0 0 0 calc(var(--sp-1)/4) color-mix", "0 0 0 1px color-mix"))).toEqual(["1px"]);   // le trait 1px n'est plus toléré
     expect(fassade(".maapp{--mx-px-8:8px}" + CSS)).toBe(true);     // la façade est refusée
   });
   // Décision B (08.11) : plus aucun style en ligne dans les écrans Einreichen / Suche (ni --c / --c-s, ni position fixed) :
