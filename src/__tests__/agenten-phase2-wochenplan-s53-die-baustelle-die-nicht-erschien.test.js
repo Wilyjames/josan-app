@@ -110,8 +110,11 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
   });
 
   it("⑥ le geste du JOUR consulte le mois clos — et ce refus-là, lui, PARLE", () => {
-    const addForDay = APP.slice(APP.indexOf("const addForDay=(d)=>{"),
-      APP.indexOf("// Wortlaut 25.07 (28) : la miniature demande confirmation"));
+    // ancre recalée, la fin de découpe startResize n'existe plus (08.11.2026, poignée .wm-resize retirée)
+    const von = APP.indexOf("const addForDay=(d)=>{"), bis = APP.indexOf("// Wortlaut 25.07 (28) : la miniature demande confirmation");
+    expect(von, "l'ancre de début de découpe doit exister").toBeGreaterThanOrEqual(0);
+    expect(bis, "l'ancre de fin de découpe doit exister : sans elle, la tranche courrait jusqu'à la fin du fichier et ne prouverait rien").toBeGreaterThan(von);
+    const addForDay = APP.slice(von, bis);
     expect(addForDay).toContain("if(monatSperrt(d))return;");
     // `monatSperrt` NOMME le mois avant de rendre `true` : un « rien ne se
     // passe » muet est exactement le défaut que S53 a lu.

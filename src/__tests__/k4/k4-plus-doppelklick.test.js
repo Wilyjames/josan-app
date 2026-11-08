@@ -43,6 +43,16 @@ const schnitt = (von, bis, ab = 0) => {
   return APP.slice(i, j);
 };
 const klon = (x) => JSON.parse(JSON.stringify(x));
+// Les ancres de découpe doivent exister (sinon la tranche ne prouverait rien) — 08.11.2026, ancre de fin recalée.
+describe("K4-PLUS · les ancres de découpe existent", () => {
+  it("addB et addForDay se découpent entre des ancres présentes dans App.jsx", () => {
+    for (const [von, bis] of [["const addB=()=>{", "\n  // Wortlaut 375 : une marque du jour"], ["const addForDay=(d)=>{", "\n  // Wortlaut 25.07 (28) : la miniature demande confirmation"]]) {
+      const i = APP.indexOf(von);
+      expect(i, `ancre de début absente : ${von}`).toBeGreaterThanOrEqual(0);
+      expect(APP.indexOf(bis, i + von.length), `ancre de fin absente : ${bis.trim()}`).toBeGreaterThanOrEqual(0);
+    }
+  });
+});
 // Das Schreiben (Woche bzw. Stammdaten) als offene Zusage, die die Bank bestätigt.
 const schreibungen = () => { const offen = []; return { offen, neu: () => new Promise((r) => offen.push(r)), alleBestaetigen: () => offen.splice(0).forEach((r) => r(true)) }; };
 const modul = async (p) => { try { return await import(p); } catch { return {}; } };
@@ -61,6 +71,7 @@ async function planGesten() {
   const mut = (fn) => { const w = klon(stand.week); fn(w); stand.week = w; };
   const addLaeuft = { current: false };
   const koerperB = schnitt("const addB=()=>{", "\n  // Wortlaut 375 : une marque du jour");
+  // ancre recalée, la fin de découpe startResize n'existe plus (08.11.2026, poignée .wm-resize retirée)
   const koerperD = schnitt("const addForDay=(d)=>{", "\n  // Wortlaut 25.07 (28) : la miniature demande confirmation");
   // Ein « Render » : die Handler werden aus dem AKTUELLEN Zustand gebaut.
   const render = () => new Function("week", "mut", "emptyBlock", "markeSetzen", "nurLesen", "wocheSperrt", "monatSperrt", "addLaeuft",
