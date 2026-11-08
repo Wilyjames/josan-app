@@ -160,6 +160,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-e8-bezug E8 (note) | e6a6778f52 | DÉPASSÉ | ACCEPTÉ rwo7 émis avant la correction gomr : nouvelle tête attendue (règle n/m de A). Q6 équivalent, nachricht (forme seule) et purge restent acquis |
 | komm-design-9 KOMM-9 B5 ja1n/atys | 76dedf795d | ACCEPTÉ | Garde nurAnsicht sur lesen/markieren/entmarkieren, défaut fermé (3 composants), démo jamais au serveur ; 299/300 ; 9 tués, G-bekannt et U-liste-btn équivalents ; remarque : cache `bekannt` du module à vider à la déconnexion |
 | komm-serveur-2 270600 y4q8 | 00c875ca7c | ACCEPTÉ | Corps = 270100 + for update après les gardes ; grants identiques ; gardes rejouées sur 270600 6/6 tuées ; 192/192 ; merge 0b07 propre ; 0 design |
+| komm-serveur-2 270700 pxm0 | a9d592ece7 | ACCEPTÉ | 5 surcharges p_ma en délégation SQL pure vers la fonction uuid (gardes inchangées) ; résolveur service_role seul, nil pour un MA inconnu ; 210/210 ; R-filtre/grant/anon/null tués, R-postfach équivalent ; merge 1c0e propre ; 0 design |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
