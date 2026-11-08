@@ -1179,3 +1179,8 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B.kz ouverte pour r37p (correctif prod KopfZeile viewAs).
 - B.ma2 archivée (MJ-V4 accepté et en prod). B2 T5 ACCEPTÉ par C.rel-css (v4ii).
 - design/css-seite-fuer-seite (Wilfrid, PC) pas encore poussée ; le RENDU est prêt dans corps-designcss-rendu.md.
+
+## 06:03Z
+- PROD = STAGING (A 9jr9) : 7 migrations posées, client ed3ae15da2. Base serveur = 773e16f301.
+- design/css-seite-fuer-seite poussée par Wilfrid (a06b9cc63e) ; RENDU envoyé à C.rel-css, copie A.
+- MaKopfTor : garde viewAs dans claude/ma-design 747388b13b (en revue y6tw) ; transmise à B1-r4.
