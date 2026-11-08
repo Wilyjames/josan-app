@@ -23,3 +23,20 @@
 #komm-maquette.teamapp .rail .rb::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
 /* dt svvg 1) Saisie à 320 : le texte indicatif tient sur une ligne (« … » au besoin), la hauteur de la saisie ne bouge pas. */
 #komm-maquette.teamapp #text::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* KOMM-11 · R3 / h5cg (C css2 chni, dt f78j) — au TOUCHER, plus aucune cible sous 44 sans zone étendue (320×568, 844×390) :
+   les rangées (interrupteurs des Einstellungen, Archivierte, « Erinnern », statuts du Profil, boutons de formulaire, saisie) prennent
+   44 de haut pour de vrai ; les petits boutons (Neuer Chat, menu de la liste, « Alle gelesen », Vorschau, Aktionen, sélecteur de profil)
+   gardent leur dessin : 44 de large pour de vrai côte à côte (des ::after se recouvriraient), 44 de haut par un ::after.
+   À la souris, rien ne change (la palette et la porte restent celles du bureau). Banc : team-k9-ziele ④ ; mutant h5cg. */
+@media (pointer:coarse){
+  #komm-maquette.teamapp :is(.tgl,.rq-all,.km-ri,.ri,.btn,.btn-prim,.linkbtn.km-weiter){min-height:var(--tap)}
+  #komm-maquette.teamapp :is(#text,#lq,input.inp,.pinbar),#komm-maquette.teamapp #pinned .pinbar.pinbar{min-height:var(--tap)}
+  #komm-maquette.teamapp .ib{min-width:var(--tap)}
+  #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel){position:relative}
+  #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel)::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+  #komm-maquette.teamapp .km-vorschau-btn::after{left:50%;right:auto;width:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}
+/* KOMM-11 · C dt f78j : le rond de ⌃ (bouton ouvert de l'en-tête du fil) était raboté par la barre épinglée à 844×390 et 320×568 —
+   un disque de 44 dans un en-tête de 44. Le disque est dessiné à 38, centré, DANS la cible de 44 (qui ne change pas). */
+#komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-nacht) 10%,transparent) 18.5px,transparent 19.5px)}
+[data-theme=dark] #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-auf-nacht) 18%,transparent) 18.5px,transparent 19.5px)}
