@@ -85,3 +85,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - Décision Tausch an mich : 8e type d'Anforderung « tausch » (migration dans la plage B.k4 20261108200000-201999, fenêtre Opus), le collègue accepte, puis la Disposition valide (elle garde le dernier mot sur le Plan).
 - 07.11 22:55Z · A → B.k5 (vecw) : L639 et L21426 dans la version vecw (BrettAlsKanal + MaTeamKanaele), sur place ; J3 = L21789.
 - 07.11 23:08Z · A → B.k6 (vgd3) : App.jsx L21432 (einreichen du MaChatSchichten, segment fd), sur place, 22520.
+- 07.11/08.11 00:45Z · A → B : plage de migrations 20261108240000-240999 (chat Team Dispo, part serveur team-app).
