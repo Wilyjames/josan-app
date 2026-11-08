@@ -1,1 +1,6 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fonts/inter.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="./b3-vorschau.jsx"></script></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fonts/inter.css"></head><body style="margin:0"><div id="root"></div><script>
+// Horloge de mesure : les images de la palette sont du Mo., 09.11.2026 (KW 46). ?heute=AAAA-MM-JJ la fixe (12:00).
+(function(){var h=new URLSearchParams(location.search).get("heute")||"2026-11-09";var off=new Date(h+"T12:00:00").getTime()-Date.now();var D=Date;
+function F(a,b,c,d,e,f,g){return arguments.length?new (Function.prototype.bind.apply(D,[null].concat([].slice.call(arguments))))():new D(D.now()+off)}
+F.prototype=D.prototype;F.now=function(){return D.now()+off};F.parse=D.parse;F.UTC=D.UTC;window.Date=F})();
+</script><script type="module" src="./b3-vorschau.jsx"></script></body></html>
