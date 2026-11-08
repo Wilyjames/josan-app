@@ -900,3 +900,13 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
 - Fusion coord/hotfix-accueil 1e6414f522 (LIENS : le nôtre). D7 laissé en place.
 - BANCS : portes 0 / 0 ; lauf4 + gate-sweep + KOMM : mêmes 3 rouges hérités (kontrollen ①⑦, leser-anker-poser ⑬) ; klassen .mc-frist (1b).
 - Tête 11 : fusion claude/komm-design @ 63c9c7c8a2 (KOMM-10 + hotfix 1e6414f522, demandée par A 13:15Z) ; liens relancés. vitest 463/463, team-k9-ziele VERT, gate-sweep vert, ESLint 0. 270700 en production (A 13:30Z) : B4 déjà branché par nom, rien à changer.
+
+## Tête 7 — 08.11.2026 · liste A 13:12Z / 13:25Z
+- K10-1 : la bulle d'un sondage prend 290 + rembourrage (bornée par son max-width) → .poll 290 à 390/1440, place dispo à 320/768.
+- U1 : sondage dans MA bulle — couleur héritée de la bulle, méta et lien de ma bulle ; 0 texte sous seuil, clair et sombre.
+- E8L (jeton L194, sur place) : « Anhang » de la bande des types ouvre le menu Dokument | Anforderung ; en tête de la bande (568 défilait).
+- U3 : « Senden » de l'Umfrage 44. Contrastes : DU (.av.lg reprend la teinte assombrie), pastille d'en-tête sombre, bouton or.
+- D7 : TeamAppRoh supprimé + entrée DEV ; komm-rubriken réécrit (fichier remis → rouge, import roh/ → rouge). TeamChat garde L34/L44.
+- MJ3 : gruppen-ui ⑦ suit la bande dans KommTeam « Neuer Chat » (bande retirée → rouge). 270800 : 22023 affiché (banc).
+- Taps mutants : k10, k10u1, k10u3, k10av, e8l, source-L194 → ROUGE. Portes 0/0 ; rouges hérités ①⑦ ⑬ .mc-frist.
+- Tête 12 : réserve dt (844×390) — au toucher, les boutons du menu de la bulle font 44 (réactions rapides 44 × 44 en rangée qui passe à la ligne, Anheften/Markieren 44 de haut) ; team-k9-ziele mesure l'étendue réelle pixel par pixel (au lieu de 9 points, trop indulgents de 2 px), 844×390 au toucher dans ① et ②, boutons du menu et réactions contrôlés au toucher ; mutant (tailles du menu ôtées) ROUGE (40 défauts). Fusion claude/komm-design @ 88b7690e47 (KOMM-10 aligné), liens relancés.

@@ -92,7 +92,7 @@
   #komm-maquette.teamapp .comp .typtog{display:inline-flex}
   #komm-maquette.teamapp .comp .typtog[aria-pressed="true"]{color:var(--akzent)}
   #komm-maquette.teamapp .comp #attBtn{display:none}
-  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex}
+  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex;order:-1} /* MJ-E8L : en tête de la bande — à 568 elle défile et « Anhang » finissait hors écran */
   #komm-maquette.teamapp .chead{height:auto;min-height:0;padding-top:0;padding-bottom:0}
   #komm-maquette.teamapp .chead .who small{display:none}
   #komm-maquette.teamapp .chead .av{--s:var(--sp-6)}
@@ -257,7 +257,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
 /* KOMM-10 · contraste en SOMBRE (les chiffres de la liste de A : 2,05 / 3,44 / NOV 2,25 / 4,23 / initiales) — même teinte, vers la nuit
    pour un fond sous texte blanc, vers l'encre claire pour un texte sur fond sombre. Avatars : la règle E20 de KOMM-9, à l'identique. */
 [data-theme=dark] #komm-maquette.teamapp .av:not(.soft):not(.gimg){background:color-mix(in srgb,var(--ab,var(--linie)) 55%,var(--tm-nacht))}
-[data-theme=dark] #komm-maquette.teamapp :is(.badge.urg,.rail .rb .c[data-r],.event .cal b){background:color-mix(in srgb,var(--crit) 45%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette.teamapp :is(.badge.urg,.rail .rb .c[data-r],.event .cal b,.km-kopfzahl.urg){background:color-mix(in srgb,var(--crit) 45%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette.teamapp .badge:not(.dot):not(.urg){color:var(--tm-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c:not(.k){color:color-mix(in srgb,var(--akzent) 55%,var(--tinte))}
 [data-theme=dark] #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--tinte)) 50%,var(--tinte))}
@@ -282,9 +282,29 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
 [data-theme=dark] #komm-maquette.teamapp .m.me .bub{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinte) 40%,var(--tm-nacht))}
 /* KOMM-10 · css U4 : un type de message impossible dans ce fil se voit désactivé (atténué, curseur interdit). */
 #komm-maquette.teamapp #typeRow button:disabled{opacity:.45;cursor:not-allowed}
-/* Les grands avatars (portrait du Profil, en-tête Info : initiales en GRAND texte, seuil 3:1) gardent la couleur de la palette, comme
-   KOMM-9 (.km-rubrik .pf-foto) : la variable assombrie est annulée sur l'élément lui-même. */
-#komm-maquette.teamapp :is(.av.xl,.av.lg){--km-av-0:initial;--km-av-1:initial;--km-av-2:initial;--km-av-3:initial;--km-av-4:initial;--km-av-5:initial;--km-av-6:initial;--km-av-7:initial;--km-av-8:initial;--km-av-9:initial;--km-av-10:initial;--km-av-11:initial}
+/* Le portrait du Profil (.av.xl : initiales en GRAND texte, seuil 3:1) garde la couleur de la palette, comme KOMM-9 (.pf-foto) :
+   la variable assombrie est annulée sur l'élément lui-même. K10 liste 4 (A 13:12Z) : PAS .av.lg — ses initiales (« DU », Einstellungen,
+   Profil) sont du texte courant, l'annuler les rendait à 3,4:1 ; .av.lg reprend la teinte assombrie. */
+#komm-maquette.teamapp .av.xl{--km-av-0:initial;--km-av-1:initial;--km-av-2:initial;--km-av-3:initial;--km-av-4:initial;--km-av-5:initial;--km-av-6:initial;--km-av-7:initial;--km-av-8:initial;--km-av-9:initial;--km-av-10:initial;--km-av-11:initial}
 /* KOMM-10 · verdict dt 9bqz : à 320, la 6e pastille de fond (Chat-Hintergrund) sortait de la liste — six colonnes de 44 px ne tiennent pas.
    Les pastilles gardent la cible de 44 et passent à la ligne quand la place manque. */
 #komm-maquette.teamapp .wsw{grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr))}
+
+/* KOMM-10 · K10-1 (A 13:12Z) : la bulle se resserrait sur son contenu, `min-width:min(290px,100%)` du sondage se résolvait contre elle
+   (138 px). La bulle d'un sondage prend 290 + son rembourrage (border-box), bornée par son max-width : 290 tant qu'il y a la place,
+   jamais de débordement à 320. */
+#komm-maquette.teamapp .bub:has(.poll){width:calc(290px + 16px)}
+/* KOMM-10 · U1 : dans MA bulle (fond --tm-nacht), le sondage héritait de --tm-nacht (1,0:1) et des gris de la bulle claire (2,7:1).
+   La couleur du texte de ma bulle (héritée, claire et sombre), le méta et le lien de ma bulle (team.js : .meta, a). */
+#komm-maquette.teamapp .m.me .bub .poll{color:inherit}
+#komm-maquette.teamapp .m.me .bub .poll :is(.h,.opt .c){color:color-mix(in srgb,var(--tx-body) 10%,var(--nacht-dunst))}
+#komm-maquette.teamapp .m.me .bub .poll .opt .r{border-color:color-mix(in srgb,var(--grund) 55%,transparent)}
+#komm-maquette.teamapp .m.me .bub .poll .opt .bar{background:color-mix(in srgb,var(--grund) 18%,transparent)}
+#komm-maquette.teamapp .m.me .bub .qr button{color:color-mix(in srgb,var(--akzent) 75%,var(--akzent-weich));border-top-color:color-mix(in srgb,var(--grund) 15%,transparent)}
+#komm-maquette.teamapp .m.me .bub .qr button:hover{background:color-mix(in srgb,var(--grund) 6%,transparent)}
+/* KOMM-10 · U3 : « Senden » du formulaire Umfrage (123×38) — cible 44. */
+#komm-maquette.teamapp .km-umfrage .btn{min-height:44px}
+/* KOMM-10 · liste 4 : le bouton or (« OK » du statut, « Senden » de l'Umfrage) — blanc sur or 3,6:1 en clair, 2,0:1 en sombre. Mêmes
+   jetons que KOMM-9 pour .pf-foto .btn.pri (kommRubriken.css E20). */
+html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette.teamapp .btn.pri:not(:disabled){color:var(--tm-nacht)}
