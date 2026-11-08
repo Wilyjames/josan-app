@@ -1271,3 +1271,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:37Z
 - B.perf : b1-kosten-perf vert ici (méd. 83,6, p95 100) → écart machine ; gain SQL décidé (251000, droits identiques, p95<80). RENDU via B.
+
+## 07:37Z
+- B.tg RENDU termin-garde 9904c985b2 (vérifié origin, 1 fichier) porté par B : C.rel-cets c83s, A 3fmw. Attente verdict puis fusion A en premier.
