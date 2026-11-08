@@ -8,7 +8,7 @@
 //
 //  Regeln der Maison (docs/DESIGN-PREMIUM.md), hier eingehalten :
 //   · keine Farbe in einer Regel — alle kommen aus C (tokens.js) oder aus
-//     bestehenden Jetons der Maison ; KEIN neuer Hex-Wert in dieser Datei ;
+//     bestehenden Jetons der Maison — SAUF le bloc « couleurs de l'IMAGE » en fin de fichier (ordre « tout corriger ») ;
 //   · alles hängt an .maapp, keine globalen Selektoren ;
 //   · kein neuer Verlauf, kein !important, keine Graisse 700/900.
 //
@@ -41,5 +41,37 @@ export const MA_APP_TOKENS_CSS = `
   --mx-rot-nacht:${C.nachtRotText};
   /* Form */
   --mx-r:18px;
+}
+/* ---------- TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les couleurs de l'IMAGE ----------
+   ma-app-tokens.json « farben » donne, pour chaque couleur du prototype, le jeton de la maison qui la porte ; la
+   maison les rendait PROCHES (C.shell #1B2537 pour #0C1826, C.paper #F6F4EE pour #FAF8F4…), assez loin pour
+   compter à chaque pixel. Ces valeurs sont celles du prototype, telles que la table les nomme, sous .maapp seulement.
+   Nachtblau : fixe, dans les deux thèmes (la coque ne bascule pas). */
+.maapp{
+  --mx-nacht:#0C1826;
+  --ma-nacht:#13233A;
+  --mx-nacht3:#1B324E;
+  --mx-rot-nacht:#FF9B8F;
+}
+/* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
+html:not([data-theme="dark"]) .maapp{
+  --grund:#FAF8F4;
+  --tinte:#1A2738;
+  --tx-muted:#5F656F;
+  --linie:#EAE5DB;
+  --linie-weich:#F1ECE2;
+  --akzent:#B0893C;
+  --mx-gold:#B0893C;
+  --mx-gold-tief:#8F7434;
+  --akzent-weich:#F4EBD6;
+  --ma-gold-blass:#F4EBD6;
+  --st-ok:#376E44;
+  --st-ok-fl:#EAF2EB;
+  --st-gefahr:#A2332F;
+  --st-gefahr-fl:#F7E9E7;
+  --st-warn:#8A5119;
+  --st-warn-fl:#F8EFE3;
+  --st-info:#3C6598;
+  background:var(--grund);
 }
 `;

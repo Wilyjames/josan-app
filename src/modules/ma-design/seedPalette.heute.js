@@ -9,7 +9,9 @@ const BS014 = "BS-014 · Nordring · Gleis 3";
 const z014 = { betra: "Betra 4711", sipla: "SiPla", artDerArbeit: "Schienenwechsel Gleis 3",
   hinweise: [{ text: "Gleis 4 bleibt befahren", kategorie: "sicherheit", kritisch: true }, { text: "Zufahrt Ladestraße über Tor 2", kategorie: "organisation" }],
   // L'appartenance de la mesure : sans elle, Checkliste et Leistungsnachweis attendent « Eigentum der Maßnahme ».
-  eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" } };
+  eigentum: { massnahme: "josan", personal: "josan", material: "josan", leistung: "josan" },
+  // Einweisung SAS à 06:45, obligatoire pour cette Schicht, planifiée (heute-vor.png, tâche « Einweisung … geplant »).
+  einweisung: { pflicht: true, status: "geplant", zeit: "06:45", akteur: "MA-3" } };
 const z021 = { eigentum: z014.eigentum };
 
 // Material de BS-014 (heute-*.png « 6 Positionen · 3 davon bei dir », pastille 1) : six postes au plan (block.mat),

@@ -8,11 +8,13 @@
 //   · Leistungsnachweis BS-021 (KW 45, Mo–Di), libéré à la signature comme le semis général (lnwVorbereiten
 //     → entwurfAnlegen → freigeben) ;
 //   · Checkliste BS-014 (KW 46), par l'Akte consolidée (aktenRepository.konsolidieren → checklisteEntwurf) ;
-//   · Baustellenkontrolle BS-014, lundi 09.11 (kontrolleVorbereiten, comme kontrolle.demodata.js).
+//   · Baustellenkontrolle BS-014, lundi 09.11 (kontrolleVorbereiten, comme kontrolle.demodata.js), Vorlage libérée par la QM ;
+//   · Leistungsnachweis BS-014 (KW 46, Mo–Di), au brouillon : il attend « bis Uhrzeit Di., 10.11. ».
 //  PAR LES PORTES DE L'ÉCRAN, aucune signature posée, rien du Kontrolleur inventé.
 // ============================================================
 import { aktenRepository } from "../../modules/projekte/repository.js";
 import { dokumentAblage } from "../dokument/ablage.js";
+import { zuErgaenzenEintrag } from "../dokument/objekt.js";
 import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten } from "../checkliste.js";
 import { lnwVorbereiten } from "../lnw.js";
 import { kundeEntscheidung } from "../kunden.js";
@@ -20,19 +22,22 @@ import { dokumentEmpfaenger } from "../dokument/teilen.js";
 import { isoDay } from "../dates.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
-import { qmFreigabeRepository, freigabeVon } from "../../modules/projekte/qmFreigabe.js";
+import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
 
 const AKTEUR = "Demo";
 // Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
 // (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
-const wocheAb = (l, iso) => ((l.data && Array.isArray(l.data.weeks)) ? l.data.weeks : [])
-  .find((w) => w && w.monday && new Date(w.monday).toDateString() === new Date(`${iso}T12:00:00`).toDateString()) || null;
+// Le monde palette est figé (KW 45 = Mo. 02.11.2026, KW 46 = Mo. 09.11.2026) : ses lundis, en nombres (Wortlaut 484).
+const KW45 = new Date(2026, 10, 2, 12), KW46 = new Date(2026, 10, 9, 12);
+const wocheAb = (l, montag) => ((l.data && Array.isArray(l.data.weeks)) ? l.data.weeks : [])
+  .find((w) => w && w.monday && new Date(w.monday).toDateString() === montag.toDateString()) || null;
 const gruppeVon = (weeks, bs) => checklisteGrappen({ weeks }).find((g) => String(g.baustelle || "").startsWith(bs)) || null;
 
-async function ln021(l, sd) {
-  const weeks = [wocheAb(l, "2026-11-02")].filter(Boolean);
-  const gruppe = gruppeVon(weeks, "BS-021");
-  if (!gruppe) return "kein LN: BS-021 fehlt in KW 45";
+// Un Leistungsnachweis de la palette : la Baustelle `bs` dans la semaine du `iso`, libéré à la signature.
+async function lnPalette(l, sd, montag, bs, offen = null) {
+  const weeks = [wocheAb(l, montag)].filter(Boolean);
+  const gruppe = gruppeVon(weeks, bs);
+  if (!gruppe) return `kein LN: ${bs} fehlt`;
   const k = kundeEntscheidung(sd, gruppe.kunde || "");
   if (!k || !k.kunde) return "kein LN: Kunde nicht geregelt";
   const bund = postfachDerGruppe(weeks, gruppe);
@@ -42,16 +47,20 @@ async function ln021(l, sd) {
   const empfaenger = dokumentEmpfaenger(einsaetze, sd);
   const r = lnwVorbereiten({ kunde: k.kunde, einsaetze, baustelleKey: kaesten[0].kasten.key, kopf: { auftraggeber: gruppe.kunde || "", baustelle: gruppe.baustelle || "" } });
   const v = r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen[0] : null;
-  if (!v || !v.entwurf) return `kein LN: ${(r && r.refus && r.refus.code) || "nicht vorbereitet"}`;
-  const a = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, von: AKTEUR, kennung: `palette-lnw-${kaesten[0].kasten.key}` });
-  if (!a || a.refus || !a.dokument) return `LN nicht angelegt: ${(a && a.refus && a.refus.code) || "?"}`;
+  if (!v || !v.entwurf) return `kein LN ${bs}: ${(r && r.refus && r.refus.code) || "nicht vorbereitet"}`;
+  const zuErgaenzen = [...((v.entwurf && v.entwurf.zuErgaenzen) || []), ...(offen ? [offen] : [])];
+  const a = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, zuErgaenzen, von: AKTEUR, kennung: `palette-lnw-${kaesten[0].kasten.key}` });
+  if (!a || a.refus || !a.dokument) return `LN ${bs} nicht angelegt: ${(a && a.refus && a.refus.code) || "?"}`;
+  // Une indication obligatoire ouverte : le LN reste au brouillon (une version libérée se signe malgré elle —
+  // darfZoneUnterschreiben), et la ligne dit « Deine Unterschrift folgt, sobald … » comme heute-*.png.
+  if (offen) return `LN ${bs} angelegt, wartet: ${offen.label}`;
   const f = await dokumentAblage.freigeben(a.dokument.id, { von: AKTEUR, grund: "Demo: vom LN-Manager zur Unterschrift freigegeben",
     gabarit: v.gabarit, einsaetze, empfaenger, profile: null });
-  return f && f.refus ? `LN BS-021 angelegt, Freigabe verweigert: ${f.refus.code}` : "LN BS-021 freigegeben";
+  return f && f.refus ? `LN ${bs} angelegt, Freigabe verweigert: ${f.refus.code}` : `LN ${bs} freigegeben`;
 }
 
 async function checkliste014(l) {
-  const weeks = [wocheAb(l, "2026-11-09")].filter(Boolean);
+  const weeks = [wocheAb(l, KW46)].filter(Boolean);
   const gruppe = gruppeVon(weeks, "BS-014");
   if (!gruppe) return "keine Checkliste: BS-014 fehlt in KW 46";
   const bund = postfachDerGruppe(weeks, gruppe);
@@ -65,15 +74,28 @@ async function checkliste014(l) {
 }
 
 async function kontrolle014(l, sd) {
-  const week = wocheAb(l, "2026-11-09");
+  const week = wocheAb(l, KW46);
   const bi = week && Array.isArray(week.blocks) ? week.blocks.findIndex((b) => String((b.titles || [])[0] || "").startsWith("BS-014")) : -1;
   if (bi < 0) return "keine Kontrolle: BS-014 fehlt in KW 46";
   const tag = weekEinsaetze(week).find((e) => e.block === bi && e.tag === 0 && /^1(50|75)\b/.test(String(e.funktion || "")));
   if (!tag) return "keine Kontrolle: keine Sicherungsaufsicht am Montag";
-  const freigabe = freigabeVon(await qmFreigabeRepository.liste(), KONTROLLE_VORLAGE_ID);
+  // La Kontroll-Vorlage libérée par la QM, comme l'image (« Pflichtangaben : Feststellungen des Kontrolleurs », pas
+  // « QM-Freigabe der Vorlage ») : le même geste que le semis « qualitaet », joué ici d'abord, s'il manque.
+  let freigabe = freigabeVon(await qmFreigabeRepository.liste(), KONTROLLE_VORLAGE_ID);
+  if (!freigabe && QM_VORLAGEN[KONTROLLE_VORLAGE_ID]) {
+    await qmFreigabeRepository.freigabeErteilen({ vorlage: KONTROLLE_VORLAGE_ID, version: QM_VORLAGEN[KONTROLLE_VORLAGE_ID].version, von: "QM", drole: "qm" });
+    freigabe = freigabeVon(await qmFreigabeRepository.liste(), KONTROLLE_VORLAGE_ID);
+  }
   const v = kontrolleVorbereiten({ week, bi, tage: [0], umfang: UMFANG_SCHICHT, sd, akte: null, vorbereitetVon: AKTEUR, qualifikationen: null, freigabe });
   if (!v || v.refus || !v.entwurf) return `keine Kontrolle: ${(v && v.refus && v.refus.code) || "?"}`;
-  const r = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, von: AKTEUR, kennung: `palette-kontrolle-${week.tag}-${bi}-0` });
+  // L'image (heute-vor.png) : la signature de la SA attend « Feststellungen des Kontrolleurs » — l'indication obligatoire
+  // que seul le Kontrolleur donne sur place. Posée ici, dans le monde palette seulement.
+  // Le monde dit ce qui s'est passé JUSQU'À MAINTENANT (comme le check-in de 06:52) : le Kontrolleur passe le lundi à
+  // 09:00 ; après, ses Feststellungen sont là et la Kontrolle se signe (heute-waehrend/nach.png « 1 zu unterschreiben »).
+  const kontrolleurDa = Date.now() >= new Date(2026, 10, 9, 9, 0).getTime();
+  const zuErgaenzen = [...(v.entwurf.zuErgaenzen || []),
+    ...(kontrolleurDa ? [] : [zuErgaenzenEintrag({ feld: "feststellungen", label: "Feststellungen des Kontrolleurs", pflicht: true })])];
+  const r = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, zuErgaenzen, von: AKTEUR, kennung: `palette-kontrolle-${week.tag}-${bi}-0` });
   return !r || r.refus || !r.dokument ? `Kontrolle nicht angelegt: ${(r && r.refus && r.refus.code) || "?"}` : `Kontrolle BS-014${freigabe ? "" : " (ohne QM-Freigabe)"}`;
 }
 
@@ -83,5 +105,8 @@ export async function seede(l) {
   if (da == null) return "Dokumentenablage nicht gelesen: nichts gesät";
   if (da.length) return `${da.length} Dokument(e) schon vorhanden: nichts gesät`;
   const sd = l.data.stammdaten || null;
-  return [await ln021(l, sd), await checkliste014(l), await kontrolle014(l, sd)].join(" · ");
+  // Les quatre documents de heute-*.png : LN BS-021 (KW 45), Checkliste et Kontrolle BS-014, LN BS-014 (KW 46, Mo–Di,
+  // qui attend « bis Uhrzeit Di. »).
+  return [await lnPalette(l, sd, KW45, "BS-021"), await checkliste014(l), await kontrolle014(l, sd),
+    await lnPalette(l, sd, KW46, "BS-014", zuErgaenzenEintrag({ feld: "bis_di", label: "bis Uhrzeit Di., 10.11.", pflicht: true }))].join(" · ");
 }
