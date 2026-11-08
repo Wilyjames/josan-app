@@ -1238,3 +1238,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - En cours : B2-fix (preuves), B3, B.k5, B.ma3 (vitest sur b78f3e47d6), B.dispo.
 - Au repos, en attente d'un relecteur (rien à relayer) : B.kz (C.rel-dt), B1-r4 (jetons A1), B.k7-s (paquet 2).
 - Rien à archiver. Rappels : Veille horaire + un seul « Bus B 8 min » (07:18Z).
+
+## 07:10Z
+- B2-fix livré ad00a999b4 (vérifié origin : App 22520, 0 suppression maDesign2) ; RENDU C.rel-k4 ; A informé. Archiver après ACCEPTÉ.
