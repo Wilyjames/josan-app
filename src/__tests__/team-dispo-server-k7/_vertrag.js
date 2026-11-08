@@ -102,3 +102,27 @@ export const MARKIERT = Object.freeze({
 export const GRUPPE_ZEILE_VOR_270300 = Object.freeze(["bild", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
 export const GRUPPE_NACHRICHT = Object.freeze(["am", "bestaetigt", "bestaetigt_von", "bestaetigt_zahl", "bestaetigung", "dringend", "id", "mein", "text", "wer", "zurueckgezogen"]);
 export const GRUPPEN_DRINGEND = Object.freeze({ RPC: Object.freeze(["team_gruppe_dringend_senden(uuid, text, text)"]) });
+
+/** B.ks2-r · Postfach › Aktionen par « ma:<mitarbeiter_id> » — 20261108270700 (A p9g3, pour KOMM-9). AJOUT seul :
+ *  les mêmes RPC que POSTFACH, avec p_ma text au lieu de p_profil uuid (convention de team_anforderung_stellen p_an ;
+ *  un uuid de profil y est aussi accepté). Le serveur résout le profil puis appelle la fonction uuid : mêmes gardes,
+ *  mêmes refus, même rendu. ma inconnu ou mal formé → 22023 « Kein Mitarbeiter » pour qui a le droit, 42501 sinon.
+ *  Aucun résolveur ma → uuid n'est ouvert au client. Appel PostgREST : par noms (p_ma), jamais par position. */
+export const POSTFACH_MA = Object.freeze({
+  RPC: Object.freeze([
+    "team_checkin_protokoll(text, date)",
+    "team_checkin_korrigieren(text, text, text, text, timestamptz, text)",
+    "team_abwesenheit_erfassen(text, text, text, date, date, text)",
+    "team_schulung_zuweisen(text, text, text, date, text)",
+    "team_schulungen_lesen(text)",
+  ]),
+  // la fonction uuid que chaque surcharge appelle (même ordre)
+  UUID: Object.freeze([
+    "team_checkin_protokoll(uuid, date)",
+    "team_checkin_korrigieren(text, uuid, text, text, timestamptz, text)",
+    "team_abwesenheit_erfassen(text, uuid, text, date, date, text)",
+    "team_schulung_zuweisen(text, uuid, text, date, text)",
+    "team_schulungen_lesen(uuid)",
+  ]),
+  PRAEFIX: "ma:",
+});
