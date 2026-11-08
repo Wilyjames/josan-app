@@ -133,4 +133,13 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-med .kf-item-t{min-width:0;overflow-wrap:break-word}
 .rf-personal-med .kf-item-h .btn-ghost.sm{min-height:28px;border-radius:8px}
 @media (max-width:640px){.rf-personal-med .kf-liste>.kf-item:not(.blau){padding:12px 14px}.rf-personal-med .kf-item-h .btn-ghost.sm{min-height:44px}}
+/* == ANKER-css-seite-dokumente == La matrice Mitarbeiter × Dokumenttyp : la première colonne porte
+   le nom, sa pastille et la phrase du verrou ; à 142 px elle montait en serpent de cinq lignes (au bureau ; au téléphone la colonne collante garde son plafond de 45vw). Les
+   têtes de colonne longues (Prüfungsschein …) prennent une largeur où elles tiennent en trois lignes.
+   La table défile déjà dans son cadre (.table-scroll) : rien ne déborde de la page. */
+@media (min-width:621px){
+ .rf-personal-dok .table-scroll .tbl .vw-ma-zeile>td.b:first-child{min-width:260px}
+ .rf-personal-dok .table-scroll .tbl>thead>tr>th:not(:first-child){min-width:150px}
+}
+/* ---- fin ANKER-css-seite-dokumente ---- */
 `;
