@@ -1,0 +1,92 @@
+/* LA COQUE MA DE LA MAQUETTE, posée sur l'écran existant (App.jsx · .maapp).
+   Valeurs reprises de ma-maquette.css (.top, .ib, .av, .tabbar) : l'en-tête
+   clair « date · KW / Guten Morgen, Prénom », cloche et avatar ronds, la barre
+   du bas blanche à pastilles. Rien n'est inventé : chaque valeur vient d'une
+   règle de la maquette, nommée en commentaire. */
+
+/* Les jetons de la maquette (:root de ma-maquette.css) valent pour tout l'écran MA. */
+.maapp,.mad{--shell:#0C1826;--shell2:#13233A;--shell3:#1B324E;
+  --ink:#1A2738;--body:#45505F;--muted:#5F656F;--faint:#9AA0A8;
+  --gold:#B0893C;--gold-d:#8F7434;--gold-s:#D4BC85;--gold-p:#F4EBD6;
+  --paper:#FAF8F4;--card:#FFFFFF;--line:#EAE5DB;--line-s:#F1ECE2;
+  --green:#376E44;--green-s:#EAF2EB;--red:#A2332F;--red-s:#F7E9E7;--amber:#8A5119;--amber-s:#F8EFE3;--blue:#3C6598;--blue-s:#E9EFF7;--lilac:#5B3E7A;--lilac-s:#F0EBF7;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;--sh:0 1px 2px rgba(26,39,56,.05),0 4px 16px rgba(26,39,56,.06)}
+.maapp.maapp{background:var(--paper);color:var(--ink);min-height:100vh;min-height:100dvh}
+/* La police reste celle que le salarié a choisie (Profil · Anzeige). */
+.maapp.maapp .mad{background:transparent;font-family:inherit}
+
+/* .top */
+.maapp.maapp .mahead{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;background:var(--paper);color:var(--ink);
+  position:sticky;top:0;z-index:5;box-shadow:none;border:0;min-height:0;height:auto}
+.maapp.maapp .mahead-l{flex:1;min-width:0;display:block;gap:0}
+.maapp.maapp .mahead-l .logo-chip,.maapp.maapp .mahead .ma-name,.maapp.maapp .mahead .ma-sub{display:none}
+.maapp.maapp .mahead .ma-gruss{display:block;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:0;opacity:1}
+.maapp.maapp .mahead .md-hi small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.maapp.maapp .mahead .md-hi b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp.maapp .mahead-r{display:flex;align-items:center;gap:12px}
+/* Ce que la maquette n'a pas dans l'en-tête : il vit ailleurs (Profil) ou reste
+   pour la vue empruntée, dont c'est la seule sortie. */
+.maapp.maapp .mahead-r>.iconbtn,.maapp.maapp .mahead-r>.ma-lang,.maapp.maapp .mahead-r>.lang-sel{display:none}
+.maapp.maapp:has(.ma-nurlesen) .mahead-r>.iconbtn.ma-aus{display:grid}
+.maapp.maapp .mahead .tut-anstoss,.maapp.maapp .mahead [data-anker^="tutorial"]{display:none}
+
+/* .ib + .dot */
+.maapp.maapp .mahead .nbell{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);position:relative;
+  background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border:0;padding:0}
+.maapp.maapp .mahead .nbell svg{width:20px;height:20px;color:var(--ink);stroke:currentColor}
+.maapp.maapp .mahead .nbell-badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper);font-style:normal;line-height:1}
+
+/* .avb > .av */
+.maapp.maapp .md-avb{display:grid;place-items:center;border-radius:50%;padding:0;background:none;border:0;cursor:pointer}
+.maapp.maapp .md-avb .av,.maapp.maapp .md-avb .av-img{width:40px!important;height:40px!important;border-radius:50%;display:grid;place-items:center;
+  background:var(--shell3);color:#fff;font-weight:600;font-size:13px!important;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--gold-s);object-fit:cover}
+
+/* .tabbar (téléphone) */
+.maapp.maapp .tabbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);
+  border-top:0;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.maapp.maapp .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--muted);position:relative;padding:4px 0}
+.maapp.maapp .tabbar button svg{width:23px;height:23px;filter:none}
+.maapp.maapp .tabbar button.on{color:var(--ink)}
+.maapp.maapp .tabbar button.on svg{color:var(--gold-d);stroke-width:2.1;filter:none}
+.maapp.maapp .tabbar button.on:before{content:"";position:absolute;top:-8px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+.maapp.maapp .tabbar .tab-badge{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);
+  color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;font-style:normal}
+
+/* Heute : la page de la maquette d'abord, le reste de l'onglet ensuite. */
+.maapp.maapp .macontent{display:flex;flex-direction:column;background:var(--paper);padding-left:0;padding-right:0}
+.maapp.maapp .macontent>*{order:5}
+.maapp.maapp .macontent>.ma-nurlesen{order:-2}
+.maapp.maapp .macontent>.mad{order:0}
+.maapp.maapp .macontent>.warn-gross{order:1;margin:14px 16px 0}
+.maapp.maapp .macontent>.jd-band{order:2;margin:14px 16px 0}
+.maapp.maapp .macontent>.ja{order:3;margin:14px 16px 0}
+.maapp.maapp .macontent>[data-anker="heute.abweichung.tor"]{order:4;margin:14px 16px 0}
+.maapp.maapp .macontent>[data-anker="lage-ma.tor"]{order:6;margin:14px 16px 0}
+.mad .md-page .md-unterwegs:empty{display:none}
+.mad .md-hero a.md-btn{text-decoration:none}
+
+/* Mode sombre : la maquette est « bewusst nur hell » ; ses jetons sont repris
+   ici dans la palette sombre de l'app, sans toucher au héros (déjà nuit). */
+[data-theme=dark] .maapp,[data-theme=dark] .mad{
+  --ink:#E6ECF3;--body:#B8C3D1;--muted:#93A0B1;--faint:#6B7684;
+  --paper:#0F141B;--card:#161D27;--line:#263040;--line-s:#1E2733;
+  --gold-p:#2A2416;--green-s:#16261A;--red-s:#2E1717;--amber-s:#2E2213;--blue-s:#152131;--lilac-s:#221A2E;
+}
+[data-theme=dark] .maapp.maapp .tabbar{background:rgba(16,21,29,.94)}
+[data-theme=dark] .maapp.maapp .tabbar .tab-badge{box-shadow:0 0 0 2px #10151D}
+[data-theme=dark] .mad .md-ring b,[data-theme=dark] .mad .md-quiet button,[data-theme=dark] .mad .md-mini,
+[data-theme=dark] .mad .md-btn.md-line,[data-theme=dark] .mad .md-zu-i.md-unterschreiben,[data-theme=dark] .mad .md-sheet{background:var(--card)}
+[data-theme=dark] .mad .md-row:hover,[data-theme=dark] .mad .md-task:hover{background:var(--line-s)}
+[data-theme=dark] .mad .md-josan{color:#D4BC85}
+/* Le panneau du bas couvre l'écran réel, pas un cadre de démonstration. */
+.mad .md-scrim{position:fixed;z-index:60}
+.mad .md-sheet{position:fixed;z-index:61;max-width:520px;margin:0 auto}
+/* offBand() de la maquette : la bande « unterwegs » ne se montre que si une
+   saisie attend, ou si l'écran ne lit pas le serveur en direct. */
+.mad .md-unterwegs:has(.uw[data-quelle="live"]):not(:has([data-anker="ln-unterwegs-offen"])){display:none}
+[data-theme=dark] .mad .md-hero{box-shadow:inset 0 0 0 1px #263040,0 12px 30px -14px rgba(0,0,0,.6)}
+/* Les icônes de la maquette hors de .mad (barre du bas, en-tête). */
+.maapp.maapp svg.md-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
