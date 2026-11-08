@@ -177,7 +177,7 @@ const SERVEUR_SQL = new Map([
   ["ohne_empfaenger", ["supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql", 319]],
   // 08.11.2026 · MA-DESIGN (A 11:28Z) : `team_fuer_dich_lesen` rend `faelligkeit` (team_faelligkeit(a.frist) : gruppe,
   // ueberfaellig, etikett), lu par chat/maKanaele/todoKarten.js:59.
-  ["faelligkeit",     ["supabase/migrations/20261108203000_team_anforderungen.sql", 400]],
+  ["faelligkeit",     ["supabase/migrations/20261108203000_team_anforderungen.sql", 435]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);
