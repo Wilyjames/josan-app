@@ -56,7 +56,11 @@ describe("MA-DESIGN-2b · Plan", () => {
     expect(s).toMatch(/!binSakra && k\.onChat \?/);
     const app = lies("../../../legacy/App.jsx");
     expect(app).toContain("lnZeile=null,josanZeile=null,onChat=null}){");
-    expect(app).toContain('onBeleg={()=>{setTab("tank");}}/>} onChat={()=>setTab("chat")}');
+    // MaPlan (ancien panneau, L20005) reçoit onChat, après la ligne LN (onProfil s'intercale depuis r3637 ②, jeton A)
+    const maPlan = (a) => { const z = a.split("\n")[20004]; const i = z.indexOf('<MaPlan '); const l = z.indexOf('onBeleg={()=>{setTab("tank");}}/>}', i); const c = z.indexOf(' onChat={()=>setTab("chat")}', i);
+      return i >= 0 && l > i && c > l; };
+    expect(maPlan(app)).toBe(true);
+    expect(maPlan(app.replace(' onChat={()=>setTab("chat")}', ""))).toBe(false);   // mutant : onChat retiré → rouge
     expect(app).toContain("MQ2.plan?<Plan k={{onChat,onProfil,data,name,me,");
   });
   it("Schreibweise der Palette : « 07:00 – 16:00 », « 09. – 15. Nov. 2026 »", () => {
