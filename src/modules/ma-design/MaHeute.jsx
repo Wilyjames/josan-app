@@ -131,8 +131,9 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
-        {/* Téléphone : le Chat sur sa propre ligne quand la rangée a déjà check-in + Route (heute-vor/waehrend.png) ;
-            sans Route (nach : Zur Unterschrift + Chat, heute-nach.png) et au bureau (dk-heute.png) : une seule rangée. */}
+        {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
+            läuft : « Vor Ort seit » prend toute la rangée, Route + Chat la suivante — le saut est caché (.here~.mx-brk,
+            heute-waehrend.png) ; nach sans Route (Zur Unterschrift + Chat, heute-nach.png) et bureau (dk-heute.png) : une rangée. */}
         {onChat && route && ph.phase !== "nach" ? <span className="mx-brk" aria-hidden="true" /> : null}
         {onChat ? <button type="button" className="mx-btn glass" data-anker="heute.schicht-chat" aria-label={tt("Schicht-Chat")} onClick={() => onChat(schicht)}><Ic n="team" /></button> : null}
       </div>

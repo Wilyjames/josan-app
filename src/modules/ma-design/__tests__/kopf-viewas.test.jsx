@@ -23,7 +23,7 @@ describe("MA-DESIGN · en-tête sous viewAs", () => {
   });
   it("③ l'effet passe par la garde, avec nurLesen ; la cloche palette (écriture) aussi", () => {
     const src = readFileSync(new URL("../MaKopfTor.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/nichtStoerenAbfrage\(\{ alt, nurLesen, lesen: nichtStoerenLesen \}\)/);
+    expect(src).toMatch(/nichtStoerenAbfrage\(\{ alt, nurLesen, lesen: nichtStoerenPaletteLeser\(nichtStoerenLesen, frei\) \}\)/);
     expect(src).not.toMatch(/[^:] nichtStoerenLesen\(\)/);
     expect(src).toMatch(/if \(alt \|\| nurLesen \|\| !werId\) return undefined;/);
   });

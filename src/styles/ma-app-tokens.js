@@ -52,6 +52,7 @@ export const MA_APP_TOKENS_CSS = `
   --ma-nacht:#13233A;
   --mx-nacht3:#1B324E;
   --mx-rot-nacht:#FF9B8F;
+  --mx-live-nacht:#6BCB84;
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
