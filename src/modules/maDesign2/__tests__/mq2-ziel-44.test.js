@@ -35,7 +35,8 @@ describe("MA-DESIGN-2b · cible 44 px dans Plan et Stunden (M20)", () => {
     expect(sel.some((r) => r.includes(".mx-cpy"))).toBe(false);
   });
   it("② segments à --mx-ziel + --sp-1, jetons seuls", () => {
-    const m20 = MQ2_CSS.slice(MQ2_CSS.indexOf("/* M20"));
+    const m20 = MQ2_CSS.slice(MQ2_CSS.indexOf("/* M20"), MQ2_CSS.indexOf("/* M16"));
+    expect(m20).toContain("--mx-ziel");
     expect(m20).not.toMatch(/\d+px/);
     expect(m20).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });

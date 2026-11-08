@@ -63,6 +63,10 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-seg.mx-q-rechts button){position:relative}
 .maapp :is(.mx-pl-foot button,.mx-sd-links button,.mx-cpy,.mx-seg.mx-q-rechts button)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 .maapp .mx-seg.mx-q-rechts button{min-width:calc(var(--mx-ziel) + var(--sp-1))}
+/* M16 (A, inventaire MA) : « 150 SA » (.mx-fnc.v) et « vorbei » de la KW (.mx-wk-c b i), petits libellés or sur
+   --akzent-weich : en clair 3,75:1 (--mx-gold-tief) → 4,91:1 par le jeton C.maGoldText ; en sombre ils restent sur
+   --mx-gold-tief (= --ma-gold-hell, 8,54:1 sur le fond sombre). */
+html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 
