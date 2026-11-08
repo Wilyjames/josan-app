@@ -4,7 +4,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic, Av } from "./kommTeile.jsx";
-import { menuPlatz, suchText, suchTreffer } from "./kommMenue.js";
+import { menuPlatz, suchText, suchTreffer, umfrageGueltig } from "./kommMenue.js";
 
 /** `#menu` de la palette. `anker` = l'élément qui l'a ouvert ; `punkte` = [{ k, i, l, tun, gefahr }]. */
 export function Menue({ anker, punkte, onZu, label = "Menü" }) {
@@ -37,10 +37,28 @@ function Markiert({ text, q }) {
 }
 
 /** renderRight de la palette : « info » (Kontakt-/Gruppeninfo) et « search » (Nachrichten durchsuchen). */
-export function RechtsPanel({ art, zeile, istGruppe, untertitel, sys, eintraege, uhr, onArt, onZu, onSprung }) {
+/** B12 · « Umfrage erstellen » (newPoll de la palette) : la question, 2 à 10 options (une case vide s'ajoute en tapant), mehrfach. */
+function UmfrageNeu({ onZu, onUmfrageNeu, busy }) {
+  const [frage, setFrage] = useState("");
+  const [opts, setOpts] = useState(["", ""]);
+  const [mehr, setMehr] = useState(false);
+  const setzen = (i, v) => setOpts((l) => { const n = l.map((x, j) => (j === i ? v.slice(0, 80) : x)); return n[n.length - 1] && n.length < 10 ? [...n, ""] : n; });
+  const gueltig = umfrageGueltig(frage, opts);
+  return (<>
+    <div className="rh"><button type="button" className="ib" aria-label={tt("Schließen")} onClick={onZu} data-anker="team.rechts.zu"><Ic n="x" /></button>{tt("Umfrage erstellen")}</div>
+    <form className="rb2 km-rweiss km-umfrage" onSubmit={(e) => { e.preventDefault(); if (gueltig && onUmfrageNeu) onUmfrageNeu(frage.trim(), opts.map((o) => o.trim()).filter(Boolean), mehr); }}>
+      <input className="inp" value={frage} maxLength={200} placeholder={tt("Frage stellen")} aria-label={tt("Frage")} onChange={(e) => setFrage(e.target.value)} data-anker="team.umfrage.frage" />
+      {opts.map((o, i) => <input key={i} className="inp thin" value={o} maxLength={80} placeholder={tt("+ Option hinzufügen")} aria-label={tt("Option") + " " + (i + 1)} onChange={(e) => setzen(i, e.target.value)} data-anker={"team.umfrage.neu." + i} />)}
+      <label className="km-mehr"><input type="checkbox" checked={mehr} onChange={(e) => setMehr(e.target.checked)} />{tt("Mehrere Antworten erlauben")}</label>
+      <button type="submit" className="btn pri" disabled={busy || !gueltig} data-anker="team.umfrage.senden"><Ic n="send" />{tt("Senden")}</button>
+    </form></>);
+}
+
+export function RechtsPanel({ art, zeile, istGruppe, untertitel, sys, eintraege, uhr, onArt, onZu, onSprung, onUmfrageNeu = null, busy = false }) {
   const [q, setQ] = useState("");
   const inp = useRef(null);
   useEffect(() => { if (art === "search" && inp.current) inp.current.focus(); }, [art]);
+  if (art === "umfrage" && onUmfrageNeu) return <UmfrageNeu onZu={onZu} onUmfrageNeu={onUmfrageNeu} busy={busy} />;
   if (art === "search") {
     const treffer = suchTreffer(eintraege, q);
     return (<>

@@ -25,18 +25,18 @@ const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
   <div className="chips">{liste.map(([k, l]) => <button key={k} className="chip" aria-pressed={wert === k} onClick={() => setWert(k)}>{tt(l)}{zahl(k) ? " · " + zahl(k) : ""}</button>)}</div>);
 
 /** Le bas de bellPanel : l'interrupteur des notifications de CET appareil (même chemin que le bandeau). */
-export function PushSchalter({ pushStatus, onAktivieren }) {
+export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null }) {
   const an = pushStatus === "aktiv";
   return (
     <div className="km-fuss">
-      <button type="button" className="tgl" onClick={an ? undefined : onAktivieren} data-anker="team.push.schalter">
+      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} data-anker="team.push.schalter">
         <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small style={{ color: "var(--muted)" }}>{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
         <span className="switch" role="switch" aria-checked={an} />
       </button>
     </div>);
 }
 
-export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush }) {
+export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush, onPushAus = null }) {
   const [f, setF] = useState("alle");
   const zeilen = useMemo(() => (glocke && Array.isArray(glocke.list) ? glocke.list : []).map((n) => mitteilungZeile(n, jetzt)), [glocke, jetzt]);
   const liste = mitteilungenFiltern(zeilen, f);
@@ -52,7 +52,7 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
           <span className="l"><span className="pv">{z.tags && <span style={{ color: "var(--green-d)" }}>{tt(z.tags)}: </span>}{z.pvIc && <Ic n={z.pvIc} />}{z.pv}</span>{z.ungelesen && <span className="badge dot" />}</span></span>
       </button>))}
       {!liste.length && <div className="empty-l">{tt(glocke && glocke.fehler ? "Mitteilungen gerade nicht lesbar" : "Keine Mitteilungen")}</div>}</div>
-    <PushSchalter pushStatus={pushStatus} onAktivieren={onPush} />
+    <PushSchalter pushStatus={pushStatus} onAktivieren={onPush} onDeaktivieren={onPushAus} />
   </>;
 }
 
@@ -140,13 +140,13 @@ export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null,
   </>;
 }
 
-export function EinstellungenPanel({ name, pushStatus, onPush, onArchiv, onProfil, wand, setWand }) {
+export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand }) {
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
     <div className="list" style={{ background: "var(--panel)" }}>
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
-        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? undefined : onPush}><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
+        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>

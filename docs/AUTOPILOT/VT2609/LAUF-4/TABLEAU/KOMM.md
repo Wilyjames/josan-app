@@ -675,3 +675,19 @@ ph anf 4,22 antr 5,39 aufg 2,40 chat-offen 8,39 chats 4,51 mitt 4,33 post 8,06. 
 - Bancs tête 1 : team-taps VERT 0 (13 tailles) ; MUTANT t6 / t7 → ROUGE ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 1025
   (+1 skip) ; eslint 0 ; mesures 16 sous le seuil : dk 1,99 3,54 1,37 2,08 3,73 1,24 2,29 4,00 1,98 ; ph anf 4,22 antr 5,39 aufg 2,40
   chat-offen 8,39 chats 4,49 mitt 4,33 post 8,06. App.jsx 22520, roles.js 1901, dist : 0 marque komm.
+
+## KOMM-DESIGN-8 · tête 2 (08.11) — B12 Umfrage (240400) ; bancs T1–T4 ; interrupteur Push « Ein » câblé
+- B12 : kommServer umfragenLesen / umfrageAnlegen / umfrageAbstimmen / umfrageSchliessen (dispo_chat_umfrage*_*, 240400) ; clé du fil
+  umfrageFaden : groupe Dispo (dispo:gruppe), groupe team (team:gruppe:<id>), DM (dispo:dm:<a>:<b>, ids triés). La carte `.poll` de la
+  palette (options, nombre, barre = part des votants, la mienne cochée ; un tap vote ou retire, plusieurs si mehrfach) ; « Umfrage
+  beenden » pour l'auteur ; « Umfrage erstellen » dans le ⋮ du fil (panneau de droite, comme newPoll : question, 2–10 options, mehrfach).
+  Seed komm : l'Umfrage de la Mitteilung (groupe Dispo, MA-2, 08:30). Contrat komm-vertrag : les 4 RPC au contrat (colonnes et arguments
+  confrontés au SQL de l'arbre, 240400 lu hors 260xxx) et exercées.
+- T4 : komm-umfrage.test.js (clé du fil, carte, vote, validité). T1–T3 dans team-taps à 1440 : T1 Mitteilungen (ouvrir une ligne la lit ;
+  « Alle als gelesen » → 0 non lue ; MUTANT t1 → ROUGE), T2 bandeau Push (le tap répond : bandeau ou message), T3 Chat-Hintergrund
+  (fond posé et gardé ; MUTANT t3 → ROUGE).
+- T6 a trouvé deux contrôles morts de plus (après T2, push « aktiv ») : l'interrupteur de Mitteilungen et celui d'Einstellungen n'avaient
+  aucune action en position Ein → désactivation (unsubscribeFromPush) ; sous Nur-Ansicht, désactivés.
+- Bancs tête 2 : team-taps VERT 0 (13 tailles ; T1–T3, T6, T7 compris) ; MUTANT t1 / t3 → ROUGE ; vitest dispoteam+demo+todo+chat+k7
+  1030 (+1 skip) ; eslint 0 ; mesures 16 sous le seuil (dk max 4,00 ; ph chat-offen 8,39, post 8,06) ; App.jsx 22520, roles.js 1901 ;
+  dist : 0 marque komm.

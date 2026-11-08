@@ -106,6 +106,11 @@ export const KOMM_LIEST = Object.freeze({
   team_reaktionen_lesen: { spalten: ["nachricht_id", "emoji", "anzahl", "meine", "namen"], args: ["p_schluessel"] },
   team_reaktion_setzen: { args: ["p_schluessel", "p_nachricht", "p_emoji"] },
   dispo_gruppe_erledigt_setzen: { args: ["p_id"] },
+  // B12 · 240400 : les Umfragen des fils Dispo (umfrageAnzeige)
+  dispo_chat_umfragen_lesen: { spalten: ["id", "frage", "optionen", "mehrfach", "von_name", "eigene", "am", "geschlossen", "stimmen", "meine", "waehler", "namen"], args: ["p_faden"] },
+  dispo_chat_umfrage_anlegen: { args: ["p_faden", "p_id", "p_frage", "p_optionen", "p_mehrfach"] },
+  dispo_chat_umfrage_abstimmen: { args: ["p_id", "p_optionen"] },
+  dispo_chat_umfrage_schliessen: { args: ["p_id"] },
 });
 
 export const kommServer = {
@@ -172,6 +177,37 @@ export const kommServer = {
   },
   /** Les Termine d'un fil : [{ id, titel, beginn, ort, von_name, eigene, abgesagt, zusagen, meine, namen }]. */
   termineLesen: (faden) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.termine[faden] || []) : still("dispo_chat_termine_lesen", { p_faden: faden }); },
+  // B12 (inventaire) · Umfragen des fils Dispo (240400) : DM, groupe Dispo, groupes team_gruppen. Lecture silencieuse ; écritures qui lèvent.
+  /** [{ id, frage, optionen, mehrfach, von_name, eigene, am, geschlossen, stimmen, meine, waehler, namen }] */
+  umfragenLesen: (faden) => { const kw = kommWelt(); return kw ? Promise.resolve(((kw.umfragen || {})[faden] || []).map((u) => ({ ...u }))) : still("dispo_chat_umfragen_lesen", { p_faden: faden }); },
+  umfrageAnlegen: (faden, id, frage, optionen, mehrfach) => {
+    const kw = kommWelt();
+    if (kw) {
+      const l = ((kw.umfragen = kw.umfragen || {})[faden] = kw.umfragen[faden] || []);
+      l.push({ id, frage, optionen: [...optionen], mehrfach: !!mehrfach, von_name: "Du", eigene: true, am: new Date().toISOString(), geschlossen: false,
+        stimmen: optionen.map(() => 0), meine: [], waehler: 0, namen: optionen.map(() => []) });
+      return Promise.resolve(id);
+    }
+    return rpc("dispo_chat_umfrage_anlegen", { p_faden: faden, p_id: id, p_frage: frage, p_optionen: optionen, p_mehrfach: !!mehrfach });
+  },
+  umfrageAbstimmen: (id, wahl) => {
+    const kw = kommWelt();
+    if (kw) {
+      for (const l of Object.values(kw.umfragen || {})) for (const u of l) if (u.id === id) {
+        const vorher = u.meine.length > 0;
+        u.stimmen = u.stimmen.map((n, i) => n - (u.meine.includes(i) ? 1 : 0) + (wahl.includes(i) ? 1 : 0));
+        u.namen = (u.namen || u.optionen.map(() => [])).map((ns, i) => [...ns.filter((x) => x !== "Du"), ...(wahl.includes(i) ? ["Du"] : [])]);
+        u.waehler += (wahl.length > 0 ? 1 : 0) - (vorher ? 1 : 0); u.meine = [...wahl];
+      }
+      return Promise.resolve(null);
+    }
+    return rpc("dispo_chat_umfrage_abstimmen", { p_id: id, p_optionen: wahl });
+  },
+  umfrageSchliessen: (id) => {
+    const kw = kommWelt();
+    if (kw) { for (const l of Object.values(kw.umfragen || {})) for (const u of l) if (u.id === id && u.eigene) u.geschlossen = true; return Promise.resolve(null); }
+    return rpc("dispo_chat_umfrage_schliessen", { p_id: id });
+  },
   /** Zusagen (ja) / zurückziehen (nein). Lève sur refus. */
   terminZusagen: (id, ja) => {
     const kw = kommWelt();
@@ -198,3 +234,28 @@ export function terminAnzeige(t) {
 /** Pièce jointe dans un groupe : le serveur 240500 n'est pas livré (B.k7). Tant que c'est `false`, le bouton
  *  reste visible et dit « bald » — aucun envoi, aucun faux envoi. */
 export const GRUPPE_ANHANG_SERVER = false;
+
+/** B12 · la clé du fil pour les Umfragen (240400) : groupe Dispo, groupe team, DM (les deux profils, ids triés). "" = pas de sondage ici. */
+export function umfrageFaden({ cur = "", gruppeId = "", ichId = "", kollegeId = "" } = {}) {
+  if (cur === "team") return FADEN_GRUPPE;
+  if (gruppeId) return "team:gruppe:" + gruppeId;
+  if (cur.startsWith("dm:") && ichId && kollegeId && ichId !== kollegeId) return "dispo:dm:" + [ichId, kollegeId].sort().join(":");
+  return "";
+}
+
+/** B12 · la carte poll de la palette : options, nombre, part (de ceux qui ont voté), la mienne. */
+export function umfrageAnzeige(u) {
+  if (!u || !Array.isArray(u.optionen)) return null;
+  const stimmen = Array.isArray(u.stimmen) ? u.stimmen : [];
+  const meine = Array.isArray(u.meine) ? u.meine : [];
+  const tot = Math.max(1, Number(u.waehler) || 0);
+  return { id: u.id, frage: u.frage || "", mehrfach: !!u.mehrfach, geschlossen: !!u.geschlossen, eigene: !!u.eigene,
+    optionen: u.optionen.map((t, i) => { const n = Number(stimmen[i]) || 0; return { t, n, mein: meine.includes(i), pct: Math.round((n / tot) * 100) }; }) };
+}
+
+/** B12 · ma nouvelle sélection après un tap sur l'option i (une seule : remplace ou retire ; plusieurs : bascule). */
+export function umfrageWahl(meine, i, mehrfach) {
+  const m = Array.isArray(meine) ? meine : [];
+  if (mehrfach) return m.includes(i) ? m.filter((x) => x !== i) : [...m, i].sort((a, b) => a - b);
+  return m.length === 1 && m[0] === i ? [] : [i];
+}

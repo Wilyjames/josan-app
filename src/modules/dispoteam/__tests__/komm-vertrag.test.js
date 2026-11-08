@@ -66,7 +66,7 @@ const spalten = (def) => { const m = /returns table\s*\(([^)]*)\)/i.exec(def); r
 function pruefen(sqls) {
   const fehler = [];
   for (const [name, c] of Object.entries(KOMM_LIEST)) {
-    const def = definition(sqls, name);
+    const def = definition(sqls, name) || definition(ALT, name);   // B12 : les RPC plus anciennes (240400, Umfragen) vivent hors 260xxx
     if (!def) { fehler.push(name + " : fonction absente"); continue; }
     const k = schluessel(def);
     for (const teil of ["nachricht", "gruppe", "letzte", "zeile", "status", "zaehler"]) for (const f of c[teil] || []) if (!k.has(f)) fehler.push(name + "." + teil + "." + f + " : pas construit");
@@ -104,11 +104,15 @@ async function aufrufe() {
     await mit(antwort, () => kommServer.alleReagieren("a1", "👍"));
     await mit(antwort, () => kommServer.alleReagieren("a1", null));
     await mit(antwort, () => kommServer.gruppeErledigt("n1"));
+    await mit(antwort, () => kommServer.umfragenLesen("dispo:gruppe"));
+    await mit(antwort, () => kommServer.umfrageAnlegen("dispo:gruppe", "u-000001", "F?", ["a", "b"], false));
+    await mit(antwort, () => kommServer.umfrageAbstimmen("u-000001", [0]));
+    await mit(antwort, () => kommServer.umfrageSchliessen("u-000001"));
   }
   return { l, gruppenMethoden };
 }
 /** Les méthodes de kommServer exercées par aufrufe() (une méthode neuve sans appel relevé = rouge). */
-const GEPRUEFT = ["statusLesen", "gruppeGelesen", "alleSenden", "alleErledigt", "alleReaktionenLesen", "alleReagieren", "gruppeErledigt"];
+const GEPRUEFT = ["statusLesen", "gruppeGelesen", "alleSenden", "alleErledigt", "alleReaktionenLesen", "alleReagieren", "gruppeErledigt", "umfragenLesen", "umfrageAnlegen", "umfrageAbstimmen", "umfrageSchliessen"];
 /** Hors contrat B.k7-s : les RPC posées plus tôt (KOMM-DESIGN-3, épinglé et Termine), lues aussi par kommServer. */
 const AELTER = ["angeheftetLesen", "anheften", "termineLesen", "terminZusagen"];
 
@@ -117,7 +121,7 @@ function aufrufePruefen(sqls, l) {
   const fehler = [];
   for (const [name, keys] of l) {
     if (!KOMM_LIEST[name]) { fehler.push(name + " : appelée, absente de KOMM_LIEST"); continue; }
-    const def = definition(sqls, name);
+    const def = definition(sqls, name) || definition(ALT, name);
     if (!def) { fehler.push(name + " : fonction absente du SQL"); continue; }
     const sig = [];
     for (const [, s] of [...sqls, ...ALT]) for (const m of s.matchAll(new RegExp("create or replace function public\\." + name + "\\(([^)]*)\\)", "g"))) sig.push(argumente(name + "(" + m[1] + ")"));

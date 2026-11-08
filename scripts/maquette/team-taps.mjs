@@ -16,8 +16,11 @@
 //          action : un onClick / onPointerDown / onMouseDown React, ou c'est un submit de formulaire. Rouge sinon (« bouton mort »).
 //   T7 (KOMM-DESIGN-8, B10) : à 1440×900, dans Chats (monde komm : un Dringend non lu dans Alle et dans Einsatzleitung), au moins
 //          une pastille de ligne a le fond --crit.
+//   T1–T3 (KOMM-DESIGN-8) à 1440×900 : T1 Mitteilungen « Alle als gelesen markieren » → plus aucune ligne non lue, et ouvrir une ligne
+//          non lue la marque lue ; T2 « Auf diesem Gerät aktivieren » (bandeau Push) répond (toast ou bandeau changé) ; T3 Chat-Hintergrund :
+//          le 3e fond teinte le fil et reste après un rechargement. Mutants t1 (bouton Alle sans effet), t3 (fond non posé).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -45,6 +48,7 @@ const MUT_CSS = {
   // k2b : la bande d'onglets revient au-dessus du fil en paysage bas, et Josan reste affiché.
   // t7 : la pastille Dringend reprend la couleur ordinaire (l'état d'avant B10 : urg écrit à false).
   t7: "#komm-maquette.teamapp .badge.urg{background:var(--badge)!important}",
+  t3: "#komm-maquette.teamapp .msgs{background-color:var(--flaeche)!important}",
   k2b: "@media (max-height:520px){.content:has(#komm-maquette .app[data-view=\"thread\"])>.zentrale{display:flex!important}body [data-anker=\"josan-knopf\"]{display:flex!important}}",
 };
 const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
@@ -156,6 +160,40 @@ try {
         if (unter.length) rot.push({ g: `${w}x${h}`, was: "typen", art: "josan-deckt", sur: unter.join("|") });
         await tog.evaluate((e) => e.click()); await pa.waitForTimeout(300);
       }
+    }
+    // T1–T3
+    if (w === 1440 && h === 900) {
+      await klick(pa, "team.rail.bell");
+      const nU = () => pa.$$eval('#komm-maquette #left .row.unread[data-anker^="team.bell."]', (l) => l.length);
+      const vor = await nU();
+      if (!vor) rot.push({ g: `${w}x${h}`, was: "T1", art: "keine-ungelesene" });
+      else {
+        const eine = await pa.$('#komm-maquette #left .row.unread[data-anker^="team.bell."]');
+        const id = await eine.getAttribute("data-anker");
+        await eine.evaluate((e) => e.click()); await pa.waitForTimeout(500); await klick(pa, "team.rail.bell");
+        if (await pa.$(`#komm-maquette .row.unread[data-anker="${id}"]`)) rot.push({ g: `${w}x${h}`, was: "T1-oeffnen", art: "bleibt-ungelesen" });
+        // t1 : le bouton perd son geste juste avant le tap (même tick : React lit les props de l'élément au clic)
+        await pa.evaluate((mut) => { const b = document.querySelector('[data-anker="team.bell.alle"]'); if (!b) return; const k = Object.keys(b).find((x) => x.startsWith("__reactProps$"));
+          if (mut && k) b[k] = { ...b[k], onClick: () => {} }; b.click(); }, MUTANT === "t1");
+        await pa.waitForTimeout(800);
+        if (await nU()) rot.push({ g: `${w}x${h}`, was: "T1-alle", art: "bleibt-ungelesen", px: [await nU()] });
+      }
+      await klick(pa, "team.rail.chats");
+      const vorher = await pa.evaluate(() => { const b = document.querySelector('[data-anker="team.push"]'); return b ? b.textContent : null; });
+      if (vorher !== null) {
+        const ja = await pa.$('[data-anker="team.push.ja"]');
+        if (ja) { await ja.evaluate((e) => e.click()); await pa.waitForTimeout(1500);
+          // la réponse : le bandeau change (aktiv / blockiert) ou l'app dit le résultat (toast du geste pushAktivieren)
+          const nach = await pa.evaluate(() => { const b = document.querySelector('[data-anker="team.push"]'); return [b ? b.textContent : null, /aktiviert ✓|blockiert|fehlgeschlagen/i.test(document.body.innerText)]; });
+          if (nach[0] === vorher && !nach[1]) rot.push({ g: `${w}x${h}`, was: "T2", art: "keine-antwort" }); }
+      }
+      await klick(pa, "team.rail.set"); await klick(pa, "team.wand.2");
+      const wand = async () => pa.evaluate(() => { const p = document.createElement("span"); p.style.color = "var(--tm-wall-2)"; document.getElementById("komm-maquette").appendChild(p); const z = getComputedStyle(p).color; p.remove();
+        const m = document.querySelector("#komm-maquette #msgs"); return [m ? getComputedStyle(m).backgroundColor : "", z]; });
+      const w1 = await wand();
+      if (w1[0] !== w1[1]) rot.push({ g: `${w}x${h}`, was: "T3", art: "fond-absent", sur: w1.join(" ≠ ") });
+      if (!(await pa.evaluate(() => { try { return localStorage.getItem("komm.team.wand") === "var(--tm-wall-2)"; } catch { return false; } }))) rot.push({ g: `${w}x${h}`, was: "T3", art: "pas-garde" });
+      await klick(pa, "team.wand.0"); await klick(pa, "team.rail.chats");
     }
     // T7 : la pastille rouge des chats
     if (w === 1440 && h === 900) {

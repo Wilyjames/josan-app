@@ -140,6 +140,9 @@ function bauen(jetzt) {
   const termine = { "dispo:gruppe": [{ id: "komm-t1", titel: "Sicherheitsunterweisung", beginn: "2026-11-14T07:00:00+01:00", ort: "Halle 1", von_name: "MA-11",
     eigene: false, abgesagt: false, zusagen: 3, meine: false, namen: ["MA-2", "MA-4", "MA-9"], am: um(2, "08:00", jetzt) }] };
 
+  // B12 · l'Umfrage de la Mitteilung « 📊 Umfrage: Wann passt die Baubesprechung? » (dispo_chat_umfragen_lesen, 240400), groupe Dispo.
+  const umfragen = { "team:gruppe:komm-dispo": [{ id: "komm-u1", frage: "Wann passt die Baubesprechung?", optionen: ["Di. 10:00", "Mi. 14:00", "Do. 08:00"], mehrfach: true,
+    von_name: "MA-2", eigene: false, am: um(0, "08:30", jetzt), geschlossen: false, stimmen: [2, 1, 0], meine: [], waehler: 3, namen: [["MA-2", "MA-3"], ["MA-1"], []] }] };
   // Mitteilungen (la cloche Dispo) : les images dk-/ph-mitteilungen.
   const N = (n, von, wo, text, ts, extra = {}) => ({ id: "komm-n" + n, an: "dispo", typ: "dispo_nachricht", prioritaet: "info", titel: von + " · " + wo, text,
     created_at: ts, gelesen_am: extra.gelesen ? ts : null, ziel: { view: "showroom" }, daten: { von, art: extra.art || "nachricht", erwaehnt: !!extra.erwaehnt, ...(extra.chat ? { chat: extra.chat } : {}) } });
@@ -233,7 +236,7 @@ function bauen(jetzt) {
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
-  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
 }

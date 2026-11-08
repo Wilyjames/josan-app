@@ -173,3 +173,9 @@
 #komm-maquette.teamapp .km-antw input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:9ch;min-width:0}
 #komm-maquette.teamapp .km-antw .ib{width:24px;height:24px}
 #komm-maquette.teamapp .mode button.sel{gap:var(--sp-1);padding-right:var(--km-eng);color:var(--link,var(--akzent))}
+/* B12 : la barre d'une option (part des votants, --w) et le formulaire « Umfrage erstellen » (newPoll). */
+#komm-maquette.teamapp .opt .bar i{width:var(--w,0%)}
+#komm-maquette.teamapp .opt:disabled{cursor:default}
+#komm-maquette.teamapp .km-umfrage{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--km-luft) var(--sp-5)}
+#komm-maquette.teamapp .km-mehr{display:flex;gap:var(--km-eng);align-items:center;margin-top:var(--sp-2)}
+#komm-maquette.teamapp .km-umfrage .btn{align-self:flex-start;margin-top:var(--sp-3)}

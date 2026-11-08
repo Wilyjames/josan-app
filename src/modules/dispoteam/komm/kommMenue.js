@@ -20,3 +20,10 @@ export function suchTreffer(eintraege, q) {
   if (!s) return [];
   return eintraege.filter((e) => !e.tag && e.m && !e.m.zurueckgezogen && suchText(e.m).toLowerCase().includes(s)).map((e) => e.m).reverse();
 }
+
+/** B12 · une Umfrage partira-t-elle ? (dispo_chat_umfrage_anlegen : question 1–200, 2 à 10 options distinctes, 80 au plus.) */
+export function umfrageGueltig(frage, optionen) {
+  const f = String(frage || "").trim();
+  const o = (Array.isArray(optionen) ? optionen : []).map((x) => String(x || "").trim()).filter(Boolean);
+  return f.length > 0 && f.length <= 200 && o.length >= 2 && o.length <= 10 && o.every((x) => x.length <= 80) && new Set(o.map((x) => x.toLowerCase())).size === o.length;
+}
