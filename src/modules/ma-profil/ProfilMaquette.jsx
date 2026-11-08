@@ -473,7 +473,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>
         <div className="mx-prof-row">
           <span>{tt("Schriftgröße")}</span>
-          <span className="mx-seg">
+          <span className="mx-seg mx-prof-segf">
             <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
             <button disabled title={tt("Schriftgröße")}>{fs + " %"}</button>
             <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>

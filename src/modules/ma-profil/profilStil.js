@@ -29,7 +29,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-inp2.mx-prof-font{max-width:calc(var(--sp-7)*3 + var(--sp-5) + var(--sp-1)/2)}
 .maapp .mx-prof-page .mx-prof-end{height:calc(var(--sp-1)*1.5)}
 .maapp .mx-prof-u .mx-tx small+small{margin-top:calc(var(--sp-1)/2)}
-.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie)}
+.maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
 .maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
@@ -48,6 +48,10 @@ export const PROFIL_STIL = `
 .maapp.maapp .mx-prof-page .mx-vgrid > .mx-vd.mx-vd{min-width:0}
 .maapp .mx-prof-page .mx-pfs-b:has(> .mx-vgrid){container-type:inline-size}
 @container (max-width:340px){.maapp .mx-prof-page .mx-vgrid{gap:calc(var(--sp-1)*.75)}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+
+/* Cible tactile (C.rel-css C1) : « Schrift kleiner / größer » à 44×44 (jeton --mx-ziel), écart par jeton (ils se touchaient). */
+.maapp .mx-prof-page .mx-seg.mx-prof-segf{gap:var(--sp-1)}
+.maapp .mx-prof-page .mx-seg.mx-prof-segf button{min-width:var(--mx-ziel);min-height:var(--mx-ziel)}
 
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
