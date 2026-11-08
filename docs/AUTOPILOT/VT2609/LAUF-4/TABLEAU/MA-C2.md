@@ -21,3 +21,5 @@ Module : src/modules/ma-einreichen/. Référence : palette (maquettes/palette, c
 - Capture locale : `npx vite --port 5173`, `?dev=ma&mid=dorian-hellmann`, onglet Team, `[data-anker="ma-einreichen"]`.
 
 Dernier état : 2026-11-08 05:5xZ — tête 08e2d7ccaf (+ ce commit). En attente : jetons alfi.
+
+Dernier état : 2026-11-08 — fusions base 8af76ac805 puis coque bb8e336ce4 faites ; M9 (banc mx-prof-* + mutant) vert ; M22 (px bruts → jetons --mx-px-N, banc + mutant) vert ; M23 toléré. M2 BLOQUÉ (voir RENDU à B).
