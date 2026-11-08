@@ -1,0 +1,1 @@
+Profil c1 4604d84922 et Einreichen c2 261d7d9657 — C.rel-css. pc1.cjs : Profil (avatar → menu → Profil), 7 tailles × 2 thèmes. pc5.cjs : Team → Einreichen → menu → Krankmeldung, 6 tailles × 2 thèmes, taps au doigt aux coordonnées. mess.js : débordements, rognés, cibles (zone 44, 9 points), contrastes.
