@@ -52,7 +52,7 @@ export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoer
   }
   if (z.phase === "fertig") {
     return (
-      <div>
+      <div className="dta-block">
         <div className="dta-leiste" role="group" aria-label={tt("Sprachnachricht anhören")}>
           <button type="button" className="dta-knopf dta-gefahr" onClick={onVerwerfen} disabled={busy} aria-label={tt("Verwerfen")} title={tt("Verwerfen")}><AudioIcon name="muell" /></button>
           {vorhoerUrl ? <audio ref={vorhoerRef} className="dta-vorhoeren" controls src={vorhoerUrl} preload="metadata" /> : <span className="dta-vorhoeren" />}
@@ -64,7 +64,7 @@ export function AufnahmeAnsicht({ zustand, balken = [], vorhoerUrl = "", vorhoer
     );
   }
   return (
-    <div>
+    <div className="dta-start">
       <button type="button" className="dta-knopf dta-mikro" aria-pressed="false" onClick={onStart}
         aria-label={tt("Sprachnachricht aufnehmen")} title={tt("Sprachnachricht aufnehmen")}><AudioIcon name="mikro" /></button>
       {z.phase === "fehler" ? <p className="dta-fehler" role="alert">{tt(FEHLER_TEXTE[z.fehler] || FEHLER_TEXTE.fehler)}</p> : null}

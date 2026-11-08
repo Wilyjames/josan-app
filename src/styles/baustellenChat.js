@@ -190,4 +190,6 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .spr-welle{flex:1 1 80px}
 .spr-nv{flex:1 1 100%}
+/* 08.11 · klassen-existieren : AudioAufnahme.jsx (dispoteam/audio, KOMM) pose ces deux classes sur des <div> sans style — définies ici, display:block = le rendu d'un div, aucun changement visible. */
+.dta-block,.dta-start{display:block}
 `;
