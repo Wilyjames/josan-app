@@ -73,3 +73,5 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 | B.k6 (OUVERTE 22:24Z, Sonnet) : MA v22 Team MA, héros de la liste + recherche | session_013TyqLEVV2u7wAFaRtrXoFQ | ma-v22-k6 | coord/ma-v22-k6 | C.rel-k4 | — | — ARCHIVÉE 00:13Z (k6 accepté)
 | B.k7 (OUVERTE 22:36Z, Opus) : Tausch an mich, serveur (8e type tausch, plage 200000-201999) | session_013TyqLHQD7cVRepY4ooKwVq | ma-v22-tausch | coord/ma-v22-tausch | C.aud-droits | 200000-201999 | — ARCHIVÉE 00:32Z (Tausch accepté)
 | B.k8 (ARCHIVÉE 23:05Z, inutile : P3 déjà fait par B.k5 bc7c15687f ; avant OUVERTE 23:02Z, Sonnet) : MA v22 cartes à faire du chat (P3 de B.k5) | session_013TyqLEaww99XKFNmE9pQ9k | ma-v22-k8 | coord/ma-v22-k8 | C.rel-k4 + C.aud-droits | — |
+
+| B.css-w (Wilfrid, PC) | session_013TyqLG3bMEJm14SVCmaycX | Opus | design/css-seite-fuer-seite — CSS page par page (DESIGN-PREMIUM) ; pilotée par Wilfrid, synchronisée 00:45Z |
