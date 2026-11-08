@@ -1337,3 +1337,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 08:29Z
 - B.k7-s ACCEPTÉ (v3at, 11/11) → archivée. ⑤ strict : KOMM ajoute if(nurLesen) return dans ProfilPanel + M-info-rpc (A, kywm). 260970 à numéroter.
 - B1-r5 : qsk6 REJETÉ klassen 83→62 → kwj3. B3 : C.rel-css t5zt 3 correctifs responsive → eufb.
+
+## 08:35Z
+- B.k5 RENDU 250900 v2 (f6d7051134, fe359b50aa fusionnée) → C.aud-droits u304 + C.rel-trig t379 ; 7/7, mutants 0/W/M/R/E/T/D tués, 173/173 ; J3 joint. Forme B3 : kraftstoff_anfrage_nummern_lesen({p_ids}) → [{anfrage_id, nummer:"KA-n"}]. Suite k5 : 18px (A1), mesures uk-leerstand/uk-freigabe.
