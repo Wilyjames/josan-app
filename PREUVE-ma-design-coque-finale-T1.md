@@ -71,3 +71,16 @@ Correctif demandé, en un banc :
   - blanc sur « Einschalten » #1F7AEC : 4,16:1, si le libellé est blanc ;
   - blanc sur rouge #EB003A : 4,57:1, OK.
 - Verdict : ACCEPTÉ.
+
+## Contrôle court · 3e901ea7a0 (tbq4) = bb8e + Neu in Team + T9
+- Invariants OK ; ESLint 0 ; bancs (avec klassen et schrift) 183/183.
+- Mutants, 6/6 tués :
+  - N1 : MaHeuteTor sans neuInTeam (2 rouges) ;
+  - N2 : onTeam → « team » ;
+  - N3 : maId d'un autre MA ;
+  - N4 et N5 : teamZeit et teamPush remis aux couleurs de l'image (2 rouges chacun) ;
+  - D+E : seit retiré (3 rouges). Le Majeur seit tient.
+- Hex neufs seulement dans tokens.js (teamPush #1472E9, teamZeit #228742).
+- Mineur perf : useNeuInTeamDaten tourne aussi à 390, alors que la carte n'est rendue que si `breit`. Cela fait jusqu'à 6 lectures de fils de Baustelle et les Abteilungen sur le téléphone, pour rien. Remède : passer `enabled: breit` aux requêtes, ou monter le hook seulement au bureau.
+- Note : la branche a avancé à 8184e3f569 (M21, ma-maquette.css retiré). Non jugée ici.
+- Verdict : ACCEPTÉ.
