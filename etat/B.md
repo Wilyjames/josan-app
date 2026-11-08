@@ -959,3 +959,7 @@
 - Tête 3 des rouges : conflit avec la prod sur MaChatSchichten → B.ma3 fusionne la prod.
 - Ordre de pose : 210000 puis 240000 ; KOMM n'a pas de SQL.
 - B.design = session CSS de Wilfrid : Wochenplan page 1, base correcte, pas de conflit.
+
+## 01:08Z
+- A (kvcf) : droit neuf chat_anheften OUI. Ordre de pose : 210000 → 240100/240200 → 240300 → 240400 → 240000, chaque migration acceptée avant la suivante. viewAs 589a4bc02b déployé par A dès que C.rel-dt l'accepte. mtTFoto : écart accepté.
+- team-app serveur : B.k5 a écrit 240100, 240200 et 240300 (verts) et corrige les points a/b/c de B.k7. B.k7 prend 240400.
