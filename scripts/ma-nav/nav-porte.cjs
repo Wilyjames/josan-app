@@ -26,6 +26,7 @@ const WURZEL = path.resolve(__dirname, "..", "..");
 const [, , aus = "/tmp/ma-nav-porte", seuilArg = "5", tolArg = "24"] = process.argv;
 const SEUIL = Number(seuilArg), TOL = Number(tolArg);
 const REF = "origin/coord/uebergabe";
+const UHR = process.env.NAV_PORTE_UHR || "2026-11-08T06:42:00Z"; // 07:42 à Berlin, l'heure des vues de référence
 const git = (pfad) => execFileSync("git", ["show", `${REF}:${pfad}`], { cwd: WURZEL, maxBuffer: 64 << 20 });
 
 // Cas : [nom, capture de référence, onglet actif, bureau ?]
@@ -101,7 +102,9 @@ function vergleich(a, b, diffPfad) {
       const dunkel = breit ? dunkleSpalte(ref, 60) : null;            // [x0, x1] de la colonne du menu
       const dpr = breit ? (dunkel[1] - dunkel[0] + 1) / 232 : ref.width / 390;
       const vp = breit ? { width: 1280, height: 820 } : { width: 390, height: 844 };
-      const p = await b.newPage({ viewport: vp, deviceScaleFactor: dpr });
+      // 08.11 (B) : horloge Playwright figée, fuseau de Berlin — la capture ne dépend plus de l'heure du banc.
+      const p = await b.newPage({ viewport: vp, deviceScaleFactor: dpr, timezoneId: "Europe/Berlin" });
+      await p.clock.setFixedTime(new Date(UHR));
       await p.goto(base + "/scripts/ma-nav/nav-vorschau.jsx");
       await p.setContent("<!doctype html><html lang=de><head><meta charset=utf-8></head><body></body></html>");
       await p.addScriptTag({ type: "module", content:
