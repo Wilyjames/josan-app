@@ -13,7 +13,10 @@
 //     retirer le champ (null) reste permis ; une demande SANS le champ ne change pas
 //   ④ hors session client (semis) : rien n'est jugé
 //   ⑤ personne n'exécute la fonction de garde
-//  Contre-preuve : WT_MUTANT=1 ôte le trigger → ② et ③ tombent.
+//   ⑥ (réserve D) un véhicule retiré ne bloque pas une écriture sans rapport
+//   ⑦ (réserve P) demo: ne connaît que les véhicules de demo:state:fuhrpark
+//  Contre-preuve : WT_MUTANT=1 ôte le trigger → ② et ③ tombent ; D (juger chaque
+//  werkstattTermin, même inchangé) → ⑥ ; P (le véhicule cherché en prod) → ⑦.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -82,6 +85,13 @@ beforeAll(async () => {
   await zuruecksetzen();
   if (process.env.WT_MUTANT === "1")   // ROUGE prouvé : sans la garde, la forme fausse entre
     await q("drop trigger if exists trg_15t_kraftstoff_werkstatt_termin on public.app_state");
+  // réserves C.rel-trig (D, P) : contre-preuves par mutant de la fonction de garde
+  const mutant = async (alt, neuText) => {
+    const src = (await q("select pg_get_functiondef('public.kraftstoff_werkstatt_termin_form()'::regprocedure) d"))[0].d;
+    const m = src.split(alt).join(neuText); if (m === src) throw new Error("Mutant : motif introuvable " + alt); await db.exec(m);
+  };
+  if (process.env.WT_MUTANT === "D") await mutant("and (a.e -> 'werkstattTermin') is distinct from (b.e -> 'werkstattTermin')", "");
+  if (process.env.WT_MUTANT === "P") await mutant("s.key = v_pf || 'state:fuhrpark'", "s.key = 'state:fuhrpark'");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -140,5 +150,32 @@ describe("250700 · werkstattTermin — Inspektion, véhicule, moment", () => {
   it("⑤ personne n'exécute la fonction de garde", async () => {
     for (const rolle of ["anon", "authenticated", "service_role"])
       expect((await q("select has_function_privilege($1, 'public.kraftstoff_werkstatt_termin_form()', 'execute') d", [rolle]))[0].d, rolle).toBe(false);
+  });
+
+  it("⑥ (réserve D) un véhicule retiré de state:fuhrpark ne bloque pas une écriture Dispo sans rapport", async () => {
+    await zuruecksetzen();
+    // ka-alt porte un werkstattTermin sur f2, posé quand f2 existait
+    expect(await dispoSchreibt((w) => ({ ...w, anfragen: w.anfragen.map((a) => (a.id === "ka-alt" ? { ...a, fahrzeugId: "f2", werkstattTermin: GUT } : a)) }))).toBeNull();
+    await q("update public.app_state set value = $1 where key = 'state:fuhrpark'", [JSON.stringify({ ...FUHRPARK, fahrzeuge: FUHRPARK.fahrzeuge.filter((f) => f.id !== "f2") })]);
+    expect(await dispoSchreibt((w) => ({ ...w, anfragen: w.anfragen.map((a) => (a.id === "ka-bert" ? { ...a, status: "angenommen" } : a)) })), "écriture sans rapport").toBeNull();
+    expect((await anfrage("ka-alt")).werkstattTermin, "le champ reste tel quel").toEqual(GUT);
+    await q("update public.app_state set value = $1 where key = 'state:fuhrpark'", [JSON.stringify(FUHRPARK)]);
+    await zuruecksetzen();
+  });
+
+  it("⑦ (réserve P) demo:state:fuelreq ne connaît que les véhicules de demo:state:fuhrpark (22023)", async () => {
+    await q("insert into public.app_state (key, value, version) values ('demo:state:fuhrpark', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...FUHRPARK, fahrzeuge: [{ id: "fd1", kennzeichen: "D-EMO 1", name: "Demo FZ", typ: "auto" }] })]);
+    await q("insert into public.app_state (key, value, version) values ('demo:state:fuelreq', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify(FUELREQ)]);
+    const demo = (t) => async () => {
+      const [{ value }] = await q("select value from public.app_state where key = 'demo:state:fuelreq'");
+      const w = JSON.parse(value);
+      await als(DISPO, () => q("update public.app_state set value = $1 where key = 'demo:state:fuelreq'", [JSON.stringify({ ...w, anfragen: w.anfragen.map((a) => (a.id === "ka-alt" ? { ...a, fahrzeugId: null, werkstattTermin: t } : a)) })]));
+    };
+    let code = null, msg = null;
+    try { await demo({ ...GUT, fahrzeugId: "f2" })(); } catch (e) { code = e.code; msg = String(e.message); }
+    expect([code, msg && /unbekanntes Fahrzeug/.test(msg)], "f2 n'existe qu'en prod").toEqual(["22023", true]);
+    await demo({ ...GUT, fahrzeugId: "fd1" })();   // le véhicule démo passe
+    const [{ value }] = await q("select value from public.app_state where key = 'demo:state:fuelreq'");
+    expect(JSON.parse(value).anfragen.find((a) => a.id === "ka-alt").werkstattTermin.fahrzeugId).toBe("fd1");
   });
 });

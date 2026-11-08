@@ -8,6 +8,18 @@ describe("komm-design-9 · rubriques", () => {
   it("E8 : une Anforderung avec sa source se lit « Quelle · n von m »", () => {
     expect(anforderungUnterzeile({ titel: "Aushang", empfaenger: [], stand: "4/8" }, { name: "Schwarzes Brett", n: 4, m: 8 })).toBe("Schwarzes Brett · 4 von 8");
   });
+  it("E8 · mutants : sans lire quelle, ou sans la source du seed, la ligne de l'image disparaît (rouge)", () => {
+    const r = { titel: "Aushang mit Lesebestätigung", empfaenger: [], stand: "4/8" };
+    const q = { name: "Schwarzes Brett", n: 4, m: 8 };
+    const ohneQuelle = (x) => anforderungUnterzeile(x, null);   // M1 : le panneau ignore quelle
+    expect(ohneQuelle(r, q)).not.toBe("Schwarzes Brett · 4 von 8");
+    const ohneZahl = (x, y) => anforderungUnterzeile(x, { ...y, n: null });   // M2 : n/m perdus (lecture côté MA)
+    expect(ohneZahl(r, q)).not.toBe("Schwarzes Brett · 4 von 8");
+    const seed = readFileSync("src/lib/demo/kommWelt.js", "utf8");
+    expect(seed.replace(/quelle: \{ konv: "brett"[^}]*\}/, "")).not.toContain('name: "Schwarzes Brett", gruppe_typ');   // M3 : seed sans source
+    // le panneau lit bien quelle par Anforderung (sinon M1 en vrai)
+    expect(readFileSync("src/modules/dispoteam/komm/KommRubriken.jsx", "utf8")).toMatch(/anforderungUnterzeile\(r, quelleVon\[r\.id\], tt\)/);
+  });
   it("E8 : sans source (ou n/m absents, côté MA), l'ancienne ligne", () => {
     const r = { titel: "Aushang mit Lesebestätigung", empfaenger: [], stand: "4/8" };
     expect(anforderungUnterzeile(r, null)).toBe("Aushang mit Lesebestätigung · 4/8 erledigt");

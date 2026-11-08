@@ -795,3 +795,4 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   details.bezug.konv → KOMM-10, sinon les nouvelles demandes n'auront pas de source. Le serveur 270500 n'est pas dans ma branche.
 - kommRubriken.css : plus aucun px (trait = thin, media 40em). Banc komm-design-9.test.js (E3/E4/E8/D1/contraste/seed), 6/6.
 - Porte officielle : dk-anf 5,45 · ph-anf 5,33 · ph-antr 6,71 · dk-mitt 5,72 (inchangés). vitest 964/965 (.mc-frist) ; eslint 0.
+- Tête 5 : fusion coord/komm-e8-bezug e6a6778f52 (B.ks3, 270500 définitif ; amène aussi komm-serveur-2 de B). Conflit LIENS-LAUF-4.json --ours puis liens.mjs + leser-anker-poser.mjs. Banc E8 + mutants (M1 code muté → rouge, vérifié).

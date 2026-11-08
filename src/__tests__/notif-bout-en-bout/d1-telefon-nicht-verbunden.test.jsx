@@ -56,6 +56,18 @@ describe("D1 · la ligne dans la cloche de la Dispo", () => {
   it("éteinte (vue empruntée, Mitarbeiter) : rien", () => {
     expect(rendere(DATEN, { aktiv: false })).toBe("");
   });
+  it("la ligne porte sa mise en forme (hotfix 407c22c317 : perdue une fois en 648df060f1)", async () => {
+    const html = rendere(DATEN);
+    expect(html).toMatch(/<details class="nc-erreichbarkeit"/);
+    const { css } = await import("../../styles.js");
+    // une rangée de panneau : marge, trait bas, taille de texte, cible 44 px, chevron
+    expect(css).toMatch(/\.nc-erreichbarkeit\{[^}]*padding:[^}]*border-bottom:[^}]*font-size:var\(--fs-sm\)/);
+    expect(css).toMatch(/\.nc-erreichbarkeit>summary\{[^}]*min-height:calc\(var\(--sp-7\) - var\(--sp-1\)\)/);
+    expect(css).toMatch(/\.nc-erreichbarkeit>summary::after\{content:"▸"/);
+    // lignes « Zu erledigen » : titre puis motif dessous, pas en colonne à droite
+    expect(css).toMatch(/\.nc-gruppe-h\{display:grid;grid-template-columns:auto minmax\(0,1fr\) auto/);
+    expect(css).toMatch(/\.nc-gruppe-h>\.fns\{grid-column:2;grid-row:2\}/);
+  });
   it("la cloche la monte pour la Dispo seulement, dans sa propre boîte", () => {
     const BELL = fs.readFileSync("src/modules/notifications/components/NotificationBell.jsx", "utf8");
     expect(BELL).toMatch(/<PushErreichbarkeit aktiv=\{[^}]*who\.art === "dispo"[^}]*quittiert[^}]*\}/);
