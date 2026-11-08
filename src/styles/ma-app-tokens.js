@@ -53,6 +53,20 @@ export const MA_APP_TOKENS_CSS = `
   --mx-nacht3:#1B324E;
   --mx-rot-nacht:#FF9B8F;
   --mx-live-nacht:#6BCB84;
+  /* Team (ecrans/team.png, couleur la plus fréquente de chaque aplat ; RESTE de B1-r4, lignes 1–5) : posés ici une
+     fois, B1 les reprend dans maTeamB1. Héros : dégradé vert (coin haut-gauche → bas-droite) ; catégories d'avatar ;
+     vert des non-lus et des compteurs de pilules ; action « Anträge & Belege » ; pilule active. */
+  --mx-team-held-a:#045244;
+  --mx-team-held-b:#0B9675;
+  --mx-team-bau:#E68B00;
+  --mx-team-alle:#208FDE;
+  --mx-team-unterweisung:#6B90A3;
+  --mx-team-sakra:#7B5CD1;
+  --mx-team-neu:#2FD164;
+  --mx-team-zahl:#1FD66A;
+  --mx-team-aktion-a:#19BA88;
+  --mx-team-aktion-b:#099274;
+  --mx-team-pille-aktiv:#D7FED1;
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
