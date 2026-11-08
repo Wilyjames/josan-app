@@ -79,7 +79,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zeile.dt-aus .dt-av{background:var(--flaeche-tief);color:var(--tx-muted)}
 .dt-zeile-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .dt-zeile-name{font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--tinte);white-space:normal;overflow-wrap:break-word;hyphens:auto}
-.dt-zeile-profil{font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.dt-zeile-profil{font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-zeile-rechts{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto;min-height:40px}
 .dt-zeile-zeit{font-size:var(--fs-xxs);line-height:1.3;color:var(--tx-body);white-space:nowrap;font-variant-numeric:tabular-nums}
 .dt-hinweis{text-wrap:pretty;display:flex;align-items:flex-start;gap:8px;margin:auto 0 0;padding:16px 12px 4px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
