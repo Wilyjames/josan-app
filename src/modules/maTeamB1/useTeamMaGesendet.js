@@ -7,7 +7,7 @@ import { gleicherName } from "../../lib/format.js";
 import { gesendetGruppen } from "./gesendetGruppen.js";
 
 export async function teamMaGesendetLesen(name) {
-  let r = [];
+  let r;
   try { r = await sGet("state:antraege", []); } catch { r = []; }
   return gesendetGruppen(Array.isArray(r) ? r : [], (a) => gleicherName(a.name, name));
 }
