@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 execSync("npx vite build --logLevel error", { stdio: "inherit" });
-const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz"];
+const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz", "paletteVersen", "palette-fg-mi"];   // + 08.11 MA-DESIGN-2b (A) : paletteVersen.js
 const dir = "dist/assets";
 const treffer = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {
