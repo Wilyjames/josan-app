@@ -168,7 +168,13 @@ for (const [k, etat] of cfg.etats.entries()) {
   if (k === 0) jsx = res.jsx;
 }
 // Une maquette en vue téléphone : la capture de référence, au même cadrage.
-if (cfg.capture) { await page.evaluate(cfg.etats[0]); await page.locator(cfg.selecteur).screenshot({ path: cfg.capture }); }
+// `captureCss` (facultatif) : déplier les conteneurs qui défilent, pour l'écran en entier.
+if (cfg.capture) {
+  await page.goto("file://" + path.resolve(maqFile));   // repartir de l'état neuf : les états suivants ont muté la démo
+  await page.evaluate(cfg.etats[0]); await page.waitForTimeout(300);
+  if (cfg.captureCss) await page.addStyleTag({ content: cfg.captureCss });
+  await page.locator(cfg.selecteur).screenshot({ path: cfg.capture });
+}
 await browser.close();
 erreurs.forEach((s) => touches.add(s));   // sélecteur que Chromium ne sait pas tester : gardé
 

@@ -1,12 +1,167 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c1-profil.json (conversion brute)
 // Source : maquettes/ma-mitarbeiter-app.html, état « W.tab='profil';W.sheet=null;render() », conteneur .pf-page.
+// BRANCHEMENTS (MA-C1, à la main, après la conversion brute) : valeurs réelles et
+// gestionnaires du Profil de la prod (App.jsx, MaProfil) — mêmes dépôts, mêmes RPC,
+// mêmes gardes `nurLesen` / `viewAs`. Sous une vue empruntée (`viewAs`), aucune
+// lecture qui se referme sur la session (auth.uid()) : ni `meine_lohnabrechnungen`,
+// ni la table `schulungen`, ni Push, ni « Nicht stören », ni le mot de passe.
 import "./ma-c1-profil.css";
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../i18n.js";
+import { supabase } from "../../supabase.js";
+import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js";
+import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl } from "../../lib/files.js";
+import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
+import { frage } from "../../lib/frage.js";
+import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
+import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
+import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel } from "../../lib/dates.js";
+import { qualisVon, qualisMit, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
+import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
+import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben } from "../../lib/ui-schrift.js";
+import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js";
+import DateiVorschau from "../../components/DateiVorschau.jsx";
 
-export default function MaC1ProfilRoh() {
+const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x));
+const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
+
+export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, nurLesen = false, fotos = {} }) {
+  const ui = uiRoh || {};
+  const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
+  const nurLesenFeld = nurLesen ? { readOnly: true, disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
+  const sperrHinweis = () => toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+  const meId = me ? me.id : null;
+  const [bump, setBump] = useState(0);
+  const [qn, setQn] = useState(""); const [qd, setQd] = useState(""); const [qf, setQf] = useState(null);
+  const [maVorschau, setMaVorschau] = useState(null);
+  const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
+  const [meineUw, setMeineUw] = useState(null);
+  const [vomServer, setVomServer] = useState(null);
+  const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
+  const [ns, setNs] = useState(null);
+  const refA = useRef(null), refT = useRef(null), refGeb = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
+  // Unterweisungen : sous une vue empruntée, le seul magasin (le dossier du
+  // Mitarbeiter regardé) — jamais la table que la politique rend à la SESSION.
+  useEffect(() => {
+    if (!meId) return undefined;
+    let vivant = true;
+    const lesen = viewAs
+      ? sGet(UNTERWEISUNG_QUELLE, null).catch(() => null).then((a) => unterweisungenAusAblage(a, meId))
+      : eigeneUnterweisungen(meId);
+    lesen.then((r) => { if (vivant) setMeineUw(r); });
+    return () => { vivant = false; };
+  }, [meId, viewAs]);
+  // Bulletins : la RPC se referme sur auth.uid() — sous viewAs elle rendrait ceux
+  // de la Disposition. On garde alors la liste du magasin, filtrée sur `me`.
+  useEffect(() => {
+    if (!meId || viewAs) return undefined;
+    let lebt = true;
+    meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
+    return () => { lebt = false; };
+  }, [meId, viewAs]);
+  useEffect(() => {
+    if (viewAs) return undefined;
+    let lebt = true;
+    getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
+    nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
+    return () => { lebt = false; };
+  }, [viewAs]);
+  if (!me) return <div className="mc1"><div className="mc1-page mc1-pf-page"><div className="mc1-none">{tt("Profil nicht gefunden.")}</div></div></div>;
+
+  const updMe = (extra) => {
+    if (nurLesen) return sperrHinweis();
+    return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });
+  };
+  const speichern = (extra, ok, zurueck) => {
+    if (nurLesen) return sperrHinweis();
+    rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
+      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else zurueck();
+    }).catch(() => {});
+  };
+  const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
+  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
+  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
+  const saveGeb = () => { const v = refGeb.current ? refGeb.current.value : ""; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => feld(refGeb, me.geburtstag || "")); };
+  const saveNotfall = () => {
+    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
+    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
+  };
+  const cycVerf = (iso) => {
+    if (nurLesen) return sperrHinweis();
+    const my = { ...((verf || {})[me.id] || {}) };
+    const cur = my[iso]; const nx = cur === "plus" ? "nein" : cur === "nein" ? undefined : "plus";
+    if (nx) my[iso] = nx; else delete my[iso];
+    setVerf({ ...(verf || {}), [me.id]: my });
+  };
+  const meineQ = qualisVon(qualis, me.id);
+  const addQuali = async () => {
+    if (nurLesen) return sperrHinweis();
+    const n = clean(qn); if (!n) return toast(tt("Bezeichnung angeben"), "warn");
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    try {
+      let fileId, fname;
+      if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
+      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
+      if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
+      setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
+    } catch (err) { toast(err.message, "err"); }
+  };
+  const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
+  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
+  const down = async (l) => { const f = await getFile(l.fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  const upFoto = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    if (nurLesen) { e.target.value = ""; return sperrHinweis(); }
+    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
+    catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
+    e.target.value = "";
+  };
+  const fotoWeg = async () => {
+    if (nurLesen) return sperrHinweis();
+    if (!await frage({ titel: tt("Profilfoto entfernen?"), text: me.name || "", details: tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."), gefahr: true, okLabel: tt("Ja, entfernen") })) return;
+    try { await sSet("foto:" + me.id, null); delete fotos[me.id]; setBump((b) => b + 1); toast(tt("Profilfoto entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+  };
+  const savePassword = async () => {
+    if (viewAs) return sperrHinweis();
+    if (p1.length < 6) return toast(tt("Passwort: mindestens 6 Zeichen"), "warn");
+    if (p1 !== p2) return toast(tt("Passwörter stimmen nicht überein"), "warn");
+    setBusyPw(true); const { error } = await supabase.auth.updateUser({ password: p1 }); setBusyPw(false);
+    if (error) return toast(error.message, "warn");
+    setP1(""); setP2(""); toast(tt("Passwort geändert"));
+  };
+  const pushUmschalten = async () => {
+    if (viewAs || pushBusy) return;
+    if (push !== "aktiv" && push !== "inaktiv") return toast(tt("Aktivierung fehlgeschlagen"), "warn");
+    setPushBusy(true);
+    try {
+      if (push === "aktiv") { await unsubscribeFromPush(); toast(tt("Benachrichtigungen ausgeschaltet")); }
+      else { const r = await subscribeToPush(); if (r.ok) toast(tt("Benachrichtigungen aktiviert ✓")); else toast(tt("Aktivierung fehlgeschlagen"), "warn"); }
+    } catch (err) { toast(String((err && err.message) || err), "err"); }
+    setPushBusy(false);
+    getPushStatus().then(setPush).catch(() => setPush("unsupported"));
+  };
+  const nsUmschalten = async () => {
+    if (viewAs || !ns) return;
+    const r = await nichtStoerenSetzen(!ns.an);
+    if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
+  };
+  const soc = (data.stammdaten && data.stammdaten.social) || {};
+  const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
+  const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
+  const foto = fotos[me.id];
+  const t0 = today0();
+  const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
+  const meineVerf = (verf || {})[me.id] || {};
+  const vPlus = Object.values(meineVerf).filter((x) => x === "plus").length, vNein = Object.values(meineVerf).filter((x) => x === "nein").length;
+  const fs = ui.fsProzent || 100;
   return (
     <div className="mc1">
       <div className="mc1-page mc1-pf-page" style={{zoom: "1"}}>
-        <section className="mc1-card mc1-pfs" id="pf-foto">
+        <section className="mc1-card mc1-pfs" id="pf-foto" key={bump}>
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">☺</span>
             <span>
@@ -15,42 +170,43 @@ export default function MaC1ProfilRoh() {
           </div>
           <div className="mc1-pfs-b">
             <div className="mc1-pf-foto">
-              <span className="mc1-av mc1-xl">13</span>
+              {foto ? <span className="mc1-av mc1-xl mc1-img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mc1-av mc1-xl">{initials(me.name || "")}</span>}
               <div>
                 <div className="mc1-pf-ac">
-                  <label className="mc1-btn mc1-line mc1-sm2">
+                  <label className="mc1-btn mc1-line mc1-sm2" title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}>
                     <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
                       <circle cx="12" cy="13" r="3.5" />
                     </svg>
-                    Foto ändern
-                    <input type="file" accept="image/*" id="pfFoto" hidden />
+                    {tt("Foto ändern")}
+                    <input type="file" accept="image/*" id="pfFoto" hidden disabled={nurLesen} onChange={upFoto} />
                   </label>
+                  {foto && <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
                 </div>
                 <p className="mc1-hint2">
-                  Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.
+                  {tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}
                 </p>
               </div>
             </div>
           </div>
         </section>
-        <section className="mc1-card mc1-pfs" id="pf-folgen">
+        {(soc.facebook || soc.instagram || soc.tiktok) && <section className="mc1-card mc1-pfs" id="pf-folgen">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">📱</span>
             <span>
-              <h3>JOSAN FOLGEN</h3>
+              <h3>{tt("JOSAN FOLGEN")}</h3>
               <p>Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.</p>
             </span>
           </div>
           <div className="mc1-pfs-b">
             <div className="mc1-pf-soc">
-              <button className="mc1-btn mc1-line" data-a="toast" data-v="Facebook öffnet in einem neuen Tab">Facebook</button>
-              <button className="mc1-btn mc1-line" data-a="toast" data-v="Instagram öffnet in einem neuen Tab">Instagram</button>
-              <button className="mc1-btn mc1-line" data-a="toast" data-v="TikTok öffnet in einem neuen Tab">TikTok</button>
+              {soc.facebook && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
+              {soc.instagram && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.instagram)}>Instagram</button>}
+              {soc.tiktok && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.tiktok)}>TikTok</button>}
             </div>
           </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-lohn">
+        </section>}
+        <section className="mc1-card mc1-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">≡</span>
             <span>
@@ -58,7 +214,7 @@ export default function MaC1ProfilRoh() {
             </span>
           </div>
           <div className="mc1-pfs-b">
-            <div className="mc1-mat">
+            {meine.length ? meine.map((l) => <div className="mc1-mat" key={l.id || l.fileId}>
               <span className="mc1-ri">
                 <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
@@ -66,46 +222,15 @@ export default function MaC1ProfilRoh() {
                 </svg>
               </span>
               <span className="mc1-tx">
-                <b>
-                  {"Oktober 2026 "}
-                  <i className="mc1-nw">neu</i>
-                </b>
-                <small>bereitgestellt am 05.11.2026</small>
+                <b>{monthLabel(l.monat)}</b>
+                <small>{l.ts ? "bereitgestellt am " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
               </span>
-              <button className="mc1-mini" data-a="lohnSee" data-v="0">ansehen</button>
-              <button className="mc1-mini" data-a="toast" data-v="Lohnabrechnung Oktober 2026 wird heruntergeladen">Herunterladen</button>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-ri">
-                <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
-                </svg>
-              </span>
-              <span className="mc1-tx">
-                <b>September 2026</b>
-                <small>bereitgestellt am 05.10.2026</small>
-              </span>
-              <button className="mc1-mini" data-a="lohnSee" data-v="1">ansehen</button>
-              <button className="mc1-mini" data-a="toast" data-v="Lohnabrechnung September 2026 wird heruntergeladen">Herunterladen</button>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-ri">
-                <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
-                </svg>
-              </span>
-              <span className="mc1-tx">
-                <b>August 2026</b>
-                <small>bereitgestellt am 04.09.2026</small>
-              </span>
-              <button className="mc1-mini" data-a="lohnSee" data-v="2">ansehen</button>
-              <button className="mc1-mini" data-a="toast" data-v="Lohnabrechnung August 2026 wird heruntergeladen">Herunterladen</button>
-            </div>
+              <button className="mc1-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
+              <button className="mc1-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
+            </div>) : <div className="mc1-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
           </div>
         </section>
-        <section className="mc1-card mc1-pfs" id="pf-daten">
+        <section className="mc1-card mc1-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">☰</span>
             <span>
@@ -118,17 +243,17 @@ export default function MaC1ProfilRoh() {
           <div className="mc1-pfs-b">
             <div className="mc1-pf-fr">
               <label className="mc1-fld">
-                Startpunkt / Adresse
-                <input id="pdA" defaultValue="Musterweg 1, 00000 Musterstadt" placeholder="Straße Nr., PLZ Ort" />
+                {tt("Startpunkt / Adresse")}
+                <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
               </label>
-              <button className="mc1-btn mc1-line mc1-sm2" data-a="pdSave" data-v="a">Speichern</button>
+              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveStart}>{tt("Speichern")}</button>
             </div>
             <div className="mc1-pf-fr">
               <label className="mc1-fld">
-                Telefon
-                <input id="pdT" defaultValue="+49 000 0000013" placeholder="+49 …" inputMode="tel" />
+                {tt("Telefon")}
+                <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
               </label>
-              <button className="mc1-btn mc1-line mc1-sm2" data-a="pdSave" data-v="t">Speichern</button>
+              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveTel}>{tt("Speichern")}</button>
             </div>
           </div>
         </section>
@@ -143,63 +268,37 @@ export default function MaC1ProfilRoh() {
             </span>
           </div>
           <div className="mc1-pfs-b">
-            <div className="mc1-sd-warn mc1-sm">
-              <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-                <path d="M12 9.5v4M12 17h.01" />
-              </svg>
-              <span>
-                <b>Dokument angefordert</b>
-                Führerschein Klasse B (Vorder- und Rückseite) · von der Verwaltung
-              </span>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-tx">
-                <b>Führerschein Klasse B</b>
-                <small>gültig bis 30.11.2026</small>
-              </span>
-              <span className="mc1-mst mc1-o">noch 21 Tage</span>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-tx">
-                <b>Sicherungsposten-Schein (SiPo)</b>
-                <small>gültig bis 31.08.2027</small>
-              </span>
-              <span className="mc1-mst mc1-g">gültig</span>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-tx">
-                <b>Erste-Hilfe-Kurs</b>
-                <small>gültig bis 15.03.2027</small>
-              </span>
-              <span className="mc1-mst mc1-g">gültig</span>
-            </div>
-            <div className="mc1-mat">
-              <span className="mc1-tx">
-                <b>Arbeitsmedizinische Untersuchung G25</b>
-                <small>gültig bis 02.02.2027</small>
-              </span>
-              <span className="mc1-mst mc1-g">gültig</span>
-            </div>
+            {meineQ === null ? <div className="mc1-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
+              const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
+              const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+              return <div className="mc1-mat" key={q.id}>
+                <span className="mc1-tx">
+                  <b>{q.name}</b>
+                  <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
+                </span>
+                <span className={"mc1-mst mc1-" + c}>{lab}</span>
+              </div>;
+            }) : <div className="mc1-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
             <div className="mc1-pf-add">
               <label className="mc1-fld">
-                Bezeichnung (z. B. Sehtest G25)
-                <input id="nwN" defaultValue="Führerschein Klasse B (neu)" />
+                {tt("Bezeichnung (z. B. Sehtest G25)")}
+                <input id="nwN" value={qn} onChange={(e) => setQn(e.target.value)} {...nurLesenFeld} />
               </label>
               <label className="mc1-fld">
-                Ablaufdatum
-                <input id="nwD" type="date" />
+                {tt("Ablaufdatum")}
+                <input id="nwD" type="date" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
               </label>
-              <button className="mc1-file" data-a="nwFile">
+              <button className={"mc1-file" + (qf ? " mc1-ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
                 <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 15.5V3.5M7 8l5-5 5 5M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15" />
                 </svg>
                 <span className="mc1-tx">
-                  <b>Datei (optional)</b>
-                  <small style={{display: "block", color: "var(--muted)"}}>Foto oder PDF</small>
+                  <b>{qf ? qf.name : tt("Datei (optional)")}</b>
+                  <small style={{display: "block", color: "var(--muted)"}}>{qf ? "bereit" : "Foto oder PDF"}</small>
                 </span>
               </button>
-              <button className="mc1-btn mc1-pri mc1-full" data-a="nwGo">Speichern</button>
+              <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
+              <button className="mc1-btn mc1-pri mc1-full" data-anker="mitarbeiter-nachweise" {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button>
             </div>
           </div>
         </section>
@@ -212,40 +311,18 @@ export default function MaC1ProfilRoh() {
             </span>
           </div>
           <div className="mc1-pfs-b">
-            <div className="mc1-mat mc1-pf-u">
+            {meineUw === null ? <div className="mc1-none">{tt("wird geladen …")}</div>
+              : !meineUw.ok ? <div className="mc1-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
+              : !meineUw.zeilen.length ? <div className="mc1-none" data-uw-stand="keine">{tt("Noch keine Unterweisung eingetragen.")}</div>
+              : meineUw.zeilen.map((z) => <div className="mc1-mat mc1-pf-u" key={z.id}>
               <span className="mc1-tx">
-                <b>Unterweisung: Arbeiten im Gleisbereich</b>
+                <b>{z.thema || tt("Unterweisung")}</b>
                 <small>
-                  bitte bis Di., 10.11.2026 bestätigen · Gruppe „Unterweisung Gleisbereich“ in Team
+                  {(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}
                 </small>
-                <small>Lesebestätigung offen</small>
-                <button className="mc1-lnk" data-a="teamOpen" data-v="g-unt">In Team lesen und bestätigen ›</button>
+                <small>{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
               </span>
-            </div>
-            <div className="mc1-mat mc1-pf-u">
-              <span className="mc1-tx">
-                <b>
-                  {"Schulung: ATWS-Bedienung "}
-                  <i className="mc1-nw">neu</i>
-                </b>
-                <small>Di., 24.11.2026 · 08:00 – 16:00 · Depot Nord, Schulungsraum</small>
-                <small>8 Std. · bezahlt</small>
-              </span>
-            </div>
-            <div className="mc1-mat mc1-pf-u">
-              <span className="mc1-tx">
-                <b>Sicherheitsunterweisung Gleisbau 2026</b>
-                <small>12.01.2026 · Depot Nord</small>
-                <small>2 Std. · teilgenommen ✓</small>
-              </span>
-            </div>
-            <div className="mc1-mat mc1-pf-u">
-              <span className="mc1-tx">
-                <b>Einweisung SAS · BS-014</b>
-                <small>Mo., 09.11.2026 · 06:45 · am Stellwerk · vor Ort</small>
-                <small>Pflicht für die Schicht</small>
-              </span>
-            </div>
+            </div>)}
           </div>
         </section>
         <section className="mc1-card mc1-pfs" id="pf-anz">
@@ -260,35 +337,33 @@ export default function MaC1ProfilRoh() {
           </div>
           <div className="mc1-pfs-b">
             <div className="mc1-pf-row">
-              <span>Hell oder dunkel</span>
+              <span>{tt("Hell oder dunkel")}</span>
               <span className="mc1-seg">
-                <button data-a="anz" data-v="hell" aria-pressed="true">Hell</button>
-                <button data-a="anz" data-v="dunkel" aria-pressed="false">Dunkel</button>
+                <button aria-pressed={ui.theme !== "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "hell" })}>Hell</button>
+                <button aria-pressed={ui.theme === "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "dunkel" })}>Dunkel</button>
               </span>
             </div>
             <div className="mc1-pf-row">
-              <span>Schriftgröße</span>
+              <span>{tt("Schriftgröße")}</span>
               <span className="mc1-seg">
-                <button data-a="fs" data-v="-1" aria-label="Schrift kleiner">A−</button>
-                <button disabled>100 %</button>
-                <button data-a="fs" data-v="1" aria-label="Schrift größer">A+</button>
+                <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
+                <button disabled>{fs + " %"}</button>
+                <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
               </span>
             </div>
             <div className="mc1-pf-row">
-              <span>Schriftart</span>
-              <select id="pfFont" className="mc1-inp2" style={{maxWidth: "170px"}} defaultValue="Standard">
-                <option>Standard</option>
-                <option>Gut lesbar</option>
-                <option>Serifen</option>
+              <span>{tt("Schriftart")}</span>
+              <select id="pfFont" className="mc1-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
+                {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
               </select>
             </div>
             <div className="mc1-pf-row">
-              <small className="mc1-hint2">Diese drei Einstellungen bleiben auf diesem Gerät.</small>
+              <small className="mc1-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
               <button className="mc1-btn mc1-line mc1-sm2" data-a="anzReset">Wie im Haus</button>
             </div>
           </div>
         </section>
-        <section className="mc1-card mc1-pfs" id="pf-notf">
+        <section className="mc1-card mc1-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">🌐</span>
             <span>
@@ -298,22 +373,22 @@ export default function MaC1ProfilRoh() {
           <div className="mc1-pfs-b">
             <div className="mc1-pf-fr">
               <label className="mc1-fld">
-                Geburtstag
-                <input id="pfGeb" type="date" defaultValue="" />
+                {tt("Geburtstag")}
+                <input id="pfGeb" type="date" ref={refGeb} defaultValue={me.geburtstag || ""} {...nurLesenFeld} />
               </label>
-              <button className="mc1-btn mc1-line mc1-sm2" data-a="gebSave">Speichern</button>
+              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
             </div>
             <label className="mc1-fld">
-              Notfallkontakt — Name
-              <input id="nfN" defaultValue="" placeholder="z. B. Ehepartner, Eltern …" />
+              {tt("Notfallkontakt — Name")}
+              <input id="nfN" ref={refNfN} defaultValue={me.notfallName || ""} placeholder={tt("z. B. Ehepartner, Eltern …")} {...nurLesenFeld} />
             </label>
             <label className="mc1-fld">
-              Notfallkontakt — Telefon
-              <input id="nfT" defaultValue="" placeholder="+49 …" inputMode="tel" />
+              {tt("Notfallkontakt — Telefon")}
+              <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
             </label>
-            <button className="mc1-btn mc1-line mc1-full" data-a="nfGo">Speichern</button>
+            <button className="mc1-btn mc1-line mc1-full" {...gesperrt} onClick={saveNotfall}>{tt("Speichern")}</button>
             <p className="mc1-hint2">
-              Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.
+              {tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}
             </p>
           </div>
         </section>
@@ -328,121 +403,24 @@ export default function MaC1ProfilRoh() {
             </span>
           </div>
           <div className="mc1-pfs-b">
-            <div className="mc1-vgrid">
-              <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
-                <small>Mo</small>
-                <b>16.11.</b>
-                <i className="mc1-xs">BS-014</i>
-              </div>
-              <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
-                <small>Di</small>
-                <b>17.11.</b>
-                <i className="mc1-xs">BS-014</i>
-              </div>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="18.11." aria-label="Mi 18.11.: frei">
-                <small>Mi</small>
-                <b>18.11.</b>
-                <i>✓</i>
-              </button>
-              <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
-                <small>Do</small>
-                <b>19.11.</b>
-                <i className="mc1-xs">Urlaub</i>
-              </div>
-              <div className="mc1-vd mc1-lock" title="Aus dem Wochenplan deiner Schichten">
-                <small>Fr</small>
-                <b>20.11.</b>
-                <i className="mc1-xs">Urlaub</i>
-              </div>
-              <button className="mc1-vd mc1-r" data-a="vTap" data-v="21.11." aria-label="Sa 21.11.: nicht verfügbar">
-                <small>Sa</small>
-                <b>21.11.</b>
-                <i>✕</i>
-              </button>
-              <button className="mc1-vd mc1-r" data-a="vTap" data-v="22.11." aria-label="So 22.11.: nicht verfügbar">
-                <small>So</small>
-                <b>22.11.</b>
-                <i>✕</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="23.11." aria-label="Mo 23.11.: frei">
-                <small>Mo</small>
-                <b>23.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="24.11." aria-label="Di 24.11.: frei">
-                <small>Di</small>
-                <b>24.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="25.11." aria-label="Mi 25.11.: frei">
-                <small>Mi</small>
-                <b>25.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="26.11." aria-label="Do 26.11.: frei">
-                <small>Do</small>
-                <b>26.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="27.11." aria-label="Fr 27.11.: frei">
-                <small>Fr</small>
-                <b>27.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-b" data-a="vTap" data-v="28.11." aria-label="Sa 28.11.: möchte gern zusätzlich arbeiten">
-                <small>Sa</small>
-                <b>28.11.</b>
-                <i>✚</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="29.11." aria-label="So 29.11.: frei">
-                <small>So</small>
-                <b>29.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="30.11." aria-label="Mo 30.11.: frei">
-                <small>Mo</small>
-                <b>30.11.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="1.12." aria-label="Di 1.12.: frei">
-                <small>Di</small>
-                <b>1.12.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="2.12." aria-label="Mi 2.12.: frei">
-                <small>Mi</small>
-                <b>2.12.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="3.12." aria-label="Do 3.12.: frei">
-                <small>Do</small>
-                <b>3.12.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="4.12." aria-label="Fr 4.12.: frei">
-                <small>Fr</small>
-                <b>4.12.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="5.12." aria-label="Sa 5.12.: frei">
-                <small>Sa</small>
-                <b>5.12.</b>
-                <i>✓</i>
-              </button>
-              <button className="mc1-vd mc1-g" data-a="vTap" data-v="6.12." aria-label="So 6.12.: frei">
-                <small>So</small>
-                <b>6.12.</b>
-                <i>✓</i>
-              </button>
+            <div className="mc1-vgrid" data-anker="ma-verfuegbarkeit">
+              {tage.map((d) => {
+                const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
+                return <button key={iso} className={"mc1-vd mc1-" + c} aria-label={`${wd} ${k}: ${txt}`} {...gesperrt} onClick={() => cycVerf(iso)}>
+                  <small>{wd}</small>
+                  <b>{k}</b>
+                  <i>{sy}</i>
+                </button>;
+              })}
             </div>
             <div className="mc1-vleg">
               <span className="mc1-b">
                 <i>✚</i>
-                1 Tage möchte arbeiten
+                {vPlus} {tt("Tage möchte arbeiten")}
               </span>
               <span className="mc1-r">
                 <i>✕</i>
-                2 Tage nicht verfügbar
+                {vNein} {tt("Tage nicht verfügbar")}
               </span>
               <span>
                 <i>·</i>
@@ -450,205 +428,64 @@ export default function MaC1ProfilRoh() {
               </span>
             </div>
             <p className="mc1-hint2">
-              ✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!
+              {tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}
             </p>
           </div>
         </section>
-        <section className="mc1-card mc1-pfs" id="pf-push">
+        {!viewAs && <section className="mc1-card mc1-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">🔔</span>
             <span>
-              <h3>BENACHRICHTIGUNGEN</h3>
+              <h3>{tt("BENACHRICHTIGUNGEN")}</h3>
               <p>
-                Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.
+                {tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}
               </p>
             </span>
           </div>
           <div className="mc1-pfs-b">
-            <button className="mc1-tgl" data-a="push">
+            <button className="mc1-tgl" disabled={pushBusy || push === null} onClick={pushUmschalten}>
               <span className="mc1-grow">
-                <b>🔕 Push aufs Handy</b>
+                <b>{push === "aktiv" ? "🔔 Push ist aktiv" : "🔕 Push aufs Handy"}</b>
               </span>
-              <span className="mc1-switch" role="switch" aria-checked="false" />
+              <span className="mc1-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
             </button>
-            <button className="mc1-tgl" data-a="nsT">
+            {ns && ns.moeglich && <button className="mc1-tgl" onClick={nsUmschalten}>
               <span className="mc1-grow">
-                <b>🌙 Nicht stören außerhalb meiner Schichten</b>
+                <b>🌙 {tt("Nicht stören außerhalb meiner Schichten")}</b>
                 <br />
                 <small>
                   Kommt trotzdem sofort: Notfall, Änderungen an deiner Schicht von heute oder morgen, „Dringend“.
                 </small>
               </span>
-              <span className="mc1-switch" role="switch" aria-checked="true" />
-            </button>
+              <span className="mc1-switch" role="switch" aria-checked={ns.an ? "true" : "false"} />
+            </button>}
           </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-pw">
+        </section>}
+        {!viewAs && <section className="mc1-card mc1-pfs" id="pf-pw">
           <div className="mc1-pfs-h">
             <span className="mc1-pfs-n">✱</span>
             <span>
-              <h3>Passwort ändern</h3>
+              <h3>{tt("Passwort ändern")}</h3>
             </span>
           </div>
           <div className="mc1-pfs-b">
             <label className="mc1-fld">
-              Neues Passwort
-              <input id="pw1" type="password" autoComplete="new-password" />
+              {tt("Neues Passwort")}
+              <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
             </label>
             <label className="mc1-fld">
-              Wiederholen
-              <input id="pw2" type="password" autoComplete="new-password" />
+              {tt("Wiederholen")}
+              <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
             </label>
             <div className="mc1-pf-row">
-              <button className="mc1-lnk" data-a="pwShow">Passwort anzeigen</button>
-              <small className="mc1-hint2">Mindestens 6 Zeichen. Ändert dein Login-Passwort.</small>
+              <button className="mc1-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
+              <small className="mc1-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
             </div>
-            <button className="mc1-btn mc1-pri mc1-full" data-a="pwGo">Passwort speichern</button>
+            <button className="mc1-btn mc1-pri mc1-full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
           </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-fz">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🚗</span>
-            <span>
-              <h3>MEIN FAHRZEUG</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-kv">
-              <span>Bei mir</span>
-              <b>FZ-07 · VW Crafter</b>
-              <span>Kennzeichen</span>
-              <b>XX-JB 107</b>
-              <span>Übernommen</span>
-              <b>02.11.2026 · km 48 210 · Tank ¾</b>
-            </div>
-            <div className="mc1-fg-a">
-              <button className="mc1-btn mc1-line" data-a="pfGo" data-v="fzRueck">📝 Rückgabe / Protokoll</button>
-              <button className="mc1-btn mc1-line" data-a="pfGo" data-v="fzPanne">⚠ Panne melden</button>
-            </div>
-            <button className="mc1-btn mc1-line mc1-full" data-a="fzAnf" data-v="1">Fahrzeug anfragen</button>
-            <button className="mc1-btn mc1-pri mc1-full" data-a="pfGo" data-v="fzQr">
-              <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
-                <circle cx="12" cy="13" r="3.5" />
-              </svg>
-              QR am Fahrzeug scannen · ➡ Übernahme
-            </button>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-unterk">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🏠</span>
-            <span>
-              <h3>MEINE UNTERKUNFT</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-none">Aktuell ist dir keine Unterkunft zugeordnet.</div>
-            <div className="mc1-grp-l">Kommend</div>
-            <div className="mc1-kv">
-              <span>Unterkunft</span>
-              <b>Pension am Bahnhof Lindenweg</b>
-              <span>📆</span>
-              <b>14.11.2026 → 15.11.2026</b>
-              <span>📍</span>
-              <b>Lindenweg 3, am Bahnhof</b>
-              <span>☎</span>
-              <b>Rezeption · Nummer in der Unterkunftsliste</b>
-              <span>Zimmer</span>
-              <b>Zimmer 4</b>
-            </div>
-            <label className="mc1-fld">
-              ⚠ Problem in der Unterkunft melden
-              <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" />
-            </label>
-            <button className="mc1-btn mc1-line mc1-full" data-a="untGo">Melden</button>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-fg">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🚗</span>
-            <span>
-              <h3>MEINE FAHRGEMEINSCHAFT</h3>
-              <p>
-                Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Mo., 09.11. · BS-014</b>
-                <span className="mc1-mst mc1-g">✓ Bestätigt — gute Fahrt!</span>
-              </div>
-              <small>Fahrer: MA-14 · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-              <div className="mc1-fg-a">
-                <button className="mc1-btn mc1-line mc1-sm2" data-a="fgNo" data-v="s5|zurueck">↩ Doch nicht mitfahren</button>
-                <button className="mc1-lnk" data-a="fgNo" data-v="s5|problem">Problem melden</button>
-              </div>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Di., 10.11. · BS-014</b>
-                <span className="mc1-mst mc1-o">du fährst mit</span>
-              </div>
-              <small>Fahrer: MA-14 · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-              <div className="mc1-fg-a">
-                <button className="mc1-btn mc1-pri mc1-sm2" data-a="fgOk" data-v="s6">✓ Ich komme</button>
-                <button className="mc1-btn mc1-line mc1-sm2" data-a="fgNo" data-v="s6|ab">✗ Kann nicht mitfahren</button>
-              </div>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Mi., 11.11. · BS-021</b>
-                <span className="mc1-mst mc1-g">du fährst</span>
-              </div>
-              <small>Mitfahrer: — · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Fr., 13.11. · BS-021</b>
-                <span className="mc1-mst mc1-o">du fährst mit</span>
-              </div>
-              <small>Fahrer: MA-16 · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-              <div className="mc1-fg-a">
-                <button className="mc1-btn mc1-pri mc1-sm2" data-a="fgOk" data-v="s8">✓ Ich komme</button>
-                <button className="mc1-btn mc1-line mc1-sm2" data-a="fgNo" data-v="s8|ab">✗ Kann nicht mitfahren</button>
-              </div>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Sa., 14.11. · BS-040</b>
-                <span className="mc1-mst mc1-o">du fährst mit</span>
-              </div>
-              <small>Fahrer: MA-14 · Abfahrt 20:15 · Treffpunkt Depot Nord, Halle 2</small>
-              <div className="mc1-fg-a">
-                <button className="mc1-btn mc1-pri mc1-sm2" data-a="fgOk" data-v="s9">✓ Ich komme</button>
-                <button className="mc1-btn mc1-line mc1-sm2" data-a="fgNo" data-v="s9|ab">✗ Kann nicht mitfahren</button>
-              </div>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Mo., 16.11. · BS-014</b>
-                <span className="mc1-mst mc1-o">du fährst mit</span>
-              </div>
-              <small>Fahrer: MA-14 · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-              <div className="mc1-fg-a">
-                <button className="mc1-btn mc1-pri mc1-sm2" data-a="fgOk" data-v="s10">✓ Ich komme</button>
-                <button className="mc1-btn mc1-line mc1-sm2" data-a="fgNo" data-v="s10|ab">✗ Kann nicht mitfahren</button>
-              </div>
-            </div>
-            <div className="mc1-pf-fg">
-              <div className="mc1-pf-fgh">
-                <b>Di., 17.11. · BS-014</b>
-                <span className="mc1-mst mc1-g">du fährst</span>
-              </div>
-              <small>Mitfahrer: — · Abfahrt 06:15 · Treffpunkt Depot Nord, Halle 2</small>
-            </div>
-          </div>
-        </section>
+        </section>}
         <div className="mc1-pf-foot">
-          <button className="mc1-lnk" data-a="pfGo" data-v="start">Ersteinrichtung ansehen (erste Anmeldung)</button>
+          {!viewAs && typeof onTutorial === "function" && <button className="mc1-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>Ersteinrichtung ansehen (erste Anmeldung)</button>}
           <button className="mc1-btn mc1-line mc1-full" data-a="pfGo" data-v="ab">Abmelden</button>
           <div>
             <button className="mc1-lnk" data-a="toast" data-v="Impressum öffnet als Seite">Impressum</button>
@@ -658,6 +495,7 @@ export default function MaC1ProfilRoh() {
         </div>
         <div style={{height: "6px"}} />
       </div>
+      {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
     </div>
   );
 }

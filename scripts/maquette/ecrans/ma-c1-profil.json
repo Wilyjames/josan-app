@@ -24,5 +24,6 @@
       "background"
     ]
   },
-  "capture": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/MA-C1/maquette-profil-390.png"
+  "capture": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/MA-C1/maquette-profil-390.png",
+  "captureCss": ".device,.screen,.app,.main{height:auto!important;max-height:none!important;overflow:visible!important}.tabbar,.top,.status{display:none!important}"
 }
