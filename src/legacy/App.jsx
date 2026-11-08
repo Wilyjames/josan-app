@@ -6133,7 +6133,7 @@ function Dispo(props){
           ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           droleList={props.droleList} onProfilwahl={props.onProfilwahl} eigeneAkte={props.eigeneAkte||null}/>}
-        {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast}
+        {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast} showroom={props.showroom}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
           go={go} data={data}/>}

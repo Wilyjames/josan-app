@@ -12,7 +12,7 @@
 //                         senden, gelesen, reagieren, antworten, aufgabeErledigt) — le même
 //                         serveur que dispo_nachricht_senden ;
 //   · « Alle Mitarbeiter » = team_alle_* (teamServer, alleKanal.js), le même fil que l'app MA ;
-//   · « Archiv Showroom » = l'ancien state:showroom, LECTURE SEULE (décision #48 en attente) ;
+//   · « Archiv Showroom » = l'ancien fil du Showroom, LECTURE SEULE (décision #48 en attente) ;
 //   · rail : Aufgaben (TeamAufgaben/useMeineTodos), Anforderung (DispoAnforderungen,
 //     team_anforderung_*), Anträge / Mitteilungen / Postfach → leurs écrans (`go`).
 //  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
@@ -232,7 +232,7 @@ function useResthoehe(ref) {
   return mobil;
 }
 
-export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [] }) {
+export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "" }) {
   const rahmen = useRef(null);
   const mobil = useResthoehe(rahmen);
   const jetzt = useMinute();
@@ -240,7 +240,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   const [panel, setPanel] = useState("chats");
   const [filter, setFilter] = useState("alle");
   const [q, setQ] = useState("");
-  const [cur, setCur] = useState(FIX.team);
+  const [cur, setCur] = useState(start || FIX.team);
   const [ansicht, setAnsicht] = useState("list");
   const [spaeter, setSpaeter] = useState(false);
   const [busy, setBusy] = useState(false);

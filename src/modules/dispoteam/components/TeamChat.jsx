@@ -25,7 +25,7 @@ import KommTeam from "../komm/KommTeam.jsx";
 //  maquettes/kommunikation/p/10-Team.html → team-app.html), transposée telle quelle dans
 //  komm/KommTeam.jsx et branchée sur les mêmes données que ci-dessus (Dispo-Team, Ganzes Team,
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).
-//  L'ancien « Showroom » (state:showroom) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
+//  L'ancien « Showroom » (sa clé de stockage) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
 
 export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null }) {
   const email = em(account && account.email);
