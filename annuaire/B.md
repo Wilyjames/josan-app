@@ -129,3 +129,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.r33 (OUVERTE 15:22Z, Opus) | session_013TyqLF6pYexFEsTDH61TK3 | R3.3 geste lohnkosten_ablage dans statkosten, it.fails → it (A 3pms) | coord/b-r33-lohn-ablage depuis 1dcb21f581 | C.rel-cets, C.aud-droits | aucune migration |
 - 15:24Z : B.r33 ouverte ; hex-digue 894485104b (556 → 175 dû) ; c1 930c0e49bd ; c2 3cfd52c873 ; B.droits 7e3ee10379 finale.
 - 15:32Z : coque 872865e52e ; B3 05fb35390b ; c1 2075a7313e.
+| B1-r8 (ARCHIVÉE 15:45Z, RECYCLE 1af9e16fff ; finale partielle 1285809246, porte Team 4,88/3,48) | session_013TyqLGnCB9wq5FZinHF9LA | ma-design-b1 | claude/ma-design-b1 | k4, css, cets, dt, aud |
+| B1-r9 (OUVERTE 15:44Z, Opus) | session_013TyqLFBRs3cGDGvdp5jCsG | ma-design-b1 tête finale : coque, 4 mutants SSR, Ich bin da, L20005, barrel, ma.team, r35, 484 | claude/ma-design-b1 depuis 1af9e16fff | k4, css, cets, dt, aud |
