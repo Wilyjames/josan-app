@@ -64,6 +64,13 @@ create table if not exists public.team_alle_erledigt (
 );
 alter table public.team_alle_erledigt enable row level security;
 revoke all on public.team_alle_erledigt from public, anon, authenticated;
+-- wache1 : la classe dans la migration QUI CRÉE la table (comme team_alle_gelesen en 221000 : betrieb, ordnung 2).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('team_alle_erledigt', 'betrieb',
+   'y6dp c (08.11.2026) : « Als erledigt markieren » d une Erinnerung du fil Alle, une ligne par personne. '
+   'Saisie du quotidien, comme team_alle_gelesen : part avec la sortie d usine.',
+   null, 2)
+on conflict (tabelle) do nothing;
 
 create or replace function public.team_alle_senden(p_id text, p_inhalt jsonb)
 returns jsonb
