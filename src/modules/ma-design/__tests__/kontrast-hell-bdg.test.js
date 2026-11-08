@@ -5,7 +5,10 @@
 //  Mutant tué : L108 remise à #8F7434 → rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
+import { MA_APP_TOKENS_CSS as ROH } from "../../../styles/ma-app-tokens.js";
+import { jetonsAufgeloest } from "./jetonsAufloesen.js";
+// La coque lit par var() les valeurs déjà déclarées une fois (digue wortlaut-444) : on les juge en valeurs.
+const MA_APP_TOKENS_CSS = jetonsAufgeloest(ROH);
 import { MA_APP_CSS } from "../../../styles/ma-app.js";
 import { C } from "../../../styles/tokens.js";
 

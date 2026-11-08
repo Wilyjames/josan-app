@@ -5,7 +5,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
+import { MA_APP_TOKENS_CSS as ROH } from "../../../styles/ma-app-tokens.js";
+import { jetonsAufgeloest } from "./jetonsAufloesen.js";
+// La coque lit par var() les valeurs déjà déclarées une fois (digue wortlaut-444) : on les juge en valeurs.
+const MA_APP_TOKENS_CSS = jetonsAufgeloest(ROH);
 
 const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
 const tok = readFileSync(new URL("../../../styles/ma-app-tokens.js", import.meta.url), "utf8");
@@ -14,10 +17,12 @@ const regel = (sel) => { const i = css.indexOf(`${TEAM} ${sel}`); return i < 0 ?
 
 describe("Team · les jetons --mx-team-* lus par la coque", () => {
   it("① héros, Anträge & Belege, pastilles, pilule active", () => {
-    // A 10:03Z : foncé en haut à gauche. Essai 4 (plafond des dégradés, Wilfrid 14:00Z) : sans dégradé — fond held-b,
-    // et held-a posé en haut à gauche par une ombre intérieure (décalage positif x et y).
-    expect(regel(".mx-hero")).toMatch(/background:var\(--mx-team-held-b\);box-shadow:inset calc\(var\(--sp-7\) \* 2\) calc\(var\(--sp-7\) \* 2\)[^,]*var\(--mx-team-held-a\)/);
-    expect(regel(".mx-einr")).toMatch(/background:var\(--mx-team-aktion-b\);[^}]*box-shadow:inset 0 calc[^,]*var\(--mx-team-aktion-a\)/);   // aktion-a en haut
+    // A 10:03Z : foncé en haut à gauche — le dégradé 135° held-a → held-b de team.png ; « Anträge » 180° aktion-a → aktion-b
+    // (A 14:38Z / 14:55Z : rétablis, chacun déclaré une fois en jeton, ma-app-tokens.js).
+    expect(regel(".mx-hero")).toMatch(/background:var\(--mx-grad-team-held\);/);
+    expect(tok).toContain("--mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));");
+    expect(regel(".mx-einr")).toMatch(/background:var\(--mx-grad-team-aktion\);/);
+    expect(tok).toContain("--mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));");   // aktion-a en haut
     expect(regel(".mx-ub")).toMatch(/background:var\(--mx-team-zahl\)/);
     expect(regel(".mx-ub.mx-neu")).toMatch(/var\(--mx-team-neu\)/);
     expect(regel('.mx-tseg button[aria-pressed="true"]')).toMatch(/var\(--mx-team-pille-aktiv\)/);
