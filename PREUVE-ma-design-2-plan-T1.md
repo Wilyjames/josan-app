@@ -92,3 +92,10 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - **48pl LEVÉ** : Urlaub et Verfügbarkeit sont ABSENTS sous nurLesen, et éprouvés.
 - ESLint : 2 erreurs dans MaHeute.jsx:388/395, HÉRITÉES de 1b (24pc) par la fusion de 692. Le code propre à 2b est à 0. Elles se lèvent avec 1b.
 - Verdict : ACCEPTÉ pour la part de 2b, avec la garde ESLint héritée de 1b.
+
+## cea7b4f426 (4sfo) = 2d81 + 1b 8f4f + M26 ② réécrit
+- Invariants OK. Bancs 235/235. Merge-tree contre 8f4f : propre.
+- M26 ② sur l'arbre fusionné : l'ancienne règle des 21 jours (W4) donne 8 rouges, mutant tué. viewAs U1 : 2 rouges, la garde tient toujours.
+- W1 (jours passés) et W3 (2 semaines) restent verts. Ce sont les frontières de logic.js de 1b, déjà relevées en Majeur sur 8f4f (tbd5), et non le fait de 2b.
+- ESLint MaHeute.jsx:388/395 : hérité de 1b (24pc).
+- Verdict : 2b ACCEPTÉ pour sa part. Il hérite des deux réserves de 1b (ESLint, frontières M2), qui se lèvent avec 1b puis une refusion.
