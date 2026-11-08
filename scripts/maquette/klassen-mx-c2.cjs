@@ -2,7 +2,7 @@
 // =============================================================================
 //  CLASSES DE LA CONVERSION BRUTE → CLASSES mx- DE LA PALETTE (ordre cklk, §3).
 //
-//  node scripts/maquette/klassen-mx.cjs <fichier.jsx> <table.json>
+//  node scripts/maquette/klassen-mx-c2.cjs <fichier.jsx> <table.json>
 //
 //  Correspondance MÉCANIQUE, écrite dans une table (JSON), appliquée par ce
 //  script sur le JSX en place ; rien d'autre ne bouge (balises, attributs,
@@ -14,7 +14,7 @@
 // =============================================================================
 const fs = require("fs");
 const [, , jsxPath, tablePath] = process.argv;
-if (!jsxPath || !tablePath) { console.error("usage : klassen-mx.cjs <fichier.jsx> <table.json>"); process.exit(2); }
+if (!jsxPath || !tablePath) { console.error("usage : klassen-mx-c2.cjs <fichier.jsx> <table.json>"); process.exit(2); }
 const T = JSON.parse(fs.readFileSync(tablePath, "utf8"));
 let src = fs.readFileSync(jsxPath, "utf8");
 const inconnues = new Set(), sansJeton = new Set();
