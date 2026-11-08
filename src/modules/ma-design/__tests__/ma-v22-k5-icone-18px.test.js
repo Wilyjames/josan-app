@@ -20,6 +20,12 @@ describe('ma-v22-k5 · icônes à 18 px par le jeton', () => {
     expect(r).not.toMatch(/font-size:\s*[\d.]+px/);
     expect(r).not.toMatch(/--fs-xl/);
   });
+  it.each(Object.keys(DATEIEN))('.%s : 0 px brut (taille par l\'échelle --sp-*, 36 px exacts)', (k) => {
+    const r = regel(k);
+    expect(r).not.toMatch(/\d\s*px/);
+    expect(r).toMatch(/width:calc\(var\(--sp-6\) \+ var\(--sp-1\)\)/);
+    expect(r).toMatch(/height:calc\(var\(--sp-6\) \+ var\(--sp-1\)\)/);
+  });
   it('le jeton vaut 18px dans le fichier des jetons', () => {
     expect(readFileSync('src/styles/ma-app-tokens.js', 'utf8')).toMatch(/--mx-ic-m:18px/);
   });
