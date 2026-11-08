@@ -37,7 +37,7 @@ const [, , png, vue = "/src/modules/maTeamB1/__vorschau__/VTeamChatsSeed.jsx", w
   if (!(await p.evaluate(() => document.fonts.check('16px "Inter"')))) { console.error("Inter fehlt"); process.exit(3); }
   await p.waitForTimeout(1200);
   // hauteur = bas de la vue + la barre du bas (fixe) : la page a un min-height en vh qui grandirait avec le viewport
-  const mess = () => p.evaluate(() => { const v = document.getElementById("b1-vue") || document.querySelector(".maapp .macontent .mx-team"), t = document.querySelector(".maapp .tabbar"); return Math.ceil(v.getBoundingClientRect().bottom + window.scrollY + (t ? t.getBoundingClientRect().height : 0)); });
+  const mess = () => p.evaluate(() => { const v = document.getElementById("b1-vue") || document.querySelector(".maapp .macontent:has(.mx-team)") || document.querySelector(".maapp .macontent .mx-team"), t = document.querySelector(".maapp .tabbar"); return Math.ceil(v.getBoundingClientRect().bottom + window.scrollY + (t ? t.getBoundingClientRect().height : 0)); });
   let h = await mess();
   await p.setViewportSize({ width: +w, height: h }); await p.waitForTimeout(400);
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);

@@ -63,8 +63,14 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     const c = ohneKommentar(lies("team-b1.css"));
     expect(c).toMatch(/@media \(max-width:63\.9375em\)\{[^@]*\.mx-team-push-ic,\.maapp \.mx-team \.mx-team-tabik\{display:none\}/);
     expect(c).toMatch(/@media \(min-width:64em\)\{[^@]*\.mx-tseg \.mx-team-tabik\{display:inline-flex/);
-    expect(c).toMatch(/\.mx-tdk\.mx-team-dk\{[^}]*grid-template-columns:calc\(var\(--sp-7\)\*8 \+ var\(--sp-5\) \+ var\(--sp-1\)\*1\.5\) minmax\(0,1fr\)\}/);
-    expect(c).toMatch(/\[data-theme="dark"\] \.maapp \.mx-team-push \.mx-btn\{color:var\(--auf-akzent\)\}/);
+    expect(c).not.toMatch(/\.mx-team-dk\{[^}]*grid-template-columns/);   // une seule arête de colonne : celle de la coque (en-tête et liste à 450)
+    expect(c).toMatch(/\[data-theme="dark"\] \.maapp \.mx-team-push \.mx-btn,\[data-theme="dark"\] \.maapp \.mx-team \.mx-ub\.mx-team-dringend\{color:var\(--auf-akzent\)\}/);
     for (const f of ["TeamChats.jsx", "TeamKopf.jsx"]) expect(lies(f)).toMatch(/className="mx-team-tabik"><I d=\{IK\[v\]\} \/>/);
+  });
+  it("⑦ B1-r6 (A xdjr) : réserve propre ≈ 0 sous la liste, tête du bureau (titre et onglets plus hauts), libellés d'onglets à 14 px et pilules larges", () => {
+    const c = ohneKommentar(lies("team-b1.css"));
+    expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:var\(--sp-2\);/);
+    expect(c).toMatch(/\.mx-tseg button\{font-size:var\(--mx-fs-md\);padding-inline:var\(--sp-3\);flex:none\}/);
+    expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\);padding-bottom:calc\(var\(--sp-1\)\/2\)\}/);
   });
 });
