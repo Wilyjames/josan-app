@@ -45,3 +45,6 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 - 08.11 : e vert (260500).
 - 08.11 : b vert (260700) ; team-reaktionen vert.
 - 08.11 : c vert (260600) ; t2i vert (une Nachricht garde ses 8 clés).
+- 08.11 : bases coord/hotfix-accueil ed3ae15da2 puis 773e16f301 fusionnées (ordres de B) ; manifeste = ausstehend de la base + 260500/600/700 ; m02 vert.
+- 08.11 : RENDU paquet 1 (e, c, b) à C.aud-droits. Bancs-gardes verts sauf wache1 = les 8 tables team_* de la base ; eslint . = 200.
+- g : DÉCIDÉ aucune migration — dispo_status_setzen (150050) pose déjà le statut choisi dans state:dispoprofiles ; banc-garde seul (ordre de B).
