@@ -18,6 +18,9 @@
 //   ⑧ state:sonstige_antraege : retrait et réponse du collègue depuis un état
 //     ouvert PASSENT ; « abgelehnt → entfallen » et le Tausch refusé ranimé :
 //     REFUSÉS
+//   ⑨ la preuve AU (C.aud-droits, 4bnh) : une pièce absente (illisible) ou déposée
+//     par un autre compte est refusée ; SA pièce passe — MUTANT ANTR_MUTANT=2
+//     (la garde ne regarde plus l'auteur de la pièce) : ⑨ tombe
 //  Contre-preuve : ANTR_MUTANT=1 ôte le trigger → ②, ③, ④, ⑦ et ⑧ tombent (le
 //  trou mesuré avant la migration).
 // ============================================================
@@ -80,6 +83,15 @@ beforeAll(async () => {
   await q("insert into auth.users (id, email) values ($1, 'anna@e10.test'), ($2, 'dispo@e10.test'), ($3, 'bert@e10.test')", [MA1, DISPO, MA2]);
   await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'anna@e10.test', 'mitarbeiter', 'm-1', 'Anna Muster'), ($2, 'bert@e10.test', 'mitarbeiter', 'm-2', 'Bert Beispiel')", [MA1, MA2]);
   await q("insert into public.profiles (id, email, role, drole) values ($1, 'dispo@e10.test', 'disposition', 'master')", [DISPO]);
+  // les pièces : « au-neu » déposée par Anna, « au-bert » par Bert (app_state_ma_dateiautor, comme trg_16_d4_datei_autor)
+  await q("insert into public.app_state (key, value, version) values ('file:au-neu', '{}', 1), ('file:au-bert', '{}', 1)");
+  await q("insert into public.app_state_ma_dateiautor (key, profil) values ('file:au-neu', $1), ('file:au-bert', $2)", [MA1, MA2]);
+  if (process.env.ANTR_MUTANT === "2") {   // ROUGE prouvé : la garde ne regarde plus l'auteur de la pièce
+    const src = (await q("select pg_get_functiondef('public.app_state_antraege_ma_garde()'::regprocedure) d"))[0].d;
+    const n = src.replace("and d.profil = auth.uid()", "");
+    if (n === src) throw new Error("Mutant : motif introuvable");
+    await db.exec(n);
+  }
   if (process.env.ANTR_MUTANT === "1")   // ROUGE prouvé : sans la garde, le trou d'avant revient
     await q("drop trigger if exists trg_15v_app_state_antraege_ma on public.app_state");
 }, 300000);
@@ -168,5 +180,16 @@ describe("250600 · state:antraege — le MA dépose, répond, reprend ; il ne j
     expect(await ma(sonst("t1", (a) => ({ ...a, status: "beantragt" })), { ...S, sub: MA2 }), "Tausch refusé ranimé").toMatch(/bereits entschiedener/);
     expect(letzterCode).toBe("42501");
     expect((await sonstZeile("t1")).status).toBe("abgelehnt");
+  });
+
+  it("⑨ la preuve AU : une pièce absente ou d'un autre est refusée ; la sienne passe", async () => {
+    const au = (fileId) => an("k1", (a) => ({ ...a, fileId, fname: "AU.pdf", auNachgereicht: { am: "2026-11-08T05:00:00Z", von: "Anna Muster" }, auVorhanden: true }));
+    expect(await ma(au("au-nirgends")), "pièce absente").toMatch(/nur durch/);
+    expect(letzterCode).toBe("42501");
+    expect(await ma(au("au-bert")), "pièce de Bert").toMatch(/nur durch/);
+    expect(letzterCode).toBe("42501");
+    expect((await zeile("k1")).fileId).toBeUndefined();
+    expect(await ma(au("au-neu")), "sa pièce").toBeNull();
+    expect((await zeile("k1")).fileId).toBe("au-neu");
   });
 });

@@ -17,6 +17,15 @@
 //     meneur) ; une fois uebernommen (la passation), le tick mène la famille —
 //     MUTANT KS_MUTANT=3 (CHECK ôté) : ④ tombe
 //   ⑤ personne n'exécute ① ② ; le tick reste fermé à tous
+//   ⑥ (C.rel-trig luud) LES BORNES, « jetzt » fixe, contre le JS : 3 j pile → étage 3 ;
+//     3 j moins 1 min → rien ; 7 j pile → 7 ; 14 j pile → 14 (+ Kraftstoff) ; et un
+//     envoi qui franchit minuit à Berlin (2 j 22 h sur trois dates) → rien (la règle
+//     compte en ms, pas en jours de calendrier) — tue R3 (> au lieu de >=) et R6
+//     (jours de calendrier)
+//   ⑦ (C.rel-trig luud) LE RETRAIT NE TOUCHE QUE SA FAMILLE : une cloche vivante
+//     d'un autre typ (même préfixe), une tankbeleg_mahnung d'un autre préfixe, et la
+//     ks-beleg-mahnung encore due d'un AUTRE salarié restent intactes après le
+//     meneur — tue R4 (retrait sans filtre typ ni préfixe)
 //  Le monde s'arrête à SA migration (20261108250500) : 20261108250800 élargit
 //  ensuite le CHECK à uk-bedarf (son propre banc, uk-bedarf-server-pglite).
 // ============================================================
@@ -30,6 +39,7 @@ import { tankbelegMahnungen } from "../../modules/kraftstoff/logic.js";
 
 const MA = "00000000-0000-4000-8000-0000000b5001";
 const KF = "00000000-0000-4000-8000-0000000b5002";
+const BERT = "00000000-0000-4000-8000-0000000b5003";
 const JETZT = new Date();
 const vor = (tage, std = 0) => new Date(JETZT.getTime() - tage * 86400000 - std * 3600000).toISOString();
 const morgen = (() => { const d = new Date(JETZT.getTime() + 2 * 86400000); return d.toISOString().slice(0, 10); })();
@@ -94,6 +104,8 @@ beforeAll(async () => {
   await q("insert into auth.users (id, email) values ($1, 'anna@ks.test'), ($2, 'kf@ks.test')", [MA, KF]);
   await q("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, 'anna@ks.test', 'mitarbeiter', 'm-1', 'Anna Muster', true)", [MA]);
   await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'kf@ks.test', 'disposition', 'kraftstoff', 'Karl Kraft', true)", [KF]);
+  await q("insert into auth.users (id, email) values ($1, 'bert@ks.test')", [BERT]);
+  await q("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, 'bert@ks.test', 'mitarbeiter', 'm-2', 'Bert Beispiel', true)", [BERT]);
   await setzen(S);
   const mutant = async (fn, alt, neu) => {
     const src = (await q(`select pg_get_functiondef('${fn}'::regprocedure) d`))[0].d;
@@ -101,6 +113,10 @@ beforeAll(async () => {
   };
   if (process.env.KS_MUTANT === "1") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", "unnest(array['belegVerlust', 'fehlendesGeld'])", "unnest(array['fehlendesGeld'])");
   if (process.env.KS_MUTANT === "2") await mutant("public.ks_beleg_mahnungen_fuehren()", "set zurueckgezogen_am = now()", "set zurueckgezogen_am = n.zurueckgezogen_am");
+  // les mutants de C.rel-trig (luud), rejoués ici pour prouver qu'ils meurent
+  if (process.env.KS_MUTANT === "R3") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", ">= 3", "> 3");
+  if (process.env.KS_MUTANT === "R4") await mutant("public.ks_beleg_mahnungen_fuehren()", "where n.typ = 'tankbeleg_mahnung'\n     and n.quelle_id like 'ks-beleg-mahnung:%'\n     and n.zurueckgezogen_am is null", "where n.zurueckgezogen_am is null");
+  if (process.env.KS_MUTANT === "R6") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", "floor(extract(epoch from (p_jetzt - v_ab)) / 86400)::int", "((p_jetzt at time zone 'Europe/Berlin')::date - (v_ab at time zone 'Europe/Berlin')::date)");
   if (process.env.KS_MUTANT === "3") await q("alter table public.waechter_uhr drop constraint waechter_uhr_nur_gefuehrte");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -164,5 +180,43 @@ describe("ks-beleg-mahnung · le serveur mène la relance du Tankbeleg", () => {
     for (const r of ["anon", "authenticated", "service_role"])
       for (const f of ["public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", "public.ks_beleg_mahnungen_fuehren()", "public.waechter_uhr_ticken()"])
         expect((await q(`select has_function_privilege('${r}', '${f}', 'execute') v`))[0].v, r + " " + f).toBe(false);
+  });
+
+  it("⑥ les bornes, « jetzt » fixe, et le passage de minuit à Berlin — contre le JS", async () => {
+    const F = new Date("2026-11-09T23:30:00Z");   // 10.11. 00:30 à Berlin
+    const ms = (iso) => new Date(iso).getTime();
+    const vorF = (t) => new Date(F.getTime() - t).toISOString();
+    const T = 86400000;
+    const fall = (id, gesendetAm) => ({ a: { id, maId: "m-1", name: "Anna Muster", status: "angenommen", betragFreigegeben: 40 },
+      t: { id: "t" + id, anfrageId: id, betrag: 40, gesendetAm } });
+    const faelle = [fall("g3", vorF(3 * T)), fall("g3m", vorF(3 * T - 60000)), fall("g7", vorF(7 * T)), fall("g14", vorF(14 * T)),
+      fall("gmn", "2026-11-07T01:30:00Z")];   // 07.11. 02:30 Berlin → 2 j 22 h, sur les dates 07, 08, 09, 10
+    expect(F.getTime() - ms("2026-11-07T01:30:00Z")).toBe(2 * T + 22 * 3600000);
+    const S2 = { ...S, anfragen: faelle.map((x) => x.a), transaktionen: faelle.map((x) => x.t), belege: [], rueckzahlungen: [] };
+    const js = tankbelegMahnungen(leitstand(S2), F).meldungen
+      .map((m) => ({ an: m.an, quelle: m.id, prio: PRIO[m.prioritaet], titel: m.titel, text: m.text, ziel: m.ziel }))
+      .sort((x, y) => x.quelle.localeCompare(y.quelle));
+    const sql = await q("select o_an an, o_quelle quelle, o_prio prio, o_titel titel, o_text text, o_ziel ziel from public._ks_beleg_mahnungen_soll($1::jsonb, $2::timestamptz) order by o_quelle", [JSON.stringify(S2), F.toISOString()]);
+    expect(js.map((x) => x.quelle).sort()).toEqual(["ks-beleg-mahnung:g14:14", "ks-beleg-mahnung:g14:14:kf", "ks-beleg-mahnung:g3:3", "ks-beleg-mahnung:g7:7"].sort());
+    expect(sql).toEqual(js);
+  });
+
+  it("⑦ le retrait ne touche que sa famille", async () => {
+    await setzen(S);
+    await q("update public.notifications set zurueckgezogen_am = now() where typ = 'tankbeleg_mahnung'");
+    // trois cloches VIVANTES qui ne sont pas à ce meneur de retirer
+    const BERT_DUE = { id: "b-due", maId: "m-2", name: "Bert Beispiel", status: "angenommen", betragFreigegeben: 30 };
+    await setzen({ ...S, anfragen: [...S.anfragen, BERT_DUE], transaktionen: [...S.transaktionen, { id: "t-b-due", anfrageId: "b-due", betrag: 30, gesendetAm: vor(4) }] });
+    await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id) values
+      ($1, 'dispo:kraftstoff', 'nachricht', 'info', 'Andere Familie', 'x', 'ks-beleg-mahnung:fremd:3'),
+      ($2, 'ma:m-1', 'tankbeleg_mahnung', 'info', 'Anderer Präfix', 'x', 'tankbeleg-anders:1'),
+      ($3, 'ma:m-2', 'tankbeleg_mahnung', 'info', 'Tankbeleg fehlt noch', 'alt', 'ks-beleg-mahnung:b-due:3')`, [KF, MA, BERT]);
+    // Bert : sa ligne est encore due ; Anna : ses cloches redeviennent dues
+    await q("select public.ks_beleg_mahnungen_fuehren()");
+    const leben = async (quelle, wer) => (await q("select zurueckgezogen_am z from public.notifications where quelle_id = $1 and empfaenger_id = $2", [quelle, wer]))[0];
+    expect((await leben("ks-beleg-mahnung:fremd:3", KF)).z, "autre typ, même préfixe").toBeNull();
+    expect((await leben("tankbeleg-anders:1", MA)).z, "même typ, autre préfixe").toBeNull();
+    expect((await leben("ks-beleg-mahnung:b-due:3", BERT)).z, "la cloche encore due d'un autre salarié").toBeNull();
+    await setzen(S);
   });
 });
