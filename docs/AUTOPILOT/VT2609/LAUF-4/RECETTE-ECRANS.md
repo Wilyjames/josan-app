@@ -76,6 +76,14 @@ Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquett
 
 Pour chaque rouge, la raison complète est dans `tableau.md`, section « Rouges », et la capture dans `png/<profil>__<écran>__<taille>.png`.
 
+## La sonde et son banc
+
+La sonde d'écran vit dans `scripts/recette/sonde.mjs`. Son banc, `node scripts/recette/sonde-banc.mjs` (pages d'essai locales, contexte tactile, aucun réseau), doit sortir à 0 avant toute recette.
+
+Règle des ancêtres qui défilent (KOMM-11) : une cible dont le centre, ou la zone de toucher ±22, sort d'un ancêtre qui défile ou rogne (`overflow` auto, scroll, hidden ou clip) est d'abord ramenée dedans, puis jugée. Si son centre ne peut pas y entrer, elle est **ignorée avec son motif** : section « Cibles ignorées » du tableau, ni verte ni rouge.
+
+Le banc contient deux mutants qui retirent cette règle. Le faux rouge doit alors revenir, sinon le banc est rouge.
+
 ## Limites connues (dites, pas cachées)
 
 - Les mondes DEV (`palette`, `komm`) sont des données de démonstration. Un écran vert ici ne prouve rien sur les données réelles ni sur les droits du serveur (RLS). Le kit vérifie ce que l'**écran** offre et refuse.
