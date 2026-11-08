@@ -22,12 +22,16 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
   const hMonat = hz.find((h) => h && h.id === "monat") || null;
   // Une seule ligne, comme la palette (heute-*.png « Schichten bestätigen · 5 offen ») : la prochaine Schicht et les
   // autres de la semaine se confirment au même endroit (le Plan).
+  // 2c (A, DÉCIDÉ (c)) : toutes les semaines publiées à venir (lage.bestaetigen), pas les seuls 7 jours ; repli sur
+  // l'horizon « woche » pour une Lage qui ne porte pas encore ce compte.
+  const alle = lage && lage.bestaetigen ? lage.bestaetigen : null;
   const weitere = hWoche && hWoche.stand !== "nicht_gelesen" ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
-  const offenSchichten = (roh && roh.unbestaetigt ? 1 : 0) + Math.max(0, weitere);
+  const offenSchichten = alle ? alle.unbestaetigt : (roh && roh.unbestaetigt ? 1 : 0) + Math.max(0, weitere);
   if (offenSchichten === 1 && roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", verb: "Schicht bestätigen", sub: [bsKurz(roh.baustelle), n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
   else if (offenSchichten > 0) {
     // « 5 offen · eine davon geändert » (heute-*.png) : les Schichten dont la confirmation ne vaut plus (lageMitarbeiter).
-    const g = hWoche && hWoche.stand !== "nicht_gelesen" ? Math.min(hWoche.geaendert || 0, offenSchichten) : 0;
+    const g = alle ? Math.min(alle.geaendert || 0, offenSchichten)
+      : hWoche && hWoche.stand !== "nicht_gelesen" ? Math.min(hWoche.geaendert || 0, offenSchichten) : 0;
     const geaendert = g === 1 ? tt("eine davon geändert") : g > 1 ? `${g} ${tt("davon geändert")}` : null;
     tun.push({ id: "bestaetigen", verb: offenSchichten === 1 ? "Schicht bestätigen" : "Schichten bestätigen",
       sub: [`${offenSchichten} ${tt("offen")}`, geaendert].filter(Boolean).join(" · "), tuer: onPlan });

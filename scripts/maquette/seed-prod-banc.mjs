@@ -12,7 +12,7 @@ const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz"
   "pal-chat-014",   // + 08.11 C.rel-cets (fusion B1) : le seed des fils Team
   "XX-JB 107", "DEMO-0001", "foto-ablage-lkw7", "maB3Palette"];   // + B3 : le semis modules/demo/maB3Palette.js (véhicule, fiche de démo, photo) — UNION des marques, aucune retirée
 const dir = "dist/assets";
-MARKEN.push("Musterweg 1, 00000 Musterstadt", "Lohn_2026-10.pdf", "Sicherungsposten-Schein (SiPo)", "dokument-angefordert:ma-13");   // + 08.11 C.rel-cets (MA-C1) : les marques du seed du Profil (seedPalette.profil.js) — ajoutées à part, pour la fusion avec B1/B3
+MARKEN.push("Musterweg 1, 00000 Musterstadt", "Depot Nord, Halle 2", "Lohn_2026-10.pdf", "Sicherungsposten-Schein (SiPo)", "dokument-angefordert:ma-13");   // + 08.11 C.rel-cets (MA-C1) : les marques du seed du Profil (seedPalette.profil.js) — ajoutées à part, pour la fusion avec B1/B3
 const treffer = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {
   // Le minifieur écrit les chaînes en `…` ou '…' : on ramène toute citation à "…" avant de chercher (A, 08.11).
