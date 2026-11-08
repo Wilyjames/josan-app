@@ -1274,3 +1274,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:37Z
 - B.tg RENDU termin-garde 9904c985b2 (vérifié origin, 1 fichier) porté par B : C.rel-cets c83s, A 3fmw. Attente verdict puis fusion A en premier.
+
+## 07:40Z
+- KOMM (A) ACCEPTÉ SOUS CONDITION ×4 → B.k7-s : ⑤ admet seul appelant ProfilPanel→statusLesen gardé nurLesen ; banc de contrat ; e/f posés avant KOMM (a6ww). A informé (vhmr).
+- B3 bancs ACCEPTÉS (y68q) ; HeuteBrut mort → A1 ; todoKarten:59 et eslint +1 → A.
+- B.k5 : charte schrift +2/klassen +6 de ma-v22-k5 à corriger (wyz8).
+- B1-r4 : jetons posés c73f71bfb1, jeton App L663/L20012 réactivé → 29 px, 4 styles, cibles, branchement, seed Gleisbereich (swxh).
