@@ -556,9 +556,9 @@ td.r,th.r{white-space:nowrap}
    vide un jour. Meme ambre que .wm-warn — le vocabulaire de l'avertissement
    existe deja dans cette mosaique, on ne lui en invente pas un second. */
 .wm-del.kaskade{color:#F0C674}
-.wm-resize{max-width:980px;margin:8px auto 2px;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}
-.wm-resize-grip{width:56px;height:5px;border-radius:3px;background:${C.line};transition:background .12s}
-.wm-resize:hover .wm-resize-grip{background:${C.prim}}
+
+
+
 
 /* ---------- WhatsApp-Export (Premium) ---------- */
 .wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -7058,9 +7058,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-add{transition:border-color var(--tr),color var(--tr),background var(--tr)}
 .wm-add:active{transform:scale(.99)}
 @media(pointer:coarse){.wm-card .wm-del{opacity:1}}
-.wm-resize-grip{transition:background var(--tr)}
-[data-theme=dark] .wm-resize-grip{background:#3A4656}
-[data-theme=dark] .wm-resize:hover .wm-resize-grip{background:#D8B978}
+
+
+
 .k2-in{border:var(--bd);border-radius:var(--r-s);
  transition:border-color var(--tr),box-shadow var(--tr)}
 .k2-in:focus{box-shadow:var(--ring)}
@@ -7119,7 +7119,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .k2-mini{width:var(--tap);height:var(--tap)}
  .k2-close{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center}
  .k2-chk{min-height:var(--tap);padding:0 14px}
- .wm-resize{height:var(--tap)}
+
  .wm-add,.wm-slot{min-height:var(--tap)}
 }
 @media(max-width:640px){
@@ -14986,7 +14986,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .wm-zl-luecken{font-size:var(--fs-3xs);padding:2px 6px}
  .wm-zl-plus{padding:0 8px;font-size:var(--fs-xs)}
  .k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:72vh;overflow:auto;z-index:70;background:${C.paper};border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.28);padding:10px 8px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
- .wm-resize{display:none}
+
 }
 /* Lot F (concept 8.4 et 8.5) : trois densites, et l impression. La grille
    n etait jamais imprimee (la racine portait no-print) : elle s imprime

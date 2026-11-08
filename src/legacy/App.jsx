@@ -6481,7 +6481,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,ukVon=null}){
+function WochenboardGrid({week,conf,bestVon,search,filters,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,ukVon=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6775,7 +6775,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
           <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
     </div>
-    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
       {/* Wortlaut 411 : « la colonne baustelle n a pas sa place ». Plus de
           colonne d'étiquette : la grille ne montre que les lignes et les jours,
           et la Baustelle porte son bandeau DANS sa ligne. */}
@@ -7079,7 +7079,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // La question posée par la miniature avant de supprimer une Schicht
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
   const[loeschFrage,setLoeschFrage]=useState(null);
-  const[mosaicH,setMosaicH]=useState(300);
+
   // NIVEAU 1 (décision 08.08.2026) : une Stellungnahme ouverte suit L'HOMME,
   // pas le chantier. La Disposition la voit partout où elle le planifie, y
   // compris sur une autre Baustelle. Jamais bloquant, jamais montré au MA.
@@ -8353,24 +8353,24 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // jamais par une heure inventée ; la Schicht reste incomplète (rouge
     // foncé) tant que l'heure n'est pas tapée.
     markeSetzen(nb.days[d],"geplant",true);w.blocks.push(nb);});kastenAngelegt(idx,d);openKasten(idx);doppelklick.halten(dk,wocheFertig&&wocheFertig(week.tag));};   // K4-PLUS : ein Kasten je Absicht
-  const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
-    const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
-    const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
-    window.addEventListener("mousemove",move);window.addEventListener("mouseup",up);window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",up);};
-  // ============================================================
-  //  05.09.2026 — LA POIGNÉE QUI NE S'ATTRAPAIT QU'À LA SOURIS.
-  //
-  //  `.wm-resize` ne portait QUE `onMouseDown`/`onTouchStart` : sans souris
-  //  ni doigt, la mosaïque restait clouée à sa hauteur. Ce n'est pas un
-  //  détail de confort — c'est la barre qui décide de la place laissée au
-  //  Kasten ouvert au-dessus d'elle. La poignée devient un `separator`
-  //  atteignable au clavier, et les flèches la déplacent par crans de 24 px
-  //  DANS LES MÊMES BORNES que le glissé (160..760, `startResize` ci-dessus) :
-  //  un seul domaine de hauteurs, quel que soit le geste.
-  // ============================================================
-  const RESIZE_SCHRITT=24;
-  const resizeTaste=(e)=>{const d=e.key==="ArrowUp"?-RESIZE_SCHRITT:e.key==="ArrowDown"?RESIZE_SCHRITT:0;
-    if(!d)return;e.preventDefault();setMosaicH(h=>Math.max(160,Math.min(760,h+d)));};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   // Wortlaut 25.07 (28) : la miniature demande confirmation AVANT de supprimer.
   // La boîte de la maison remplace le confirm() du navigateur — celui-ci
   // disparaît dans une WebView native, et ne peut pas dire CE QU'ON PERD.
@@ -11206,7 +11206,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
       const saldo=rech-lohnS-fu;
       return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
-        {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
+        {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"var(--st-ok)":"var(--st-gefahr)"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div></DispoFalte>);})()}
     {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les
@@ -11947,7 +11947,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       </div>);})()}
     </>),
     plan:(<>
-    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
       onZwilling={nurLesen?null:zwillingAuftrag}
       zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
@@ -12162,12 +12162,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
         le planificateur ne pouvait pas designer laquelle, et la cellule retombait
         toujours sur la premiere. Un nom unique reste exactement ce qu'il etait. */}
-    {/* La poignée se dit (`separator` horizontal), s'atteint au clavier et
-        se déplace aux flèches — `resizeTaste`, l. ~4030. L'étiquette est le
-        mot du `title`, déjà traduit : un lecteur d'écran ne lit pas « div ». */}
-    {openBi!=null&&<div className="wm-resize no-print" role="separator" aria-orientation="horizontal" tabIndex={0}
-      aria-label={tt("Ziehen, um die Grösse anzupassen")} onKeyDown={resizeTaste}
-      onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
+
+
+
+
+
+
     {/* W5 · clause 241 ② — CE QUE LA FUSION N'A PAS TRANCHÉ. Le toast de
         collision ne disparaît pas (il reste la voix des VRAIS échecs
         d'écriture) : il cesse simplement d'être la réponse normale à deux

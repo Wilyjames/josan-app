@@ -61,7 +61,7 @@ async function planGesten() {
   const mut = (fn) => { const w = klon(stand.week); fn(w); stand.week = w; };
   const addLaeuft = { current: false };
   const koerperB = schnitt("const addB=()=>{", "\n  // Wortlaut 375 : une marque du jour");
-  const koerperD = schnitt("const addForDay=(d)=>{", "\n  const startResize=");
+  const koerperD = schnitt("const addForDay=(d)=>{", "\n  // Wortlaut 25.07 (28) : la miniature demande confirmation");
   // Ein « Render » : die Handler werden aus dem AKTUELLEN Zustand gebaut.
   const render = () => new Function("week", "mut", "emptyBlock", "markeSetzen", "nurLesen", "wocheSperrt", "monatSperrt", "addLaeuft",
     "kastenAngelegt", "openKasten", "doppelklick", "wocheFertig",

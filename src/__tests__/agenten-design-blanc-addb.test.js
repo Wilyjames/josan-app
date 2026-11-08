@@ -16,12 +16,10 @@
 //     le drapeau retombe dans un `finally` (une exception ne laisse pas
 //     le bouton mort).
 //
-//  ② LA POIGNÉE `.wm-resize` NE S'ATTRAPAIT QU'À LA SOURIS. Elle ne
-//     portait que `onMouseDown`/`onTouchStart` : au clavier, la hauteur
-//     de la mosaïque — donc la place laissée au Kasten ouvert — était
-//     figée. Elle se dit maintenant (`separator` horizontal, étiquetée
-//     par le mot déjà traduit du `title`), elle s'atteint (`tabIndex`),
-//     et les flèches la déplacent DANS LES MÊMES BORNES que le glissé.
+//  ② LA POIGNÉE `.wm-resize` (05.09.2026 : rendue atteignable au clavier)
+//     est RETIRÉE le 08.11.2026 avec la borne qu'elle réglait : la grille
+//     du Wochenplan n'est plus bornée en ligne quand un Kasten est ouvert
+//     (décision B, rapport B.design 419p). Voir le bloc ② plus bas.
 //
 //  ③ LE TIROIR OUVERT LAISSAIT LE FOCUS DERRIÈRE SON VOILE. Le retour
 //     du focus au ☰ à la fermeture existait déjà ; le trajet ALLER, non.
@@ -66,42 +64,26 @@ describe("À blanc ① · « + Baustelle » porte le verrou synchrone de `delB`"
   });
 });
 
-describe("À blanc ② · la poignée `.wm-resize` se dit, s'atteint et se déplace au clavier", () => {
-  const POIGNEE = APP.match(/<div className="wm-resize no-print"[\s\S]*?\/><\/div>/);
-
-  it("elle est annoncée comme un séparateur horizontal, étiqueté par le mot déjà traduit", () => {
-    expect(POIGNEE, "la poignée se lit d'un bloc").not.toBeNull();
-    const h = POIGNEE[0];
-    expect(h, "un `div` nu ne se dit pas — il lui faut son rôle").toMatch(/role="separator"/);
-    expect(h).toMatch(/aria-orientation="horizontal"/);
-    expect(h, "atteignable à la tabulation").toMatch(/tabIndex=\{0\}/);
-    expect(h, "l'étiquette passe par `tt()` — pas de mot neuf hors traduction")
-      .toMatch(/aria-label=\{tt\("Ziehen, um die Grösse anzupassen"\)\}/);
-    expect(h, "le glissé n'a rien perdu").toMatch(/onMouseDown=\{startResize\}/);
-    expect(h).toMatch(/onTouchStart=\{startResize\}/);
-    expect(h, "et le clavier est branché").toMatch(/onKeyDown=\{resizeTaste\}/);
+describe("À blanc ② · DÉCISION 08.11.2026 (B, rapport B.design 419p) : la grille n'est plus bornée, la poignée `.wm-resize` est RETIRÉE", () => {
+  // La poignée ne réglait qu'une chose : la borne EN LIGNE `max-height` de
+  // `.wm-scroll` (300 px au départ) quand un Kasten est ouvert. Cette borne est
+  // retirée : la grille garde sa hauteur pleine. Une poignée qui ne règle plus
+  // rien tromperait l'utilisateur (S38) : elle part avec la borne, et son code
+  // part avec elle — rien n'est laissé en commentaire.
+  // Contre-preuve : ce banc est ROUGE sur la prod 1e070f0f67 (poignée et borne
+  // présentes), VERT après.
+  const CSS = readFileSync(new URL("../styles.js", import.meta.url), "utf8");
+  it("la grille du Wochenplan ne porte plus de hauteur en ligne, et WochenboardGrid n'en reçoit plus", () => {
+    expect(APP).not.toMatch(/maxHeight:maxH/);
+    expect(APP).not.toMatch(/\bmaxH=\{/);
+    expect(APP).not.toMatch(/function WochenboardGrid\(\{[^}]*\bmaxH\b/);
+    expect(APP).toMatch(/<div className="wm-scroll" data-ansicht=\{ansicht\} ref=\{rahmenRef\}>/);
   });
-
-  it("les flèches déplacent de 24 px, et JAMAIS hors des bornes du glissé (160..760)", () => {
-    const m = APP.match(/const\s+resizeTaste\s*=\s*\(e\)=>\{[\s\S]*?\};/);
-    expect(m, "le geste clavier a son propre code").not.toBeNull();
-    const t = m[0];
-    expect(t, "ArrowUp rétrécit — comme un glissé vers le haut").toMatch(/e\.key==="ArrowUp"\?-RESIZE_SCHRITT/);
-    expect(t, "ArrowDown agrandit").toMatch(/e\.key==="ArrowDown"\?RESIZE_SCHRITT/);
-    expect(APP, "le cran vaut 24 px").toMatch(/const\s+RESIZE_SCHRITT=24;/);
-    expect(t, "toute autre touche repart sans rien faire ni rien confisquer").toMatch(/if\(!d\)return;/);
-    expect(t, "la page ne défile pas sous la poignée").toMatch(/e\.preventDefault\(\)/);
-    expect(t, "les MÊMES bornes que `startResize` — un seul domaine de hauteurs")
-      .toMatch(/setMosaicH\(h=>Math\.max\(160,Math\.min\(760,h\+d\)\)\)/);
-    expect(APP, "et le glissé garde les siennes").toMatch(/setMosaicH\(Math\.max\(160,Math\.min\(760,h0\+\(y-y0\)\)\)\)/);
-  });
-
-  it("la loi est jouée, pas recopiée : les deux gestes rendent les mêmes hauteurs aux bords", () => {
-    const borne = (h, d) => Math.max(160, Math.min(760, h + d));
-    expect(borne(160, -24), "au plancher, une flèche vers le haut ne descend plus").toBe(160);
-    expect(borne(760, 24), "au plafond, une flèche vers le bas ne monte plus").toBe(760);
-    expect(borne(300, 24)).toBe(324);
-    expect(borne(300, -24)).toBe(276);
+  it("la poignée et tout son code sont partis — ni JSX, ni gestes, ni état, ni CSS, ni commentaire mort", () => {
+    for (const mot of ["wm-resize", "startResize", "resizeTaste", "RESIZE_SCHRITT", "mosaicH", "setMosaicH"]) {
+      expect(BRUT.includes(mot), `App.jsx contient encore « ${mot} »`).toBe(false);
+    }
+    expect(CSS.includes(".wm-resize"), "styles.js garde une règle .wm-resize orpheline").toBe(false);
   });
 });
 
