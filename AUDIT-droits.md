@@ -148,6 +148,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-design KOMM tête 5 u82m | a9d52981cd | ACCEPTÉ | Delta : ✅ dans REAKTIONEN et REAKTIONEN_SCHNELL (= CHECK 260700 au staging), CSS MJ-K2b ; aucun appel ni garde touchés ; 121/121 ; mutant sosie tué |
 | komm-design KOMM staging stdm | a5844b2180 | ACCEPTÉ tient | src KOMM identique à a9d52981cd, supabase = fcb152fd5a ; 181/181 dans l'arbre fusionné (⑤ k7-s compris, avec le vrai code KOMM) |
 | komm-design KOMM-8 tête 2 f3pk/dyxt | 4c6d83ca18 | SOUS CONDITION | Umfrage B12 : 4 RPC 240400, pas de contournement ; fin réservée à l'auteur côté serveur (banc l.100) ; sous nurLesen, les écritures n'ont qu'une garde d'écran : U-vote/U-ende/U-neu SURVIVENT (295/295). Condition (= rel-cets U2) : garde nurAnsicht dans l'enveloppe umfrage* + banc. U-eigene survit, équivalent (serveur). team-3css échoue déjà sur a5844 |
+| komm-serveur-2 mfx3/10bi/yjsa (270100–270400) | a9cc047c33 | SOUS CONDITION | 177/177 (a9cc), 430/430 fusionné (bdfb) ; 23 mutants tués sur 27 joués, A-dispo hors cible ; A-feldhalt équivalent (trg_17). Conditions : bancs M-entm-autre (démarquer n'efface que sa marque) et DM-test (Testkonto Dispo → null). Pas de pont vers la paie ; ma_checkin_status jamais réécrit ; F1 rel-trig corrigé. Point A : Schulung gardée par team_dispo_konto seul (pas schulungen.write) |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
