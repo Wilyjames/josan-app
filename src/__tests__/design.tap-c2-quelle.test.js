@@ -21,6 +21,9 @@ export const labels = (jsx) => /Krank von\s*<i>\*<\/i>/.test(jsx) && jsx.include
 const SPERR = ["src/modules/ma-einreichen/MaC2Einreichen.jsx", "src/modules/ma-einreichen/MaC2ProblemWahl.jsx"].map(lies);
 export const abwesend = (srcs) => srcs.every((s) => !/disabled=\{nurLesen\}/.test(s)) && (srcs[0].match(/\{!nurLesen && <button/g) || []).length === 10 && /\{!nurLesen && PROBLEM_KATEGORIEN\.map\(/.test(srcs[1]);
 
+const KOPF = lies("src/modules/chat/components/MaEinreichen.jsx");
+export const kopfAbwesend = (jsx) => !/disabled=\{nurLesen\}/.test(jsx) && /\{!nurLesen && <button type="button" className="btn-prim" data-anker="ma-einreichen"/.test(jsx) && /!nurLesen && <button key=\{g\.id \+ e\.id\}/.test(jsx);
+
 describe("Einreichen · cibles et libellés (source)", () => {
   it("croix Schließen à --mx-ziel ; mutant 34 px ROUGE", () => {
     expect(kreuz(CSS)).toBe(true);
@@ -44,5 +47,10 @@ describe("Einreichen · cibles et libellés (source)", () => {
     expect(abwesend([SPERR[0].replace("{!nurLesen && <button", "<button disabled={nurLesen}"), SPERR[1]])).toBe(false);
     expect(abwesend([SPERR[0], SPERR[1].replace("{!nurLesen && PROBLEM_KATEGORIEN.map(", "PROBLEM_KATEGORIEN.map(")])).toBe(false);
     expect(abwesend([SPERR[0], SPERR[1].replace("data-v={c.k}", "data-v={c.k} disabled={nurLesen}")])).toBe(false);
+  });
+  it("« ＋ Einreichen » et les cartes du EinreichenBlatt absents sous nurLesen ; mutants ROUGES", () => {
+    expect(kopfAbwesend(KOPF)).toBe(true);
+    expect(kopfAbwesend(KOPF.replace('{!nurLesen && <button type="button" className="btn-prim"', '<button type="button" disabled={nurLesen} className="btn-prim"'))).toBe(false);
+    expect(kopfAbwesend(KOPF.replace("!nurLesen && <button key={g.id + e.id}", "<button key={g.id + e.id} disabled={nurLesen}"))).toBe(false);
   });
 });
