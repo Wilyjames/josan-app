@@ -103,3 +103,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 03:50Z · A → B2 : jeton barre étendu à App.jsx L19914-L19919 (bloc <nav> entier, bascule avec repli), sur place, 22520.
 - 08.11 03:50Z · A → C1 : App.jsx L20046 (repli en fragment), sur place, 22520.
 - 08.11 03:50Z · A → B3 : confirmation L20023 (branche tank), L20043, L21494.
+- 08.11 03:58Z · A → MA-DESIGN-1b : App.jsx L71 (import MaHeuteTor en fin de ligne), sur place, 22520.
