@@ -127,6 +127,29 @@ ${k(".lohn-pruef .kf-item")}{background:var(--flaeche);border:1px solid var(--li
 ${k(".lohn-pruef .kf-item.orange")}{background:var(--akzent-weich)}
 ${k(".lohn-pruef .kf-item.rot")}{background:var(--st-gefahr-fl)}
 ${k(".lohn-pruef .kf-item-t")}{font-weight:650;color:var(--tinte)}
+/* == ANKER-css-seite-lohnauto == ① les chiffres du Prüfassistent : une bande à filets au lieu de cinq
+   pavés empilés sur deux rangées ; ② la colonne Mitarbeiter du Lohn-Monat prend la place de sa pastille
+   et de ses lignes AZK (101 px : serpent de quatre lignes) ; ③ la colonne Mitarbeiter de l AZK-Entscheid
+   garde son nom et son taux sur deux lignes ; ④ le Monatsabschluss en grille : point, intitulé, état, explication et
+   renvoi chacun dans sa colonne, au lieu d un renvoi qui retombe au bord gauche. Les tableaux défilent
+   déjà dans leur cadre : rien ne déborde de la page. */
+${k(".lohn-pruef .kf-zahlen")}{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linie);border-radius:16px;background:var(--flaeche);overflow:hidden}
+${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{flex:1 1 150px;min-width:0;margin:0;border:0;border-left:1px solid var(--linie-weich);border-radius:0;background:transparent}
+${k(".lohn-pruef .kf-zahlen>.kf-zahl:first-child")}{border-left:0}
+${k(".sec-b>.drow:has(>.ma-punkt)")}{display:grid;grid-template-columns:20px minmax(140px,220px) minmax(84px,max-content) minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline}
+${k(".sec-b>.drow:has(>.ma-punkt)>.w150")}{width:auto;min-width:0}
+${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(n+5)")}{grid-column:4}
+${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(3)")}{justify-self:start;margin-left:0}
+@media(min-width:621px){
+ ${k(".lohn-tbl td.b:first-child")}{min-width:220px}
+ ${k(".table-scroll>.tbl:not(.lohn-tbl)>tbody>tr>td.b:first-child")}{min-width:150px}
+}
+@media(max-width:620px){
+ ${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
+ ${k(".sec-b>.drow:has(>.ma-punkt)")}{grid-template-columns:20px minmax(0,1fr) auto}
+ ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(n+4)")}{grid-column:2/-1}
+}
+/* ---- fin ANKER-css-seite-lohnauto ---- */
 `;
 })();
 
