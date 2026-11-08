@@ -5,7 +5,7 @@
 //  app_state_eigen_schreiben ; Disposition : l'écriture de la clé). DONNÉES INVENTÉES.
 //   ① la demande neuve reçoit KA-<n> (MA et Disposition), le MA la relit avec ;
 //     deux neuves dans une écriture : deux numéros qui se suivent
-//   ② le client ne choisit, ne modifie ni n'efface nummer (42501) — MA et
+//   ② le client ne choisit, ne modifie ni n'efface nummer (22023) — MA et
 //     Disposition ; une demande d'avant (sans numéro) reste sans numéro
 //   ③ une copie de la Disposition qui OMET nummer le retrouve ; celle du MA est
 //     refusée par sa schreibregel (le reste égal) : il relit, le numéro reste
@@ -102,23 +102,23 @@ describe("250900 · nummer KA-<n> — posé par le serveur, figé ensuite", () =
     expect(JSON.parse(value).konten).toEqual({});
   });
 
-  it("② le client ne choisit, ne modifie ni n'efface nummer (42501)", async () => {
+  it("② le client ne choisit, ne modifie ni n'efface nummer (22023 ; le MA sur une demande posée : 42501 de sa schreibregel)", async () => {
     await zuruecksetzen();
     expect(await maDepose(neu("ka-m"))).toBeNull();
     const nr = (await anfrage("ka-m")).nummer;
     const setz = (id, wert) => (w) => ({ ...w, anfragen: w.anfragen.map((a) => (a.id === id ? { ...a, nummer: wert } : a)) });
     const faelle = [
-      ["MA choisit", () => maDepose(neu("ka-x", { nummer: "KA-1" })), "ka-x"],
-      ["MA modifie", () => maSchreibt(setz("ka-m", "KA-999999"))],
-      ["MA efface (null)", () => maSchreibt(setz("ka-m", null))],
-      ["Dispo choisit", () => dispoSchreibt((w) => ({ ...w, anfragen: [...w.anfragen, neu("ka-y", { nummer: "KA-7" })] })), "ka-y"],
-      ["Dispo modifie", () => dispoSchreibt(setz("ka-m", "KA-2"))],
-      ["Dispo efface (null)", () => dispoSchreibt(setz("ka-m", null))],
-      ["Dispo numérote une demande d'avant", () => dispoSchreibt(setz("ka-alt", "KA-5"))],
+      ["MA choisit", () => maDepose(neu("ka-x", { nummer: "KA-1" })), "ka-x", "22023"],
+      ["MA modifie", () => maSchreibt(setz("ka-m", "KA-999999")), null, "42501"],   // déjà sa schreibregel (trg_15 : le reste égal)
+      ["MA efface (null)", () => maSchreibt(setz("ka-m", null)), null, "42501"],
+      ["Dispo choisit", () => dispoSchreibt((w) => ({ ...w, anfragen: [...w.anfragen, neu("ka-y", { nummer: "KA-7" })] })), "ka-y", "22023"],
+      ["Dispo modifie", () => dispoSchreibt(setz("ka-m", "KA-2")), null, "22023"],
+      ["Dispo efface (null)", () => dispoSchreibt(setz("ka-m", null)), null, "22023"],
+      ["Dispo numérote une demande d'avant", () => dispoSchreibt(setz("ka-alt", "KA-5")), null, "22023"],
     ];
-    for (const [titel, f, weg] of faelle) {
-      expect(await f(), titel).toMatch(/nummer/);
-      expect(letzterCode, titel).toBe("42501");
+    for (const [titel, f, weg, code] of faelle) {
+      expect(await f(), titel).toMatch(code === "22023" ? /nummer/ : /Berechtigung/);
+      expect(letzterCode, titel).toBe(code);
       expect((await anfrage("ka-m")).nummer, titel).toBe(nr);
       expect((await anfrage("ka-alt")).nummer, titel).toBeUndefined();
       if (weg) expect(await anfrage(weg), titel).toBeUndefined();

@@ -26,6 +26,9 @@
 //     d'un autre typ (même préfixe), une tankbeleg_mahnung d'un autre préfixe, et la
 //     ks-beleg-mahnung encore due d'un AUTRE salarié restent intactes après le
 //     meneur — tue R4 (retrait sans filtre typ ni préfixe)
+//   ⑧ (C.rel-trig R8) un destinataire RETIRÉ de glocke_empfaenger (désactivé) voit
+//     sa ligne retirée, l'autre destinataire de la même relance la garde — tue R8
+//     (retrait par quelle seule, comme le navigateur)
 //  Le monde s'arrête à SA migration (20261108250500) : 20261108250800 élargit
 //  ensuite le CHECK à uk-bedarf (son propre banc, uk-bedarf-server-pglite).
 // ============================================================
@@ -117,6 +120,7 @@ beforeAll(async () => {
   if (process.env.KS_MUTANT === "R3") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", ">= 3", "> 3");
   if (process.env.KS_MUTANT === "R4") await mutant("public.ks_beleg_mahnungen_fuehren()", "where n.typ = 'tankbeleg_mahnung'\n     and n.quelle_id like 'ks-beleg-mahnung:%'\n     and n.zurueckgezogen_am is null", "where n.zurueckgezogen_am is null");
   if (process.env.KS_MUTANT === "R6") await mutant("public._ks_beleg_mahnungen_soll(jsonb,timestamptz)", "floor(extract(epoch from (p_jetzt - v_ab)) / 86400)::int", "((p_jetzt at time zone 'Europe/Berlin')::date - (v_ab at time zone 'Europe/Berlin')::date)");
+  if (process.env.KS_MUTANT === "R8") await mutant("public.ks_beleg_mahnungen_fuehren()", "s.empfaenger = n.empfaenger_id and s.quelle = n.quelle_id", "s.quelle = n.quelle_id");
   if (process.env.KS_MUTANT === "3") await q("alter table public.waechter_uhr drop constraint waechter_uhr_nur_gefuehrte");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -218,5 +222,21 @@ describe("ks-beleg-mahnung · le serveur mène la relance du Tankbeleg", () => {
     expect((await leben("tankbeleg-anders:1", MA)).z, "même typ, autre préfixe").toBeNull();
     expect((await leben("ks-beleg-mahnung:b-due:3", BERT)).z, "la cloche encore due d'un autre salarié").toBeNull();
     await setzen(S);
+  });
+
+  it("⑧ un destinataire retiré de glocke_empfaenger : SA ligne est retirée, l'autre reste", async () => {
+    const KF2 = "00000000-0000-4000-8000-0000000b5004";
+    await q("insert into auth.users (id, email) values ($1, 'kf2@ks.test') on conflict do nothing", [KF2]);
+    await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'kf2@ks.test', 'disposition', 'kraftstoff', 'Klara Kraft', true) on conflict (id) do update set aktiv = true", [KF2]);
+    await setzen(S);
+    await q("select public.ks_beleg_mahnungen_fuehren()");
+    const kf = async (wer) => (await q("select zurueckgezogen_am z from public.notifications where quelle_id = 'ks-beleg-mahnung:a14:14:kf' and empfaenger_id = $1", [wer]))[0];
+    expect((await kf(KF)).z, "KF reçoit").toBeNull();
+    expect((await kf(KF2)).z, "KF2 reçoit").toBeNull();
+    // KF2 quitte le cercle (désactivée) : la même relance est encore due, mais plus pour elle
+    await q("update public.profiles set aktiv = false where id = $1", [KF2]);
+    await q("select public.ks_beleg_mahnungen_fuehren()");
+    expect((await kf(KF2)).z, "KF2 : retirée").not.toBeNull();
+    expect((await kf(KF)).z, "KF : reste").toBeNull();
   });
 });

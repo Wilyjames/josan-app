@@ -17,14 +17,15 @@
 -- CE QUE POSE LE TRIGGER, pour toute session client (MA ou Disposition ; ni
 --   semis ni service_role) :
 --   ① demande NEUVE (id absent de l'ancienne valeur) : le serveur pose nummer.
---     Un nummer fourni par le client est refusé (42501 : il ne le choisit pas).
+--     Un nummer fourni par le client est refusé (22023 : il ne le choisit pas).
 --   ② demande EXISTANTE NUMÉROTÉE : nummer est figé. Une autre valeur, ou null
---     explicite, est refusée (42501 : ni modifier, ni effacer). Une copie qui
+--     explicite, est refusée (22023 : ni modifier, ni effacer ; pour le MA, sa
+--     schreibregel — trg_15, le reste égal — refuse déjà en 42501). Une copie qui
 --     l'OMET (le client garde sa copie locale après l'écriture : eigenSchreiben
 --     ne rend que la version) le retrouve : le serveur le repose, il ne se perd
 --     jamais.
 --   ③ demande EXISTANTE SANS numéro (déposée avant cette migration) : elle reste
---     sans numéro ; le client ne peut pas lui en donner un (42501). Aucune
+--     sans numéro ; le client ne peut pas lui en donner un (22023). Aucune
 --     donnée réécrite : B3 l'affiche sans numéro.
 -- Ordre : trg_18k passe APRÈS trg_15_app_state_ma_eigene (qui fond la part du MA
 --   dans la valeur entière), trg_16 et trg_17 ; il juge donc la valeur entière.
@@ -94,16 +95,16 @@ begin
           v_e := v_e || jsonb_build_object('nummer', v_nr);
           v_geaendert := true;
         elsif (v_e -> 'nummer') is distinct from v_nr then
-          raise exception 'nummer: vom Server vergeben, unveränderlich (%)', v_id using errcode = '42501';
+          raise exception 'nummer: vom Server vergeben, unveränderlich (%)', v_id using errcode = '22023';
         end if;
       elsif v_e ? 'nummer' and (v_e -> 'nummer') <> 'null'::jsonb then
         -- ③ ancienne sans numéro : le client ne lui en donne pas
-        raise exception 'nummer: vom Server vergeben, nicht vom Client (%)', v_id using errcode = '42501';
+        raise exception 'nummer: vom Server vergeben, nicht vom Client (%)', v_id using errcode = '22023';
       end if;
     else
       -- ① neuve : le serveur pose le numéro
       if v_e ? 'nummer' and (v_e -> 'nummer') <> 'null'::jsonb then
-        raise exception 'nummer: vom Server vergeben, nicht vom Client (%)', v_id using errcode = '42501';
+        raise exception 'nummer: vom Server vergeben, nicht vom Client (%)', v_id using errcode = '22023';
       end if;
       v_e := v_e || jsonb_build_object('nummer', 'KA-' || case when v_demo then nextval('public.kraftstoff_anfrage_nummer_demo')
                                                                  else nextval('public.kraftstoff_anfrage_nummer') end);
@@ -120,7 +121,7 @@ begin
 end $function$;
 revoke all on function public.kraftstoff_anfrage_nummer_setzen() from public, anon, authenticated, service_role;
 comment on function public.kraftstoff_anfrage_nummer_setzen() is
-  'B.k5 · 250900 : pose anfragen[i].nummer = KA-<nextval> sur chaque demande neuve de state:fuelreq (session client) ; nummer figé ensuite, jamais choisi par le client (42501).';
+  'B.k5 · 250900 : pose anfragen[i].nummer = KA-<nextval> sur chaque demande neuve de state:fuelreq (session client) ; nummer figé ensuite, jamais choisi par le client (22023).';
 
 drop trigger if exists trg_18k_kraftstoff_anfrage_nummer on public.app_state;
 create trigger trg_18k_kraftstoff_anfrage_nummer
