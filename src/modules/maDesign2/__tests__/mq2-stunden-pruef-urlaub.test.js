@@ -43,7 +43,7 @@ describe("MA-DESIGN-2b · Stunden : « wird geprüft » et « Urlaub beantragen 
   it("② le bouton suit `onUrlaub` (le vrai AntragModal), ABSENT sans lui (k4 48pl ; rendu : mq2-nurlesen-absent)", () => {
     const knopf = /\{onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick=\{onUrlaub\}>/;
     expect(STUNDEN).toMatch(knopf);
-    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null })");
+    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false })");
     expect(STUNDEN).not.toContain("Kommt mit der Interaktionskarte");
     // mutant : le bouton figé comme avant
     const m = STUNDEN.replace(knopf, '<button className="mx-btn line full" disabled title="x">');

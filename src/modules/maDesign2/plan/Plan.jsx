@@ -631,9 +631,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             </div>
             {istAuf && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
-                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} onChange={(ev) => setVon(ev.target.value)} /></label>
-                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" onClick={() => { Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
+                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
+                <button className="mx-mini gold" disabled={nurLesen} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (

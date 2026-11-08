@@ -48,7 +48,7 @@ describe("MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub)", (
   });
   it("② L20011 : onUrlaub gardé par nurLesen → AntragModal typ=urlaub ; mutants rouges", () => {
     const l = Z[20010];
-    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")}/>')
+    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>')
       && !/<MaStunden[^>]*onUrlaub/.test(z);
     expect(ok(l)).toBe(true);
     expect(APP).toContain("{modal&&<AntragModal typ={modal}");
