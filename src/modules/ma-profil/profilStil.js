@@ -4,7 +4,7 @@
 // ============================================================
 export const PROFIL_STIL = `
 /* Jetons d'espacement, de rayon et de taille du Profil : les SEULS px bruts de la feuille (banc profil-px-brut). */
-.maapp{--mx-px-1:1px;--mx-px-1-5:1.5px;--mx-px-2:2px;--mx-px-3:3px;--mx-px-4:4px;--mx-px-6:6px;--mx-px-8:8px;--mx-px-10:10px;--mx-px-12:12px;--mx-px-14:14px;--mx-px-16:16px;--mx-px-20:20px;--mx-px-32:32px;--mx-px-46:46px;--mx-px-150:150px}
+.maapp{--mx-px-1:1px;--mx-px-1-5:1.5px;--mx-px-2:2px;--mx-px-3:3px;--mx-px-4:4px;--mx-px-6:6px;--mx-px-8:8px;--mx-px-10:10px;--mx-px-12:12px;--mx-px-14:14px;--mx-px-16:16px;--mx-px-20:20px;--mx-px-32:32px;--mx-px-46:46px;--mx-px-150:150px;--mx-px-170:170px}
 /* ============================================================
    PROFIL · les règles de mise en page que la palette n'a pas reprises.
    Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
@@ -25,6 +25,11 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-fr>*{min-width:0}
 .maapp .mx-prof-row{display:flex;align-items:center;justify-content:space-between;gap:var(--mx-px-10);flex-wrap:wrap;font-size:var(--fs-lg)}
 .maapp .mx-prof-add{display:flex;flex-direction:column;gap:var(--mx-px-8);padding:var(--mx-px-10);border-radius:var(--mx-px-12);background:var(--linie-weich)}
+/* ex-styles en ligne de ProfilMaquette (08.11) : des classes, aucun style en ligne ne fixe plus de jeton. */
+.maapp .mx-prof-page .mx-tx>small.mx-prof-sm{display:block}
+.maapp .mx-prof-page .mx-tx>small.mx-prof-sm.mx-prof-sm-m{color:var(--tx-muted)}
+.maapp .mx-prof-page .mx-inp2.mx-prof-font{max-width:var(--mx-px-170)}
+.maapp .mx-prof-page .mx-prof-end{height:var(--mx-px-6)}
 .maapp .mx-prof-u .mx-tx small+small{margin-top:var(--mx-px-2)}
 .maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--mx-px-4);padding:var(--mx-px-10) var(--mx-px-12);border-radius:var(--mx-px-12);box-shadow:inset 0 0 0 var(--mx-px-1) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--mx-px-4) var(--mx-px-8);align-items:center}

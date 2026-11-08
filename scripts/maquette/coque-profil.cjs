@@ -9,9 +9,10 @@ const [, , png, uhr, w = "390", port = "5179"] = process.argv;
   await p.goto(`http://localhost:${port}/ma/heute?dev=ma&welt=palette&mid=ma-13`, { waitUntil: "domcontentloaded" });
   await p.waitForSelector(".maapp", { timeout: 60000 });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2500);
-  const av = p.locator('[data-anker="ma-avatar"], .mx-avb').first();
-  await av.click(); await p.waitForTimeout(600);
-  // coque d'A1 (3869d1c000) : l'avatar ouvre un menu — « Profil » y est le premier choix
+  // < 1024 px : l'avatar de l'en-tête ; ≥ 1024 px : .mx-avb est caché, le bouton « me » de la colonne latérale (ma-tab-profil) ouvre la même feuille.
+  const auf = +w < 1024 ? p.locator('[data-anker="ma-avatar"], .mx-avb').first() : p.locator('[data-anker="ma-tab-profil"]').first();
+  await auf.click({ timeout: 5000 }); await p.waitForTimeout(600);
+  // coque d'A1 (3869d1c000) : la feuille ouverte a « Profil » pour premier choix
   const menu = p.locator('.mx-sheet.on button').filter({ hasText: /Profil/ }).first();
   if (await menu.count()) await menu.click();
   await p.waitForSelector(".mx-prof-page", { timeout: 15000 }).catch(() => errs.push("pas de .mx-prof-page"));
