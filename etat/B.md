@@ -1038,3 +1038,10 @@
 - B.design (suite, 013TyqLGWqw5…) en train de convertir la palette Team : demandé si c'est un ordre de Wilfrid postérieur à la pause.
 - En verdict : MJ-V4 (hotfix prod), mtfoto, 74a1d2f08f, 97f0c2e6f9.
 - Triggers : 1 « Bus B 8 min » + la veille horaire.
+
+## 03:30Z — REPRISE (v67e)
+- Référence = palette de Wilfrid (maquettes/palette/), prototype RETIRÉ ; mx- sous .maapp ; porte < 5 % contre ecrans/*.png à 390 et à 1440 ; toutes les décisions sont prises.
+- B1 (ac32f32321), B2 (jeton L738/L19914/L19916/L20043, barre de 6551ac14f9), B3 (base ce2474f2de + logique de 26e7af29ae) relancées (sr3f, 8kgr, a0zs + envoi direct en interruption).
+- 09nv : 1a (dérogation !important bornée à .teamapp, compteur figé) ; 2 voie 2.
+- Demandé à A : SHA du style de A1, jetons B1/B3.
+- B.design : fusionner d74040e7a0, et vérifier les collisions de basis.js.
