@@ -1092,6 +1092,13 @@ export const MA_APP_CSS = `
 @keyframes mx-flash{0%,40%{box-shadow:var(--sh-2),0 0 0 3px var(--akzent)}100%{box-shadow:var(--sh-2)}}
 @keyframes mx-pfl{0%{box-shadow:0 0 0 3px var(--akzent)}100%{box-shadow:var(--sh-2)}}
 @media (prefers-reduced-motion:reduce){.maapp [class*="mx-"]{animation:none;transition:none}}
+
+/* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
+.maapp .mx-av.sm{padding:0}
+.maapp .mx-nk-g.sm{padding:0}
+.maapp .mx-seg.sm{font-size:inherit}
+/* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
+@media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).
