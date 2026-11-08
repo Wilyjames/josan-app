@@ -1268,3 +1268,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:35Z
 - B.ma3 recyclée et archivée (rouges-t4 5d47ccc226 poussé, passation hqfm sur le bus). Reprise : nouvelle fenêtre dès que A fusionne coord/termin-garde (B.tg).
+
+## 07:37Z
+- B.perf : b1-kosten-perf vert ici (méd. 83,6, p95 100) → écart machine ; gain SQL décidé (251000, droits identiques, p95<80). RENDU via B.
