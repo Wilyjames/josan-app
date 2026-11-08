@@ -140,7 +140,7 @@ export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
   return [
     { k: "kontakte", ic: "👥", t: "Kontakte", s: kontakte.map((k) => k.name || k.rolle).filter(Boolean).slice(0, 3).join(" · ") || "—", n: kontakte.length, ziel: "sakra-mappe-kontakt" },
     { k: "hinweise", ic: "ℹ️", t: "Hinweise", s: hinweise.map((h) => h.text || h.titel).filter(Boolean).slice(0, 2).join(" · ") || "—", n: hinweise.length, ziel: "sakra-mappe-hinweis" },
-    { k: "massnahme", ic: "🏗", t: "Maßnahme & Sicherung", s: [e.kunde, e.anr ? "A-Nr. " + e.anr : "", e.funktion].filter(Boolean).join(" · ") || "—", n: 0, ziel: "sakra-mappe-fakten" },
+    { k: "massnahme", ic: "🏗", t: "Arbeit & Sicherung", s: [e.kunde, e.anr ? "A-Nr. " + e.anr : "", e.funktion].filter(Boolean).join(" · ") || "—", n: 0, ziel: "sakra-mappe-fakten" },
     { k: "dokumente", ic: "📄", t: "Dokumente", s: doks.map((d) => d.wort || d.titel).filter(Boolean).slice(0, 4).join(", ") || "—", n: zuUnterschreiben || doks.length, dringend: zuUnterschreiben > 0, ziel: "sakra-mappe-dokument" },
     { k: "material", ic: "📦", t: "Material", s: erwartet ? `${erwartet} Positionen` : "—", n: erwartet, ziel: "sakra-mappe-material-erwartet" },
     { k: "chat", ic: "💬", t: "Schicht-Chat " + (e.baustelle || ""), s: "in Team", n: chatUngelesen, dringend: chatUngelesen > 0, ziel: null },
@@ -168,4 +168,45 @@ export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
   const l = mit.find((x) => x.p.phase === "laeuft"); if (l) return l.s;
   const v = mit.find((x) => x.p.phase === "vor"); if (v) return v.s;
   return mit[mit.length - 1].s;
+}
+
+/** « Neu in Team » mêlé (maquette v22) : Disposition, fils de SES Baustellen et
+ *  ses fils d'Abteilung — le dernier mot de chaque fil, du plus récent au plus
+ *  ancien, sans ses propres messages. Lecture seule : rien n'est marqué lu. */
+export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3 } = {}) {
+  // « mine » comme l'écran Team (MaChatSchichten:598) : vonId d'abord, sinon le nom
+  const mein = (m) => (m.vonId ? m.vonId === michId : (!!name && m.vonName === name));
+  const out = [];
+  for (const m of (dispoMsgs || [])) if (m && m.maId === maId && m.from === "dispo")
+    out.push({ id: "d-" + m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts || "", ziel: { art: "dispo" } });
+  for (const b of (baustellen || [])) {
+    const L = (b && Array.isArray(b.messages) ? b.messages : []).filter((m) => m && !m.geloescht && !mein(m));
+    const m = L[L.length - 1];
+    if (m) out.push({ id: "b-" + b.konvId + "-" + (m.id || m.ts), art: "baustelle", wer: m.vonName || m.vonRolle || "Team", wo: b.baustelle || "",
+      text: String(m.text || "").slice(0, 160), ts: m.ts || "", ziel: { art: "baustelle", konvId: b.konvId } });
+  }
+  for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero)
+    out.push({ id: "a-" + f.konvId, art: "abteilung", wer: f.letzterVon || (f.abteilung && f.abteilung.label) || "Abteilung",
+      wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
+  return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
+}
+
+/** « Heute frei » : combien de choses ont leur Frist AUJOURD'HUI (ou sont déjà en retard).
+ *  Mêmes sources que la liste à faire et que Für dich, aucune règle d'échéance recopiée :
+ *   · liste à faire : groupe Dringend (g 0 : überfällig, in der App, vor Beginn…) ou `heute` posé par la source ;
+ *   · Für dich (cartes de fuerDichAnsicht + Frist du serveur) : überfällig, ou Frist aujourd'hui (jour de Berlin).
+ *  `fuerDich === null` = Für dich illisible (démo, hors ligne) : sans rien de daté côté liste, on rend null
+ *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». Idem si `gelesen` est faux. */
+const berlinTag = (d) => { const x = new Date(d); return isNaN(x) ? null : x.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
+export function fristHeuteZahl({ aufgaben = [], fuerDich = [], gelesen = true, jetzt = new Date() } = {}) {
+  const a = (Array.isArray(aufgaben) ? aufgaben : []).filter((z) => z && (z.g === 0 || z.heute === true)).length;
+  // Une source pas encore lue (Für dich illisible ou en vue empruntée ; Mappe, LN, FG, Kraftstoff : `gelesen` faux)
+  // = on ne sait pas : n si du daté est déjà là, sinon null — jamais 0.
+  if (fuerDich === null || gelesen === false) return a > 0 ? a : null;
+  // « heute » STRICT (décision A, 08.11) : überfällig, ou la Frist tombe AUJOURD'HUI (jour de Berlin, comme le serveur).
+  // « dringend » (< 6 h) ne suffit pas : après 18:00, une Frist de demain à l'aube l'est aussi. Sans `frist` : l'étiquette « heute HH:MM ».
+  const heuteTag = berlinTag(jetzt);
+  const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig
+    || (k.frist ? berlinTag(k.frist) === heuteTag : /^heute\b/i.test(String(k.etikett || ""))))).length;
+  return a + f;
 }

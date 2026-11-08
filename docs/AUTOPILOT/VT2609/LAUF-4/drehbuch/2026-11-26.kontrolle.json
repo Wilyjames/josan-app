@@ -4631,7 +4631,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nichtMeins",
-    "quelle": "src/modules/chat/logic.js:999"
+    "quelle": "src/modules/chat/logic.js:1004"
    },
    "lesen": [
     {
@@ -4653,7 +4653,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
-     "quelle": "src/modules/chat/logic.js:999",
+     "quelle": "src/modules/chat/logic.js:1004",
      "sieht": false,
      "garde": "eigen"
     }
@@ -43586,7 +43586,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "zurueckgezogen",
-      "quelle": "src/modules/chat/logic.js:995"
+      "quelle": "src/modules/chat/logic.js:1000"
      },
      "gelesen": "une seule ligne nachricht_zurueckgenommen et une bulle vidée une seule fois ; le second appel rend { verboten: zurueckgezogen }"
     },
@@ -43598,7 +43598,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la bulle est déjà zurueckgezogen : la porte refuse (verboten: zurueckgezogen), aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/chat/logic.js:995"
+     "quelle": "src/modules/chat/logic.js:1000"
     },
     {
      "porte": "chatRepository.nachrichtZuruecknehmen",
@@ -43693,7 +43693,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nichtMeins",
-    "quelle": "src/modules/chat/logic.js:999"
+    "quelle": "src/modules/chat/logic.js:1004"
    },
    "lesen": [
     {
@@ -43715,7 +43715,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
-     "quelle": "src/modules/chat/logic.js:999",
+     "quelle": "src/modules/chat/logic.js:1004",
      "sieht": false,
      "garde": "eigen"
     }
