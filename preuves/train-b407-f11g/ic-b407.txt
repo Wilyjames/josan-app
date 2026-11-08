@@ -1,0 +1,3 @@
+320 mx-ri 32x32 sw32/32 sh46/32 | tut-anstoss no-print 32x48 sw32/32 sh48/48 | [object SVGAnimatedS 17x17 sw17/17 sh17/17 | [object SVGAnimatedS 14x7 sw0/0 sh0/0 | [object SVGAnimatedS 9x5 sw0/0 sh0/0 | tut-anstoss-stand 11x48 sw11/11 sh48/48 || close 44x44
+390 mx-ri 32x32 sw32/32 sh46/32 | tut-anstoss no-print 32x48 sw32/32 sh48/48 | [object SVGAnimatedS 17x17 sw17/17 sh17/17 | [object SVGAnimatedS 14x7 sw0/0 sh0/0 | [object SVGAnimatedS 9x5 sw0/0 sh0/0 | tut-anstoss-stand 11x48 sw11/11 sh48/48 || close 44x44
+1440 mx-ri 32x32 sw32/32 sh45/32 | tut-anstoss no-print 32x45 sw32/32 sh45/45 | [object SVGAnimatedS 17x17 sw17/17 sh17/17 | [object SVGAnimatedS 14x7 sw0/0 sh0/0 | [object SVGAnimatedS 9x5 sw0/0 sh0/0 | tut-anstoss-stand 11x45 sw11/11 sh45/45 || close 44x44

@@ -1,0 +1,16 @@
+L 320 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 360 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 390 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 430 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 480 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 600 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+L 768 mx-tseg → [Chats,Für dich,Mitteilungen] h44
+L 1440 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 320 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 360 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 390 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 430 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 480 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 600 mx-tseg → [Chats,Für dich,Mitteilungen] h40
+D 768 mx-tseg → [Chats,Für dich,Mitteilungen] h44
+D 1440 mx-tseg → [Chats,Für dich,Mitteilungen] h40

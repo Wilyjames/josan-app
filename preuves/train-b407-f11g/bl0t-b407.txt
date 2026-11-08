@@ -1,0 +1,2 @@
+390 5.0s:NEUE BENACHRICHTIGUNG / Material übernommen / ✕ → 5.2s:NEUE BENACHRICHTIGUNG / Fahrzeug zugeordnet / ✕ → 14.2s:∅ | url /ma/plan?dev=ma&welt=palette&mid=ma-13
+1440 5.1s:NEUE BENACHRICHTIGUNG / Material übernommen / ✕ → 5.4s:NEUE BENACHRICHTIGUNG / Fahrzeug zugeordnet / ✕ → 14.3s:∅ | url /ma/plan?dev=ma&welt=palette&mid=ma-13
