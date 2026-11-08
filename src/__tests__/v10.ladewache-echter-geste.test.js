@@ -551,8 +551,9 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
-      // Poses seulement pendant le glisser de la poignee de la mosaique.
-      "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
+      // legacy/App.jsx : ses trois ecouteurs (mousemove, mouseup, touchend) ne vivaient que pendant
+      // le glisser de la poignee de la mosaique. 08.11.2026 : la poignee .wm-resize est RETIREE avec
+      // la borne qu elle reglait (decision B, rapport B.design 419p) — App.jsx n en pose plus aucun.
       // 02.10.2026 · Wortlaut 347 : pose seulement pendant qu un chapitre du
       // Tutorial joue, dans le monde d exercice ; il LIT le toucher (phase de
       // capture, aucun preventDefault, aucun stopPropagation) et n en arrete aucun.
