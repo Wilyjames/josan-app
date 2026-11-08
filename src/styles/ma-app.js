@@ -981,7 +981,7 @@ export const MA_APP_CSS = `
 .maapp .mx-av.xl{width:64px;height:64px;font-size:var(--mx-fs-3xl);flex:none}
 .maapp .mx-av.img{padding:0;overflow:hidden;background:var(--linie-weich)}
 .maapp .mx-av.img img{width:100%;height:100%;object-fit:cover;display:block}
-.maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer}
+.maapp .mx-avb{padding:0;background:none;border:0;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center;flex:none;width:var(--mx-ziel);height:var(--mx-ziel);margin-inline:calc((var(--sp-6) + var(--sp-2) - var(--mx-ziel)) / 2)}
 .maapp .mx-avb .mx-av{pointer-events:none}
 .maapp .mx-vgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .maapp .mx-vd{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-size:var(--mx-fs-xs);min-width:0}
