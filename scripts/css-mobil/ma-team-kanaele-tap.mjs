@@ -16,12 +16,21 @@ const { chromium } = require("playwright");
 const BASIS = process.argv[2] || "http://localhost:5291", AUS = process.argv[3] || null;
 const GROESSEN = [[320, 568], [568, 320], [360, 640], [375, 667], [667, 375], [390, 844], [844, 390], [412, 915], [414, 896], [896, 414], [768, 1024], [1024, 768], [1280, 800], [1920, 1080]];
 
+// Ce qu'un DOIGT peut faire : défiler les seuls conteneurs « auto/scroll » (jamais un
+// overflow:hidden, que seul le code sait défiler — c'est là que la tête se cachait, B1).
 const unterDemFinger = (sel) => {
   const e = document.querySelector(sel); if (!e) return { fehlt: sel };
-  e.scrollIntoView({ behavior: "instant", block: "center" });
+  for (let a = e.parentElement; a; a = a.parentElement) {
+    const cs = getComputedStyle(a);
+    if (!/(auto|scroll)/.test(cs.overflowY)) continue;
+    const r = e.getBoundingClientRect(), q = a.getBoundingClientRect();
+    if (r.top < q.top) a.scrollTop -= q.top - r.top + 8;
+    else if (r.bottom > q.bottom) a.scrollTop += r.bottom - q.bottom + 8;
+  }
   const r = e.getBoundingClientRect();
-  const o = document.elementFromPoint(r.left + Math.min(r.width / 2, 12), r.top + r.height / 2);
-  return { frei: !!o && (o === e || e.contains(o)), wo: o ? o.className || o.tagName : null, h: Math.round(r.height) };
+  const x = r.left + Math.min(r.width / 2, 12), y = r.top + r.height / 2;
+  const o = document.elementFromPoint(x, y);
+  return { frei: !!o && (o === e || e.contains(o)), wo: o ? (typeof o.className === "string" && o.className) || o.tagName : null, x, y, h: Math.round(r.height) };
 };
 
 const b = await chromium.launch(); const aus = {}; let befunde = 0;
@@ -39,7 +48,7 @@ for (const theme of ["light", "dark"]) for (const [w, h] of GROESSEN) {
   const f = await p.evaluate(unterDemFinger, kopf);
   if (f.fehlt || !f.frei) R.push("B1 tête cachée sous " + (f.wo || f.fehlt));
   else {
-    await p.locator(kopf).tap(); await p.waitForTimeout(300);
+    await p.touchscreen.tap(f.x, f.y); await p.waitForTimeout(300);   // vrai tap, au point, sans défilement par le code
     if (!/ausblenden/.test(await p.locator(kopf).innerText())) R.push("B1 le tap n'ouvre pas les Mitglieder");
   }
   for (const [t, hh] of await p.$$eval('[data-anker="team.ma.sakra-kanal.fenster"] button', (bs) => bs.filter((x) => !x.classList.contains("m-x") && x.getBoundingClientRect().width > 2).map((x) => [(x.innerText || "").trim().slice(0, 20), Math.round(x.getBoundingClientRect().height)])))
