@@ -17952,7 +17952,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:664 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -18036,7 +18036,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:664 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -18144,7 +18144,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:664 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -18225,7 +18225,7 @@
     "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -18369,7 +18369,7 @@
     "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -18451,7 +18451,7 @@
     "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -18555,7 +18555,7 @@
     "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -56151,7 +56151,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:664 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",

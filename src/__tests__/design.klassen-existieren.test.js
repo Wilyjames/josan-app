@@ -19,7 +19,11 @@ import { css } from "../styles.js"; import { PW_STIL } from "../components/profi
 import { PROFIL_STIL } from "../modules/ma-profil/profilStil.js"; // MA-C1 : feuille propre au Profil de la palette, posée en <style> (ProfilMaquette)
 
 const SRC = path.resolve(process.cwd(), "src");
-const STYLE = css + PW_STIL + PROFIL_STIL + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
+// donc absentes de `css` — comme PW_STIL. Seules ces deux-là ; une classe sans aucun style reste rouge.
+import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
+import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
+const STYLE = css + PW_STIL + PROFIL_STIL + MA_CABLAGE_CSS + AUDIO_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

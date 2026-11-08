@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · B.ma2 · MJ-V1..V2 (C.rel-dt is3x) — LA VUE EMPRUNTÉE (viewAs, nurLesen)
+//  08.11.2026 · B.ma2 · MJ-V1..V3 (C.rel-dt is3x ; V3 = Termine, branche ma-chat-termin) — LA VUE EMPRUNTÉE (viewAs, nurLesen)
 //  NE MONTRE RIEN DU COMPTE CONNECTÉ.
 //  Les RPC de statut et d'Umfragen répondent pour auth.uid(), donc pour le compte connecté,
 //  pas pour le profil vu. Sous nurLesen, l'écran :
@@ -41,6 +41,8 @@ vi.mock("react", async (orig) => {
 const { default: MeinStatus } = await import("../components/ChatStatus.jsx");
 const { useUmfragen } = await import("../useUmfragen.js");
 const { UmfrageKarte } = await import("../components/ChatUmfrage.jsx");
+const { useTermine } = await import("../useTermine.js");
+const { TerminKarte } = await import("../components/ChatTermin.jsx");
 
 const neu = () => { H.slots = []; H.effekte = []; };
 const runde = (f) => { H.i = 0; const r = f(); const e = H.effekte; H.effekte = []; for (const x of e) x(); return r; };
@@ -67,6 +69,23 @@ async function umfrageNach(nurLesen) {
   await warten();
   const um = runde(() => useUmfragen("s_w45_b0_t1", opts));
   return { um, repo };
+}
+
+const TZEILE = { id: "ter-0001", titel: "Sicherheitsunterweisung", beginn: "2026-11-09T06:00:00Z", ort: "BS-021", von_name: "Anna Arndt",
+  eigene: true, abgesagt: false, zusagen: 3, meine: true, namen: ["Anna", "Ben", "Cem"] };
+function spionTermine() {
+  const rufe = [];
+  return { rufe, lesen: () => { rufe.push("lesen"); return Promise.resolve([TZEILE]); },
+    zusagen: () => { rufe.push("zusagen"); return Promise.resolve(); },
+    absagen: () => { rufe.push("absagen"); return Promise.resolve(); },
+    anlegen: () => { rufe.push("anlegen"); return Promise.resolve(); } };
+}
+async function terminNach(nurLesen) {
+  neu(); const repo = spionTermine();
+  const opts = { stand: 1, ichName: "Anna", repo, nurLesen };
+  runde(() => useTermine("s_w45_b0_t1", opts));
+  await warten();
+  return { ter: runde(() => useTermine("s_w45_b0_t1", opts)), repo };
 }
 
 describe("MJ-V1..V2 · vue empruntée (nurLesen) — rien du compte connecté", () => {
@@ -106,9 +125,24 @@ describe("MJ-V1..V2 · vue empruntée (nurLesen) — rien du compte connecté", 
     expect(html).toContain("Umfrage beenden");
   });
 
+  it("⑤ MJ-V3 · useTermine en nurLesen : pas de « Zugesagt ✓ », pas de « Termin absagen », aucun geste", async () => {
+    const { ter, repo } = await terminNach(true);
+    const t = ter.von("ter-0001");
+    expect(t.zusagen).toBe(3); expect(t.meine).toBe(false); expect(t.eigene).toBe(false);
+    const html = renderToStaticMarkup(<TerminKarte termin={t} gesperrt onZusagen={() => {}} onAbsagen={() => {}} />);
+    expect(html).not.toContain("Zugesagt ✓");
+    expect(html).not.toContain('aria-pressed="true"');
+    expect(html).not.toContain("Termin absagen");
+    await ter.zusagen("ter-0001"); await ter.absagen("ter-0001");
+    expect(repo.rufe.filter((r) => r !== "lesen")).toEqual([]);
+    const auf = await terminNach(false);   // contrôle : hors nurLesen, la Zusage du compte se voit
+    expect(renderToStaticMarkup(<TerminKarte termin={auf.ter.von("ter-0001")} onZusagen={() => {}} onAbsagen={() => {}} />)).toContain("Zugesagt ✓");
+  });
+
   it("④ le fil MA passe nurLesen aux Umfragen et à MeinStatus", () => {
     const jsx = readFileSync(new URL("../components/MaChatSchichten.jsx", import.meta.url), "utf8");
     expect(jsx).toMatch(/useUmfragen\(aktiv\.konvId, \{[^}]*nurLesen/);
+    if (jsx.includes("useTermine(")) expect(jsx).toMatch(/useTermine\(aktiv\.konvId, \{[^}]*nurLesen/);
     expect(jsx).toContain("<MeinStatus tt={tt} nurLesen={nurLesen} />");
   });
 });

@@ -69,9 +69,14 @@ describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eing
   it("das Ziel aus Glocke/LN klappt die Tageskarte auf", () => {
     expect(MAPLAN).toContain('setMcAuf(p=>({...p,[schichtZiel.block+"-"+schichtZiel.tag]:true}))');
   });
-  it("jede Tageskarte trägt mc-zu oder mc-auf (heute offen) und einen Knopf « Details »/« Weniger » mit aria-expanded", () => {
-    expect(MAPLAN).toContain('+((mcAuf[e.block+"-"+e.tag]??isToday)?" mc-auf":" mc-zu")}>');
-    expect(MAPLAN).toMatch(/<button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded=\{!!\(mcAuf\[e\.block\+"-"\+e\.tag\]\?\?isToday\)\}/);
+  // 08.11.2026 · lot r3638-maplan (A odl8) : 2bbbc4ad4b « MA v22 Plan P3 » (jeton 7oz9) ouvre par
+  // défaut, en plus d'aujourd'hui, les cartes « offen » et « geändert » (celles qui attendent une
+  // réponse). Décision voulue (banc ma-v22-plan-p2 P3) : ce banc suit, avec la même exigence exacte.
+  it("jede Tageskarte trägt mc-zu oder mc-auf (heute, offen, geändert offen) und einen Knopf « Details »/« Weniger » mit aria-expanded", () => {
+    const AUF = '(isToday||bst.st==="offen"||bst.st==="geaendert")';
+    expect(MAPLAN).toContain('+((mcAuf[e.block+"-"+e.tag]??' + AUF + ')?" mc-auf":" mc-zu")}>');
+    expect(MAPLAN).toContain('<button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded={!!(mcAuf[e.block+"-"+e.tag]??' + AUF + ')}');
+    expect(MAPLAN).not.toContain("??isToday)"); // un seul défaut : la classe, aria-expanded, le libellé et la bascule ne divergent pas
     expect(MAPLAN).toContain('tt("Weniger"):tt("Details")');
   });
   it("eingeklappt bleiben Kopf, Funktion, offene Antwort, Warnung und Richtigstellung sichtbar ; PSA, LN, Ist, Problem … nur aufgeklappt — im DOM bleibt alles", () => {

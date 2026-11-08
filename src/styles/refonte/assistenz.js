@@ -283,4 +283,12 @@ ${EF} .ef-e-kopf{margin:0 -14px;padding:12px 14px;border-radius:15px 15px 0 0}
 ${EF} .ef-f{min-height:44px}
 ${EF} .ef-btn{min-height:44px}
 }
+/* == ANKER-css-seite-lage == À 1024 px la barre latérale laisse 692 px : les deux cartes « Heute im
+   Einsatz » et « Jetzt erledigen » côte à côte (392 et 280 px) coupaient les mots en plein milieu
+   (« Zweibrüc-ken », « Leistungsnach-weise »). Jusqu à 1279 px elles se suivent, chacune pleine largeur ;
+   à partir de 1280 px, la grille 7/5 de la maison revient. */
+@media (min-width:1024px) and (max-width:1279px){
+${LAGE} .sx-raster:not(.sx-raster-eins){grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-css-seite-lage ---- */
 `;

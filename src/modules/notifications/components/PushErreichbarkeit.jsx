@@ -18,7 +18,7 @@ export default function PushErreichbarkeit({ aktiv = false }) {
   const geraet = ohneGeraet(q.data);
   const konto = ohneKonto(q.data);
   return (
-    <details className="nc-erreichbarkeit" data-anker="glocke.push-erreichbarkeit">
+    <details data-anker="glocke.push-erreichbarkeit">
       <summary>📵 {tt(satz.text)}</summary>
       {geraet.length > 0 && (<div className="nc-x"><b>{tt("Kein Handy verbunden")}</b> ({geraet.length}) : {geraet.map((e) => e.name).join(", ")}</div>)}
       {konto.length > 0 && (<div className="nc-x"><b>{tt("Kein App-Konto")}</b> ({konto.length}) : {konto.map((e) => e.name).join(", ")} — {tt("ihre Benachrichtigungen gehen an die Verwaltung")}</div>)}

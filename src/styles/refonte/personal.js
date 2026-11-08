@@ -133,4 +133,29 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-med .kf-item-t{min-width:0;overflow-wrap:break-word}
 .rf-personal-med .kf-item-h .btn-ghost.sm{min-height:28px;border-radius:8px}
 @media (max-width:640px){.rf-personal-med .kf-liste>.kf-item:not(.blau){padding:12px 14px}.rf-personal-med .kf-item-h .btn-ghost.sm{min-height:44px}}
+/* == ANKER-css-seite-dokumente == La matrice Mitarbeiter × Dokumenttyp : la première colonne porte
+   le nom, sa pastille et la phrase du verrou ; à 142 px elle montait en serpent de cinq lignes (au bureau ; au téléphone la colonne collante garde son plafond de 45vw). Les
+   têtes de colonne longues (Prüfungsschein …) prennent une largeur où elles tiennent en trois lignes.
+   La table défile déjà dans son cadre (.table-scroll) : rien ne déborde de la page. */
+@media (min-width:621px){
+ .rf-personal-dok .table-scroll .tbl .vw-ma-zeile>td.b:first-child{min-width:260px}
+ .rf-personal-dok .table-scroll .tbl>thead>tr>th:not(:first-child){min-width:180px}
+}
+/* ---- fin ANKER-css-seite-dokumente ---- */
+/* == ANKER-css-seite-kosten == La colonne Zuordnung (« 🏗 Bahnhof Bruchsal · nicht mehr vorhanden »)
+   montait sur quatre lignes dans 115 px ; au bureau elle prend 200 px, la table défile dans son cadre.
+   Au téléphone, la table est en fiches : rien n y change. */
+@media (min-width:621px){
+ .rf-personal-kosten .kos-bereich .tbl>tbody>tr>td.kos-zuord{min-width:200px}
+}
+/* ---- fin ANKER-css-seite-kosten ---- */
+/* == ANKER-css-seite-personal-zahlen == Personal (PSA & Kleidung, Kosten, Schulungen …) : les chiffres
+   (.kf-lt-betraege) en une bande à filets pleine largeur au lieu de tuiles posées à gauche. Le filet est le
+   fond du cadre vu à travers un interstice de 1 px : il reste juste quand la bande passe à la ligne. */
+.shell ${R} .kf-lt-betraege{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden}
+.shell ${R} .kf-lt-betraege>.kf-lt-b,.shell ${R} .kf-lt-betraege>.kf-lt-b.frei{flex:1 1 calc(25% - 1px);min-width:0;max-width:none;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+@media (max-width:640px){
+ .shell ${R} .kf-lt-betraege>.kf-lt-b,.shell ${R} .kf-lt-betraege>.kf-lt-b.frei{flex-basis:calc(50% - 1px)}
+}
+/* ---- fin ANKER-css-seite-personal-zahlen ---- */
 `;
