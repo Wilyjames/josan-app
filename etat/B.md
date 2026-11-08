@@ -1488,3 +1488,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - k4 hjw7 : trait 1 px (calc(--sp-1)/4) c1 L32 + c2 L61 → B.c1-g.
 - 5 fenêtres relancées : B1-r8, B3 (échéance 13:06Z), B.ks3-f, B.c1-g, B.gs.
 - 12:55Z : B.gs RENDU 94ad6cf52f (casse + alias, 4 mutants, gate-sweep identique sur 1c0e) relayé cets/A → ARCHIVÉE. Ouvertes : B3, B1-r8, B.ks3-f, B.c1-g.
+- 12:56Z : css fxwi ACCEPTE le Profil ; mineurs C2-1/2/3 et c1 (Schrift 44, cases 320) → B.c1-g. Coque avatar (1b).
