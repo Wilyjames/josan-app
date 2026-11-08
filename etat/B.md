@@ -1381,3 +1381,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 
 ## 09:56Z
 - STAGING 8af76ac805 (250900 posé, ② posé) → nouvelle base diffusée. komm-serveur-2 : décisions B ACCEPTÉES par A. B1-r6 : fusion coque f1147cd749 (jetons sombres, or sombre) + MaTeamHeld étiquette/filigrane + remesure sombre. B.dispo : M1 saut citation (banc + mutant). B3 : fusion coque + base, remesure or sombre, RENDU.
+- 10:05Z B1-r6 e52ce1643f : cets ACCEPTÉ, css responsive ACCEPTÉ (pastilles sombres 1,9:1), k4 ROUGE 7,07/7,09 → part B1 (A xdjr : réserve ≈0, tête bureau, bord colonne, initiales, coque 6e5c971faa). B.dispo : 6ics E2/E3 + M1.
