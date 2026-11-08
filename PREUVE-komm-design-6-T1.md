@@ -67,3 +67,9 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - klassen +7 :
     - 6 classes km-* / typanh sont DÉFINIES dans komm/kommRahmen.css, une feuille que le banc ne lit pas ;
     - `.qreact` (KommTeam.jsx) n'est définie NULLE PART.
+
+## KOMM tête 4 · 92e7ba8dc8 (C vf6c / A bb4m)
+- Delta : komm-vertrag (+55), KommRubriken, KommTeam, kommRahmen.css (+26). 0 hex, 0 fontSize, 0 nouveau style en ligne. Les px de kommRahmen.css sont de la géométrie (44px cibles, 520/760/1000px seuils) ; aucune taille de police.
+- Bancs dispoteam + lib/demo + team-aufgaben + termin : 352/352 (+1 sauté). Ici, le banc de perf modern-browser ① est vert.
+- Charte contre la base fe359b50aa (1/34) : tête klassen 9, schrift 35 → INCHANGÉ (MAJEUR-1 de 0cxj), plus `.km-regeln-btn` (nouvelle, dans kommRahmen.css, que le banc ne lit pas).
+- modern-browser ① : rend DispoTeamPanel.jsx, que l'historique KOMM a modifié (komm t1c fdec110807 et suivants). Le dire « hors KOMM » est donc approximatif ; c'est un banc de perf qui ne rougit que sous charge.
