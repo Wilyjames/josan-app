@@ -161,4 +161,34 @@ ${alle(".seg2", "display:flex;max-width:100%")}
 ${alle(".seg2>button,.chip-pick", "min-height:44px")}
 ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item .btn-ghost,.sec .btn-prim,.plan-toolbar .btn-prim,.kf-lt-akt .btn-prim,.kf-item .btn-prim", "min-height:44px")}
 }
+
+/* == ANKER-css-seite-material == 08.11.2026, le propriétaire : « corrige tout Material ». Rien n'est retiré ni caché.
+   ① Les chiffres (Lager : Artikel im Lager, aktuell draußen, unter Mindest, Lagerwert ; QR : Artikelarten draußen …)
+      ne s'empilent plus en tuiles : une seule bande calme, un filet entre deux chiffres (2 × 2 au téléphone).
+   ② Les filtres (Baustelle, Status, Kategorie, Zeitraum) : pastilles plus basses au bureau (44 px gardés au toucher).
+   ③ Une rangée de gestes d'un porteur (Zurücknehmen, stornieren, Transferieren, contact) : même hauteur, même
+      surface ; le contact n'est plus un carré vert plein, son vert passe dans l'encre et le filet.
+   ④ « Kein Material erfasst » : la case vide se resserre au lieu d'un grand cadre pointillé par Baustelle. */
+.shell .mat-mod .kf-lt-betraege,.shell .mat-verf .kpis{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b,.shell .mat-verf .kpis>.kpi{flex:1 1 160px;min-width:0;margin:0;padding:12px 18px;border:0;border-left:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b:first-child,.shell .mat-verf .kpis>.kpi:first-child{border-left:0}
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b.frei{background:transparent}
+.shell .mat-verf .kpis>.kpi.klickbar:hover{background:var(--flaeche-tief);box-shadow:none}
+.shell .mat-verf .kpis>.kpi .kv,.shell .mat-mod .kf-lt-betraege>.kf-lt-b b{font-size:var(--t-display);line-height:var(--lh-eng)}
+.shell :is(.mat-mod,.mat-verf) .kf-lt-akt .contact-actions{gap:var(--sp-2)}
+.shell :is(.mat-mod,.mat-verf) .kf-lt-akt .contact-actions :is(.ca-wa,.ca-tel,.ca-mail){background:var(--flaeche);color:var(--st-ok);border:1px solid var(--linie-stark);box-shadow:none}
+.shell :is(.mat-mod,.mat-verf) .kf-lt-akt .contact-actions :is(.ca-wa,.ca-tel,.ca-mail):hover{border-color:var(--st-ok)}
+.shell .mat-mod .sec-b>.empty,.shell .mat-verf .sec-b>.empty{padding:var(--sp-3) var(--sp-4);min-height:0}
+/* ⑤ « Material je Baustelle » : Rückgabe / Ausgabe toujours à droite de la ligne, même quand les pastilles la font
+   passer à la ligne (avant : tantôt à droite, tantôt à gauche en dessous, selon la longueur). */
+.shell .mat-verf .kf-item-h>.kf-lt-akt{margin-left:auto}
+@media screen and (min-width:621px){
+.shell .mat-mod .aufg-filter .chip-pick{min-height:34px;padding:4px 12px}
+}
+@media (max-width:620px){
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b,.shell .mat-verf .kpis>.kpi{flex:1 1 50%;border-left:0;border-top:1px solid var(--linie-weich)}
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b:nth-child(-n+2),.shell .mat-verf .kpis>.kpi:nth-child(-n+2){border-top:0}
+.shell .mat-mod .kf-lt-betraege>.kf-lt-b:nth-child(2n),.shell .mat-verf .kpis>.kpi:nth-child(2n){border-left:1px solid var(--linie-weich)}
+}
+/* ---- fin ANKER-css-seite-material ---- */
 `;
