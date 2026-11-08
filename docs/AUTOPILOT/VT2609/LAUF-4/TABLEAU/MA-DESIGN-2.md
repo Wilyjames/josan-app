@@ -27,6 +27,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · MESURE FINALE coque complète 70a027a442 : tél. Plan 5,74 % / Stunden 10,93 % ; bureau Plan 10,96 % / Stunden 10,38 %. Images coque-*-390/1440.jpg. RENDU → A (relecture C).
 - 08.11 · MA-DESIGN-2b · coque 0908ee339e (marges) ; Stunden : verplant, Stundenkonto 1 ligne, Baustelle « … ». Stunden tél. 12,11 % ; bureau liste 7,66 / panneau 9,39 %.
 - 08.11 · MA-DESIGN-2b · contrôle sombre 390/1440 + clair 768/1024 (casses = palette 1b : .mx-sc-a, .mx-mst, .mx-num) ; lignes App.jsx : L376, L1458, L20005, L20011, L20494, L20784, L21217.
+- 08.11 · MA-DESIGN-2b · 410d2a6bc3 · coque f34eb327dd fusionnée ; useBreit (breit.js) 1024 → 1200 px : une colonne de 1024 à 1199, deux dès 1200 ; sombre 1100/1440 vérifié. Bancs 59/59, ESLint 0, App.jsx 22520.
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
