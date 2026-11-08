@@ -29,3 +29,6 @@ Base : coque claude/ma-design @ 10789cc699 + hotfix 0b072c4552 + claude/ma-desig
 
 ## Bancs (EXIT nus)
 maTeamB1 + maTeamB2 + chat + maHeute + audit-schirm-rendu + schrift : 1 rouge, ChatTermin (KOMM-10) ; tap-team 28/28 EXIT=0 ; scroll-bureau, klick-team, palette-kein-rpc, kontrast-dunkel EXIT=0 ; ESLint 0.
+
+## Rouge hérité de la coque (non touché)
+gate-sweep (dokumentAblage.unterschreiben : WRONG ACTOR et LIVE RIGHT REMOVED passent de gruen à ohne) : ROUGE sur toutes les coques depuis bb70929fc8, rouge aussi sur la coque seule. Propriétaire 1b (C a76j/a73j). Ni le banc ni sa liste ne sont touchés ici.
