@@ -24,7 +24,7 @@ describe("MA-DESIGN-2b · Plan, semaine vide → Meine Verfügbarkeit (M6)", () 
     expect(leer({ onProfil: () => {} })).toContain("Meine Verfügbarkeit");
     expect(leer({})).not.toContain('data-anker="ma-plan-verfuegbarkeit"');
     expect(PLAN).toContain(KNOPF);
-    expect(PLAN.match(/<Leer onProfil=\{k\.onProfil \|\| null\} \/>/g)).toHaveLength(2);
+    expect(PLAN.match(/<Leer onProfil=\{k\.nurLesen \? null : k\.onProfil \|\| null\} \/>/g)).toHaveLength(2);   // absent sous nurLesen (k4 48pl)
     expect(MQ2_MANQUE_PLAN.some((x) => /Meine Verfügbarkeit/.test(x))).toBe(false);
     expect(MQ2_CSS).toContain(".maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:calc(var(--sp-7) - var(--sp-1))");   // cible 44, en jetons
     // le clic : le corps du bouton appelle onProfil("ma-verfuegbarkeit")

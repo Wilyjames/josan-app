@@ -31,6 +31,9 @@ import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js";
 
+/** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
+const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
+
 /** Was die Palette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
 export const MQ2_MANQUE_PLAN = Object.freeze([
@@ -143,7 +146,9 @@ export function Plan({ k }) {
   const vorbeiWoche = !!(sonntag && isoDay(sonntag) < heuteIso);
   const ns = week ? best.neueSeit() : { neue: [] };
   const neuIds = new Set((ns.neue || []).map((e) => e.id));
-  const gesperrt = bstBusy || nurLesen || !wocheFreigegeben;
+  // un bouton désactivé dit pourquoi (B.rouges, audit-knopf-ohne-grund) : `gesperrt` est le MOTIF, vide si libre
+  const gesperrt = nurLesen ? tt(MA_ANSICHT_SPERRWORT) : !wocheFreigegeben ? tt("Diese Woche ist noch nicht freigegeben")
+    : bstBusy ? tt("Wird gespeichert …") : "";
   const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
   const geplantN = eins.filter(geplanteSchicht).length;   // wie `total` : eine stornierte Schicht zählt nicht
 
@@ -158,20 +163,20 @@ export function Plan({ k }) {
 
   const kopf = week && (
     <div className="mx-wk">
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} title={wi === 0 ? tt("Keine frühere Woche im Plan") : ""} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : ""} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.onProfil || null} /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.onProfil || null} /><div className="mx-q-luft" /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -195,7 +200,7 @@ export function Plan({ k }) {
               <b>{faellig} {faellig === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")}</b>
               <small>{!wocheFreigegeben ? tt("Der Plan ist noch nicht freigegeben.") : tt("Die Einsatzleitung sieht deine Antwort sofort.")}</small>
             </span>
-            <button className="mx-btn pri" disabled={gesperrt} onClick={wocheOk}>✓✓ {tt("Ganze Woche bestätigen")}</button>
+            <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt("Ganze Woche bestätigen")}</button>
           </div>
         )}
         {(faellig > 0 || nurUnbest) && (
@@ -247,12 +252,11 @@ export function Plan({ k }) {
         {" "}
         <div className="mx-pl-foot">
           <button onClick={ics}>{KAL}⏰ {tt("Wecker laden (.ics)")}</button>
-          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen}>{GLOCKE}{notif === "aktiv" ? "🔔" : "🔕"} {tt("Push aufs Handy")}</button>
+          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}{notif === "aktiv" ? "🔔" : "🔕"} {tt("Push aufs Handy")}</button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
         {/* sakraTeil (Zeiterfassung — mein Team) : dans le Schichtblatt de la Schicht du jour où l'on est Sakra (plan.png n'a rien sous la semaine) */}
-        <div className="mx-q-luft" />
         </div>
         {rechts && (
           <div className="mx-col">
@@ -382,7 +386,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
             </span>
             {(!lnRec || lnRec.st === "abgelehnt") && (
               <>
-                <button data-anker="mitarbeiter-ln" className="mx-mini gold" disabled={nurLesen} onClick={() => {
+                <button data-anker="mitarbeiter-ln" className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => {
                   const anr = (week.blocks[e.block] && week.blocks[e.block].days[d] && week.blocks[e.block].days[d].anr) || "";
                   const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
@@ -399,9 +403,9 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
         <>
           {" "}
           <div className="mx-sc-a">
-            <button className="mx-sa no" disabled={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
-            <button className="mx-sa q" disabled={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
-            <button className="mx-sa ok" disabled={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
+            <button className="mx-sa no" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
+            <button className="mx-sa q" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
+            <button className="mx-sa ok" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
           </div>
         </>
       )}
@@ -441,11 +445,11 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
         : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
       {!f.binFahrer && !f.abgesagt && (
         <div className="mx-fg-a">
-          {!f.zugesagt && <button className="mx-btn gold" data-anker="ma-plan-fg-komme" disabled={nurLesen} onClick={los(fgKommen)}>✓ {tt("Ich komme")}</button>}
-          <button className="mx-btn line" data-anker="ma-plan-fg-absage" disabled={nurLesen} onClick={los(fgAbsagen)}>↩ {tt("Kann nicht mitfahren")}</button>
+          {!f.zugesagt && <button className="mx-btn gold" data-anker="ma-plan-fg-komme" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgKommen)}>✓ {tt("Ich komme")}</button>}
+          <button className="mx-btn line" data-anker="ma-plan-fg-absage" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgAbsagen)}>↩ {tt("Kann nicht mitfahren")}</button>
         </div>
       )}
-      <button className="mx-lnk" data-anker="ma-plan-fg-problem" disabled={nurLesen} onClick={los(fgProblem)}>{tt("Problem melden")}</button>
+      <button className="mx-lnk" data-anker="ma-plan-fg-problem" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgProblem)}>{tt("Problem melden")}</button>
     </div>
   );
 }
@@ -595,7 +599,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
               {[["unterwegs", "🚗 unterwegs"], ["vorort", "🟢 vor Ort"], ["feierabend", "🏁 feierabend"]].map(([s, l]) => (
-                <button key={s} aria-pressed={!!(anw && anw.st === s)} disabled={nurLesen}
+                <button key={s} aria-pressed={!!(anw && anw.st === s)} disabled={nurLesen} title={lesenGrund(nurLesen)}
                   data-anker={"ma-anwesenheit-" + s} data-schicht={e.id} data-baustelle={e.baustelle || ""} data-uhrzeit={e.uhrzeit || ""}
                   onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast })}>{tt(l)}</button>
               ))}
@@ -611,7 +615,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
                       <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b></span>
                       <span className="mx-pres">
                         {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
-                          <button key={s} aria-pressed={st2 === s} disabled={nurLesen}
+                          <button key={s} aria-pressed={st2 === s} disabled={nurLesen} title={lesenGrund(nurLesen)}
                             onClick={() => sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen })}>{ic} {tt(s)}</button>
                         ))}
                       </span>
@@ -628,13 +632,13 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
               {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
-              <button className="mx-mini gold" disabled={nurLesen} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>
+              <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>
             </div>
             {istAuf && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
-                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} onChange={(ev) => setVon(ev.target.value)} /></label>
-                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" onClick={() => { Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
+                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
+                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (
@@ -643,16 +647,16 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
                   <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}</b>
                   {lnZu ? <small>🔒 {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
-                  <button className="mx-mini" disabled={nurLesen} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
+                  <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
                 )}
                 {(!lnRec || lnRec.st === "abgelehnt") && (
                   <>
-                    <button data-anker="mitarbeiter-ln" className="mx-mini gold" disabled={nurLesen} onClick={() => {
+                    <button data-anker="mitarbeiter-ln" className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => {
                       const anr = (week.blocks[e.block] && week.blocks[e.block].days[d] && week.blocks[e.block].days[d].anr) || "";
                       const i2 = dd ? isoDay(dd) : isoDay(new Date());
                       setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                     }}>{tt("hochladen")}</button>
-                    <button className="mx-mini" disabled={nurLesen} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>
+                    <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>
                   </>
                 )}
               </div>
@@ -665,23 +669,23 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           <details className="mx-sd-sec acc mx-q-stretch">
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
             <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
-            <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} data-anker="mitarbeiter-psa" data-id={e.id}
+            <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} title={lesenGrund(nurLesen)} data-anker="mitarbeiter-psa" data-id={e.id}
               onClick={() => setPsaq({ ...psaq, [e.id]: psaq[e.id] ? undefined : { ts: new Date().toISOString(), name } })}><i />{tt("PSA vollständig — hiermit bestätigt")}</button>
             <div className="mx-safe">{safe.map((x, i) => <div key={i}>{tt(x)}</div>)}</div>
           </details>
         )}
         {binSakra && heute && k.sakraTeil}
         <div className="mx-sd-links mx-q-links">
-          {geplant && <button disabled={nurLesen} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
+          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
+          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>
       {antwortBar && (
         <div className="mx-sh-f">
-          <button className="mx-btn line" disabled={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
-          <button className="mx-btn line" disabled={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
-          <button className="mx-btn pri" disabled={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
+          <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
+          <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
+          <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
         </div>
       )}
     </>
@@ -701,7 +705,7 @@ function NotfallBlatt({ k, onClose }) {
       <div className="mx-sh-b" data-anker="mitarbeiter-notfall">
         <a className="mx-btn gold full" href="tel:112">112</a>
         {chef && <a className="mx-btn line full" href={"tel:+" + normTel(chef)}>{tt("Geschäftsführung anrufen")}</a>}
-        <button className="mx-btn line full" disabled={nurLesen} onClick={() => standortSenden({ name, me, setMsgs, toast })}>📍 {tt("Meinen Standort senden")}</button>
+        <button className="mx-btn line full" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => standortSenden({ name, me, setMsgs, toast })}>📍 {tt("Meinen Standort senden")}</button>
       </div>
     </>
   );
