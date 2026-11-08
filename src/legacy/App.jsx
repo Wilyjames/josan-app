@@ -735,7 +735,7 @@ import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/b
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
-import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx"; import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -19911,12 +19911,12 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         « ouvrir l'onglet Heute » : sans ancre sur l'onglet, ce premier geste
         ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
         libellé, qui change avec la langue. */}
-    <nav className="tabbar" data-anker="ma-tabbar">
-      {[["heute",tt("Heute"),<Ic key="haus" d={<><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></>}/>],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
-        <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
+    {(()=>{const maPastille=(id,klasse)=>(<>
           {id==="chat"&&<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>}{id==="plan"&&<MaCab.PlanPastille data={data} name={name} freigegeben={(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})} ausser={(e)=>{const w=data.weeks.find(x=>x.tag===e.weekTag);return !!(w&&abs&&isAbsent(abs,name,dayDate(w.monday,e.tag)));}}/>}{id==="tank"&&<MaCab.TankPastille me={me}/>}
-          {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
-    </nav>
+          {id==="material"&&maMatOffen>0&&<i className={klasse||"tab-badge"}>{maMatOffen}</i>}</>);
+      return MA_NAV_NEU?<MaNav tab={tab} setTab={setTab} name={name} pastille={maPastille}/>:<nav className="tabbar" data-anker="ma-tabbar">{[["heute",tt("Heute"),<Ic key="haus" d={<><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></>}/>],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
+        <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>{maPastille(id)}</button>))}
+    </nav>;})()}
     <div className="macontent" data-ma-tab={tab}>
       {/* n°303 · Wortlaut 162 — « masqués ou inertes, AVEC UN MOT QUI DIT
           POURQUOI ». Le mot est ici, une fois, en haut de l'écran : il nomme

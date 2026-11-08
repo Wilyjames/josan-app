@@ -49,6 +49,16 @@ describe("MaNav · bureau (≥ 1024 px) : le menu de gauche .mx-side", () => {
   });
 });
 
+describe("MaNav · la classe des pastilles passe par le contexte (texte d'App.jsx inchangé)", () => {
+  it("une Pastille sans `klasse` placée par MaNav prend mx-bdg / mx-bdg g ; hors de MaNav, tab-badge", () => {
+    const html = renderToStaticMarkup(<MaNav tab="heute" setTab={() => {}} breit={false}
+      pastille={(id) => <Pastille n={ZAHLEN[id] || 0} anker={"p-" + id} />} />);
+    expect(html).toContain('<i class="mx-bdg" data-anker="p-chat">7</i>');
+    expect(html).toContain('<i class="mx-bdg g" data-anker="p-tank">2</i>');
+    expect(renderToStaticMarkup(<Pastille n={2} anker="p" />)).toBe('<i class="tab-badge" data-anker="p">2</i>');
+  });
+});
+
 describe("bascule", () => {
   it("MA_NAV_NEU est un booléen (true : la palette ; false : repli sur l'ancienne barre)", () => {
     expect(typeof MA_NAV_NEU).toBe("boolean");

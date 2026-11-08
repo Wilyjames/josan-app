@@ -5,13 +5,15 @@
 //   · ≥ 1024 px : le menu de gauche `.mx-side` (logo JOSAN, 6 onglets, profil),
 //     décision de A / Wilfrid du 08.11 (INTEGRATION.md).
 //  Une seule forme est montée à la fois : les pastilles (hooks et abonnements)
-//  ne tournent jamais en double. Elles viennent de l'appelant (`pastille(id, klasse)`) :
+//  ne tournent jamais en double. Elles viennent de l'appelant (`pastille(id, klasse)`) ; leur classe passe
+//  aussi par PastilleKlasseKontext (les Pastille de TabBadges la lisent) :
 //  le module ne sait rien des données, il ne fait que les placer.
 //  Classes : seulement celles de la palette (mx-*), sous .maapp (feuille de A1).
 // ============================================================
 import { tt } from "../../i18n.js";
 import { MaTabIcon } from "./MaTabIcon.jsx";
 import { MA_NAV_TABS, pastilleKlasse, profilKuerzel, useMaNavBreit } from "./maNavLogik.js";
+import { PastilleKlasseKontext } from "./pastilleKontext.js";
 
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
   const breitMedia = useMaNavBreit();
@@ -19,7 +21,7 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
   const knopf = (id, l, seitlich) => (
     <button key={id} type="button" aria-current={tab === id ? "page" : undefined}
       data-anker={"ma-tab-" + id} onClick={() => setTab && setTab(id)}>
-      <MaTabIcon id={id} />{seitlich ? tt(l) : <span>{tt(l)}</span>}{pastille(id, pastilleKlasse(id))}
+      <MaTabIcon id={id} />{seitlich ? tt(l) : <span>{tt(l)}</span>}<PastilleKlasseKontext.Provider value={pastilleKlasse(id)}>{pastille(id, pastilleKlasse(id))}</PastilleKlasseKontext.Provider>
     </button>
   );
   if (breit) {

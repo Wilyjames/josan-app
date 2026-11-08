@@ -8,10 +8,11 @@
 //    chats de Baustelle (useSchichtUnread) et fils d'Abteilung.
 //  Chaque pastille est un composant : ses hooks restent chez elle, la barre
 //  de App.jsx ne gagne aucune ligne. Lire un compte ne marque rien comme lu.
-//  B2 (08.11) : `klasse` optionnelle (défaut « tab-badge », inchangé) — la
-//  navigation de la palette (maTabbar/MaNav.jsx) y passe « mx-bdg » / « mx-bdg g ».
+//  B2 (08.11) : la classe vient de la navigation qui place la pastille
+//  (contexte PastilleKlasseKontext, fourni par maTabbar/MaNav.jsx : « mx-bdg » /
+//  « mx-bdg g ») ou de `klasse` ; sans l'un ni l'autre, « tab-badge » comme avant.
 // ============================================================
-import { useMemo } from "react";
+import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
 import { useBestaetigung } from "../../bestaetigung/hooks.js";
@@ -19,29 +20,31 @@ import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 import { teamUngelesenSumme } from "../logic.js";
+import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js";
 
-export function Pastille({ n, anker, klasse = "tab-badge" }) {
+export function Pastille({ n, anker, klasse = null }) {
+  const vomOrt = useContext(PastilleKlasseKontext);
   const z = Number(n) || 0;
   if (z <= 0) return null;
-  return <i className={klasse} data-anker={anker}>{z > 99 ? "99+" : z}</i>;
+  return <i className={klasse || vomOrt || "tab-badge"} data-anker={anker}>{z > 99 ? "99+" : z}</i>;
 }
 
-export function TankPastille({ me, klasse }) {
+export function TankPastille({ me }) {
   const kf = useKraftstoff(me);
   const n = useMemo(() => tankUebersicht({ anfragen: kf.anfragen }).fehlt.length, [kf.anfragen]);
-  return <Pastille n={n} anker="ma-tab-tank-badge" klasse={klasse} />;
+  return <Pastille n={n} anker="ma-tab-tank-badge" />;
 }
 
-export function TeamPastille({ data, name, me, dispo = 0, klasse }) {
+export function TeamPastille({ data, name, me, dispo = 0 }) {
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
   const abt = useMeineAbteilungsFaeden(name, michId, 0);
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" klasse={klasse} />;
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" />;
 }
 
-export function PlanPastille({ data, name, ausser = null, freigegeben = null, klasse }) {
+export function PlanPastille({ data, name, ausser = null, freigegeben = null }) {
   const week = useMemo(() => {
     const i = data && Array.isArray(data.weeks) ? weekIndexForDate(data, new Date()) : -1;
     return i >= 0 ? data.weeks[i] : null;
@@ -50,5 +53,5 @@ export function PlanPastille({ data, name, ausser = null, freigegeben = null, kl
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
   const offen = week && typeof freigegeben === "function" && !freigegeben(week) ? 0 : liste.faellige.length + liste.aktualisiert.length;
-  return <Pastille n={offen} anker="ma-tab-plan-badge" klasse={klasse} />;
+  return <Pastille n={offen} anker="ma-tab-plan-badge" />;
 }
