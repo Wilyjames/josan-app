@@ -16,3 +16,13 @@ Relecteur : C.rel-cets · 08.11. Base fe359b50aa et prod ancêtres. 2b 8384f4e76
 
 ## Constat principal
 G1 : le compte et la ligne sont gardés chacun de leur côté (① sur geaenderteSchichten, ② sur heuteBasis avec un `lage` fait à la main), mais le CÂBLAGE (horizon « woche » de lageMitarbeiter) ne l'est pas. Si on le coupe, « eine davon geändert » n'apparaît plus jamais, et tout reste vert.
+
+## Tête bb70929fc8 (C hvlf / A 2mut) — c85435985e, d90560a4d6, bb70929fc8
+- 426/426 VERTS, dont design.schrift-einheitlich et design.klassen-existieren : la charte est entièrement verte. App.jsx 22520.
+- maHeute/stil.js et MaTeamHeld.jsx passent en `var(--mx-fs-N)` : jetons définis à la racine `.maapp` (ma-app.js:9), y compris --mx-fs-12-5. Toutes leurs règles sont sous `.maapp` → aucune règle sans jeton défini.
+- Mutants :
+  - G1 câblage `geaendert: 0` → TUÉ (heute-geaendert ③ de bout en bout) ;
+  - G3 plafond retiré → TUÉ (②) ;
+  - H2 `.chat-fab` en dur → TUÉ (ma-tabbar-hoehe ②) ;
+  - S1 `font-size:12px` remis dans stil.js → TUÉ (schrift).
+→ MAJEUR y8d2 LEVÉ, ainsi que les Mineurs.
