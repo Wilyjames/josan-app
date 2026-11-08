@@ -29,7 +29,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
                 </svg>
               </span>
               <span>
-                <b>Leistungsnachweis</b>
+                <b>Leistungs&shy;nachweis</b>
                 <small>an LN-Management</small>
               </span>
             </button>
@@ -205,7 +205,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
             <div className="mx-fld">
               <label className="mx-fld">
                 <span>
-                  Ab
+                  Krank von
                   <i>*</i>
                 </span>
                 <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" />
