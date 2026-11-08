@@ -1,7 +1,7 @@
 // ============================================================
 //  08.11.2026 · LAUF 4 · B2 — LES SOUS-ÉCRANS TEAM DU MA, montés dans le conteneur de B1-r
-//  (MONTAGE-SOUS-ECRANS.md) : `art` = "gruppe" (fil + fiche Info) | "sakra" (Sakra-Kanal).
-//  Le Schwarzes Brett suit dans ce même fichier. Feuilles de B1-r importées sans modification.
+//  (MONTAGE-SOUS-ECRANS.md) : `art` = "gruppe" (fil + fiche Info) | "sakra" (Sakra-Kanal)
+//  | "brett" (Schwarzes Brett). Feuilles de B1-r importées sans modification.
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
@@ -15,6 +15,10 @@ import { useMaGruppe } from "./useMaGruppe.js";
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
+import TeamBrett from "./TeamBrett.jsx";
+import { maBrettAnsicht } from "./maBrettAnsicht.js";
+import { useAnschlaege } from "../anschlaege/hooks.js";
+import { frage } from "../../lib/frage.js";
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
 
@@ -65,8 +69,36 @@ function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 
-export default function MaTeamUnterSchirm({ art, id, me = null, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
+function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
+  const [uhr] = useState(() => jetzt || new Date().toISOString());
+  const name = (me && me.name) || ""; const meId = (me && me.id) || null;
+  const leser = useMemo(() => ({ istDispo: false, istSakra: !!istSakra, id: meId, name }), [istSakra, meId, name]);
+  const an = useAnschlaege(leser);
+  const ansicht = useMemo(() => maBrettAnsicht(an.liste, { lesungen: an.lesungen, leserId: an.leserId, jetzt: uhr }),
+    [an.liste, an.lesungen, an.leserId, uhr]);
+  const [laeuft, setLaeuft] = useState(null);
+  const [hinweis, setHinweis] = useState(null);
+  const mitLauf = async (aid, f) => {
+    setLaeuft(aid);
+    try { await f(); setHinweis(null); } catch (e) { setHinweis((e && e.message) || "Speichern fehlgeschlagen."); } finally { setLaeuft(null); }
+  };
+  // n°302 : en viewAs aucun bouton ne se monte ; la garde est redoublée ici.
+  const onBestaetigen = (aid) => (nurLesen ? undefined : mitLauf(aid, () => an.alsGelesen(aid)));
+  const onZuruecknehmen = async (aid, titel) => {
+    if (nurLesen) return;
+    const r = await frage({ titel: "Lesebestätigung zurücknehmen?", text: titel,
+      details: "Die Unterschrift „gelesen & verstanden“ wird entfernt. Sie entsteht nur durch ein erneutes Bestätigen wieder, mit dem heutigen Datum.",
+      gefahr: true, eingabe: { label: "Grund (Pflicht)", pflicht: true }, okLabel: "Ja, Bestätigung zurücknehmen" });
+    if (!r || !r.ok) return;
+    await mitLauf(aid, () => an.lesungZuruecknehmen(aid, null, r.text));
+  };
+  return <TeamBrett ansicht={ansicht} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
+    onBestaetigen={onBestaetigen} onZuruecknehmen={onZuruecknehmen} onZurueck={onZurueck} />;
+}
+
+export default function MaTeamUnterSchirm({ art, id, me = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
   if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "sakra") return <SakraSchirm me={me} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
   return null;
 }

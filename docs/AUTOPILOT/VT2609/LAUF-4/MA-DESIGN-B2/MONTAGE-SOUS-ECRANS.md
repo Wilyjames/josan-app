@@ -18,3 +18,12 @@ Ligne proposée dans le conteneur de B1-r (son fichier, il la pose) :
 `MaTeamUnterSchirm` (src/modules/maTeamB2/) n'est écrit qu'après la régénération des JSX bruts
 (html-zu-jsx.cjs L69, correction de B1-r attendue) : la structure et les classes viennent du brut,
 seuls les branchements ci-dessus y entrent. « Gruppe verlassen » : inactif avec son mot, RPC serveur absente.
+
+**08.11 — écrit (claude/ma-design-b2).** `MaTeamUnterSchirm` monte les trois sous-écrans :
+
+```jsx
+<MaTeamUnterSchirm art={offen.art /* "gruppe" | "sakra" | "brett" */} id={offen.id /* id du groupe */}
+  me={me} istSakra={istSakra} baustelle={baustelleDuJour /* facultatif */} nurLesen={nurLesen} onZurueck={() => setOffen(null)} />
+```
+
+Le groupe passe par `gruppenServer` (team_gruppe_lesen / bestaetigen). Le Sakra-Kanal passe par `useSakraKanal`, le Brett par `useAnschlaege` : il faut le QueryClientProvider de l'app (déjà là).

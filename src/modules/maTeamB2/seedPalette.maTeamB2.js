@@ -46,3 +46,11 @@ export const SEED_SAKRA_STORE = Object.freeze({
   ]),
 });
 export const SEED_SAKRA_LESER = Object.freeze({ michId: "ma-13", michName: "MA-13", baustelle: "BS-014" });
+
+/** Le Schwarzes Brett dans la forme de useAnschlaege (liste de baueAnschlag), vu par MA-13, rien encore signé. */
+export const SEED_BRETT_LISTE = Object.freeze([
+  { id: "x47", titel: "Weihnachtsfeier am Fr., 18.12.", text: "Ab 17 Uhr im Lager. Anmeldung bis 04.12. bei der Verwaltung.",
+    dateiName: null, dateiId: null, zielgruppe: "alle", gueltigBis: null, von: "MA-11", vonRolle: "verwaltung", ts: "2026-11-03T08:00:00.000Z" },
+  { id: "x48", titel: "Aushang: Sicherheitsunterweisung", text: "Arbeiten im Gleisbereich · gültig ab 09.11.",
+    dateiName: null, dateiId: null, zielgruppe: "alle", gueltigBis: "2026-11-30", von: "MA-1", vonRolle: "chefin", ts: "2026-11-08T06:30:00.000Z" },
+]);
