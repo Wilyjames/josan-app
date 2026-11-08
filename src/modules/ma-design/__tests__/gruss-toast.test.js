@@ -34,7 +34,7 @@ describe("salut de connexion · ni par-dessus, ni « MA-13 »", () => {
   it("④ WelcomeSplash (App.jsx) dit grussVorname(name), importé sur la ligne de MaHeuteTor", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("function WelcomeSplash({name,id,onDone}){");
-    expect(app).toMatch(/function WelcomeSplash\(\{name,id,onDone\}\)\{\n[^\n]*\n  const vor=grussVorname\(name\);/);
+    expect(app).toMatch(/function WelcomeSplash\(\{name,id,onDone\}\)\{\n[^\n]*\n {2}const vor=grussVorname\(name\);/);
     expect(app).toContain('import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";');
     expect(app.split("\n").length).toBe(22521);
   });
