@@ -1,5 +1,6 @@
-// M22 (MA-C2, 08.11) : ma-c2-host.css ne porte plus aucun px brut — jetons --mx-px-N, déclarés une fois en tête.
-// Tolérés et documentés : conditions @media / @container, commentaires, « 0px » de env(). Mutant : un px brut → ROUGE.
+// M22 (MA-C2, 08.11, refait après ld59) : ma-c2-host.css ne porte plus aucun px brut — l'échelle de la maison (--sp-*, --r-*) ou calc()
+// de ces jetons ; AUCUN jeton privé --mx-px-* (le banc le REFUSE). Tolérés et documentés : conditions @media / @container, commentaires, 0px, trait 1px.
+// Mutant : un px brut → ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,17 +9,20 @@ const CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ma-einreich
 const pxBrut = (sheet) => sheet
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/@(?:media|container)\s*\([^)]*\)/g, "@cond")
-  .replace(/--mx-px-[\w-]+:\s*[\d.]+px/g, "")
-  .match(/(?<![\w-])\d*\.?\d+px/g)?.filter((x) => x !== "0px") || [];
+  .match(/(?<![\w-])\d*\.?\d+px/g)?.filter((x) => x !== "0px" && x !== "1px") || [];   // tolérés : 0px (fallback d'env()) et le trait 1px
+const fassade = (sheet) => /--mx-px-/.test(sheet);
 
 describe("Einreichen-Hôte · 0 px brut", () => {
   it("ma-c2-host.css : aucun px hors jetons, conditions et commentaires", () => {
     expect(pxBrut(CSS)).toEqual([]);
-    expect(CSS).toMatch(/--mx-px-8:8px/);
+    expect(fassade(CSS)).toBe(false);
+    expect(CSS).toMatch(/var\(--sp-2\)/);
   });
   it("mutant : un px brut glissé → ROUGE", () => {
     expect(pxBrut(CSS + ".maapp .ma-c2-hote .mx-info{gap:8px}")).toEqual(["8px"]);
-    expect(pxBrut(CSS.replace("var(--mx-px-18)", "18px"))).toEqual(["18px"]);
+    expect(pxBrut(CSS.replace("calc(var(--sp-4) + var(--sp-1)/2)", "18px"))).toEqual(["18px"]);
+    expect(pxBrut(".maapp{--mx-px-8:8px}")).toEqual(["8px"]);
+    expect(fassade(".maapp{--mx-px-8:8px}" + CSS)).toBe(true);     // la façade est refusée
   });
   // Décision B (08.11) : plus aucun style en ligne dans les écrans Einreichen / Suche (ni --c / --c-s, ni position fixed) :
   // des classes (.mx-c2-<ton>, .ma-c2-fix) portent les jetons.
