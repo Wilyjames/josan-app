@@ -48,7 +48,7 @@ import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
-import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
+import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx";
 import { antragZuEntscheiden, mitteilungenDesFadens } from "./kommRubriken.js";
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
@@ -178,7 +178,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         {!eintraege.length && <div className="welcome km-willkommen"><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
-          : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
+          : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} nurLesen={!kannSchreiben} toast={toast} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
               reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} />])}
       </div>
       <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
@@ -231,7 +231,7 @@ function Reich({ text }) {
 }
 
 /** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
-function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null }) {
+function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null }) {
   const { m, mein, first } = e;
   const ty = m.verweis && m.text ? "msg" : tyVonArt(m.art);
   const reacts = m.reacts || [];
@@ -272,7 +272,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
       {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
       {reaktOffen && (onReagieren || (onAnheften && !m.event)) && <div className="menu km-menu" role="menu">
         {onReagieren && <div className="rx">{QUICK.map((x) => <button key={x} type="button" onClick={() => { onReagieren(m.roh, x); onReaktMenu(); }}>{x}</button>)}</div>}
-        {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}</div>}
+        {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></div>}
     </div>);
 }
 
@@ -808,9 +808,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   else if (panel === "outboxNeu") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => { setPanel("chats"); if (zeile) setAnsicht("thread"); }}><Ic n="back" /></button><h1>{tt("Neue Anforderung")}</h1></div>
     <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} bezug={anfBezug} startNeu /></Suspense></div></>;
   else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} />;
-  else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("msgs")} />;
+  else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("msgs")} mitarbeiter={verzMa} />;
   else if (panel === "antr") links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("antr")} rechte={(bsKomm && bsKomm.antragRechte) || null} />;
-  else if (panel === "set") links = <EinstellungenPanel name={ich.name} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} onArchiv={() => panelWahl("archived")} onProfil={() => panelWahl("me")} wand={wand} setWand={setWand} />;
+  else if (panel === "set") links = <EinstellungenPanel name={ich.name} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} onArchiv={() => panelWahl("archived")} onProfil={() => panelWahl("me")} wand={wand} setWand={setWand} nurLesen={!!nurLesen} toast={toast} />;
   else if (panel === "me") links = <ProfilPanel name={ich.name} drole={ich.drole} onKonto={() => nach("konto")} ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} nurLesen={!!nurLesen} />;
   else if (panel === "archived") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => panelWahl("chats")}><Ic n="back" /></button><h1>{tt("Archiviert")}</h1></div>
     <div className="list" id="clist">{zeilenArchiv.map(zeileKnopf)}{!zeilenArchiv.length && <div className="empty-l">{tt("Keine Chats")}</div>}</div></>;

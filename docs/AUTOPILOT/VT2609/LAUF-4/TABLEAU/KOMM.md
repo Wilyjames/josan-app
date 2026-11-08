@@ -717,6 +717,26 @@ ACT = « CLICK sel | HOVER sel | FILL sel=>texte | JS », séparés par |||, Q =
 Ne pas éditer src pendant un banc : le vite du banc recharge à chaud (faux rouges).
 BANCS : team-taps (MUTANT=k1…css5|t1|t3|t6|t7) ; vitest dispoteam+demo+todo+chat+team-dispo-server-k7 --exclude modern-browser (1030) ;
 eslint dispoteam+demo ; banc klassen : rouge seulement sur .mc-frist (maHeute, pas KOMM).
+
+## KOMM-DESIGN-9 · têtes 1–2 (08.11) — E3–E7, E11, E17 (vérifié), E18, E20, D1, D5, T5 ; E8 en question à A
+Brut (porte stricte, seuil 24) avant → après : dk-postfach 6,68 → 6,58 · dk-antraege 9,20 → 6,92 · dk-mitteilungen 6,72 → 6,63 ·
+dk-profil 5,71 → 5,65 · dk-einstellungen 4,42 = · ph-postfach 17,16 → 16,56 · ph-mitteilungen 10,89 → 10,73 · ph-aufgaben 6,26 → 4,64 ·
+ph-anforderungen 19,84 → 15,98 · ph-antraege 17,55 → 21,28 (la ligne « Schicht-Tausch » tolérée par A manque à l'en-tête : tout le bas
+glisse d'une ligne ; règles et en-tête désormais à la taille de l'image). Sombre : banc T5, pas d'image.
+- E3 (jeton A, KommTeam.jsx:752 prop mitarbeiter) : « Funktion · N ungelesen » (postPanel) ; MA-13 funktion Sakra dans le seed.
+- E4 : couleurs d'Abteilung (ABT_FARBE, jetons), icône boîte du Posteingang, 4 Abteilungen vides sous Fuhrpark. Pastilles 1/1/1 gardées :
+  le rail Postfach (3) en dépend (palette contradictoire, comme E19).
+- E5 Tausch --tm-name-7, Vorschuss --lila, Gespräch --tm-av-11 · E6 « in Prüfung » bleu · E7 rq-lead 13 au téléphone, règles plus petites.
+- E11 : 08:12 lue (N14 sous le bord garde la cloche à 10) ; « Vorschau: Neue Nachricht empfangen » = aperçu local, sans serveur.
+- E18 : h4 14, nom 16, bouton 14, aide 12,5 (milieux de jetons). E17 : rien à faire (pastilles et coche conformes).
+- E20 : Alle/Eingänge/Brett sur jetons fixes ; badges Krank/Vorschuss foncés ; avatars sombres assombris ; Postfach soft lisible.
+- D1 : KommRubriken.jsx sans style en ligne hors --ab/--h/--c → kommRubriken.css (lue par le banc klassen). D5 : hex du commentaire retirés.
+- T5 : scripts/maquette/team-palette-1920-sombre.mjs — 1920 : colonne gauche = 1440 (0,00 %), sans défilement ; contraste WCAG sombre
+  390/1440/1920 + clair 1920. Mes rubriques : 0 texte sous le seuil en sombre. Restent (pas à moi) : compteurs du rail 3,44, fil ouvert
+  (sender 4,23, NOV 2,25), pastilles non-lues de la liste 2,05. En CLAIR la palette elle-même est sous 4,5 (initiales blanches, heures
+  dorées 3,56, « offen ») → question à A.
+- E8 : aucun champ (la création ne pose pas details.bezug.konv) → question à A/B.
+Bancs : vitest dispoteam+demo+todo+chat+klassen 949/950 (rouge hérité .mc-frist) ; eslint 0 ; build vert ; App.jsx 22520, roles.js 1901.
 ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la tête 3) — ILS PASSENT AVANT la file ci-dessus :
  1) MASQUAGE DU BLOC DU HAUT (Wilfrid, message A 10:25:53Z, remplace la barre repliable) : un bouton chevron haut/bas toujours visible
     (ligne de titre « Chats » à côté de nouveau chat et ⋮, ET en-tête d'une conversation ouverte) masque/démasque tout le bloc du haut de
@@ -798,3 +818,29 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 team-3css ①②③ RÉÉCRITS sur le montage KommTeam (un montage, nurLesen explicite qui atteint l'écran, ligne Alle une fois) ; mutant nurLesen={false} → 2 rouges.
 BANCS : team-taps 13 géométries VERT ; vitest KOMM + anforderungen + e8 + schirm-rendu + ladewache + team-3css : 1 rouge, klassen .mc-frist (hérité) ;
 eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au contraste (sous seuils) : dk-mitteilungen 5,77, ph-antraege 8,09, ph-mitteilungen 6,98.
+## KOMM-DESIGN-9 · tête 3 (08.11) — réponses de A 11:18Z : contraste corrigé, porte officielle, ph-antraege, fusion KOMM-10
+- Contraste ≥ 4,5:1 en clair (A : on corrige) : même teinte assombrie vers --tm-nacht juste assez, par jetons, dans les rubriques
+  (.km-rubrik) : --km-av-0…11 (AVC = var(--km-av-i, --tm-av-i) ; la liste des chats garde la palette, KOMM-10), heures et compteurs
+  dorés, « offen », « in 4 Std. », bouton or du Profil, ABT_FARBE du Postfach. Le portrait 64 px garde sa couleur (grand texte, 3,4 ≥ 3).
+  Banc T5 : 0 texte des rubriques sous le seuil, clair 1920 et sombre 390/1440/1920 (restent : chats, rail, fil = KOMM-10).
+- ph-antraege : le seed mentait (tausch : einsatzleiter seul) ; standard réel sonder.antrag_tausch inclut chefin → « Schicht-Tausch »
+  revient dans « Du entscheidest », la règle dit « Einsatzleitung oder Geschäftsführung ». En-tête aligné sur l'image.
+- .km-name → .km-profilname (une règle globale .km-name à 800 mettait le nom en gras). Banc km-* de KOMM-10 : lit toutes les .css de komm/.
+- Porte OFFICIELLE (KOPF=auf, bandes 120 + tol 3), base → ma tête 512b → après fusion KOMM-10 et contraste :
+  dk anf 1,99/1,99/5,46 · antr 3,54/1,96/5,28 · aufg 1,37/1,37/2,49 · chats 2,08/2,04/4,49 · cockpit 3,81/3,78/5,76 · einst 1,24/1,24/3,68
+  · mitt 2,29/1,96/5,72 · post 2,11/1,98/4,37 · profil 1,98/1,92/6,52 ROUGE ; ph anf 4,22/4,11/5,39 · antr 5,39/3,63/6,71 · aufg 2,40/2,62/3,17
+  · chat-offen 8,39/8,33/8,32 · chats 4,02/3,83/4,75 · mitt 4,33/4,45/7,78 · post 5,26/5,52/5,95.
+  dk-profil : fil de droite (KOMM-10) 32 px plus haut que l'image, carte Termin plus étroite, chevron (bandes y=240–840, dy +32 → −132).
+
+## KOMM-DESIGN-9 · tête 4 (08.11) — E8 branché sur B.ks3 adf873092b (270500)
+- AnforderungenPanel : `quelle` de team_anforderungen_lesen → « Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 »
+  (anforderungUnterzeile, kommRubriken.js) ; sans quelle ou n/m null : l'ancienne ligne. Seed komm-r7/r8 : quelle au format du serveur.
+- RESTE (pas à moi) : la création dans le chat (KommTeam.jsx, ＋ → « Anforderung an Mitarbeiter ») ne pose pas encore
+  details.bezug.konv → KOMM-10, sinon les nouvelles demandes n'auront pas de source. Le serveur 270500 n'est pas dans ma branche.
+- kommRubriken.css : plus aucun px (trait = thin, media 40em). Banc komm-design-9.test.js (E3/E4/E8/D1/contraste/seed), 6/6.
+- Porte officielle : dk-anf 5,45 · ph-anf 5,33 · ph-antr 6,71 · dk-mitt 5,72 (inchangés). vitest 964/965 (.mc-frist) ; eslint 0.
+- Tête 5 : fusion coord/komm-e8-bezug e6a6778f52 (B.ks3, 270500 définitif ; amène aussi komm-serveur-2 de B). Conflit LIENS-LAUF-4.json --ours puis liens.mjs + leser-anker-poser.mjs. Banc E8 + mutants (M1 code muté → rouge, vérifié).
+- Tête 6 : fusion base 0b072c4552 ; verdict k4 — pied Benachrichtigungen : la ligne Vorschau prenait 44 px (cible tactile en hauteur de ligne) → 18 px, cible 44 gardée par ::after (team-taps vert) ; officiel ph-mitt 7,78 → 6,95, dk-mitt 5,72.
+- Tête 7 (B5, étape 1) : markiert.js (team_markierte_lesen / markieren / entmarkieren, garde nurAnsicht, monde komm en mémoire sans serveur), Einstellungen › Markierte Nachrichten vivant (sous-vue, Entfernen), seed 2 marquées. Banc komm-markiert 7/7, mutants (garde nurLesen retirée, démo → serveur) rouges. RESTE : prop nurLesen/toast de KommTeam.jsx:754 (jeton) — défaut nurLesen=true, donc rien n'est lu tant qu'elle manque ; « Markieren » dans le menu d'un message (KommTeam.jsx Blase) ; B4 bloqué (p_profil uuid ↔ maId).
+- Tête 8 (B5 complet, jetons A L754→780, L170, L216, L257 sur place, KommTeam.jsx 851 lignes inchangé) : Einstellungen reçoit nurLesen/toast ; menu de la bulle « Markieren / Markierung entfernen » (MarkierenEintrag.jsx, source déduite de la forme : alle / gruppe / Ganzes Team gruppe.js / dm), défaut fermé. Banc komm-markiert 10/10 ; mutants rouges : Blase défaut false, MarkierenEintrag défaut false, appel L170 sans nurLesen, garde nurAnsicht, démo→serveur. Démo vérifiée : marquer → liste (3).
+- Tête 9 (B4 préparé contre p_ma « ma:<id> », 270700) : postfachAktionen.js (Check-in-Protokoll, correction à quatre yeux = Vorschlag, un AUTRE Prüfer übernimmt/verwirft ; Schulungen zuweisen/archivieren ; garde nurAnsicht ; monde komm en mémoire, aucun appel), sous-vue PostfachAktionen.jsx (bouton « ⋮ Aktionen » du Postfach, absent en Nur-Ansicht), seed postfachAktionen. Banc komm-postfach-aktionen 8/8 ; mutants rouges : garde korrigieren retirée, démo qui applique sans Prüfung, auteur qui décide, défaut nurLesen=false. RESTE : jeton KommTeam.jsx:752 (PostfachPanel nurLesen/toast ; sans lui, bouton caché) ; sha de B 270700 à fusionner.

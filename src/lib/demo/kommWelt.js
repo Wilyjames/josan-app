@@ -155,12 +155,14 @@ function bauen(jetzt) {
     N(6, "MA-1", "Dispo", "Aufgabe: Einsatzplan KW 46 prüfen und freigeben", um(0, "09:05", jetzt), { art: "aufgabe" }),
     N(7, "MA-2", "Dispo", "Frage: Wer fährt Dienstag früh die ATWS-Anlage zum Lager?", um(0, "08:40", jetzt), { art: "frage", gelesen: true }),
     N(8, "MA-2", "Dispo", "📊 Umfrage: Wann passt die Baubesprechung?", um(0, "08:30", jetzt), { gelesen: true }),
-    N(9, "MA-3", "Dispo", "Sperrpause für BS-014 ist ab Donnerstag bestätigt, wir können umplanen.", um(0, "08:12", jetzt)),
+    N(9, "MA-3", "Dispo", "Sperrpause für BS-014 ist ab Donnerstag bestätigt, wir können umplanen.", um(0, "08:12", jetzt), { gelesen: true }),   // E11 : lue dans dk-mitteilungen
     N(10, "MA-11", "Verwaltung", "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", um(0, "08:02", jetzt)),
     N(11, "MA-7", "Einsatzleitung", "Begehung BS-040 verschiebt sich auf 14 Uhr.", um(0, "07:40", jetzt)),
     // KOMM-DESIGN-5 : les images ph-chats → ph-chat-offen (cloche 10 → 9 en ouvrant « Alle ») ; 08:40 / 08:30 lues (dk-mitteilungen).
     N(12, "MA-4", "Einsatzleitung", "Zwei Leute fehlen am Donnerstag. Ich melde mich, sobald ich Ersatz habe.", um(0, "07:48", jetzt), { erwaehnt: true, chat: "g:komm-einsatz" }),
     N(13, "MA-13", "Alle Mitarbeiter", "Verstanden, gebe ich an meine Kolonne weiter.", um(0, "06:24", jetzt), { chat: "alle" }),
+    // E11 (KOMM-DESIGN-9) : 08:12 lue ; la cloche des images (10) garde ses dix non-lues avec celle-ci, sous le bord de l'image.
+    N(14, "MA-9", "Fuhrpark", "KA-121 ist ab Montag wieder einsatzbereit.", um(0, "06:05", jetzt)),
   ];
 
   // Postfach : le Posteingang des Abteilungen (abteilungPosteingang), un homme, ses fils.
@@ -175,6 +177,11 @@ function bauen(jetzt) {
     P(6, "material", "Materialwirtschaft", "MA-5", "Material-Rückgabe: 4 Absperrgitter von BS-007 bitte bis Freitag", um(0, "07:20", jetzt)),
     P(7, "verwaltung", "Verwaltung", "MA-11", "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht.", um(3, "15:40", jetzt)),
     P(8, "fuhrpark", "Fuhrpark", "", "", null),
+    // E4 (KOMM-DESIGN-9) : les autres Abteilungen de MA-13, sans message (l'ordre de la palette : sous Fuhrpark, la Geschäftsführung).
+    P(9, "chefin", "Geschäftsführung", "", "", null),
+    P(10, "unterkunft", "Unterkunft", "", "", null),
+    P(11, "fahrgemeinschaft", "Fahrgemeinschaft", "", "", null),
+    P(12, "lohn", "Lohnbuchhaltung", "", "", null),
   ];
 
   // Anträge (state:antraege) : dk-/ph-antraege.
@@ -204,8 +211,11 @@ function bauen(jetzt) {
     F(4, "tankbeleg_anfordern", "Tankbeleg fehlt noch", 1, 0, 1, "dringend", "Überfällig", "Kraftstoff"),
     F(5, "schicht_bestaetigen", "Schicht bestätigen · geändert", 1, 0, 0, "dringend", "in 4 Std.", "MA-13"),
     F(6, "wochenplan_senden", "Dein Wochenplan · KW 46", 1, 0, 0, "heute_morgen", "morgen", "MA-13"),
-    F(7, "aushang_lesebestaetigung", "Aushang: Sicherheitsunterweisung", 8, 4, 0, "spaeter", "Mo. 09.11."),
-    F(8, "checkliste", "Unterweisung: Arbeiten im Gleisbereich", 5, 2, 0, "spaeter", "Mo. 09.11."),
+    // E8 (KOMM-DESIGN-9) : la source de la demande (quelle, B.ks3 270500 : n / m = Empfänger erledigt / gesamt, comme le serveur).
+    { ...F(7, "aushang_lesebestaetigung", "Aushang: Sicherheitsunterweisung", 8, 4, 0, "spaeter", "Mo. 09.11."),
+      quelle: { konv: "brett", art: "brett", name: "Schwarzes Brett", gruppe_typ: null, nachricht: null, n: 4, m: 8 } },
+    { ...F(8, "checkliste", "Unterweisung: Arbeiten im Gleisbereich", 5, 2, 0, "spaeter", "Mo. 09.11."),
+      quelle: { konv: "gruppe:komm-unt", art: "gruppe", name: "Unterweisung Gleisbereich", gruppe_typ: "unterweisung", nachricht: null, n: 2, m: 5 } },
     F(9, "checkliste", "✍️ STELLUNGNAHME ERBETEN", 1, 0, 0, "spaeter", "Di. 10.11.", "MA-4"),
     F(10, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 0, "spaeter", "Fr. 13.11."),
     F(11, "schicht_bestaetigen", "Schicht Mo., 16.11. bestätigen", 6, 4, 0, "spaeter", "Mo. 16.11."),
@@ -232,13 +242,39 @@ function bauen(jetzt) {
     T(4, "TÜV-Termine für die drei Transporter im Dezember planen.", { status: "zugewiesen", besitzerId: null, besitzerRolle: "fuhrpark", gesetztVon: "MA-1", prioritaet: "info" }),
   ];
   // Qui décide quel Antrag, DANS CE MONDE (la ligne des règles des images ; les droits réels, eux, restent ceux de l'écran Rechte).
-  const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"],
+  // KOMM-DESIGN-9 (A 11:18Z) : la Geschäftsführung décide aussi le Schicht-Tausch (standard réel sonder.antrag_tausch, antraege/logic.js:324 ;
+  // en-tête de dk-/ph-antraege « Du entscheidest: … Schicht-Tausch … »).
+  const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter", "chefin"], vorschuss: ["lohn", "chefin", "master"],
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };
-  return { aufgaben, antragRechte, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  // B5 (KOMM-DESIGN-9) · Markierte Nachrichten (team_markierte_lesen, 270200) : la forme du serveur, les plus récentes d'abord ;
+  // un message retiré garde sa marque, sans texte (verfuegbar false).
+  const markierte = [
+    { quelle: "gruppe", id: "komm-gu1", am: um(1, "16:10", jetzt), verfuegbar: true,
+      nachricht: { wer: "Du", ts: um(1, "16:05", jetzt), text: "Unterweisung: Arbeiten im Gleisbereich. Bitte lesen und bestätigen.", ort: { gruppe: "komm-unt", name: "Unterweisung Gleisbereich" } } },
+    { quelle: "alle", id: "komm-a2", am: um(2, "07:05", jetzt), verfuegbar: true,
+      nachricht: { wer: "MA-1", ts: um(2, "07:00", jetzt), text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch.", ort: null } },
+  ];
+  // B4 (KOMM-DESIGN-9) · Postfach › Aktionen de MA-13 (m13), aux formes de 270100 : deux check-in, une correction ouverte proposée par
+  // l'Einsatzleitung (MA-4) — à prüfen par un AUTRE (quatre yeux), une correction déjà übernommen, une Schulung.
+  const ck = (ref, bs, t, u, v, f, extra = {}) => ({ ref, baustelle: bs, startAm: um(t, "07:00", jetzt), unterwegsAm: um(t, u, jetzt), vorOrtAm: um(t, v, jetzt),
+    feierabendAm: um(t, f, jetzt), minuten: null, korrigiert: false, original: { unterwegsAm: um(t, u, jetzt), vorOrtAm: um(t, v, jetzt), feierabendAm: um(t, f, jetzt), minuten: null },
+    korrekturen: [], vorschlag: { unterwegs: null, vor_ort: null, feierabend: null }, ...extra });
+  const postfachAktionen = {
+    protokoll: { m13: [
+      ck("komm-ck1", "BS-014 Nordring", 6, "06:40", "07:24", "16:02", { vorschlag: { unterwegs: null, feierabend: null, vor_ort: { korrektur: "komm-k1", neu: um(6, "07:02", jetzt), wer: "MA-4", am: um(5, "09:00", jetzt) } } }),
+      ck("komm-ck2", "BS-021 Hafenblock", 2, "06:50", "07:05", "15:30", { korrigiert: true, original: { unterwegsAm: um(2, "06:50", jetzt), vorOrtAm: um(2, "07:05", jetzt), feierabendAm: um(2, "14:30", jetzt), minuten: null },
+        korrekturen: [{ id: "komm-k0", feld: "feierabend", alt: um(2, "14:30", jetzt), neu: um(2, "15:30", jetzt), grund: "Abmeldung vergessen, laut Sakra 15:30", wer: "MA-4", am: um(1, "08:10", jetzt), pruefung: "uebernommen" }] }),
+    ] },
+    pruefung: [{ korrektur: "komm-k1", ref: "komm-ck1", feld: "vor_ort", alt: um(6, "07:24", jetzt), neu: um(6, "07:02", jetzt), grund: "Handy ohne Netz, Ankunft laut Sakra 07:02",
+      wer: "MA-4", am: um(5, "09:00", jetzt), ma_name: "MA-13", maId: "m13", status: "offen", entschieden_am: null, entschieden_von: null, notiz: null }],
+    schulungen: [{ id: "komm-s1", mitarbeiter_id: "m13", ma_name: "MA-13", thema: "Unterweisung Arbeiten im Gleisbereich", datum: "2026-11-12", notiz: null, am: um(1, "16:00", jetzt), archiviert_am: null, von_name: "Du" }],
+  };
+  return { aufgaben, antragRechte, markierte, postfachAktionen, gruppenListe, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, alleReaktionen, angeheftet, termine, umfragen, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
-    verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
+    // E3 (KOMM-DESIGN-9) : la fonction de MA-13 (« Sakra », comme dans son fil), lue par l'en-tête du Postfach.
+    verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => (name === "MA-13" ? { name, funktion: "Sakra" } : { name })) };
 }
 
 let stand = null;
