@@ -1545,3 +1545,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:57Z : B3 85ad4efc0b (4879) relayé ; brut < 5 partout.
 - 14:58Z SYNC : coque 25e3b80555 (Team dégradés en jetons, hex −25), propre sur les 4 têtes ; B1-r8 la fusionne ; hex-digue mesure contre elle. B.rouges relancé (shard 1 long).
 - 14:58Z : B.rouges partiel relayé (shards 1–2/8 ; fin vers 16:00Z).
+- 15:00Z : routage A 0q2c. B.droits session_013TyqLGojwPNZKyrv5YD47H (chat_gruppen ×5) ; B.sondes session_013TyqLJ4nabKqCWDVWQ3CTs (kv-spiegel, wache-sonden, c-eventlog, port 4173, r332, design.*) ; B1-r8 +5 rouges ; B.rouges : les 3 « ? ». B3 85ad k4 OK.
