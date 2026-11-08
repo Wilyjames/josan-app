@@ -127,7 +127,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
         <div className="tg-eingabe-z">
           {darfBestaetigungVerlangen(g) && <label className="tg-check"><input type="checkbox" checked={mitBest} onChange={(e) => setMitBest(e.target.checked)} data-anker="team.gruppe.mitbest" />{tt("Mit Lesebestätigung")}</label>}
-          <button type="button" className="btn-prim tg-senden" disabled={!gruppenText(txt) || laeuft} onClick={senden} data-anker="team.gruppe.senden">{tt("Senden")}</button>
+          <button type="button" className="btn-prim tg-senden" disabled={!gruppenText(txt) || laeuft} title={!gruppenText(txt) ? tt("Zuerst einen Text schreiben") : undefined} onClick={senden} data-anker="team.gruppe.senden">{tt("Senden")}</button>
         </div>
       </div>}
       {verwalten && <GruppeBearbeiten server={server} tt={tt} toast={toast} gruppe={g} onZu={() => { setVerwalten(false); laden(); }} />}
@@ -178,7 +178,7 @@ function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
       <span className="lbl">{tt("Art der Gruppe")}</span>
       <div className="tg-typen" role="radiogroup" aria-label={tt("Art der Gruppe")}>
         {GRUPPEN_TYPEN.map((t) => (
-          <button key={t.id} type="button" role="radio" aria-checked={typ === t.id} disabled={!!gruppe && typ !== t.id}
+          <button key={t.id} type="button" role="radio" aria-checked={typ === t.id} disabled={!!gruppe && typ !== t.id} title={!!gruppe && typ !== t.id ? tt("Der Typ einer bestehenden Gruppe lässt sich nicht ändern") : undefined}
             className={"tg-typ" + (typ === t.id ? " an" : "")} onClick={() => !gruppe && setTyp(t.id)} data-anker={"team.gruppe.typ." + t.id}>
             <b>{tt(t.label)}</b><span>{tt(t.hinweis)}</span></button>))}
       </div>
@@ -197,7 +197,7 @@ function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
           <span className="tg-seite">{k.seite === "dispo" ? tt("Dispo") : tt("Baustelle")}</span></li>))}
         {!kandidaten.length && <li className="tg-hinweis">{tt("Niemand weiter zum Hinzufügen.")}</li>}</ul>
       <div className="m-actions"><button type="button" className="btn-ghost" onClick={() => onZu()}>{tt("Abbrechen")}</button>
-        <button type="button" className="btn-prim" disabled={!n || laeuft} onClick={speichern} data-anker="team.gruppe.speichern">{gruppe ? tt("Speichern") : tt("Gruppe anlegen")}</button></div>
+        <button type="button" className="btn-prim" disabled={!n || laeuft} title={!n ? tt("Zuerst einen Gruppennamen eingeben") : undefined} onClick={speichern} data-anker="team.gruppe.speichern">{gruppe ? tt("Speichern") : tt("Gruppe anlegen")}</button></div>
     </Fenster>
   );
 }
