@@ -25,9 +25,6 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261108270900": [
-      "koerper:_uk_js_berlin_tag(p text)"
     ]
   }
 }

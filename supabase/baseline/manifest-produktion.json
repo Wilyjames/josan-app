@@ -702,7 +702,8 @@
   "20261108270500",
   "20261108270600",
   "20261108270700",
-  "20261108270800"
+  "20261108270800",
+  "20261108270900"
  ],
  "schema": {
   "constraint": {
@@ -4564,7 +4565,7 @@
    "_dispo_nachrichten_schreiben(p_liste jsonb)": "f0ed9bec4ae4f5d9fa6570aff03d9055",
    "_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)": "0c427b53489a1401632f0e9f5c31c760",
    "_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)": "df105097d42968abcb5635735e1efd9d",
-   "_uk_js_berlin_tag(p text)": "651638ed8b15e2e67dd9304e8861cfae",
+   "_uk_js_berlin_tag(p text)": "cc840d20d6b49195175df36c40d986a9",
    "_uk_js_bs_adresse(p_buch jsonb, p_bs text)": "37778e0cbc63a04cc730644b9c8ba8c6",
    "_uk_js_bs_norm(p text)": "48c3da4fb1ebde4028881219569006ba",
    "_uk_js_clean(p text)": "220fbdd47ff04b8c601ceb61af79d6d9",
@@ -12485,5 +12486,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-08T14:02:40.254Z"
+ "gelesen_am": "2026-11-08T23:21:55.710Z"
 }
