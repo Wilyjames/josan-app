@@ -1434,3 +1434,9 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - Fenêtres ouvertes : B1-r7, B3, B.ks3, B.k5-r.
 - 11:35Z : B.ks3 RENDU E8 adf873092b, tête finale e6a6778f52 (commentaires seuls), relayé aud-droits/rel-trig/A → ARCHIVÉE. Question n/m (erledigt/gesamt Empfänger) posée à A, recommandation B : garder.
 - 11:36Z : B.k5-r RENDU 90bf09cc52 (coord/ma-heute-srv-k5, icônes 18 px --mx-ic-m, 3/3 + mutant) relayé k4/css/A → ARCHIVÉE. uk-leerstand/uk-freigabe = règles serveur, pas de porte image (DÉCIDÉ B). Ouvertes : B1-r7, B3.
+
+## 11:40Z — SYNCHRONISATION (Wilfrid)
+- ks2 ACCEPTÉ ×2 (c30r) → staging 270100–270400 chez A. for update dû avant prod → B.ks2-r session_013TyqLJHjTj1jvqNiFrF9Rm (Opus), delta 270600 provisoire.
+- B1-r7 : + rejet beauté k4 rh9k sur b1-sous (Sakra en-tête 390 ; bureau sous-écran dans le panneau droit) + coque 82ae2c0030.
+- B3 relancée pour RENDU complet.
+- SYNC à A (+C).
