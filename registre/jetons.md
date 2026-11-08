@@ -110,3 +110,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 04:30Z · A → B1 (claude/ma-design-b1) : App.jsx L663 (import TeamMaB1), L20012 (tab chat → TeamMaB1, repli ma.team=alt), sur place, 22520.
 - 08.11 04:30Z · A → C2 (C.ma-c2) : App.jsx L19728 (eingangMelden), L99 (imports, déjà à C2), L21556 (Antworten / AU nachreichen), sur place, 22520.
 - 08.11 04:46Z · A → MA-DESIGN-2b : App.jsx L20494 (signature MaPlan, onChat=null), sur place, 22520 (avec L20005, L20784 : bouton Chat Sakra).
+- 08.11 04:50Z · A → C.ma-c2 : App.jsx L20059 (MaSearch → MaC2SucheTor, repli), L99 (import), sur place, 22520.
