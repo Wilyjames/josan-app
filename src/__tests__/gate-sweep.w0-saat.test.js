@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readdirSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { join, relative, sep, isAbsolute } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { balayen, ruferVon, istSaatDatei, SAAT_SUFFIXE, importAliasVon, RACINE } from "../../scripts/v10/gardes/gate-sweep.mjs";
@@ -173,7 +173,8 @@ describe("GATE SWEEP · W0 · le filtre des semis", () => {
 //  « Service » ou « demodata » au-dessus de la racine changent le verdict.
 //  Le même arbre témoin est balayé sous trois racines : celle du banc, une
 //  sous « /tmp/ » dont le chemin porte « Service » et « demodata », et une
-//  hors /tmp, sous le dépôt (dossier `tmp/`, ignoré par git, nettoyé après).
+//  sous le dépôt (dossier `tmp/`, ignoré par git, nettoyé après), distincte de
+//  la racine tmpdir du banc où que soit le dépôt (m2 de C.rel-cets).
 // ============================================================
 describe("GATE SWEEP · W0 · indépendant du chemin de la racine", () => {
   const AUTRES = [];
@@ -190,7 +191,13 @@ describe("GATE SWEEP · W0 · indépendant du chemin de la racine", () => {
 
   it("les racines témoins sont bien là où on le dit", () => {
     expect(TMP_SERVICE.split(sep).join("/")).toMatch(/^\/tmp\/.*\/Service\/demodata\//);
-    expect(IM_DEPOT.split(sep).join("/").startsWith("/tmp/")).toBe(false);
+    // Sous la racine du DÉPÔT, où que soit le dépôt (sous /tmp ou ailleurs) :
+    // la condition ne lit que des chemins relatifs, jamais « /tmp/ ».
+    const imDepot = relative(RACINE, IM_DEPOT);
+    expect(imDepot === "" || imDepot.startsWith("..") || isAbsolute(imDepot), imDepot).toBe(false);
+    // Et distincte de la racine tmpdir du banc : ni elle, ni dessous.
+    const zuWurzel = relative(WURZEL, IM_DEPOT);
+    expect(zuWurzel === "" || !(zuWurzel.startsWith("..") || isAbsolute(zuWurzel)), zuWurzel).toBe(false);
     expect(IM_DEPOT.startsWith(join(RACINE, "tmp") + sep)).toBe(true);
   });
 
@@ -211,7 +218,7 @@ describe("GATE SWEEP · W0 · indépendant du chemin de la racine", () => {
       expect(tore.find((t) => t.porte === p).kontrollen["WRONG ACTOR"].grund, p).toBe("W0");
   });
 
-  it("hors /tmp, sous le dépôt : les mêmes verdicts, porte par porte", () => {
+  it("sous le dépôt, hors de la racine tmpdir du banc : les mêmes verdicts, porte par porte", () => {
     const tore = balayen(IM_DEPOT);
     expect(urteile(tore)).toEqual(urteile(TORE));
     expect(tore.find((t) => t.porte === "w0Repository.vomSemisGerufen").kontrollen["WRONG ACTOR"].grund).not.toBe("W0");
