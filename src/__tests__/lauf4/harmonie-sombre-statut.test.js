@@ -145,12 +145,23 @@ describe("`.dg-card` : le fond suit déjà le thème", () => {
     const sombre = await vorkommen("[data-theme=dark] .dg-card");
     expect(sombre.length).toBe(1);
     const d = Object.fromEntries(sombre[0].decls.map((x) => [x.prop, x.wert]));
-    expect(d.background).toBe("#1B222D");
+    // Le littéral peut passer par un jeton déclaré au :root (HEX-DIGUE :
+    // --hd-nacht-1). Le banc lit la COULEUR, pas l'écriture : un jeton est
+    // résolu à sa déclaration unique, et rien d'autre n'est admis.
+    const jeton = /^var\((--[\w-]+)\)$/.exec(d.background);
+    let fond = d.background;
+    if (jeton) {
+      const decl = (await vorkommen(":root")).flatMap((r) => r.decls)
+        .filter((x) => x.prop === jeton[1]);
+      expect(decl.length, `${jeton[1]} doit être déclaré une seule fois au :root`).toBe(1);
+      fond = decl[0].wert;
+    }
+    expect(String(fond).toUpperCase()).toBe("#1B222D");
     const [l] = await avantApres({
       pile: pile("dunkel", el("div", ["dg-card"])), props: ["background"],
       ctx: { thema: "dunkel", breite: 1366 }, ref: AVANT,
     });
-    expect(l.nachher.wert).toBe("#1B222D");
+    expect(String(l.nachher.wert).toUpperCase()).toBe("#1B222D");
     expect(l.nachher.durch).toBe("[data-theme=dark] .dg-card");
     // Le contraste raté de dg-card-t vient donc d'ailleurs : son texte n'a
     // aucune couleur propre et l'hérite. Reste à instruire, pas à corriger

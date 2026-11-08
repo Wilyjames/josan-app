@@ -17,11 +17,23 @@ import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js";   //
 const lies = () => unterkunftRepository.liste();
 
 /** La maison d'une nuit, PURE : rend null s'il n'y en a pas. */
-export function SchichtUnterkunftAnzeige({ unterkuenfte = [], maId = "", name = "", datum = "" }) {
+export function SchichtUnterkunftAnzeige({ unterkuenfte = [], maId = "", name = "", datum = "", palette = false }) {
   if (!datum) return null;
   const uh = (maId && maUnterkunftAm(unterkuenfte, maId, datum)) || (name && maUnterkunftAm(unterkuenfte, name, datum));
   if (!uh) return null;
   const u = uh.unterkunft;
+  // 08.11 MA-DESIGN-2c : `palette` — le Plan de la palette (colonne détail) la dessine en section, comme « Meine
+  //   Fahrgemeinschaft » (titre à l'icône au trait, rangées mx-kv2, 📍 dans la boîte Emo) ; sans, la ligne d'avant.
+  if (palette) return (
+    <div className="mx-sd-sec mx-q-uk" data-anker="ma-schicht-unterkunft">
+      <h4><svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10.5L12 5l7 5.5V21" /><path d="M9.5 21v-5h5v5" /></svg>{tt("Unterkunft")}</h4>
+      <div className="mx-kv2">
+        <span>{tt("Haus")}</span><b>{u.name}</b>
+        {u.adresse ? <><span><span className="mx-emo" aria-hidden="true">📍</span> {tt("Adresse")}</span><b>{u.adresse}</b></> : null}
+        {u.kontakt ? <><span>{tt("Kontakt")}</span><b><a href={"tel:" + String(u.kontakt).replace(/\s+/g, "")}>{u.kontakt}</a></b></> : null}
+      </div>
+    </div>
+  );
   return (
     <div className="mc-line" data-anker="ma-schicht-unterkunft">
       🏠 <b>{u.name}</b>{u.adresse ? <> · 📍 {u.adresse}</> : null}{u.kontakt ? <> · ☎ {u.kontakt}</> : null}

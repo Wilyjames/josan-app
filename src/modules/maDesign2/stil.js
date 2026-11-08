@@ -44,6 +44,10 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
    qui défile) gardait le flex:1 de .mx-btn.gold → base 0 → « 112 » écrasé à 19 px. Il garde sa hauteur (flex:none)
    et au moins --mx-ziel. La croix « Schließen » (.mx-x, 34) : zone invisible centrée --mx-ziel (M20). */
 .maapp .mx-q-blatt .mx-sh-b > .mx-btn{flex:none;min-height:var(--mx-ziel)}
+/* 2c (C, css2 pdan) : EN SOMBRE, le bouton principal des feuilles de 2b (.mx-btn.pri = --mx-nacht) se fondait dans la
+   feuille (1,12:1). Il prend l'or de la palette (comme « Urlaub beantragen ») : fond ≥ 3:1 sur la
+   feuille, texte ≥ 4,5:1 sur le fond (sonde ma-ln-blatt, état « kontrast »). En clair : inchangé. */
+html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(--akzent);color:var(--auf-akzent)}
 .maapp .mx-q-blatt .mx-sh-h .mx-x{position:relative}
 .maapp .mx-q-blatt .mx-sh-h .mx-x::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 .maapp details.mx-q-stretch > summary{position:relative}
@@ -101,6 +105,9 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
 /* 2c (inventaire n°24) : « Datei wählen & hochladen » tient sur une ligne à 390 (le libellé ne se replie pas)… */
 .maapp .mx-q-einzeilig{white-space:nowrap}
+/* 2c : Unterkunft du Plan — le numéro de la maison en lien tel: à l'encre du texte, souligné au liseré (pas le bleu du navigateur). */
+.maapp .mx-q-uk .mx-kv2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:calc(var(--sp-1) / 2)}
+.maapp .mx-q-uk .mx-kv2 a:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--akzent);outline-offset:calc(var(--sp-1) / 2);border-radius:calc(var(--sp-1) / 2)}
 /* … et pour qu'elle tienne entière (rien de rogné, 320 compris), le pied de la feuille LN empile ses deux boutons,
    l'action principale au-dessus, chacun sur toute la largeur. */
 .maapp .mx-sh-f.mx-q-stapel{flex-direction:column-reverse}
