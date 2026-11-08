@@ -161,6 +161,9 @@
       "koerper:dispo_chat_umfrage_schliessen(p_id text)",
       "koerper:dispo_chat_umfragen_lesen(p_faden text)"
     ],
+    "20261108240500": [
+      "koerper:dispo_gruppe_senden(p_id text, p_inhalt jsonb)"
+    ],
     "20261108260100": [
       "constraint:team_anforderung.team_anforderung_typ_check",
       "koerper:team_anforderung_fluss(p_typ text)",
