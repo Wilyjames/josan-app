@@ -2,14 +2,20 @@
 // les clés de la maquette en entrées de prod (modules/chat/einreichen.js) et
 // rend le geste à onWahl, comme EinreichenBlatt. Rien n'est écrit ici.
 import { EINREICHEN } from "../chat/einreichen.js";
+import { useState } from "react";
 import { C2Menu } from "./MaC2Einreichen.jsx";
-import { c2Eintrag } from "./ma-c2-verdrahtung.js";
+import { C2ProblemWahl } from "./MaC2ProblemWahl.jsx";
+import { c2Eintrag, c2ProblemZiel } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
 
 
 export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose }) {
+  const [ansicht, setAnsicht] = useState("menu");
   const onAktion = ({ a, v }) => {
     if (a === "w-sheetx" || a === "hintergrund") { if (onClose) onClose(); return; }
+    if (a === "w-sheet") { setAnsicht("menu"); return; }
+    if (a === "w-problem" && !nurLesen) { const z = c2ProblemZiel(v, EINREICHEN); if (z && onWahl) onWahl(z); return; }
+    if (a === "w-form" && v === "problem" && !nurLesen) { setAnsicht("problem"); return; }
     if (a === "w-form" && !nurLesen) {
       // TK-03 (carte INTERACTIONS) : le Tankbeleg ne passe plus par le fil Kraftstoff, il ouvre
       // l'onglet Tank, où vit le formulaire Beleg (belegEinreichen, RPC tankbeleg_einreichen).
@@ -17,6 +23,6 @@ export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose 
       if (e && onWahl) onWahl(e);
     }
   };
-  const blatt = <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker="ma-einreichen.blatt"><C2Menu onAktion={onAktion} nurLesen={nurLesen} /></div>;
+  const blatt = <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker="ma-einreichen.blatt">{ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
   return blatt;
 }

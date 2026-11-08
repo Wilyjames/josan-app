@@ -35,3 +35,26 @@ export function c2Eintrag(v, eintraege) {
   if (!e) return null;
   return e.id === "tankbeleg" ? { ...e, formular: C2_TANKBELEG_FORMULAR } : e;
 }
+
+// EI-07 / FZ-05 : chaque catégorie de « Problem melden » mène au geste existant.
+//   baustelle  → l'entrée de prod « problem » (fil Disposition, topic problem)
+//   material   → l'entrée de prod « material » (fil Materialwirtschaft)
+//   unterkunft, fahrzeug → onglet Profil (MaUnterkunftPanel, MaFahrzeugPanel « Panne melden »)
+//   abweichung → onglet Heute (MaAbweichungMelden)
+export function c2ProblemZiel(k, eintraege) {
+  const e = (id) => (eintraege || []).find((x) => x.id === id) || null;
+  const p = e("problem");
+  if (k === "baustelle") return p;
+  if (k === "material") return e("material");
+  const tab = k === "abweichung" ? "heute" : (k === "unterkunft" || k === "fahrzeug") ? "profil" : null;
+  return tab && p ? { ...p, formular: { tab } } : null;
+}
+
+// Les catégories de « Problem melden » (libellés de FORMS.problem, team.html).
+export const PROBLEM_KATEGORIEN = Object.freeze([
+  { k: "baustelle", t: "Baustelle", s: "an die Einsatzleitung" },
+  { k: "unterkunft", t: "Unterkunft", s: "an Unterkunft · Verwaltung und Einsatzleitung informiert" },
+  { k: "fahrzeug", t: "Fahrzeug", s: "an den Fuhrpark · Panne melden" },
+  { k: "material", t: "Material", s: "an die Materialwirtschaft" },
+  { k: "abweichung", t: "Abweichung", s: "an die Qualitätsstelle" },
+]);

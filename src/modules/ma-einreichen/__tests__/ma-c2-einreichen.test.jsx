@@ -5,7 +5,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EINREICHEN } from "../../chat/einreichen.js";
-import { c2Eintrag, antragWerte, C2_ANTRAG_TYPEN } from "../ma-c2-verdrahtung.js";
+import { c2Eintrag, c2ProblemZiel, antragWerte, C2_ANTRAG_TYPEN, PROBLEM_KATEGORIEN } from "../ma-c2-verdrahtung.js";
+import { C2ProblemWahl } from "../MaC2ProblemWahl.jsx";
 import MaC2EinreichenBlatt from "../MaC2EinreichenBlatt.jsx";
 import MaC2Antrag from "../MaC2Antrag.jsx";
 
@@ -56,5 +57,17 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     expect(app).toMatch(/\{modal&&MQ_EINR\.antrag&&C2_ANTRAG_TYPEN\.includes\(modal\)&&<MaC2Antrag /);
     expect(app).toMatch(/\{modal&&!\(MQ_EINR\.antrag&&C2_ANTRAG_TYPEN\.includes\(modal\)\)&&<AntragModal /);
     expect(app).toMatch(/function AntragModal\(/);
+  });
+  it("⑦ EI-07 / FZ-05 aller-retour : chaque catégorie de Problem mène au geste existant, aucun chemin neuf", () => {
+    expect(PROBLEM_KATEGORIEN.map((c) => c.k)).toEqual(["baustelle", "unterkunft", "fahrzeug", "material", "abweichung"]);
+    expect(c2ProblemZiel("baustelle", EINREICHEN).formular).toEqual({ faden: "disposition", topic: "problem" });
+    expect(c2ProblemZiel("material", EINREICHEN).id).toBe("material");
+    expect(c2ProblemZiel("fahrzeug", EINREICHEN).formular).toEqual({ tab: "profil" });    // MaFahrzeugPanel « Panne melden »
+    expect(c2ProblemZiel("unterkunft", EINREICHEN).formular).toEqual({ tab: "profil" });  // MaUnterkunftPanel « Problem melden »
+    expect(c2ProblemZiel("abweichung", EINREICHEN).formular).toEqual({ tab: "heute" });   // MaAbweichungMelden
+    expect(c2ProblemZiel("x", EINREICHEN)).toBeNull();
+    const h = renderToStaticMarkup(<C2ProblemWahl onAktion={() => {}} nurLesen />);
+    expect(h).toContain("mx-sheet on");
+    expect((h.match(/data-a="w-problem"[^>]*disabled=""/g) || []).length).toBe(5);
   });
 });
