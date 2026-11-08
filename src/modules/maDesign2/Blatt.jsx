@@ -40,7 +40,7 @@ export function Blatt({ offen, onClose, children, label = "Details" }) {
   const blatt = (
     <>
       <div className={"mx-scrim" + (offen ? " on" : "")} onClick={onClose} />
-      <div className={"mx-sheet" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
+      <div className={"mx-sheet mx-q-blatt" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
         {offen ? children : null}
       </div>
     </>

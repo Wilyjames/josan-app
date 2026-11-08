@@ -29,7 +29,7 @@ describe("MA-DESIGN-2b · rangée « PSA & Sicherheit » : cible 44 sans rognage
     for (const v of Object.values(m.tailles)) expect(v.some((x) => x.art === "daneben")).toBe(true);
   });
   it("mutants de source : zone à 100 %, hauteur fixe → rouge", () => {
-    expect(gruen(MQ2_CSS.replace("height:max(100%,var(--mx-ziel))", "height:100%"))).toBe(false);
+    expect(gruen(MQ2_CSS.replace(ZONE, ZONE.replace("height:max(100%,var(--mx-ziel))", "height:100%")))).toBe(false);
     expect(gruen(MQ2_CSS.replace(".maapp details.mx-q-stretch > summary{position:relative}", ".maapp details.mx-q-stretch > summary{position:relative;height:23px}"))).toBe(false);
   });
 });
