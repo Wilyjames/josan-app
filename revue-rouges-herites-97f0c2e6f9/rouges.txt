@@ -1,0 +1,17 @@
+__tests__/agenten-datumfeld.test.jsx :: `<input type="date"` n'existe plus hors de DatumFeld.jsx
+__tests__/audit-knopf-ohne-grund.test.js :: aucun bouton ne refuse pour une règle ou un état sans le dire
+__tests__/audit-schirm-rendu.test.js :: chat/ChatUmfrage se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: chat/MaTeamHeld se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: maHeute/HeuteAufgaben se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: maHeute/HeuteFreiQuellen se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: maHeute/HeuteKarten se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: maHeute/NeuInTeamQuellen se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: maHeute/TabBadges se peint sans poison
+__tests__/audit-schirm-rendu.test.js :: ⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison
+__tests__/audit-schirm-rendu.test.js :: aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le droit
+__tests__/design.klassen-existieren.test.js :: aucun écran n'utilise une classe qui n'a jamais été définie
+__tests__/design.schrift-einheitlich.test.js :: aucun écran ne pose une taille hors de l'échelle
+__tests__/r355-ma-schlank-einstieg.test.js :: ② dieselben sieben Reiter wie App.jsx (IDs, Wörter, Reihenfolge) und wie die MA-Adressen
+__tests__/wortlaut-444-dispo-uniformitaet.test.js :: la digue : les graisses 900 et les couleurs en dur ne peuvent que baisser
+lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js :: aucune table créée après la photographie ne reste sans classe
+__tests__/audit-e1-20261105/aud-d08-418-410-ma-ln-periode-und-laden.test.jsx :: ② l'écran du salarié rend les groupes
