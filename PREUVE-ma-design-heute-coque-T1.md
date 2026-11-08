@@ -60,3 +60,13 @@ Relecteur : C.rel-cets · 08.11
 | K6 | lecture directe ajoutée `(0, nichtStoerenLesen)()` | SURVIT (③ regex contournée) |
 - ⑤ est VIDE : rendu SSR sans effets → `ns` toujours null ; K1+K4 ensemble : ⑤ reste vert (seul ① tombe).
   Mineur-5 : rendre ⑤ réel (render jsdom + vi.mock nichtStoeren → { moeglich:true, an:true }, nurLesen → lecture 0 fois, ancre absente ; sans nurLesen → présente).
+
+## Tête 1eec1e69ba (A ysl0 / C 9rwa ; passe unique 2eac + yp1r + 9rwa)
+- Bancs ma-design/maHeute/maTabbar/maDesign2/hotfix-0211 VERTS ; seul rouge : design.schrift-einheitlich « hors échelle » = dette prod.
+- schrift-einheitlich : 49 fautifs = MÊME ENSEMBLE que prod 1e070f0f67 (0 hors prod ; AuthGate 13, MaTeamHeld 9, maHeute/stil.js 25, mobilFein 2). Pas de PRO_DATEI.
+- ma-app.js : 0 `font-size:Npx`, 0 `font:…px`. Témoin négatif : `font-size:11px` ajouté dans `.maapp .mx-kopf-slot` → schrift ROUGE (50).
+- Choix A : les tailles du papier vont au jeton --fs-* global le plus proche (FS_SKALA), PAS à des --mx-fs-* aux valeurs de la palette (ordre mvzg §3). Charte tenue (aucun px brut, échelle unique) ; l'effet sur la fidélité (12.5→--fs-sm, etc.) relève de la porte pixels BRUTE (C.rel-k4).
+- Contre-preuve des mineurs : P3/P4/P5 (versen-plan) TUÉS ; N3 ma-tab-profil TUÉ ; D1/D2/D3/D4 (coque-passe-f34eb) TUÉS — 8/8.
+- seed-prod-banc exit 0 ; invariants OK ; ESLint delta 0 ; prod 1e070f0f67 toujours NON fusionnée (merge-tree propre).
+- Tête suivante f9b41c66bf vue : +0 px brut (CSS --sp-4 / nowrap).
+- Reste : Mineur-5 (⑤ kopf-viewas vide, K4/K6) annoncé pour la tête suivante.
