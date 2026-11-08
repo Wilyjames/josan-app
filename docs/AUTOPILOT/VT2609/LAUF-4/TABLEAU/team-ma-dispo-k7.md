@@ -37,3 +37,4 @@ Ordre de Wilfrid (03:42Z, par B). Base : prod d74040e7a0 + 48c4cdc3a7 (240400). 
 | 7 | Gruppe verlassen | MANQUE SERVEUR (CH-06). mitglieder_setzen retirait par DELETE. | FAIT 260200 : team_gruppe_verlassen + colonne ausgetreten_am ; p_weg ARCHIVE aussi (DÉCIDÉ : règle « pas de DELETE, on archive ») ; banc 8/8, 3 mutants |
 | 8 | cloche Unterweisung | team_gruppe_senden ne sonnait chez personne. | FAIT 260300 : typ team_unterweisung, chaque autre membre actif, jamais le texte ; banc 5/5, 2 mutants |
 - 08.11 : prod 1e070f0f67 fusionnée (ordre de B, aucune migration). 240500, 260200, 260300 verts ; m02 vert ; bancs-gardes relancés.
+- 08.11 : staging 3b406fa50c fusionné (59ea970984). RENDU 240500 + 260200 + 260300 (mqne) ; bancs-gardes verts sauf wache1 = rouge de la base ; eslint . = 200. 260100 ACCEPTÉ (hr7h), pose après 250300.
