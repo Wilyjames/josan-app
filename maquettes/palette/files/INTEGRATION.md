@@ -87,3 +87,6 @@ L'écart restant vient de trois choix voulus, rien d'autre :
    - sinon, l'anneau en SVG (`stroke-dasharray`) et les masques retirés, avec une barre de défilement visible à la place.
 2. Le mode sombre : le prototype est « bewusst nur hell ». Les jetons sémantiques (`--tinte`, `--flaeche`, `--grund`, `--st-*`) basculent tout seuls. Les éléments nachtblau restent fixes. Il faut passer le banc sombre (`scripts/r363/ma-start-premium-bank.mjs` sert de modèle).
 3. Les données : les images montrent MA-13, MA-14… Ce sont des données de démonstration. Aucune donnée réelle.
+
+## Décision de A / Wilfrid (08.11, 02:48Z)
+Menu de gauche sur bureau : `.mx-side` de la palette EST repris, comme sur les images dk-* (logo JOSAN et les 6 onglets). Décision de Wilfrid, réponse A.

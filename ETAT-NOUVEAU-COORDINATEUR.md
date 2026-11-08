@@ -203,3 +203,5 @@ TESTS
   - onglet d'ouverture.
   La proposition d'un autre assistant n'a PAS été validée (« faux »).
 - À demander à B : son accord pour optional.css.
+
+- 02:48Z : DÉCISION Wilfrid .mx-side = A : sur bureau, la MA-App prend le menu de la palette (dk-*).
