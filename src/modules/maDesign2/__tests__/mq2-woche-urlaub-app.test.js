@@ -48,24 +48,24 @@ describe("MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub)", (
   });
   it("② L20011 : onUrlaub gardé par nurLesen → AntragModal typ=urlaub ; mutants rouges", () => {
     const l = Z[20010];
-    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")}/>')
+    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>')
       && !/<MaStunden[^>]*onUrlaub/.test(z);
     expect(ok(l)).toBe(true);
     expect(APP).toContain("{modal&&<AntragModal typ={modal}");
-    // sous nurLesen : onUrlaub = null → le bouton est désactivé et n'a pas de clic (aucun setModal)
-    const knopf = 'disabled={!onUrlaub} onClick={onUrlaub || undefined}';
+    // sous nurLesen : onUrlaub = null → le bouton est ABSENT (k4 48pl), aucun setModal ; rendu réel : mq2-nurlesen-absent
+    const knopf = '{onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>';
     expect(STUNDEN).toContain(knopf);
     let auf = null; const setModal = (t) => { auf = t; };
     for (const nurLesen of [true, false]) {
       const onUrlaub = nurLesen ? null : () => setModal("urlaub");
-      const disabled = !onUrlaub; const onClick = onUrlaub || undefined;
-      if (!disabled && onClick) onClick();
-      expect(disabled).toBe(nurLesen);
+      const da = !!onUrlaub;
+      if (da) onUrlaub();
+      expect(da).toBe(!nurLesen);
       expect(auf).toBe(nurLesen ? null : "urlaub");   // l'ordre [true, false] : sous nurLesen, rien n'a encore été ouvert
     }
-    // mutants : la garde nurLesen retirée ; le bouton laissé actif sans onUrlaub
+    // mutants : la garde nurLesen retirée ; le bouton rendu sans condition
     expect(ok(l.replace("onUrlaub={nurLesen?null:()=>", "onUrlaub={()=>"))).toBe(false);
-    expect(STUNDEN.replace(knopf, "disabled={false} onClick={onUrlaub || undefined}")).not.toContain(knopf);
+    expect(STUNDEN.replace(knopf, '<button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>')).not.toContain(knopf);
     const s = json("ma-stunden-urlaub.json");
     expect(s.rot).toBe(0);
     for (const v of Object.values(s.tailles)) { expect(v.aktiv).toBe(true); expect(v.modal).toMatch(/Urlaub/); }

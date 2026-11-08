@@ -169,9 +169,9 @@ export function Plan({ k }) {
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.onProfil || null} /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.onProfil || null} /><div className="mx-q-luft" /></div></div>;
+    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -252,7 +252,6 @@ export function Plan({ k }) {
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
         {/* sakraTeil (Zeiterfassung — mein Team) : dans le Schichtblatt de la Schicht du jour où l'on est Sakra (plan.png n'a rien sous la semaine) */}
-        <div className="mx-q-luft" />
         </div>
         {rechts && (
           <div className="mx-col">
@@ -632,9 +631,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             </div>
             {istAuf && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
-                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} onChange={(ev) => setVon(ev.target.value)} /></label>
-                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" onClick={() => { Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
+                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
+                <button className="mx-mini gold" disabled={nurLesen} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (
