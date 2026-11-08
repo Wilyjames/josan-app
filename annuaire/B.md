@@ -124,3 +124,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 14:24Z : coque a2ab0c2549 ; hotfix 1dcb21f581 ; têtes finales b1 a207 / b3 7aa5 / c1 366c / c2 4fb7.
 - 14:30Z : B.hex-digue session_013TyqLEfW3GEU1qDvAGodQy (coord/hex-digue).
 - 14:53Z : coque 4879a1eff6.
+- 14:58Z : coque 25e3b80555 ; B3 85ad4efc0b.
