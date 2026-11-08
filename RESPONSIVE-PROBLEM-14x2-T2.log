@@ -1,0 +1,84 @@
+light 320x568 PROBLEM {"titre":"Problem melden","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 320x568 retour→menu:true
+light 320x568 fermé:true
+light 360x640 PROBLEM {"titre":"Problem melden","sheet":[0,159,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 360x640 retour→menu:true
+light 360x640 fermé:true
+light 375x667 PROBLEM {"titre":"Problem melden","sheet":[0,186,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 375x667 retour→menu:true
+light 375x667 fermé:true
+light 390x844 PROBLEM {"titre":"Problem melden","sheet":[0,363,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 390x844 retour→menu:true
+light 390x844 fermé:true
+light 412x915 PROBLEM {"titre":"Problem melden","sheet":[0,434,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 412x915 retour→menu:true
+light 412x915 fermé:true
+light 430x932 PROBLEM {"titre":"Problem melden","sheet":[0,451,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 430x932 retour→menu:true
+light 430x932 fermé:true
+light 568x320 PROBLEM {"titre":"Problem melden","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","bad":[["material","hors-vue@373"],["abweichung","hors-vue@434"]],"cut":[]}
+light 568x320 retour→menu:true
+light 568x320 fermé:true
+light 667x375 PROBLEM {"titre":"Problem melden","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","bad":[["abweichung","hors-vue@423"]],"cut":[]}
+light 667x375 retour→menu:true
+light 667x375 fermé:true
+light 844x390 PROBLEM {"titre":"Problem melden","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","bad":[["abweichung","hors-vue@427"]],"cut":[]}
+light 844x390 retour→menu:true
+light 844x390 fermé:true
+light 768x1024 PROBLEM {"titre":"Problem melden","sheet":[0,579,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 768x1024 retour→menu:true
+light 768x1024 fermé:true
+light 1024x768 PROBLEM {"titre":"Problem melden","sheet":[252,171,772,597],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 1024x768 retour→menu:true
+light 1024x768 fermé:true
+light 1280x800 PROBLEM {"titre":"Problem melden","sheet":[380,192,900,608],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 1280x800 retour→menu:true
+light 1280x800 fermé:true
+light 1440x900 PROBLEM {"titre":"Problem melden","sheet":[460,242,980,658],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 1440x900 retour→menu:true
+light 1440x900 fermé:true
+light 1920x1080 PROBLEM {"titre":"Problem melden","sheet":[700,332,1220,748],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+light 1920x1080 retour→menu:true
+light 1920x1080 fermé:true
+dark 320x568 PROBLEM {"titre":"Problem melden","sheet":[0,80,320,568],"w":320,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 320x568 retour→menu:true
+dark 320x568 fermé:true
+dark 360x640 PROBLEM {"titre":"Problem melden","sheet":[0,159,360,640],"w":360,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 360x640 retour→menu:true
+dark 360x640 fermé:true
+dark 375x667 PROBLEM {"titre":"Problem melden","sheet":[0,186,375,667],"w":375,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 375x667 retour→menu:true
+dark 375x667 fermé:true
+dark 390x844 PROBLEM {"titre":"Problem melden","sheet":[0,363,390,844],"w":390,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 390x844 retour→menu:true
+dark 390x844 fermé:true
+dark 412x915 PROBLEM {"titre":"Problem melden","sheet":[0,434,412,915],"w":412,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 412x915 retour→menu:true
+dark 412x915 fermé:true
+dark 430x932 PROBLEM {"titre":"Problem melden","sheet":[0,451,430,932],"w":430,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 430x932 retour→menu:true
+dark 430x932 fermé:true
+dark 568x320 PROBLEM {"titre":"Problem melden","sheet":[0,45,568,320],"w":568,"cx":0,"pos":"fixed","hs":"","bad":[["material","hors-vue@373"],["abweichung","hors-vue@434"]],"cut":[]}
+dark 568x320 retour→menu:true
+dark 568x320 fermé:true
+dark 667x375 PROBLEM {"titre":"Problem melden","sheet":[0,53,667,375],"w":667,"cx":0,"pos":"fixed","hs":"","bad":[["abweichung","hors-vue@423"]],"cut":[]}
+dark 667x375 retour→menu:true
+dark 667x375 fermé:true
+dark 844x390 PROBLEM {"titre":"Problem melden","sheet":[0,55,844,390],"w":844,"cx":0,"pos":"fixed","hs":"","bad":[["abweichung","hors-vue@427"]],"cut":[]}
+dark 844x390 retour→menu:true
+dark 844x390 fermé:true
+dark 768x1024 PROBLEM {"titre":"Problem melden","sheet":[0,579,768,1024],"w":768,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 768x1024 retour→menu:true
+dark 768x1024 fermé:true
+dark 1024x768 PROBLEM {"titre":"Problem melden","sheet":[252,171,772,597],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 1024x768 retour→menu:true
+dark 1024x768 fermé:true
+dark 1280x800 PROBLEM {"titre":"Problem melden","sheet":[380,192,900,608],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 1280x800 retour→menu:true
+dark 1280x800 fermé:true
+dark 1440x900 PROBLEM {"titre":"Problem melden","sheet":[460,242,980,658],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 1440x900 retour→menu:true
+dark 1440x900 fermé:true
+dark 1920x1080 PROBLEM {"titre":"Problem melden","sheet":[700,332,1220,748],"w":520,"cx":0,"pos":"fixed","hs":"","bad":[],"cut":[]}
+dark 1920x1080 retour→menu:true
+dark 1920x1080 fermé:true
