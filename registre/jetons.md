@@ -107,3 +107,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 04:14Z · A → MA-DESIGN-1b : App.jsx L19790–L19908 (header mahead → MaKopf, repli ma.kopf=alt), sur place, 22520 ; B2 garde L19914-19919.
 - 08.11 04:16Z · A → B3 : App.jsx L636, L739, L21467 (imports faul Tank/Material, onTeam sur MaAntraege), sur place, 22520.
 - 08.11 04:24Z · A → MA-DESIGN-2b : App.jsx fin de L1458 (chargeur démo : appel DEV-only paletteVersen après seedeDemo*), sur place, 22520.
+- 08.11 04:30Z · A → B1 (claude/ma-design-b1) : App.jsx L663 (import TeamMaB1), L20012 (tab chat → TeamMaB1, repli ma.team=alt), sur place, 22520.
+- 08.11 04:30Z · A → C2 (C.ma-c2) : App.jsx L19728 (eingangMelden), L99 (imports, déjà à C2), L21556 (Antworten / AU nachreichen), sur place, 22520.
