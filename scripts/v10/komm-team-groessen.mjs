@@ -1,12 +1,13 @@
 // KOMM 08.11.2026 — RESPONSIVE de « Team » (Kommunikation, côté Dispo), sur le modèle de
-// ma-groessen.mjs. Wilfrid : « Team remplace Showroom, Mitteilungen et Anträge » ; tout doit
+// ma-groessen.mjs. Wilfrid : « Team remplace Showroom et Mitteilungen » (Anträge
+// garde sa carte, 00:42Z) ; tout doit
 // être responsive, quelle que soit la taille de l'écran.
 // Lance `vite` en développement (harnais `?dev=dispo` : compte Disposition/master et données
 // démo locales — aucune base, aucun réseau, jamais le staging ni la prod), ouvre Team (showroom),
-// Mitteilungen (msgs), Anträge (antr) et, en témoin, WhatsApp (wa), à 15 tailles, et mesure :
+// Mitteilungen (msgs), et, hors Team, Anträge (antr) et WhatsApp (wa), à 15 tailles, et mesure :
 //   1. aucun défilement horizontal de la page ;
-//   2. la bande Kommunikation : 5 cartes ; sur Team/Mitteilungen/Anträge, la barre d'onglets
-//      Team (Chats · Mitteilungen · Anträge) est là, sur WhatsApp elle n'y est pas ;
+//   2. la bande Kommunikation : 6 cartes ; sur Team/Mitteilungen, la barre d'onglets
+//      Team (Chats · Mitteilungen) est là, sur Anträge et WhatsApp elle n'y est pas ;
 //   3. aucun élément de la bande hors écran (hors conteneur qui défile lui-même) ;
 //   4. chaque onglet Team ATTEIGNABLE : amené dans la vue, son centre frappe bien l'onglet,
 //      il fait au moins 44 px de haut, et son libellé n'est pas coupé.
@@ -19,7 +20,7 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const PORT = 5197;
 const GROESSEN = process.env.KT_GROESSE ? [process.env.KT_GROESSE.split("x").map(Number)] : [[320, 568], [360, 740], [375, 812], [390, 844], [414, 896], [430, 932], [568, 320], [844, 390],
   [600, 960], [768, 1024], [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080]];
-const SCHIRME = [["showroom", true], ["msgs", true], ["antr", true], ["wa", false]];
+const SCHIRME = [["showroom", true], ["msgs", true], ["antr", false], ["wa", false]];
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -39,7 +40,7 @@ const messen = ({ vw, vh, mitTeam }) => {
   const fehler = [];
   if (mitTeam) {
     const reiter = leiste ? [...leiste.querySelectorAll("button")] : [];
-    if (reiter.length !== 3) fehler.push("onglets " + reiter.length);
+    if (reiter.length !== 2) fehler.push("onglets " + reiter.length);
     for (const e of reiter) {
       e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
       const r = e.getBoundingClientRect();
@@ -83,7 +84,7 @@ try {
       if (m.fehlt) probleme.push("absente : " + m.fehlt);
       else {
         if (m.ueber > 0) probleme.push(`défilement horizontal ${m.ueber}px`);
-        if (m.karten !== 5) probleme.push(`${m.karten} cartes`);
+        if (m.karten !== 6) probleme.push(`${m.karten} cartes`);
         if (m.raus) probleme.push(`${m.raus} éléments de la bande hors écran`);
         probleme.push(...m.fehler);
       }
