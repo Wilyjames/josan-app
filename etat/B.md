@@ -1583,3 +1583,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 16:00Z GEL (A dgzk/xuxl) : gel relayé aux 10 fenêtres ; liste des têtes envoyée à A ; j'archive chaque fenêtre à son dernier RENDU.
 - 16:03Z GEL : 8 fenêtres archivées (hex-digue, B3-r3, B.droits, c1-i, B.reseau, B1-r9, B.fin16, B.sondes) ; derniers RENDUS relayés à A (ex1) ; restent B.rouges et B.r33.
 - 16:04Z : B.r33 finale 696b → A ; archivée. Reste B.rouges.
+- 16:05Z : GEL terminé, 10/10 archivées, liste finale envoyée à A et C. Aucune fenêtre B active.
