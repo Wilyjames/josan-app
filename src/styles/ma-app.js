@@ -1152,6 +1152,10 @@ export const MA_APP_CSS = `
 .maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux. */
 .maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}
+/* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
+   une zone de tap transparente (::after), hors du flux. */
+.maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
+.maapp .mx-zu-i .mx-mini::after{content:"";position:absolute;left:0;right:0;top:-5.5px;bottom:-5.5px}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
