@@ -95,3 +95,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 02:04Z · A → MA-DESIGN (claude/ma-design) : App.jsx L71 (import ma-stil.js), L19794 (ma-gruss), L19907 (classe ma-aus), sur place, 22520.
 - 08.11 02:08Z · A → KOMM-DESIGN : App.jsx L6139 (TeamChat + antraege, msgs, topics, glockeWer en lecture seule), sur place, 22520.
 - 08.11 02:11Z · A → MA-DESIGN-2/2b (claude/ma-design-2) : App.jsx L20784 (return MQ2.plan?<Plan k={…}/>:(<>), L21217 (</>)) ), L376 (Plan dans l'import maDesign2), sur place, 22520.
+- 08.11 02:12Z · A → MA-DESIGN-1b (session_016ocQJXfnjAiFHTAGUfzv1Y, claude/ma-design) : App.jsx L19961/L19964 (montage Heute avec repli), sur place, 22520, après envoi des lignes exactes. Barre L738/L19914/L19916 + L20043 (onTeam) → B2.
