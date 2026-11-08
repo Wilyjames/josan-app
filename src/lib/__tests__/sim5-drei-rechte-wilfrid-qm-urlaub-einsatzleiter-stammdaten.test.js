@@ -169,8 +169,13 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     const ecrit = (profil) =>
       Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
 
-    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja (+ dossier le 28.10.2026 : 25)").toEqual([
-      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
+    // 07.11.2026 · DÉCISION A (jetons ghbb, 899831549a ; 20261108203200_team_gruppen.sql) :
+    // + `chat_gruppen` (groupes du Team-Chat), l'un de ses QUATRE rôles est l'Einsatzleiter : 26.
+    // Écart nommé ; le QM n'en est pas (sa liste ci-dessous ne bouge pas).
+    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja (+ dossier le 28.10.2026 : 25 ; + chat_gruppen le 07.11.2026, décision A : 26)").toEqual([
+      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung",
+      "chat_gruppen",   // 07.11.2026, décision A (ghbb) — écart nommé
+      "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
       "dokument-senden", "dokumentation", "dossier", "durchfuehrung", "einsatz_freigabe", // 28.10.2026 · Koordinator 28.10, 13:3x : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (l Einsatzleitung tenait déjà ses dossiers) "durchfuehrung", "einsatz_freigabe",
       "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
@@ -189,6 +194,8 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
       "nichtkonformitaet_melden", "qm_freigabe",
     ]);
+    expect(SCHREIB_BEREICHE.chat_gruppen.standard.slice().sort(), "décision 07.11 : chat_gruppen = 4 rôles")
+      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
 
     // PAS DE DROIT GAGNE HORS DE L'ORDRE : chaque vue donnee ne gagne QUE le
     // profil que Wilfrid a nomme, et n'en perd aucun.

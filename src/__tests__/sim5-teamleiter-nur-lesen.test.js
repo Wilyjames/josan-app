@@ -140,6 +140,10 @@ const BASELINE_AUTRES = {
   "antraege": ["chefin","einsatzleiter","lohn","master","verwaltung"],
   "abwesenheit": ["chefin","einsatzleiter","fahrgemeinschaft","lohn","master","unterkunft","verwaltung"],
   "nachrichten": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
+  // 07.11.2026 · DÉCISION A (jetons ghbb, 899831549a ; 20261108203200_team_gruppen.sql) : domaine NEUF
+  // `chat_gruppen` (groupes du Team-Chat). Ses quatre rôles sont master, chefin, teamleiter, einsatzleiter ;
+  // sans le Teamleiter, il en reste trois. Écart nommé, pas un relevé de v2-socle 71d168f34.
+  "chat_gruppen": ["chefin","einsatzleiter","master"],
   "sakra": ["chefin","einsatzleiter","lnb","master"],
   "koordination": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
   "ziele": ["chefin","master"],
@@ -365,7 +369,10 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(57);   // 57 (Vereinigung K3-TRAIN-2, aus roles.js gezaehlt: Object.keys(SCHREIB_BEREICHE).length === 57) ; 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)  +  30.10.2026 QCM A1 : + erloes_zuordnung ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
+    // 07.11.2026 : + chat_gruppen (décision A, ghbb) — 58, l'écart nommé, ses quatre rôles exacts :
+    expect(SCHREIB_BEREICHE.chat_gruppen.standard.slice().sort(), "décision 07.11 : chat_gruppen = 4 rôles")
+      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(58);   // 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, aus roles.js gezaehlt: Object.keys(SCHREIB_BEREICHE).length === 57) ; 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)  +  30.10.2026 QCM A1 : + erloes_zuordnung ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
