@@ -26,24 +26,12 @@ import { VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
-import { gabaritFuerDokument } from "../dokument/gabarite.js";
+import { andereUnterschreiben } from "./paletteUnterschriften.demoData.js";
+import { paletteSaatFertig } from "../../modules/ma-design/paletteSaat.js";
 
 const AKTEUR = "Demo";
 const PALETTE_KUNDE = "InfraGo";
-// Le trait d'une signature de démo (1 px) : la signature des AUTRES personnes de l'image, posée par la porte
-// (dokumentAblage.unterschreiben), jamais écrite à la main dans le document.
-const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-async function andereUnterschreiben(dokId, paare) {
-  const d = (await dokumentAblage.liste() || []).find((x) => x && x.id === dokId);
-  const g = d ? gabaritFuerDokument(d) : null;
-  if (!g) return "ohne Gabarit";
-  const aus = [];
-  for (const [zone, person] of paare) {
-    const r = await dokumentAblage.unterschreiben(dokId, g, { zone, bild: STRICH, person, einsaetze: [] });
-    aus.push(r && r.refus ? `${zone}: ${r.refus.code || "refus"}` : zone);
-  }
-  return aus.join(", ");
-}
+// Les signatures des AUTRES personnes : paletteUnterschriften.demoData.js (par la porte, voir son en-tête).
 // Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
 // (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
 // Le monde palette est figé (KW 45 = Mo. 02.11.2026, KW 46 = Mo. 09.11.2026) : ses lundis, en nombres (Wortlaut 484).
@@ -151,6 +139,19 @@ async function fuehrerscheinPalette() {
 
 export async function seede(l) {
   if (!import.meta.env.DEV || !(l && l.data && l.data.paletteWelt)) return "kein Palette-Monde";
+  // A 13:44Z : « Für dich » ne dit son compte qu'une fois ces documents posés ET relus (paletteSaat.js) — le premier
+  // compte est le compte final. Quoi qu'il arrive (erreur comprise), le monde se déclare prêt à la fin.
+  try { return await seedeDokumente(l); } finally {
+    try {
+      const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();
+      // Une lecture peut repartir sous une clé neuve juste après (la signature du plan de la Mappe) : on attend que
+      // plus rien ne lise, deux fois de suite, 3 s au plus.
+      for (let calme = 0, t = 0; calme < 2 && t < 30; t++) { await new Promise((r) => setTimeout(r, 100)); calme = queryClient.isFetching() ? 0 : calme + 1; }
+    } catch { /* relecture au mieux */ }
+    paletteSaatFertig();
+  }
+}
+async function seedeDokumente(l) {
   const fs = await fuehrerscheinPalette().catch((e) => `Führerschein: ${(e && e.message) || e}`);
   const da = await dokumentAblage.liste();
   if (da == null) return "Dokumentenablage nicht gelesen: nichts gesät";
