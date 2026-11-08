@@ -93,6 +93,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | sonder.aufgabe_geben, delta nn0q | 513833dcf0 | ACCEPTÉ | +darfAufgabeGebenRecht (roles.js, 1901 lignes), standard = AUFGABE_GEBER ; supabase/ inchangé ; 38/38, rollen-inventar vert |
 | Tausch, delta gb70 | 0e46c2e942 | ACCEPTÉ | team_tausch_anzeige_name = team_anzeige_name à l'identique, service_role seul ; mutant role 'disposition' tué (26/26) ; ma-tausch + c15 149/149 |
 | t-4 Termin, delta xqc4 | 180468e62f (contenu dans 88a4a3ed5a, déjà jugé) | accusé | aucun objet SQL changé |
+| viewAs MJ-V1/V2 + K4-PLUS (URGENT, fuite prod) | d683528fc7 (sur paquet-ma a88cba050 ; client seul) | ACCEPTÉ | MeinStatus muet et null en nurLesen ; Umfragen sans meine/eigene, waehlen/schliessen désarmés, anlegen bloqué en amont ; vocaux bloqués ; puces = auteurs du fil, sans fuite (et 42501 pour une session Dispo) ; ③ vert ; 433/433 ; 6 mutants nurLesen tués ; K4-PLUS : motif 23505 inexact (rejeu idempotent / 22023) ; MJ-V3 Termine ouvert |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
