@@ -89,3 +89,7 @@ Têtes prévues (a), dans l'ordre :
   COLONNE LISTE (K1 : rien au-dessus du chat) ; le panneau Anforderungen remplace la liste (DispoTeamPanel `seiteInhalt`),
   la conversation ouverte reste montée. Porte : anforderungenRepository → team_anforderung_* (20261108203000, posée).
   Hors session (dev), le panneau dit « gerade nicht lesbar » — rien n'est inventé. Banc dispo-anforderungen ; responsive 0 défaut.
+- t2 Aufgaben : rail « Chats · Aufgaben · Anforderungen » ; panneau = la liste du module (useMeineTodos, même cache que
+  koordination), filtres Für mich · Von mir vergeben · An Abteilungen · Alle ; statut/retard/tri lus dans le module ;
+  « Für meine Abteilung übernehmen » = fuerAbteilungUebernehmen → todoSpeichern (porte todoFehler) ; lien « Im Modul
+  Aufgaben öffnen » seulement si le profil a `todos`. Porteur = adresse en minuscules (comme la vue `todos` d'App.jsx).

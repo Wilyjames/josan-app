@@ -413,6 +413,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}
 .dt-anf-detail{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
 .dt-anf-notiz{margin:0;overflow-wrap:anywhere}
+.dt-anf-lead{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.4}
 .dt-anf-empf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .dt-anf-empf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;overflow-wrap:anywhere}
 .dt-anf-empf li small{color:var(--tx-muted)}

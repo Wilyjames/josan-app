@@ -22,6 +22,7 @@ import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import TeamPushHinweis from "./TeamPushHinweis.jsx";
 import { TEAM_RAIL } from "../teamRail.js";
+import { DISPO_ALLOW } from "../../../lib/roles.js";
 //  07.11.2026 · étape 5 : les groupes (team_gruppen, 20261108203200) — la bande au-dessus de la messagerie ; le serveur juge.
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
 //  Comme dans DispoTeamKopf : la messagerie se charge à l'ouverture de l'onglet, pas avec App.jsx.
@@ -33,6 +34,8 @@ const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 const AlleMitarbeiterKanal = lazy(() => import("../../chat/components/AlleMitarbeiterKanal.jsx"));
 //  08.11.2026 · KOMM-2 (a) — le rail de Team (teamRail.js). Le rail vit dans Team : aucune ligne d'App.jsx.
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
+//  KOMM-2 tête 2 : « Aufgaben » = la liste du module Aufgaben (useMeineTodos), porteur = l'adresse (comme App.jsx `todos`).
+const TeamAufgaben = lazy(() => import("../../todo/components/TeamAufgaben.jsx"));
 
 export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, setDispoProfiles = null, start = "" }) {
   const email = em(account && account.email);
@@ -41,6 +44,9 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
     [email, ichName, drole, account]);
   const praesenz = useDispoPraesenz();
   const [rail, setRail] = useState("chats");
+  // Le module Aufgaben nomme le porteur par l'adresse en minuscules (App.jsx, vue `todos` : kontoId = emLow(email)).
+  const aufgabenIch = useMemo(() => ({ kontoId: email, drole: drole || "", name: ichName }), [email, drole, ichName]);
+  const darfTodos = ((DISPO_ALLOW[drole] || [])).includes("todos");
   const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
   return (
     <div className="dt-tab-rahmen">
@@ -56,7 +62,9 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
         </nav>
         <TeamPushHinweis toast={toast} /></>}
       seiteInhalt={rail === "anforderungen" ? <Suspense fallback={<section className="dt-anforderungen" aria-busy="true" />}>
-        <DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense> : null}
+        <DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense>
+        : rail === "aufgaben" ? <Suspense fallback={<section className="dt-anforderungen" aria-busy="true" />}>
+        <TeamAufgaben ich={aufgabenIch} toast={toast} go={go} darfModul={darfTodos} nurLesen={!!nurLesen} /></Suspense> : null}
       seiteFuss={rail === "chats" ? <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} /></Suspense> : null} />
     </Suspense>
     <Suspense fallback={null}>

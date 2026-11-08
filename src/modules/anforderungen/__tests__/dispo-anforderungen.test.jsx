@@ -79,7 +79,7 @@ describe("KOMM-2 · le panneau et le rail", () => {
     expect(src).not.toMatch(/supabase/);
   });
   it("le rail de Team : Chats puis Anforderungen, jamais Anträge ; aucune ligne d'App.jsx", () => {
-    expect(TEAM_RAIL.map((r) => r.k)).toEqual(["chats", "anforderungen"]);
+    expect(TEAM_RAIL.map((r) => r.k)).toEqual(["chats", "aufgaben", "anforderungen"]);
     expect(TEAM_RAIL.some((r) => /antr/i.test(r.k))).toBe(false);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain("DispoAnforderungen");

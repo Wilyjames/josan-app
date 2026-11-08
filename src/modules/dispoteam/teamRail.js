@@ -3,5 +3,6 @@
 // Wilfrid 00:42Z) ; Mitteilungen est l'onglet de la bande. Fichier à part (fast refresh).
 export const TEAM_RAIL = Object.freeze([
   Object.freeze({ k: "chats", label: "Chats" }),
+  Object.freeze({ k: "aufgaben", label: "Aufgaben" }),
   Object.freeze({ k: "anforderungen", label: "Anforderungen" }),
 ]);
