@@ -19,12 +19,12 @@ import { frage } from "../../lib/frage.js";
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
 
-export function NichtInAnsicht({ onZurueck }) {
+export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
   return (
     <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe.ansicht">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
-        <span className="mx-tx"><b>{"Gruppe"}</b><small>{NICHT_IN_ANSICHT}</small></span>
+        <span className="mx-tx"><b>{titel}</b><small>{NICHT_IN_ANSICHT}</small></span>
       </div>
       <div className="mx-msgs"><div className="mx-sysm" role="note"><TeamB2Icon id="schloss" />{NICHT_IN_ANSICHT}</div></div>
     </div>
@@ -128,6 +128,8 @@ export default function MaTeamUnterSchirm({ art, id, me = null, istSakra = false
   if (art === "gruppe" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} />;
   if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
+  // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
+  if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;
   if (art === "sakra") return <SakraSchirm me={me} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
   return null;
 }

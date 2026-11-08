@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T05:58:41.279Z",
+ "erzeugtAm": "2026-11-08T15:11:52.137Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3253,
+  "ancresDansLeCode": 3388,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -831,7 +831,7 @@
    {
     "anker": "dispoteam.fenster",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 709
+    "zeile": 714
    },
    {
     "anker": "dispoteam.frage.antworten",
@@ -986,7 +986,7 @@
    {
     "anker": "dispoteam.zahl",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 713
+    "zeile": 718
    },
    {
     "anker": "dispoteam.zitat.",
@@ -1621,12 +1621,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "fz-prot-ma-unbekannt",
@@ -1669,124 +1669,149 @@
     "zeile": 21
    },
    {
+    "anker": "heute.abweichung",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 483
+   },
+   {
+    "anker": "heute.abweichung.blatt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 480
+   },
+   {
     "anker": "heute.alles-zur-schicht",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 115
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 350
    },
    {
     "anker": "heute.alles-zur-schicht.zeile",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 118
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 354
+   },
+   {
+    "anker": "heute.aufgaben.laedt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 196
    },
    {
     "anker": "heute.checkin",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 33
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 104
    },
    {
     "anker": "heute.checkin.ok",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 30
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 100
    },
    {
     "anker": "heute.erledigt",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 49
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 216
    },
    {
     "anker": "heute.fahrgemeinschaft",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 61
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 125
    },
    {
     "anker": "heute.frei",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 144
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 147
    },
    {
     "anker": "heute.frei.frist",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 147
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 150
    },
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "heute.gruppe",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 32
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 204
    },
    {
     "anker": "heute.held",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 45
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "heute.josan",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 484
+   },
+   {
+    "anker": "heute.josan-denkt-mit",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 485
    },
    {
     "anker": "heute.neu-in-team",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 49
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 397
    },
    {
     "anker": "heute.neu-in-team.msg",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 54
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 401
    },
    {
     "anker": "heute.neu-in-team.oeffnen",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 52
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 399
    },
    {
     "anker": "heute.panel",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 126
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 321
    },
    {
     "anker": "heute.panel.dokument",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 86
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 289
    },
    {
     "anker": "heute.panel.hinweis",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 76
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 283
    },
    {
     "anker": "heute.panel.kontakt",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 69
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 278
    },
    {
     "anker": "heute.panel.material",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 96
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 297
    },
    {
     "anker": "heute.panel.schliessen",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 129
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 323
    },
    {
     "anker": "heute.ring",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 29
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 87
    },
    {
     "anker": "heute.route",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 60
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 134
    },
    {
     "anker": "heute.schicht-chat",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 62
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 139
    },
    {
     "anker": "heute.zur-unterschrift",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 57
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 131
    },
    {
     "anker": "import-vorschau",
@@ -1955,8 +1980,8 @@
    },
    {
     "anker": "josan-knopf",
-    "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 54
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 351
    },
    {
     "anker": "josan-knopf-zahl",
@@ -2754,6 +2779,11 @@
     "zeile": 255
    },
    {
+    "anker": "lage-ma.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19961
+   },
+   {
     "anker": "ln-unterwegs",
     "datei": "src/components/UnterwegsLeiste.jsx",
     "zeile": 232
@@ -3059,6 +3089,61 @@
     "zeile": 59
    },
    {
+    "anker": "ma-gruss",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19794
+   },
+   {
+    "anker": "ma-heute",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 490
+   },
+   {
+    "anker": "ma-kopf",
+    "datei": "src/modules/ma-design/MaKopf.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "ma-kopf-datum",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "ma-kopf-gesten",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "ma-kopf-josan",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "ma-kopf-menu",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "ma-kopf-nicht-stoeren",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "ma-kopf-slot",
+    "datei": "src/modules/ma-design/MaKopfSlot.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "ma-kopf-titel",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 115
+   },
+   {
+    "anker": "ma-kopf-tutorial-anstoss",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 51
+   },
+   {
     "anker": "ma-profil.meine-unterschriften",
     "datei": "src/modules/ma/MeineUnterschriften.jsx",
     "zeile": 18
@@ -3081,12 +3166,12 @@
    {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19916
+    "zeile": 19918
    },
    {
     "anker": "ma-tabbar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19914
+    "zeile": 19917
    },
    {
     "anker": "ma.abweichung",
@@ -3940,8 +4025,8 @@
    },
    {
     "anker": "start.ma.alles",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 48
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 215
    },
    {
     "anker": "start.ma.countdown",
@@ -3950,8 +4035,8 @@
    },
    {
     "anker": "start.ma.heute",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 25
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 194
    },
    {
     "anker": "start.ma.kw",
@@ -3965,8 +4050,8 @@
    },
    {
     "anker": "start.ma.naechste",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 151
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 153
    },
    {
     "anker": "start.ma.ohne-plan",
@@ -3980,23 +4065,23 @@
    },
    {
     "anker": "start.ma.tag",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 24
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 383
    },
    {
     "anker": "start.ma.tun",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 42
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 209
    },
    {
     "anker": "start.ma.woche",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 14
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 377
    },
    {
     "anker": "start.ma.woche.zahl",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 17
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 379
    },
    {
     "anker": "start.push-blockiert",
@@ -4026,7 +4111,7 @@
    {
     "anker": "team.chat",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 698
+    "zeile": 703
    },
    {
     "anker": "team.filter.",
@@ -4385,6 +4470,11 @@
    }
   ],
   "*ma": [
+   {
+    "anker": "antrag.",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 169
+   },
    {
     "anker": "antrag.tage",
     "datei": "src/legacy/App.jsx",
@@ -4833,12 +4923,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "fuhrpark-anfrage-ma",
@@ -4896,124 +4986,149 @@
     "zeile": 21
    },
    {
+    "anker": "heute.abweichung",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 483
+   },
+   {
+    "anker": "heute.abweichung.blatt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 480
+   },
+   {
     "anker": "heute.alles-zur-schicht",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 115
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 350
    },
    {
     "anker": "heute.alles-zur-schicht.zeile",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 118
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 354
+   },
+   {
+    "anker": "heute.aufgaben.laedt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 196
    },
    {
     "anker": "heute.checkin",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 33
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 104
    },
    {
     "anker": "heute.checkin.ok",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 30
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 100
    },
    {
     "anker": "heute.erledigt",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 49
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 216
    },
    {
     "anker": "heute.fahrgemeinschaft",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 61
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 125
    },
    {
     "anker": "heute.frei",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 144
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 147
    },
    {
     "anker": "heute.frei.frist",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 147
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 150
    },
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "heute.gruppe",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 32
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 204
    },
    {
     "anker": "heute.held",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 45
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "heute.josan",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 484
+   },
+   {
+    "anker": "heute.josan-denkt-mit",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 485
    },
    {
     "anker": "heute.neu-in-team",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 49
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 397
    },
    {
     "anker": "heute.neu-in-team.msg",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 54
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 401
    },
    {
     "anker": "heute.neu-in-team.oeffnen",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 52
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 399
    },
    {
     "anker": "heute.panel",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 126
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 321
    },
    {
     "anker": "heute.panel.dokument",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 86
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 289
    },
    {
     "anker": "heute.panel.hinweis",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 76
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 283
    },
    {
     "anker": "heute.panel.kontakt",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 69
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 278
    },
    {
     "anker": "heute.panel.material",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 96
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 297
    },
    {
     "anker": "heute.panel.schliessen",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 129
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 323
    },
    {
     "anker": "heute.ring",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 29
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 87
    },
    {
     "anker": "heute.route",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 60
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 134
    },
    {
     "anker": "heute.schicht-chat",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 62
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 139
    },
    {
     "anker": "heute.zur-unterschrift",
-    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
-    "zeile": 57
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 131
    },
    {
     "anker": "import-vorschau",
@@ -5182,8 +5297,8 @@
    },
    {
     "anker": "josan-knopf",
-    "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 54
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 351
    },
    {
     "anker": "josan-knopf-zahl",
@@ -5248,7 +5363,7 @@
    {
     "anker": "kfv-mein-zahlen",
     "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
-    "zeile": 93
+    "zeile": 101
    },
    {
     "anker": "kfv-rest-beleg-fehlt",
@@ -5258,12 +5373,12 @@
    {
     "anker": "kraftstoff.beleg-fehlt",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kraftstoff.beleg-fehlt.zeile",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kraftstoff.besonderheit-ziel",
@@ -5278,27 +5393,27 @@
    {
     "anker": "kraftstoff.held",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 20
+    "zeile": 21
    },
    {
     "anker": "kraftstoff.held.belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 31
+    "zeile": 32
    },
    {
     "anker": "kraftstoff.held.konto",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 34
+    "zeile": 35
    },
    {
     "anker": "kraftstoff.held.neu",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 25
+    "zeile": 26
    },
    {
     "anker": "kraftstoff.held.pruefung",
     "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
-    "zeile": 29
+    "zeile": 30
    },
    {
     "anker": "kraftstoff.meine-anfragen",
@@ -5308,7 +5423,7 @@
    {
     "anker": "kraftstoff.meine-woche",
     "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
-    "zeile": 78
+    "zeile": 86
    },
    {
     "anker": "kraftstoff.motiv-",
@@ -5484,6 +5599,11 @@
     "anker": "lage-ma-stumm",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
     "zeile": 255
+   },
+   {
+    "anker": "lage-ma.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19961
    },
    {
     "anker": "ln-sakra.einheit",
@@ -5791,19 +5911,84 @@
     "zeile": 19794
    },
    {
+    "anker": "ma-heute",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 490
+   },
+   {
+    "anker": "ma-kopf",
+    "datei": "src/modules/ma-design/MaKopf.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "ma-kopf-datum",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "ma-kopf-gesten",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "ma-kopf-josan",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "ma-kopf-menu",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "ma-kopf-nicht-stoeren",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 114
+   },
+   {
+    "anker": "ma-kopf-slot",
+    "datei": "src/modules/ma-design/MaKopfSlot.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "ma-kopf-titel",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 115
+   },
+   {
+    "anker": "ma-kopf-tutorial-anstoss",
+    "datei": "src/modules/ma-design/MaKopfTor.jsx",
+    "zeile": 51
+   },
+   {
     "anker": "ma-schlank",
     "datei": "src/ma/MaSchlank.jsx",
     "zeile": 63
    },
    {
+    "anker": "ma-suche",
+    "datei": "src/modules/ma-suche/MaC2Suche.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "ma-suche-treffer",
+    "datei": "src/modules/ma-suche/MaC2Suche.jsx",
+    "zeile": 43
+   },
+   {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19916
+    "zeile": 19918
+   },
+   {
+    "anker": "ma-tab-profil",
+    "datei": "src/modules/maTabbar/MaNav.jsx",
+    "zeile": 33
    },
    {
     "anker": "ma-tabbar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19914
+    "zeile": 19917
    },
    {
     "anker": "ma-tutorial",
@@ -6502,8 +6687,8 @@
    },
    {
     "anker": "start.ma.alles",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 48
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 215
    },
    {
     "anker": "start.ma.countdown",
@@ -6512,8 +6697,8 @@
    },
    {
     "anker": "start.ma.heute",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 25
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 194
    },
    {
     "anker": "start.ma.kw",
@@ -6527,8 +6712,8 @@
    },
    {
     "anker": "start.ma.naechste",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 151
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 153
    },
    {
     "anker": "start.ma.ohne-plan",
@@ -6542,23 +6727,23 @@
    },
    {
     "anker": "start.ma.tag",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 24
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 383
    },
    {
     "anker": "start.ma.tun",
-    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
-    "zeile": 42
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 209
    },
    {
     "anker": "start.ma.woche",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 14
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 377
    },
    {
     "anker": "start.ma.woche.zahl",
-    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
-    "zeile": 17
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 379
    },
    {
     "anker": "start.push-blockiert",
@@ -18548,6 +18733,26 @@
     "zeile": 82
    },
    {
+    "anker": "fuhrpark-anfrage-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20447
+   },
+   {
+    "anker": "fuhrpark-panne-melden-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20441
+   },
+   {
+    "anker": "fuhrpark-qr-selfservice-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20428
+   },
+   {
+    "anker": "fz-prot-ma-unbekannt",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 141
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -19601,6 +19806,76 @@
     "anker": "loehne",
     "datei": "src/legacy/App.jsx",
     "zeile": 14628
+   },
+   {
+    "anker": "ma-fg-abgesprungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20272
+   },
+   {
+    "anker": "ma-fz-adac",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20438
+   },
+   {
+    "anker": "ma-profil-dokument-angefordert",
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
+    "zeile": 403
+   },
+   {
+    "anker": "ma-profil-tutorial",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21857
+   },
+   {
+    "anker": "ma-profil.benachrichtigungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21852
+   },
+   {
+    "anker": "ma-profilwahl",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21857
+   },
+   {
+    "anker": "ma-unterkunft-problem",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20149
+   },
+   {
+    "anker": "ma-verfuegbarkeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21838
+   },
+   {
+    "anker": "mitarbeiter-fahrgemeinschaft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20217
+   },
+   {
+    "anker": "mitarbeiter-lohnabrechnung",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21679
+   },
+   {
+    "anker": "mitarbeiter-meine-daten",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21684
+   },
+   {
+    "anker": "mitarbeiter-nachweise",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21769
+   },
+   {
+    "anker": "mitarbeiter-sprache-notfall",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21827
+   },
+   {
+    "anker": "mitarbeiter-unterkunft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20162
    },
    {
     "anker": "pdf-seiten",
@@ -21487,12 +21762,12 @@
    {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "gesendet-karte",
@@ -21502,7 +21777,7 @@
    {
     "anker": "heute.fuer-dich",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
-    "zeile": 105
+    "zeile": 106
    },
    {
     "anker": "lade.wache",
@@ -21702,57 +21977,117 @@
    {
     "anker": "ma-einreichen",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 47
+    "zeile": 49
    },
    {
     "anker": "ma-einreichen.",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 23
+    "zeile": 25
    },
    {
     "anker": "ma-einreichen.blatt",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 16
+    "zeile": 18
    },
    {
     "anker": "ma-einreichen.gruppe.",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 18
+    "zeile": 20
    },
    {
     "anker": "ma-meine-antraege",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 45
+    "zeile": 47
+   },
+   {
+    "anker": "ma-team-b1.antraege",
+    "datei": "src/modules/maTeamB1/AntraegeKnopf.jsx",
+    "zeile": 10
+   },
+   {
+    "anker": "ma-team-b1.archiv-zurueck",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "ma-team-b1.dispo",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "ma-team-b1.dispo-abteilung",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "ma-team-b1.fil",
+    "datei": "src/modules/maTeamB1/TeamFil.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "ma-team-b1.fuer-dich",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "ma-team-b1.mitteilung",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "ma-team-b1.nachricht.",
+    "datei": "src/modules/maTeamB1/TeamFil.jsx",
+    "zeile": 94
+   },
+   {
+    "anker": "ma-team-b1.tausch",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "ma-team-b1.ts1",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "ma-team-b1.unterweisung-bestaetigt",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "ma-team-b1.zurueck",
+    "datei": "src/modules/maTeamB1/TeamKopf.jsx",
+    "zeile": 17
    },
    {
     "anker": "ma-team.held",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 77
+    "zeile": 78
    },
    {
     "anker": "ma-team.held.chat",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 88
+    "zeile": 89
    },
    {
     "anker": "ma-team.held.da",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 86
+    "zeile": 87
    },
    {
     "anker": "ma-team.held.ich-bin-da",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 87
+    "zeile": 88
    },
    {
     "anker": "ma-team.held.punkte",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 92
+    "zeile": 93
    },
    {
     "anker": "ma-team.kopf",
     "datei": "src/modules/chat/components/MaEinreichen.jsx",
-    "zeile": 43
+    "zeile": 45
    },
    {
     "anker": "ma-team.neu",
@@ -21777,12 +22112,12 @@
    {
     "anker": "ma-team.suche",
     "datei": "src/modules/chat/components/MaTeamHeld.jsx",
-    "zeile": 112
+    "zeile": 113
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 86
+    "zeile": 112
    },
    {
     "anker": "pdf-seiten",
@@ -21805,19 +22140,139 @@
     "zeile": 28
    },
    {
+    "anker": "team.gruppe",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.gruppe.bearbeiten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "team.gruppe.bestaetigen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "team.gruppe.bestaetigt",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.gruppe.faden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "team.gruppe.fenster",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "team.gruppe.kandidaten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "team.gruppe.mitbest",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "team.gruppe.mitglieder",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "team.gruppe.nachricht",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 111
+   },
+   {
+    "anker": "team.gruppe.name",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "team.gruppe.offen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.gruppe.senden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.gruppe.speichern",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 200
+   },
+   {
+    "anker": "team.gruppe.text",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "team.gruppe.typ.",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 182
+   },
+   {
+    "anker": "team.gruppe.verwalten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "team.gruppen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "team.gruppen.neu",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 43
+   },
+   {
     "anker": "team.ma.brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 163
+    "zeile": 190
    },
    {
     "anker": "team.ma.brett.fenster",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 171
+    "zeile": 198
+   },
+   {
+    "anker": "team.ma.brett.gelesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 31
    },
    {
     "anker": "team.ma.brett.nur-lesen",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 176
+    "zeile": 203
+   },
+   {
+    "anker": "team.ma.gruppe",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "team.ma.gruppe.ansicht",
+    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "team.ma.gruppe.fehler",
+    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.ma.sakra",
+    "datei": "src/modules/maTeamB2/TeamSakra.jsx",
+    "zeile": 17
    },
    {
     "anker": "team.ma.todo-karte",
@@ -22677,9 +23132,149 @@
     "zeile": 1147
    },
    {
+    "anker": "heute.abweichung",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 483
+   },
+   {
+    "anker": "heute.abweichung.blatt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 480
+   },
+   {
     "anker": "heute.abweichung.tor",
     "datei": "src/legacy/App.jsx",
     "zeile": 19991
+   },
+   {
+    "anker": "heute.alles-zur-schicht",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 350
+   },
+   {
+    "anker": "heute.alles-zur-schicht.zeile",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 354
+   },
+   {
+    "anker": "heute.aufgaben.laedt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "heute.checkin",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 104
+   },
+   {
+    "anker": "heute.checkin.ok",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 100
+   },
+   {
+    "anker": "heute.erledigt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "heute.fahrgemeinschaft",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "heute.frei",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "heute.frei.frist",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "heute.gruppe",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "heute.held",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "heute.josan",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 484
+   },
+   {
+    "anker": "heute.josan-denkt-mit",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 485
+   },
+   {
+    "anker": "heute.neu-in-team",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 397
+   },
+   {
+    "anker": "heute.neu-in-team.msg",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 401
+   },
+   {
+    "anker": "heute.neu-in-team.oeffnen",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 399
+   },
+   {
+    "anker": "heute.panel",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 321
+   },
+   {
+    "anker": "heute.panel.dokument",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 289
+   },
+   {
+    "anker": "heute.panel.hinweis",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "heute.panel.kontakt",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 278
+   },
+   {
+    "anker": "heute.panel.material",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "heute.panel.schliessen",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 323
+   },
+   {
+    "anker": "heute.ring",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "heute.route",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "heute.schicht-chat",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 139
+   },
+   {
+    "anker": "heute.zur-unterschrift",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 131
    },
    {
     "anker": "kundenmodus",
@@ -23157,6 +23752,11 @@
     "zeile": 77
    },
    {
+    "anker": "ma-heute",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 490
+   },
+   {
     "anker": "ma-plan-beleg-zeile",
     "datei": "src/modules/ma/maPlanSchirm.jsx",
     "zeile": 50
@@ -23269,7 +23869,7 @@
    {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 86
+    "zeile": 112
    },
    {
     "anker": "pdf-seiten",
@@ -23667,19 +24267,59 @@
     "zeile": 164
    },
    {
+    "anker": "start.ma.alles",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 215
+   },
+   {
+    "anker": "start.ma.heute",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 194
+   },
+   {
+    "anker": "start.ma.naechste",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "start.ma.tag",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 383
+   },
+   {
+    "anker": "start.ma.tun",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 209
+   },
+   {
+    "anker": "start.ma.woche",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 377
+   },
+   {
+    "anker": "start.ma.woche.zahl",
+    "datei": "src/modules/ma-design/MaHeute.jsx",
+    "zeile": 379
+   },
+   {
     "anker": "team.ma.brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 163
+    "zeile": 190
    },
    {
     "anker": "team.ma.brett.fenster",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 171
+    "zeile": 198
+   },
+   {
+    "anker": "team.ma.brett.gelesen",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 31
    },
    {
     "anker": "team.ma.brett.nur-lesen",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 176
+    "zeile": 203
    },
    {
     "anker": "vorlage-unterschrift",
@@ -23886,9 +24526,19 @@
     "zeile": 50
    },
    {
+    "anker": "ma-plan-detail",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 258
+   },
+   {
     "anker": "ma-plan-erinnerungen",
     "datei": "src/modules/ma/maPlanSchirm.jsx",
     "zeile": 100
+   },
+   {
+    "anker": "ma-plan-fahrgemeinschaft",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 428
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -23896,9 +24546,29 @@
     "zeile": 109
    },
    {
+    "anker": "ma-plan-fg-absage",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 444
+   },
+   {
+    "anker": "ma-plan-fg-komme",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 443
+   },
+   {
+    "anker": "ma-plan-fg-problem",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 447
+   },
+   {
     "anker": "ma-plan-freie-tage",
     "datei": "src/modules/ma/maPlanSchirm.jsx",
     "zeile": 119
+   },
+   {
+    "anker": "ma-plan-karte",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 327
    },
    {
     "anker": "ma-plan-karte-details",
@@ -23921,9 +24591,24 @@
     "zeile": 20850
    },
    {
+    "anker": "ma-plan-sakra-chat",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 533
+   },
+   {
+    "anker": "ma-plan-schicht",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 491
+   },
+   {
     "anker": "ma-plan-treffpunkt",
     "datei": "src/modules/ma/maPlanSchirm.jsx",
     "zeile": 25
+   },
+   {
+    "anker": "ma-plan-verfuegbarkeit",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 286
    },
    {
     "anker": "ma-plan.push",
@@ -23933,7 +24618,7 @@
    {
     "anker": "ma-sakra-zeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20797
+    "zeile": 20784
    },
    {
     "anker": "ma-schicht-adresse",
@@ -24610,6 +25295,16 @@
     "zeile": 21259
    },
    {
+    "anker": "ma-stunden-tag-lesen",
+    "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
+    "zeile": 311
+   },
+   {
+    "anker": "ma-stunden-urlaub",
+    "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
+    "zeile": 281
+   },
+   {
     "anker": "mitarbeiter-stunden",
     "datei": "src/legacy/App.jsx",
     "zeile": 21257
@@ -24659,12 +25354,12 @@
    {
     "anker": "dispoteam.leiste",
     "datei": "src/modules/dispoteam/components/DispoTeamLeiste.jsx",
-    "zeile": 25
+    "zeile": 27
    },
    {
     "anker": "dispoteam.leiste.",
     "datei": "src/modules/dispoteam/components/DispoTeamLeiste.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "einsatzleiter-msgs-envoyer",
@@ -25481,12 +26176,12 @@
    {
     "anker": "dispoteam.leiste",
     "datei": "src/modules/dispoteam/components/DispoTeamLeiste.jsx",
-    "zeile": 25
+    "zeile": 27
    },
    {
     "anker": "dispoteam.leiste.",
     "datei": "src/modules/dispoteam/components/DispoTeamLeiste.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "einsatzleiter-msgs-envoyer",
@@ -32425,294 +33120,259 @@
   ],
   "showroom": [
    {
-    "anker": "alle-mitarbeiter",
-    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 68
+    "anker": "josan-knopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 351
    },
    {
-    "anker": "alle-nachricht",
-    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 73
-   },
-   {
-    "anker": "alle-senden",
-    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 87
-   },
-   {
-    "anker": "alle-text",
-    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 83
-   },
-   {
-    "anker": "alle-zurueckziehen",
-    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 78
-   },
-   {
-    "anker": "datei-vorschau-ersatz",
-    "datei": "src/components/DateiVorschau.jsx",
-    "zeile": 144
-   },
-   {
-    "anker": "datei-vorschau-laden",
-    "datei": "src/components/DateiVorschau.jsx",
-    "zeile": 125
-   },
-   {
-    "anker": "datei-vorschau-neuer-tab",
-    "datei": "src/components/DateiVorschau.jsx",
-    "zeile": 121
-   },
-   {
-    "anker": "datei-vorschau-teilen",
-    "datei": "src/components/DateiVorschau.jsx",
-    "zeile": 116
-   },
-   {
-    "anker": "dispoteam.anwesenheit",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 536
-   },
-   {
-    "anker": "dispoteam.art.",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 128
-   },
-   {
-    "anker": "dispoteam.arten",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 126
-   },
-   {
-    "anker": "dispoteam.dringend",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 576
-   },
-   {
-    "anker": "dispoteam.emoji",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 138
-   },
-   {
-    "anker": "dispoteam.emojis",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 59
-   },
-   {
-    "anker": "dispoteam.fenster",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 709
-   },
-   {
-    "anker": "dispoteam.frage.antworten",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 561
-   },
-   {
-    "anker": "dispoteam.gruppe",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 102
-   },
-   {
-    "anker": "dispoteam.gruppe.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 80
-   },
-   {
-    "anker": "dispoteam.gruppe.autor",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 233
-   },
-   {
-    "anker": "dispoteam.gruppe.ehemalige",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 150
-   },
-   {
-    "anker": "dispoteam.gruppe.senden",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 142
-   },
-   {
-    "anker": "dispoteam.gruppe.status",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 108
-   },
-   {
-    "anker": "dispoteam.gruppe.stumm",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 112
-   },
-   {
-    "anker": "dispoteam.gruppe.zeile",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 100
-   },
-   {
-    "anker": "dispoteam.kollege.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 60
-   },
-   {
-    "anker": "dispoteam.konten.ungeprueft",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 154
-   },
-   {
-    "anker": "dispoteam.nachricht.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 221
-   },
-   {
-    "anker": "dispoteam.neu-unten",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 551
-   },
-   {
-    "anker": "dispoteam.nur-lesen",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 552
-   },
-   {
-    "anker": "dispoteam.offline",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 579
-   },
-   {
-    "anker": "dispoteam.reagieren",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 50
-   },
-   {
-    "anker": "dispoteam.reagieren.emojis",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 230
-   },
-   {
-    "anker": "dispoteam.reaktion.vorschau",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 65
-   },
-   {
-    "anker": "dispoteam.reaktionen.",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 40
-   },
-   {
-    "anker": "dispoteam.schreibt",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 109
-   },
-   {
-    "anker": "dispoteam.senden",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 590
-   },
-   {
-    "anker": "dispoteam.status",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 117
-   },
-   {
-    "anker": "dispoteam.status.emojis",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 102
-   },
-   {
-    "anker": "dispoteam.status.mein",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 627
-   },
-   {
-    "anker": "dispoteam.status.wahl",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 92
-   },
-   {
-    "anker": "dispoteam.suche",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 129
-   },
-   {
-    "anker": "dispoteam.tag",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 306
-   },
-   {
-    "anker": "dispoteam.verweis.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 170
-   },
-   {
-    "anker": "dispoteam.verweis.wahl",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 283
-   },
-   {
-    "anker": "dispoteam.zahl",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 713
-   },
-   {
-    "anker": "dispoteam.zitat.",
-    "datei": "src/modules/dispoteam/components/Moderne.jsx",
-    "zeile": 124
-   },
-   {
-    "anker": "dispoteam.zitat.band",
-    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
-    "zeile": 132
-   },
-   {
-    "anker": "dispoteam.zurueckgezogen",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 223
-   },
-   {
-    "anker": "dispoteam.zuruecknehmen.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 186
-   },
-   {
-    "anker": "dispoteam.zuruecknehmen.grund.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 190
-   },
-   {
-    "anker": "pdf-seiten",
-    "datei": "src/components/PdfSeiten.jsx",
-    "zeile": 47
-   },
-   {
-    "anker": "pdf-seiten-fehler",
-    "datei": "src/components/PdfSeiten.jsx",
+    "anker": "team.akte",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
     "zeile": 45
    },
    {
-    "anker": "pdf-seiten-laedt",
-    "datei": "src/components/PdfSeiten.jsx",
+    "anker": "team.akte.archiv.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.akte.ck.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.akte.korr.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "team.akte.korr.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.akte.pruef.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.akte.schul.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "team.akte.schul.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.akte.schulung",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "team.akte.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.akte.verwerfen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "team.akte.zurueck",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "team.anf.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 281
+   },
+   {
+    "anker": "team.anf.erinnern",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 289
+   },
+   {
+    "anker": "team.anforderung.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 21
+   },
+   {
+    "anker": "team.anforderung.auf.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 22
+   },
+   {
+    "anker": "team.anforderung.erinnern.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 33
+   },
+   {
+    "anker": "team.anforderung.neu",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.anforderung.neu.auf",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "team.anforderung.neu.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "team.anforderung.neu.frist",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anforderung.neu.punkte",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "team.anforderung.neu.senden",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "team.anforderung.neu.suche",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "team.anforderung.neu.text",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.anforderung.neu.typ",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.anforderung.quelle.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "team.anforderung.zurueck.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "team.anforderungen",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.anforderungen.alle-erinnern",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.anforderungen.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "team.anforderungen.filter.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "team.anforderungen.leer",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "team.anhang",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "team.anhang.typen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 194
+   },
+   {
+    "anker": "team.anheften",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 275
+   },
+   {
+    "anker": "team.antr.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "team.antr.regeln",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 113
+   },
+   {
+    "anker": "team.archiviert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 262
+   },
+   {
+    "anker": "team.aufgabe.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "team.aufgabe.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 152
+   },
+   {
+    "anker": "team.aufgaben",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "team.bell.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "team.bell.alle",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.blase.menu",
+    "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
+    "zeile": 37
    },
    {
     "anker": "team.chat",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 698
+    "zeile": 703
    },
    {
-    "anker": "team.chat.laedt",
-    "datei": "src/modules/dispoteam/components/TeamChat.jsx",
-    "zeile": 44
+    "anker": "team.erinnerung.erledigt",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 263
    },
    {
-    "anker": "team.filter.",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 133
+    "anker": "team.frage.antwort.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 202
    },
    {
-    "anker": "team.filter.leer",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 137
+    "anker": "team.frage.mehr",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "team.frage.weg.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 203
    },
    {
     "anker": "team.gruppe",
@@ -32810,6 +33470,101 @@
     "zeile": 43
    },
    {
+    "anker": "team.kopf.info",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 159
+   },
+   {
+    "anker": "team.kopf.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "team.kopf.suchen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 162
+   },
+   {
+    "anker": "team.kopf.umschalten.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 308
+   },
+   {
+    "anker": "team.kopf.zahl",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 309
+   },
+   {
+    "anker": "team.links.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 827
+   },
+   {
+    "anker": "team.markieren",
+    "datei": "src/modules/dispoteam/komm/MarkierenEintrag.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "team.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "team.markiert.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "team.markiert.entfernen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 180
+   },
+   {
+    "anker": "team.markiert.zurueck",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 172
+   },
+   {
+    "anker": "team.me.info.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 250
+   },
+   {
+    "anker": "team.me.profil",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 247
+   },
+   {
+    "anker": "team.menue.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "team.pin",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "team.pin.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 160
+   },
+   {
+    "anker": "team.pin.zu",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "team.post.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 90
+   },
+   {
+    "anker": "team.post.aktionen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 88
+   },
+   {
     "anker": "team.push",
     "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
     "zeile": 40
@@ -32820,9 +33575,129 @@
     "zeile": 46
    },
    {
+    "anker": "team.push.schalter",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "team.push.vorschau",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "team.push.vorschau.karte",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 44
+   },
+   {
     "anker": "team.push.zu",
     "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
     "zeile": 48
+   },
+   {
+    "anker": "team.rail.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 847
+   },
+   {
+    "anker": "team.rail.me",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 863
+   },
+   {
+    "anker": "team.rail.set",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 862
+   },
+   {
+    "anker": "team.rechts.suche",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.rechts.suchen",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "team.rechts.treffer",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.rechts.zu",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.set.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "team.set.push",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 194
+   },
+   {
+    "anker": "team.termin.zusagen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 269
+   },
+   {
+    "anker": "team.typen.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 210
+   },
+   {
+    "anker": "team.umfrage",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 264
+   },
+   {
+    "anker": "team.umfrage.ende",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 268
+   },
+   {
+    "anker": "team.umfrage.frage",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.umfrage.neu.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "team.umfrage.option.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 267
+   },
+   {
+    "anker": "team.umfrage.senden",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.ungelesen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 181
+   },
+   {
+    "anker": "team.wand.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "team.zeile.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 791
+   },
+   {
+    "anker": "team.zeile.menue.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 797
    }
   ],
   "speicher": [
@@ -40653,7 +41528,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 83,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40741,7 +41616,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 83,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40833,8 +41708,13 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 129,
+    "ancresDeLaVue": 138,
     "candidates": [
+     {
+      "anker": "ma-plan-schicht",
+      "datei": "src/modules/maDesign2/plan/Plan.jsx",
+      "zeile": 491
+     },
      {
       "anker": "ma-schicht-adresse",
       "datei": "src/components/MaSchichtInfo.jsx",
@@ -40869,11 +41749,6 @@
       "anker": "ma-schicht-unterkunft",
       "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
       "zeile": 26
-     },
-     {
-      "anker": "mitarbeiter-ist-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21103
      }
     ]
    }
@@ -41116,7 +41991,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 342,
+    "ancresDeLaVue": 360,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",

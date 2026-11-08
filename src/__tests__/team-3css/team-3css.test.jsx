@@ -13,10 +13,14 @@ import { PassThrough } from "node:stream";
 import { prerenderToNodeStream } from "react-dom/static";
 import { QueryClientProvider } from "@tanstack/react-query";
 
+// 08.11.2026 · KOMM-10 (TRANCHÉ A : réécrit, pas retiré) — « Alle Mitarbeiter » n'est plus un composant monté sous la messagerie :
+// c'est la ligne « Alle Mitarbeiter » de l'écran Team (KommTeam, montée par TeamChat), le même fil team_alle_* que l'app MA.
+// Le banc garde son intention : un seul montage, nurLesen passé EXPLICITEMENT et qui atteint le fil, aucune diffusion ajoutée.
 const gesehen = [];
-vi.mock("../../modules/chat/components/AlleMitarbeiterKanal.jsx", () => ({
-  default: (props) => { gesehen.push(props); return <div className="alle-kanal" data-anker="alle-mitarbeiter" data-nur-lesen={String(props.nurLesen)} />; },
-}));
+vi.mock("../../modules/dispoteam/komm/KommTeam.jsx", async (orig) => {
+  const m = await orig(); const { createElement } = await import("react");
+  return { ...m, default: (props) => { gesehen.push(props); return createElement(m.default, props); } };
+});
 
 const { queryClient } = await import("../../data/queryClient.js");
 const { MEM, setDemo } = await import("../../lib/storage.js");
@@ -36,22 +40,27 @@ const KONTO = { email: "eva.einsatz@example.test", id: "k-eva" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); gesehen.length = 0; });
 
 describe("team-3css · « Alle Mitarbeiter » monté dans l'onglet Team de la Disposition", () => {
-  it("① TeamChat monte le fil UNE fois, sous la messagerie, avec nurLesen passé explicitement (false par défaut)", async () => {
+  it("① TeamChat monte l'écran Team UNE fois, avec nurLesen passé explicitement (false par défaut) ; la ligne « Alle Mitarbeiter » y est, une fois", async () => {
     const html = await ganz(<TeamChat account={KONTO} drole="einsatzleiter" dispoProfiles={[]} dispoMsgs={[]} toast={() => {}} />);
     expect(gesehen.length).toBeGreaterThan(0);
-    expect(gesehen.every((p) => p.nurLesen === false && typeof p.tt === "function")).toBe(true);
-    expect((html.match(/data-anker="alle-mitarbeiter"/g) || []).length).toBe(1);
-    expect(html.indexOf('data-anker="team.chat"')).toBeLessThan(html.indexOf('data-anker="alle-mitarbeiter"'));
+    expect(gesehen.every((p) => p.nurLesen === false)).toBe(true);
+    expect((html.match(/data-anker="team\.chat"/g) || []).length).toBe(1);
+    expect((html.match(/data-anker="team\.zeile\.alle"/g) || []).length).toBe(1);
+    expect(html.indexOf('data-anker="team.chat"')).toBeLessThan(html.indexOf('data-anker="team.zeile.alle"'));
   });
-  it("② nurLesen=true atteint le fil (jamais le défaut du composant seul)", async () => {
-    const html = await ganz(<TeamChat nurLesen account={KONTO} drole="einsatzleiter" dispoProfiles={[]} dispoMsgs={[]} />);
+  it("② nurLesen=true atteint l'écran Team (jamais le défaut du composant seul) ; aucune écriture d'Alle n'y est offerte", async () => {
+    await ganz(<TeamChat nurLesen account={KONTO} drole="einsatzleiter" dispoProfiles={[]} dispoMsgs={[]} />);
+    expect(gesehen.length).toBeGreaterThan(0);
     expect(gesehen.every((p) => p.nurLesen === true)).toBe(true);
-    expect(html).toContain('data-nur-lesen="true"');
+    const k = lies("src/modules/dispoteam/komm/KommTeam.jsx");
+    expect(k).toMatch(/alleZuLesen = cur === FIX\.alle && sichtbar && !nurLesen/);   // en lecture seule, Alle n'est pas marqué lu
+    expect(k).toMatch(/nurLesen \|\| alleReakt === null\) \? null : onReagieren/); // ni réaction
   });
   it("③ le montage : une seule occurrence, nurLesen={!!nurLesen}, aucune diffusion ajoutée, App.jsx inchangé", () => {
     const src = lies("src/modules/dispoteam/components/TeamChat.jsx");
-    expect((src.match(/<AlleMitarbeiterKanal\b/g) || []).length).toBe(1);
-    expect(src).toMatch(/<AlleMitarbeiterKanal[^>]*nurLesen=\{!!nurLesen\}/);
+    expect((src.match(/<KommTeam\b/g) || []).length).toBe(1);
+    expect(src).toMatch(/<KommTeam[^>]*nurLesen=\{!!nurLesen\}/);
+    expect(src).not.toMatch(/<AlleMitarbeiterKanal\b/);
     expect(src).not.toMatch(/notificationsRepository|setMsgs|alleSenden/);
     expect((lies("src/legacy/App.jsx").match(/<AlleMitarbeiterKanal\b/g) || []).length).toBe(1);   // le montage MA (B.k2) seul
   });

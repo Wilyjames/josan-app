@@ -19,6 +19,7 @@ const ZEITBAENKE = [
   'src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js',
   'src/__tests__/r3638/tempo-mat-*.test.{js,jsx}',   // r3638 TEMPO-MAT : CPU-Zeit-Bänke Material/Konditionen
   'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
+  'src/modules/dispoteam/__tests__/dispoteam-modern-browser.test.js',   // KOMM-9 08.11 (règle C) : « Commit < 16 ms » au navigateur — seul, après le reste
 ]
 const AUSSCHLUSS = [
       '**/node_modules/**', '**/dist/**', '**/cypress/**',

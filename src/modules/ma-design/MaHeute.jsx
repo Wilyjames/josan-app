@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
+import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
@@ -51,14 +52,6 @@ const COL = {
   amber: { "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" },
   green: { "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" },
 };
-// Une ligne de la liste à faire → son icône et sa couleur (maquette).
-const ZEILE_BILD = [
-  [/^unterschreiben/, "pen", "red"], [/^ln$/, "doc", "red"], [/^(bestaetigen|weitere)/, "plan", "blue"],
-  [/^nachweise/, "doc", "amber"], [/^psa-/, "tool", "gold"], [/^praesenz-/, "users", "gold"],
-  [/^einweisung-/, "learn", "blue"], [/^unterweisung/, "learn", "blue"], [/^fg$/, "car", "gold"],
-  [/^tankbeleg/, "receipt", "amber"], [/^verfuegbarkeit/, "inbox", "blue"], [/^k-/, "list", "blue"],
-];
-const zeileBild = (id) => (ZEILE_BILD.find(([re]) => re.test(String(id || ""))) || [null, "list", "blue"]).slice(1);
 const SANFT = new Set(["diese Woche", "geplant", "offen"]);
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
@@ -320,7 +313,7 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={onZu} />
     <div className={"mx-sheet" + (an ? " on" : "")} role="dialog" aria-modal="true" aria-label={titel} data-anker="heute.panel">
       <div className="mx-sh-h"><h3>{titel}</h3>{unter ? <small>{unter}</small> : null}
-        <button type="button" className="mx-ib0" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
+        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
       <div className="mx-sh-b">{children}</div>
     </div></>);
 }
@@ -477,7 +470,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
-    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} /></div>
+    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} palette onZu={() => setAbwOffen(false)} /></div>
   </Sheet> : null;
   const leise = (onAbweichung || onJosan || q) ? <div className="mx-quiet">
     {onAbweichung || q ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}

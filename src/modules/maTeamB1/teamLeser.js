@@ -12,16 +12,20 @@ import { gruppenServer } from "../chat/gruppen.js";
 import { teamServer } from "../chat/teamRechte.js";
 import { tauschRepository } from "../anforderungen/tauschRepository.js";
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
+import { paletteLaden } from "./paletteLaden.js";
 
 const nichts = () => Promise.resolve(null);
+// B1-r6 (M24) : le monde palette (DEV, ?dev=ma&welt=palette) lit SEED_MA_TEAM_B1 ; il ne fait AUCUN appel serveur (la garde sans session en comptait 4 :
+// team_alle_lesen, team_fuer_dich_lesen ×2, team_tausch_lesen). En production paletteLaden() rend null : rien ne change.
+const ohnePalette = (lesen) => async () => { const pm = await paletteLaden(); return pm && pm.paletteTeam() ? null : lesen(); };
 export function teamLeser(nurLesen) {
   // B1-r3 : Für dich lit aussi team_tausch_lesen (auth.uid) et les Anträge (TS-02) — même porte, même règle
   if (nurLesen) return { fuerDich: nichts, gruppenMeine: nichts, alleLesen: nichts, tauschLesen: nichts, antraege: nichts };
   return {
-    fuerDich: () => anforderungenRepository.fuerDich(),
-    gruppenMeine: () => gruppenServer.meine().catch(() => null),
-    alleLesen: () => teamServer.alleLesen(null).catch(() => null),
-    tauschLesen: () => tauschRepository.lesen(),
-    antraege: () => sonstigeAntraegeRepository.uebersicht(),
+    fuerDich: ohnePalette(() => anforderungenRepository.fuerDich()),
+    gruppenMeine: ohnePalette(() => gruppenServer.meine().catch(() => null)),
+    alleLesen: ohnePalette(() => teamServer.alleLesen(null).catch(() => null)),
+    tauschLesen: ohnePalette(() => tauschRepository.lesen()),
+    antraege: ohnePalette(() => sonstigeAntraegeRepository.uebersicht()),
   };
 }

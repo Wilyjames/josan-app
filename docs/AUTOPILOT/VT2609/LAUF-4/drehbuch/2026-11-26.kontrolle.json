@@ -791,7 +791,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même correction ne remet les signatures à zéro qu'une fois (inhaltGeaendertAm inchangé au second passage) ; l'Aushang reste unique, geaendertAm est rafraîchi, une ligne anschlag_geaendert s'ajoute",
-     "quelle": "src/modules/anschlaege/repository.js:257"
+     "quelle": "src/modules/anschlaege/repository.js:258"
     },
     {
      "porte": "anschlaegeRepository.aendern",
@@ -801,7 +801,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anschlag_geaendert",
-     "quelle": "src/modules/anschlaege/repository.js:270"
+     "quelle": "src/modules/anschlaege/repository.js:271"
     },
     {
      "porte": "anschlaegeRepository.aendern",
@@ -965,7 +965,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlaege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/anschlaege/repository.js:263"
+      "clefQuelle": "src/modules/anschlaege/repository.js:264"
      },
      {
       "was": "état final",
@@ -1002,7 +1002,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:anschlaege",
-      "clefQuelle": "src/modules/anschlaege/repository.js:263"
+      "clefQuelle": "src/modules/anschlaege/repository.js:264"
      },
      "endzustand": "l'Aushang porte le titre du premier onglet ET la validité du second (les champs non fournis gardent la valeur de l'état frais) ; deux lignes anschlag_geaendert, rien de perdu"
     }
@@ -1124,7 +1124,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la publication du même contenu sans clef dans la minute rend l'annonce déjà écrite (gleicherInhalt, wiederholung: true) ; deux publications voulues portent deux clefs ou plus d'une minute d'écart ; une saisie vide ne laisse rien ({ leer: true })",
-     "quelle": "src/modules/anschlaege/repository.js:127"
+     "quelle": "src/modules/anschlaege/repository.js:128"
     },
     {
      "porte": "anschlaegeRepository.erstellen",
@@ -1134,7 +1134,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "verdraengt",
-     "quelle": "src/modules/anschlaege/repository.js:173"
+     "quelle": "src/modules/anschlaege/repository.js:174"
     },
     {
      "porte": "anschlaegeRepository.erstellen",
@@ -1448,7 +1448,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "legacy_migriert",
-     "quelle": "src/modules/anschlaege/repository.js:451"
+     "quelle": "src/modules/anschlaege/repository.js:452"
     },
     {
      "porte": "anschlaegeRepository.migriereVomLegacy",
@@ -4201,7 +4201,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, chaque message porte déjà la marque (gel.includes(michId)) : aucune écriture, gelesenVon reste sans doublon",
-     "quelle": "src/modules/chat/repository.js:314"
+     "quelle": "src/modules/chat/repository.js:315"
     },
     {
      "porte": "chatRepository.alsGelesen",
@@ -4544,7 +4544,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même texte : neuText === alt.text, la porte rend { msg, unveraendert: true } : aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/chat/repository.js:394"
+     "quelle": "src/modules/chat/repository.js:395"
     },
     {
      "porte": "chatRepository.nachrichtBearbeiten",
@@ -4554,7 +4554,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_bearbeitet",
-     "quelle": "src/modules/chat/repository.js:399"
+     "quelle": "src/modules/chat/repository.js:400"
     },
     {
      "porte": "chatRepository.nachrichtBearbeiten",
@@ -4906,7 +4906,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_gesendet",
-     "quelle": "src/modules/chat/repository.js:279"
+     "quelle": "src/modules/chat/repository.js:280"
     },
     {
      "porte": "chatRepository.senden",
@@ -10874,7 +10874,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -10953,7 +10953,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -11056,7 +11056,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -27343,7 +27343,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotent : chaque appel repousse de nouveau la Frist (maintenant + stunden), remet g à null et ajoute une ligne de Verlauf ; la cloche reste unique et b est conservé",
-     "quelle": "src/modules/notifications/repository.js:787"
+     "quelle": "src/modules/notifications/repository.js:790"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27353,7 +27353,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_erinnerung",
-     "quelle": "src/modules/notifications/repository.js:787"
+     "quelle": "src/modules/notifications/repository.js:790"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27689,7 +27689,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, plus aucune cloche non lue : offen.length vaut 0, retour sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:507"
+     "quelle": "src/modules/notifications/repository.js:510"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -27699,7 +27699,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_alle_gelesen",
-     "quelle": "src/modules/notifications/repository.js:525"
+     "quelle": "src/modules/notifications/repository.js:528"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -27859,7 +27859,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:542"
+      "clefQuelle": "src/modules/notifications/repository.js:545"
      },
      {
       "was": "état final",
@@ -27896,7 +27896,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifstatus",
-      "clefQuelle": "src/modules/notifications/repository.js:542"
+      "clefQuelle": "src/modules/notifications/repository.js:545"
      },
      "endzustand": "toutes les cloches de l'Einsatzleitung sont lues ; le rejeu de la file relit le sidecar frais, garde ce que l'autre onglet y a posé et réécrit g sur la liste périmée de son onglet (ses dates remplacent celles du premier sur ces ids) ; deux lignes notifications_alle_gelesen portent les mêmes ids"
     }
@@ -28017,7 +28017,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "réémission à l'identique : aucune écriture, la cloche garde son âge réel (created_at d'origine) ; un contenu changé la remplace, efface l'accusé de l'ancienne (statusVergessen) et écrit notification_geaendert",
-     "quelle": "src/modules/notifications/repository.js:887"
+     "quelle": "src/modules/notifications/repository.js:890"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -28027,7 +28027,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_gesendet",
-     "quelle": "src/modules/notifications/repository.js:929"
+     "quelle": "src/modules/notifications/repository.js:932"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -28102,7 +28102,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:995"
+     "quelle": "src/modules/notifications/repository.js:998"
     }
    },
    "erwartet": {
@@ -28193,7 +28193,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:995"
+      "clefQuelle": "src/modules/notifications/repository.js:998"
      },
      {
       "was": "état final",
@@ -28219,7 +28219,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:995"
+      "clefQuelle": "src/modules/notifications/repository.js:998"
      },
      "endzustand": "state:notifv2 porte la cloche du premier onglet ; la seconde n'est pas écrite : kv.sende tourne sur kvSendeKette et non sur sSeriell (repository.js:870-871), donc aucun rejeu après la Kollision, l'erreur remonte à l'appelant (les émetteurs de la maison l'attrapent et console.warn)"
     }
@@ -28384,7 +28384,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "lot rejoué à l'identique : aucune écriture (geaendert reste faux), les cloches gardent leur âge réel, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:966"
+     "quelle": "src/modules/notifications/repository.js:969"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -28394,7 +28394,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_gesendet",
-     "quelle": "src/modules/notifications/repository.js:981"
+     "quelle": "src/modules/notifications/repository.js:984"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -28501,7 +28501,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:995"
+     "quelle": "src/modules/notifications/repository.js:998"
     }
    },
    "erwartet": {
@@ -28594,7 +28594,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:995"
+      "clefQuelle": "src/modules/notifications/repository.js:998"
      },
      {
       "was": "état final",
@@ -28620,7 +28620,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:995"
+      "clefQuelle": "src/modules/notifications/repository.js:998"
      },
      "endzustand": "state:notifv2 porte le lot du premier onglet ; le lot du second n'est pas écrit : kv.sendeAlle tourne sur kvSendeKette et non sur sSeriell (repository.js:922-923), donc aucun rejeu après la Kollision, l'erreur remonte à l'appelant (laeuteAlle l'attrape et console.warn)"
     }
@@ -40776,7 +40776,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/anschlaege/repository.js:358"
+    "quelle": "src/modules/anschlaege/repository.js:359"
    },
    "lesen": [
     {
@@ -40798,7 +40798,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/anschlaege/repository.js:358"
+     "quelle": "src/modules/anschlaege/repository.js:359"
     }
    ],
    "deckt": [
@@ -40914,7 +40914,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Aushang déjà retiré, la porte rend { ok: true, unterschriften: 0, unbekannt: true } : aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/anschlaege/repository.js:350"
+     "quelle": "src/modules/anschlaege/repository.js:351"
     },
     {
      "porte": "anschlaegeRepository.loeschen",
@@ -40924,7 +40924,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "geloescht",
-     "quelle": "src/modules/anschlaege/repository.js:399"
+     "quelle": "src/modules/anschlaege/repository.js:400"
     },
     {
      "porte": "anschlaegeRepository.loeschen",
@@ -43165,7 +43165,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, plus aucun message ne porte la marque de m07 : { entfernt: 0 }, aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/chat/repository.js:469"
+     "quelle": "src/modules/chat/repository.js:470"
     },
     {
      "porte": "chatRepository.lesungZuruecknehmen",
@@ -43175,7 +43175,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lesung_zurueckgenommen",
-     "quelle": "src/modules/chat/repository.js:472"
+     "quelle": "src/modules/chat/repository.js:473"
     },
     {
      "porte": "chatRepository.lesungZuruecknehmen",
@@ -43451,7 +43451,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "grund",
-    "quelle": "src/modules/chat/repository.js:154"
+    "quelle": "src/modules/chat/repository.js:155"
    },
    "lesen": [
     {
@@ -43473,7 +43473,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "grund",
-     "quelle": "src/modules/chat/repository.js:154"
+     "quelle": "src/modules/chat/repository.js:155"
     }
    ],
    "deckt": [
@@ -43608,7 +43608,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_zurueckgenommen",
-     "quelle": "src/modules/chat/repository.js:530"
+     "quelle": "src/modules/chat/repository.js:531"
     },
     {
      "porte": "chatRepository.nachrichtZuruecknehmen",
@@ -55294,7 +55294,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:574"
+    "quelle": "src/modules/notifications/repository.js:577"
    },
    "lesen": [
     {
@@ -55316,7 +55316,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:574"
+     "quelle": "src/modules/notifications/repository.js:577"
     }
    ],
    "deckt": [
@@ -55426,7 +55426,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-      "quelle": "src/modules/notifications/repository.js:582"
+      "quelle": "src/modules/notifications/repository.js:585"
      },
      "gelesen": "un seul retour du lot (les ids repassent à g: null une fois) et une seule ligne notifications_lesemarkierung_zurueckgenommen ; le second appel reconnaît le lot dans le journal (details.lot) et refuse"
     },
@@ -55438,7 +55438,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le lot est déjà rendu : la porte refuse (bereits zurückgenommen), aucune seconde écriture ni seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:562"
+     "quelle": "src/modules/notifications/repository.js:565"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55448,7 +55448,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_lesemarkierung_zurueckgenommen",
-     "quelle": "src/modules/notifications/repository.js:565"
+     "quelle": "src/modules/notifications/repository.js:568"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55541,7 +55541,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Lesemarkierung zum Zurücknehmen",
-    "quelle": "src/modules/notifications/repository.js:579"
+    "quelle": "src/modules/notifications/repository.js:582"
    },
    "lesen": [
     {
@@ -55563,7 +55563,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Lesemarkierung zum Zurücknehmen",
-     "quelle": "src/modules/notifications/repository.js:579",
+     "quelle": "src/modules/notifications/repository.js:582",
      "sieht": false,
      "garde": "eigen"
     }
@@ -55622,13 +55622,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-    "quelle": "src/modules/notifications/repository.js:582",
+    "quelle": "src/modules/notifications/repository.js:585",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:1514"
+      "clefQuelle": "src/modules/notifications/repository.js:1517"
      },
      {
       "was": "état final",
@@ -55662,12 +55662,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-     "quelle": "src/modules/notifications/repository.js:582",
+     "quelle": "src/modules/notifications/repository.js:585",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifstatus",
-      "clefQuelle": "src/modules/notifications/repository.js:1514"
+      "clefQuelle": "src/modules/notifications/repository.js:1517"
      },
      "endzustand": "le lot est rendu une seule fois (ids à g: null) avec une seule ligne de retour ; la seconde demande, jouée sur le journal frais, reconnaît le lot et refuse ; rien de ce qui a été posé entre-temps sur d'autres cloches n'est perdu (l'écriture reste dans la file sSeriell du statut)"
     }
@@ -55798,7 +55798,7 @@
      "grund": "P3",
      "bedeutung": "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
      "ergebnis": "ok",
-     "erwartung": "P3 : la trace notifications_zurueckgezogen est posée par zurueckziehenAlle (src/modules/notifications/repository.js:1035), chemin kv"
+     "erwartung": "P3 : la trace notifications_zurueckgezogen est posée par zurueckziehenAlle (src/modules/notifications/repository.js:1038), chemin kv"
     },
     {
      "porte": "notificationsRepository.mitarbeiterEntfernt",
@@ -55931,7 +55931,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la cloche n'est plus dans state:notifv2 : { entfernt: 0 }, aucune écriture, aucune ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:808"
+     "quelle": "src/modules/notifications/repository.js:811"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -55941,7 +55941,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:857"
+     "quelle": "src/modules/notifications/repository.js:860"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -56029,7 +56029,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:853"
+     "quelle": "src/modules/notifications/repository.js:856"
     }
    },
    "erwartet": {
@@ -56107,7 +56107,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:853"
+      "clefQuelle": "src/modules/notifications/repository.js:856"
      },
      {
       "was": "état final",
@@ -56133,7 +56133,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:853"
+      "clefQuelle": "src/modules/notifications/repository.js:856"
      },
      "endzustand": "la cloche du premier onglet est retirée ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:761-768), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }
@@ -56232,7 +56232,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:1035"
+     "quelle": "src/modules/notifications/repository.js:1038"
     },
     {
      "porte": "notificationsRepository.zurueckziehenAlle",
@@ -56333,7 +56333,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:1038"
+     "quelle": "src/modules/notifications/repository.js:1041"
     }
    },
    "erwartet": {
@@ -56413,7 +56413,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:1038"
+      "clefQuelle": "src/modules/notifications/repository.js:1041"
      },
      {
       "was": "état final",
@@ -56439,7 +56439,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:1038"
+      "clefQuelle": "src/modules/notifications/repository.js:1041"
      },
      "endzustand": "les trois cloches du premier onglet sont retirées ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:965-966), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }
@@ -70089,7 +70089,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",

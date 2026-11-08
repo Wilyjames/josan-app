@@ -49,7 +49,8 @@ describe("MA-DESIGN-2b · cible 44 px dans Plan et Stunden (M20)", () => {
   });
   it("④ mutants : un geste retiré, la zone à 100 %, le segment à 44 juste → rouge", () => {
     expect(gruen(MQ2_CSS.replace(",.mx-cpy,", ","))).toBe(false);
-    expect(gruen(MQ2_CSS.replace("width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel))", "width:100%;height:100%"))).toBe(false);
+    const zone = ZONE.exec(MQ2_CSS)[0];   // la règle M20 elle-même (d'autres règles portent la même zone)
+    expect(gruen(MQ2_CSS.replace(zone, zone.replace("width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel))", "width:100%;height:100%")))).toBe(false);
     expect(gruen(MQ2_CSS.replace(SEG, ".maapp .mx-seg.mx-q-rechts button{min-width:var(--mx-ziel)}"))).toBe(false);
   });
 });

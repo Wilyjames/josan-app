@@ -9,14 +9,18 @@ import { SEED_MA_TEAM_B1 } from "./seedPalette.maTeamB1.js";
 /** Le seed de team.png, ou null hors du monde palette. */
 export const paletteTeam = (aktiv = paletteAktiv()) => (aktiv ? SEED_MA_TEAM_B1 : null);
 
+export const GRUPPE_ANGELEGT = "2026-11-08T15:30:00Z";
+
 /** La ligne Unterweisung de MA-13 telle que team_gruppen_meine la rend (Heute la lit : typ, offen, frist, thema). */
 export const UNTERWEISUNG_GRUPPE = Object.freeze({ id: "g-unt-gleisbereich", name: "Unterweisung Gleisbereich", typ: "unterweisung", thema: "Arbeiten im Gleisbereich",
   frist: "2026-11-10", offen: 1, verwalter: false, mitglieder: 14, bild: null,
+  // B1-r8 (A lw6p) : chaque écran à l'heure de son image — le groupe n'existe qu'après So. 08.11 08:00Z (heure de heute-frei) et avant l'image Team (Mo. 09.11 06:30)
+  angelegt: GRUPPE_ANGELEGT,
   letzte: Object.freeze({ von: "Disposition", text: "Unterweisung: Arbeiten im Gleisbereich", am: "2026-11-08T16:00:00" }) });
 
 /** Ce que gruppenServer.meine() rend dans le monde palette (point d'appel : chat/gruppen.js, demo.meine), ou null hors monde palette. */
-export function paletteGruppenMeine(aktiv = paletteAktiv()) {
+export function paletteGruppenMeine(aktiv = paletteAktiv(), jetzt = new Date()) {
   const s = paletteTeam(aktiv);
   if (!s) return null;
-  return { darf_anlegen: false, gruppen: s.gruppen.map((g) => (g.typ === "unterweisung" ? { ...UNTERWEISUNG_GRUPPE, ...g, thema: UNTERWEISUNG_GRUPPE.thema, frist: UNTERWEISUNG_GRUPPE.frist } : { ...g })) };
+  return { darf_anlegen: false, gruppen: s.gruppen.filter((g) => g.typ !== "unterweisung" || jetzt >= new Date(GRUPPE_ANGELEGT)).map((g) => (g.typ === "unterweisung" ? { ...UNTERWEISUNG_GRUPPE, ...g, thema: UNTERWEISUNG_GRUPPE.thema, frist: UNTERWEISUNG_GRUPPE.frist } : { ...g })) };
 }
