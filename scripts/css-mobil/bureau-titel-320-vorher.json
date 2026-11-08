@@ -1,0 +1,60 @@
+{
+ "rot": 6,
+ "out": [
+  {
+   "w": 320,
+   "v": "fahrgemeinschaft",
+   "t": "Fahrgemeinschaft",
+   "sw": 123,
+   "cw": 104,
+   "sh": 18,
+   "ch": 18,
+   "zeilen": 1
+  },
+  {
+   "w": 320,
+   "v": "entscheidungen",
+   "t": "Entscheidungen",
+   "sw": 111,
+   "cw": 104,
+   "sh": 18,
+   "ch": 18,
+   "zeilen": 1
+  },
+  {
+   "w": 320,
+   "v": "ln",
+   "t": "Leistungsnachweise",
+   "sw": 139,
+   "cw": 104,
+   "sh": 18,
+   "ch": 18,
+   "zeilen": 1
+  },
+  {
+   "w": 320,
+   "v": "fzpostfach",
+   "t": "Fahrzeugpostfach",
+   "sw": 125,
+   "cw": 104,
+   "sh": 18,
+   "ch": 18,
+   "zeilen": 1
+  },
+  {
+   "w": 320,
+   "v": "lohn",
+   "t": "Lohnabrechnungen",
+   "sw": 134,
+   "cw": 104,
+   "sh": 18,
+   "ch": 18,
+   "zeilen": 1
+  },
+  {
+   "w": 320,
+   "v": "loupe",
+   "t": "loupe encore dans la barre : flex"
+  }
+ ]
+}
