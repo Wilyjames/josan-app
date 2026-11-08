@@ -929,3 +929,8 @@
 - ACCEPTÉS : SQL Termin t-4 (rkjh), aufgabe_geben 513833dcf0 (eu7g), Tausch 0e46c2e942 (y37w), k6 b8c167759a (obw7) → B.k6 ARCHIVÉE, rouges tête 2 1af0c3e3c6 (9wvu).
 - B.k4 : URGENT confidentialité MaFuerDich viewAs (wfmm, défaut prod) en premier.
 - B.ma3 : tête 3 9513e6e458 → C.rel-cets ; décisions AuthGate et dt-zeile-profil chez A (lf2e).
+
+## 00:22Z
+- hotfix-accueil = e8154a83a (fusions Plan 1f32b8dd49, Gesendet 51a77dea8, k6 206d26f949, chat-plus 3f75cbe94). Paquet MA (coord/paquet-ma a88cba050) BLOQUÉ par : K4-PLUS ChatUmfrage → B.ma2 ; kontrollen ①⑦ → B.ma3.
+- ⚠ chat-plus dans le paquet porte la fuite viewAs MJ-V1..V3 : B.ma2 livre le correctif sur paquet-ma ; A prévenu (89ev). Collision 20261108220300 (= Termin) pour les vocaux, signalée à A.
+- k4 Tausch M2 maintenu (43a3) → B.k4. Tête MA 2 de A 03dd56b250 ACCEPTÉE (fjgm). k5 delta 3 4cb190f028 chez C.rel-css.
