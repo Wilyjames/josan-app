@@ -8,7 +8,13 @@
    ne dit pas — jetons MA seuls, aucune couleur en dur, aucun !important. Liste pour A1.
    ============================================================ */
 /* le lieu d'un rapport, sous son texte (Sakra-Kanal) */
-.maapp .mx-team .mx-b2-ort{display:flex;align-items:center;gap:5px;color:var(--tx-muted);font-size:var(--fs-sm)}
-.maapp .mx-team .mx-b2-ort svg{width:15px;height:15px}
+.maapp .mx-team .mx-b2-ort{display:flex;align-items:center;gap:var(--sp-1);color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-team .mx-b2-ort svg{width:var(--sp-4);height:var(--sp-4)}
 /* le motif d'un geste refusé (viewAs, « verlassen »), sous le fil ou dans la fiche */
 .maapp .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
+/* teintes constantes des pastilles et du geste de départ (étaient des styles en ligne) */
+.maapp .mx-team .mx-b2-c-lila{--c:var(--lila)}
+.maapp .mx-team .mx-b2-c-muted{--c:var(--tx-muted)}
+.maapp .mx-team .mx-b2-c-ich{--c:var(--mx-gold-tief)}
+.maapp .mx-team .mx-b2-c-info{--c:var(--st-info)}
+.maapp .mx-team .mx-b2-gefahr{color:var(--st-gefahr)}

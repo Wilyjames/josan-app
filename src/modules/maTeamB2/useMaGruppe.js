@@ -7,13 +7,16 @@
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { gruppenServer } from "../chat/gruppen.js";
+import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
 
 export const NUR_LESEN_GRUND = "Nur lesen: Diese Ansicht bestätigt nichts.";
 
 /** Le geste « Gelesen & verstanden », sans React : le banc le joue tel quel. */
-export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachrichtId, nurLesen = false }) {
+export const PALETTE_GRUND = "Beispielwelt: Es wird nichts gespeichert.";
+export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachrichtId, nurLesen = false, palette = paletteAktiv() }) {
   if (nurLesen) return { ok: false, grund: NUR_LESEN_GRUND };
+  if (palette) return { ok: false, grund: PALETTE_GRUND };
   const n = gruppe && (gruppe.nachrichten || []).find((x) => x.id === nachrichtId);
   if (!wartetAufMich(n)) return { ok: false, grund: "Keine Bestätigung offen." };
   await server.bestaetigen(nachrichtId);
@@ -22,8 +25,9 @@ export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachric
 
 /** « Gruppe verlassen » (260200 team_gruppe_verlassen, acceptée, pas encore posée) : le geste ne part
  *  que si le client porte `verlassen` (test de présence), jamais en viewAs, jamais en Unterweisung (G7). */
-export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen = false }) {
+export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen = false, palette = paletteAktiv() }) {
   if (nurLesen) return { ok: false, grund: NUR_LESEN_GRUND };
+  if (palette) return { ok: false, grund: PALETTE_GRUND };
   if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: VERLASSEN_UNTERWEISUNG };
   if (!verlassenVerfuegbar(server)) return { ok: false, grund: VERLASSEN_FEHLT };
   try { await server.verlassen(gruppe.id); return { ok: true }; } catch { return { ok: false, grund: VERLASSEN_FEHLT }; }
@@ -32,8 +36,10 @@ export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen 
 /** viewAs (remarque 1 de C.aud-droits) : team_gruppe_lesen juge sur auth.uid et rendrait le groupe du
  *  compte RÉEL. En Nur-Ansicht on ne lit donc rien : aucun appel, l'écran dit pourquoi. */
 export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
-export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false }) {
+export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false, palette = paletteAktiv() }) {
   if (nurLesen || !gruppeId) return null;
+  // Monde palette (DEV, ?dev=ma&welt=palette) : le seed, AUCUN appel serveur ; import dynamique, hors du bundle de prod.
+  if (palette && import.meta.env.DEV) return import("./seedPalette.maTeamB2.js").then((m) => m.SEED_GRUPPE_LESEN);
   return server.lesen(gruppeId);
 }
 
