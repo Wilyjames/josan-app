@@ -367,8 +367,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </svg>
           </span>
           <span className="mx-tx">
-            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">neu</i></> : null}</b>
-            <small>{l.ts ? "bereitgestellt am " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
+            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
           </span>
           <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
           <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
@@ -399,7 +399,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-nachw" key="nachw">
       <Kopf n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
       <div className="mx-pfs-b">
-        {angefordert.map((n) => <div className="mx-sd-warn sm" key={n.id} data-anker="ma-profil-dokument-angefordert">
+        {angefordert.map((n) => <div className="mx-sd-warn" key={n.id} data-anker="ma-profil-dokument-angefordert">
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
             <path d="M12 9.5v4M12 17h.01" />
@@ -435,7 +435,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </svg>
             <span className="mx-tx">
               <b>{qf ? qf.name : tt("Datei (optional)")}</b>
-              <small style={{display: "block", color: "var(--tx-muted)"}}>{qf ? "bereit" : "Foto oder PDF"}</small>
+              <small style={{display: "block", color: "var(--tx-muted)"}}>{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>
           <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
@@ -554,7 +554,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sPw = viewAs ? null : (
     <section className="mx-card mx-pfs" id="pf-pw" key="pw">
-      <Kopf n="✱" t={tt("Passwort ändern")} />
+      <Kopf n="✱" t={"PASSWORT ÄNDERN"} />
       <div className="mx-pfs-b">
         <label className="mx-fld">
           {tt("Neues Passwort")}
@@ -678,9 +678,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const fuss = (
     <div className="mx-prof-foot" key="fuss">
-      {!viewAs && typeof onTutorial === "function" && <button className="mx-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>Ersteinrichtung ansehen (erste Anmeldung)</button>}
+      {!viewAs && typeof onTutorial === "function" && <button className="mx-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>{tt("Ersteinrichtung ansehen (erste Anmeldung)")}</button>}
       {!viewAs && typeof onProfilwahl === "function" && <button className="mx-lnk" data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}
-      {typeof onAbmelden === "function" && <button className="mx-btn line full" onClick={onAbmelden}>{viewAs ? tt("Zurück zur Disposition") : "Abmelden"}</button>}
+      {typeof onAbmelden === "function" && <button className="mx-btn line full" onClick={onAbmelden}>{viewAs ? tt("Zurück zur Disposition") : tt("Abmelden")}</button>}
     </div>);
 
   const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
