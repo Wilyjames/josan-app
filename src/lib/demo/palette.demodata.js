@@ -28,6 +28,8 @@ import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
 import { andereUnterschreiben } from "./paletteUnterschriften.demoData.js";
 import { paletteSaatFertig } from "../../modules/ma-design/paletteSaat.js";
+import { verlaufAkteur } from "../verlauf.js";
+import { SAAT_AKTEUR } from "./saatSitzung.js";
 
 const AKTEUR = "Demo";
 const PALETTE_KUNDE = "InfraGo";
@@ -141,15 +143,22 @@ export async function seede(l) {
   if (!import.meta.env.DEV || !(l && l.data && l.data.paletteWelt)) return "kein Palette-Monde";
   // A 13:44Z : « Für dich » ne dit son compte qu'une fois ces documents posés ET relus (paletteSaat.js) — le premier
   // compte est le compte final. Quoi qu'il arrive (erreur comprise), le monde se déclare prêt à la fin.
-  try { return await seedeDokumente(l); } finally {
-    try {
-      const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();
-      // Une lecture peut repartir sous une clé neuve juste après (la signature du plan de la Mappe) : on attend que
-      // plus rien ne lise, deux fois de suite, 3 s au plus.
-      for (let calme = 0, t = 0; calme < 2 && t < 30; t++) { await new Promise((r) => setTimeout(r, 100)); calme = queryClient.isFetching() ? 0 : calme + 1; }
-    } catch { /* relecture au mieux */ }
-    paletteSaatFertig();
-  }
+  try { return await seedeDokumente(l); } finally { nachDerSaat(); }   // sans await : la chaîne attend ce semis
+}
+
+// C (À REPRENDRE, A 15:20Z) : sur l'arbre d'intégration, les semis qui suivent celui-ci dans la chaîne Oktober (Material,
+// Fahrzeug…) écrivent encore des avis APRÈS lui — la cloche les prenait pour des arrivées (bannière sur Tank au
+// chargement). Le monde n'est donc prêt qu'à la fin de la CHAÎNE entière : elle tourne sous l'acteur « Demo-Saat »
+// (saatSitzung.js) et le rend en sortant. Puis tout est relu, et l'on attend que plus rien ne lise. 20 s au plus.
+async function nachDerSaat() {
+  try {
+    for (let t = 0; t < 200 && verlaufAkteur() === SAAT_AKTEUR; t++) await new Promise((r) => setTimeout(r, 100));
+    const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();
+    // Une lecture peut repartir sous une clé neuve juste après (la signature du plan de la Mappe) : on attend que
+    // plus rien ne lise, deux fois de suite, 3 s au plus.
+    for (let calme = 0, t = 0; calme < 2 && t < 30; t++) { await new Promise((r) => setTimeout(r, 100)); calme = queryClient.isFetching() ? 0 : calme + 1; }
+  } catch { /* relecture au mieux */ }
+  paletteSaatFertig();
 }
 async function seedeDokumente(l) {
   const fs = await fuehrerscheinPalette().catch((e) => `Führerschein: ${(e && e.message) || e}`);

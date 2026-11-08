@@ -9,13 +9,15 @@
 //     3,7 s à 12,7 s sur Material ; après : aucune) ; hors palette, la cloche est là d'emblée ;
 //  ③ le retrait : la bannière entre puis se replie en CSS, sur la durée exacte de la cloche (RUF_MS), sans mouvement
 //     si l'appareil le demande.
-//  Mutants tués : `|| !saatBereit` retiré de MaKopfTor (② rouge) ; l'animation mx-ruf retirée, ou une durée ≠ RUF_MS (③).
+//  ④ (C, bannière de Tank) : un semis hors chaîne (B3, setTimeout) s'inscrit par paletteSaatWarten ; la chaîne Oktober
+//     n'est finie qu'au retour de l'acteur « Demo-Saat ».
+//  Mutants tués : `|| !saatBereit` retiré de MaKopfTor (② rouge) ; les inscriptions ignorées (offen) (④) ; l'animation mx-ruf retirée, ou une durée ≠ RUF_MS (③).
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { neueAnkuenfte } from "../../notifications/ankunft.js";
-import { paletteSaatZuruecksetzen, paletteSaatFertig } from "../paletteSaat.js";
+import { paletteSaatZuruecksetzen, paletteSaatFertig, paletteSaatWarten, paletteSaatIstFertig } from "../paletteSaat.js";
 import { MA_APP_CSS } from "../../../styles/ma-app.js";
 import MaKopfTor from "../MaKopfTor.jsx";
 
@@ -44,6 +46,23 @@ describe("cloche · la bannière n'annonce que ce qui arrive après le chargemen
     expect(kopf()).toContain("probe-glocke");
     paletteSaatZuruecksetzen(false);
     expect(kopf()).toContain("probe-glocke");
+  });
+  it("④ (C, Tank) un semis hors chaîne inscrit : le monde l'attend ; la chaîne attend la fin de « Demo-Saat »", async () => {
+    paletteSaatZuruecksetzen(true);
+    let los; const b3 = paletteSaatWarten(new Promise((r) => { los = r; }));
+    paletteSaatFertig();                       // la chaîne est finie…
+    expect(paletteSaatIstFertig()).toBe(false); // … mais le semis de B3 court encore
+    expect(kopf()).not.toContain("probe-glocke");
+    los(); await b3; await new Promise((r) => setTimeout(r, 0));
+    expect(paletteSaatIstFertig()).toBe(true);
+    expect(kopf()).toContain("probe-glocke");
+    // un semis inscrit qui échoue ne bloque pas le monde
+    paletteSaatZuruecksetzen(true);
+    paletteSaatWarten(Promise.reject(new Error("x"))); paletteSaatFertig(); await new Promise((r) => setTimeout(r, 0));
+    expect(paletteSaatIstFertig()).toBe(true);
+    const saat = readFileSync(new URL("../../../lib/demo/palette.demodata.js", import.meta.url), "utf8");
+    expect(saat).toContain("try { return await seedeDokumente(l); } finally { nachDerSaat(); }");
+    expect(saat).toMatch(/verlaufAkteur\(\) === SAAT_AKTEUR/);
   });
   it("③ elle se retire seule, en CSS, sur la durée de la cloche ; sans mouvement si demandé", () => {
     const glocke = readFileSync(new URL("../../notifications/components/NotificationBell.jsx", import.meta.url), "utf8");
