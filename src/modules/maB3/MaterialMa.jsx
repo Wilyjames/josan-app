@@ -25,6 +25,8 @@ import "./ma-b3.css";
 const wochenZeit = (iso) => { const d = iso ? new Date(iso) : null; if (!d || isNaN(d.getTime())) return "";
   const o = { timeZone: "Europe/Berlin" }; return d.toLocaleDateString("de-DE", { ...o, weekday: "short" }).replace(/\.?$/, ".") + ", " + d.toLocaleDateString("de-DE", { ...o, day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("de-DE", { ...o, hour: "2-digit", minute: "2-digit" }); };
 const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
+// « M-2R8T5Z-007 » : Einheitsnummer in eigener Zeile (Kachel 76 px) ; ohne Nummer bleibt der Code ganz.
+const codeMitBruch = (c) => { const m = /^(.*)(-\d{3})$/.exec(c); return m ? <>{m[1]}<span>{m[2]}</span></> : c; };
 const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
@@ -260,7 +262,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   <span className="mx-mtc-q">
                     <span className="mx-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
                     <small>
-                      {a ? matEinheitCode(a, einheitVon(m)) : ""}
+                      {a ? codeMitBruch(matEinheitCode(a, einheitVon(m))) : ""}
                     </small>
                   </span>
                   <span className="mx-tx">
