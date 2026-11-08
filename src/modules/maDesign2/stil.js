@@ -54,6 +54,7 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 /* « Auftraggeber A · A-2291 » : repli plutôt que coupe (320) ; le numéro reste entier. */
 .maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
 .maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
+.maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:${ZIEL};margin-top:var(--sp-2);align-self:center}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 `;
 

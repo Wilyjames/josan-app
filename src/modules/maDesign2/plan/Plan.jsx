@@ -284,7 +284,7 @@ function Leer({ onProfil = null }) {
       <span className="mx-tic mx-q-gold">{KAL}</span>
       <b>{tt("Diese Woche hast du keine Einsätze.")}</b>
       <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.")}</small>
-      {onProfil && <button className="mx-btn line" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}
+      {onProfil && <button className="mx-btn line mx-q-verf" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}
     </div>
   );
 }
