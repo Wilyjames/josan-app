@@ -56,3 +56,16 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
   - contre la coque 3e901ea7a0 : CONFLIT dans src/styles/tokens.js (teamMa15/17Nacht contre la ligne teamPush/teamZeit). C'est une union simple, à résoudre au train ;
   - contre la base 8af76ac805 : seul l'artefact LIENS est en conflit.
 - Verdict : ACCEPTÉ, avec réserve viewAs à trancher par A.
+
+## 9c3d05cd91 (lyfz), qui remplace 9a44 : M6 et le seed Neu in Team
+- App.jsx : 22520 lignes. Les jetons L20005, L20492 et L20784 sont conformes au registre (TABLEAU l.53).
+- Bancs 197/197. ESLint 0. Build 0. seed-prod-banc (9 marques) : exit 0.
+- Mutants, 3/3 tués :
+  - V1 : onProfil retiré à L20005 ;
+  - V2 : bouton inerte rendu sans onProfil ;
+  - V3 : onProfil absent de k (2 rouges).
+- **viewAs, Majeur 1** : L20005 passe `onProfil={(sek)=>…}` SANS garde nurLesen, et Plan rend « Meine Verfügbarkeit » dès que onProfil existe. Sous nurLesen, le bouton est donc PRÉSENT.
+  - Contre-preuve V4 : le correctif `onProfil={nurLesen?null:…}` rougit mq2-plan. Le banc fige la forme non gardée.
+  - La consigne de C (absent sous nurLesen) n'est pas tenue.
+- **viewAs, Majeur 2** : Stunden.jsx est inchangé depuis 9a44. « Urlaub beantragen » est toujours rendu désactivé sous nurLesen, et non absent : la décision jsdm de C n'est pas appliquée.
+- Verdict : REJETÉ (viewAs ×2). Le reste est conforme.
