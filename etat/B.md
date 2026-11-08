@@ -1474,3 +1474,9 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 12:36Z : 270600 au staging (A). B2-r REJ cets n0→x44 + css r1ic absents de fdd44550ee → B1-r8 session_013TyqLGnCB9wq5FZinHF9LA. Dette gate-sweep W0 → B.gs session_013TyqLJ8WaM8cQtqNXfQEaM (coord/gate-sweep-w0).
 - 12:39Z : B.ks2-f RENDU d87177b967 (filtre déjà présent ; banc doublon + M4, SQL 270700 inchangé, diff vérifié = banc + TABLEAU) relayé trig/aud-droits/A → ARCHIVÉE.
 - 12:41Z : B.c1-f RENDU c1 90bf3d58db / c2 be386cf3a0 (1px → calc(--sp-1*.375), tolérance 1px retirée, mutants rouges) relayé k4/cets/A → ARCHIVÉE. Ouvertes : B3, B1-r8, B.gs.
+
+## 12:46Z — VERDICTS ROUTÉS
+- Base hotfix = 1c0e01bb45 (270600 staging) ; coque 578e013dab (gate-sweep LEVÉ, h3g9). 1b encore REJ (⑨ ×3, S1).
+- Profil REJ ESLint seul → B.c1-g session_013TyqLFLtcxMVP8ftJbqbLi. E8 trig À CORRIGER (1c0e manifeste + Z/G/B) → B.ks3-f session_013TyqLJsELmYtyPP1TVZjEp. k5 .brk-zeile/.mtk-zeile + note E3 dispo → B.k5-f session_013TyqLHcrNavvaNswh7msZF.
+- B1-r8 : + Sakra fixe 390 (spécificité) + FAB blanc. B3 : stop vitest complet, + fx90 titres Anfragen. B.gs : + alias.
+- k5 f8d5 ACCEPTÉ cets ; B.dispo 2c6e ACCEPTÉ css ; B1-r7 porte ✓ (390 4,73 / bureau 3,45).
