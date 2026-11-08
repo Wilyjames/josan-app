@@ -1372,3 +1372,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 
 ## 09:10Z
 - STAGING fcb152fd5a (k5 700/800, 251000, k7-s 2605–2609) → nouvelle base diffusée. 250900 609e500405 ACCEPTÉ 2/2 → A. B1 : verdict k4 8t82 (13,03/11,06 ; réserve, typo, bureau) + sombre jbnn → B1-r6. B3 : or sombre 3,2:1 → A1. Points A1 envoyés à A. Fenêtres INVENTAIRE A notées.
+- 09:13Z Veille horaire : 4 fenêtres actives (B.k5 réserves D/P en cours ; B1-r6 ; B3 ; B.dispo E1 981d07a678 + ② acc675dbd6 livrés → attend verdicts css/cets). Rappels : 1 « Bus B 8 min » (09:18Z) + veille horaire, aucun doublon. team.png/dk-team.png absents des branches → C.rel-k4 prié de pousser ref-palette/ (3h5h) ; B1-r6 avance sans mesure.
