@@ -88,7 +88,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
    erreur (aria-invalid) → --st-gefahr ; désactivé → fond --grund, texte --tx-muted ; lecture seule → liseré pointillé. */
 .maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit){display:flex;width:100%;height:calc(var(--mx-ziel) + var(--sp-1) / 2);min-height:var(--mx-ziel);border-radius:calc((var(--r-s) + var(--r-m)) / 2);box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-lg);font-weight:400}
 .maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]){position:absolute;inset:0;width:100%;height:100%;min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
-.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]):focus{background:var(--flaeche);color:var(--tinte);box-shadow:none}
+.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]):focus{background:transparent;color:var(--tinte);box-shadow:none}   /* transparent : l'anneau du cadre (focus, erreur) reste visible */
 .maapp .mx-fld :is(.mx-q-datum .datum-anzeige,.mx-q-zeit .zeit-anzeige){color:var(--tinte);font-size:var(--fs-lg)}
 .maapp .mx-fld :is(.mx-q-datum.leer .datum-anzeige,.mx-q-zeit.leer .zeit-anzeige){color:var(--tx-muted)}
 .maapp .mx-fld :is(.mx-q-datum .datum-icon,.mx-q-zeit .zeit-icon){color:var(--tx-muted);opacity:1;display:inline-flex}
@@ -97,6 +97,12 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-fld :is(input,textarea):disabled,.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit).aus{background:var(--grund);color:var(--tx-muted);opacity:1;cursor:not-allowed}
 .maapp .mx-fld :is(input,textarea):read-only:not([type=date]):not(:disabled){box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
 .maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
+/* 2c (inventaire n°24) : « Datei wählen & hochladen » tient sur une ligne à 390 (le libellé ne se replie pas)… */
+.maapp .mx-q-einzeilig{white-space:nowrap}
+/* … et pour qu'elle tienne entière (rien de rogné, 320 compris), le pied de la feuille LN empile ses deux boutons,
+   l'action principale au-dessus, chacun sur toute la largeur. */
+.maapp .mx-sh-f.mx-q-stapel{flex-direction:column-reverse}
+.maapp .mx-sh-f.mx-q-stapel .mx-btn{flex:none;width:100%}
 .maapp .mx-q-fehler{margin:0;color:var(--st-gefahr);font-size:var(--fs-md);font-weight:500}
 `;
 

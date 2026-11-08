@@ -55,6 +55,8 @@ const KAL = <I><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2
 const GLOCKE = <I><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" /><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" /></I>;
 const TEL = <I d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />;
 const OK = <I d="M20 6 9 17l-5-5" />;
+// 2c (inventaire n°24) : le trombone au trait de la feuille LN (plus 📎) ; le document = DOK, plus bas
+const KLAMMER = <I d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9" />;
 const KOPIE = <I><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></I>;
 const WARN = <I><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" /></I>;
 const LEUTE = <I><path d="M16 20.5v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.5" /><circle cx="9" cy="7.5" r="3.8" /><path d="M22 20.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a3.9 3.9 0 0 1 0 7.6" /></I>;
@@ -594,7 +596,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           </div>
         )}
         {!m.voll && !m.ausfall && sak && !binSakra && (
-          <div className="mx-sd-note">{INFO}<span>{tt("Als")} {funktionAnzeige(e.funktion, e.zweitfunktion).split(" · ").pop()} {tt("bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra")} {sak.name}.</span></div>
+          <div className="mx-sd-note">{INFO}<span>{tt("Als")} {funktionsName(funktionsCode(e.funktion)) || funktionAnzeige(e.funktion, e.zweitfunktion).split(" · ").pop()} {tt("bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra")} {sak.name}.</span></div>
         )}
         {slots.unterkunft && slots.unterkunft(e, iso)}
         {slots.richtigstellung && slots.richtigstellung(e)}
@@ -689,7 +691,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         <div className="mx-sh-f">
           <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
           <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}><Emo z="⏳" /> {tt("Noch unsicher")}</button>
-          <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
+          <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
         </div>
       )}
     </>
@@ -752,7 +754,7 @@ function LnBlatt({ k }) {
         {lnForm && (
           <>
             <div className="mx-sh-h">
-              <span className="mx-tic mx-q-ok"><Emo z="📄" /></span>
+              <span className="mx-tic mx-q-ok">{DOK}</span>
               <span><b>{tt("Leistungsnachweis hochladen")}</b><small>{lnForm.baustelle}</small></span>
               <button className="mx-x" onClick={() => setLnForm(null)} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
             </div>
@@ -766,9 +768,9 @@ function LnBlatt({ k }) {
               {lnFehler ? <p className="mx-q-fehler" id="ln-fehler-2c" role="alert">{lnFehler}</p> : null}
               <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
             </div>
-            <div className="mx-sh-f">
+            <div className="mx-sh-f mx-q-stapel">
               <button className="mx-btn line" onClick={() => setLnForm(null)}>{tt("Abbrechen")}</button>
-              <button className="mx-btn pri" disabled={!!lnFehler} title={lnFehler} onClick={() => lnFileRef.current && lnFileRef.current.click()}><Emo z="📎" /> {tt("Datei wählen & hochladen")}</button>
+              <button className="mx-btn pri" disabled={!!lnFehler} title={lnFehler} onClick={() => lnFileRef.current && lnFileRef.current.click()}>{KLAMMER}<span className="mx-q-einzeilig">{tt("Datei wählen & hochladen")}</span></button>
             </div>
           </>
         )}
