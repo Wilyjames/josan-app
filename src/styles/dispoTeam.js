@@ -101,9 +101,9 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-composer .dt-arten{display:flex;align-self:stretch;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;border-radius:16px}
 .dt-composer .dt-arten::-webkit-scrollbar{display:none}
 .dt-composer .dt-arten .dt-art{flex:0 0 auto}
-.dt-blase.dt-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 55%,transparent);box-shadow:inset 3px 0 0 var(--st-err,#b3261e),0 6px 16px -14px color-mix(in srgb,var(--tinte) 55%,transparent)}
-.dt-dringend-marke{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--st-err,#b3261e);background:color-mix(in srgb,var(--st-err,#b3261e) 10%,transparent)}
-.dt-zeile-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 35%,transparent)}
+.dt-blase.dt-dringend{border-color:color-mix(in srgb,var(--st-gefahr) 55%,transparent);box-shadow:inset 3px 0 0 var(--st-gefahr),0 6px 16px -14px color-mix(in srgb,var(--tinte) 55%,transparent)}
+.dt-dringend-marke{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--st-gefahr);background:color-mix(in srgb,var(--st-gefahr) 10%,transparent)}
+.dt-zeile-dringend{border-color:color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
 .dt-blase.dt-geplant{border-style:dashed;opacity:.85}
 .dt-art-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-gold)}
 .dt-art-zeit{font-size:var(--fs-3xs);font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
@@ -123,7 +123,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-verweis-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .dt-verweis-text b{font-size:var(--fs-sm);white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .dt-verweis-typ{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
-.dt-verweis-weg{font-size:var(--fs-xs);color:var(--st-err,#b3261e)}
+.dt-verweis-weg{font-size:var(--fs-xs);color:var(--st-gefahr)}
 .dt-verweis-wahl{display:flex;flex-direction:column;gap:6px}
 .dt-verweis-treffer{display:flex;flex-direction:column;gap:2px;max-height:160px;overflow-y:auto}
 .dt-verweis-option{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;font:inherit;font-size:var(--fs-sm);text-align:left;color:var(--tinte);background:transparent;border:1px solid transparent;cursor:pointer;min-width:0}
