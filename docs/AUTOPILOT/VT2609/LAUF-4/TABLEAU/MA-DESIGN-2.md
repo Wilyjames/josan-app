@@ -40,6 +40,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · .mx-q-ziel rétabli ; mq2-keine-px resserré (kto8 : largeur seule, style={variable}, rem/em/pt/vw dans stil.js) + 3 mutants de source ; solde KPI en jeton seul (plus de vw).
 - 08.11 · MA-DESIGN-2b · coque 1b c73f71bfb1 fusionnée (sans réécriture ; KW 46/47 du seed intactes, seule la KW 49 s'ajoute). Brut : Plan 390 5,67 % · bureau 3,54/3,31 % ; Stunden 390 2,91 %. Contrôle sombre 16 tailles : aucun débordement ; sous-ligne Verlauf coupée comme la palette (DÉCIDÉ : gardée, le retour à la ligne porte Stunden 390 à 8,45 %). La rangée Ablehnen/Noch unsicher/Bestätigen n'est PAS dans c73f71bfb1 (ma-app.js:1173 inchangé) — 1b.
 - 08.11 · MA-DESIGN-2b · coque 1b 2cc5c306a8 fusionnée ; rangée KW : écart titre/date au pas de l'image (.mx-q-wk, line-height 1.2 — tél. et bureau à ±1 px). Brut : Plan 390 5,74 % · bureau 4,57/3,31 % ; Stunden 390 2,91 %. Reste 1b : rangée de réponse (≈10 % ×3 bandes à 390), lien « Nur unbestätigte zeigen » sorti du flux → bureau −20 px dès le bandeau (bande 240 : 12,4 %), en-tête tél. +1/2 px.
+- 08.11 · MA-DESIGN-2b · avatars Plan sur les jetons 1b : MA-15 → --mx-team-held-b, MA-17 → --mx-team-unterweisung ; MA-14 (#576CD7), MA-16 (#CA7ED8), MA-18 (#917067) sans jeton — liste remise à A pour 1b. Plan 390 brut 5,62 %.
 
 ## Décisions A
 - Stunden « Geplant » = Schichten planifiées confirmées OU en attente (`geplanteSchicht`), comme le Plan (« 5 Einsätze ») — option (a) SIGNÉE par A (06:46Z), vaut aussi en prod. Le Konto n'est pas touché : maStundenTeilen ne compte que le geleistet, une Schicht passée non confirmée est écartée.
@@ -48,6 +49,11 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - Stunden : `.mx-q-ziel` (44×44, rond visible 32) rétabli tel que 844afa89d3 — A 07:11Z (1b ne touche plus .mx-mnav pour Stunden).
 
 ## Écarts tolérés (A)
+- Plan 390 : rangées de réponse (bandes 960/1320/1680, ≈ 10 % chacune) — DÉCIDÉ A 07:59Z : l'image a des boutons plus larges et
+  « Bestätigen » rogné par la carte ; l'app tient tout dans la carte, sans rien rogner. Rogner serait un défaut de beauté.
+  Côte à côte (image | app) : `RAPPORTS/MA-DESIGN-2/plan-390-reponse-toleree.png`.
+- Plan tél. : rangée KW 1 px plus bas que l'image (suit l'en-tête 1b) — DÉCIDÉ A 07:59Z : pas de @media en px brut dans stil.js.
+- Stunden : heure coupée dans la sous-ligne du Verlauf (320–430), identique à la palette ; l'heure entière s'ouvre au toucher — DÉCIDÉ A 07:39Z.
 - Stunden : héros « Gesamt Okt.–Nov.: 73:05 h » et Stundenkonto « +3:30 h » de l'image — DÉCIDÉ A 06:24Z : la règle de prod
   `maStundenZeitraum` (12 semaines closes, « seit … ») gagne ; l'image se contredit (barres ≈ 221 h, Soll 240 h).
 

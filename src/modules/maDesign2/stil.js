@@ -22,9 +22,9 @@ export const MQ2_CSS = `
 .maapp .mx-tic.mx-q-blau{--c:var(--st-info);--c-s:var(--mx-info-fl)}
 .maapp .mx-tic.mx-q-amber{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
 .maapp .mx-av.mx-q-av{color:var(--flaeche);padding:0}
-.maapp .mx-av.mx-q-av0{background:var(--st-ok)}
+.maapp .mx-av.mx-q-av0{background:var(--mx-team-held-b)}
 .maapp .mx-av.mx-q-av1{background:var(--lila)}
-.maapp .mx-av.mx-q-av2{background:var(--st-ok)}
+.maapp .mx-av.mx-q-av2{background:var(--mx-team-unterweisung)}
 .maapp .mx-av.mx-q-av3{background:var(--st-warn)}
 .maapp .mx-av.mx-q-av4{background:var(--st-info)}
 .maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
