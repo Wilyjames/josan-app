@@ -1204,3 +1204,8 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B3 : Tankbeleg dans Für dich (vrnn) ; QR et Verlauf à 7 lignes TOLÉRÉS par A.
 - Règle de tolérance de Wilfrid (q0cq), relayée.
 - Jetons Team de B1-r4 transmis à A1.
+
+## 06:32Z
+- ACCEPTÉS : design-css a06b9cc63e (C.rel-css 3wd8) ; kopfzeile-viewas 6f13c44ce5 (C.aud-droits vvbg, final ; C.rel-dt attendu) ; r3638 2d28a2055b (C.rel-dt arxy). Pose chez A.
+- Relance (hrvz) : aucune fenêtre B coupée à reprendre ; liste envoyée à A.
+- Wilfrid (vg7k) : écart toléré si aucun défaut de beauté, aucun problème serveur, aucun problème plus tard.
