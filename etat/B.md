@@ -1540,3 +1540,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:38Z : c2 4fb7 ✓ css2 (seul cets manque). KOMM unie 5ae5 à reprendre (hors B).
 - 14:40Z : B1 e6dbf370cc (jw-zeile ✓) ; porte Team rouge 6,09/4,28 causée par la coque a2ab (dégradés Team retirés) → 1b via A.
 - 14:48Z : coque a2ab REJETÉE par k4 (Team 5,86, dégradés retirés) → 1b ; fa30 reste la dernière coque acceptée. B1 e6db : rouge = coque. B1 a207 ✓ css (r1ic levé) ; mineurs m1–m3 → B1-r8.
+- 14:53Z SYNC : B1 e6db REJ dt (bloc 512) → bloc intact + règle coarse ajoutée ; coque 4879a1eff6 (propre sur 4 têtes) → B1 et B3 la fusionnent et remesurent.
