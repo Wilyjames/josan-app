@@ -1561,3 +1561,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 15:12Z (veille) : migration 20261108270900 (A udd7) → B.sondes, pour wortlaut-532. B3 À REPRENDRE (css oepn, B3-5 titres < 360 et B3-6 code 104/76) → B3-r2. hex-digue : dégradés −4 + fusion 25e3. B.rouges : finir le tableau. Rappels : un seul « Bus B 8 min » (15:17Z) + la veille horaire.
 - 15:14Z : B1-r8 3fda045920 partiel (m1–m3) → css, A ; L21403, 25e3, 0q2c et audit-knopf redemandés.
 - 15:15Z : RENDU B.droits 7e3ee10379 → cets, aud-droits, A ; réserve « 1 échec attendu » à nommer.
+- 15:19Z SYNC : arbre b407 relayé aux 7 fenêtres ; coque 8b4b (Team levé, Tank → 1b) ; B3 czob ×5 ; c2 viewAs ; B.droits finale (attend les verdicts).
