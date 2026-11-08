@@ -569,17 +569,17 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">
       <Kopf n="glocke" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
       <div className="mx-pfs-b">
-        <button className="mx-tgl" disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
+        <button className="mx-tgl" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
           <span className="mx-grow"><b>{push === "aktiv" ? "Push ist aktiv" : "Push aufs Handy"}</b></span>
-          <span className="mx-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
+          <span className="mx-switch" aria-hidden="true" aria-checked={push === "aktiv" ? "true" : "false"} />
         </button>
-        {ns && ns.moeglich && <button className="mx-tgl" onClick={nsUmschalten}>
+        {ns && ns.moeglich && <button className="mx-tgl" role="switch" aria-checked={ns.an ? "true" : "false"} onClick={nsUmschalten}>
           <span className="mx-grow">
             <b>🌙 {tt("Nicht stören außerhalb meiner Schichten")}</b>
             <br />
             <small>Kommt trotzdem sofort: Notfall, Änderungen an deiner Schicht von heute oder morgen, „Dringend“.</small>
           </span>
-          <span className="mx-switch" role="switch" aria-checked={ns.an ? "true" : "false"} />
+          <span className="mx-switch" aria-hidden="true" aria-checked={ns.an ? "true" : "false"} />
         </button>}
       </div>
     </section>);
@@ -729,7 +729,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         ? <div className="mx-page mx-prof-page" ref={aktRef}>{BUERO_SPALTEN.map((ids, i) => <div className="mx-col" key={i}>{ids.map((id) => alle[id])}</div>)}</div>
         : <div className="mx-page mx-prof-page" ref={aktRef}>{A}{B}{fuss}<div className="mx-prof-end" /></div>}
       {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
-      {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
+      {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst palette maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
     </>
   );
 }

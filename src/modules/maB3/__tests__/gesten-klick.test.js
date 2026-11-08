@@ -14,7 +14,8 @@ const MAT = lies("MaterialMa.jsx"), TANK = lies("TankMa.jsx");
 const GESTEN = {
   chatOpen: [MAT, /onClick=\{\(\) => onTeam && onTeam\("mat"\)\}/],
   mtScan: [MAT, /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/],
-  mtUeb: [MAT, /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/],
+  // FIX-TANK 08.11 : « ◐ Nur teilweise … » (data-v …|teil) ouvre la feuille palette Teil en un clic ; « Alles annehmen » et « Ablehnen » gardent l'ancien écran.
+  mtUeb: [MAT, (z) => (/data-v=\{b\.id \+ "\|teil"\}/.test(z) ? /onClick=\{\(\) => setBlatt\(\{ art: "teil", id: b\.id \}\)\}/ : /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/)],
   mtFoto: [MAT, /onClick=\{\(\) => \{.*setFotoGesehen.*setAlt\(\{ id: null \}\); \}\}>/],
   tkNew: [TANK, /onClick=\{\(\) => setAnsicht\("neu"\)\}/],
   tkKonto: [TANK, /onClick=\{\(\) => setBlatt\(\{ art: "konto" \}\)\}/],
@@ -23,7 +24,7 @@ const GESTEN = {
   tkWk: [TANK, /onClick=\{\(\) => setAnsicht\("liste"\)\}/],
 };
 const zeilen = (q, g) => q.split("\n").filter((l) => l.includes(`data-a="${g}"`));
-const tut = (zeile, regel) => regel.test(zeile);
+const tut = (zeile, regel) => (typeof regel === "function" ? regel(zeile) : regel).test(zeile);
 const ohneKlick = (z) => z.replace(/ onClick=\{.*\}>\s*$/, ">");
 const leerKlick = (z) => z.replace(/onClick=\{.*\}>\s*$/, "onClick={() => {}}>");
 

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T17:31:25.941Z",
+ "erzeugtAm": "2026-11-08T18:04:18.028Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3396,
+  "ancresDansLeCode": 3397,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -1631,7 +1631,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
@@ -3097,6 +3097,11 @@
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
     "zeile": 495
+   },
+   {
+    "anker": "ma-heute.saat",
+    "datei": "src/modules/ma-design/MaHeuteTor.jsx",
+    "zeile": 29
    },
    {
     "anker": "ma-kopf",
@@ -4948,7 +4953,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
@@ -5914,6 +5919,11 @@
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
     "zeile": 495
+   },
+   {
+    "anker": "ma-heute.saat",
+    "datei": "src/modules/ma-design/MaHeuteTor.jsx",
+    "zeile": 29
    },
    {
     "anker": "ma-kopf",
@@ -13423,7 +13433,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -13740,7 +13750,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -14057,7 +14067,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -14374,7 +14384,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -14691,7 +14701,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -15008,7 +15018,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -15325,7 +15335,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -15642,7 +15652,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -15959,7 +15969,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -16276,7 +16286,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -16593,7 +16603,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "fzadac",
@@ -18810,7 +18820,7 @@
    {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-    "zeile": 144
+    "zeile": 148
    },
    {
     "anker": "lade.wache",
@@ -23825,6 +23835,11 @@
     "anker": "ma-heute",
     "datei": "src/modules/ma-design/MaHeute.jsx",
     "zeile": 495
+   },
+   {
+    "anker": "ma-heute.saat",
+    "datei": "src/modules/ma-design/MaHeuteTor.jsx",
+    "zeile": 29
    },
    {
     "anker": "ma-plan-beleg-zeile",
