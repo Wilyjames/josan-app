@@ -1511,3 +1511,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:31Z : B3 archivée (27b5) ; rejets de semis k4 → B3-r session_013TyqLHvnsqMysAoUDTbfXs. B1-r8 : g-unt daté + recherche 44 (A lw6p/q8vn). ESLint essai 4 → c1-h. 270800 ✓ aud-droits + trig ; feu vert staging C → A. SYNC A/C.
 - 13:32Z : PROD = hotfix 305b0e8c27 (270100–270400, 270600, 270700 en prod) ; STAGING 98f6e38b86 (+270800). B3-r → B3-r2 session_013TyqLFQG2Hw89rVQJ9yLfy (semis k4 + charte cets 4fxz + m1).
 - 13:33Z : RENDU B.gs-m2 8918c15ecf relayé (cets, A) ; fenêtre gardée ouverte jusqu'au verdict cets.
+- 13:35Z : RENDU B1-r8 a73eec7395 relayé (k4/css/cets/A) ; dus heute-frei px + tap-team complet.
