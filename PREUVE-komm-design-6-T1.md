@@ -57,3 +57,13 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - N6 : nurAnsicht toujours faux → TUÉ ;
   - N7 : `GRUPPE_ERLEDIGT_SERVER &&` retiré de `erledigbar` (KommTeam:224) → SURVIT (le banc ne teste que la constante) ;
   - N8 : `{ nurLesen }` retiré de l'appel `alleErledigt` (KommTeam:563) → SURVIT : aucun banc ne garde les points d'appel. L'interface masque déjà le bouton sous nurLesen (alleAnzeige), donc la protection reste double → pour C.aud-droits.
+
+## KOMM tête 3 dfea08a45e (C vbbo / A) — 5qxg + charte, base fe359b50aa fusionnée
+- Bancs dispoteam + lib/demo + team-aufgaben + termin : 351/351 (+1 sauté, ancien), avec origin/coord/team-dispo-server-k7 rapatriée (0167b28ad0). SANS ce rapatriement, komm-vertrag : 4 rouges (`git show origin/coord/team-dispo-server-k7:…` échoue).
+- ESLint delta 0 ; invariants OK ; repli silencieux g gardé (komm-design-7, cas SILENCIEUX vert).
+- 5qxg Mineur-5 LEVÉ : plus de style en ligne en px dans KommTeam/KommRubriken (10 retirés, classes km-* dans kommRahmen.css). Il reste des `style={{ color:"var(--green|--muted|--green-d)" }}` et `--ab`/`color: m.nc` (des données).
+- Charte contre la base fe359b50aa (klassen 1, schrift 34) : tête klassen 8, schrift 35 → PLUS ROUGE que la base.
+  - schrift +1 : styles/team.js:282 `.teamapp .av.xl{--s:200px;font-size:64px}` (KOMM).
+  - klassen +7 :
+    - 6 classes km-* / typanh sont DÉFINIES dans komm/kommRahmen.css, une feuille que le banc ne lit pas ;
+    - `.qreact` (KommTeam.jsx) n'est définie NULLE PART.
