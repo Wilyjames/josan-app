@@ -1460,3 +1460,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - gate-sweep ROUGE depuis la coque bb70 (propriétaire 1b), train MA bloqué ; fenêtres prévenues (ne pas toucher, citer hérité).
 - ks2-r : 270700 poussé 978d4e8968, RENDU attendu (EXIT gardes 2706+2707). c2 261d7d9657 poussé ; C1 colonnes en cours.
 - B1-r7, B3, B.ks3, B.k5-r relancées pour état/RENDU.
+- 12:06Z : B.c1 RENDU final c1 4604d84922 / c2 261d7d9657 relayé k4/css/cets/A → ARCHIVÉE.
