@@ -119,3 +119,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 07:35Z · A → B1-r4 : RÉACTIVATION de L663 / L20012 (branchement TeamMaB1, repli ma.team=alt), sur place, 22520 — pour que C mesure.
 - 08.11 07:45Z · A → MA-DESIGN-1b : App.jsx L19917 (MaNav) ajout `rolle={istSakra(data,name)?tt("Sakra"):""}`, sur place, 22520. ATTENTION ligne de la plage B2 (L19914-19919) : conflit possible au train avec B2-fix, A le résout (union).
 - 08.11 10:08Z · A → MA-DESIGN-2b : App.jsx L1442 (chargeur démo/palette) `setWi(d.weeks.length>1?1:0);` → `{const t=weekIndexForDate(d,today0());setWi(t>=0?t:(d.weeks.length>1?1:0));}`, sur place, 22520 (Plan ouvre la semaine du jour, comme la prod L1528).
+- 08.11 10:10Z · A → MA-DESIGN-2b : App.jsx L20011 `<Stunden …>` ajout `onUrlaub={nurLesen?null:()=>setModal("urlaub")}`, sur place, 22520. ATTENTION ligne touchée aussi par B2-fix (vérif train L20011) : union au train par A.
