@@ -1,0 +1,6 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+ await p.goto('http://localhost:5321/?dev=dispo',{waitUntil:'domcontentloaded',timeout:120000}); await p.waitForSelector('.pw-tile, .side-grp-items',{timeout:120000}); if(await p.$('.pw-tile')) await p.$eval('.pw-tile',e=>e.click());
+ await p.waitForSelector('[data-view="wa"]',{state:'attached',timeout:60000}); await p.$eval('[data-view="wa"]',e=>e.click());
+ for (let i=0;i<12;i++){ await p.waitForTimeout(2500); const r=await p.evaluate(()=>{ const t=document.querySelector('.nbell-ruf, [class*="nbell-ruf"]'); const band=document.querySelector('[data-anker="zentrale.kommunikation"]'); if(!t) return 'pas de toast'; const a=t.getBoundingClientRect(); const cards=[...band.querySelectorAll('.zentrale-glied')].filter(c=>{const r=c.getBoundingClientRect(); return !(r.right<a.left||r.left>a.right||r.bottom<a.top||r.top>a.bottom);}).map(c=>c.getAttribute('data-anker').split('.').pop()); return 'toast '+[a.left,a.top,a.right,a.bottom].map(Math.round)+' couvre '+(cards.join(',')||'rien'); }); console.log('t+'+(i+1)*2.5+'s', r); }
+ await b.close(); })();
