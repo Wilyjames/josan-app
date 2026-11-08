@@ -329,3 +329,12 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Train MA bloqué par 1b : gate-sweep est levé (578e013dab) ; restent MJ1 (3 entrées ⑨ sans adossement = borne montée), m1, m2, S1 (fait selon 1b), T1, recherche 44. B1-r7 fdd44550ee rejeté (n0→x44), remplacé par B1-r8. 2b : jours de la semaine 44 + PSA 23px (9nzm).
 - KOMM : KOMM-9 (B5 1–6, jetons KommTeam L51/L239/L269-271/L752, contrastes, 44, B4 prêt contre p_ma), KOMM-10 32e3fef43b en contrôle strict (entrées ⑨/SANS_DEFAUT).
 - B : B3, B1-r8, B.c1-f (rendu), B.gs (dette W0 de gate-sweep, *.demodata.js ignorés), ks3-f.
+
+## 08.11 13:47Z — veille
+- PROD = coord/hotfix-accueil 305b0e8c27 / index-CpR-vUW_.js. SERVEUR EN PROD depuis ~13:17Z (« go prod serveur ») : 270100–270400, 270600, 270700.
+- STAGING = 98f6e38b86 (même bundle) : en plus, 270500 + 270800 (E8 n/m), prêts pour la prod ensemble ; phrase de Wilfrid attendue (« go prod compteur »). 030100 reste hors prod.
+- Train MA + KOMM : presque tout est livré.
+  - ACCEPTÉS : 1b 289c, c0ad, 936c, c771 ; 2b 94fb, 949e ; KOMM-9 be84 ; gate-sweep-w0.
+  - EN REVUE : 2b 52253842e5, KOMM-9 0701234290, KOMM-10 88b7690e47, B1 a73eec7395, Profil c1 91ec2c68c8 / c2 766f33d25c.
+  - DUS : 1b (doublons « Zur Unterschrift » → heute-frei 6,44, puis l'attribution des rouges du vitest de l'essai 4) ; KOMM-9 (réserve 44 à 844×390) ; B3-r2 (semis QR, Verlauf, Schätzung).
+- LIENS-LAUF-4.json pèse 50,4 Mo : à surveiller (GitHub refuse au-delà de 100 Mo).
