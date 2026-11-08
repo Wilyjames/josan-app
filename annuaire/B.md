@@ -84,3 +84,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.k7-r | session_013TyqLEzBC3SW3dwqV4udhR | Opus | coord/team-ma-dispo-k7 @ b723ab0ec1 | reprise B.k7 (recyclé 428 k) : RENDU 260100, 240500 sur 43f74928ae, bloc 260200+ |
 | B1-r2 | session_013TyqLGUSKkPUiKA5ZjUP9J | Opus | claude/ma-design-b1 @ e1e4eda742 | reprise de B1-r (recyclée, archivée 04:18Z) : porte (échelle DPR), bureau, Für dich, fil, Sakra/QM/Brett, CH-03 |
 | B1-r3 | session_013TyqLEzwa28Q2pdxHEPzVa | Opus | claude/ma-design-b1 @ 22714a6c99 | reprise de B1-r2 (recyclée, archivée 04:59Z) : Für dich + TS-02, fil ouvert, CH-03, montage des sous-écrans de B2 |
+| B.k7-r (ARCHIVÉE 05:37Z, recyclée à 337 k ; 260400 c3900ce51f contient a0914353a2, chez A pour la pose) | session_013TyqLEzBC3SW3dwqV4udhR | Opus | coord/team-ma-dispo-k7 @ ca43b0d0cc (page de passation) |
+| B.k7-s (OUVERTE 05:37Z, Opus) | session_013TyqLEUE7woHzyBXx98AJC | lot y6dp : 7 manques serveur Team Dispo KOMM-4 (e,c,b,a,d,f,g) | coord/team-dispo-server-k7 (avance rapide jusqu à a0914353a2) | C.aud-droits | 260500-260999 |
