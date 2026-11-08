@@ -58,4 +58,4 @@
 .maapp .ma-c2-hote{--c2-scrim:38%}
 [data-theme=dark] .maapp .ma-c2-hote{--c2-scrim:72%}
 .maapp .ma-c2-hote .mx-scrim{background:color-mix(in srgb,var(--mx-nacht) var(--c2-scrim),transparent)}
-[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 1px color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
+[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 calc(var(--sp-1)*.375) color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
