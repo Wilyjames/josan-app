@@ -450,3 +450,14 @@ Reste, avec propriétaire :
 - Reste : App.jsx L1464 `setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})))` — les semeurs LN
   génériques de la démo écrivent aussi dans le monde palette (26.10.|0|3 hochgeladen, 02.11.|0|0 abgelehnt « unleserlich »,
   02.11.|0|1 hochgeladen) → Heute frei montre « 2 Leistungsnachweise offen · BS-021 02.11. ». Jeton demandé.
+
+## Jeton L1464 (state:ln du monde palette) — A 06:35Z
+
+- App.jsx L1464 (sur place, 22520) : `setLnStateS(import.meta.env.DEV&&d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));`
+  — la garde DEV comme L1458 : sans elle « paletteWelt » restait dans le bundle de prod (seed-prod-banc rouge, vu puis corrigé).
+- paletteVersen : `ln` aussi au magasin (AUCH_MAGAZIN) — Heute (useMaLnOffen) lit state:ln, pas l'état React.
+- Seed : BS-021 Mo/Di 02.–03.11. `digital` (LN de l'app en signature, heute-frei « Zur Unterschrift ») → eingereicht.
+- Heute frei (So. 08.11. 08:00) : « 3 Leistungsnachweise offen » + Verfügbarkeit ; plus de Schichten ni de FG.
+  Tankbeleg : B3. Ordre (06.11. abgelehnt en tête) : heuteBasis lnFehlt[0] → 1b.
+- Banc `mq2-ln-demo.test.js` 3/3 : ① la ligne ; ② contre-test démo normale (semeurs LN génériques) ; ③ versement au magasin.
+- Plan 390 brut : 6,17 % (inchangé ; le reste = coque 1b).

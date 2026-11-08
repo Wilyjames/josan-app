@@ -1461,7 +1461,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // P4 : LN du Sakra (angefordert/eingereicht/abgelehnt) — merge dans state:ln
     // et resync React (une seule clé partagée par la vue v1 et le module).
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
-    setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
+    setLnStateS(import.meta.env.DEV&&d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // 08.11 MA-DESIGN-2b (jeton A) : monde palette = son propre state:ln, sans les semeurs LN génériques
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoChat(d).catch(e=>console.warn("[demo] Chat",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)

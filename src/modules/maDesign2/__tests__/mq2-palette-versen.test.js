@@ -3,7 +3,7 @@
 // ligne gardée DEV dans App.jsx ; le conf2 assemblé garde Plan (KW 46) ET Stunden (KW 40–45, 47).
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { versenPlan, paletteVersen, VOM_LADER } from "../paletteVersen.js";
+import { versenPlan, paletteVersen, VOM_LADER, AUCH_MAGAZIN } from "../paletteVersen.js";
 import { paletteWelt } from "../../ma-design/seedPalette.js";
 import * as plan from "../seedPalette.plan.js";
 import * as stunden from "../seedPalette.stunden.js";
@@ -26,7 +26,7 @@ describe("MA-DESIGN-2b · paletteVersen", () => {
     const keys = await paletteVersen(w, { lies: async (k, fb) => (k in mag ? mag[k] : fb), schreib: async (k, v) => { mag[k] = v; } });
     expect(keys).toEqual(expect.arrayContaining(["state:conf2", "state:zeitbefunde", "state:fahrgemeinschaften", "state:verwaltung", "state:antraege"]));
     expect(keys).not.toContain("state:vertragsWochenstunden");
-    for (const k of VOM_LADER.filter((x) => x !== "antraege")) expect(keys).not.toContain("state:" + k);
+    for (const k of VOM_LADER.filter((x) => !AUCH_MAGAZIN.includes(x))) expect(keys).not.toContain("state:" + k);
     expect(mag["state:verwaltung"].dokumentTypen).toEqual([1]);
     expect(Object.keys(mag["state:verwaltung"].urlaubKonto).sort()).toEqual(["alt", "ma-13"]);
     expect(w.stammdaten.vertragsWochenstunden["ma-13"][0].stunden).toBe(40);

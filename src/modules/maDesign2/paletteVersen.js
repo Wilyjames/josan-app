@@ -19,7 +19,7 @@ export const VOM_LADER = Object.freeze(["antraege", "anwesen", "brett", "brettac
   "finanzen", "fuelwk", "hinweise", "ist", "ln", "msgs", "psaq", "qualis", "rechnreg", "showroom", "verf", "wa"]);
 /** Clés que le chargeur pose dans l'état React SEULEMENT, mais que des lecteurs relisent au magasin
  *  (state:antraege : Urlaub « verdrängt », Verwaltung) : versées aussi, valeur identique. */
-export const AUCH_MAGAZIN = Object.freeze(["antraege"]);
+export const AUCH_MAGAZIN = Object.freeze(["antraege", "ln"]);   // ln : le magasin state:ln (useMaLnOffen, lnRepository) — le chargeur ne pose que l'état React
 /** Clés du monde qui vivent dans les stammdaten (posées à l'assemblage), jamais dans un `state:`. */
 export const STAMMDATEN = Object.freeze(["vertragsWochenstunden"]);
 /** Clé du monde → (magasin, fusion). */

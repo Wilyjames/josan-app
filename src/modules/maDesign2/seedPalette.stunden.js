@@ -107,12 +107,15 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
   const vertragsWochenstunden = { [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
   // state:ln (rec v1 de ln/logic.js, clé `${tag}|${bloc}|${jour}`) : heute-frei.png « 3 Leistungsnachweise offen ·
   // BS-014 · Fr., 06.11. abgelehnt: Unterschrift fehlt · +2 weitere ». Tout le reste de KW 40–45 est geprüft ;
-  // ouverts dans l'app : BS-014 Do/Fr 29.–30.10. (angefordert, pas de rec) et BS-014 Fr 06.11. (abgelehnt) ; BS-021
-  // Mo/Di 02.–03.11. sans rec : leur LN est le LN digital du Sakra (« Zur Unterschrift », fragment Heute de 1b).
+  // ouverts : BS-014 Do/Fr 29.–30.10. (angefordert, pas de rec) et BS-014 Fr 06.11. (abgelehnt) ; BS-021 Mo/Di
+  // 02.–03.11. : LN digital en cours de signature (« Zur Unterschrift », fragment Heute de 1b) → eingereicht.
   const ln = {};
   for (const w of weeks.filter((x) => x.monday < mon(0).toISOString())) for (const e of weekEinsaetze(w).filter((x) => x.name === PALETTE_ICH)) {
     const key = `${w.tag}|${e.block}|${e.tag}`;
-    if (w === kw45 && e.baustelle === "BS-021 · Hafenblock") continue;   // LN digital du Sakra (Zur Unterschrift, fragment Heute)
+    if (w === kw45 && e.baustelle === "BS-021 · Hafenblock") {   // LN digital (« Zur Unterschrift · Version 2 », heute-frei.png) : eingereicht
+      ln[key] = { st: "digital", wer: PALETTE_ICH, ts: ts(e.tag) };
+      continue;
+    }
     if (w === weeks[ALT.length - 1] && (e.tag === 3 || e.tag === 4)) continue;   // KW 44 Do/Fr 29.–30.10. : angefordert (« +2 weitere »)
     ln[key] = w === kw45 && e.tag === 4
       ? { st: "abgelehnt", wer: PALETTE_ICH, ts: ts(4), fileId: "palette-ln-0611", fname: "LN_BS-014_06.11.pdf", motiv: "Unterschrift fehlt", pruefer: "MA-2", pruefTs: ts(6) }
