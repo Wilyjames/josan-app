@@ -20,7 +20,6 @@
     "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -237,6 +236,10 @@
     "20261108250200": [
       "constraint:waechter_uhr.waechter_uhr_nichts_uebernommen"
     ],
+    "20261108250300": [
+      "koerper:ma_chat_termin_absagen(p_id text)",
+      "koerper:ma_chat_termin_zusagen(p_id text, p_ja boolean)"
+    ],
     "20261108250500": [
       "constraint:waechter_uhr.waechter_uhr_nur_gefuehrte",
       "funktion:_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)",
@@ -244,6 +247,7 @@
       "koerper:_ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamp with time zone)",
       "koerper:ks_beleg_mahnungen_fuehren()",
       "koerper:waechter_uhr_ticken()"
-    ]
+    ],
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
   }
 }
