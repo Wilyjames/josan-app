@@ -7,6 +7,8 @@
 //   · mode neuf (défaut) : MaHeute (palette mx-) avec ces mêmes sources et ces mêmes portes ;
 //   · repli : localStorage « ma.heute » = « alt » → les deux éléments d'avant, inchangés.
 // ============================================================
+import { josanFeldOeffnen } from "./josanOeffnen.js";
+import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
@@ -19,10 +21,6 @@ import { heuteAlt } from "./heuteSchalter.js";
 // la porte y mène et ouvre le formulaire / pose le curseur, sans second chemin d'écriture.
 const oeffne = (sel, fokus = null) => () => { try { const el = document.querySelector(sel); if (!el) return; if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
   if (fokus) { const f = el.querySelector(fokus); if (f && f.focus) f.focus({ preventScroll: true }); } else if (el.click) el.click(); } catch { /* rien */ } };
-// « Frag Josan » : le champ de l'assistant (assistent.feld, hors Heute) reste caché sous la coque palette tant
-// qu'on ne le demande pas (palette : un seul geste « Frag Josan ») ; le geste le montre, l'amène et y met le curseur.
-const josan = () => { try { const el = document.querySelector('[data-anker="assistent.feld"]'); if (!el) return; el.setAttribute("data-mx-offen", "");
-  if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); const f = el.querySelector("textarea,input"); if (f && f.focus) f.focus({ preventScroll: true }); } catch { /* rien */ } };
 const zeige = (sel) => () => { try { const el = document.querySelector(sel); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
 
 export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteAlt() }) {
@@ -51,9 +49,11 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
-      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josan}
+      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
       josanHinweis={josanHinweis} /></div>);
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.
 MaHeuteTor.Kopf = MaKopfTor;
+// Les pastilles de la barre dans le monde « palette » (DEV seulement ; en prod, rend la fonction reçue).
+MaHeuteTor.palettePastille = palettePastille;
