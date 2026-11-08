@@ -1244,3 +1244,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:14Z
 - B.dispo livré : saldo-wochenplan 37a338d7b3 + mein-konto d3556c9709 (sur d688) ; RENDU C.rel-css. Décision B : borne 300 px + poignée .wm-resize retirées (419p 1b). A informé.
+
+## 07:19Z
+- 250500 ACCEPTÉ (z7dn) + 250600 FINAL ACCEPTÉ (a9gr) @ 5809540eb6 → DEMANDE de pose à A. 250900 tranché (séquence + trigger, sans rattrapage). R8 en delta.
