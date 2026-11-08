@@ -29,6 +29,7 @@ import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/pr
 import { gabaritFuerDokument } from "../dokument/gabarite.js";
 
 const AKTEUR = "Demo";
+const PALETTE_KUNDE = "InfraGo";
 // Le trait d'une signature de démo (1 px) : la signature des AUTRES personnes de l'image, posée par la porte
 // (dokumentAblage.unterschreiben), jamais écrite à la main dans le document.
 const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
@@ -56,7 +57,11 @@ async function lnPalette(l, sd, montag, bs, offen = null) {
   const weeks = [wocheAb(l, montag)].filter(Boolean);
   const gruppe = gruppeVon(weeks, bs);
   if (!gruppe) return `kein LN: ${bs} fehlt`;
-  const k = kundeEntscheidung(sd, gruppe.kunde || "");
+  // Monde palette : la semaine peut venir d'une autre fenêtre (Plan, 2b) qui nomme le client « Auftraggeber A » — un
+  // nom que les stammdaten de la démo ne règlent pas. Le client de la palette est InfraGo (fragment Heute, A-2291) :
+  // repli sur lui, dans ce monde seulement ; la règle (kundeEntscheidung) ne change pas.
+  let k = kundeEntscheidung(sd, gruppe.kunde || "");
+  if (!k || !k.kunde) k = kundeEntscheidung(sd, PALETTE_KUNDE);
   if (!k || !k.kunde) return "kein LN: Kunde nicht geregelt";
   const bund = postfachDerGruppe(weeks, gruppe);
   const kaesten = gruppenKaesten(weeks, gruppe);

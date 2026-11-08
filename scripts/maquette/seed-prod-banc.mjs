@@ -6,11 +6,13 @@ import { execSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 execSync("npx vite build --logLevel error", { stdio: "inherit" });
-const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz", "paletteVersen", "palette-fg-mi"];   // + 08.11 MA-DESIGN-2b (A) : paletteVersen.js
+const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz", "paletteVersen", "palette-fg-mi",   // + 08.11 MA-DESIGN-2b (A) : paletteVersen.js
+  "SEED_PALETTE_NAV", "rolle:\"Sakra\""];   // + 08.11 A (C.rel-cets bobe) : le fragment maTabbar sortait par le glob eager
 const dir = "dist/assets";
 const treffer = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {
-  const t = readFileSync(join(dir, f), "utf8");
+  // Le minifieur écrit les chaînes en `…` ou '…' : on ramène toute citation à "…" avant de chercher (A, 08.11).
+  const t = readFileSync(join(dir, f), "utf8").replace(/[`']/g, '"').replace(/\\(?:xB7|u00B7)/gi, "·");
   for (const m of MARKEN) if (t.includes(m)) treffer.push(`${f} : « ${m} »`);
 }
 if (treffer.length) { console.log("SEED EN PROD :\n" + treffer.join("\n")); process.exit(1); }

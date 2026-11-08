@@ -128,11 +128,12 @@ ${smFix.join("\n")}
    (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
 .maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
 @media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
-/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà calc(84px + safe-area) (maquette-tabbar.css) ;
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà --mx-tabbar-h + safe-area (maquette-tabbar.css) ;
+   la dernière carte reste à 32 px (--sp-6) de la barre, comme l'image (34 px) ;
    le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
    120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
    (repli), rien ne change. */
-.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-4)}
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-6)}
 /* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
@@ -163,7 +164,14 @@ ${smFix.join("\n")}
 .maapp .mx-hero h2{margin-bottom:6px}
 .maapp .mx-hero .mx-acts .mx-btn{height:48px}
 .maapp .mx-hero .mx-acts{row-gap:0}
-.maapp .mx-hero .mx-hp{margin-top:3px}
+.maapp .mx-hero .mx-hp{margin-top:7px}
+/* La ligne « BEGINN IN … / HEUTE · SO., 08.11. » 2 px plus haut (heute-vor/frei.png, mesuré ligne à ligne), sans bouger le reste. */
+.maapp .mx-hero .mx-k{position:relative;top:-2px}
+/* « Josan denkt mit » (heute-*.png) : « Im Profil ansehen » est un lien DANS la phrase, à sa taille et en gras or ; sa cible
+   de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
+.maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
+.maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
@@ -193,6 +201,8 @@ ${smFix.join("\n")}
 .maapp .mx-top{padding-top:16px;padding-bottom:10px}
 /* La date et le salut / le titre 1,5 px plus haut que la cloche (heute-*.png, plan.png, mesuré ligne à ligne). */
 .maapp .mx-top .mx-hi{position:relative;top:-1.5px}
+/* La date de l'en-tête dans le gris du texte (heute-*.png), pas le gris atténué. */
+.maapp .mx-top .mx-hi small{color:var(--tx-body)}
 /* Bureau (dk-*.png) : l'en-tête garde son pas d'avant (24 / 14), et pas d'avatar — « MA-13 · Profil » du panneau ouvre
    le même menu (kopfMenu.js), aucun geste perdu. */
 @media (min-width:1024px){.maapp .mx-top{padding-top:24px;padding-bottom:14px}.maapp .mx-top .mx-avb{display:none}}

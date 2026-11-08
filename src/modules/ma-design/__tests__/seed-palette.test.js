@@ -44,6 +44,9 @@ describe("MA-DESIGN · monde de démo « palette »", () => {
     expect(d.filter((l) => l.includes("seedPalette")).length).toBe(1);
     const s = readFileSync(new URL("../seedPalette.js", import.meta.url), "utf8");
     expect(s).toMatch(/export function seedPalette\(basis\) \{\n {2}if \(!import\.meta\.env\.DEV\) return basis;/);
+    // 08.11 (A · C.rel-cets bobe) : un glob eager = imports statiques que le build garde (SEED_PALETTE_NAV en prod).
+    expect(s).not.toMatch(/eager:\s*true/);
+    expect(s).toMatch(/const FRAGMENTE = import\.meta\.env\.DEV && paletteAktiv\(\)\n {2}\? await/);
   });
   it("④ absent du bundle de prod (dist/ plus récent que le seed)", () => {
     const dist = new URL("../../../../dist/assets/", import.meta.url);
@@ -55,7 +58,8 @@ describe("MA-DESIGN · monde de démo « palette »", () => {
       const t = readFileSync(f, "utf8");
       expect(t.includes("BS-014 · Nordring"), f).toBe(false);
       expect(t.includes("seedPalette."), f).toBe(false);
-      expect(t.includes("paletteVersen"), f).toBe(false);   // 08.11 MA-DESIGN-2b (A) : le versement du monde au magasin, DEV seulement
+      expect(t.includes("paletteVersen"), f).toBe(false);
+      expect(t.replace(/[`']/g, '"').includes('rolle:"Sakra"'), f).toBe(false);   // SEED_PALETTE_NAV (maTabbar)   // 08.11 MA-DESIGN-2b (A) : le versement du monde au magasin, DEV seulement
     }
   });
 });

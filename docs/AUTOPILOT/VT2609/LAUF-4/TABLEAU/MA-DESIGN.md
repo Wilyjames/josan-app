@@ -79,6 +79,7 @@ Reste, avec son propriétaire :
 | T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 % ; masqué (les deux lignes ôtées de l'image : `RAPPORTS/MA-DESIGN/nach-masque-image.png`) 5,00 %. |
 | T2 | Zur Unterschrift : LN BS-021 « Version 1 · 0/2 » au lieu de « Version 2 · 2/5 » — le modèle LNW-INFRAGO a 2 zones ; 2/5 serait inventé | `RAPPORTS/MA-DESIGN/ln021-zonen-toleriert.png` | A 07:28Z : l'app montre le vrai compte de zones. |
 | T3 | frei (dimanche 08.11) : Kontrolle BS-014 « 0/2 · Deine Unterschrift folgt … Feststellungen des Kontrolleurs » au lieu de « 1/2 » — les images se contredisent (heute-vor.png, lundi 06:40, plus tard, montre 0/2) | `RAPPORTS/MA-DESIGN/frei-kontrolle-toleriert.png` | A 07:59Z : le temps vrai est gardé (le Kontrolleur passe lundi 09:00). |
+| T4 | frei : héros « Erhol dich gut. 1 mit Frist heute. » au lieu de « Nichts mit Frist heute » — l'image montre AUSSI « 3 Leistungsnachweise offen · überfällig » (un retard compte « heute », règle stricte A 08.11) : elle se contredit | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
 
 État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
  · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
@@ -94,3 +95,7 @@ Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (f
 État 08.11 · tête 92fd66bc17 : Plan 390 (2b fusionné) 5,15 % (barre du bas 36 % → 1,4 %) ; brut vor 5,51 · läuft 8,03 · nach 13,08 (masqué A 4,96) · frei 7,70 %.
  · « n offen · eine davon geändert » : lageMitarbeiter.geaendert (wochenStatus sur conf/conf2 déjà chargés, aucun appel serveur) ; vu sur la fusion 2b ;
  · cible « Nur unbestätigte zeigen » : hors flux au téléphone seulement ; feuille fermée sans ombre.
+
+État 08.11 · tête après fusion 2b 8384f4e767 (Tankbeleg) : brut vor 3,88 · läuft 4,56 · nach 11,02 (masqué T1 4,52) · frei 6,49
+(masqué T4 6,45 ; masqué T3 + T4 3,60) %. --mx-tabbar-h = 60 px (barre réelle 10 + 49 + 1), banc ma-tabbar-hoehe ; réserve de
+fin de page lue du jeton ; chat-fab à 72 px au-dessus de la barre (12 + J 48 + 12).

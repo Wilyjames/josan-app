@@ -7,7 +7,7 @@
 //
 //  LES FRAGMENTS : chaque fenêtre pose le sien dans SON module, nommé `seedPalette.<écran>.js`
 //  (ex. src/modules/maDesign2/seedPalette.plan.js). L'assembleur les trouve seul
-//  (import.meta.glob) : aucune fenêtre n'a à toucher ce fichier. Un fragment exporte
+//  (import.meta.glob, non eager, DEV seulement) : aucune fenêtre n'a à toucher ce fichier. Un fragment exporte
 //    export default function (welt, h) { … }   // modifie `welt`, ne rend rien
 //    export const reihenfolge = 10;            // facultatif : l'ordre (petit d'abord)
 //  OU des fonctions nommées `…Palette()` (forme de MA-DESIGN-2b : planPalette, stundenPalette) qui
@@ -87,8 +87,18 @@ export function paletteWelt(basis, fragmente) {
   return welt;
 }
 
+// Les fragments : glob NON eager, chargé dans la seule branche DEV + palette (08.11, A · C.rel-cets bobe).
+// Un glob eager devient des imports statiques en tête de module, que le build garde : SEED_PALETTE_NAV partait
+// dans dist/. Ici, en production, la condition vaut `false` dès la compilation : aucun import, aucun morceau.
+// L'attente de haut de module (DEV seulement) garde seedPalette() synchrone pour demoData().
+const FRAGMENTE = import.meta.env.DEV && paletteAktiv()
+  ? await (async () => { const lader = import.meta.glob("../**/seedPalette.*.js"); const aus = {};
+    for (const [pfad, laden] of Object.entries(lader)) { try { aus[pfad] = await laden(); } catch { aus[pfad] = null; } }
+    return aus; })()
+  : null;
+
 export function seedPalette(basis) {
   if (!import.meta.env.DEV) return basis;
-  if (!paletteAktiv()) return basis;
-  return paletteWelt(basis, import.meta.glob("../**/seedPalette.*.js", { eager: true }));
+  if (!paletteAktiv() || !FRAGMENTE) return basis;
+  return paletteWelt(basis, FRAGMENTE);
 }
