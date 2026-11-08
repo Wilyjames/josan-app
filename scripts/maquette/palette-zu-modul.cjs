@@ -270,6 +270,9 @@ ${smFix.join("\n")}
 .maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
 /* Monde palette (DEV, data-welt posé par paletteKopf.js) : aucune image ne montre la bande Josan de fin de page. */
 html[data-welt="palette"] .maapp .jd-band-ende{display:none}
+/* Sombre (A 09:46Z, C1) : les pastilles de la barre posent un fond clair en sombre (--st-gefahr, --mx-gold-tief = or clair) ;
+   le chiffre blanc y tombait à 1,9–2,3:1. Il prend la nuit, ≥ 7:1. */
+[data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-b),var(--mx-team-held-a));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
@@ -298,7 +301,10 @@ const kopf = `// ============================================================
 // (21 px pour le salut, 25 px pour l'heure) ne correspond pas à l'image (22 et 26). L'échelle du téléphone est celle que
 // la maison rendait sous 1024 px (bloc EXT-11) ; au bureau, celle de FS_SKALA. Définies UNE fois, sur .maapp.
 const MX_FS = { "3xs": 11, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
-  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26 };
+  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26,
+  // A 08:45Z (rouges hérités design.schrift-einheitlich) : les tailles FIXES de maHeute/stil.js et MaTeamHeld.jsx, mêmes px
+  // à toute largeur (aucun rendu ne bouge), en jetons au lieu de px bruts.
+  "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "16": 16, "17": 17, "18": 18, "20": 20, "21": 21 };
 const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), v]));
 // Les règles dont la taille mesurée n'est pas celle de leur palier.
 const GROESSE = [

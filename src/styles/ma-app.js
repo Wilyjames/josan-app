@@ -6,7 +6,7 @@
 // ============================================================
 export const MA_APP_CSS = `
 /* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
-.maapp{--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
+.maapp{--mx-fs-11:11px;--mx-fs-12:12px;--mx-fs-13:13px;--mx-fs-14:14px;--mx-fs-15:15px;--mx-fs-16:16px;--mx-fs-17:17px;--mx-fs-18:18px;--mx-fs-20:20px;--mx-fs-21:21px;--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
 @media (min-width:1024px){.maapp{--mx-fs-3xs:9px;--mx-fs-xxs:10px;--mx-fs-xs:11px;--mx-fs-sm:12px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px}}
 /* ---------- Base du prototype (absente de la palette) ---------- */
 .maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}
@@ -1249,6 +1249,9 @@ export const MA_APP_CSS = `
 .maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
 /* Monde palette (DEV, data-welt posé par paletteKopf.js) : aucune image ne montre la bande Josan de fin de page. */
 html[data-welt="palette"] .maapp .jd-band-ende{display:none}
+/* Sombre (A 09:46Z, C1) : les pastilles de la barre posent un fond clair en sombre (--st-gefahr, --mx-gold-tief = or clair) ;
+   le chiffre blanc y tombait à 1,9–2,3:1. Il prend la nuit, ≥ 7:1. */
+[data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}
 /* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
    posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-b),var(--mx-team-held-a));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}

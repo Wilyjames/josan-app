@@ -50,6 +50,20 @@ export function teamUnterweisung(antwort) {
 
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
  *  Un seul calcul, partagé par la liste (HeuteAufgabenQuellen) et par « Heute frei » (le compte des Fristen du jour). */
+/** DÉCIDÉ A 08:54Z, borné A 09:09Z (prod aussi) : dans HEUTE & MORGEN et SPÄTER, à urgence égale, le plus ancien d'abord. « À urgence égale » :
+ *  les lignes qui portent une date `seit` (envoi ou création : le LN montré, le Tankbeleg envoyé) — des retards datés.
+ *  Elles s'échangent entre LEURS places, du plus ancien au plus récent ; les autres lignes ne bougent pas. */
+export function aeltesteZuerst(liste = []) {
+  const L = [...liste];
+  // A 09:09Z : en g 1 et g 2 seulement ; DRINGEND garde l'ordre par type (LN puis Tankbeleg).
+  for (const g of new Set(L.map((z) => z && (z.g ?? 1)).filter((g) => g !== 0))) {
+    const pos = L.map((z, i) => (z && (z.g ?? 1) === g && z.seit ? i : -1)).filter((i) => i >= 0);
+    const sortiert = pos.map((i) => L[i]).sort((a, b) => String(a.seit).localeCompare(String(b.seit)));
+    pos.forEach((i, k) => { L[i] = sortiert[k]; });
+  }
+  return L;
+}
+
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
   mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null }) {
   const zeit = jetzt || new Date();
@@ -131,12 +145,14 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         verb: tage != null && tage >= 7 ? "Tankbeleg seit einer Woche offen" : "Tankbeleg fehlt",
         sub: [a0.nummer || null, [betrag, t0.gesendetAm ? `${tt("gesendet am")} ${tagKurz(t0.gesendetAm)}` : null].filter(Boolean).join(" ") || null,
           tank.fehlt.length > 1 ? `+${tank.fehlt.length - 1} ${tt(tank.fehlt.length === 2 ? "weiterer" : "weitere")}` : null].filter(Boolean).join(" · ") || [anfrageTitel(a0), tt(f0.stufe.titel)].join(" · "),
-        due: tage != null ? `${tt("seit")} ${tage} ${tt(tage === 1 ? "Tag" : "Tagen")}` : (f0.stufe.dringend ? "überfällig" : "offen"), tuer: onTab ? () => onTab("tank") : null });
+        due: tage != null ? `${tt("seit")} ${tage} ${tt(tage === 1 ? "Tag" : "Tagen")}` : (f0.stufe.dringend ? "überfällig" : "offen"),
+        seit: t0.gesendetAm || a0.erstelltAm || null, tuer: onTab ? () => onTab("tank") : null });
     }
     L.push(...hinten.filter((z) => (z.g ?? 1) !== 0));
-    if (verfuegbarkeitOffen(verf, me && me.id, zeit)) L.push({ id: "verfuegbarkeit", g: 2, ic: "inbox", ton: "info", verb: "Verfügbarkeit pflegen",
+    // DÉCIDÉ A 08:54Z (prod aussi) : un jour sans Schicht, c'est le jour pour la pflegen → HEUTE & MORGEN ; sinon SPÄTER.
+    if (verfuegbarkeitOffen(verf, me && me.id, zeit)) L.push({ id: "verfuegbarkeit", g: Array.isArray(heute) && heute.length ? 2 : 1, ic: "inbox", ton: "info", verb: "Verfügbarkeit pflegen",
       sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => onProfil("ma-verfuegbarkeit") : null });
-    return { liste: L, erledigt: done };
+    return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basis, basisErledigt, kf.anfragen, fgQ.data, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
   return { liste, erledigt, gelesen };

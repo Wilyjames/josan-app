@@ -106,7 +106,9 @@ export function planPalette(montag = new Date(`${PALETTE_MONTAG}T00:00:00`), jet
       uhrzeit: "07:00", abfahrtEmpfohlen: "06:15", treffpunkt: "Depot Nord, Halle 2",
       fahrer: { maId: "ma-14", name: "MA-14", start: "Depot Nord, Halle 2" },
       mitfahrer: [{ maId: "ma-13", name: PALETTE_ICH }],
-      empfangen: t === 0 ? { "ma-13": `${jour(-2)}T17:40:00.000Z` } : {} }))
+      // Di. : MA-13 répond le lundi après la Schicht (16:05) — heute-nach.png n'a plus « Ich komme? » ; vor/läuft l'ont.
+      empfangen: t === 0 ? { "ma-13": `${jour(-2)}T17:40:00.000Z` }
+        : jetzt.getTime() >= new Date(`${jour(0)}T16:05:00`).getTime() ? { "ma-13": new Date(`${jour(0)}T16:05:00`).toISOString() } : {} }))
       // la Fahrt du mardi n'existe qu'à partir du lundi 06:00 (heute-frei.png : aucune « Ich komme? » ouverte)
       .filter((f) => f.id !== "palette-fg-bs014-1" || jetzt.getTime() >= new Date(`${jour(0)}T06:00:00`).getTime())] };
   return { week, conf2, fahrgemeinschaften };

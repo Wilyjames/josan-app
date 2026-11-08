@@ -79,7 +79,10 @@ Reste, avec son propriétaire :
 | T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 % ; masqué (les deux lignes ôtées de l'image : `RAPPORTS/MA-DESIGN/nach-masque-image.png`) 5,00 %. |
 | T2 | Zur Unterschrift : LN BS-021 « Version 1 · 0/2 » au lieu de « Version 2 · 2/5 » — le modèle LNW-INFRAGO a 2 zones ; 2/5 serait inventé | `RAPPORTS/MA-DESIGN/ln021-zonen-toleriert.png` | A 07:28Z : l'app montre le vrai compte de zones. |
 | T3 | frei (dimanche 08.11) : Kontrolle BS-014 « 0/2 · Deine Unterschrift folgt … Feststellungen des Kontrolleurs » au lieu de « 1/2 » — les images se contredisent (heute-vor.png, lundi 06:40, plus tard, montre 0/2) | `RAPPORTS/MA-DESIGN/frei-kontrolle-toleriert.png` | A 07:59Z : le temps vrai est gardé (le Kontrolleur passe lundi 09:00). |
-| T4 | frei : héros « Erhol dich gut. 1 mit Frist heute. » au lieu de « Nichts mit Frist heute » — l'image montre AUSSI « 3 Leistungsnachweise offen · überfällig » (un retard compte « heute », règle stricte A 08.11) : elle se contredit | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
+| T4 | frei : héros « Erhol dich gut. 2 mit Frist heute. » (n mit Frist heute, éléments überfällig) au lieu de « Nichts mit Frist heute » — les 2 sont les deux lignes DRINGEND que l'image montre aussi : « 3 Leistungsnachweise offen · überfällig » et « Tankbeleg seit einer Woche offen · seit 7 Tagen » (un retard compte « heute », règle stricte A 08.11 ; fristHeuteZahl compte le groupe g 0) : elle se contredit (mis à jour 08.11, A 08:45Z) | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
+| T5 | läuft, nach (et son groupe à vor, läuft, nach) : Tankbeleg « seit 8 Tagen » au lieu de « seit 7 Tagen », et en DRINGEND (tankHeld.js : ≥ 7 jours) où l'image le met sous HEUTE & MORGEN (vor, läuft) ou après les LN (nach) — aucune heure de versement ne donne 7 à la fois à vor, läuft et frei | `RAPPORTS/MA-DESIGN/laeuft-tankbeleg-tage-toleriert.png` (gauche image, droite app) | A 08:34Z : toléré ; élargi à son groupe A 09:09Z (seuil de tankHeld.js inchangé) ; masque sur le SEUL chiffre (image x 410–426, y 1696–1717 ; app x 410–426, y 1342–1362, échelle 530). läuft masqué T5 : 4,55 % (brut 4,56). |
+| T6 | vor / läuft / nach : Treffpunkt « Parkplatz an der Ladestraße, Bf Nordring » sur 2 lignes propres au lieu de « Parkplatz an der Ladestraße » sur 1 — le texte complet est celui de plan.png (seed de 2b), il sert aussi au Plan ; 335 px pour 302 disponibles à 390 | `RAPPORTS/MA-DESIGN/nach-treffpunkt-toleriert.png` (gauche image, droite app) | A 08:54Z : toléré ; ni coupe, ni police réduite, ni donnée raccourcie. Masque : la ligne du Treffpunkt peinte dans les deux (échelle 530, y 265–294, x 42–496) et la 2e ligne ôtée de l'app (y 294–321). nach masqué T1 : 4,61 % ; T1 + T6 : 3,97 %. |
+| T8 | frei : DRINGEND « 3 Leistungsnachweise offen » puis « Tankbeleg seit einer Woche offen » ; l'image met le Tankbeleg devant — les images se contredisent (Tankbeleg derrière ou plus bas aux autres moments) | `RAPPORTS/MA-DESIGN/frei-tankbeleg-ln-toleriert.png` (gauche image, droite app) | A 09:09Z : la règle « le plus ancien d'abord » ne vaut qu'en HEUTE & MORGEN et SPÄTER ; DRINGEND garde l'ordre par type (LN puis Tankbeleg). Masque : les deux lignes de l'image échangées (échelle 530, y 735–861 ↔ 863–989). frei masqué T3 + T4 + T8 : 3,43 %. |
 
 État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
  · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
@@ -106,3 +109,21 @@ Belege, pastilles, pilule) sur --mx-team-*, crochet .mx-team pour B1, banc team-
 sous le contenu (Stunden 152 → 32 px sous la dernière carte, Team 27), banc bureau-fin ; ④ bande « Unterlagen abgelaufen ·
 Führerschein » = JosanBand (jd-band-ende, App.jsx L19573, Vorschau du Di. 01.12), masquée au monde palette depuis 2cc5c306a8 ;
 ⑤ team-ma-t2a ① lit MaNav (MA_NAV_TABS, MA_NAV_NEU) et son repli, mêmes six onglets. Brut 390 inchangé : 3,88 · 4,56 · 11,02 · 6,49 %.
+
+État 08.11 · A 08:54Z : ⑥ « le plus ancien d'abord à urgence égale » (aeltesteZuerst, lignes datées `seit` : LN montré,
+Tankbeleg envoyé) et ⑦ « Verfügbarkeit en g 1 un jour sans Schicht », prod aussi, bancs heute-aufgaben-palette ⑥ ⑦
+(mutants rouges). T6 inscrit. Brut 390 : vor 4,00 · läuft 6,52 · nach 10,89 (T1 4,61 ; T1 + T6 3,97) · frei 6,27 %.
+läuft et vor montent : la donnée met le Tankbeleg en Dringend à vor et läuft (l'image le met en Heute & morgen), la règle ⑥
+le passe alors devant les LN.
+
+État 08.11 · fusion 2b dca1d89a8d (seed nach, T7) : brut vor 3,97 · läuft 6,48 · nach 7,92 · frei 6,27 % ; masqué T1–T7 :
+vor 3,97 · läuft 6,50 · nach 8,22 · frei 3,36 %. Règle ⑥ coupée (essai, non livré) : vor 3,85 · läuft 4,53 · nach 3,65 (masqué)
+· frei 6,45 % — le Tankbeleg Dringend passe devant les LN à vor, läuft et nach (l'image l'y met après).
+
+État 08.11 · A 09:09Z : règle ⑥ bornée à g 1 / g 2 (DRINGEND : ordre par type), banc ⑥ (mutants : règle retirée, règle en g 0).
+T5 élargi, T8 inscrit. Brut 390 : vor 3,85 · läuft 4,53 · nach 8,05 · frei 6,45 %. Masqué T1–T8 : vor 3,85 · läuft 4,53 ·
+nach 3,65 · frei 3,43 %.
+
+État 08.11 · A 09:46Z (C1, 6ejq, jbnn) : en sombre, --mx-gold-tief = or clair (« Zum Plan » 3,17 → 8,63 ; codes semaine
+3,49 → 9,51 ; « Im Profil ansehen » 3,14 → 8,54 ; « 150 SA » 3,14 → 8,54, mesurés à l'écran 390) ; pastilles .mx-bdg en nuit
+(1,85–2,25 → ≥ 7) ; --mx-team-* sombres ≥ 5:1 sous le blanc. Banc kontrast-dunkel (3 mutants rouges). Clair inchangé.

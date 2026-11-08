@@ -13,6 +13,9 @@
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
 import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
+import { baustelleKonvId, baustelleFadenGruppen } from "../chat/logic.js";
+import { CHAT_KONV_KEY } from "../chat/repository.js";
+import { weekEinsaetze } from "../../lib/woche.js";
 
 /** Les clés que le chargeur d'App.jsx pose lui-même (setXxxS(S.xxx)) : on n'y touche pas. */
 export const VOM_LADER = Object.freeze(["antraege", "anwesen", "brett", "brettack", "conf", "dispomsgs", "dispoprofiles",
@@ -35,12 +38,30 @@ const SONDER = {
   } },
 };
 
+/** Le Schicht-Chat du monde (seedPalette.chat.js) : le fil de la Schicht `baustelle` du jour `tag` de la semaine
+ *  du `montag`, sur le Kasten CANONIQUE (chat/logic.js, n°485), comme maBaustellen le lit. Messages ajoutés une fois. */
+export function schichtChatEintrag(d, v) {
+  if (!v || !Array.isArray(v.messages)) return null;
+  const w = (d.weeks || []).find((x) => x && x.monday && String(new Date(x.monday).toDateString()) === new Date(`${v.montag}T00:00:00`).toDateString());
+  if (!w) return null;
+  const e = weekEinsaetze(w).find((x) => x && x.tag === v.tag && String(x.baustelle || "").includes(v.baustelle));
+  if (!e) return null;
+  const kb = baustelleFadenGruppen(w).kanon.get(e.block);
+  const key = CHAT_KONV_KEY(baustelleKonvId(w.tag, kb == null ? e.block : kb));
+  return [key, (alt) => {
+    const vorher = (alt && Array.isArray(alt.messages)) ? alt.messages : [];
+    const ids = new Set(vorher.map((m) => m && m.id));
+    return { ...(alt || {}), messages: [...vorher, ...v.messages.filter((m) => !ids.has(m.id))] };
+  }];
+}
+
 /** Le plan de versement, pur : [[clé du magasin, (ancien) => nouveau]]. */
 export function versenPlan(d) {
   if (!d || !d.paletteWelt || !d.demoStates) return [];
   const plan = [];
   for (const [k, v] of Object.entries(d.demoStates)) {
     if ((VOM_LADER.includes(k) && !AUCH_MAGAZIN.includes(k)) || STAMMDATEN.includes(k) || v == null) continue;
+    if (k === "schichtChat") { const e = schichtChatEintrag(d, v); if (e) plan.push(e); continue; }
     const s = SONDER[k];
     plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : [k.startsWith("chat:") ? k : "state:" + k, () => v]);   // B1-r5 : les clés « chat:… » (chat:konv:<id>, lues telles quelles par chatRepository) sont la clé du magasin ; toute autre clé reste state:<clé>
   }

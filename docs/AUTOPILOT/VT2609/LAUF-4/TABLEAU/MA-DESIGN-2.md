@@ -43,6 +43,9 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - 08.11 · MA-DESIGN-2b · avatars Plan sur les jetons 1b : MA-15 → --mx-team-held-b, MA-17 → --mx-team-unterweisung ; MA-14 (#576CD7), MA-16 (#CA7ED8), MA-18 (#917067) sans jeton — liste remise à A pour 1b. Plan 390 brut 5,62 %.
 - 08.11 · MA-DESIGN-2b · base staging coord/hotfix-accueil fe359b50aa fusionnée (conflits App.jsx salutation+nurLesen et design.klassen-existieren réunis ; App.jsx 22520 ; build vert). Brut : Plan 390 5,62 % · Stunden 390 2,87 %.
 - 08.11 · MA-DESIGN-2b · 1b 694c7650dc fusionné ; avatars MA-14/16/18 sur jetons C.teamMa* (tokens.js, clair = image, sombre ≥ 4,5:1 : 5,84/5,70/6,10) → --mx-team-ma14/16/18 ; Tankbeleg du monde palette (seedPalette.tank.js → state:fuelreq, DEV seul, 0 trace dans dist ; banc mq2-tank-palette + mutant) : Heute frei « Für dich 3 offen » comme l'image. Brut : Plan 390 4,64 % ✓ · bureau 3,59/3,17 % · Stunden 390 2,87 %.
+- 08.11 · MA-DESIGN-2b · ti4p (C.rel-k4) : rangée Problem/Kann nicht/Notfall du panneau — hauteur auto, texte replié dans le bouton (.mx-q-links, min-height en jetons), « nicht — » insécable ; sonde ma-plan-psa-knoepfe.mjs 1024/1280/1440 : 0 rouge, mutant (height:40px) 24 rouges ; banc mq2-psa-rangee (+ mutant de source). Brut : Plan 390 4,64 % · bureau 3,59/4,23 %.
+- 08.11 · MA-DESIGN-2b · coque 1b b2a76a1ed5 fusionnée (SEED_PALETTE_NAV hors dist) : seed-prod-banc EXIT=0 (8 marques), dist sans SEED_PALETTE_NAV ni KA-118 ; sonde PSA 0 rouge. Brut : Plan 390 4,64 % · Stunden 390 2,92 %.
+- 08.11 · MA-DESIGN-2b · qs0z (Heute nach, données palette) : 1b 41b64f68ed fusionné ; FG du mardi répondue lun. 16:05 (plus de « Ich komme? » à nach, gardée à vor/läuft) ; LN BS-014 Mo/Di KW 46 digital (3, pas 4) ; Schicht-Chat BS-014 : 3 non lus (seedPalette.chat.js → chat:konv:, paletteVersen) ; banc mq2-heute-nach + mutants. Règles (A tranche) : PSA/Präsenz retirés après la Schicht (aufgabenQuellen.js:94) ; « 5 offen » = 3 du Plan (plan.png). Brut Heute : vor 3,69 · läuft 4,34 · nach 12,13 · frei 5,53 %.
 
 ## Décisions A
 - Stunden « Geplant » = Schichten planifiées confirmées OU en attente (`geplanteSchicht`), comme le Plan (« 5 Einsätze ») — option (a) SIGNÉE par A (06:46Z), vaut aussi en prod. Le Konto n'est pas touché : maStundenTeilen ne compte que le geleistet, une Schicht passée non confirmée est écartée.
@@ -51,6 +54,12 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 - Stunden : `.mx-q-ziel` (44×44, rond visible 32) rétabli tel que 844afa89d3 — A 07:11Z (1b ne touche plus .mx-mnav pour Stunden).
 
 ## Écarts tolérés (A)
+- T7 · Heute « Schichten bestätigen · 5 offen » (heute-waehrend/nach.png) contre « 3 Schichten warten auf deine Antwort »
+  (plan.png) — DÉCIDÉ A 08:54Z : les images se contredisent ; Plan et Heute lisent la même marque `unbestaetigt`
+  (porte weekEinsaetze → lageMitarbeiter) ; Plan fait foi, la donnée commune ne bouge pas (Heute affiche 3).
+  Côte à côte (heute-nach | plan) : `RAPPORTS/MA-DESIGN-2/t7-heute-nach-vs-plan.png`.
+- T1 (rappel A 08:54Z) : PSA & Kleidung / Präsenz retirés après la Schicht (maHeute/aufgabenQuellen.js:94, règle gardée) —
+  couvre aussi « 6 offen » contre 8 à nach. T2/T3 : cartes « Zur Unterschrift » à frei.
 - Plan 390 : rangées de réponse (bandes 960/1320/1680, ≈ 10 % chacune) — DÉCIDÉ A 07:59Z : l'image a des boutons plus larges et
   « Bestätigen » rogné par la carte ; l'app tient tout dans la carte, sans rien rogner. Rogner serait un défaut de beauté.
   Côte à côte (image | app) : `RAPPORTS/MA-DESIGN-2/plan-390-reponse-toleree.png`.
