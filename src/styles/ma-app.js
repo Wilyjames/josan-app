@@ -33,12 +33,12 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{width:30px;height:30px;font-size:var(--mx-fs-xs);box-shadow:none}
 
 /* Tabbar Telefon */
-.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(6px,env(safe-area-inset-right)) max(var(--sp-1),env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
+.maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--flaeche) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--linie)}
 .maapp .mx-tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--mx-fs-xxs);font-weight:500;color:var(--tx-muted);position:relative;padding:4px 0}
 .maapp .mx-tabbar button svg{width:23px;height:23px}
 .maapp .mx-tabbar button[aria-current="page"]{color:var(--tinte)}
 .maapp .mx-tabbar button[aria-current="page"] svg{color:var(--mx-gold-tief);stroke-width:2.1}
-.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-8px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--mx-gold)}
+.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-10px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--mx-gold)}
 .maapp .mx-bdg{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--st-gefahr);color:var(--mx-auf-nacht);font-size:var(--mx-fs-xxs);font-weight:var(--mx-fw-stark);display:grid;place-items:center;box-shadow:0 0 0 2px var(--flaeche)}
 .maapp .mx-bdg.g{background:var(--mx-gold-tief)}
 
