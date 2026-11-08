@@ -49,3 +49,8 @@ Procédure :
 - La fenêtre propose un écart toléré dans son RENDU, avec les trois justifications, une ligne chacune.
 - A décide. S'il dit OUI, l'écart entre dans TABLEAU « écarts tolérés (A) » et C peut le masquer.
 - Sans OUI de A, l'écart compte dans la mesure brute.
+
+PRÉCISION 2 DE WILFRID (08.11 ~06:25Z), mot pour mot : « Et si l'écart ne provoque pas un défaut de beauté de l'application, alors ça peut être accepté. »
+DÉCIDÉ par A : la condition 1 devient « aucun défaut de beauté ». L'écran ne doit pas être moins beau que l'image : rien de rogné, de serré, de mal aligné, de pâle, de déséquilibré, aucune couleur qui jure.
+Un écart est donc TOLÉRÉ si : (1) aucun défaut de beauté ET (2) aucun problème serveur ET (3) aucun problème plus tard.
+Le RENDU donne, pour chaque écart proposé : l'image côte à côte, plus une ligne par condition. A décide.
