@@ -2415,6 +2415,20 @@ async function sb() {
   return m.supabase;
 }
 
+/** KA-<n> : le numéro lisible d'une demande, servi par le serveur (migration 250900, RPC kraftstoff_anfrage_nummern_lesen).
+ *  Lecture seule, jamais d'écriture ; en mode démo / monde palette AUCUN appel serveur ; une demande sans numéro n'est pas dans le résultat. */
+export async function anfrageNummernLesen(ids) {
+  const liste = [...new Set((Array.isArray(ids) ? ids : []).filter((x) => typeof x === "string" && x))];
+  if (!liste.length || DEMO) return {};
+  try {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("kraftstoff_anfrage_nummern_lesen", { p_ids: liste });
+    if (error || !Array.isArray(data)) return {};
+    const out = {}; for (const r of data) if (r && r.anfrage_id && r.nummer) out[r.anfrage_id] = r.nummer;
+    return out;
+  } catch { return {}; }
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function rpcEinreichen(anfrage) {

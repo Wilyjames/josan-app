@@ -7,8 +7,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 execSync("npx vite build --logLevel error", { stdio: "inherit" });
 const MARKEN = ["BS-014 · Nordring", "seedPalette.", "paletteWelt", "Südkreuz", "paletteVersen", "palette-fg-mi",   // + 08.11 MA-DESIGN-2b (A) : paletteVersen.js
-  "SEED_PALETTE_NAV", "rolle:\"Sakra\"",
-  "pal-chat-014"];   // + 08.11 C.rel-cets (fusion B1) : le seed des fils Team   // + 08.11 A (C.rel-cets bobe) : le fragment maTabbar sortait par le glob eager
+  "SEED_PALETTE_NAV", "rolle:\"Sakra\"",   // + 08.11 A (C.rel-cets bobe) : le fragment maTabbar sortait par le glob eager
+  "g-unt-gleisbereich", "unt-gleisbereich-ma13", "team-unterweisungen",   // + B1-r5 : seed Team (C.rel-cets 4k9e) ; « Arbeiten im Gleisbereich » vit aussi dans src/lib/demo/maquetteB1.demodata.js (démo de prod) : marques UNIQUES au seed B1
+  "pal-chat-014",   // + 08.11 C.rel-cets (fusion B1) : le seed des fils Team
+  "XX-JB 107", "DEMO-0001", "foto-ablage-lkw7", "maB3Palette"];   // + B3 : le semis modules/demo/maB3Palette.js (véhicule, fiche de démo, photo) — UNION des marques, aucune retirée
 const dir = "dist/assets";
 const treffer = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {

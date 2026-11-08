@@ -1300,6 +1300,14 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+/* B3 (C.rel-css, 16 tailles × 2 thèmes) : héros Material en 2×2 sous 390 px, titre de Übergabe qui passe à la ligne,
+   « Kraftstoff » (lien dans le texte) : zone de clic invisible --mx-ziel (M20), le visuel ne bouge pas. */
+@media (max-width:389px){.maapp .mx-mth .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.maapp .mx-hst.c3 button{padding-left:6px;padding-right:6px}.maapp .mx-hst.c3 b{font-size:var(--mx-fs-xl)}}
+.maapp .mx-mth .mx-hst small{overflow-wrap:anywhere;hyphens:auto}
+.maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.maapp .mx-lead b[role=button]{position:relative;cursor:pointer}
+.maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).

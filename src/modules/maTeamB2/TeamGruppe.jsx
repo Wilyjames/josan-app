@@ -1,0 +1,93 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B2 — le groupe vu par le MA (CH-06, AU-05), sur la PALETTE MA.
+//  Composants : .mx-chat · .mx-ch-h · .mx-msgs · .mx-sysm · .mx-bb/.mx-who/.mx-txt/.mx-tm2 ·
+//  .mx-acard + .mx-btn · .mx-comp · .mx-scrim + .mx-sheet/.mx-sh-h/.mx-sh-b/.mx-sh-f · .mx-mrow/.mx-av.
+//  Ce que la palette ne dit pas : team-b2.css (jetons MA seuls). Données : maGruppeAnsicht.
+//  G7 : en Unterweisung le MA lit et confirme ; la saisie est fermée et dit pourquoi.
+//  « Gruppe verlassen » : inactif avec son motif tant que la RPC n'est pas là, et en Unterweisung.
+// ============================================================
+import { Fragment } from "react";
+import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+
+export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst.";
+
+export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
+  onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false }) {
+  if (!a) return null;
+  return (
+    <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe">
+      <div className="mx-ch-h">
+        <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
+        <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
+        <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
+        <button type="button" className="mx-ib0" aria-label="Info zur Gruppe" data-a="w-ginfo" onClick={onInfo}><I id="info" /></button>
+      </div>
+      <div className="mx-msgs">
+        {a.typ === "unterweisung" && <div className="mx-sysm"><I id="schloss" />{"Gruppe der Disposition. Alle Mitglieder sehen diese Nachrichten."}</div>}
+        {a.nachrichten.map((n, i) => (
+          <Fragment key={n.id}>
+            {n.tag && <div className="mx-sysm">{n.tag}</div>}
+            {i === 0 && a.beitritt && <div className="mx-sysm"><I id="info" />{a.beitritt}</div>}
+            <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id}>
+              {n.wer !== "Du" && <div className="mx-who">{n.wer}</div>}
+              <div className="mx-bb">
+                {n.zurueckgezogen ? (
+                  <span className="mx-txt"><i>{"Nachricht zurückgezogen"}</i></span>
+                ) : n.unterweisung ? (
+                  <div className="mx-acard">
+                    <b>{n.titel}</b>
+                    {n.rest && <small>{n.rest}</small>}
+                    <small>{a.name}</small>
+                    {n.knopf && !nurLesen && (
+                      <button type="button" className="mx-btn sm pri" data-a="w-todo" data-v={n.id} disabled={laeuft === n.id}
+                        onClick={() => onBestaetigen(n.id)}><I id="haken" />{"Gelesen & verstanden"}</button>
+                    )}
+                    {n.bestaetigt && <span className="mx-okl"><I id="haken" />{"Gelesen & verstanden · bestätigt"}</span>}
+                  </div>
+                ) : (
+                  <span className="mx-txt">{n.text}</span>
+                )}
+                <span className="mx-tm2">{n.zeit}</span>
+              </div>
+            </div>
+          </Fragment>
+        ))}
+        {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
+      </div>
+      {a.schreiben ? (
+        <div className="mx-comp">
+          <input type="text" disabled aria-label="Nachricht" placeholder="Nachricht" />
+          <button type="button" className="mx-sendb" aria-label="Senden" disabled><I id="senden" /></button>
+        </div>
+      ) : (
+        <div className="mx-ro" role="note" title={SCHREIBEN_GRUND}><I id="schloss" />{"Nur lesen · Unterweisung"}</div>
+      )}
+      {infoOffen && <div className="mx-scrim on" onClick={onInfoZu} />}
+      {infoOffen && (
+        <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Info" data-a="sheet">
+          <div className="mx-sh-h">
+            <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
+            <span><b>{a.name}</b><small>{a.infoUntertitel} · {a.mitgliederZahl}</small></span>
+            <button type="button" className="mx-x" aria-label="Schließen" onClick={onInfoZu}><I id="zu" /></button>
+          </div>
+          <div className="mx-sh-b">
+            <div>
+              {a.mitglieder.map((m, i) => (
+                <div className="mx-sub" key={m.id || i}>
+                  <span className="mx-cav t" style={{ "--c": m.ich ? "var(--mx-gold-tief)" : "var(--st-info)" }}>{m.kuerzel}</span>
+                  <span className="mx-tx"><b>{m.name}</b>{m.rolle && <small>{m.rolle}</small>}</span>
+                </div>
+              ))}
+            </div>
+            {verlassenHinweis && <div className="mx-b2-grund" role="status">{verlassenHinweis}</div>}
+          </div>
+          <div className="mx-sh-f">
+            <button type="button" className="mx-btn line" style={{ color: "var(--st-gefahr)" }} data-a="w-gleave" data-v={a.id}
+              aria-disabled={!a.verlassen.aktiv} title={a.verlassen.aktiv ? undefined : a.verlassen.grund} onClick={onVerlassen}>{"Gruppe verlassen"}</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

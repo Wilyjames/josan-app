@@ -76,7 +76,7 @@ export function versenPlan(d) {
     if (k === "schichtChat") { const e = schichtChatEintrag(d, v); if (e) plan.push(e); continue; }
     if (k === "abteilungChat") { const e = abteilungChatEintrag(v); if (e) plan.push(e); continue; }
     const s = SONDER[k];
-    plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : ["state:" + k, () => v]);
+    plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : [k.startsWith("chat:") ? k : "state:" + k, () => v]);   // B1-r5 : les clés « chat:… » (chat:konv:<id>, lues telles quelles par chatRepository) sont la clé du magasin ; toute autre clé reste state:<clé>
   }
   return plan;
 }
