@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-08T05:58:38.704Z",
+ "erzeugtAm": "2026-11-08T06:34:56.752Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1261,
-   "triggers": 460
+   "fonctions": 1276,
+   "triggers": 461
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
