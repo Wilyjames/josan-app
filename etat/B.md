@@ -1173,3 +1173,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 ## 05:48Z
 - B1-r3 recyclée à 1fd9b3ac41 et archivée → B1-r4 (session_013TyqLJB4cLKYRnaF6kaLM5) : 5 consignes (coque f34eb327dd, MaKopfSlot, md-i, M-quittung, montage de B2).
 - B.dispo : Mein Konto REFUSÉ (sauts perdus), à refaire ; jeton Saldo/Wochenplan relancé chez A (dcjm). MJ-V4 relancé (xagv, 0rgz).
+
+## 05:54Z
+- Base serveur ed3ae15da2 (MJ-S2 en staging). Transmise à B.k5, B.k7-s et B.dispo.
+- B.kz ouverte pour r37p (correctif prod KopfZeile viewAs).
+- B.ma2 archivée (MJ-V4 accepté et en prod). B2 T5 ACCEPTÉ par C.rel-css (v4ii).
+- design/css-seite-fuer-seite (Wilfrid, PC) pas encore poussée ; le RENDU est prêt dans corps-designcss-rendu.md.
