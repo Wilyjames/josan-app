@@ -37,7 +37,7 @@ describe("nurLesen : garde au montage", () => {
   });
   it("gestes en nurLesen : ni bestätigen ni verlassen n'atteignent le serveur", async () => {
     const s = spion();
-    expect((await bestaetigenGeste({ server: s, gruppe: SEED_GRUPPE_LESEN, nachrichtId: "n0", nurLesen: true, ...OFF })).ok).toBe(false);
+    expect((await bestaetigenGeste({ server: s, gruppe: SEED_GRUPPE_LESEN, nachrichtId: "x44", nurLesen: true, ...OFF })).ok).toBe(false);
     expect((await verlassenGeste({ server: s, gruppe: { ...SEED_GRUPPE_LESEN, typ: "projekt" }, nurLesen: true, ...OFF })).ok).toBe(false);
     expect(s.r).toEqual([]);
   });
@@ -71,7 +71,7 @@ describe("welt=palette : aucun appel serveur", () => {
     const s = spion();
     const g = await ladeGruppe({ server: s, gruppeId: "g-unt", palette: true });
     expect(g.name).toBe(SEED_GRUPPE_LESEN.name);
-    expect((await bestaetigenGeste({ server: s, gruppe: g, nachrichtId: "n0", palette: true })).ok).toBe(false);
+    expect((await bestaetigenGeste({ server: s, gruppe: g, nachrichtId: "x44", palette: true })).ok).toBe(false);
     expect((await verlassenGeste({ server: s, gruppe: { ...g, typ: "projekt" }, palette: true })).ok).toBe(false);
     expect(s.r).toEqual([]);
   });
