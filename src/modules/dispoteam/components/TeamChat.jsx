@@ -24,6 +24,7 @@ import KommTeam from "../komm/KommTeam.jsx";
 import { kommWelt } from "../../../lib/demo/kommWelt.js";
 //  08.11.2026 · KOMM-10 D7 (MJ2, A 13:12Z) : la conversion brute de la maquette (dossier komm/roh, `?komm=roh`) est retirée —
 //  l'écran Team est KommTeam ; plus aucun fichier roh/ sous src/.
+//  (Lignes gardées en nombre : les registres LAUF 4 citent ce fichier à la ligne.)
 //  08.11.2026 · KOMM-DESIGN (ordre de Wilfrid) : l'écran Team EST la maquette (coord/uebergabe,
 //  maquettes/kommunikation/p/10-Team.html → team-app.html), transposée telle quelle dans
 //  komm/KommTeam.jsx et branchée sur les mêmes données que ci-dessus (Dispo-Team, Ganzes Team,
