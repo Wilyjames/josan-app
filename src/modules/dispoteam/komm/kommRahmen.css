@@ -427,7 +427,7 @@ html[data-komm-voll] .shell>.main>.mainbar,
 html[data-komm-voll] .shell>.main>.nav-faden,
 html[data-komm-voll] .content>.zentrale{display:none!important}   /* !important : la Kopfleiste tablette (styles.js, display:flex!important) */
 html[data-komm-voll] .shell:has(>.side){grid-template-columns:minmax(0,1fr)}
-html[data-komm-voll] .content:has(>#komm-maquette.teamapp){padding:0;max-width:none}
+html[data-komm-voll] .content:has(>#komm-maquette.teamapp){padding:0!important;max-width:none}   /* !important : ≤ 1020, styles.js pose .content{padding…!important} */
 html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:none;width:100%}
 #komm-maquette.teamapp #left{position:relative}
 #komm-maquette.teamapp .km-voll{position:absolute;z-index:3;top:var(--sp-3);left:var(--sp-3);display:flex;align-items:center;gap:var(--sp-1)}
@@ -441,4 +441,9 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp .km-voll-pille.k{background:var(--tm-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 24%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-knopf{background:color-mix(in srgb,var(--tm-auf-nacht) 12%,transparent);color:var(--tm-auf-nacht)}
-#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))}
+@media (min-width:1280px){#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))}}
+/* Sous 1280, la colonne de gauche fait 320–440 : la sortie et ses pastilles prennent leur propre rangée au-dessus du titre (le titre garde
+   toute la largeur, rien ne se chevauche). */
+@media (max-width:1279px){
+  #komm-maquette.teamapp .km-voll{position:static;flex:none;padding:var(--sp-2) var(--sp-3) 0}
+}

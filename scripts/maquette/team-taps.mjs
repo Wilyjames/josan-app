@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | umbenennen | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -767,7 +767,7 @@ try {
     // KOMM-11 · Team EN PLEIN ÉCRAN au bureau (Wilfrid 19:26Z) : à 1440 et 1280, Team ouvert → barre latérale et Kopfleiste absentes sans
     // clic (768 aussi : Kopfleiste tablette), Team > 90 % de la largeur ; « Zurück » (≥ 44 de haut) et Échap les rétablissent, « Vollbild » ramène le plein écran ; pastille
     // de la cloche = compte de la Kopfleiste. Téléphone (390) : aucun attribut, la coque reste. Mutant vollbild (la barre latérale reste).
-    if ((w === 1440 && h === 900) || (w === 1280 && h === 800) || (w === 768 && h === 1024) || (w === 390 && h === 844)) {
+    if ((w === 1440 && h === 900) || (w === 1280 && h === 800) || (w === 1024 && h === 768) || (w === 768 && h === 1024) || (w === 390 && h === 844)) {
       if (MUTANT === "vollbild") await pa.addStyleTag({ content: "html[data-komm-voll] .shell>.side{display:block!important}html[data-komm-voll] .shell:has(>.side){grid-template-columns:var(--side-w) 1fr!important}" });
       await pa.waitForTimeout(200);
       const vz = () => pa.evaluate(() => { const sicht = (q) => { const e = document.querySelector(q); return !!(e && e.getClientRects().length && e.getBoundingClientRect().width > 1); };
@@ -784,10 +784,17 @@ try {
       for (const a of ["zentrale.kommunikation.showroom", "zentrale.kommunikation.team.showroom"]) await klick(pa, a);
       await pa.waitForSelector("#komm-maquette.teamapp", { state: "attached", timeout: 30000 }); await pa.waitForTimeout(800);
       if (MUTANT === "vollbild") await pa.addStyleTag({ content: "html[data-komm-voll] .shell>.side{display:block!important}html[data-komm-voll] .shell:has(>.side){grid-template-columns:var(--side-w) 1fr!important}" });
+      // Mutant vollbildtitel : la sortie reste posée sur la rangée du titre sous 1280 et la marge de .content (≤ 1020) revient.
+      if (MUTANT === "vollbildtitel") await pa.addStyleTag({ content: "#komm-maquette.teamapp .km-voll{position:absolute!important}html[data-komm-voll] .content:has(>#komm-maquette.teamapp){padding-top:16px!important}" });
       const g = `${w}x${h}`, v0 = await vz();
       if (w === 390) { if (v0.attr || v0.knopf) rot.push({ g, was: "vollbild", art: "telefon", sur: JSON.stringify(v0) }); }
       else {
         if (!v0.attr || v0.side || v0.bar || v0.anteil < 0.9) rot.push({ g, was: "vollbild", art: "nicht-voll", sur: JSON.stringify(v0) });
+        // Responsive : Team collé en haut et en bas de la fenêtre ; la sortie ne recouvre pas le titre de la colonne, titre entier.
+        const vr = await pa.evaluate(() => { const t = document.querySelector("#komm-maquette.teamapp").getBoundingClientRect(), l = document.querySelector("#komm-maquette .km-voll"), hh = document.querySelector("#komm-maquette #left>.lh h1");
+          if (!l || !hh) return { fehlt: true }; const a = l.getBoundingClientRect(), b = hh.getBoundingClientRect();
+          return { oben: Math.round(t.top), unten: Math.round(innerHeight - t.bottom), deckt: a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom, eng: hh.scrollWidth > hh.clientWidth + 1 || b.height > 40 }; });
+        if (vr.fehlt || vr.oben || Math.abs(vr.unten) > 1 || vr.deckt || vr.eng) rot.push({ g, was: "vollbild", art: "responsive", sur: JSON.stringify(vr) });
         if (!v0.knopf || v0.knopf[1] < 44 - 0.5 || v0.knopf[2] !== "team.vollbild.zurueck") rot.push({ g, was: "vollbild", art: "zurueck", sur: JSON.stringify(v0.knopf) });
         if (v0.kopf > 0 && v0.glocke !== v0.kopf) rot.push({ g, was: "vollbild", art: "glocke", px: [v0.glocke, v0.kopf] });
         await pa.keyboard.press("Escape"); await pa.waitForTimeout(300);

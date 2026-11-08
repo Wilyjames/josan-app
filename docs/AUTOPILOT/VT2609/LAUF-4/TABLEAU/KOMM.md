@@ -954,3 +954,7 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   Wilfrid (fil) : renommer un groupe — ⋮ du fil → « Gruppe umbenennen » (Verwalter, absent en lecture seule), fenêtre existante de TeamGruppen
   (team_gruppe_umbenennen) ; team-taps umbenennen + mutant ROUGE.
   SIGNALÉ : team-k9-ziele ② « Markieren » au toucher instable (rouge aussi sur eeac3fd701 rejoué, vert 2/2 ensuite).
+  Responsive (balayage 761×600 → 3440×1440, renommage 320×568 → 844×390) : sous 1280 la sortie prend sa rangée au-dessus du titre (761 :
+  titre écrasé à 11 px avant) ; ≤ 1020 la marge forcée de .content annulée (Team décalé de 16 avant). team-taps vollbild + 1024, contrôle
+  « responsive » (Team bord à bord, titre entier, pas de recouvrement) + mutant vollbildtitel ROUGE. team-taps 13 tailles VERT ; recette
+  master/qm/material 360/390/414/1440 : 168 cas, 0 rouge.
