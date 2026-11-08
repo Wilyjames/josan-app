@@ -250,6 +250,12 @@
       "spalte:team_markierungen.profil",
       "spalte:team_markierungen.quelle",
       "tabelle:team_markierungen"
+    ],
+    "20261108270300": [
+      "funktion:team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text)",
+      "koerper:team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text)",
+      "koerper:team_gruppe_lesen(p_gruppe uuid)",
+      "spalte:team_gruppen_nachrichten.dringend"
     ]
   }
 }

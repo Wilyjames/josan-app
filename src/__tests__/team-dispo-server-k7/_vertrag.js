@@ -8,7 +8,8 @@
 
 /** team_gruppen_meine() → { darf_anlegen, gruppen: [ … ] } — 260950. */
 export const GRUPPEN_MEINE = Object.freeze(["darf_anlegen", "gruppen"]);
-export const GRUPPE_ZEILE = Object.freeze(["bild", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
+// 270300 (B.ks2, B10) : + dringend_ungelesen (nombre) ; aucune clé retirée.
+export const GRUPPE_ZEILE = Object.freeze(["bild", "dringend_ungelesen", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
 export const GRUPPE_LETZTE = Object.freeze(["am", "mein", "text", "wer"]);
 
 /** dispo_gruppe_lesen() → nachrichten[] : l'enveloppe ; inhalt selon l'art — 260500 (e), 260970 (erledigt). */
@@ -70,3 +71,12 @@ export const MARKIERT = Object.freeze({
   ZEILE: Object.freeze(["am", "id", "nachricht", "quelle", "verfuegbar"]),
   NACHRICHT: Object.freeze(["ort", "text", "ts", "wer"]),
 });
+
+/** B10 · dringend non lu des groupes Team — 20261108270300. AJOUT seul :
+ *   team_gruppen_meine() → GRUPPE_ZEILE gagne dringend_ungelesen (nombre ⊂ ungelesen) ; rien n'est retiré ;
+ *   team_gruppe_lesen(p_gruppe) → chaque message gagne dringend (bool) ; rien n'est retiré ;
+ *   team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text) → void : Verwalter du groupe seul (42501 sinon),
+ *     mêmes règles que team_gruppe_senden (1-4000 caractères, idempotent par id). */
+export const GRUPPE_ZEILE_VOR_270300 = Object.freeze(["bild", "id", "letzte", "mitglieder", "name", "offen", "typ", "ungelesen", "verwalter"]);
+export const GRUPPE_NACHRICHT = Object.freeze(["am", "bestaetigt", "bestaetigt_von", "bestaetigt_zahl", "bestaetigung", "dringend", "id", "mein", "text", "wer", "zurueckgezogen"]);
+export const GRUPPEN_DRINGEND = Object.freeze({ RPC: Object.freeze(["team_gruppe_dringend_senden(uuid, text, text)"]) });

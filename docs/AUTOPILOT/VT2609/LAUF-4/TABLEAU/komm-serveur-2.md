@@ -1,0 +1,42 @@
+# Lot komm-serveur-2 (B.ks2) — KOMM serveur : Postfach Aktionen (B4), Markierte Nachrichten (B5), dringend non lu des groupes (B10)
+
+Commande : A jin9 (bus inbox/B/20261108T092727Z-A-B-jin9), par B. Inventaire : origin/coord/inventaire-komm b8cddd0ba5,
+INVENTAIRE-MANQUES-KOMM.md, B4 / B5 / B10. Base : coord/hotfix-accueil fcb152fd5a. Branche : coord/komm-serveur-2.
+Plage PROVISOIRE 20261108270000-270999 : A donne les numéros définitifs. Rien n'est appliqué (ni prod ni staging).
+Client : câblé par KOMM-7 chez A ; contrat dans `src/__tests__/team-dispo-server-k7/_vertrag.js` (POSTFACH, MARKIERT, B10).
+
+## Inventaire des briques (envoyé à B avant écriture)
+- Check-in Team-App = `ma_checkin_status` (208100). Il INFORME et ne compte aucune heure : la paie lit state:anwesen / state:ist → zeitbefund.
+  `checkin_korrekturen` (0912) a une FK vers `public.checkins` (legacy) et ne peut pas servir ici → table sœur `team_checkin_korrekturen`.
+- Absence = state:antraege (KV), que le planificateur lit. Précédent : krankAusDurchfuehrung (« eingereicht »). Écriture serveur : r33.
+- Dokument-Anforderung = un type de plus de `team_anforderung` (précédent : « erinnerung », 260100).
+- Schulung : state:verwaltung.schulungen (KV, Verwaltung, Kosten) ; `public.schulungen` est morte (D5) → table Team neuve `team_schulungen`.
+- B5 : aucune brique. B10 : `team_gruppen_nachrichten` n'avait pas de « dringend » → la source est posée, puis le compte.
+
+## Livré
+1. `20261108270100_team_postfach_aktionen.sql` (B4) — banc `src/__tests__/komm-serveur-2/postfach-aktionen-pglite.test.js`.
+   - `team_checkin_protokoll`, `team_checkin_korrigieren` : correction tracée (qui, quand, avant, après, motif), ajout seul ;
+     `ma_checkin_status` n'est jamais réécrit ; la dernière correction fait foi ; aucun DELETE, aucun UPDATE de table.
+     **La correction ne nourrit PAS la paie aujourd'hui** (state:anwesen / state:ist non touchés) : un pont vers la paie demande Wilfrid.
+   - `team_abwesenheit_erfassen` : krank | abwesend, « eingereicht », quelle buero, kanal team_postfach. Le droit est celui
+     de r32 (domaine abwesenheit ou zeitbefund : `app_state_feld_halt`) : aucun droit neuf ; un drole sans ce domaine reçoit 42501.
+     Chevauchement → konflikt, rien n'est écrit ; version optimiste (PT409).
+   - `dokument_anfordern` : CHECK + titel / fluss / details_rein recopiés à l'identique, avec une ligne de plus.
+   - `team_schulung_erfassen` / `_archivieren` / `team_schulungen_lesen` : **droit neuf pour la Dispo** (inscription), archivage sans effacement.
+   - Garde : `team_dispo_konto`. GF n'est pas ouvert (aucun helper GF côté Team).
+2. `20261108270200_team_markierte_nachrichten.sql` (B5) — banc `markierte-nachrichten-pglite.test.js`.
+   `team_markierungen` (RLS : SELECT « profil = auth.uid() » seul) ; markieren / entmarkieren (entfernt_am, sans DELETE) / markierte_lesen.
+   Sources : gruppe, alle, dispo_gruppe. Les DM (KV) ne sont pas couverts.
+3. `20261108270300_team_gruppen_dringend.sql` (B10) — banc `gruppen-dringend-pglite.test.js`.
+   Colonne `dringend` ; `team_gruppe_dringend_senden` (Verwalter seul) ; `team_gruppen_meine` + `dringend_ungelesen` ;
+   `team_gruppe_lesen` + `dringend` par message. Aucune clé retirée. `GRUPPE_ZEILE` du contrat gagne la clé (vertrag-pglite suit).
+- Manifeste : `supabase/baseline/manifest-abweichungen.json` ausstehend 20261108270100 (64), 270200 (24), 270300 (4) ;
+  `db-manifest vergleich` EXIT 0. `koerper:team_gruppen_meine()` reste sous 260950 (déjà en attente).
+
+## droits-fuites
+droits-fuites : objets touchés = team_checkin_korrekturen, team_schulungen, team_markierungen (neuves) ; team_gruppen_nachrichten (+ colonne) ;
+team_anforderung (CHECK) ; team_anforderung_titel / _fluss / _details_rein, team_gruppen_meine, team_gruppe_lesen (recopiées + une clé) ;
+state:antraege (écrit par team_abwesenheit_erfassen, sous la garde trg_17 existante) ; 11 RPC neuves + 3 aides internes ; bancs-gardes = voir État.
+
+## État
+- 08.11 : livré, 3 commits (B4, B5, B10). Bancs du lot : 29/29, 14/14, 11/11 ; contre-preuves KS2_ROT=1 rouges (27/29, 14/14, 11/11).
