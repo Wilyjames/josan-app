@@ -39,3 +39,20 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
   - la coque incluse est f114, la coque finale est bb8e336ce4 ;
   - la branche a avancé à 9a4402f8a6 (inventaire MA, jetons App.jsx L1442/L20011), non jugée ici.
 - Verdict : ACCEPTÉ.
+
+## Non-régression · 9a4402f8a6 (9rqu) : M1, M4, M5
+- App.jsx : 22520 lignes. Les jetons sont conformes au registre (TABLEAU MA-DESIGN-2 l.51) :
+  - L1442 : weekIndexForDate(d,today0()) avec repli, la même règle que la prod L1528 ;
+  - L20011 : `onUrlaub={nurLesen?null:()=>setModal("urlaub")}`.
+- Bancs maDesign2 + ma-design + klassen + schrift : 115/115. ESLint 0.
+- Mutants, 3/3 tués :
+  - M1 : ancienne ligne L1442 ;
+  - M5 : `meldung` retiré de wirdGeprueft ;
+  - M4 : garde nurLesen retirée à L20011 (2 rouges).
+- Stunden.jsx n'écrit rien dans la paie : M5 lit befund.istFuer seulement.
+- Constat viewAs (Mineur) : sous nurLesen, le bouton « Urlaub beantragen » EXISTE, désactivé et sans clic (`disabled={!onUrlaub}`). Le RENDU de A dit « n'existe pas ». Aucune écriture n'est possible, mais la consigne de C n'est pas tenue à la lettre. Remède : `{onUrlaub && <button…>}`, ou A accepte l'état désactivé.
+- Mineur banc : la boucle ② de mq2-woche-urlaub-app recalcule la logique dans le test (tautologie). Ce sont les contrôles de chaînes sur App.jsx et Stunden.jsx qui tuent les mutants.
+- Merge-tree :
+  - contre la coque 3e901ea7a0 : CONFLIT dans src/styles/tokens.js (teamMa15/17Nacht contre la ligne teamPush/teamZeit). C'est une union simple, à résoudre au train ;
+  - contre la base 8af76ac805 : seul l'artefact LIENS est en conflit.
+- Verdict : ACCEPTÉ, avec réserve viewAs à trancher par A.
