@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
 vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF, useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }) }));
+vi.mock("../useKaNummern.js", async (orig) => ({ ...(await orig()), default: (a) => a }));   // KA-Nummer : eigener Banc ka-nummer.test.js (kein QueryClient hier)
 vi.mock("../../kraftstoff/components/KraftstoffAnfrage.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/MeineAnfragen.jsx", () => ({ default: () => null }));
 vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({

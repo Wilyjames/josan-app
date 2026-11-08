@@ -3,6 +3,7 @@
 // Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
 import { useState } from "react";
+import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js";
 import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
@@ -32,7 +33,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const kf = useKraftstoff(me);
   const fz = useFahrzeuge();
   const laedt = kf.laedt;
-  const anfragen = kf.anfragen || [];
+  const anfragen = useKaNummern(kf.anfragen || []);
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
   const n = u.fehlt.length;
   const mw = useMeineWoche({ me, name, sd });
