@@ -16,6 +16,7 @@ import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../../antraege/logic.js";
 import { checkinAusfuehren } from "../../maHeute/checkin.js";
 import { heutigeSchicht, bsKurz } from "../teamHeld.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { fuerDichAnsicht } from "../../anforderungen/fuerDichAnsicht.js";
 
@@ -84,7 +85,7 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
         <div className="mth-gesten">
           {da
             ? <span className="mth-da" data-anker="ma-team.held.da">✓ {tt("Vor Ort gemeldet")}</span>
-            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} onClick={ich}>📍 {tt("Ich bin da")}</button>}
+            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={ich}>📍 {tt("Ich bin da")}</button>}
           <button type="button" data-anker="ma-team.held.chat" onClick={() => onChat && onChat(s)}>💬 {tt("Chat")}</button>
         </div>
       </>}

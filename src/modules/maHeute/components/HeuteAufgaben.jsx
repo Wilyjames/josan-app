@@ -55,3 +55,5 @@ export function HeuteAufgabenQuellen({ leerText, titel, ...quellen }) {
   const { liste, erledigt } = useHeuteAufgaben(quellen);
   return <AufgabenListe liste={liste} erledigt={erledigt} titel={titel} leerText={leerText} />;
 }
+
+export default AufgabenListe;
