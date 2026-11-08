@@ -131,3 +131,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 13:44Z RATIFIÉ après coup : 2b ma-app.js L531 (.mx-ib0, vraie croix des feuilles de 1b) sur place, dans le bloc ZWEI_B du générateur (après L362, 8 lignes).
 - 14:33Z B1-r8 : styles.js L21403, une ligne sur place (21440 lignes) : `@media(max-width:560px){.jw-zeile…}` → `@media (max-width:560px), (hover:none) and (pointer:coarse){…}`.
 - 14:33Z B.hex-digue (session_013TyqLEfW3GEU1qDvAGodQy, coord/hex-digue) : styles.js sur place, 21440 lignes, uniquement pour remplacer des hex répétés par des jetons (var existant ou jeton déclaré une fois), rendu identique, sans rgb/hsl ni !important. Hors zones des lots en cours et hors L21403.
+- 15:08Z 2b App.jsx L20005 : permutation pure onProfil après lnZeile (r3637 ②), longueur égale, 0 ligne ajoutée.
+- 15:08Z MIGRATION 20261108270900 → B.sondes (correctif wortlaut-532 : create or replace, timestamptz at time zone 'Europe/Berlin'). Staging d'abord, prod sur ordre de Wilfrid.
