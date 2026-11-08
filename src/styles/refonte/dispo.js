@@ -246,4 +246,14 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .k2-team .uk-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
 /* ---- fin ANKER-css-seite-wochenplan ---- */
+/* == ANKER-css-seite-postfach-datencenter == ① Postfach : la phrase d aide des filtres (« Erst „Von
+   Mitarbeitern eingegangen“ … ») occupait une seule case de la grille des champs, 188 px, en serpent de
+   cinq lignes ; elle court maintenant sous les champs, sur toute la largeur. ② Datencenter : le nom de
+   fichier (une seule chaîne sans espace) montait sur quatre lignes dans 182 px ; sa colonne prend 260 px
+   au bureau, la table défile déjà dans son cadre. */
+.ln-mgmt.rf-dispo-postfach .lnp-filter>.lnp-hinweis{grid-column:1/-1}
+@media (min-width:621px){
+ .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:260px}
+}
+/* ---- fin ANKER-css-seite-postfach-datencenter ---- */
 `;

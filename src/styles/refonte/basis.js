@@ -112,4 +112,13 @@ export const REFONTE_BASIS_CSS = `
  :where(.shell .table-scroll) .tbl.tbl-karten tbody tr:nth-child(even):not(.on)>td{background:transparent}
 }
 /* ---- fin ANKER-css-seite-karten-titel ---- */
+/* == ANKER-css-seite-kp-karten == RÈGLE COMMUNE (les cartes de faits .kp-a, sur la Lage et le
+   GF-Cockpit). Le bouton prend une colonne de 38 % à droite ; dans un cadre de 600 px la liste
+   dt/dd ne gardait que 197 px et la phrase « Die Schicht trägt den Problem-Status … » montait sur
+   quatre lignes. Entre 431 et 1279 px, le geste passe sous les champs, aligné à gauche. */
+@media (min-width:431px) and (max-width:1279px){
+ .shell .content .kp .kp-a{grid-template-columns:minmax(0,1fr)}
+ .shell .content .kp .kp-a>.kp-akt{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
+/* ---- fin ANKER-css-seite-kp-karten ---- */
 `;

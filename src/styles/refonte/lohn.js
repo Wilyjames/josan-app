@@ -130,7 +130,8 @@ ${k(".lohn-pruef .kf-item-t")}{font-weight:650;color:var(--tinte)}
 /* == ANKER-css-seite-lohnauto == ① les chiffres du Prüfassistent : une bande à filets au lieu de cinq
    pavés empilés sur deux rangées ; ② la colonne Mitarbeiter du Lohn-Monat prend la place de sa pastille
    et de ses lignes AZK (101 px : serpent de quatre lignes) ; ③ la colonne Mitarbeiter de l AZK-Entscheid
-   garde son nom et son taux sur deux lignes ; ④ le Monatsabschluss en grille : point, intitulé, état, explication et
+   garde son nom et son taux sur deux lignes, et sous 1280 px (où la table défile de
+   toute façon) ses têtes de colonne ne montent plus sur cinq lignes ; ④ le Monatsabschluss en grille : point, intitulé, état, explication et
    renvoi chacun dans sa colonne, au lieu d un renvoi qui retombe au bord gauche. Les tableaux défilent
    déjà dans leur cadre : rien ne déborde de la page. */
 ${k(".lohn-pruef .kf-zahlen")}{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linie);border-radius:16px;background:var(--flaeche);overflow:hidden}
@@ -143,6 +144,9 @@ ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(3)")}{justify-self:start;margin-lef
 @media(min-width:621px){
  ${k(".lohn-tbl td.b:first-child")}{min-width:220px}
  ${k(".table-scroll>.tbl:not(.lohn-tbl)>tbody>tr>td.b:first-child")}{min-width:150px}
+}
+@media(min-width:621px) and (max-width:1279px){
+ ${k(".table-scroll>.tbl:not(.lohn-tbl)>thead>tr>th")}{min-width:120px}
 }
 @media(max-width:620px){
  ${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}

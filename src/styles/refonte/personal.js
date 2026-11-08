@@ -139,7 +139,14 @@ ${R} .datum-feld .datum-anzeige{right:28px}
    La table défile déjà dans son cadre (.table-scroll) : rien ne déborde de la page. */
 @media (min-width:621px){
  .rf-personal-dok .table-scroll .tbl .vw-ma-zeile>td.b:first-child{min-width:260px}
- .rf-personal-dok .table-scroll .tbl>thead>tr>th:not(:first-child){min-width:150px}
+ .rf-personal-dok .table-scroll .tbl>thead>tr>th:not(:first-child){min-width:180px}
 }
 /* ---- fin ANKER-css-seite-dokumente ---- */
+/* == ANKER-css-seite-kosten == La colonne Zuordnung (« 🏗 Bahnhof Bruchsal · nicht mehr vorhanden »)
+   montait sur quatre lignes dans 115 px ; au bureau elle prend 200 px, la table défile dans son cadre.
+   Au téléphone, la table est en fiches : rien n y change. */
+@media (min-width:621px){
+ .rf-personal-kosten .kos-bereich .tbl>tbody>tr>td.kos-zuord{min-width:200px}
+}
+/* ---- fin ANKER-css-seite-kosten ---- */
 `;
