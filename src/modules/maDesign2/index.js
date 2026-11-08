@@ -6,6 +6,6 @@
 //  liest : an = Maquette, aus = der bisherige Schirm (unverändert, als
 //  Rückfall). Eine Zeile, um zurückzukehren.
 // ============================================================
-export const MQ2 = Object.freeze({ stunden: true, plan: true });   // Tank : à la fenêtre B (B3) ; l'ébauche non montée est retirée (historique : 88ffc4ed47)
+export { MQ2 } from "./mq.js";   // 08.11 MA-DESIGN-2c (ma-weg-direkt) : le schalter vit dans mq.js, App.jsx l'importe directement
 export { Stunden, MQ2_MANQUE_STUNDEN } from "./stunden/Stunden.jsx";
 export { Plan, MQ2_MANQUE_PLAN } from "./plan/Plan.jsx";

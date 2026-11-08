@@ -79,6 +79,25 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
    --mx-gold-tief (= --ma-gold-hell, 8,54:1 sur le fond sombre). */
 html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
+/* MA-DESIGN-2c (CHARTE PREMIUM) : l'émoticône de la palette (Emo.jsx) — même boîte partout (--mx-ic-m, glyphe aux 5/6),
+   police d'émoticône nommée (aucun carré vide), centrée sur la ligne (middle), jamais rétrécie dans un flex. */
+.maapp .mx-emo{display:inline-flex;align-items:center;justify-content:center;width:var(--mx-ic-m);height:var(--mx-ic-m);font-size:calc(var(--mx-ic-m) * 5 / 6);flex:none;line-height:1;vertical-align:middle;font-style:normal;font-weight:400;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* MA-DESIGN-2c (CHARTE PREMIUM) : les champs de la palette (.mx-fld) — les champs de date et d'heure de la maison (DatumFeld,
+   ZeitFeld de KOMM-11) prennent la forme de l'input de la palette (46 de haut = cible + 2, rayon 12 = (r-s + r-m) / 2, liseré --linie, fond --flaeche, texte --tinte) ; l'input natif
+   remplit le cadre, sans liseré propre. États, en clair comme en sombre (jetons seulement) : focus → --akzent ;
+   erreur (aria-invalid) → --st-gefahr ; désactivé → fond --grund, texte --tx-muted ; lecture seule → liseré pointillé. */
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit){display:flex;width:100%;height:calc(var(--mx-ziel) + var(--sp-1) / 2);min-height:var(--mx-ziel);border-radius:calc((var(--r-s) + var(--r-m)) / 2);box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-lg);font-weight:400}
+.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]){position:absolute;inset:0;width:100%;height:100%;min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .mx-fld :is(.mx-q-datum input[type=date],.mx-q-zeit input[type=time]):focus{background:var(--flaeche);color:var(--tinte);box-shadow:none}
+.maapp .mx-fld :is(.mx-q-datum .datum-anzeige,.mx-q-zeit .zeit-anzeige){color:var(--tinte);font-size:var(--fs-lg)}
+.maapp .mx-fld :is(.mx-q-datum.leer .datum-anzeige,.mx-q-zeit.leer .zeit-anzeige){color:var(--tx-muted)}
+.maapp .mx-fld :is(.mx-q-datum .datum-icon,.mx-q-zeit .zeit-icon){color:var(--tx-muted);opacity:1;display:inline-flex}
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):focus-within{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--akzent)}
+.maapp .mx-fld :is(input,textarea)[aria-invalid="true"],.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--st-gefahr)}
+.maapp .mx-fld :is(input,textarea):disabled,.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit).aus{background:var(--grund);color:var(--tx-muted);opacity:1;cursor:not-allowed}
+.maapp .mx-fld :is(input,textarea):read-only:not([type=date]):not(:disabled){box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--linie);background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
+.maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
+.maapp .mx-q-fehler{margin:0;color:var(--st-gefahr);font-size:var(--fs-md);font-weight:500}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

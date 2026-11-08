@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
 import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js";
@@ -30,9 +30,13 @@ import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.
 import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js";
+import { Emo } from "../Emo.jsx";
+import ZeitFeld from "../../../components/ZeitFeld.jsx";
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
+/** « 7:00 » → « 07:00 » : l'input time (ZeitFeld) ne lit que HH:MM. */
+const hhmm = (v) => (/^\d:\d\d$/.test(String(v || "")) ? "0" + v : String(v || ""));
 
 /** Was die Palette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -163,14 +167,14 @@ export function Plan({ k }) {
 
   const kopf = week && (
     <div className="mx-wk">
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} title={wi === 0 ? tt("Keine frühere Woche im Plan") : ""} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Vorherige Woche")} disabled={wi === 0} title={wi === 0 ? tt("Keine frühere Woche im Plan") : tt("Vorherige Woche")} onClick={() => zuWoche(-1)}><I d={CHEV} /></button>
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
         <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
       </span>
       {" "}
-      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : ""} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
+      <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /></button>
     </div>
   );
 
@@ -251,8 +255,8 @@ export function Plan({ k }) {
         </div>
         {" "}
         <div className="mx-pl-foot">
-          <button onClick={ics}>{KAL}⏰ {tt("Wecker laden (.ics)")}</button>
-          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}{notif === "aktiv" ? "🔔" : "🔕"} {tt("Push aufs Handy")}</button>
+          <button onClick={ics}>{KAL}<Emo z="⏰" /> {tt("Wecker laden (.ics)")}</button>
+          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}<Emo z={notif === "aktiv" ? "🔔" : "🔕"} /> {tt("Push aufs Handy")}</button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
@@ -345,10 +349,10 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
           <>
             <span className="mx-sc-k mx-q-kunde">
               <span className={"mx-fnc" + (m.voll ? " v" : "")}>{e.funktion}</span>
-              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !gleicherName(sak.name, name) ? `${tt("Sakra:")} ${sak.name} ⭐` : sak ? tt("du bist Sakra") + " ⭐" : ""}</span>
+              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !gleicherName(sak.name, name) ? <>{tt("Sakra:")} {sak.name} <Emo z="⭐" /></> : sak ? <>{tt("du bist Sakra")} <Emo z="⭐" /></> : ""}</span>
             </span>
             {marke && !uhrzeitMarkeGesehen(marke) && (
-              <span className="mx-sc-ch uhr">🕒 {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
+              <span className="mx-sc-ch uhr"><Emo z="🕒" /> {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
             )}
             {bst.st === "geaendert" && (
               <span className="mx-sc-ch">{tt("Geändert:")} {(bst.aenderungen || []).map((a) => tt(a.feld)).join(", ") || tt("Schicht")} — {tt("bitte neu bestätigen")}</span>
@@ -404,7 +408,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
           {" "}
           <div className="mx-sc-a">
             <button className="mx-sa no" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
-            <button className="mx-sa q" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
+            <button className="mx-sa q" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}><Emo z="⏳" /> {tt("Noch unsicher")}</button>
             <button className="mx-sa ok" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
           </div>
         </>
@@ -435,8 +439,8 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
       <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
       <div className="mx-kv2">
         <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
-        {zeit ? <><span>🕓 {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
-        {ort ? <><span>📍 {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
+        {zeit ? <><span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
+        {ort ? <><span><Emo z="📍" /> {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
         {f.binFahrer
           ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
           : <><span>{tt("Fahrer")}</span><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></>}
@@ -469,8 +473,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const binSakra = !!(sak && gleicherName(sak.name, name));
   const geplant = geplanteSchicht(e);
   const [istAuf, setIstAuf] = useState(false);
-  const [von, setVon] = useState(() => (ist[e.id] && ist[e.id].von) || e.von || "");
-  const [bis, setBis] = useState(() => (ist[e.id] && ist[e.id].bis) || e.bis || "");
+  const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
+  const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
   const psa = useMemo(() => psaFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
   const safe = useMemo(() => safeFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
   const t = treffpunktTeile(e.tp);
@@ -533,7 +537,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <div className="mx-sd-r">{DOK}<span><small>{tt("Adresse · Auftraggeber")}</small><b>{[m.addr, m.kunde].filter(Boolean).join(" · ")}</b></span></div>
           )}
           {sak && (
-            <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : `${sak.name} ⭐`}</b></span>
+            <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : <>{sak.name} <Emo z="⭐" /></>}</b></span>
               {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}
               {!binSakra && k.onChat ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e)}>{CHAT_I}{tt("Chat")}</button> : null}</div>
           )}
@@ -542,10 +546,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           <div className="mx-sd-sec">
             <h4>{LEUTE}{tt("Team")}{" "}<small>{m.team.length + 1} {tt("Personen")}</small></h4>
             <div className="mx-tm"><span className="mx-av sm mx-q-ich">{kuerzel(name)}</span>
-              <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}{fz.du ? " · 🚗" : ""}</small></span></div>
+              <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? <>{" · Sakra "}<Emo z="⭐" /></> : ""}{fz.du ? <>{" · "}<Emo z="🚗" /></> : ""}</small></span></div>
             {m.team.map((p) => (
               <div key={p.name} className="mx-tm"><span className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
-                <span><b>{p.name}{p.sakra ? " ⭐" : ""}{p.auto ? " 🚗" : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
+                <span><b>{p.name}{p.sakra ? <>{" "}<Emo z="⭐" /></> : ""}{p.auto ? <>{" "}<Emo z="🚗" /></> : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
             ))}
           </div>
         )}
@@ -585,8 +589,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             <h4>{FAHNE}{tt("Hinweise")}</h4>
             {e.kritisch && <div className="mx-sd-warn sm"><span>{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</span></div>}
             {(m.zusatzHinweise || []).map((h, i) => <div key={i} className={h.kritisch ? "mx-sd-warn sm" : "mx-info"}><span>{h.text}</span></div>)}
-            {m.hinweis && <div className="mx-info">📝 {m.hinweis}</div>}
-            {(m.bemerkungen || []).map((b, i) => <div key={"b" + i} className="mx-info">📝 {b}</div>)}
+            {m.hinweis && <div className="mx-info"><Emo z="📝" /> {m.hinweis}</div>}
+            {(m.bemerkungen || []).map((b, i) => <div key={"b" + i} className="mx-info"><Emo z="📝" /> {b}</div>)}
           </div>
         )}
         {!m.voll && !m.ausfall && sak && !binSakra && (
@@ -598,15 +602,15 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
           <div className="mx-sd-sec">
             <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
-              {[["unterwegs", "🚗 unterwegs"], ["vorort", "🟢 vor Ort"], ["feierabend", "🏁 feierabend"]].map(([s, l]) => (
+              {[["unterwegs", <Emo z="🚗" />, "unterwegs"], ["vorort", <Emo z="🟢" />, "vor Ort"], ["feierabend", <Emo z="🏁" />, "feierabend"]].map(([s, z, l]) => (
                 <button key={s} aria-pressed={!!(anw && anw.st === s)} disabled={nurLesen} title={lesenGrund(nurLesen)}
                   data-anker={"ma-anwesenheit-" + s} data-schicht={e.id} data-baustelle={e.baustelle || ""} data-uhrzeit={e.uhrzeit || ""}
-                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast })}>{tt(l)}</button>
+                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast })}>{z} {tt(l)}</button>
               ))}
             </div>
             {binSakra && team.length > 0 && (
               <div data-anker="mitarbeiter-sakra-team">
-                <p className="mx-hint2">⭐ {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
+                <p className="mx-hint2"><Emo z="⭐" /> {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
                 {team.map((k2) => {
                   const a2 = anwesen[k2.id];
                   const st2 = a2 && (typeof a2 === "object" ? a2.st : a2);
@@ -614,9 +618,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
                     <div key={k2.id} className="mx-sd-r">
                       <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b></span>
                       <span className="mx-pres">
-                        {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
+                        {[["anwesend", <Emo z="🟢" />], ["abwesend", <Emo z="🔴" />]].map(([s, z]) => (
                           <button key={s} aria-pressed={st2 === s} disabled={nurLesen} title={lesenGrund(nurLesen)}
-                            onClick={() => sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen })}>{ic} {tt(s)}</button>
+                            onClick={() => sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen })}>{z} {tt(s)}</button>
                         ))}
                       </span>
                     </div>
@@ -636,8 +640,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
             </div>
             {istAuf && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
-                <label className="mx-fld">{tt("von")}<input inputMode="numeric" placeholder="07:00" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
-                <label className="mx-fld">{tt("bis")}<input inputMode="numeric" placeholder="16:00" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
+                <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
                 <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).catch((err) => console.warn("[ma] Ist-Zeit", err)); setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
@@ -645,7 +649,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
               <div className="mx-sd-r" data-testid="mc-ln-nachweis">
                 <span><small>{tt("Leistungsnachweis")}</small>
                   <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}</b>
-                  {lnZu ? <small>🔒 {tt("Monat abgeschlossen")}</small> : null}</span>
+                  {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
                   <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
                 )}
@@ -676,15 +680,15 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {binSakra && heute && k.sakraTeil}
         <div className="mx-sd-links mx-q-links">
-          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}⚠ {tt("Problem auf dieser Baustelle melden")}</button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}✋ {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
+          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<Emo z="⚠" /> {tt("Problem auf dieser Baustelle melden")}</button>}
+          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<Emo z="✋" /> {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>
       {antwortBar && (
         <div className="mx-sh-f">
           <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
-          <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}>⏳ {tt("Noch unsicher")}</button>
+          <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}><Emo z="⏳" /> {tt("Noch unsicher")}</button>
           <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
         </div>
       )}
@@ -705,7 +709,7 @@ function NotfallBlatt({ k, onClose }) {
       <div className="mx-sh-b" data-anker="mitarbeiter-notfall">
         <a className="mx-btn gold full" href="tel:112">112</a>
         {chef && <a className="mx-btn line full" href={"tel:+" + normTel(chef)}>{tt("Geschäftsführung anrufen")}</a>}
-        <button className="mx-btn line full" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => standortSenden({ name, me, setMsgs, toast })}>📍 {tt("Meinen Standort senden")}</button>
+        <button className="mx-btn line full" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => standortSenden({ name, me, setMsgs, toast })}><Emo z="📍" /> {tt("Meinen Standort senden")}</button>
       </div>
     </>
   );
@@ -739,6 +743,8 @@ function ProblemBlatt({ k }) {
 
 function LnBlatt({ k }) {
   const { lnForm, setLnForm, lnFileRef, upLn } = k;
+  // MA-DESIGN-2c : « bis » avant « von » → état d'erreur de la palette (aria-invalid + message), envoi bloqué avec son motif
+  const lnFehler = lnForm && lnForm.von && lnForm.bis && String(lnForm.bis) < String(lnForm.von) ? tt("Bis-Datum liegt vor Von-Datum.") : "";
   return (
     <>
       <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} hidden onChange={upLn} />
@@ -746,7 +752,7 @@ function LnBlatt({ k }) {
         {lnForm && (
           <>
             <div className="mx-sh-h">
-              <span className="mx-tic mx-q-ok">📄</span>
+              <span className="mx-tic mx-q-ok"><Emo z="📄" /></span>
               <span><b>{tt("Leistungsnachweis hochladen")}</b><small>{lnForm.baustelle}</small></span>
               <button className="mx-x" onClick={() => setLnForm(null)} aria-label={tt("Schließen")}><I d="M18 6 6 18M6 6l12 12" /></button>
             </div>
@@ -754,14 +760,15 @@ function LnBlatt({ k }) {
               <label className="mx-fld">{tt("A-Nummer")}
                 <input value={lnForm.anr || ""} onChange={(ev) => setLnForm({ ...lnForm, anr: ev.target.value })} placeholder={tt("A-Nr.")} /></label>
               <label className="mx-fld">{tt("Leistungszeitraum von")}
-                <input type="date" value={lnForm.von} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
+                <DatumFeld className="mx-q-datum" value={lnForm.von || ""} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
               <label className="mx-fld">{tt("bis")}
-                <input type="date" value={lnForm.bis} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
+                <DatumFeld className="mx-q-datum" value={lnForm.bis || ""} aria-invalid={lnFehler ? "true" : undefined} aria-describedby={lnFehler ? "ln-fehler-2c" : undefined} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
+              {lnFehler ? <p className="mx-q-fehler" id="ln-fehler-2c" role="alert">{lnFehler}</p> : null}
               <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
             </div>
             <div className="mx-sh-f">
               <button className="mx-btn line" onClick={() => setLnForm(null)}>{tt("Abbrechen")}</button>
-              <button className="mx-btn pri" onClick={() => lnFileRef.current && lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button>
+              <button className="mx-btn pri" disabled={!!lnFehler} title={lnFehler} onClick={() => lnFileRef.current && lnFileRef.current.click()}><Emo z="📎" /> {tt("Datei wählen & hochladen")}</button>
             </div>
           </>
         )}

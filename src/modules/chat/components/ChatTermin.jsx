@@ -8,6 +8,7 @@
 //  L'écran ne décide aucun droit : le serveur juge.
 // ============================================================
 import { useState } from "react";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { TERMIN_TITEL_MAX, TERMIN_ORT_MAX, terminFehler, beginnAus, morgenVorschlag, kalenderBlatt, wannText } from "../termine.js";
 
 /** Le Termin dans la bulle. `termin` = la carte du serveur (ou null : la bulle dit seulement son texte). */
@@ -29,7 +30,7 @@ export function TerminKarte({ termin, tt = (s) => s, gesperrt = false, onZusagen
         ? <div className="ter-abgesagt">{tt("Abgesagt")}</div>
         : (
           <div className="ter-fuss">
-            <button type="button" className={"ter-zusagen" + (termin.meine ? " an" : "")} disabled={zu} aria-pressed={termin.meine}
+            <button type="button" className={"ter-zusagen" + (termin.meine ? " an" : "")} disabled={zu} title={zu ? tt(termin.abgesagt ? "Der Termin ist abgesagt" : gesperrt ? "Nur lesen" : "Zusagen gerade nicht möglich") : ""} aria-pressed={termin.meine}
               data-anker="ma-chat.termin.zusagen" onClick={() => onZusagen && onZusagen(termin.id)}>
               {termin.meine ? tt("Zugesagt ✓") : tt("Zusagen")}</button>
             {termin.eigene && !gesperrt && onAbsagen &&
@@ -72,9 +73,9 @@ export function TerminErstellen({ tt = (s) => s, onErstellen, onAbbrechen, start
       </label>
       <div className="ter-form-zeit">
         <label className="cst-label"><span>{tt("Tag")}</span>
-          <input className="inp" type="date" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
+          <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
         <label className="cst-label"><span>{tt("Uhrzeit")}</span>
-          <input className="inp" type="time" value={uhrzeit} onChange={(e) => setUhrzeit(e.target.value)} /></label>
+          <ZeitFeld className="inp" value={uhrzeit} onChange={(e) => setUhrzeit(e.target.value)} /></label>
       </div>
       <label className="cst-label">
         <span>{tt("Ort (optional)")}</span>
@@ -85,7 +86,7 @@ export function TerminErstellen({ tt = (s) => s, onErstellen, onAbbrechen, start
         {grund && <span className="fns">{tt(grund)}</span>}
         <span className="grow" />
         <button type="button" className="linkbtn" disabled={busy} onClick={onAbbrechen}>{tt("Abbrechen")}</button>
-        <button type="button" className="btn-prim sm" data-anker="ma-chat.termin.senden" disabled={busy || !!grund} onClick={los}>{busy ? "…" : tt("Senden")}</button>
+        <button type="button" className="btn-prim sm" data-anker="ma-chat.termin.senden" disabled={busy || !!grund} title={busy ? tt("Wird gesendet …") : grund ? tt(grund) : ""} onClick={los}>{busy ? "…" : tt("Senden")}</button>
       </div>
     </div>
   );
