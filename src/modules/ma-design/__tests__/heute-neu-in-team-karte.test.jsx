@@ -6,6 +6,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
 import { NeuInTeamKarte } from "../MaHeute.jsx";
 import { neuZeit, neuAvatar } from "../neuInTeamAnzeige.js";
 
@@ -41,5 +42,10 @@ describe("Heute · la carte « Neu in Team » (dk-heute.png)", () => {
     expect(h).toContain(">gestern<");
     expect(h).not.toContain("19:45");
     expect(eintraege.map(neuAvatar)).toEqual(["2", "D", "14"]);
+  });
+  it("④ H1 (C 11:21Z) : au bureau, les messages gardent la marge de la carte (avatar à --sp-4 du bord, pas à 0)", () => {
+    const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
+    expect(css).toContain('.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) var(--sp-4)}');
+    expect(css).not.toContain('>.mx-msgs>.mx-msg{padding:var(--sp-2) 0}');
   });
 });
