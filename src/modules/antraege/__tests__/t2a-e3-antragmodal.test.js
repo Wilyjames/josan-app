@@ -86,7 +86,11 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
   it("⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3", () => {
     expect(ligne(21936)).toBe("  const ok=async()=>{");
     expect(hash(21936, 21983)).toBe("4538fbff0a1a61f2");
-    expect(hash(21911, 21935)).toBe("08e71e982ce63e0b");
+    // A 08.11 : seule la ligne 21935 a changé depuis fa50f0de3 — 2c (d1a68e6253, recette APRÈS-A) y ajoute
+    // la fermeture de la feuille par Échap (un useEffect keydown → onClose), rien sur les contrôles ni l'envoi.
+    // L'empreinte suit cette ligne, toujours exacte ; ok() (21936-21983) reste celle de fa50f0de3.
+    expect(ligne(21935)).toContain('if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();');
+    expect(hash(21911, 21935)).toBe("de87e90f11d7d449");
   });
 
   it("⑥ testids, JosanWahl et liste des Arten : gardés", () => {
