@@ -1480,3 +1480,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - Profil REJ ESLint seul → B.c1-g session_013TyqLFLtcxMVP8ftJbqbLi. E8 trig À CORRIGER (1c0e manifeste + Z/G/B) → B.ks3-f session_013TyqLJsELmYtyPP1TVZjEp. k5 .brk-zeile/.mtk-zeile + note E3 dispo → B.k5-f session_013TyqLHcrNavvaNswh7msZF.
 - B1-r8 : + Sakra fixe 390 (spécificité) + FAB blanc. B3 : stop vitest complet, + fx90 titres Anfragen. B.gs : + alias.
 - k5 f8d5 ACCEPTÉ cets ; B.dispo 2c6e ACCEPTÉ css ; B1-r7 porte ✓ (390 4,73 / bureau 3,45).
+- 12:51Z : B.k5-f RENDU k5 847f9c7744 / dispo 561e628e7f relayé cets/css/A → ARCHIVÉE. B.gs 0961890dc5 partiel (casse ok ; alias + base 1c0e dus) → non relayé, relance. DÉCIDÉ B : registerSaat.js = semis (à confirmer cets).
