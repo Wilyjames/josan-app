@@ -4,6 +4,7 @@
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
 import { useMemo, useState } from "react";
+import { useBuero } from "./useBuero.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { meinMaterial, meinVerlauf, matArtikelCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../material/logic.js";
@@ -14,12 +15,13 @@ import { berlinZeit } from "../../lib/dates.js";
 import { qrSvg, matDeepLink } from "../../lib/qr.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
 
-const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) + "." : ""; };
+const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
 export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false }) {
   const mat = useMaterial();
+  const buero = useBuero();
   const [alt, setAlt] = useState(null);   // { id } : l'écran existant, ouvert sur un article éventuel
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
@@ -27,13 +29,19 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
   const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]);
   const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartend()]), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
-  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
-  const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const mirZugeordnet = useMemo(() => {
     const id = clean(maId); const name = clean(maName).toLowerCase();
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
+  const meinRoh = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
+  // Maquette v22 : « Noch bei mir » ne compte PAS une remise au Lager pas encore confirmée (elle a sa propre carte Übergabe).
+  const mein = useMemo(() => meinRoh.map((m) => {
+    const offen = bewegungen.filter((b) => b.artikelId === m.artikelId && b.baustelle === m.baustelle && uebergabeNochUnterwegs(b, bewegungen)
+      && mirZugeordnet(b.empfaengerId, b.empfaenger)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
+    return offen > 0 ? { ...m, menge: Math.max(0, m.menge - offen) } : m;
+  }).filter((m) => m.menge > 0), [meinRoh, bewegungen, mirZugeordnet]);
+  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }), [bewegungen, rueckgaben, maId, maName]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
@@ -45,35 +53,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
         openId={alt.id || undefined} onOpenConsumed={() => setAlt({ id: null })} />
     </div>
   );
-  return (
-    <div>
-      {mitKopf && (
-      <header className="mx-top">
-        <span className="mx-hi">
-          <small>
-            {"Mo., 09.11.2026"}
-          </small>
-          <b>
-            {"Material"}
-          </b>
-        </span>
-        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
-            <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
-          </svg>
-          <i className="mx-dotn">
-            {"5"}
-          </i>
-        </button>
-        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="mx-av">
-            {"13"}
-          </span>
-        </button>
-      </header>
-      )}
-      <div className="mx-page">
+  const hero = (
         <section className="mx-hero mx-mth">
           <div className="mx-k">
             {"Mein Material"}
@@ -147,7 +127,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
           </div>
         </section>
-        {uebergaben.length > 0 && (
+  );
+  const ueb = uebergaben.length > 0 && (
         <section className="mx-card mx-mtu" id="mt-ueb">
           <div className="mx-sec-h">
             <h3>
@@ -232,7 +213,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               </div>
           ); })}
         </section>
-        )}
+  );
+  const bei = (
         <section className="mx-card" id="mt-bei">
           <div className="mx-sec-h">
             <h3>
@@ -289,7 +271,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             ); })}
           </div>
         </section>
-        {verlauf.length > 0 && (
+  );
+  const verl = verlauf.length > 0 && (
         <section className="mx-card" id="mt-verl">
           <div className="mx-sec-h">
             <h3>
@@ -323,8 +306,56 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             ); })}
           </div>
         </section>
+  );
+  return (
+    <div>
+      {mitKopf && (
+      <header className="mx-top">
+        <span className="mx-hi">
+          <small>
+            {"Mo., 09.11.2026"}
+          </small>
+          <b>
+            {"Material"}
+          </b>
+        </span>
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
+            <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
+          </svg>
+          <i className="mx-dotn">
+            {"5"}
+          </i>
+        </button>
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
+            {"13"}
+          </span>
+        </button>
+      </header>
+      )}
+      <div className="mx-page">
+        {buero ? (
+          <>
+            <div className="mx-col">
+              {hero}
+              {ueb}
+              {bei}
+            </div>
+            <div className="mx-col">
+              {verl}
+            </div>
+          </>
+        ) : (
+          <>
+            {hero}
+            {ueb}
+            {bei}
+            {verl}
+            <div style={{ height: "6px" }} />
+          </>
         )}
-        <div style={{ height: "6px" }} />
       </div>
     </div>
   );

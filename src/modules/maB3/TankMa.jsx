@@ -3,6 +3,7 @@
 // Feuilles tkNew / tkDet / tkKonto : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent les composants existants de kraftstoff/ (KraftstoffAnfrage, MeineAnfragen).
 import { useState } from "react";
+import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
@@ -21,6 +22,7 @@ const tagKurz = (a) => {
 const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false }) {
+  const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const kf = useKraftstoff(me);
   const laedt = kf.laedt;
@@ -43,35 +45,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       <MeineAnfragen me={me} toast={toast} nurLesen={nurLesen} />
     </div>
   );
-  return (
-    <div>
-      {mitKopf && (
-      <header className="mx-top">
-        <span className="mx-hi">
-          <small>
-            {"Mo., 09.11.2026"}
-          </small>
-          <b>
-            {"Tank"}
-          </b>
-        </span>
-        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
-            <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
-          </svg>
-          <i className="mx-dotn">
-            {"5"}
-          </i>
-        </button>
-        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="mx-av">
-            {"13"}
-          </span>
-        </button>
-      </header>
-      )}
-      <div className="mx-page">
+  const hero = (
         <section className="mx-hero mx-tkh">
           <div className="mx-k">
             {"Kraftstoff"}
@@ -126,7 +100,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
           </div>
         </section>
-        {n > 0 && (
+  );
+  const warn = n > 0 && (
         <section className="mx-card mx-tkw">
           <div className="mx-sec-h">
             <h3>
@@ -167,8 +142,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             ))}
           </div>
         </section>
-        )}
-        {!mw.weeksQ.isLoading && (
+  );
+  const woche = !mw.weeksQ.isLoading && (
         <section className="mx-card">
           <div className="mx-sec-h">
             <h3>
@@ -200,7 +175,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {wocheLead}
           </p>
         </section>
-        )}
+  );
+  const list = (
         <section className="mx-card" id="tk-liste">
           <div className="mx-sec-h">
             <h3>
@@ -277,6 +253,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {" in Team."}
           </p>
         </section>
+  );
+  const konto = (
         <section className="mx-card">
           <div className="mx-sec-h">
             <h3>
@@ -295,7 +273,58 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
           </button>
         </section>
-        <div style={{ height: "6px" }} />
+  );
+  return (
+    <div>
+      {mitKopf && (
+      <header className="mx-top">
+        <span className="mx-hi">
+          <small>
+            {"Mo., 09.11.2026"}
+          </small>
+          <b>
+            {"Tank"}
+          </b>
+        </span>
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
+            <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
+          </svg>
+          <i className="mx-dotn">
+            {"5"}
+          </i>
+        </button>
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
+            {"13"}
+          </span>
+        </button>
+      </header>
+      )}
+      <div className="mx-page">
+        {buero ? (
+          <>
+            <div className="mx-col">
+              {hero}
+              {warn}
+              {list}
+            </div>
+            <div className="mx-col">
+              {woche}
+              {konto}
+            </div>
+          </>
+        ) : (
+          <>
+            {hero}
+            {warn}
+            {woche}
+            {list}
+            {konto}
+            <div style={{ height: "6px" }} />
+          </>
+        )}
       </div>
     </div>
   );

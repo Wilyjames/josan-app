@@ -36,3 +36,22 @@ export async function seedTank() {
   });
   return tag(MA);
 }
+
+/** Material : 4 Positionen bei dir (8 Teile, 2 Baustellen), 1 Übergabe am Einsatzort, Verlauf (mitgenommen / Rückgabe akzeptiert / abgelehnt). */
+export async function seedMaterial() {
+  const { materialRepository } = await import("../material/repository.js");
+  const NAME = "Dorian Hellmann";
+  const art = (name, kategorie, einheit = "Stück") => materialRepository.inventarSpeichern({ rolle: "material", name, kategorie, einheit, bestand: 30, preis: 10 });
+  const raus = (a, menge, baustelle, extra = {}) => materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", menge, baustelle, wer: NAME, empfaenger: NAME, empfaengerId: MA, ...extra });
+  const lampe = await art("Handlampe", "werkzeug"), horn = await art("Signalhorn", "signalmittel"), funk = await art("Funkgerät", "sonstiges");
+  const gitter = await art("Absperrgitter", "absperrung"), kabel = await art("Kabeltrommel 25 m", "werkzeug"), bake = await art("Absperrbake", "absperrung");
+  await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); await raus(funk, 1, "BS-014"); await raus(gitter, 4, "BS-007");
+  for (const [ok, grund] of [[true, "neues Foto"], [false, "Foto unscharf, bitte erneut senden"]]) {
+    await raus(kabel, 1, "BS-021");
+    const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
+    await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
+  }
+  await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd", empfaenger: NAME, empfaengerId: MA,
+    uebergabeArt: "depot", zustand: "einsatzbereit", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
+  return MA;
+}
