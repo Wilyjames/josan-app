@@ -36,7 +36,10 @@ géométrie ne dépend pas du thème ; le banc de la recherche passe aussi en so
 | K5 | les autres en-têtes d'écran (`.schirm-kopf`) | ≤ 820 px | collés à `top:0`, leurs premiers 61 px sous `.mainbar` | idem | **corrigé** : collent sous la barre (`--tel-kopf-unten`) ; couché, ne collent plus |
 | K6 | Wochenplan en lignes (`.wm-kopfzeile`) | 844×390 | la ligne des jours colle sous l'en-tête (121 à 169 px), le saut s'arrête à 132 : 37 px couverts | idem | **corrigé** : sa hauteur (`--sp-7`) compte dans le `scroll-padding` |
 | B1 | recherche de toute l'app (`.suche-modal`), sur toutes les vues | 568×320, clavier sorti (vue de 144 px) | la boîte fait 118 px, son en-tête collé (`.modal-h`) en garde 84 : le champ est couvert par l'en-tête, les résultats défilent dessous | idem (bloc couché) | **corrigé** : couché, l'en-tête défile avec la boîte |
-| — | Dispo-Team (`.modal.dt-panel`) | 844×390, 568×320, 320×568 | « couvert par `.side-ov.side-schleier` / `.side` » | — | **faux positif** : la sonde pressait ☰ (`.burger`, dans `.main`), le tiroir s'ouvrait avec son voile (z 9000), puis le panneau s'ouvrait par clic JS sous ce voile. Tiroir fermé, le panneau s'ouvre en entier ; au doigt, on ne peut pas l'ouvrir tiroir ouvert. ☰ est écarté de la sonde |
+| B2 | feuilles de la phase C (`.phc-voile` : Checkliste, Akte, DKA, KVB), Baustellen-Postfach › Checkliste | 568×320, clavier sorti | en-tête collé `.ckl-kopf` (0–69 px) et pied collé `.ckl-akt` (75–144 px) : 6 px de contenu ; et les tableaux (`max-height:62vh`, 73 px) ne montrent jamais entière une ligne de 56 px sous leur `th` collé de 31 px. 36 mesures rouges sur 40 | `telefonKlebend.js` (bloc couché) | **corrigé** : couché, en-tête et pied défilent avec la feuille, les tableaux ne défilent plus en hauteur dans leur cadre |
+| K-1 | Dispo-Team (`.modal.dt-panel`, KOMM) | 568×320 et 360×640, clavier sorti | la boîte fait 96 px, son en-tête `.dt-panel-h` en garde environ 75 ; la liste `.dt-seite` n'a que 24 px visibles (54 cas, toutes les vues) | `dispoTeam.js:232` | **hors champ (KOMM)**, passé à KOMM-11 avec sélecteurs et mesures |
+| — | Dispo-Team (`.modal.dt-panel`) | 844×390, 568×320, 320×568 | « couvert par `.side-ov.side-schleier` / `.side` » | — | **faux positif** : la sonde pressait ☰ (`.burger`, dans `.main`), le tiroir s'ouvrait avec son voile (z 9000), puis le panneau s'ouvrait par clic JS sous ce voile. Tiroir fermé, le panneau s'ouvre en entier ; au doigt, on ne peut pas l'ouvrir tiroir ouvert. ☰ est écarté de la sonde, et elle ne presse plus un bouton couvert (feuille déjà ouverte) |
+| — | Wochenplan (vue `plan`) : Dispo-Team et recherche « couverts » par `.k2-*` | 360×640, 568×320 | une fois chacun : la sonde avait laissé le détail du Kasten ouvert et pressé en JS un bouton sous lui | — | **empilement de la sonde**, non reproduit au doigt |
 | — | Stundenlöhne, première ligne du tableau | 360×640 sombre | une seule fois sous son `thead th` collé, non reproduit au rejeu (0 rouge à 360, clair et sombre) | — | **instable**, non retenu |
 
 Aucune autre feuille ni modale n'a laissé son geste du bas hors d'atteinte, sur les 4 formats, ouverte ou avec
@@ -55,8 +58,10 @@ aucun px ni hex :
   `mobilFein.js` le compte (en-tête et marge ; deux lignes avec la semaine ; plus la ligne des jours au Wochenplan).
 - `@media (max-width:820px)` : `.schirm-kopf` colle à `--tel-kopf-unten` (la hauteur de `.mainbar` au téléphone) ;
   `.wis-kopf`, `.ef-kopf`, `.schirm-kopf.aufg-kopf`, `.uke-kopf`, `.kge-kopf` passent en `static`.
-- `@media (pointer:coarse) and (max-height:500px)` (couché) : aucun en-tête d'écran ne colle, et l'en-tête de la
-  recherche (`.modal-bg>.suche-modal>.modal-h`) défile avec elle.
+- `@media (pointer:coarse) and (max-height:500px)` (couché) : aucun en-tête d'écran ne colle ; l'en-tête de la
+  recherche (`.modal-bg>.suche-modal>.modal-h`) défile avec elle ; dans les feuilles de la phase C, en-tête
+  (`.akt-kopf`, `.dka-kopf`, `.ckl-kopf`, `.kvb-kopf`) et pied (`.ckl-akt`) défilent avec la feuille, et les
+  tableaux (`.akt-/.dka-/.ckl-tab-wrap`) perdent leur `max-height`.
 
 Le bureau ne change pas : `p3.coque` (« l'en-tête d'écran colle au téléphone » à 375 px) et `e2-konditionen`
 restent verts tels quels.
@@ -65,13 +70,17 @@ restent verts tels quels.
 
 | Banc | Après | Mutant |
 |---|---|---|
-| `src/styles/refonte/__tests__/css-mobile-a-klebend.test.js` (statique, résolveur de cascade) | 12/12 | bloc retiré de `index.js` : 7 rouges, EXIT=1 |
+| `src/styles/refonte/__tests__/css-mobile-a-klebend.test.js` (statique, résolveur de cascade) | 13/13 | bloc retiré de `index.js` : 7 rouges, EXIT=1 |
 | `scripts/css-mobil/a-sonde-blatt-kopf.mjs --nur kopf` (6 formats, clair et sombre) | 1 rouge instable (`a-kopf.json`), 0 au rejeu à 360 | base : 3716 rouges, EXIT=1 (`a-kopf-vorher.json`) |
 | `scripts/css-mobil/a-suche-quer-tastatur.mjs` (568×320 et 844×390, clair et sombre, clavier) | 0 rouge, EXIT=0 | base : 4 rouges, EXIT=1 (`a-suche-quer-tastatur-vorher.json`) |
-| `scripts/css-mobil/a-sonde-blatt-kopf.mjs --nur blatt --sofort` (4 formats) | voir État | base : B1 et le faux positif Dispo-Team |
+| `scripts/css-mobil/a-checkliste-quer-tastatur.mjs` (Checkliste, 568×320 et 844×390, clair et sombre, clavier) | 0 rouge sur 40, EXIT=0 | base : 36 rouges sur 40, EXIT=1 (`a-checkliste-quer-tastatur-vorher.json`) |
+| `scripts/css-mobil/a-sonde-blatt-kopf.mjs --nur blatt --sofort` (4 formats, 2 à 3 tranches) | 844×390 : 0 ; 320×568 : 0 ; 360×640 et 568×320 : seulement K-1 (KOMM), l'empilement du Plan, et B1/B2 avant leur correction | base : B1, B2, K-1 et le faux positif Dispo-Team |
 
 Voisins rejoués : `refonte/__tests__` (dont `css-mobile-b-tap`), `p3.coque`, `e2-konditionen-schirm-charte` : 215/215.
 
 ## État
 
-08.11 · K1 à K6 et B1 corrigés, bancs verts et mutants rouges. Passe finale BLATT après correction : en cours.
+08.11 · K1 à K6, B1 et B2 corrigés, bancs verts et mutants rouges. K-1 (Dispo-Team, KOMM) passé à KOMM-11.
+Passe finale BLATT faite sur la correction de B1, avant celle de B2 ; B2 est tenu par son banc dédié (0 sur 40).
+Non couvert : 390×844 et 414×896 pour BLATT (réduction d'accord avec A), et les profils de rôle autres que le
+master pour BLATT.
