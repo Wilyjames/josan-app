@@ -49,7 +49,7 @@ describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L209
     expect(app).toContain("<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>");
     expect(app).toContain("<MaCab.PlanPastille data={data} name={name}");
     expect(app).toContain("<MaCab.TankPastille me={me}/>");
-    expect(app).toContain("<MaCab.KopfZeile/>");
+    expect(app).toContain("<MaCab.KopfZeile nurLesen={nurLesen}/>"); // 08.11 kopfzeile-viewas (jeton A cbsy)
     expect(app).toContain("<MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen}");
   });
 });

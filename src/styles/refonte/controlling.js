@@ -177,6 +177,24 @@ const LESBAR = `
 ${r([".hint", ".sec>.sec-sub"], "max-width:90ch")}}
 `;
 
+// == ANKER-css-seite-controlling == Monat & Statistik (huit chiffres sur deux rangées), Kosten & Erlöse
+// (quatre tuiles), Wirtschaft et la Statistik : les chiffres en une bande à filets au lieu de tuiles
+// séparées (une case enveloppée, comme « Lohnsumme », est vêtue avec sa tuile). Le filet est le fond du cadre vu à travers un interstice de 1 px : il reste juste quand la
+// bande passe à la ligne. Au bureau quatre par rangée, au téléphone deux. Et la colonne Baustelle des
+// tableaux qui défilent déjà dans leur cadre (Rentabilität je Baustelle et je Kunde, partout ; le Pilotage
+// sous 1280 px seulement, car à 1440 px il tient sans défiler) prend 180 px : « Demo · Zweibrücken Hbf
+// (läuft) » ne monte plus sur trois lignes.
+const BANDE = `
+${r(".kpis", "display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none")}${r(".kpis>.kpi", "flex:1 1 calc(25% - 1px);min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none")}${r(".kpis>:not(.kpi)", "display:flex;flex:1 1 calc(25% - 1px);min-width:0;margin:0;background:var(--flaeche)")}${r(".kpis>:not(.kpi)>.kpi", "flex:1 1 auto;min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none")}
+@media(min-width:621px){
+${r(".tbl-wrap>.tbl>tbody>tr>td:first-child", "min-width:180px")}}
+@media(min-width:621px) and (max-width:1279px){
+${r(".table-scroll>.tbl>tbody>tr>td.b:first-child", "min-width:180px")}}
+@media(max-width:640px){
+${r([".kpis>.kpi", ".kpis>:not(.kpi)"], "flex-basis:calc(50% - 1px)")}}
+`;
+// ---- fin ANKER-css-seite-controlling ----
+
 export const REFONTE_CONTROLLING_CSS = `
 /* REFONTE 2026-11 · Controlling (planches 12-17) — racines : .co-monat, .co-finanzen, .wis, et les racines kf-lt stk de la Statistik reconnues par :has */
-${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCHAFT}${SCHMAL}${KARTENLISTE}${LESBAR}`;
+${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCHAFT}${SCHMAL}${KARTENLISTE}${LESBAR}${BANDE}`;

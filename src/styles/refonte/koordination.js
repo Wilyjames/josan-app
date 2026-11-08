@@ -206,4 +206,19 @@ export const REFONTE_KOORDINATION_CSS = `
  .ko-aufgaben .taa-filter{padding:10px}
  .aufg .aufg-kopf h2{font-size:24px}
 }
+/* == ANKER-css-seite-koordination == Koordination (Lage heute), Überwachung, Zahlen-Cockpit, Aufgaben : les
+   chiffres en une bande à filets au lieu de tuiles séparées (la première peinte en beige). Le filet entre deux
+   cases est le fond du cadre vu à travers un interstice de 1 px : il reste juste quand la bande passe à la
+   ligne. Une tuile choisie (.taa-kpi-an) garde son anneau d or, à l intérieur. Überwachung : Vorschlag,
+   Gesendet, Differenz de chaque ligne sont la même bande. */
+.shell .ko-schirm .kf-lt-betraege,.shell .aufg ~ .kf-lt .kf-lt-betraege{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .ko-schirm .kf-lt-betraege>.kf-lt-b,.shell .ko-schirm .kf-lt-betraege>.kf-lt-b.frei,.shell .aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex:1 1 180px;min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+.shell .ko-schirm .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .ko-schirm .kpis>.kpi{flex:1 1 180px;min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+.shell .ko-schirm .kpis>.kpi:hover{box-shadow:none;background:var(--flaeche-tief)}
+.shell .ko-schirm .kpis>.kpi.taa-kpi-an{box-shadow:inset 0 0 0 2px var(--akzent)}
+@media (max-width:640px){
+ .shell .ko-schirm .kf-lt-betraege>.kf-lt-b,.shell .ko-schirm .kpis>.kpi,.shell .aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex-basis:calc(50% - 1px)}
+}
+/* ---- fin ANKER-css-seite-koordination ---- */
 `;

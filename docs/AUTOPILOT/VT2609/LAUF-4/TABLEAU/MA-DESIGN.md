@@ -61,3 +61,69 @@ Reste, avec son propriétaire :
  · B1-r4 : 3 messages non lus de MA-13 dans le fil BS-014 KW 46 (le câblage les lit) ;
  · Josan-Hinweis Führerschein : il faut une Schicht de MA-13 après le 30.11 et un type de document obligatoire (Plan) ;
  · LN BS-021 « Version 2 · 2/5 », Checkliste « 2/3 », Kontrolle « 1/2 » : signatures d'autres personnes (à poser par la porte).
+
+État 08.11 · tête 7587b5ce0a : brut vor 5,16 · läuft 6,84 · nach 13,44 (7,97 si une Schicht finie garde PSA/Präsenz ouvertes, question posée à A) · frei 8,75 %.
+ · fait : liste Heute (aufgabenQuellen, ordre et libellés de la palette, bancs + mutants), LN abgelehnt d'abord, « 1 heute erledigt » = Einweisung Pflicht soldée, Josan Führerschein (KW 49 DEV + type obligatoire 150 SA) ;
+ · reste à moi : coque Plan (cloche/semaine, boutons 1128–1129, .acc, bureau), « Vor Ort seit » vert, frei KW 45 + NS, stil.js 10px, .mc-frist, --mx-team-*, signatures des autres.
+
+État 08.11 · tête b66d13eeb2 : brut vor 5,12 · läuft 6,81 · nach 13,18 (7,97 si PSA/Präsenz restent ouvertes après la Schicht — question à A) · frei 9,19 %.
+ · fait : « Vor Ort seit » vert de l'image, pas du héros, frei « KW 45 · 🌙 Nicht stören », bureau sans avatar dans l'en-tête (menu par le panneau),
+   barre du bas, stil.js sans 10px, .mc-frist, jetons --mx-team-*, signatures des autres (Checkliste 2/3, Kontrolle 1/2) ;
+ · .acc déjà neutre sous .maapp (ma-start.js r363.8) ; boutons Bestätigen / Noch unsicher / Ablehnen : libellé entier (passe à la ligne) ;
+ · reste : LN BS-021 « Version 2 · 2/5 » (5 zones : autre modèle ou feuilles), Unterweisung « Arbeiten im Gleisbereich · bis Di., 10.11. »
+   (source = l'Unterweisung de Team, pas l'Aushang), « Profil · Sakra » du panneau (rolle non passé par App.jsx).
+
+## Écarts tolérés (A)
+| # | Écart | Image côte à côte | Décision |
+|---|---|---|---|
+| T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 % ; masqué (les deux lignes ôtées de l'image : `RAPPORTS/MA-DESIGN/nach-masque-image.png`) 5,00 %. |
+| T2 | Zur Unterschrift : LN BS-021 « Version 1 · 0/2 » au lieu de « Version 2 · 2/5 » — le modèle LNW-INFRAGO a 2 zones ; 2/5 serait inventé | `RAPPORTS/MA-DESIGN/ln021-zonen-toleriert.png` | A 07:28Z : l'app montre le vrai compte de zones. |
+| T3 | frei (dimanche 08.11) : Kontrolle BS-014 « 0/2 · Deine Unterschrift folgt … Feststellungen des Kontrolleurs » au lieu de « 1/2 » — les images se contredisent (heute-vor.png, lundi 06:40, plus tard, montre 0/2) | `RAPPORTS/MA-DESIGN/frei-kontrolle-toleriert.png` | A 07:59Z : le temps vrai est gardé (le Kontrolleur passe lundi 09:00). |
+| T4 | frei : héros « Erhol dich gut. 2 mit Frist heute. » (n mit Frist heute, éléments überfällig) au lieu de « Nichts mit Frist heute » — les 2 sont les deux lignes DRINGEND que l'image montre aussi : « 3 Leistungsnachweise offen · überfällig » et « Tankbeleg seit einer Woche offen · seit 7 Tagen » (un retard compte « heute », règle stricte A 08.11 ; fristHeuteZahl compte le groupe g 0) : elle se contredit (mis à jour 08.11, A 08:45Z) | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
+| T5 | läuft, nach (et son groupe à vor, läuft, nach) : Tankbeleg « seit 8 Tagen » au lieu de « seit 7 Tagen », et en DRINGEND (tankHeld.js : ≥ 7 jours) où l'image le met sous HEUTE & MORGEN (vor, läuft) ou après les LN (nach) — aucune heure de versement ne donne 7 à la fois à vor, läuft et frei | `RAPPORTS/MA-DESIGN/laeuft-tankbeleg-tage-toleriert.png` (gauche image, droite app) | A 08:34Z : toléré ; élargi à son groupe A 09:09Z (seuil de tankHeld.js inchangé) ; masque sur le SEUL chiffre (image x 410–426, y 1696–1717 ; app x 410–426, y 1342–1362, échelle 530). läuft masqué T5 : 4,55 % (brut 4,56). |
+| T6 | vor / läuft / nach : Treffpunkt « Parkplatz an der Ladestraße, Bf Nordring » sur 2 lignes propres au lieu de « Parkplatz an der Ladestraße » sur 1 — le texte complet est celui de plan.png (seed de 2b), il sert aussi au Plan ; 335 px pour 302 disponibles à 390 | `RAPPORTS/MA-DESIGN/nach-treffpunkt-toleriert.png` (gauche image, droite app) | A 08:54Z : toléré ; ni coupe, ni police réduite, ni donnée raccourcie. Masque : la ligne du Treffpunkt peinte dans les deux (échelle 530, y 265–294, x 42–496) et la 2e ligne ôtée de l'app (y 294–321). nach masqué T1 : 4,61 % ; T1 + T6 : 3,97 %. |
+| T8 | frei : DRINGEND « 3 Leistungsnachweise offen » puis « Tankbeleg seit einer Woche offen » ; l'image met le Tankbeleg devant — les images se contredisent (Tankbeleg derrière ou plus bas aux autres moments) | `RAPPORTS/MA-DESIGN/frei-tankbeleg-ln-toleriert.png` (gauche image, droite app) | A 09:09Z : la règle « le plus ancien d'abord » ne vaut qu'en HEUTE & MORGEN et SPÄTER ; DRINGEND garde l'ordre par type (LN puis Tankbeleg). Masque : les deux lignes de l'image échangées (échelle 530, y 735–861 ↔ 863–989). frei masqué T3 + T4 + T8 : 3,43 %. |
+
+État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
+ · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
+ · « Nur unbestätigte zeigen » : cible 44 px hors du flux (19 px sous le bandeau, comme l'image) ;
+ · bande Josan de fin de page masquée dans le monde palette seulement (DEV, html[data-welt=palette]) : le Führerschein de KW 49 l'allumait sous Plan, Stunden… ;
+ · .mx-mnav : pas touché (2b garde son 44×44, Stunden seul).
+
+État 08.11 · Unterweisung de Team (DÉCIDÉ A 07:28Z) : aufgabenQuellen lit team_gruppen_meine (gruppenServer.meine, store B1-r4, lecture
+seule, jamais en viewAs) → « Unterweisung lesen und bestätigen / <thème> · im Team / bis <Frist> » ; champs lus : typ « unterweisung »,
+offen > 0, thema (sinon dernier message sans « Unterweisung: », sinon name), frist (ISO). Repli : l'Aushang du Schwarzes Brett.
+Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (frist 10.11 pour MA-13) : B1-r4.
+
+État 08.11 · tête 92fd66bc17 : Plan 390 (2b fusionné) 5,15 % (barre du bas 36 % → 1,4 %) ; brut vor 5,51 · läuft 8,03 · nach 13,08 (masqué A 4,96) · frei 7,70 %.
+ · « n offen · eine davon geändert » : lageMitarbeiter.geaendert (wochenStatus sur conf/conf2 déjà chargés, aucun appel serveur) ; vu sur la fusion 2b ;
+ · cible « Nur unbestätigte zeigen » : hors flux au téléphone seulement ; feuille fermée sans ombre.
+
+État 08.11 · tête après fusion 2b 8384f4e767 (Tankbeleg) : brut vor 3,88 · läuft 4,56 · nach 11,02 (masqué T1 4,52) · frei 6,49
+(masqué T4 6,45 ; masqué T3 + T4 3,60) %. --mx-tabbar-h = 60 px (barre réelle 10 + 49 + 1), banc ma-tabbar-hoehe ; réserve de
+fin de page lue du jeton ; chat-fab à 72 px au-dessus de la barre (12 + J 48 + 12).
+
+État 08.11 · A 08:33Z : ① seedPalette en glob non eager, branche DEV seule — seed-prod-banc (citations du minifieur
+normalisées, + SEED_PALETTE_NAV / rolle:"Sakra") : 41b64f68ed exit 1, b2a76a1ed5 exit 0 ; ② thème Team (héros, Anträge &
+Belege, pastilles, pilule) sur --mx-team-*, crochet .mx-team pour B1, banc team-thema ; ③ bureau : plus de réserve de 120 px
+sous le contenu (Stunden 152 → 32 px sous la dernière carte, Team 27), banc bureau-fin ; ④ bande « Unterlagen abgelaufen ·
+Führerschein » = JosanBand (jd-band-ende, App.jsx L19573, Vorschau du Di. 01.12), masquée au monde palette depuis 2cc5c306a8 ;
+⑤ team-ma-t2a ① lit MaNav (MA_NAV_TABS, MA_NAV_NEU) et son repli, mêmes six onglets. Brut 390 inchangé : 3,88 · 4,56 · 11,02 · 6,49 %.
+
+État 08.11 · A 08:54Z : ⑥ « le plus ancien d'abord à urgence égale » (aeltesteZuerst, lignes datées `seit` : LN montré,
+Tankbeleg envoyé) et ⑦ « Verfügbarkeit en g 1 un jour sans Schicht », prod aussi, bancs heute-aufgaben-palette ⑥ ⑦
+(mutants rouges). T6 inscrit. Brut 390 : vor 4,00 · läuft 6,52 · nach 10,89 (T1 4,61 ; T1 + T6 3,97) · frei 6,27 %.
+läuft et vor montent : la donnée met le Tankbeleg en Dringend à vor et läuft (l'image le met en Heute & morgen), la règle ⑥
+le passe alors devant les LN.
+
+État 08.11 · fusion 2b dca1d89a8d (seed nach, T7) : brut vor 3,97 · läuft 6,48 · nach 7,92 · frei 6,27 % ; masqué T1–T7 :
+vor 3,97 · läuft 6,50 · nach 8,22 · frei 3,36 %. Règle ⑥ coupée (essai, non livré) : vor 3,85 · läuft 4,53 · nach 3,65 (masqué)
+· frei 6,45 % — le Tankbeleg Dringend passe devant les LN à vor, läuft et nach (l'image l'y met après).
+
+État 08.11 · A 09:09Z : règle ⑥ bornée à g 1 / g 2 (DRINGEND : ordre par type), banc ⑥ (mutants : règle retirée, règle en g 0).
+T5 élargi, T8 inscrit. Brut 390 : vor 3,85 · läuft 4,53 · nach 8,05 · frei 6,45 %. Masqué T1–T8 : vor 3,85 · läuft 4,53 ·
+nach 3,65 · frei 3,43 %.
+
+État 08.11 · A 09:46Z (C1, 6ejq, jbnn) : en sombre, --mx-gold-tief = or clair (« Zum Plan » 3,17 → 8,63 ; codes semaine
+3,49 → 9,51 ; « Im Profil ansehen » 3,14 → 8,54 ; « 150 SA » 3,14 → 8,54, mesurés à l'écran 390) ; pastilles .mx-bdg en nuit
+(1,85–2,25 → ≥ 7) ; --mx-team-* sombres ≥ 5:1 sous le blanc. Banc kontrast-dunkel (3 mutants rouges). Clair inchangé.

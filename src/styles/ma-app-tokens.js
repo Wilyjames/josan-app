@@ -52,6 +52,28 @@ export const MA_APP_TOKENS_CSS = `
   --ma-nacht:#13233A;
   --mx-nacht3:#1B324E;
   --mx-rot-nacht:#FF9B8F;
+  --mx-live-nacht:#6BCB84;
+  /* Team (ecrans/team.png, couleur la plus fréquente de chaque aplat ; RESTE de B1-r4, lignes 1–5) : posés ici une
+     fois, B1 les reprend dans maTeamB1. Héros : dégradé vert (coin haut-gauche → bas-droite) ; catégories d'avatar ;
+     vert des non-lus et des compteurs de pilules ; action « Anträge & Belege » ; pilule active. */
+  --mx-team-held-a:#045244;
+  --mx-team-held-b:#0B9675;
+  --mx-team-bau:#E68B00;
+  --mx-team-alle:#208FDE;
+  --mx-team-unterweisung:#6B90A3;
+  --mx-team-sakra:#7B5CD1;
+  --mx-team-neu:#2FD164;
+  --mx-team-zahl:#1FD66A;
+  --mx-team-aktion-a:#19BA88;
+  --mx-team-aktion-b:#099274;
+  --mx-team-pille-aktiv:#D7FED1;
+  /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
+     pastille rouge vive, heure non lue. Lus par la coque sous .mx-team, en clair seulement. */
+  --mx-team-seite:${C.card};
+  --mx-team-pille:${C.teamPilleInaktiv};
+  --mx-team-push:${C.teamPush};
+  --mx-team-rot:${C.teamRot};
+  --mx-team-zeit:${C.teamZeit};
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
@@ -73,5 +95,18 @@ html:not([data-theme="dark"]) .maapp{
   --st-warn-fl:#F8EFE3;
   --st-info:#3C6598;
   background:var(--grund);
+}
+/* Sombre (A 09:46Z, C1 C.rel-css + B3 6ejq) : l'or tief (#8A6A1F) restait celui du clair, 3,1 à 3,6:1 sur les fonds de nuit
+   (« Zum Plan », codes de la bande semaine, « Im Profil ansehen », « 150 SA »). En sombre, il prend l'or clair (≈ 9:1). */
+[data-theme="dark"] .maapp{
+  --mx-gold-tief:var(--ma-gold-hell);
+  /* Team en sombre (A 09:46Z, C.rel-css jbnn) : les aplats verts de l'image portent du texte BLANC (compteurs, « Anträge &
+     Belege », héros). Clairs, ils tombaient à 1,9–3,7:1 ; en sombre, la même teinte, assombrie, tient ≥ 5:1 sous le blanc.
+     held-a (#045244, 9,2:1) et la pilule active (#D7FED1 sous held-a, 8,3:1) tiennent déjà. */
+  --mx-team-held-b:${C.teamHeldBNacht};
+  --mx-team-zahl:${C.teamZahlNacht};
+  --mx-team-neu:${C.teamNeuNacht};
+  --mx-team-aktion-a:${C.teamAktionANacht};
+  --mx-team-aktion-b:${C.teamAktionBNacht};
 }
 `;

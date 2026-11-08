@@ -13,6 +13,9 @@ const kopf = renderToStaticMarkup(h(Fragment, null,
   h(MeinStatus, { tt, anfang: S, startOffen: true })));
 const blase = (inhalt) => `<div class="bub"><div class="bub-n"><span aria-hidden="true" class="csk-ini" style="width:20px;height:20px;font-size:8px">AB</span>${LANG}${renderToStaticMarkup(h(StatusPuce, { status: S, tt }))}</div><div class="bub-t">${inhalt}</div><div class="bub-m">Sa., 09:12</div></div>`;
 const blasen = [blase("Morgen 6 Uhr am Tor 3?")];
+// 08.11 · MJ-S2 : une bulle retirée, comme MaChatSchichten la rend
+{ const jsx = (await import("node:fs")).readFileSync(new URL("../../src/modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
+  const m = jsx.match(/m\.zurueckgezogen \? <em className="([^"]+)">/); blasen.push(blase(`<em class="${m ? m[1] : "fns"}">Gelöscht</em>`)); }
 const extra = [];
 // chaque tête ajoute son morceau ; un morceau présent qui casse fait échouer la sonde (jamais un vert à vide).
 for (const f of ["ma-chat-plus-markup-umfrage.mjs", "ma-chat-plus-markup-sprache.mjs", "ma-chat-plus-markup-termin.mjs"]) {

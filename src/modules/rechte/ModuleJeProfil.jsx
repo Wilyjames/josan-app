@@ -13,7 +13,7 @@ import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen } from "../../lib/rechte.js";
-import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen } from "../../lib/rechteModule.js";
+import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen, unentziehbarVomServer } from "../../lib/rechteModule.js";
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -30,6 +30,15 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
   const [laeuft, setLaeuft] = useState(false);
   const [, setStand] = useState(0);
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
+  // 08.11.2026 · B.k5 (A x6bc point 8) : « nicht entziehbar » vient du serveur (rechte_katalog), comme dans RechteMatrix.
+  useEffect(() => {
+    if (!supabase || typeof supabase.from !== "function") return undefined;
+    let weg = false;
+    Promise.resolve(supabase.from("rechte_katalog").select("recht, unentziehbar"))
+      .then(({ data }) => { if (!weg && Array.isArray(data)) { unentziehbarVomServer(data); setStand((n) => n + 1); } })
+      .catch(() => {});
+    return () => { weg = true; };
+  }, [supabase]);
 
   const live = !!rechteTabelle();
   const admin = rolle === "master";

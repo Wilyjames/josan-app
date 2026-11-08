@@ -9522,7 +9522,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:86 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -20684,7 +20684,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:664 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -20837,7 +20837,7 @@
     "anker": [
      "mitarbeiter-material-uebergabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.uebergabeBestaetigen : ansicht « ma », chemin « Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-uebergabe",
@@ -26018,7 +26018,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:86 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",

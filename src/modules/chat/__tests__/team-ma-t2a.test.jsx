@@ -40,12 +40,21 @@ const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const DATA = { weeks: [], stammdaten: { mitarbeiter: [{ id: "ma-x", name: "Testa Muster" }] } };
 
 describe("T2-a · écran Team MA", () => {
-  it("① v20 : la barre est Heute · Plan · Stunden · Team · Tank · Material (J1, App.jsx L19915)", () => {
+  it("① v20 : la barre est Heute · Plan · Stunden · Team · Tank · Material (J1, App.jsx L19917 : MaNav, et son repli)", async () => {
     const zeilen = lies("../../../legacy/App.jsx").split("\n");
     expect(zeilen).toHaveLength(22521);
+    const SOLL = ["heute:Heute", "plan:Plan", "stunden:Stunden", "chat:Team", "tank:Tank", "material:Material"];
+    // 08.11 (A 08:33Z, point 5) : la barre est MaNav (MA-DESIGN, B2) ; l'ancienne <nav className="tabbar"> reste le repli.
+    const z = zeilen[19916];
+    expect(z).toMatch(/return MA_NAV_NEU\?<MaNav tab=\{tab\} setTab=\{setTab\} /);
+    const { MA_NAV_NEU, MA_NAV_TABS } = await import("../../maTabbar/maNavLogik.js");
+    expect(MA_NAV_NEU).toBe(true);
     // l'id reste « chat » : ancres ma-tab-chat et data-ma-tab inchangées
-    const ids = [...zeilen[19914].matchAll(/\["([a-z]+)",tt\("([^"]+)"\)/g)].map((m) => m[1] + ":" + m[2]);
-    expect(ids).toEqual(["heute:Heute", "plan:Plan", "stunden:Stunden", "chat:Team", "tank:Tank", "material:Material"]);
+    expect(MA_NAV_TABS.map(([id, l]) => id + ":" + l)).toEqual(SOLL);
+    expect(lies("../../maTabbar/MaNav.jsx")).toMatch(/MA_NAV_TABS\.map\(\(\[id, l\]\) => knopf\(id, l, false\)\)/);
+    // le repli dit la même barre, au mot près
+    const repli = z.slice(z.indexOf(':<nav className="tabbar"'));
+    expect([...repli.matchAll(/\["([a-z]+)",tt\("([^"]+)"\)/g)].map((m) => m[1] + ":" + m[2])).toEqual(SOLL);
   });
 
   it("① v20 : aucune route ne disparaît ; Profil sur l'avatar, Tank = KraftstoffBereich (J2-J9)", async () => {

@@ -123,7 +123,7 @@ export function SpracheBlase({ sprache, tt = (s) => s, repo = spracheRepository,
   useEffect(() => () => { const a = audioRef.current; if (a) { a.pause(); if (laufend === a) laufend = null; } }, []);
   if (!sprache || !sprache.id) return null;
   // 08.11.2026 · vocaux 90 jours (20261108220400) : échue, la note se dit, sans lecteur ni appel au serveur.
-  if (abgelaufen) return <div className="spr-blase spr-abgelaufen fns" data-anker="ma-chat.sprache.abgelaufen">🎤 {tt("Sprachnachricht abgelaufen")}</div>;
+  if (abgelaufen) return <div className="spr-blase spr-abgelaufen" data-anker="ma-chat.sprache.abgelaufen">🎤 {tt("Sprachnachricht abgelaufen")}</div>;
   const welle = sprache.welle && sprache.welle.length ? sprache.welle : Array.from({ length: 24 }, () => 30);
   const umschalten = async () => {
     const a0 = audioRef.current;

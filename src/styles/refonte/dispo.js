@@ -189,4 +189,102 @@ ${alle(".kf-item", "padding:12px 14px")}
     apparaissent au survol ou au focus de la carte. Les règles de la maison (wochenplan.js:271, styles.js:15061)
     s'appliquent telles quelles. */
 }
+
+/* == ANKER-css-seite-wochenplan == 08.11.2026, CSS page par page avec le propriétaire (« corrige tous les problèmes
+   de design sur cette page » ; ses règles : aucune fonction cachée, pas de menu ⋯, pas de serpent, la grille ne
+   défile pas dans une boîte, les cases ont toutes la même taille). Aspect seulement, sous .dispo-plan, jetons seuls.
+   ① Linien, au bureau : ⧉ ⟳ × toujours visibles, sur une bande à eux sous le pied de la carte. La case gagne la
+      hauteur de cette bande (28 px) dans les trois densités : toutes les cases restent égales entre elles, le pied
+      et « 2/3 » ne sont plus recouverts, l'heure et les noms gardent leur place.
+   ② Linien, de 621 à 1279 px : l'heure passe sur une ligne à elle, la pastille « fehlt » dessous ; « 05:… » ne se
+      coupe plus. La pastille sépare le chiffre du mot.
+   ③ La barre de la Baustelle : gestes resserrés, la barre tient sur moins de lignes, rien n'est retiré.
+   ④ Téléphone : plus de feuille « ⋯ ». Früh, Spät, Nacht, Rund um die Uhr, ↑ ↓, Soll, Zwilling, Zeile et
+      Baustelle sont tous visibles sous « + Schicht », au pouce (44 px). Le nom long de la Baustelle passe à la
+      ligne en entier, A-Nr. comprise, au lieu de s'enrouler dans une colonne.
+   ⑤ Au bureau, le « + » d un jour vide (« Tag für diese Baustelle ») n apparaît plus seulement au survol :
+      il est toujours là, discret à l encre douce ; le survol le fonce. */
+@media screen and (min-width:621px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:178px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:150px}
+.dispo-plan .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
+.dispo-plan .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{padding-bottom:28px}
+.dispo-plan .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del,.wm-ztag){display:inline-flex;opacity:1;box-shadow:none}
+.dispo-plan .wm .wm-linien .wm-card .wm-foot{border-bottom:1px solid var(--linie-weich)}
+.dispo-plan .wm .wm-band-tun>.wm-zl-plus{padding:0 var(--sp-2)}
+.dispo-plan .wm .wm-band-tun{gap:var(--sp-1)}
+.dispo-plan .wm .wm-linien .wm-leer .wm-tag-plus{opacity:1;color:var(--tx-muted);background:transparent}
+.dispo-plan .wm .wm-linien .wm-leer:hover .wm-tag-plus,.dispo-plan .wm .wm-linien .wm-leer .wm-tag-plus:focus-visible{color:var(--tinte);background:var(--akzent-weich)}
+}
+@media screen and (min-width:621px) and (max-width:1279px){
+.dispo-plan .wm .wm-linien .wm-k1{flex-wrap:wrap;row-gap:2px}
+.dispo-plan .wm .wm-linien .wm-k1 .wm-zeit{flex:1 0 100%;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+.dispo-plan .wm .wm-schicht-tuer>button{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+.dispo-plan .wm .wm-linien .wm-mat>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media screen{
+.dispo-plan .wm .wm-marke{gap:2px}
+}
+@media screen and (max-width:620px){
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen){flex-wrap:wrap;row-gap:var(--sp-2)}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen) .wm-schicht-tuer{flex:1 1 100%;flex-wrap:wrap;gap:var(--sp-2)}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen) .wm-schicht-tuer>.wm-tuer-kopf{flex:1 1 100%}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen) .wm-schicht-tuer>button:not(.wm-tuer-kopf){display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:var(--tap,44px);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);font-weight:700}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen)>.wm-zl-plus{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:var(--tap,44px);margin:0;border-radius:12px}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen)>.wm-zl-plus.wm-zl-loeschen{flex:1 1 calc(50% - var(--sp-1));color:var(--st-gefahr);border-color:var(--st-gefahr-fl);background:var(--flaeche)}
+.dispo-plan .wm .wm-band-tun:not(.wm-blatt-offen)>.wm-mehr{display:none}
+.dispo-plan .wm .wm-zl{flex-wrap:wrap;row-gap:2px}
+.dispo-plan .wm .wm-zl .wm-zl-meta{white-space:nowrap}
+}
+/* ⑤ Le Baustellenkasten ouvert (kasten-N) : pleine largeur comme la grille au-dessus (il était bridé à 980 px) ;
+   « ⚠ Adresse unvollständig » passe sous l'adresse sur une seule ligne au lieu de s'enrouler sur quatre ;
+   dans l'équipe, une pastille ne se coupe plus en deux (« ⚠ » sur une ligne, « >10h » sur l'autre) ;
+   l'Unterkunft tient sur sa ligne, le nom complet reste dans son title. */
+@media screen{
+.dispo-plan .k2-detail{max-width:none}
+.dispo-plan .k2-strip .k2-paar{flex-wrap:wrap}
+.dispo-plan .k2-strip .k2-paar>.gf{flex:1 1 0;min-width:0}
+.dispo-plan .k2-strip .k2-paar>.hint{order:9;flex:1 1 100%;white-space:nowrap;padding-left:calc(21px + var(--sp-2))}
+.dispo-plan .k2-team .wchip{white-space:nowrap}
+.dispo-plan .k2-team .k2-in-uk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dispo-plan .k2-team .uk-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+/* ---- fin ANKER-css-seite-wochenplan ---- */
+/* == ANKER-css-seite-postfach-datencenter == ① Postfach : la phrase d aide des filtres (« Erst „Von
+   Mitarbeitern eingegangen“ … ») occupait une seule case de la grille des champs, 188 px, en serpent de
+   cinq lignes ; elle court maintenant sous les champs, sur toute la largeur. ② Datencenter : le nom de
+   fichier (une seule chaîne sans espace) montait sur quatre lignes dans 182 px ; sa colonne prend 260 px
+   au bureau, la table défile déjà dans son cadre. */
+.ln-mgmt.rf-dispo-postfach .lnp-filter>.lnp-hinweis{grid-column:1/-1}
+@media (min-width:621px){
+ .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:260px}
+}
+/* ---- fin ANKER-css-seite-postfach-datencenter ---- */
+/* == ANKER-css-seite-cockpit == Cockpit de la Disposition : les huit chiffres (Einsätze heute … Warnungen)
+   en une bande à filets au lieu de huit tuiles en deux rangées ; chaque case reste cliquable, le survol
+   la teinte. Le filet est le fond du cadre vu à travers un interstice de 1 px : juste à chaque retour.
+   Au bureau quatre par rangée (4 + 4) ; au téléphone deux. Au téléphone aussi, « Heute im Einsatz » ne
+   coupe plus l heure (« 05:45 – 13:… ») ni le nom de la Baustelle : la colonne de l heure prend sa largeur
+   et le nom passe à la ligne. */
+.shell .dispo-cockpit .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .dispo-cockpit .kpis>.kpi{flex:1 1 200px;min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+.shell .dispo-cockpit .kpis>.kpi.klickbar:hover{background:var(--flaeche-tief);box-shadow:none;transform:none}
+@media (min-width:621px){
+ .shell .dispo-cockpit .kpis>.kpi{flex-basis:calc(25% - 1px)}
+}
+@media (max-width:620px){
+ .shell .dispo-cockpit .kpis>.kpi{flex-basis:calc(50% - 1px)}
+ .shell .dispo-cockpit .heute-zeile{grid-template-columns:auto minmax(0,1fr)}
+ .shell .dispo-cockpit .heute-zeile .time-pill{overflow:visible;text-overflow:clip}
+ .shell .dispo-cockpit .heute-zeile :is(.w150,.grow.fns){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+}
+/* ---- fin ANKER-css-seite-cockpit ---- */
+/* == ANKER-css-seite-wochenbilanz == Wochenübersicht : les neuf chiffres en une bande à filets (quatre par
+   rangée, la dernière rangée s étire) au lieu de neuf tuiles dont la dernière restait seule. */
+.shell .wb-bilanz .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
+.shell .wb-bilanz .kpis>.kpi{flex:1 1 calc(25% - 1px);min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
+@media (max-width:620px){
+ .shell .wb-bilanz .kpis>.kpi{flex-basis:calc(50% - 1px)}
+}
+/* ---- fin ANKER-css-seite-wochenbilanz ---- */
 `;
