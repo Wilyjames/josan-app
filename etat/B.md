@@ -1481,3 +1481,9 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B1-r8 : + Sakra fixe 390 (spécificité) + FAB blanc. B3 : stop vitest complet, + fx90 titres Anfragen. B.gs : + alias.
 - k5 f8d5 ACCEPTÉ cets ; B.dispo 2c6e ACCEPTÉ css ; B1-r7 porte ✓ (390 4,73 / bureau 3,45).
 - 12:51Z : B.k5-f RENDU k5 847f9c7744 / dispo 561e628e7f relayé cets/css/A → ARCHIVÉE. B.gs 0961890dc5 partiel (casse ok ; alias + base 1c0e dus) → non relayé, relance. DÉCIDÉ B : registerSaat.js = semis (à confirmer cets).
+
+## 12:54Z — SYNCHRONISATION
+- cets p5yd : B1 fdd4 REJ n0→x44 (dans B1-r8) ; SANS_DEFAUT MaTeamHeld validé ; conflit App.jsx B1×2b → A (union documentée).
+- aud-droits lk6k : E8 a8603 ACCEPTÉ staging ; prod après bancs Z/G (B.ks3-f). C feux verts staging 270700 + 270500.
+- k4 hjw7 : trait 1 px (calc(--sp-1)/4) c1 L32 + c2 L61 → B.c1-g.
+- 5 fenêtres relancées : B1-r8, B3 (échéance 13:06Z), B.ks3-f, B.c1-g, B.gs.
