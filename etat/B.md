@@ -1241,3 +1241,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:10Z
 - B2-fix livré ad00a999b4 (vérifié origin : App 22520, 0 suppression maDesign2) ; RENDU C.rel-k4 ; A informé. Archiver après ACCEPTÉ.
+
+## 07:14Z
+- B.dispo livré : saldo-wochenplan 37a338d7b3 + mein-konto d3556c9709 (sur d688) ; RENDU C.rel-css. Décision B : borne 300 px + poignée .wm-resize retirées (419p 1b). A informé.
