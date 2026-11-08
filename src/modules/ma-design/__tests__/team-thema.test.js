@@ -14,8 +14,10 @@ const regel = (sel) => { const i = css.indexOf(`${TEAM} ${sel}`); return i < 0 ?
 
 describe("Team · les jetons --mx-team-* lus par la coque", () => {
   it("① héros, Anträge & Belege, pastilles, pilule active", () => {
-    expect(regel(".mx-hero")).toMatch(/135deg,var\(--mx-team-held-a\),var\(--mx-team-held-b\)/);   // A 10:03Z : foncé en haut à gauche
-    expect(regel(".mx-einr")).toMatch(/var\(--mx-team-aktion-a\),var\(--mx-team-aktion-b\)/);
+    // A 10:03Z : foncé en haut à gauche. Essai 4 (plafond des dégradés, Wilfrid 14:00Z) : sans dégradé — fond held-b,
+    // et held-a posé en haut à gauche par une ombre intérieure (décalage positif x et y).
+    expect(regel(".mx-hero")).toMatch(/background:var\(--mx-team-held-b\);box-shadow:inset calc\(var\(--sp-7\) \* 2\) calc\(var\(--sp-7\) \* 2\)[^,]*var\(--mx-team-held-a\)/);
+    expect(regel(".mx-einr")).toMatch(/background:var\(--mx-team-aktion-b\);[^}]*box-shadow:inset 0 calc[^,]*var\(--mx-team-aktion-a\)/);   // aktion-a en haut
     expect(regel(".mx-ub")).toMatch(/background:var\(--mx-team-zahl\)/);
     expect(regel(".mx-ub.mx-neu")).toMatch(/var\(--mx-team-neu\)/);
     expect(regel('.mx-tseg button[aria-pressed="true"]')).toMatch(/var\(--mx-team-pille-aktiv\)/);
