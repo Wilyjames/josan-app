@@ -19,7 +19,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
     <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe">
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><I id="zurueck" /></button>
-        <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
+        <span className="mx-cav lg mx-b2-c-muted"><I id="gruppe" /></span>
         <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
         <button type="button" className="mx-ib0" aria-label="Info zur Gruppe" data-a="w-ginfo" onClick={onInfo}><I id="info" /></button>
       </div>
@@ -67,7 +67,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
       {infoOffen && (
         <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Info" data-a="sheet">
           <div className="mx-sh-h">
-            <span className="mx-cav lg" style={{ "--c": "var(--tx-muted)" }}><I id="gruppe" /></span>
+            <span className="mx-cav lg mx-b2-c-muted"><I id="gruppe" /></span>
             <span><b>{a.name}</b><small>{a.infoUntertitel} · {a.mitgliederZahl}</small></span>
             <button type="button" className="mx-x" aria-label="Schließen" onClick={onInfoZu}><I id="zu" /></button>
           </div>
@@ -75,7 +75,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
             <div>
               {a.mitglieder.map((m, i) => (
                 <div className="mx-sub" key={m.id || i}>
-                  <span className="mx-cav t" style={{ "--c": m.ich ? "var(--mx-gold-tief)" : "var(--st-info)" }}>{m.kuerzel}</span>
+                  <span className={"mx-cav t " + (m.ich ? "mx-b2-c-ich" : "mx-b2-c-info")}>{m.kuerzel}</span>
                   <span className="mx-tx"><b>{m.name}</b>{m.rolle && <small>{m.rolle}</small>}</span>
                 </div>
               ))}
@@ -83,7 +83,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
             {verlassenHinweis && <div className="mx-b2-grund" role="status">{verlassenHinweis}</div>}
           </div>
           <div className="mx-sh-f">
-            <button type="button" className="mx-btn line" style={{ color: "var(--st-gefahr)" }} data-a="w-gleave" data-v={a.id}
+            <button type="button" className="mx-btn line mx-b2-gefahr" data-a="w-gleave" data-v={a.id}
               aria-disabled={!a.verlassen.aktiv} title={a.verlassen.aktiv ? undefined : a.verlassen.grund} onClick={onVerlassen}>{"Gruppe verlassen"}</button>
           </div>
         </div>
