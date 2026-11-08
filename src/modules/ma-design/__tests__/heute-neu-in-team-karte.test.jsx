@@ -6,7 +6,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NeuInTeamKarte, neuZeit, neuAvatar } from "../MaHeute.jsx";
+import { NeuInTeamKarte } from "../MaHeute.jsx";
+import { neuZeit, neuAvatar } from "../neuInTeamAnzeige.js";
 
 const jetzt = new Date("2026-11-09T05:40:00Z");   // Mo. 06:40 Berlin
 const eintraege = [

@@ -37,6 +37,7 @@ import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
+import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -384,15 +385,6 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
 // en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
-const berlinTagIso = (d) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
-export function neuZeit(ts, jetzt = new Date()) {
-  const d = ts ? new Date(ts) : null; if (!d || isNaN(d)) return "";
-  const g = new Date(jetzt.getTime() - 86400000);
-  if (berlinTagIso(d) === berlinTagIso(jetzt)) return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
-  if (berlinTagIso(d) === berlinTagIso(g)) return tt("gestern");
-  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
-}
-export const neuAvatar = (m) => (m.art === "dispo" ? "D" : initialen(m.wer) || "•");
 export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, jetzt = null }) {
   const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   return (
