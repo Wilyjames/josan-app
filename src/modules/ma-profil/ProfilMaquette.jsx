@@ -128,7 +128,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       .then((l) => { if (lebt) setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId)); }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
-  if (!me) return <div className="mx-page mx-pf-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
+  if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
 
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
@@ -322,10 +322,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-foto" key={"foto" + bump}>
       <Kopf n="☺" t="PROFILFOTO" />
       <div className="mx-pfs-b">
-        <div className="mx-pf-foto">
+        <div className="mx-prof-foto">
           {foto ? <span className="mx-av xl img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mx-av xl">{initials(me.name || "")}</span>}
           <div>
-            <div className="mx-pf-ac">
+            <div className="mx-prof-ac">
               <label className="mx-btn line sm2" title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
@@ -345,7 +345,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-folgen" key="folgen">
       <Kopf n="📱" t={tt("JOSAN FOLGEN")} sub="Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr." />
       <div className="mx-pfs-b">
-        <div className="mx-pf-soc">
+        <div className="mx-prof-soc">
           {soc.facebook && <button className="mx-btn line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
           {soc.instagram && <button className="mx-btn line" onClick={() => oeffnen(soc.instagram)}>Instagram</button>}
           {soc.tiktok && <button className="mx-btn line" onClick={() => oeffnen(soc.tiktok)}>TikTok</button>}
@@ -376,14 +376,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
       <Kopf n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
       <div className="mx-pfs-b">
-        <div className="mx-pf-fr">
+        <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Startpunkt / Adresse")}
             <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
           </label>
           <button className="mx-btn line sm2" {...gesperrt} onClick={saveStart}>{tt("Speichern")}</button>
         </div>
-        <div className="mx-pf-fr">
+        <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Telefon")}
             <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
@@ -417,7 +417,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <span className={"mx-mst " + c}>{lab}</span>
           </div>;
         }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
-        <div className="mx-pf-add">
+        <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Bezeichnung (z. B. Sehtest G25)")}
             <input id="nwN" value={qn} onChange={(e) => setQn(e.target.value)} {...nurLesenFeld} />
@@ -447,7 +447,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {meineUw === null ? <div className="mx-none">{tt("wird geladen …")}</div>
           : !meineUw.ok ? <div className="mx-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
           : !meineUw.zeilen.length ? <div className="mx-none" data-uw-stand="keine">{tt("Noch keine Unterweisung eingetragen.")}</div>
-          : meineUw.zeilen.map((z) => <div className="mx-mat mx-pf-u" key={z.id}>
+          : meineUw.zeilen.map((z) => <div className="mx-mat mx-prof-u" key={z.id}>
           <span className="mx-tx">
             <b>{z.thema || tt("Unterweisung")}</b>
             <small style={{display: "block"}}>{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
@@ -460,14 +460,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-anz" key="anz">
       <Kopf n="🎨" t="ANZEIGE" sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas." />
       <div className="mx-pfs-b">
-        <div className="mx-pf-row">
+        <div className="mx-prof-row">
           <span>{tt("Hell oder dunkel")}</span>
           <span className="mx-seg">
             <button aria-pressed={ui.theme !== "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "hell" })}>Hell</button>
             <button aria-pressed={ui.theme === "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "dunkel" })}>Dunkel</button>
           </span>
         </div>
-        <div className="mx-pf-row">
+        <div className="mx-prof-row">
           <span>{tt("Schriftgröße")}</span>
           <span className="mx-seg">
             <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
@@ -475,13 +475,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
           </span>
         </div>
-        <div className="mx-pf-row">
+        <div className="mx-prof-row">
           <span>{tt("Schriftart")}</span>
           <select id="pfFont" className="mx-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
             {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
           </select>
         </div>
-        <div className="mx-pf-row">
+        <div className="mx-prof-row">
           <small className="mx-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
           <button className="mx-btn line sm2" onClick={wieImHaus}>Wie im Haus</button>
         </div>
@@ -491,7 +491,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall" key="notf">
       <Kopf n="🌐" t={"GEBURTSTAG & NOTFALLKONTAKT"} />
       <div className="mx-pfs-b">
-        <div className="mx-pf-fr">
+        <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Geburtstag")}
             <input id="pfGeb" type="date" ref={refGeb} defaultValue={me.geburtstag || ""} {...nurLesenFeld} />
@@ -561,7 +561,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {tt("Wiederholen")}
           <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
         </label>
-        <div className="mx-pf-row">
+        <div className="mx-prof-row">
           <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
           <small className="mx-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
         </div>
@@ -592,7 +592,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <div className="mx-none">— kein Fahrzeug —</div>
             {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
           </>}
-        {anfrage ? <div className="mx-pf-add">
+        {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}
             <select id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
@@ -652,8 +652,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             ...Object.entries(f.absagen || {}).filter(([, x]) => x !== eigeneAbsage).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
             ...Object.entries(f.empfangZurueckgezogen || {}).filter(([, x]) => x !== eigenZurueck).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
           ].filter((x) => x && (x.name || x.grund));
-          return <div className="mx-pf-fg" key={f.id}>
-            <div className="mx-pf-fgh">
+          return <div className="mx-prof-fg" key={f.id}>
+            <div className="mx-prof-fgh">
               <b>{tag(f.datum) + " · " + (f.baustelle || "—")}</b>
               <span className={"mx-mst " + mc}>{ml}</span>
             </div>
@@ -674,7 +674,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       </div>
     </section>);
   const fuss = (
-    <div className="mx-pf-foot" key="fuss">
+    <div className="mx-prof-foot" key="fuss">
       {!viewAs && typeof onTutorial === "function" && <button className="mx-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>Ersteinrichtung ansehen (erste Anmeldung)</button>}
       {!viewAs && typeof onProfilwahl === "function" && <button className="mx-lnk" data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}
       {typeof onAbmelden === "function" && <button className="mx-btn line full" onClick={onAbmelden}>{viewAs ? tt("Zurück zur Disposition") : "Abmelden"}</button>}
@@ -684,8 +684,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   return (
     <>
       {buero
-        ? <div className="mx-page mx-pf-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
-        : <div className="mx-page mx-pf-page">{A}{B}{fuss}<div style={{height: "6px"}} /></div>}
+        ? <div className="mx-page mx-prof-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
+        : <div className="mx-page mx-prof-page">{A}{B}{fuss}<div style={{height: "6px"}} /></div>}
       {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
       {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
     </>

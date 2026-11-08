@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 529f8aaf58..d4c272d792 100644
+index 529f8aaf58..f09f1faa26 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -651,7 +651,7 @@ const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m
@@ -7,7 +7,7 @@ index 529f8aaf58..d4c272d792 100644
  // gemessen », jamais une Mappe vide.
  const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
 -const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
-+const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx"));   // MA-C1 (jetons A cklk/7y0p) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
++const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx"));   // MA-C1 (jetons A cklk/7y0p/j8ie) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
  // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
  // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
  // ce barrel est importé EN DUR plus bas (l.262, pour les seeds et les portes),
