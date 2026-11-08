@@ -25,5 +25,5 @@ Forme servie à B3 : `rpc("kraftstoff_anfrage_nummern_lesen", { p_ids })` →
 - RENDU (fusion fcb152fd5a) : 250500–250800 identiques à la base, 250900 seul neuf ; bancs 49/49, chaîne rc 0.
 - RENDU k5-r : fusion claude/ma-design e3280666c5 + coord/hotfix-accueil 789859abbb ; .brk-ic/.mtk-ic = var(--mx-ic-m) ;
   banc ma-design/__tests__/ma-v22-k5-icone-18px.test.js 3/3, mutant (--fs-xl) rouge 2/3 ; ESLint 0 ; invariants 22520/1901/21440.
-- REPRENDRE ICI : porte bandes 120 px + tol3 de uk-leerstand/uk-freigabe : pas de maquette palette dans le dépôt (écrans serveur) ;
+- REPRENDRE ICI : k5-r2 livré (36 px → calc(--sp-6 + --sp-1), banc + mutant) ; porte bandes 120 px + tol3 de uk-leerstand/uk-freigabe : attendre la décision de B.
   attendre la décision de B. Verdict de 250700 D/P (34qt) toujours attendu.
