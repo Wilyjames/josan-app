@@ -48,6 +48,10 @@
 -- DROITS : tout SECURITY DEFINER, search_path '' ; exécutable par PERSONNE
 --  (revoke public, anon, authenticated, service_role). Aucun droit neuf.
 --
+-- DELTA C.rel-trig (jzqg) : une clé PRÉSENTE dont le JSON est illisible (plan:index,
+--   une plan:week:* à venir, state:unterkunft_zuordnungen, state:unterkunft_regeln)
+--   fait sortir avec { fehler } AVANT la règle et le retrait, comme app:stammdaten ;
+--   une clé ABSENTE reste « rien ».
 -- Banc : src/__tests__/ma-heute-srv/uk-bedarf-server-pglite.test.js
 --  (UKB_MUTANT=1 règle fern/mittel ; =2 retrait ôté ; =3 CHECK ôté).
 --
@@ -343,8 +347,11 @@ declare
 begin
   perform set_config('josan.intern', 'on', true);   -- la garde des colonnes laisse passer le serveur lui-même
   -- plan:index, puis les semaines à venir seulement (BORNE : une semaine finie n'est pas lue)
+  -- C.rel-trig (jzqg) : une clé PRÉSENTE dont le JSON est illisible fait sortir AVANT
+  -- la règle et le retrait (comme app:stammdaten) ; une clé ABSENTE reste « rien ».
   select s.value into v_roh from public.app_state s where s.key = 'plan:index';
-  begin v_index := v_roh::jsonb; exception when others then v_index := null; end;
+  begin v_index := v_roh::jsonb; exception when others then
+    return jsonb_build_object('fehler', 'plan:index illisible', 'wochen', 0); end;
   if jsonb_typeof(v_index) = 'array' then
     for v_tag in select x #>> '{}' from jsonb_array_elements(v_index) x where jsonb_typeof(x) in ('string', 'number') loop
       -- le lundi d'abord, sans déplier la semaine (le JSON entier ne se lit que si elle est à venir)
@@ -353,7 +360,8 @@ begin
       v_mon := null;
       v_mon := public._uk_js_berlin_tag(substring(v_roh from '"monday"\s*:\s*"([^"]*)"'));
       continue when v_mon is not null and v_mon + 6 < v_heute;
-      begin v_w := v_roh::jsonb; exception when others then continue; end;
+      begin v_w := v_roh::jsonb; exception when others then
+        return jsonb_build_object('fehler', 'plan:week:' || v_tag || ' illisible', 'wochen', jsonb_array_length(v_wochen)); end;
       continue when jsonb_typeof(v_w) <> 'object';
       v_wochen := v_wochen || jsonb_build_array(v_w);
     end loop;
@@ -361,9 +369,11 @@ begin
   select s.value into v_lesen from public.app_state s where s.key = 'app:stammdaten';
   begin v_sd := v_lesen::jsonb; exception when others then v_sd := null; end;
   select s.value into v_lesen from public.app_state s where s.key = 'state:unterkunft_zuordnungen';
-  begin v_zuo := v_lesen::jsonb -> 'zuordnungen'; exception when others then v_zuo := null; end;
+  begin v_zuo := v_lesen::jsonb -> 'zuordnungen'; exception when others then
+    return jsonb_build_object('fehler', 'state:unterkunft_zuordnungen illisible', 'wochen', jsonb_array_length(v_wochen)); end;
   select s.value into v_lesen from public.app_state s where s.key = 'state:unterkunft_regeln';
-  begin v_reg := v_lesen::jsonb; exception when others then v_reg := null; end;
+  begin v_reg := v_lesen::jsonb; exception when others then
+    return jsonb_build_object('fehler', 'state:unterkunft_regeln illisible', 'wochen', jsonb_array_length(v_wochen)); end;
   -- comme UnterkunftWaechter : sans Stammdaten ni Zuordnungen lisibles, on n'émet ni ne retire RIEN
   if jsonb_typeof(v_sd) is distinct from 'object' then
     return jsonb_build_object('fehler', 'app:stammdaten illisible', 'wochen', jsonb_array_length(v_wochen));

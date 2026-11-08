@@ -24,6 +24,12 @@
 //  Hors de l'heure de Berlin (TZ du banc ≠ Europe/Berlin), « aujourd'hui » des deux côtés
 //  peut différer autour de minuit : les bancs tournent en TZ=Europe/Berlin.
 //  MUTANT UKB_MUTANT=1 (la règle compte « nah » au lieu de « fern ») : ① tombe.
+//  Delta C.rel-trig (jzqg), dans le monde 250800 :
+//   ⑦ U6 : le tick redéfini mène AUSSI la relance Tank (bloc ks) — UKB_MUTANT=U6 (bloc ks ôté) : ⑦ tombe
+//   ⑧ U4 : le retrait ne touche que sa famille (typ ET préfixe) — UKB_MUTANT=U4 : ⑧ tombe
+//   ⑨ U5 : retrait par paire (empfaenger, quelle) — UKB_MUTANT=U5 (quelle seule) : ⑨ tombe
+//   ⑩ U7 : limite exacte lundi + 6 = aujourd'hui (Berlin) — UKB_MUTANT=U7 (+7) : ⑩ tombe
+//   ⑪ clé présente au JSON illisible → { fehler }, 0 retrait — UKB_MUTANT=J (plan:index illisible = absent) : ⑪ tombe
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -154,6 +160,12 @@ beforeAll(async () => {
   if (process.env.UKB_MUTANT === "1") await mutant("public._uk_bedarf_soll(jsonb,jsonb,jsonb,jsonb,date)", "v_stufe = 'fern' or", "v_stufe = 'nah' or");
   if (process.env.UKB_MUTANT === "2") await mutant("public.uk_bedarf_fuehren()", "set zurueckgezogen_am = now()", "set zurueckgezogen_am = n.zurueckgezogen_am");
   if (process.env.UKB_MUTANT === "3") await q("alter table public.waechter_uhr drop constraint waechter_uhr_nur_gefuehrte");
+  // C.rel-trig (jzqg) : U4 à U7, et la garde du JSON illisible
+  if (process.env.UKB_MUTANT === "U6") await mutant("public.waechter_uhr_ticken()", "if 'ks-beleg-mahnung' = any (u.uebernommen) then", "if false then");
+  if (process.env.UKB_MUTANT === "U4") await mutant("public.uk_bedarf_fuehren()", "where n.typ = 'unterkunft_bedarf_offen'\n     and n.quelle_id like 'uk-bedarf:%'\n     and n.zurueckgezogen_am is null", "where n.zurueckgezogen_am is null");
+  if (process.env.UKB_MUTANT === "U5") await mutant("public.uk_bedarf_fuehren()", "s.empfaenger = n.empfaenger_id and s.quelle = n.quelle_id", "s.quelle = n.quelle_id");
+  if (process.env.UKB_MUTANT === "U7") await mutant("public.uk_bedarf_fuehren()", "v_mon + 6 < v_heute", "v_mon + 7 < v_heute");
+  if (process.env.UKB_MUTANT === "J") await mutant("public.uk_bedarf_fuehren()", "exception when others then\n    return jsonb_build_object('fehler', 'plan:index illisible', 'wochen', 0); end;", "exception when others then v_index := null; end;");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -270,4 +282,86 @@ describe("uk-bedarf · le serveur mène « Unterkunft-Bedarf offen »", () => {
       for (const f of fns)
         expect((await q(`select has_function_privilege('${r}', '${f}', 'execute') v`))[0].v, r + " " + f).toBe(false);
   });
+
+  it("⑦ (U6) dans le monde 250800, le tick mène AUSSI la relance Tank", async () => {
+    await welt();
+    const MA = "00000000-0000-4000-8000-0000000b7003";
+    await q("insert into auth.users (id, email) values ($1, 'ma@ukb.test') on conflict do nothing", [MA]);
+    await q("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, 'ma@ukb.test', 'mitarbeiter', 'm-1', 'Anna Muster', true) on conflict (id) do nothing", [MA]);
+    const vor4 = new Date(Date.now() - 4 * 86400000).toISOString();
+    await kv("state:fuelreq", { anfragen: [{ id: "a-uk", maId: "m-1", name: "Anna Muster", status: "angenommen", betragFreigegeben: 40 }],
+      transaktionen: [{ id: "t-uk", anfrageId: "a-uk", betrag: 40, gesendetAm: vor4 }], belege: [], rueckzahlungen: [], lohnabzuege: [], bewegungen: [], chats: [], konten: {}, verbrauchRegeln: {} });
+    await q("update public.waechter_uhr set aktiv = true, uebernommen = array['ks-beleg-mahnung', 'uk-bedarf'] where id = 1");
+    expect((await q("select public.waechter_uhr_ticken() r"))[0].r).toBe("gelaufen");
+    const ks = await q("select zurueckgezogen_am z from public.notifications where typ = 'tankbeleg_mahnung' and quelle_id = 'ks-beleg-mahnung:a-uk:3' and empfaenger_id = $1", [MA]);
+    expect(ks.length, "la relance Tank due est posée par le tick de 250800").toBe(1);
+    expect(ks[0].z).toBeNull();
+    expect((await glocken()).filter((x) => x.zurueckgezogen_am === null).length, "et uk-bedarf aussi").toBe(6);
+    await q("update public.waechter_uhr set uebernommen = '{}', aktiv = false where id = 1");
+  });
+
+  it("⑧ (U4) le retrait ne touche que sa famille", async () => {
+    await welt();
+    await q("select public.uk_bedarf_fuehren()");
+    await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id) values
+      ($1, 'dispo:unterkunft', 'nachricht', 'info', 'Andere Familie', 'x', 'uk-bedarf:fremd:1'),
+      ($1, 'dispo:unterkunft', 'unterkunft_bedarf_offen', 'info', 'Anderer Präfix', 'x', 'uk-anders:1')`, [UK]);
+    await q("select public.uk_bedarf_fuehren()");
+    const leben = async (quelle, wer) => (await q("select zurueckgezogen_am z from public.notifications where quelle_id = $1 and empfaenger_id = $2", [quelle, wer]))[0];
+    expect((await leben("uk-bedarf:fremd:1", UK)).z, "autre typ, même préfixe").toBeNull();
+    expect((await leben("uk-anders:1", UK)).z, "même typ, autre préfixe").toBeNull();
+    expect((await leben("uk-bedarf:einsatzleiter:bs-nord", EL)).z, "la cloche encore due d'un autre destinataire").toBeNull();
+  });
+
+  it("⑨ (U5) un destinataire retiré de glocke_empfaenger : SA ligne est retirée, l'autre reste", async () => {
+    await welt();
+    const UK2 = "00000000-0000-4000-8000-0000000b7004";
+    await q("insert into auth.users (id, email) values ($1, 'uk2@ukb.test') on conflict do nothing", [UK2]);
+    await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'uk2@ukb.test', 'disposition', 'unterkunft', 'Ulla Unterkunft', true) on conflict (id) do update set aktiv = true", [UK2]);
+    await q("select public.uk_bedarf_fuehren()");
+    const nord = async (wer) => (await q("select zurueckgezogen_am z from public.notifications where quelle_id = 'uk-bedarf:unterkunft:bs-nord' and empfaenger_id = $1", [wer]))[0];
+    expect((await nord(UK)).z).toBeNull();
+    expect((await nord(UK2)).z).toBeNull();
+    await q("update public.profiles set aktiv = false where id = $1", [UK2]);
+    await q("select public.uk_bedarf_fuehren()");
+    expect((await nord(UK2)).z, "UK2 : retirée").not.toBeNull();
+    expect((await nord(UK)).z, "UK : reste").toBeNull();
+  });
+
+  it("⑩ (U7) la limite exacte, en heure de Berlin : lundi + 6 = aujourd'hui est lue, lundi + 7 ne l'est pas", async () => {
+    const woche = (tag, mon) => ({ tag, monday: mondayIso(mon), blocks: [{ a: "", t: tage(() => "BS Rand"), d: tage(() => null), p: [tage(() => P("Fern Fritz"))] }] });
+    await kv("plan:week:w-rand6", woche("w-rand6", tagPlus(HEUTE, -6)));
+    await kv("plan:week:w-rand7", woche("w-rand7", tagPlus(HEUTE, -7)));
+    await kv("plan:index", ["w-rand6"]);
+    expect((await q("select public.uk_bedarf_fuehren() r"))[0].r.wochen, "lundi + 6 = aujourd'hui").toBe(1);
+    await kv("plan:index", ["w-rand7"]);
+    expect((await q("select public.uk_bedarf_fuehren() r"))[0].r.wochen, "lundi + 7 = aujourd'hui").toBe(0);
+    await welt();
+    await q("select public.uk_bedarf_fuehren()");
+  });
+
+  it("⑪ une clé PRÉSENTE au JSON illisible fait sortir avant la règle et le retrait ; une clé absente reste « rien »", async () => {
+    await welt();
+    await q("select public.uk_bedarf_fuehren()");
+    const vivantes = async () => (await glocken()).filter((x) => x.zurueckgezogen_am === null && x.quelle_id.startsWith("uk-bedarf:")).map((x) => x.quelle_id + "|" + x.empfaenger_id).sort();
+    const avant = await vivantes();
+    expect(avant.length).toBe(6);
+    const roh = (k, v) => q("update public.app_state set value = $2 where key = $1", [k, v]);
+    for (const [k, fehler] of [["plan:index", "plan:index illisible"], ["plan:week:w-jetzt", "plan:week:w-jetzt illisible"],
+      ["state:unterkunft_zuordnungen", "state:unterkunft_zuordnungen illisible"]]) {
+      await welt();
+      await roh(k, "{kaputt");
+      const r = (await q("select public.uk_bedarf_fuehren() r"))[0].r;
+      expect(r.fehler, k).toBe(fehler);
+      expect(r, k).not.toHaveProperty("zurueckgezogen");
+      expect(await vivantes(), k + " : 0 retrait, 0 cloche neuve").toEqual(avant);
+    }
+    // une clé ABSENTE reste « rien » : sans Zuordnungen, la règle court (et rien ne couvre)
+    await welt();
+    await q("delete from public.app_state where key = 'state:unterkunft_zuordnungen'");
+    expect((await q("select public.uk_bedarf_fuehren() r"))[0].r).not.toHaveProperty("fehler");
+    await welt();
+    await q("select public.uk_bedarf_fuehren()");
+  });
+
 });
