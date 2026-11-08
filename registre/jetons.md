@@ -87,3 +87,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 23:08Z · A → B.k6 (vgd3) : App.jsx L21432 (einreichen du MaChatSchichten, segment fd), sur place, 22520.
 - 07.11/08.11 00:45Z · A → B : plage de migrations 20261108240000-240999 (chat Team Dispo, part serveur team-app).
 - 08.11 00:56Z · A → B.ma2 : migration 20261108220400 (conservation vocaux 90 j, archivage).
+- 08.11 01:40Z · A → MA-DESIGN-3 (session_016ocQJZHiV2hatdXDpCd7V3, claude/ma-design-3) : App.jsx L738 (import MaTabIcon en fin de ligne), L19914, L19916 (barre du bas mq-tabbar, MaTabIcon, aria-current), sur place, 22520. Les anciens jetons barre L19915-20 de la fenêtre MA sont consommés (déployés).
