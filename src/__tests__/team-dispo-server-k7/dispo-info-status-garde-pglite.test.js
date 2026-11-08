@@ -12,6 +12,7 @@
 //  Mutants à la fin (chacun tué). Rouge sans 260960 (①, ④). Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
 import { weltAufbauen, als, eins, code, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
@@ -38,6 +39,8 @@ describe("Profil « Info » : le statut choisi d'un profil Dispo", () => {
     expect(Date.parse(s.bis)).toBe(Date.parse(bis));
     const l = await lesen("eva");
     expect(l).toEqual([{ id: KONTEN.tom.sub, wer: "Tom", status: { text: "Auf der Baustelle", emoji: "🚧", bis: s.bis } }]);
+    expect(Object.keys(l[0]).sort()).toEqual(["id", "status", "wer"]);              // jamais un autre champ (B, accord 260960)
+    expect(Object.keys(l[0].status).sort()).toEqual(["bis", "emoji", "text"]);
     // la clé brute reste fermée à Eva : seule la lecture étroite passe
     expect(await als(db, "eva", async () => (await eins(db, "select public.app_state_lesbar('state:dispoprofiles') l")).l)).toBe(false);
   });
@@ -59,6 +62,19 @@ describe("Profil « Info » : le statut choisi d'un profil Dispo", () => {
     expect(a[KONTEN.eva.email].status.text).toBe("Im Büro");
     expect(await als(db, "anna", () => code(db.query("select public.dispo_status_setzen('x')")))).toBe("42501");
     expect(await eins(db, "select has_function_privilege('anon', 'public.dispo_status_setzen(text, text, timestamptz)', 'execute') n")).toEqual({ n: false });
+  });
+
+  it("⑤ viewAs : aucun écran ne lit dispo_status_lesen aujourd'hui — un branchement devra passer par la garde viewAs", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const fichiers = [];
+    const parcourir = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") parcourir(f); }
+      else if (/\.(jsx?|mjs)$/.test(e.name) && fs.readFileSync(f, "utf8").includes("dispo_status_lesen")) fichiers.push(f);
+    } };
+    parcourir(path.join(process.cwd(), "src"));
+    expect(fichiers).toEqual([]);
   });
 
   it("④ MA, Testkonto, désactivé : null ; statut expiré caché ; jamais d'e-mail", async () => {
