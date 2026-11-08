@@ -21,7 +21,6 @@ import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
 import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
-import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
 import { startKw } from "../../lib/smart/startseite.js";
@@ -92,10 +91,11 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase }) {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
   }
-  if (phase === "nach") return null;
+  // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
+  if (phase === "nach" || nurLesen) return null;
   const tagFehler = checkinTagFehler(schicht.dd);
-  return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={nurLesen || !!tagFehler || sa.laedt}
-    title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
+  return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
+    title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)}
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
@@ -121,7 +121,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       {ph.prozent > 0 ? <div className="mx-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div> : null}
       <div className="mx-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
-          ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} title={!onUnterschrift ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onUnterschrift || undefined}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button>
+          ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
@@ -142,9 +142,10 @@ export function HeldFrei({ jetzt, naechste = null, fristHeute = null, onPlan = n
       <h2>{tt("Heute frei")}</h2>
       <p className="mx-hp" data-anker="heute.frei.frist" data-n={fristHeute == null ? "" : fristHeute}>
         {tt("Erhol dich gut.")}{fristHeute === 0 ? ` ${tt("Nichts mit Frist heute.")}` : fristHeute > 0 ? ` ${fristHeute} ${tt("mit Frist heute")}.` : ""}</p>
-      {naechste ? <div className="mx-acts">
-        <button type="button" className="mx-btn glass" data-anker="start.ma.naechste" disabled={!onPlan} title={!onPlan ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onPlan || undefined}>
-          <Ic n="plan" />{tt("Nächste Schicht")}: {text}</button></div> : null}
+      {naechste && onPlan ? <div className="mx-acts">
+        <button type="button" className="mx-btn glass" data-anker="start.ma.naechste" onClick={onPlan}>
+          <Ic n="plan" />{tt("Nächste Schicht")}: {text}</button></div>
+        : naechste ? <p className="mx-hp" data-anker="start.ma.naechste">{tt("Nächste Schicht")}: {text}</p> : null}
     </section>);
 }
 
@@ -155,15 +156,18 @@ export function AushaengeKarte({ offen = null, onLesen = null }) {
     <section className="mx-card" data-anker="sakra-mappe-aushaenge">
       <div className="mx-sec-h"><h3>{tt("Aushänge zu bestätigen")}</h3><small data-anker="sakra-mappe-aushaenge-anzahl">{offen.length}</small></div>
       <div className="mx-rows">
-        {offen.map((a) => (
-          <button type="button" key={a.id} className="mx-row" data-anker="sakra-mappe-aushang" data-aushang={a.id} data-grund={a.grund}
-            disabled={!onLesen} title={!onLesen ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onLesen || undefined}>
+        {offen.map((a) => {
+          // Sans porte (viewAs), la ligne reste LISIBLE mais n'est plus un bouton (A 16:11Z : absent, pas grisé).
+          const inhalt = (<>
             <span className="mx-ri"><Ic n="mega" /></span>
             <span className="mx-tx"><b>{a.titel || tt("Aushang")}</b>
               <small>{[a.grund === "geaendert" ? tt("geändert seit deiner Bestätigung") : null, a.autor || null,
-                a.gueltigBis ? `${tt("gültig bis")} ${a.gueltigBis}` : null].filter(Boolean).join(" · ") || tt("noch nicht bestätigt")}</small></span>
-            <span className="mx-cnt u">{tt("Lesen")}</span><Ic n="chev" />
-          </button>))}
+                a.gueltigBis ? `${tt("gültig bis")} ${a.gueltigBis}` : null].filter(Boolean).join(" · ") || tt("noch nicht bestätigt")}</small></span></>);
+          return onLesen
+            ? <button type="button" key={a.id} className="mx-row" data-anker="sakra-mappe-aushang" data-aushang={a.id} data-grund={a.grund} onClick={onLesen}>
+              {inhalt}<span className="mx-cnt u">{tt("Lesen")}</span><Ic n="chev" /></button>
+            : <div key={a.id} className="mx-row" data-anker="sakra-mappe-aushang" data-aushang={a.id} data-grund={a.grund}>{inhalt}</div>;
+        })}
       </div>
     </section>);
 }
@@ -198,12 +202,14 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
           <div className={"mx-grp-l" + (G.ton ? " " + G.ton : "")}>{tt(G.wort)}</div>
           {G.liste.map((z) => {
             const [ic, col] = zeileBild(z.id);
-            return (
-              <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} disabled={!z.tuer} title={!z.tuer ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={z.tuer || undefined}>
+            const inhalt = (<>
                 <span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>
                 <span className="mx-tx"><b>{z.zahl ? `${z.zahl} ` : ""}{tt(z.verb)}</b>{z.sub ? <small>{z.sub}</small> : null}</span>
-                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}
-              </button>);
+                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}</>);
+            // Sans porte (viewAs) : la ligne se lit, elle n'est pas un bouton grisé (A 16:11Z).
+            return z.tuer
+              ? <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} onClick={z.tuer}>{inhalt}</button>
+              : <div key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id}>{inhalt}</div>;
           })}
         </div>)) : <p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p>}
       {erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
@@ -213,7 +219,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
 // Le titre d'un document : le mot et le code de la Baustelle (« Leistungsnachweis · BS-021 », heute-*.png) ; sans code,
 // le nom tel qu'il est.
 const bsKurz = (b) => { const m = /\bBS-\d+\b/.exec(String(b || "")); return m ? m[0] : String(b || ""); };
-export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
+export function ZurUnterschriftKarte({ zu = null, onDokument = null, nurLesen = false }) {
   if (!zu || !zu.gemessen || !Array.isArray(zu.liste) || !zu.liste.length) return null;
   const n = zu.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN).length;
   return (
@@ -233,8 +239,8 @@ export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
                 {d.art === ZU_ART.WARTET ? <span className="mx-zu-h" data-anker="sakra-mappe-zu-wartet">{tt("Deine Unterschrift folgt, sobald diese Pflichtangaben vorliegen:")} {(d.fehlt || []).map((f) => tt(f)).join(", ")}</span> : null}
                 {d.art === ZU_ART.KENNTNIS ? <span className="mx-zu-h" data-anker="sakra-mappe-zu-kenntnis">{tt("Nur zur Information: keine Unterschrift von dir auf diesem Dokument.")}</span> : null}
               </span>
-              {onDokument ? <button type="button" className={"mx-mini " + (d.art === ZU_ART.UNTERSCHREIBEN ? "gold" : "line")} data-anker="sakra-mappe-zu-oeffnen"
-                onClick={() => onDokument(d.id)}>{tt(d.art === ZU_ART.UNTERSCHREIBEN ? "Öffnen und unterschreiben" : "Öffnen")}</button> : null}
+              {onDokument ? <button type="button" className={"mx-mini " + (d.art === ZU_ART.UNTERSCHREIBEN && !nurLesen ? "gold" : "line")} data-anker="sakra-mappe-zu-oeffnen"
+                onClick={() => onDokument(d.id)}>{tt(d.art === ZU_ART.UNTERSCHREIBEN && !nurLesen ? "Öffnen und unterschreiben" : "Öffnen")}</button> : null}
             </div>);
         })}
       </div>
@@ -269,7 +275,7 @@ const materialZeile = (m, ueb = 0) => {
   return n ? [`${n} ${tt(n === 1 ? "Position" : "Positionen")}`, b ? `${b} ${tt("davon bei dir")}` : "", ueb ? tt("Übergabe bestätigen") : ""].filter(Boolean).join(" · ") : "";
 };
 const ZEILE_IC = { kontakte: "users", hinweise: "info", massnahme: "site", dokumente: "doc", material: "material", chat: "team" };
-function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
+function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "", nurLesen = false }) {
   const liste = (x) => (x && Array.isArray(x.liste) ? x.liste : []);
   const e = ms.einsatz || {};
   const leer = (t) => <p className="mx-lead">{tt(t)}</p>;
@@ -287,15 +293,15 @@ function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "" }) {
   if (k === "dokumente") { const L = liste(ms.dokumente); return L.length ? <div className="mx-rows">{L.map((d) => (
     <div key={d.id || d.wort} className="mx-row" data-anker="heute.panel.dokument"><span className="mx-ri"><Ic n="doc" /></span>
       <span className="mx-tx"><b>{tt(d.wort || "Dokument")}</b>{d.version ? <small>{tt("Version")} {d.version}</small> : null}</span>
-      {onDokument && d.id ? <button type="button" className={"mx-mini " + (Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? "gold" : "line")} onClick={() => onDokument(d.id)}>
-        {Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? tt("Öffnen und unterschreiben") : tt("Öffnen")}</button> : null}</div>))}</div>
+      {onDokument && d.id ? <button type="button" className={"mx-mini " + (!nurLesen && Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? "gold" : "line")} onClick={() => onDokument(d.id)}>
+        {!nurLesen && Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? tt("Öffnen und unterschreiben") : tt("Öffnen")}</button> : null}</div>))}</div>
     : leer("Für diese Schicht liegt kein Dokument vor."); }
   if (k === "material") { const m = ms.material || {};
     const P = Array.isArray(m.posten) ? m.posten : (Array.isArray(m.erwartet) ? m.erwartet.map((x) => ({ name: typeof x === "string" ? x : (x && x.name) || "" })) : []);
     return P.length ? <div className="mx-rows">{P.map((p, i) => (
       <div key={i} className="mx-row" data-anker="heute.panel.material"><span className="mx-ri"><Ic n="material" /></span>
         <span className="mx-tx"><b>{p.name}</b>{p.menge != null ? <small>{p.menge}{p.einheit ? " " + p.einheit : ""}</small> : null}</span>
-        {onNichtErhalten && Array.isArray(m.posten) ? <button type="button" className="mx-mini line" data-anker="sakra-mappe-material-nicht-erhalten" data-artikel={p.artikelId || p.name}
+        {onNichtErhalten && !nurLesen && Array.isArray(m.posten) ? <button type="button" className="mx-mini line" data-anker="sakra-mappe-material-nicht-erhalten" data-artikel={p.artikelId || p.name}
           onClick={() => onNichtErhalten({ weekTag: e.weekTag, block: e.block, tag: e.tag, baustelle: e.baustelle, artikel: p.name, artikelId: p.artikelId,
             menge: p.menge, person: name, eigentum: m.eigentum ? m.eigentum.wert : null, firma: m.eigentum ? m.eigentum.firma : null })}>
           {tt("Nicht erhalten")}</button> : null}</div>))}</div>
@@ -324,7 +330,7 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     </div></>);
 }
 
-export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, uebergaben = 0, kollegen = [], zusatz = null, onChat = null, onDokument = null, onNichtErhalten = null, name = "" }) {
+export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, uebergaben = 0, kollegen = [], zusatz = null, onChat = null, onDokument = null, onNichtErhalten = null, name = "", nurLesen = false }) {
   const [offen, setOffen] = useState(null);
   // Material : la pastille compte les gestes (Übergaben à confirmer), pas les postes (palette « 1 », rouge).
   // Dokumente (palette « 2 zu unterschreiben », rouge) : les documents de CETTE Baustelle que « Zur Unterschrift » dit à
@@ -363,7 +369,7 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
           </button>))}
       </div>
       {z0 ? <Sheet titel={tt(z0.t)} unter={ms.einsatz.baustelle} onZu={() => setOffen(null)}>
-        {<PanelInhalt k={z0.k} ms={ms} name={name} onNichtErhalten={onNichtErhalten} onDokument={onDokument ? (id) => { setOffen(null); onDokument(id); } : null} />}
+        {<PanelInhalt k={z0.k} ms={ms} name={name} nurLesen={nurLesen} onNichtErhalten={onNichtErhalten} onDokument={onDokument ? (id) => { setOffen(null); onDokument(id); } : null} />}
       </Sheet> : null}
     </section>);
 }
@@ -467,19 +473,19 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
   const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
-  const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
-  const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
+  const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
+  const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
   const woche = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
     kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
-  const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
+  const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
     <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} palette onZu={() => setAbwOffen(false)} /></div>
   </Sheet> : null;
-  const leise = (onAbweichung || onJosan || q) ? <div className="mx-quiet">
-    {onAbweichung || q ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
+  const leise = ((onAbweichung || q) && !nurLesen) || onJosan ? <div className="mx-quiet">
+    {(onAbweichung || q) && !nurLesen ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
     {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Josan")}</button> : null}</div> : null;
   const josan = josanHinweis ? <div className="mx-josan" data-anker="heute.josan-denkt-mit"><Ic n="spark" />
     <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
