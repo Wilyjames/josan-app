@@ -145,3 +145,37 @@ Correctif demandé, en un banc :
 - La référence `alt` du banc est réimplémentée dans le test : elle ne met pas le code à l'épreuve. Mineur.
 - **GARDE ESLint toujours ROUGE** : MaHeute.jsx:388 et :395 (24pc).
 - Verdict : REJETÉ (ESLint + frontières M2).
+
+## 1b 10789cc699 (= 82ae2c0030 + n301 ④) — C.rel-cets, 08.11 ~12:40Z — REJETÉ
+
+Contrôle STRICT des ajouts aux listes du banc (s7xt, nzsb) : un mutant par entrée, le comportement réel est retiré et l'entrée reste en place.
+
+| Entrée ajoutée | Mutant | Résultat |
+|---|---|---|
+| gesten ③ SERVEUR_SQL `faelligkeit` → l.400 | S2 : retirer 'faelligkeit' de l.400 | ROUGE ✓ |
+| idem | S1 : retirer 'faelligkeit' de **team_fuer_dich_lesen l.435** (le RPC lu par todoKarten.js:59) | audit ③ VERT ✗ ; t2k anforderungen-pglite ROUGE |
+| SANS_DEFAUT `maHeute/TabBadges` | T1 : `export default Pastille` | ROUGE ✓ (4) |
+| idem | T2 : TeamPastille lève une exception | ROUGE ✓ (3) |
+| ⑨ maHeute/FuerDichPlatz | P1 : `return null` toujours | **VERT** sur 109 fichiers / 755 tests ✗ |
+| ⑨ maHeute/HeuteHeld | P2 : `return null` toujours | ROUGE ✓ (ma-cablage-held-unterschrift) |
+| ⑨ maHeute/SchichtFahrgemeinschaft | P3 : `return null` toujours | **VERT** sur 159 fichiers / 1202 tests ✗ |
+| ⑨ anforderungen/MaFuerDich | P4 : `return null` toujours | ROUGE ✓ |
+| ⑨ chat/ChatStatus | P5 : `return null` toujours | ROUGE ✓ |
+| ⑨ chat/MaGesendet | P6 : `return null` toujours | **VERT** sur 142 fichiers / 1086 tests ✗ |
+| n301 ④ portail MaKopfSlot | K1 : cible `document.body` | ROUGE ✓ |
+
+Suites larges utilisées pour P1, P3 et P6 : modules maHeute, ma-design, chat, anforderungen, maTabbar et `src/__tests__/ma-*` (plus fahrgemeinschaft pour P3, plus `__tests__/team` pour P6). Les tests cités dans le commentaire ⑨ (« Tous PEIGNENT nourris : heute-aufgaben-palette, ma-cablage-heute, chat/__tests__/ma-chat-plus, team-ma-gesendet ») ne nourrissent pas ces trois écrans. `team-ma-gesendet` n'existe pas, et `ma-chat-plus` est sous `src/__tests__/`.
+
+### Majeurs
+- **MJ1 — ⑨ : trois entrées non adossées.** FuerDichPlatz, SchichtFahrgemeinschaft et MaGesendet sont déclarés « muets par dessein, PEIGNENT nourris ». Aucun banc ne les peint nourris : un écran éteint pour toujours reste vert, l'entrée ⑨ comprise. C'est une borne montée, ce qui viole la règle de Wilfrid. Correction : pour chacun, un banc qui le rend NOURRI et attend son ancre ou son texte (mutant `return null` → ROUGE). Il faut aussi corriger les citations.
+- **MJ2 — gate-sweep GARDE ROUGE** (3 tests) : dokumentAblage.unterschreiben, WRONG ACTOR et LIVE RIGHT REMOVED, passent de gruen à ohne. Le propriétaire est 1b (ge3p) ; le train MA reste bloqué.
+
+### Mineurs
+- m1 : la preuve SERVEUR_SQL `faelligkeit` cite l.400, qui appartient à **team_anforderungen_lesen**. Le commentaire, lui, dit team_fuer_dich_lesen ; le bon champ est à l.435 (comme fuerDichAnsicht.js:25). Le comportement est gardé par t2k pglite (S1 ROUGE), donc rien n'est masqué. Il faut seulement corriger la ligne : 435.
+- m2 (M13, reconduit) : aufgabenQuellen.js:158, `useMemo` sans `gruppenQ.data` ni `nurLesen`. `gelesen` attend maintenant gruppenQ.isSuccess, alors que la liste peut rester figée.
+
+### Levés / verts
+- W1, W2 et W3 : les 3 mutants passent au ROUGE (heute-verf-wochen ③④⑤). Levé.
+- TabBadges ✓, gesten ③ sur le fond ✓, HeuteHeld, MaFuerDich et ChatStatus ✓, portail MaKopfSlot ✓.
+- `.mc-frist` est défini (maHeute/stil.js:26, MA_CABLAGE_CSS) ; klassen ne relève plus que 0 absence (base : 1) et aucune exception n'a été ajoutée. Le seul changement du banc klassen, MQ2_CSS (feuille réelle de 2b), est légitime. schrift : 0 fautif (base : 34), 10/10 vert.
+- Invariants 22520 / 1901 / 21440 ✓. ESLint à 0 sur les fichiers touchés (AM depuis fe35). seed-prod-banc : SEED ABSENT (code 0).
