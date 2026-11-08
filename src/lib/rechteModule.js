@@ -16,7 +16,7 @@
 import { MODUL_KARTE, KOPPLUNG_NIE_LISTE } from "./rechteModulKarte.js";
 import { ANSICHT_LABEL, rechteKatalog } from "./rechteKatalog.js";
 import { rechteTabelle } from "./rechteSpeicher.js";
-import { rollenMitRecht } from "./rechte.js";
+import { rollenMitRecht, katalogZusammen } from "./rechte.js";
 
 export const MODI = Object.freeze(["kein", "lesen", "schreiben", "beides"]);
 export const MODUS_LABEL = Object.freeze({ kein: "Kein Zugriff", lesen: "Lesen", schreiben: "Schreiben", beides: "Lesen + Schreiben" });
@@ -37,8 +37,16 @@ export function modulListe() {
 
 /** Les droits qu'un profil ne peut PAS perdre (catalogue `unentziehbar` ;
  *  la Geschäftsführung garde chaque domaine d'écriture — règle historique de la
- *  matrice, le serveur la tient aussi). */
-const fest = (drole) => new Set(rechteKatalog().filter((e) => (e.unentziehbar || []).includes(drole)).map((e) => e.recht));
+ *  matrice, le serveur la tient aussi).
+ *  08.11.2026 · B.k5 (A x6bc point 8, B : « le serveur fait foi partout ») : le
+ *  catalogue du SERVEUR (rechte_katalog.unentziehbar) recouvre celui du code, comme
+ *  dans RechteMatrix (katalogZusammen). Sans lecture du serveur : le code, comme avant. */
+let SERVER_KATALOG = [];
+export function unentziehbarVomServer(zeilen) {
+  SERVER_KATALOG = Array.isArray(zeilen) ? zeilen.filter((z) => z && typeof z.recht === "string") : [];
+}
+const fest = (drole) => new Set(katalogZusammen(SERVER_KATALOG, rechteKatalog())
+  .filter((e) => (e.unentziehbar || []).includes(drole)).map((e) => e.recht));
 
 /** Les modes possibles d'un module POUR CE PROFIL : sans écriture, Kein/Lesen ;
  *  écriture fixée (GF), Schreiben/Lesen + Schreiben. */

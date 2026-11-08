@@ -72,7 +72,7 @@ const CACHE = new Map();
 const cleVon = (k) => { try { return JSON.stringify(k); } catch { return String(k); } };
 
 vi.mock("@tanstack/react-query", () => {
-  const useQuery = (opts) => {
+  const lesen = (opts) => {   // sans préfixe « use » : useQueries l'appelle dans un map (règle des hooks)
     const o = opts || {};
     const k = cleVon(o.queryKey);
     if (o.queryFn && !REGISTRE.has(k)) REGISTRE.set(k, o.queryFn);
@@ -82,9 +82,11 @@ vi.mock("@tanstack/react-query", () => {
       error: null, status: da ? "success" : "pending", isSuccess: da,
       refetch: async () => ({ data }), dataUpdatedAt: 0 };
   };
+  const useQuery = (opts) => lesen(opts);
   const useQueryClient = () => ({
     invalidateQueries: () => {}, setQueryData: () => {}, getQueryData: () => undefined,
     refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
+    getQueryState: () => undefined,   // 08.11.2026 (décision B) : HeuteFreiQuellen lit l'état d'une requête
   });
   class QueryClient {}
   const QueryClientProvider = ({ children }) => children;
@@ -95,7 +97,9 @@ vi.mock("@tanstack/react-query", () => {
     return { mutate: () => {}, mutateAsync: async (v) => (o.mutationFn ? o.mutationFn(v) : undefined),
       isPending: false, isLoading: false, isError: false, isSuccess: false, error: null, data: undefined, reset: () => {} };
   };
-  return { useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider };
+  // 08.11.2026 (décision B) : NeuInTeamQuellen lit plusieurs requêtes d'un coup ; chacune passe par useQuery (le registre les note).
+  const useQueries = (a) => ((a && a.queries) || (Array.isArray(a) ? a : [])).map((o) => lesen(o));
+  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider };
 });
 
 // ------------------------------------------------------------

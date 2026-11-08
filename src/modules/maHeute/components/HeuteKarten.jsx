@@ -154,3 +154,5 @@ export function HeuteFrei({ naechste = null, onPlan = null, fristHeute = null })
     </section>
   );
 }
+
+export default HeuteWoche;
