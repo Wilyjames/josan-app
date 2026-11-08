@@ -224,4 +224,23 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   ${V} .btn-prim,${V} .btn-ghost,${W}>.lnw-akte-fehlt .btn-prim{min-height:var(--tap)}
   ${V} ${ANK("lnw.pflicht-offen")}>.lnwv-warn-zeile,${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{padding:10px 14px}
 }
+
+/* == ANKER-css-seite-ln-navigation == 08.11.2026, CSS page par page avec le propriétaire (« corrige juste les défauts
+   de navigation, va à l'écran Leistungsnachweis »). Les cinq Bereiche (Eingang & Prüfung … Qualität & Archiv) :
+   la phrase de chaque Bereich s'enroulait sur cinq lignes dans une colonne de 92 px, coincée entre l'icône et le
+   compteur posé en absolu ; la tuile montait à 151 px. Désormais une tête d'une ligne (icône, titre, compteur à
+   droite), la phrase dessous sur toute la largeur de la tuile, entière (plus de rognage à deux lignes).
+   Au téléphone la phrase était retirée (display:none) : elle revient, une tuile par ligne.
+   L'état « an » (navy) de la maison ne change pas. Ni position collante, ni z-index, ni transform. */
+.shell ${LN} .ln-bereiche>.ln-bereich{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"ic t z" "u u u";align-items:center;column-gap:10px;row-gap:6px;min-height:0;padding:12px 14px}
+.shell ${LN} .ln-bereiche>.ln-bereich>.mod-bereich-text{display:contents}
+.shell ${LN} .ln-bereiche>.ln-bereich .mod-bereich-ic{grid-area:ic;width:32px;height:32px;border-radius:10px}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-card-t{grid-area:t;padding:0;min-width:0}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-zahl{grid-area:z;position:static;align-self:center}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{grid-area:u;display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (max-width:560px){
+.shell ${LN} .ln-bereiche{grid-template-columns:1fr}
+.shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{display:block}
+}
+/* ---- fin ANKER-css-seite-ln-navigation ---- */
 `;
