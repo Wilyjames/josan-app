@@ -11,6 +11,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { frage } from "../../../lib/frage.js";   // n°124 : la boîte de la maison, pas window.confirm
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl } from "../dispoAnsicht.js";
@@ -66,8 +67,8 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
     <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
       <h3>{tt("Anforderung an Mitarbeiter")}</h3>
       <label className="dt-feld"><span>{tt("Typ")}</span>
-        <select value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ">
-          {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</select></label>
+        <JosanWahl value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ">
+          {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</JosanWahl></label>
       <label className="dt-feld"><span>{tt("Frist")} *</span>
         <input type="datetime-local" required value={frist} onChange={(e) => setFrist(e.target.value)} data-anker="team.anforderung.neu.frist" /></label>
       {typ === "checkliste"
