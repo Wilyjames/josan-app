@@ -199,7 +199,7 @@ ${smFix.join("\n")}
 /* Squelette d'une carte dont les sources ne sont pas toutes lues (C 11:06Z, « Für dich ») : trois barres, aucun chiffre. */
 .maapp .mx-skel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2) 0}
 .maapp .mx-skel i{display:block;height:var(--sp-7);border-radius:var(--r-s);background:var(--linie-weich)}
-.maapp [data-anker="heute.neu-in-team"]>.mx-msgs{padding:var(--sp-1) 0 0;gap:var(--sp-1);overflow:visible}.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) 0}
+.maapp [data-anker="heute.neu-in-team"]>.mx-msgs{padding:var(--sp-1) 0 0;gap:var(--sp-1);overflow:visible}.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) var(--sp-4)}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:0}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
