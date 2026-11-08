@@ -1169,3 +1169,7 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - MJ-S2 58c97240ed ACCEPTÉ par C.rel-dt (dpzc) et signalé à A pour le staging.
 - Coque f34eb327dd (fuite viewAs MaKopfTor chez A, REJET C) : diffusée à B1-r3 et B3.
 - B2 clos (sk5v, 1ieq).
+
+## 05:48Z
+- B1-r3 recyclée à 1fd9b3ac41 et archivée → B1-r4 (session_013TyqLJB4cLKYRnaF6kaLM5) : 5 consignes (coque f34eb327dd, MaKopfSlot, md-i, M-quittung, montage de B2).
+- B.dispo : Mein Konto REFUSÉ (sauts perdus), à refaire ; jeton Saldo/Wochenplan relancé chez A (dcjm). MJ-V4 relancé (xagv, 0rgz).
