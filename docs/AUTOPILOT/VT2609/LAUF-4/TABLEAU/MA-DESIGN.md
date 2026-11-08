@@ -35,3 +35,13 @@ Dernier état : 2026-11-08 ~05:00Z — palette 6f72c5f69e + c716bb694a poussées
 Dernier état : 2026-11-08 ~06:00Z — coque 3869d1c000 (une marge 16 px, titre d'écran hors Heute, pastille Material =
 Übergaben, charte 4b .mx-ax/.mx-vl) + 70a027a442 (MaNav de B2 : .mx-tabbar / .mx-side). Bandes + tol 3 : vor 4.74 %,
 läuft 4.37 %, nach 6.46 %, frei 6.05 % (halo). Attend paletteVersen (2b) pour la coque ?welt=palette mesurée.
+
+Dernier état : 2026-11-08 ~07:00Z — coque complète + monde palette Heute (Aushang, Hinweise, Kontakte, Material 6/3/1,
+FG « MA-14 fährt », check-in 06:52, Zur Unterschrift 3, cloche 5, pastilles). Coque entière, bandes + tol 3 :
+vor 12.35 %, läuft 10.68 %, nach 12.45 %, frei 26.11 % — reste : liste « Für dich/Vor deiner Schicht » (magasins
+Plan/Tank/Team), Kontrolle BS-014 (aucun semis de Kontrolle hors Kaiserslautern), Josan-Hinweis (Nachweise du profil).
+
+Écarts acceptés (A) : Kontrolle 1/2 signable en läuft/nach (rien d'inventé) ; Josan-Hinweis Führerschein (le dossier
+ne naît que d'une pièce obligatoire expirée au jour d'une Schicht du plan — pas de type obligatoire ni de Schicht
+KW 49 fabriqués) ; poids 800, pouce 44 px, halo → ombre intérieure, FS_SKALA.
+
