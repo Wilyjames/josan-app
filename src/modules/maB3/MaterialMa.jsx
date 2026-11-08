@@ -372,7 +372,6 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {ueb}
             {bei}
             {verl}
-            <div style={{ height: "6px" }} />
           </>
         )}
       </div>
