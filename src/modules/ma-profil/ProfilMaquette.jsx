@@ -68,16 +68,37 @@ function useBuero() {
   return an;
 }
 
+// FIX-TANK 08.11 (n°13) : les pastilles de section en icônes au trait de la palette (comme Heute, Plan, Tank), plus en emojis
+// système mêlés de glyphes texte (☺ 📱 ≡ ☰ 🎓 🛡 🎨 🌐 📅 🔔 ✱ 🚗 🏠). `n` nomme l'icône. Banc : __tests__/fix-tank-profil-icons.test.js.
+const PFS_IC = {
+  foto: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  folgen: "M8 2.5h8A1.5 1.5 0 0 1 17.5 4v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2",
+  lohn: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",
+  daten: "M3 5h18v14H3zM7 10h4M7 14h6M15 10h3",
+  nachweis: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  schutz: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z",
+  anzeige: "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18",
+  geburtstag: "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1",
+  kalender: "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4",
+  glocke: "M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0",
+  schloss: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+  auto: "M5 16v-5l2-5h10l2 5v5M3 16h18v3H3zM7.5 19v1.5M16.5 19v1.5M5 11h14",
+  haus: "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5",
+  gruppe: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6",
+};
+const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const WARN = "M12 3 2 21h20zM12 10v5M12 18h.01";
+const PROTOKOLL = "M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M8.5 12h7M8.5 16h5";
 const Kopf = ({ n, t, sub }) => (
   <div className="mx-pfs-h">
-    <span className="mx-pfs-n">{n}</span>
+    <span className="mx-pfs-n">{PFS_IC[n] ? <PfIc d={PFS_IC[n]} /> : null}</span>
     <span>
       <h3>{t}</h3>
       {sub ? <p>{sub}</p> : null}
     </span>
   </div>);
 
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null}) {
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -330,7 +351,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
 
   const sFoto = (
     <section className="mx-card mx-pfs" id="pf-foto" key={"foto" + bump}>
-      <Kopf n="☺" t="PROFILFOTO" />
+      <Kopf n="foto" t="PROFILFOTO" />
       <div className="mx-pfs-b">
         <div className="mx-prof-foto">
           {foto ? <span className="mx-av xl img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mx-av xl">{initials(me.name || "")}</span>}
@@ -353,7 +374,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sFolgen = (soc.facebook || soc.instagram || soc.tiktok) ? (
     <section className="mx-card mx-pfs" id="pf-folgen" key="folgen">
-      <Kopf n="📱" t={tt("JOSAN FOLGEN")} sub="Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr." />
+      <Kopf n="folgen" t={tt("JOSAN FOLGEN")} sub="Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr." />
       <div className="mx-pfs-b">
         <div className="mx-prof-soc">
           {soc.facebook && <button className="mx-btn line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
@@ -364,7 +385,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>) : null;
   const sLohn = (
     <section className="mx-card mx-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung" key="lohn">
-      <Kopf n="≡" t="MEINE LOHNABRECHNUNGEN" />
+      <Kopf n="lohn" t="MEINE LOHNABRECHNUNGEN" />
       <div className="mx-pfs-b">
         {meine.length ? meine.map((l, k) => <div className="mx-mat" key={l.id || l.fileId}>
           <span className="mx-ri">
@@ -384,7 +405,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sDaten = (
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
-      <Kopf n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
+      <Kopf n="daten" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
       <div className="mx-pfs-b">
         <div className="mx-prof-fr">
           <label className="mx-fld">
@@ -404,7 +425,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sNachw = (
     <section className="mx-card mx-pfs" id="pf-nachw" key="nachw">
-      <Kopf n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
+      <Kopf n="nachweis" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
       <div className="mx-pfs-b">
         {angefordert.map((n) => <div className="mx-sd-warn" key={n.id} data-anker="ma-profil-dokument-angefordert">
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -452,7 +473,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sSchul = (
     <section className="mx-card mx-pfs" id="pf-schul" key="schul">
-      <Kopf n="🛡" t={"MEINE UNTERWEISUNGEN & SCHULUNGEN"} sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12)." />
+      <Kopf n="schutz" t={"MEINE UNTERWEISUNGEN & SCHULUNGEN"} sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12)." />
       <div className="mx-pfs-b">
         {meineUw === null ? <div className="mx-none">{tt("wird geladen …")}</div>
           : !meineUw.ok ? <div className="mx-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
@@ -468,7 +489,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sAnz = (
     <section className="mx-card mx-pfs" id="pf-anz" key="anz">
-      <Kopf n="🎨" t="ANZEIGE" sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas." />
+      <Kopf n="anzeige" t="ANZEIGE" sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas." />
       <div className="mx-pfs-b">
         <div className="mx-prof-row">
           <span>{tt("Hell oder dunkel")}</span>
@@ -499,7 +520,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sNotf = (
     <section className="mx-card mx-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall" key="notf">
-      <Kopf n="🌐" t={"GEBURTSTAG & NOTFALLKONTAKT"} />
+      <Kopf n="geburtstag" t={"GEBURTSTAG & NOTFALLKONTAKT"} />
       <div className="mx-pfs-b">
         <div className="mx-prof-fr">
           <label className="mx-fld">
@@ -522,7 +543,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sVerf = (
     <section className="mx-card mx-pfs" id="pf-verf" key="verf">
-      <Kopf n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN" sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung." />
+      <Kopf n="kalender" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN" sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung." />
       <div className="mx-pfs-b">
         <div className="mx-vgrid" data-anker="ma-verfuegbarkeit">
           {tage.map((d) => {
@@ -546,10 +567,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sPush = viewAs ? null : (
     <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">
-      <Kopf n="🔔" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
+      <Kopf n="glocke" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
       <div className="mx-pfs-b">
         <button className="mx-tgl" disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
-          <span className="mx-grow"><b>{push === "aktiv" ? "🔔 Push ist aktiv" : "🔕 Push aufs Handy"}</b></span>
+          <span className="mx-grow"><b>{push === "aktiv" ? "Push ist aktiv" : "Push aufs Handy"}</b></span>
           <span className="mx-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
         </button>
         {ns && ns.moeglich && <button className="mx-tgl" onClick={nsUmschalten}>
@@ -564,7 +585,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sPw = viewAs ? null : (
     <section className="mx-card mx-pfs" id="pf-pw" key="pw">
-      <Kopf n="✱" t={"PASSWORT ÄNDERN"} />
+      <Kopf n="schloss" t={"PASSWORT ÄNDERN"} />
       <div className="mx-pfs-b">
         <label className="mx-fld">
           {tt("Neues Passwort")}
@@ -584,7 +605,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const tuev = meins ? maTuevChip(meins) : null;
   const sFz = (
     <section className="mx-card mx-pfs" id="pf-fz" data-anker="fuhrpark-qr-selfservice-ma" key="fz">
-      <Kopf n="🚗" t={tt("MEIN FAHRZEUG")} />
+      <Kopf n="auto" t={tt("MEIN FAHRZEUG")} />
       <div className="mx-pfs-b">
         {fp.fehler ? <div className="mx-none">{tt("Der Fuhrpark konnte nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>
           : fp.laedt ? <div className="mx-none">{tt("wird geladen …")}</div>
@@ -598,8 +619,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
-              {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}>📝 {tt("Rückgabe / Protokoll")}</button>}
-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}>⚠ {tt("Panne melden")}</button>}
+              {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
@@ -616,7 +637,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </label>
           <label className="mx-fld">
             Grund (Pflicht)
-            <input id="faG" placeholder="z. B. Nachtschicht BS-040, kein Mitfahrer" value={anfrage.grund} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, grund: v }); }} />
+            <input id="faG" placeholder="z. B. Nachtschicht BS-040" value={anfrage.grund} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, grund: v }); }} />
           </label>
           <div className="mx-fg-a">
             <button className="mx-btn line" disabled={anfrage.busy} onClick={() => setAnfrage((x) => (x && x.busy ? x : null))}>{tt("Abbrechen")}</button>
@@ -628,7 +649,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sUnterk = (
     <section className="mx-card mx-pfs" id="pf-unterk" key="unterk">
-      <Kopf n="🏠" t={tt("MEINE UNTERKUNFT")} />
+      <Kopf n="haus" t={tt("MEINE UNTERKUNFT")} />
       <div className="mx-pfs-b" data-anker="mitarbeiter-unterkunft" data-wert={uh ? undefined : "keine"}>
         {ukQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div>
           : uh ? (() => { const u = uh.unterkunft, b = uh.belegung || {}; return <div className="mx-kv" data-id={u.id}>
@@ -642,7 +663,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </div>; })()
           : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
         <label className="mx-fld">
-          ⚠ Problem in der Unterkunft melden
+          {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
@@ -650,7 +671,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sFg = (
     <section className="mx-card mx-pfs" id="pf-fg" data-anker="mitarbeiter-fahrgemeinschaft" key="fg">
-      <Kopf n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
+      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
       <div className="mx-pfs-b">
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
@@ -696,8 +717,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // Naht der Bänke (test seam) : die Gesten samt ihren nurLesen-Wachen, damit eine Bank sie DIREKT aufrufen kann, ohne den (unter nurLesen
   // abwesenden) Knopf. Callback-Ref der Wurzel : läuft beim Commit, nie im Render. Die App übergibt nichts → kein Effekt.
   const aktRef = aktionen ? (el) => { if (el) aktionen({ updMe, speichern, cycVerf, addQuali, upFoto, fotoWeg, savePassword, panneMelden, fahrzeugAnfragen, problemMelden, fgMelden, fgKomme, fgZurueck, fgAbsagen }); } : undefined;
-  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
-  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, fuss };
+  // FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (montée par App.jsx, passée ici) est une carte du Profil, AVANT le pied (Abmelden) ;
+  // au bureau, en bas de la colonne de gauche (spalten.js). Elle venait après « Abmelden », seule et en pleine largeur.
+  const sUnters = unterschriften ? <div className="mx-prof-unters" id="pf-unters" key="unters">{unterschriften}</div> : null;
+  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
   return (
     <>
       <style>{PROFIL_STIL}</style>

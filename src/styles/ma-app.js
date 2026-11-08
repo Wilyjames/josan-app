@@ -825,11 +825,11 @@ export const MA_APP_CSS = `
 .maapp .mx-tkwk button.mx-on small{color:var(--ma-gold-hell)}
 .maapp .mx-tkwk button.mx-on span{color:var(--nacht-dunst)}
 .maapp .mx-tkwk button.mx-on.neg b{color:var(--mx-rot-nacht)}
-.maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
+.maapp .mx-tkwk button small{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted);font-weight:var(--fw-text);padding-right:calc(var(--mx-ic-xs) + var(--sp-1))}
 .maapp .mx-tkwk button b{display:block;font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark);margin-top:2px;font-variant-numeric:tabular-nums}
 .maapp .mx-tkwk button span{display:block;font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-tkwk button:last-child{grid-column:1/-1}
-.maapp .mx-tkwk .mx-i{position:absolute;top:11px;right:10px;width:13px;height:13px;color:var(--tx-muted);opacity:.6}
+.maapp .mx-tkwk .mx-i{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--mx-ic-xs);height:var(--mx-ic-xs);color:var(--tx-muted);opacity:.6}
 .maapp button.mx-tkk{width:100%;text-align:left;cursor:pointer;background:none;color:inherit;border-radius:12px}
 .maapp button.mx-tkk:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .maapp .mx-tkk.big{padding:4px 0 10px}
@@ -1201,17 +1201,19 @@ export const MA_APP_CSS = `
    de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
 .maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
 .maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
-.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));top:50%;height:var(--mx-ziel);transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
 /* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
    lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
-.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-hero .mx-meta .mx-hm{min-height:var(--mx-ziel);margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
+/* FIX-HEUTE ④ (n°10) : la marge négative suppose une boîte de --mx-ziel ; au bureau le bouton n'en faisait que 24,4 px
+   (pas de min-height ≥ 1024) et sa ligne tombait à 0 px de flux, collée à la ligne d'avant. La boîte prend la cible partout. */
 /* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
-.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}
 /* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
    téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
-@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - var(--mx-ziel)) / 2)}}
 /* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
    (0 -10px 40px) remontait sur la barre du bas et la grisait. */
 .maapp .mx-sheet:not(.on){box-shadow:none}
@@ -1252,6 +1254,7 @@ export const MA_APP_CSS = `
       sous 360 px seulement, la ligne passe à la ligne. */
 .maapp .mx-ur{flex-wrap:nowrap}
 @media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
+@media (max-width:359px){.maapp .mx-row:has(> .mx-cnt-w){flex-wrap:wrap}.maapp .mx-row > .mx-cnt-w{order:1;flex-basis:100%;padding-left:calc(var(--sp-6) + var(--sp-3))}}
 .maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
 .maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les
@@ -1317,6 +1320,15 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
    (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
 .maapp .mx-side nav button{min-height:var(--mx-ziel)}
+/* 2c (A 16:37Z) : barre latérale à la taille de dk-plan.png — libellé 14 (maquette ≈ 14), aucun écart entre rangées :
+   le pas tombe de 46 à 44 (maquette ≈ 42 ; la cible --mx-ziel reste le plancher). Sonde ma-seitenleiste. */
+.maapp .mx-side nav{gap:0}
+.maapp .mx-side nav button{font-size:var(--mx-fs-14)}
+/* 2c (Wilfrid 08.11) : en haut de la barre, le logo au trait blanc et or (LinienLogo weissgold) et « JOSAN COCKPIT » :
+   JOSAN blanc, COCKPIT or, espacés comme la barre de l'admin. */
+.maapp .mx-brand{padding:var(--sp-1) var(--sp-2) var(--sp-5);letter-spacing:0}
+.maapp .mx-brand .linien-schrift b{color:var(--mx-auf-nacht);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-17);letter-spacing:.24em}
+.maapp .mx-brand .linien-schrift i{width:auto;height:auto;display:inline;background:none;border-radius:0;color:var(--ma-gold-hell);font-style:normal;font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-11);letter-spacing:.32em}
 .maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
 /* FIX-TEAM (refus de C, pilules ≥ 44 ; option (b) de A 16:42Z, (a) écartée : défilée, la rangée en z 6 couvrait l'en-tête) :

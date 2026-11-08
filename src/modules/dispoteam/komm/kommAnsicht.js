@@ -24,11 +24,11 @@ export const GRP = Object.freeze({"alle": "var(--tm-name-0)", "brett": "color-mi
 /** Les genres de message de la maquette (TY / ORDER) et leur nom réel (dispoteam `art`). */
 export const TY = Object.freeze({
   msg: { l: "Nachricht", i: "chats", art: "nachricht" },
-  q: { l: "Frage", i: "q", ph: "Frage an das Team", art: "frage" },
-  task: { l: "Aufgabe", i: "task", ph: "Was ist zu erledigen?", art: "aufgabe" },
-  rec: { l: "Empfehlung", i: "thumb", ph: "Was empfiehlst du?", art: "empfehlung" },
-  rem: { l: "Erinnerung", i: "alarm", ph: "Woran soll erinnert werden?", art: "erinnerung" },
-  ver: { l: "Verweis", i: "site", ph: "Kurzer Hinweis zum Verweis (optional)", art: "verweis" },
+  q: { l: "Frage", i: "q", ph: "Frage an das Team", kurz: "Frage", art: "frage" },
+  task: { l: "Aufgabe", i: "task", ph: "Was ist zu erledigen?", kurz: "Aufgabe", art: "aufgabe" },
+  rec: { l: "Empfehlung", i: "thumb", ph: "Was empfiehlst du?", kurz: "Empfehlung", art: "empfehlung" },
+  rem: { l: "Erinnerung", i: "alarm", ph: "Woran soll erinnert werden?", kurz: "Erinnerung", art: "erinnerung" },
+  ver: { l: "Verweis", i: "site", ph: "Kurzer Hinweis zum Verweis (optional)", kurz: "Hinweis (optional)", art: "verweis" },
 });
 export const ORDER = Object.freeze(["msg", "q", "task", "rec", "ver", "rem"]);
 const ART_ZU_TY = Object.freeze({ nachricht: "msg", frage: "q", aufgabe: "task", empfehlung: "rec", erinnerung: "rem", verweis: "ver" });
