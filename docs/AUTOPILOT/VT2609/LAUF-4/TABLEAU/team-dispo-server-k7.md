@@ -15,4 +15,6 @@ Commande : B (après la relecture en pair de 240100/240200 de B.k5). Contrat : T
 APRÈS 220100 (prod), 220300 (B.ma2) et 220400 (B.ma2, archivage des vocaux : ne touche pas ces tables). Garde ① : arrêt net si 220300 est absente.
 
 ## État
-- 08.11 : migration + banc verts ; bancs-gardes en cours.
+- 08.11 : RENDU. Banc 19/19, 8 mutants. Bancs EXIT 0 : ma-chat-plus (B.ma2, mêmes tables), team-gruppen,
+  dispoteam-gruppe, droits-fuites, rechte, rechte-niemand, w4, kv-droits, team-t2k. wache1 EXIT 1 = rouge IDENTIQUE
+  à la base (8 tables team_* d'autres lots ; 240400 ne crée aucune table). ESLint 0 sur les fichiers touchés, total 200.
