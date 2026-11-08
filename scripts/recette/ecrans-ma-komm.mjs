@@ -25,7 +25,7 @@
 //    console  — aucune erreur console ni exception de page ;
 //    débord   — aucun débordement horizontal (document, et aucun élément visible au-delà de la fenêtre
 //               hors d'un conteneur qui défile en x) ;
-//    cibles   — au téléphone (390×844), tout bouton / lien / champ visible offre ≥ 44 px de haut ET de large :
+//    cibles   — au téléphone (plus petit côté < 600, contexte TACTILE : hasTouch + isMobile), tout bouton / lien / champ visible offre ≥ 44 px de haut ET de large :
 //               sa boîte, ou à défaut sa zone de toucher sondée à ±21 px du centre (::after étendu compris) ;
 //    natif    — aucun <select>, aucun <input type=date|time|datetime-local|month|week> visible,
 //               aucune boîte confirm/alert/prompt du navigateur ;
@@ -142,8 +142,13 @@ const SONDE = ({ racine, tel }) => {
 const browser = await chromium.launch();
 const lignes = [];   // { profil, ecran, taille, verdict, raisons[], gestes[], png }
 
+// Taille TÉLÉPHONE (décision de A, 08.11) : le plus petit côté < 600 — 320/360/390/414 en portrait ET leurs paysages.
+// La règle des 44 vaut au toucher (pointer:coarse) : au téléphone le contexte est tactile (hasTouch + isMobile) ;
+// au bureau il reste à la souris.
+const istTel = ([w, h]) => Math.min(w, h) < 600;
 async function neuerKontext([w, h]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin", locale: "de-DE", serviceWorkers: "block" });
+  const tel = istTel([w, h]);
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin", locale: "de-DE", serviceWorkers: "block", hasTouch: tel, isMobile: tel });
   const etat = { console: [], reseau: [], dialogues: [] };
   // LE PARE-FEU : rien ne sort vers un autre hôte que 127.0.0.1 / localhost.
   await ctx.route("**/*", (route) => {
@@ -165,7 +170,7 @@ const klickAnker = async (pa, a) => { const t = await pa.$(`[data-anker="${a}"]`
 const toastsZu = (pa) => pa.evaluate(() => document.querySelectorAll('.toast button, .toasts button, [data-anker*="toast"] button').forEach((x) => { try { x.click(); } catch { /* rien */ } })).catch(() => {});
 
 async function messen({ pa, etat }, profil, ecran, taille, racine, gestes, nurReseau = false, vorab = null) {
-  const tel = taille[0] < 600;
+  const tel = istTel(taille);
   // Case de REFUS : l'écran mesuré n'est pas celui du kit (coque Dispo ou MA) — seuls réseau, console et boîtes natives comptent.
   const fehlt = !nurReseau && racine && !(await pa.$(racine));
   // `vorab` : la sonde prise sur l'écran tel qu'il s'ouvre, avant les gestes (une feuille laissée par un geste couvrirait les cibles).
@@ -322,7 +327,7 @@ try {
             let vorab = null;
             try {
               const ok = await maOeffnen(pa, e);
-              if (ok) vorab = await pa.evaluate(SONDE, { racine: null, tel: taille[0] < 600 }).catch(() => null);
+              if (ok) vorab = await pa.evaluate(SONDE, { racine: null, tel: istTel(taille) }).catch(() => null);
               g = ok ? await maGestes(pa, e) : [{ geste: "ouvrir", ok: false, detail: "écran introuvable" }];
             } catch (err) { g = [{ geste: "ouvrir", ok: false, detail: String(err.message || err).split("\n")[0].slice(0, 100) }]; }
             await messen(k, profil, MA_NOM[e], taille, null, g, false, vorab);
@@ -357,7 +362,7 @@ try {
             await versuche(g, `ouvrir ${nom}`, () => klickAnker(pa, `team.zeile.${z}`));
             if (g[0].ok) await versucheSenden(g, `envoyer ${nom}`, pa, "#komm-maquette", `${profil} ${z}`);
             await messen(k, profil, `KOMM fil ${nom}`, taille, "#komm-maquette", g);
-            if (taille[0] < 600) { const o2 = await kommOeffnen(pa, profil); if (o2 !== true) break; raz(etat); }   // téléphone : retour à la liste
+            if (istTel(taille)) { const o2 = await kommOeffnen(pa, profil); if (o2 !== true) break; raz(etat); }   // téléphone : retour à la liste
           }
           {
             const g = [];
