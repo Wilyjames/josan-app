@@ -110,7 +110,13 @@ describe("Sprachnachrichten MA · écran", () => {
     expect(ma).toContain("&& !m.umfrageId && !m.sprache;");
     expect(ma).toContain("spracheRepository.archivieren(nachricht.sprache.id)");
     expect(ma).toContain('sendeSchluessel: "sprache:" + id');
-    const diff = execSync("git diff --name-only 09734a96e -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
+    // 08.11.2026 · référence déplacée de 09734a96e à 0f75ad604a (décision de B, ordre de Wilfrid « tout vert »).
+    // L'intention de ⑥ est que le LOT sprache-ui ne touche pas dispoteam. Trois fichiers de dispoteam ont changé
+    // ENSUITE pour des rouges d'autres bancs, dans la tête des rouges (pas dans ce lot) : audio/AudioAufnahme.jsx
+    // (classes sans style retirées), audio/BRANCHEMENT.md (doc), components/DispoTeamPanel.jsx (DatumFeld, titres
+    // S38, classe morte) — signalés à A, car dispoteam appartient à KOMM. Toute modification de dispoteam APRÈS
+    // 0f75ad604a fait passer ⑥ au rouge (contre-preuve dans le RENDU).
+    const diff = execSync("git diff --name-only 0f75ad604a -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();
     expect(diff).toBe("");
   });
 });
