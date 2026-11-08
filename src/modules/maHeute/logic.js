@@ -186,19 +186,22 @@ export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
 /** « Neu in Team » mêlé (maquette v22) : Disposition, fils de SES Baustellen et
  *  ses fils d'Abteilung — le dernier mot de chaque fil, du plus récent au plus
  *  ancien, sans ses propres messages. Lecture seule : rien n'est marqué lu. */
-export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3 } = {}) {
+// FIX-HEUTE (A 18:02Z) : « neu » = déjà arrivé — un message daté après `jetzt` n'est pas encore là (dk-heute.png,
+// lun. 06:40 : le fil BS-014 montre le dernier message d'avant, pas celui de 06:58). Sans `jetzt` : rien n'est filtré.
+const schonDa = (ts, jetzt) => { if (!ts || jetzt == null) return true; const t = new Date(ts).getTime(); return !Number.isFinite(t) || t <= new Date(jetzt).getTime(); };
+export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3, jetzt = null } = {}) {
   // « mine » comme l'écran Team (MaChatSchichten:598) : vonId d'abord, sinon le nom
   const mein = (m) => (m.vonId ? m.vonId === michId : (!!name && m.vonName === name));
   const out = [];
-  for (const m of (dispoMsgs || [])) if (m && m.maId === maId && m.from === "dispo")
+  for (const m of (dispoMsgs || [])) if (m && m.maId === maId && m.from === "dispo" && schonDa(m.ts, jetzt))
     out.push({ id: "d-" + m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts || "", ziel: { art: "dispo" } });
   for (const b of (baustellen || [])) {
-    const L = (b && Array.isArray(b.messages) ? b.messages : []).filter((m) => m && !m.geloescht && !mein(m));
+    const L = (b && Array.isArray(b.messages) ? b.messages : []).filter((m) => m && !m.geloescht && !mein(m) && schonDa(m.ts, jetzt));
     const m = L[L.length - 1];
     if (m) out.push({ id: "b-" + b.konvId + "-" + (m.id || m.ts), art: "baustelle", wer: m.vonName || m.vonRolle || "Team", wo: b.baustelle || "",
       text: String(m.text || "").slice(0, 160), ts: m.ts || "", ziel: { art: "baustelle", konvId: b.konvId } });
   }
-  for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero)
+  for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero && schonDa(f.letzteTs, jetzt))
     out.push({ id: "a-" + f.konvId, art: "abteilung", wer: f.letzterVon || (f.abteilung && f.abteilung.label) || "Abteilung",
       wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
   return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
