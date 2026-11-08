@@ -1,6 +1,6 @@
 // LE STYLE COMMUN DE L'APP MA (maquettes/ma-mitarbeiter-app.html).
-// ma-maquette.css : le CSS de la maquette copié tel quel, classes préfixées md-.
+// (08.11, A M21) ma-maquette.css — le CSS de la maquette copié tel quel, 1474 sélecteurs .md- — n'est plus importé :
+// il ne servait qu'à brut/HeuteBrut.jsx (mort, retiré) ; la salutation de l'en-tête d'avant (md-hi) se lit sur .ma-gruss.
 // ma-shell.css    : ses jetons posés sur .maapp, l'en-tête clair, le mode sombre.
 // Un seul propriétaire : MA-DESIGN. Les autres écrans s'alignent dessus.
-import "./ma-maquette.css";
 import "./ma-shell.css";

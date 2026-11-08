@@ -24,6 +24,7 @@ import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
+import { istGeprueft } from "../../zeitbefund/maRecht.js";
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, urlaubRestAnzeige } from "../../verwaltung/logic.js";
@@ -35,8 +36,6 @@ import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
 // eslint-disable-next-line react-refresh/only-export-components
 export const MQ2_MANQUE_STUNDEN = Object.freeze([
-  "Pastille « wird geprüft » : der Stunden-Schirm bekommt den Ist-Stand (state:ist) nicht — ein neuer Anschluss, wartet auf die Interaktionskarte",
-  "Knopf « Urlaub beantragen » : sichtbar, ohne Wirkung — der Anschluss an das Urlaubsformular ist neu und wartet auf die Interaktionskarte",
   "Blatt « Zeiten erfassen » : führt wie heute in den Plan (onZuSchicht), kein eigenes Formular",
 ]);
 
@@ -67,18 +66,27 @@ export function urlaubVerplant(belegt, heuteIso, jahr) {
   return { tage: tage.length, text };
 }
 
+/** « wird geprüft » (inventaire MA, A 10:06Z) : l'Ist que le Mitarbeiter a DÉCLARÉ lui-même (`meldung`, maSchreiber) et
+ *  que le Lohn-Manager n'a pas encore tamponné (`geprueft`, maRecht.istGeprueft). Données réelles : la carte du
+ *  Befund (`istFuer`), sans magasin propre. Une heure posée par la Dispo / le Sakra (sans `meldung`) reste « Ist ». */
+// eslint-disable-next-line react-refresh/only-export-components
+export function wirdGeprueft(befund, e) {
+  const roh = befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null;
+  return !!(roh && typeof roh === "object" && roh.meldung && !istGeprueft(roh));
+}
+
 /** Eine Zeile des Verlaufs : die Quelle, wie die Lohnabrechnung sie nimmt. */
 // eslint-disable-next-line react-refresh/only-export-components
 export function zeile(e, heute) {
   const sp = e.sp || {};
-  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? "ist" : "plan";
+  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : "plan";
   const d = e.date;
   return {
     id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && isoDay(d) === heute,
     d: WT[d.getDay()], n: p2(d.getDate()), m: p2(d.getMonth() + 1), j: d.getFullYear(),
     site: e.baustelle || "—", fn: funktionKurz(e.funktion, e.zweitfunktion) || "",
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
-    ist: src === "ist" || src === "korr" ? spanne(sp.von, sp.bis) : null,
+    ist: src === "ist" || src === "korr" || src === "pruef" ? spanne(sp.von, sp.bis) : null,
     korr: sp.abrechnung || null, night: !!(e.von && e.bis && e.bis <= e.von),
     net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
   };
@@ -90,7 +98,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>
     </button>
@@ -120,7 +128,7 @@ function WeekChart({ ws, sollMin }) {
   </>);
 }
 
-export function Stunden({ data, name, befund, onZuSchicht = null }) {
+export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null }) {
   mq2StilEinsetzen();
   const breit = useBreit();
   const sd = data.stammdaten || {};
@@ -142,7 +150,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: spiegelFuer(e, befund) })), [data, name, befund, jetztMin]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e) } })), [data, name, befund, jetztMin]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
@@ -270,7 +278,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
             <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
-            <button className="mx-btn line full" disabled title={tt("Kommt mit der Interaktionskarte")}>{SONNE}{tt("Urlaub beantragen")}</button>
+            <button className="mx-btn line full" data-anker="ma-stunden-urlaub" disabled={!onUrlaub} onClick={onUrlaub || undefined}>{SONNE}{tt("Urlaub beantragen")}</button>
           </div>
         </section>
   );
@@ -296,7 +304,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
 
 /** stdDaySheet(id) der Maquette */
 function TagBlatt({ r, zu, onClose, onPlan }) {
-  const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : []),
+  const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : r.src === "pruef" ? [["Ist (wird geprüft)", r.ist, r.net]] : []),
     ...(r.korr ? [["Abgerechnet", r.korr.text || r.korr.label || "", r.net]] : [])];
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
   const fuss = r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
