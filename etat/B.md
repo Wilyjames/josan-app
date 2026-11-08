@@ -1221,3 +1221,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 - B1-r4 : T3 ACCEPTÉ ; M4 ACCEPTÉ ; FAB à corriger ; « lu par tous » via 260900.
 - B.ma3 relancé : rouges-t4 ⑤ et refusion 9f5a2c069c.
 - B.k7-s : liste KOMM 1-7 complète (s1q6), RPC à envoyer à KOMM-6.
+
+## 06:51Z
+- Base serveur d688057d78 (r3638 fusionné).
+- 250500 : CHECK ACCEPTÉ ; banc À CORRIGER (R3, R4, R6 de C.rel-trig luud). Ordre B.k5 : bancs 250500 + AU 250600, puis 250900 (numéro KA), 250700, 250800.
+- y6dp paquet 1 (260500-260700) ACCEPTÉ, 16/16 mutants (vwd3). Paquet 2 à venir.
+- B1-r4 : droits ACCEPTÉS (5u7x) ; seed de 3 non-lus BS-014 (6ak0).
