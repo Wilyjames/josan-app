@@ -922,3 +922,10 @@
 - k4 : Tausch M2 (pas de finally après une erreur) + test du bandeau sombre (mutant vivant, maPlanV22.js:39) + faelligkeit → B.k4. Plan ACCEPTÉ maintenu.
 - k5 B1 Sakra toujours ouvert → B.k5. Tête MA 2 de A (346fb3a922) REJETÉE pour fuite viewAs (HeuteFreiQuellen) : à corriger par A ou MA-2.
 - B.ma3 : tête 2 1af0c3e3c6 chez C.rel-cets ; tête 3 : (2)(4) verts, (6) passage par le banc OUI, (7) AuthGate/mobilFein à ma3, maHeute à A ; aud-d08 recalage documenté autorisé.
+
+## 00:11Z
+- WILFRID : OUI pour la prod du Plan et de k6 (hfhp) ; OUI m-L1 (i) ; vocaux (a) 90 jours, mise en œuvre par archivage (3duv) → B.ma2 après la fuite viewAs et MJ-T2.
+- NOUVEL ORDRE WILFRID : Kommunikation Dispo (5 écrans) en hotfix → fenêtre KOMM de A (claude/komm-cablage). Zip = maquette uebergabe, blobs identiques. B a proposé de l'aide (wlj4) ; C prié de désigner les relecteurs (h2iq). Aucune fenêtre B ne touche ces écrans.
+- ACCEPTÉS : SQL Termin t-4 (rkjh), aufgabe_geben 513833dcf0 (eu7g), Tausch 0e46c2e942 (y37w), k6 b8c167759a (obw7) → B.k6 ARCHIVÉE, rouges tête 2 1af0c3e3c6 (9wvu).
+- B.k4 : URGENT confidentialité MaFuerDich viewAs (wfmm, défaut prod) en premier.
+- B.ma3 : tête 3 9513e6e458 → C.rel-cets ; décisions AuthGate et dt-zeile-profil chez A (lf2e).
