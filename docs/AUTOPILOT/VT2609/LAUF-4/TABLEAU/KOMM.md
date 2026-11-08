@@ -203,3 +203,29 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (03:30–03:39Z), à exécuter par la suite
    PDF dans un groupe Dispo = MANQUE SERVEUR (liste blanche dispo_gruppe_senden) : zone d'affichage prête, noté « manque serveur ». Porte mesurée avec ces zones.
 Ordre de Wilfrid : plus d'arrêt sur décision — option recommandée ou la plus réversible, une ligne « DÉCIDÉ : … parce que … » dans le RENDU.
 Interdits : relever une borne, DELETE, SQL, App.jsx sans jeton, fichiers d'une autre fenêtre, données d'exemple en prod.
+
+## KOMM-DESIGN-3 — état (08.11, ~05:40Z)
+Fait, dans l'ordre des ordres de A :
+0. !important → voie 1b : scripts/maquette/team-sans-important.mjs régénère src/styles/team.js depuis team-komponenten.css ;
+   401 déclarations → 164 règles jumelles (.teamapp ×11, K uniforme = ordre relatif conservé). 0 restante. p0/p1/p2/p3 verts sans y toucher.
+   charte4b « jeton de texte » : la part Team (--muted:var(--tx-muted)) résolue en place par le script (le relais n'alimente que color) ;
+   reste .spr-pegel (baustellenChat.js, lot ma-chat-plus — hérité). Porte inchangée après la passe (dk-chats 21,45 %).
+1. Fusion origin/coord/hotfix-accueil 3b406fa50c : conflits = 2 artefacts docs/ → --ours puis liens.mjs + leser-anker-poser.mjs. Aucun conflit de source.
+2. Rubriques DANS Team (komm/KommRubriken.jsx + kommRubriken.js) : Mitteilungen (useNotifications(glockeWer)), Postfach (useAbteilungPosteingang,
+   groupé par Mitarbeiter), Anträge (state:antraege), Anforderungen (team_anforderungen_lesen, reqPanel ; détail/Neue → DispoAnforderungen),
+   Einstellungen, Profil, « Archiviert ». Pastilles du rail réelles (cloche non lue, Posteingang non lu, teamAufgabenPastille, Anträge à décider,
+   anforderungenPastille rouge). Lignes D10 : Schwarzes Brett (useAnschlaege), Eingänge von Mitarbeitern (team_eingaenge_lesen).
+   App.jsx L6139 (jeton A, sur place, 22520 lignes) : glockeWer + antraege → TeamChat.
+3. Épinglé + Termin : kommServer.js sur les RPC staging (dispo_chat_angeheftet_lesen, dispo_gruppe/nachricht_anheften,
+   dispo_chat_termine_lesen, dispo_chat_termin_zusagen) ; pinbar, carte .event + « Zusagen », « Anheften/Lösen » au menu d'un message.
+4. Pièce jointe en groupe : bouton visible, toast « Anhänge in Gruppen kommen bald. » (GRUPPE_ANHANG_SERVER=false), aucun envoi.
+5. Build de prod : aucune donnée komm ni brute de maquette (TeamAppRoh sous import.meta.env.DEV à la compilation). Banc komm-rubriken.test.js.
+DÉCIDÉ :
+- Archiviert = « Archiv Showroom » seul : le serveur team_gruppen n'a pas d'archivage → « Lager & Material (archivé) » retiré du monde dev, parce que l'afficher archivé serait une fonction inventée.
+- Préfixe « MA-1: » des lignes de groupe : manque serveur (team_gruppen_meine.letzte sans `wer`) ; la ligne le montre dès que `letzte.wer` existe.
+- Erinnerung « Als erledigt markieren » dans Ganzes Team : dispo_gruppe_senden n'accepte pas `erinnerung` (240300, liste blanche) → message simple, parce que poser un faux type serait une écriture de remplacement.
+- Message de groupe avec texte + Verweis = bulle simple + ligne « 🏠 BS-040 » (comme la maquette), Verweis sans texte = refcard.
+- Un Antrag, un fil du Postfach, une Mitteilung, le Brett s'ouvrent sur leurs écrans de prod (go) : mêmes droits et gestes, parce que les recopier dans Team doublerait les portes.
+- BS-014 (fil de chantier) pas encore dans la liste Team : wochenFaeden(week) n'est pas dans les props de Team — à faire (jeton L6139 suffit : passer `week`).
+Porte (horloge 12.11.2026 10:00) : voir RENDU ; rouges restants surtout ph-chat-offen, dk-cockpit, BS-014, tailles de la conversation.
+Outil 768/1024 clair/sombre : scripts/maquette/team-breiten.mjs <sortie>.

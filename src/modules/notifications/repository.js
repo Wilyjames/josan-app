@@ -476,6 +476,7 @@ const kv = {
     // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
     const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)), status);
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
+    if (kommWelt()) return eigene;   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) — la cloche des images, sans les Hinweise v1 du plan de démo
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.
     if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`

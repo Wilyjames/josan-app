@@ -39,9 +39,9 @@ import { useAbteilungPosteingang } from "../../chat/hooks.js";
 import { useMeineTodos } from "../../todo/hooks.js";
 import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
-import { anforderungenAnsicht } from "../../anforderungen/dispoAnsicht.js";
+import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
-import { MitteilungenPanel, PostfachPanel, AntraegePanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
+import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
 import { antragZuEntscheiden } from "./kommRubriken.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
@@ -276,7 +276,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
     post: (postFaeden || []).filter((f) => !f.archiviert && Number(f.ungelesen) > 0).length,
     aufg: teamAufgabenPastille(todos.alleTodos, { kontoId: (aufgabenIch && aufgabenIch.kontoId) || "", drole: ich.drole || "" }),
     antr: (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a)).length,
-    outbox: anfLesung ? (anforderungenAnsicht(anfLesung).zaehler || {}).ueberfaellig || 0 : 0,
+    outbox: anfLesung ? anforderungenPastille(anfLesung) : 0,
   };
 
   // --- Dispo-Team (dispomsgs) : les mêmes calculs que DispoTeamPanel. ---
@@ -498,7 +498,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   let links;
   if (panel === "aufg") links = <><div className="lh"><h1>{tt("Aufgaben")}</h1></div>
     <div className="list"><Suspense fallback={null}><TeamAufgaben ich={aufgabenIch} toast={toast} go={go} darfModul={darfTodos} nurLesen={!!nurLesen} /></Suspense></div></>;
-  else if (panel === "outbox") links = <><div className="lh"><h1>{tt("Anforderungen")}</h1></div>
+  else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => setPanel("outboxVerwalten")}
+    onErinnern={(ids) => mit(async () => { await anforderungenRepository.erinnern(ids); setAnfLesung(await anforderungenRepository.lesen()); if (toast) toast(tt("Erinnerung gesendet")); }, "Nicht gesendet")} />;
+  else if (panel === "outboxVerwalten") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("outbox")}><Ic n="back" /></button><h1>{tt("Anforderungen")}</h1></div>
     <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense></div></>;
   else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} />;
   else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("msgs")} />;
@@ -533,7 +535,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---
   const pille = (k) => (zahl[k] ? <span className={"c" + (["bell", "post"].includes(k) ? "" : " k")} data-r={k === "outbox" ? "1" : undefined}>{zahl[k]}</span> : null);
   const rb = (k, l, c = null, lb = l) => (
-    <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
+    <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) || (k === "outbox" && panel === "outboxVerwalten") ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
       <span className="rpill"><Ro n={k} /></span><span className="lb">{tt(lb)}</span>{c || pille(k)}</button>);
   return (
     <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat">

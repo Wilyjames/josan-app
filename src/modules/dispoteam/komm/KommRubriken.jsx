@@ -124,3 +124,28 @@ export const ArchivZeile = ({ zahl, onClick }) => (
   <button className="arch" onClick={onClick} data-anker="team.archiviert"><Ic n="archive" /><span className="grow">{tt("Archiviert")}</span>{zahl ? <small>{zahl}</small> : null}</button>);
 
 export { Av };
+
+/** Anforderungen (reqPanel de la maquette) sur team_anforderungen_lesen ; le détail et « Neue Anforderung »
+ *  restent dans le panneau de prod (DispoAnforderungen), ouvert par une ligne ou par « Verwalten ». */
+const ANF_IKONE = { schicht_bestaetigen: "cal", ln_anfordern: "doc", tankbeleg_anfordern: "fuel", verfuegbarkeit_abfragen: "q", aushang_lesebestaetigung: "mega", checkliste: "task" };
+export function AnforderungenPanel({ lesung, ansicht, onErinnern, onVerwalten, busy = false }) {
+  const [f, setF] = useState("alle");
+  const a = ansicht(lesung, f);
+  const z = a.zaehler || {};
+  const n = (a.ueberfaelligIds || []).length;
+  const typVon = Object.fromEntries(((lesung && lesung.anforderungen) || []).map((x) => [x.id, x.typ]));
+  const zeile = (r, erledigt) => (
+    <button key={r.id} className="row rq-row" onClick={onVerwalten} data-anker={"team.anf." + r.id}>
+      <span className="sh-ic" style={{ "--c": r.status === "ueberfaellig" ? "var(--crit)" : "var(--tm-gold-mitte)" }}><Ic n={ANF_IKONE[typVon[r.id]] || "task"} /></span>
+      <span className="body"><span className="l"><span className="nm">{r.text || tt(r.titel)}</span><span className={"dp " + (erledigt ? "warm" : r.status === "ueberfaellig" ? "crit" : "warm")}>{tt(r.etikett)}</span></span>
+        <span className="l"><span className="pv">{(r.empfaenger.map((e) => e.name).filter(Boolean).join(", ") || tt(r.titel)) + " · " + r.stand + " " + tt("erledigt")}</span></span></span></button>);
+  return <>
+    <div className="lh"><h1>{tt("Anforderungen")}</h1><button className="ib" aria-label={tt("Verwalten")} title={tt("Neue Anforderung")} onClick={onVerwalten} data-anker="team.anf.verwalten"><Ic n="plus" /></button></div>
+    <p className="rq-lead">{tt("Was du von Mitarbeitern brauchst, sortiert nach Frist. Neu anlegen: im Chat über ＋ → „Anforderung an Mitarbeiter“.")}</p>
+    <Chips liste={[["alle", "Alle"], ["ueberfaellig", "Überfällig"], ["bald", "Heute & morgen"]]} wert={f} setWert={setF} zahl={(k) => (k === "ueberfaellig" ? z.ueberfaellig || 0 : 0)} />
+    {n > 0 && <button type="button" className="rq-all" disabled={busy} onClick={() => onErinnern(a.ueberfaelligIds)} data-anker="team.anf.erinnern"><Ic n="bell" />{tt("Alle Überfälligen erinnern")} ({n})</button>}
+    <div className="list">{a.offen.length ? <><div className="secl" style={{ padding: "14px 20px 6px" }}>{tt("Offen")} · {a.offen.length}</div>{a.offen.map((r) => zeile(r, false))}</>
+      : <div className="empty-l">{tt(lesung ? "Nichts offen in diesem Filter" : "Anforderungen gerade nicht lesbar")}</div>}
+      {a.erledigt.length > 0 && <><div className="secl" style={{ padding: "14px 20px 6px" }}>{tt("Erledigt")}</div>{a.erledigt.map((r) => zeile(r, true))}</>}</div>
+  </>;
+}

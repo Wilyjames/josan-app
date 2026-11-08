@@ -163,7 +163,7 @@ function bauen(jetzt) {
 
   // Anforderungen (team_anforderungen_lesen) : 4 en retard (pastille rouge du rail).
   const F = (n, typ, text, gesamt, erledigt, ueberfaellig, gruppe, label) => ({ id: "komm-r" + n, typ, details: { text }, gesamt, erledigt, ueberfaellig,
-    faelligkeit: { gruppe, label }, angelegt_am: um(1, "09:00", jetzt), zurueckgezogen_am: null });
+    faelligkeit: { gruppe, etikett: label }, angelegt_am: um(1, "09:00", jetzt), zurueckgezogen_am: null });
   const anforderungen = { anforderungen: [
     F(1, "aushang_lesebestaetigung", "Neue Sicherheitsunterweisung Arbeiten im Gleisbereich", 8, 5, 3, "dringend", "Überfällig"),
     F(2, "verfuegbarkeit_abfragen", "Verfügbarkeit für KW 47 melden", 12, 11, 1, "dringend", "Überfällig"),

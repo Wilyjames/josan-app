@@ -22,7 +22,8 @@ import { anzeigeName, em } from "../logic.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import KommTeam from "../komm/KommTeam.jsx";
 //  La conversion brute (scripts/maquette/team-app-jsx.mjs) : chargée seulement en dev, à la demande.
-const TeamAppRoh = lazy(() => import("../komm/roh/TeamAppRoh.jsx"));
+//  08.11 KOMM-DESIGN-3 : `import.meta.env.DEV` à la compilation — au build de prod le morceau n'existe pas (aucune donnée de maquette livrée).
+const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppRoh.jsx")) : null;
 //  08.11.2026 · KOMM-DESIGN (ordre de Wilfrid) : l'écran Team EST la maquette (coord/uebergabe,
 //  maquettes/kommunikation/p/10-Team.html → team-app.html), transposée telle quelle dans
 //  komm/KommTeam.jsx et branchée sur les mêmes données que ci-dessus (Dispo-Team, Ganzes Team,
@@ -40,7 +41,7 @@ export default function TeamChat({ nurLesen = false, account, drole, dispoProfil
   const darfTodos = ((DISPO_ALLOW[drole] || [])).includes("todos");
   const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
   // Dev seulement (`?dev=dispo&komm=roh`) : la conversion brute de la maquette, pour la comparer ; jamais au build.
-  if (import.meta.env.DEV && typeof location !== "undefined" && location.search.includes("komm=roh")) return <Suspense fallback={null}><TeamAppRoh /></Suspense>;
+  if (TeamAppRoh && typeof location !== "undefined" && location.search.includes("komm=roh")) return <Suspense fallback={null}><TeamAppRoh /></Suspense>;
   return (
     <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
       toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} />

@@ -55,4 +55,8 @@ describe("komm-rubriken · ce qui n'existe pas au serveur", () => {
       expect(readFileSync("supabase/migrations/" + (n.includes("termin") ? "20261108240400_team_dispo_umfragen_termine.sql" : "20261108240000_team_dispo_anheften.sql"), "utf8")).toContain("function public." + n + "(");
     }
   });
+  it("la brute de maquette (TeamAppRoh) n'entre pas au build : import paresseux sous import.meta.env.DEV", () => {
+    const src = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
+    expect(src).toContain('const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppRoh.jsx")) : null;');
+  });
 });
