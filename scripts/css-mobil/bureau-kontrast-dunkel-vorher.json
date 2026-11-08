@@ -1,5 +1,5 @@
 {
- "rot": 32,
+ "rot": 38,
  "out": [
   {
    "w": 320,
@@ -28,7 +28,17 @@
     "div.kv 1.02 « 3 »",
     "div.kv 1.91 « 2 »",
     "div.kv 2.51 « 1 »",
-    "div.kv 2.76 « 17:43 »"
+    "div.kv 2.76 « 18:13 »"
+   ]
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "v": "ln",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "button.btn-dark 1.89 « 5 Rückgaben prüfen »"
    ]
   },
   {
@@ -58,7 +68,17 @@
     "div.kv 1.02 « 3 »",
     "div.kv 1.91 « 2 »",
     "div.kv 2.51 « 1 »",
-    "div.kv 2.76 « 17:43 »"
+    "div.kv 2.76 « 18:13 »"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "v": "ln",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "button.btn-dark 1.89 « 5 Rückgaben prüfen »"
    ]
   }
  ]

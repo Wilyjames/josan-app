@@ -6,8 +6,8 @@ const require = createRequire(import.meta.url); const { chromium } = require("pl
 const [BASIS, AUS] = process.argv.slice(2);
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS || "")) { console.error("dev local seulement"); process.exit(2); }
 const G = [[360, 640], [844, 390]];
-const VUES = ["lage", "berichte", "unterkunft", "fahrgemeinschaft", "material", "cockpit", "todosall", "ziele", "stamm", "speicher", "fzereignis", "dokumente", "diagnose", "lohnauto"];
-const SEL = ".zentrale-glied, main .linkbtn, main .btn-ghost, main .btn-dark, main .btn-prim, main .mod-bereich, main .mod-kopf-aktionen>button";
+const VUES = ["lage", "berichte", "unterkunft", "fahrgemeinschaft", "material", "cockpit", "todosall", "ziele", "stamm", "speicher", "fzereignis", "dokumente", "diagnose", "lohnauto", "bilanz", "datencenter", "auditmappe", "verlauf", "statkosten", "kosten"];
+const SEL = ".zentrale-glied, main .linkbtn:not(.warn-gross>.linkbtn), main .btn-ghost, main .btn-dark, main .btn-prim, main .mod-bereich, main .mod-kopf-aktionen>button, main .jw-knopf, main input.inp, main select";
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const [w, h] of G) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
@@ -15,7 +15,7 @@ for (const [w, h] of G) {
   await p.getByText("Administrator", { exact: true }).first().click(); await p.waitForTimeout(2500);
   for (const v of VUES) {
     await p.evaluate((v) => { const x = document.querySelector(`.side-nav [data-view="${v}"]`); x && x.click(); }, v); await p.waitForTimeout(1100);
-    const R = await p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => !e.disabled && !e.closest(".side-nav,.mobbar")).map((e) => [e, e.getBoundingClientRect()])
+    const R = await p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => !e.disabled && !e.closest(".side-nav,.mobbar,[class*=rf-komm],[class*=dt-tab],.dispoteam") && !(e.type === "checkbox" || e.type === "radio" || e.type === "hidden")).map((e) => [e, e.getBoundingClientRect()])
       .filter(([e, r]) => r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden" && r.height < 43.5)
       .map(([e, r]) => `${e.tagName.toLowerCase()}.${String(e.className).trim().split(/\s+/).slice(0, 2).join(".")} ${Math.round(r.height)}px`), SEL);
     out.push({ w, h, v, R }); rot += R.length;

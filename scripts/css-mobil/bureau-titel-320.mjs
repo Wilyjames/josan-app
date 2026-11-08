@@ -1,5 +1,6 @@
 // 08.11.2026 · B.css-mobile (LAUF 4) · le titre de l en-tete (.mainbar-t) n est jamais coupe : tout le texte tient
 // dans sa boite (scrollWidth <= clientWidth, deux lignes au plus), sur chaque vue du menu du master, a 320 et 360 px.
+// Sous 360 px la loupe se replie (decision B, 08.11) : le banc garde aussi la Suche du tiroir (presente, libre, >= 44 px).
 // Mesure d avant : « Lohnabrechnungen » 134 px dans 104 px, coupe net a « Lohnabrechnur ».
 // Usage : node scripts/css-mobil/bureau-titel-320.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
@@ -17,6 +18,13 @@ for (const [w, h] of [[320, 568], [360, 640]]) {
     const r = await p.evaluate(() => { const e = document.querySelector(".mainbar-t"); if (!e) return null; const lh = parseFloat(getComputedStyle(e).lineHeight) || 18;
       return { t: e.textContent.trim(), sw: e.scrollWidth, cw: e.clientWidth, sh: e.scrollHeight, ch: e.clientHeight, zeilen: Math.round(e.scrollHeight / lh) }; });
     if (r && (r.sw > r.cw + 1 || r.sh > r.ch + 1)) { out.push({ w, v, ...r }); rot++; }
+  }
+  if (w < 360) { // la loupe repliee sous 360 px : la recherche doit rester au tiroir, atteignable au doigt
+    const lupe = await p.evaluate(() => { const l = document.querySelector(".mainbar-tools>.nbell-wrap+.mbt"); return l ? getComputedStyle(l).display : "absent"; });
+    if (lupe !== "none") { out.push({ w, v: "loupe", t: "loupe encore dans la barre : " + lupe }); rot++; }
+    await p.locator(".burger").first().tap(); await p.waitForTimeout(800);
+    const s = await p.evaluate(() => { const e = document.querySelector(".side .side-suche"); if (!e) return null; const r = e.getBoundingClientRect(); const o = document.elementFromPoint(r.left + 10, r.top + r.height / 2); return { h: r.height, frei: o === e || e.contains(o) }; });
+    if (!s || s.h < 44 || !s.frei) { out.push({ w, v: "tiroir", t: "Suche absente, cachee ou sous 44 px", ...s }); rot++; }
   }
   await p.context().close();
 }

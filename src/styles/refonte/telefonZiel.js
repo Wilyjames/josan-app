@@ -81,10 +81,12 @@ export function telefonZiel(css) {
 // téléphone : sous 500 px de haut avec un doigt, la cible du pouce redevient le plancher. Un min-height
 // l'emporte sur un height fixe, donc il suffit ; le !important est la seule façon de passer au-dessus
 // des sélecteurs de bureau de la maison sans les réécrire un par un. Bureau (souris) et tablette debout
-// ne bougent pas. Hors champ : la messagerie (rf-komm*) et Dispo-Team (dt-*), que A corrige.
-const QUER_GESTE = "button,[role=button],.btn,.btn-ghost,.btn-prim,.btn-dark,.linkbtn,.iconbtn,.chip,.filebtn,summary";
+// ne bougent pas. Les champs (input, select) aussi : on y pose le doigt. Le lien DANS une phrase d avertissement
+// (.warn-gross>.linkbtn, display:inline) garde sa ligne : c est l exception du lien dans le texte.
+// Hors champ : la messagerie (rf-komm*) et Dispo-Team (dt-*), que A corrige.
+const QUER_GESTE = "button,[role=button],.btn,.btn-ghost,.btn-prim,.btn-dark,.linkbtn:not(.warn-gross>.linkbtn),.iconbtn,.chip,.filebtn,summary,select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=color])";
 const HORS = ":not(:where([class*=rf-komm],[class*=dt-tab],.dispoteam) *)";
 export const TELEFON_QUER_CSS = `@media (pointer:coarse) and (max-height:500px){`
-  + `.shell .content :is(${QUER_GESTE})${HORS},.shell .side-nav :is(button),.shell .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
+  + `.shell .main :is(${QUER_GESTE})${HORS},.shell .side-nav :is(button),.shell .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
   + `{min-height:var(--tap)!important}`
   + `.shell .main>.mainbar :is(.mbt,.nbell){min-width:var(--tap)!important}}`;
