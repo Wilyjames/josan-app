@@ -119,7 +119,8 @@ describe("mutants (chacun tué)", () => {
       ["m-a3", { text: "a", dateiId: "../state:dispomsgs" }])).not.toBe("22023");
   });
   it("A4 sans la garde d'art : une audio porte un PDF", async () => {
-    expect(await mutant("not in ('nachricht', 'empfehlung') then", "not in ('nachricht', 'empfehlung', 'audio') then",
+    // 260500 (y6dp e) : la garde suit DATEI_ARTEN ∩ arts du groupe — même mutation (audio ajoutée).
+    expect(await mutant("not in ('nachricht', 'frage', 'aufgabe', 'empfehlung') then", "not in ('nachricht', 'frage', 'aufgabe', 'empfehlung', 'audio') then",
       ["m-a4", { art: "audio", dateiId: "pdf-1" }])).toBe("ok");
   });
 });
