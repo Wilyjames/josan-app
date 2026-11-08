@@ -958,3 +958,8 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   titre écrasé à 11 px avant) ; ≤ 1020 la marge forcée de .content annulée (Team décalé de 16 avant). team-taps vollbild + 1024, contrôle
   « responsive » (Team bord à bord, titre entier, pas de recouvrement) + mutant vollbildtitel ROUGE. team-taps 13 tailles VERT ; recette
   master/qm/material 360/390/414/1440 : 168 cas, 0 rouge.
+- KOMM-11 · tête 88d20b05a6 (train 32ad29fb78 fusionné) : k9 CIBLE stabilisé (2 images ; réactions menu fermé ; cibles du menu ≥44, libres, dans
+  la fenêtre ; mutants ohnewarten / menuraus ROUGES ; 5/5 VERT). K-1 Dispo-Team au clavier : en-tête replié au focus, marge 8 (liste 126 px, 24
+  avant) ; banc css-mobil/komm-dt-panel-tastatur.mjs + mutant dtkopf ROUGE. dk-profil 5,98 (6,09) : Profil actif sans pastille, légende 2 lignes,
+  bouton photo 83 % (4,52:1), pastilles teintées ; team-taps profil + mutant ROUGE. Porte dk 2,92–5,98 · ph 2,79–8,48 ; team-taps 13 tailles VERT.
+  SIGNALÉ : css-mobil/team-v39-responsive.mjs ROUGE partout (« kein-team », .dt-tab-rahmen absent) — banc périmé, hors de ces commits.
