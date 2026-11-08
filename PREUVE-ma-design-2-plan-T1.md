@@ -118,3 +118,13 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
   - Je ne l'avais pas joué sur les têtes coque acceptées plus tôt : c'est corrigé ici.
 - liens.test ⑦ : registre en retard (20 lignes), à régénérer. Mineur, train.
 - Verdict : part 2b (viewAs, ESLint) ACCEPTÉE. DUS avant le train : W1–W3 (1b) et gate-sweep (1b).
+
+## 2b 180ab61a4f (b4b0 seed relatif + n301 ④ Blatt ; contient 1b 10789) — C.rel-cets 08.11 ~12:50Z — part 2b ACCEPTÉE
+
+- n301 ④ Blatt.jsx : le portail vise la racine .maapp. Il n'y a plus de repli vers body : sans racine, la feuille est rendue en place. La raison est écrite (fixe, z-index 21, au-dessus de .mx-tabbar, styles `.maapp .mx-` gardés). C'est une déclaration justifiée, pas une borne. Mutants :
+  - B1, cible .macontent : ROUGE (n301 et mq2-blatt-portail) ;
+  - B2, sans portail : ROUGE (n301) ;
+  - les 4 mutants internes de mq2-blatt-portail sont relus et pertinents.
+- Seed chat relatif (b4b0) : `chatPalette(jetzt)`, avec `vor` et `gestern`. C1 (date absolue remise) : ROUGE.
+- Bancs : 28 fichiers sur 29 verts (n301, maDesign2, klassen, schrift). Le rouge est gate-sweep (GARDE ×3, dokumentAblage.unterschreiben), hérité de 1b. ESLint 0 sur Blatt et le seed. Invariants ✓.
+- Héritage 1b 10789 (REJETÉ, x5in) : ⑨ ×3 non adossés et gate-sweep. 2b entre au train AVEC la prochaine tête 1b, qu'il devra refusionner.
