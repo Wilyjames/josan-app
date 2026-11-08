@@ -1149,7 +1149,7 @@ export const MA_APP_CSS = `
 }
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
 .maapp .mx-num:has(.mx-cpy){padding-right:38px}
-.maapp .mx-num b{overflow-wrap:anywhere}
+.maapp .mx-num b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* le numéro SAP sur UNE ligne, l'icône à côté (2b, A 05:36Z) */
 .maapp .mx-scrim{z-index:45}
 .maapp .mx-sheet{z-index:46}
 /* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
