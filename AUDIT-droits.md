@@ -101,6 +101,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | KOMM-2 Anforderungen | 20e00d8d24 (claude/komm-cablage-2, pas de SQL) | ACCEPTÉ | RPC team_anforderung_* seulement ; Zurückziehen auteur seul côté serveur (von = ich) ; viewAs : panneau monté hors viewAsMa + nurLesen ; 326/326 ; remarque : toast si false ; fusion prod d74040e7a0 |
 | 240400 (B.k7), delta s8p9 | 48c4cdc3a7 (prod d74040e7a0 incluse) | ACCEPTÉ | migration inchangée ; 2 cas de banc ajoutés tuent mes survivants (DM partie inactive → M9, CHECK umfragen) ; 22/22 ; dépend de MJ-V3 (C.rel-dt) |
 | team-dispo-server-k5 (B.k5) delta yb0k | 43f74928ae | ACCEPTÉ, condition levée | Fusion de la prod d74040e7a0 ; 240100-240300 inchangées (diff vide) ; manifest : 030100 gardée, 200000 retirée ; revert de 240000 propre, sans référence pendante ; bancs 208/208 ; ESLint 0 erreur ; 240000 anheften à relire quand il sera posé |
+| team-dispo-server-k5 (B.k5) 240000 anheften, RENDU fv96 | ca89ee7b31 | ACCEPTÉ sous condition | Droit neuf schreiben.chat_anheften (semis au premier passage, unentziehbar master) ; table fermée, classée betrieb ; pas d'oracle ; clé md5 ; limite de 3 sous verrou ; fonctions internes fermées ; 9 mutants, 8 tués ; SURVIVANT M2 (vérification de membre Dispo ôtée) : le banc doit couvrir le cas « droit sans être membre de la Dispo » ; nommé 240000 mais posé en dernier, sans danger (dépendances antérieures) |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
