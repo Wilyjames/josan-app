@@ -37,7 +37,10 @@
 .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
 .maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
 .maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--st-info)}
-.maapp .mx-team .mx-trow.arch>small{margin-left:auto;color:var(--mx-gold-tief);font-weight:var(--fw-stark)}
+/* « Archiviert » comme team.png : libellé en graisse normale, le compte juste après (pas au bord droit) */
+.maapp .mx-team .mx-trow.arch b{font-weight:var(--fw-text)}
+.maapp .mx-team .mx-trow.arch .mx-tx{flex:none}
+.maapp .mx-team .mx-trow.arch>small{color:var(--st-ok);font-weight:var(--fw-text)}
 /* B1-r4 : « Anträge & Belege » est dans l'en-tête de la coque (MaKopfSlot). Repli ma.kopf=alt seulement : le bouton d'avant,
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
 @media (max-width:1023px){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}}

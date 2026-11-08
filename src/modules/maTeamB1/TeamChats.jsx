@@ -33,7 +33,7 @@ function Zeile({ r, onOeffne }) {
         <span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>
         <span className="mx-l2">
           {r.bestaetigt ? <span className="mx-okl" data-anker="ma-team-b1.unterweisung-bestaetigt"><I d={HAKEN} />{"Unterweisung bestätigt"}</span>
-            : <span>{r.gelesenVonAllen && <I d={HAKEN} className="mx-i mx-team-haken" />}{r.vorschau}</span>}
+            : <span>{r.eigene && <I d={HAKEN} className="mx-i mx-team-haken" data-anker="ma-team-b1.eigene" />}{r.vorschau}</span>}
           {r.ungelesen > 0 && <i className={r.dringend ? "mx-ub mx-team-dringend" : "mx-ub"}>{r.ungelesen}</i>}
         </span>
       </span>

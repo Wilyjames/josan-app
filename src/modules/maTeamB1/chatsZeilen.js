@@ -69,7 +69,9 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   if (alle && Array.isArray(alle.nachrichten)) {
     const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;
     team.push({ id: "alle", art: "alle", titel: "Alle Mitarbeiter", vorschau: l ? String(l.text || "") : "", ts: l ? l.am || l.ts : null,
-      ungelesen: ns.filter((n) => !n.gelesen && !n.mein).length, dringend: true, archiviert: false });
+      ungelesen: ns.filter((n) => !n.gelesen && !n.mein).length, dringend: true, archiviert: false,
+      // B1-r4 : la coche de team.png = MON dernier message (team_alle_lesen rend `mein`) ; « lu par tous » n'existe pas au serveur
+      eigene: !!(l && l.mein) });
   }
   for (const g of gruppen || []) {
     if (!g || !g.id) continue;
