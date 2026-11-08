@@ -55,6 +55,6 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     });
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} busy={busy} /></div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} busy={busy} /></div>;
   return blatt;
 }

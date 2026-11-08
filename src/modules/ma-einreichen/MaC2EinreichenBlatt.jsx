@@ -23,6 +23,6 @@ export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose 
       if (e && onWahl) onWahl(e);
     }
   };
-  const blatt = <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker="ma-einreichen.blatt">{ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker="ma-einreichen.blatt">{ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
   return blatt;
 }

@@ -36,3 +36,12 @@
 }
 /* Cadre fixe de l'hôte (m2 0huc) : la feuille couvre la fenêtre, sans portail. */
 .ma-c2-fix{position:fixed;inset:0;z-index:1000}
+
+/* Jetons --c / --c-s par ton (ex-styles en ligne de MaC2Einreichen, MaC2ProblemWahl, MaC2Suche : décision B, 08.11) :
+   une classe par ton, posée sur l'élément qui portait le style. */
+.maapp .ma-c2-hote .mx-c2-info{--c:var(--st-info);--c-s:var(--mx-info-fl)}
+.maapp .ma-c2-hote .mx-c2-warn{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
+.maapp .ma-c2-hote .mx-c2-gefahr{--c:var(--st-gefahr);--c-s:var(--st-gefahr-fl)}
+.maapp .ma-c2-hote .mx-c2-ok{--c:var(--st-ok);--c-s:var(--st-ok-fl)}
+.maapp .ma-c2-hote .mx-c2-lila{--c:var(--lila);--c-s:var(--lila-fl)}
+.maapp .ma-c2-hote .mx-c2-body{--c:var(--tx-body);--c-s:var(--grund)}

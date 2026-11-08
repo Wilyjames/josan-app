@@ -24,7 +24,7 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
       <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label={tt("Suchen")}>
-        <div className="mx-sh-h" style={{ "--c": "var(--st-info)", "--c-s": "var(--mx-info-fl)" }}>
+        <div className="mx-sh-h mx-c2-info">
           <span className="mx-tic"><svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={LUPE} /></svg></span>
           <span><b>{tt("Suchen")}</b><small>{tt("Baustelle, Material, Antrag …")}</small></span>
           <button className="mx-x" onClick={onClose} aria-label="Schließen">

@@ -15,7 +15,7 @@ export function C2ProblemWahl({ onAktion, nurLesen = false }) {
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
       <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true" aria-label="Problem melden">
-        <div className="mx-sh-h" style={{ "--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)" }}>
+        <div className="mx-sh-h mx-c2-gefahr">
           <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={ZURUECK} /></svg>
           </button>
