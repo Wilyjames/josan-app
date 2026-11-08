@@ -93,3 +93,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.perf | session_013TyqLHc8xA7SXDRrwLv6pi | Opus | coord/perf-b1-kosten | B.perf | b1-kosten-perf ③(b) sans monter la borne, mig. prov. 251000 → RENDU C.aud-droits | actif | — ARCHIVÉE 09:00Z
 | B1-r5 | session_013TyqLJdCj5nq7KGbDqycxA | Sonnet | claude/ma-design-b1 (de0a05c0a7) | B.b1 | jetons c73f71bfb1, 29 px, styles, 44 px, branchement L663/L20012, seed Gleisbereich, porte brute → RENDU C.rel-k4/css/cets | actif | — ARCHIVÉE 09:02Z (recyclée)
 | B1-r6 | session_013TyqLG2zNjBPehzzMrTuzZ | ma-design-b1 Team porte < 5 % | tête 65143e8c32 | ouverte 09:01Z |
+| B.ks2 | session_013TyqLFrniXQoMkyJgFrzpF | komm-serveur-2 (B4/B5/B10) | coord/komm-serveur-2 depuis fcb152fd5a | ouverte 09:28Z |
