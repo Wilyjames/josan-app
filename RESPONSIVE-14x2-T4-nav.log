@@ -1,0 +1,112 @@
+light 320x568 Heute(actif:Heute) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ok
+light 320x568 Team(actif:Team6) {"bar":[485,568,83],"side":false,"J":[425,473],"F":[357,413]} ERR J couvert FIN-COUVERT 📑LN-Managemen←mx-tabbar
+light 320x568 Material(actif:Material1) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ERR J couvert
+light 320x568 Stunden(actif:Stunden) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 360x640 Heute(actif:Heute) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ok FIN-COUVERT Abweichung mel←mx-tabbar
+light 360x640 Team(actif:Team6) {"bar":[557,640,83],"side":false,"J":[497,545],"F":[429,485]} ERR J couvert FIN-COUVERT 🏠UnterkunftNo←mx-tabbar
+light 360x640 Material(actif:Material1) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 360x640 Stunden(actif:Stunden) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 375x667 Heute(actif:Heute) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ok
+light 375x667 Team(actif:Team6) {"bar":[584,667,83],"side":false,"J":[524,572],"F":[456,512]} ERR J couvert FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,🏠UnterkunftNo←mx-tabbar
+light 375x667 Material(actif:Material1) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 375x667 Stunden(actif:Stunden) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 390x844 Heute(actif:Heute) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ok
+light 390x844 Team(actif:Team6) {"bar":[761,844,83],"side":false,"J":[701,749],"F":[633,689]} ERR J couvert FIN-COUVERT 👔Geschäftsfüh←mx-tabbar
+light 390x844 Material(actif:Material1) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 390x844 Stunden(actif:Stunden) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ERR J couvert
+light 412x915 Heute(actif:Heute) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ok
+light 412x915 Team(actif:Team6) {"bar":[832,915,83],"side":false,"J":[772,820],"F":[704,760]} ERR J couvert FIN-COUVERT 👔Geschäftsfüh←mx-tabbar,🚗Fahrgemeinsc←mx-tabbar
+light 412x915 Material(actif:Material1) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ERR J couvert
+light 412x915 Stunden(actif:Stunden) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ERR J couvert
+light 430x932 Heute(actif:Heute) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ok
+light 430x932 Team(actif:Team6) {"bar":[849,932,83],"side":false,"J":[789,837],"F":[721,777]} ERR J couvert FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar
+light 430x932 Material(actif:Material1) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ERR J couvert
+light 430x932 Stunden(actif:Stunden) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ERR J couvert
+light 568x320 Heute(actif:Heute) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ok FIN-COUVERT Abweichung mel←mx-tabbar
+light 568x320 Team(actif:Team6) {"bar":[237,320,83],"side":false,"J":[177,225],"F":[109,165]} ERR J couvert FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,👔Geschäftsfüh←mx-tabbar,📑LN-Managemen←mx-tabbar
+light 568x320 Material(actif:Material1) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ERR J couvert
+light 568x320 Stunden(actif:Stunden) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+light 667x375 Heute(actif:Heute) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok FIN-COUVERT Abweichung mel←mx-tabbar
+light 667x375 Team(actif:Team6) {"bar":[293,375,82],"side":false,"J":[224,280],"F":[164,220]} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+light 667x375 Material(actif:Material1) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+light 667x375 Stunden(actif:Stunden) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok
+light 844x390 Heute(actif:Heute) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok
+light 844x390 Team(actif:Team6) {"bar":[308,390,82],"side":false,"J":[239,295],"F":[179,235]} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+light 844x390 Material(actif:Material1) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+light 844x390 Stunden(actif:Stunden) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok
+light 768x1024 Heute(actif:Heute) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+light 768x1024 Team(actif:Team6) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":[813,869]} ok
+light 768x1024 Material(actif:Material1) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+light 768x1024 Stunden(actif:Stunden) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+light 1024x768 Heute(actif:Heute) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+light 1024x768 Team(actif:Team6) {"bar":null,"side":true,"J":[696,752],"F":[636,692]} ok
+light 1024x768 Material(actif:Material1) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+light 1024x768 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+light 1280x800 Heute(actif:Heute) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+light 1280x800 Team(actif:Team6) {"bar":null,"side":true,"J":[728,784],"F":[668,724]} ok
+light 1280x800 Material(actif:Material1) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+light 1280x800 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+light 1440x900 Heute(actif:Heute) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+light 1440x900 Team(actif:Team6) {"bar":null,"side":true,"J":[828,884],"F":[768,824]} ok
+light 1440x900 Material(actif:Material1) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+light 1440x900 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+light 1920x1080 Heute(actif:Heute) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
+light 1920x1080 Team(actif:Team6) {"bar":null,"side":true,"J":[1008,1064],"F":[948,1004]} ok
+light 1920x1080 Material(actif:Material1) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
+light 1920x1080 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
+dark 320x568 Heute(actif:Heute) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ok
+dark 320x568 Team(actif:Team6) {"bar":[485,568,83],"side":false,"J":[425,473],"F":[357,413]} ERR J couvert FIN-COUVERT 📑LN-Managemen←mx-tabbar,🗂VerwaltungNo←mx-tabbar
+dark 320x568 Material(actif:Material1) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ERR J couvert
+dark 320x568 Stunden(actif:Stunden) {"bar":[485,568,83],"side":false,"J":[425,473],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 360x640 Heute(actif:Heute) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ok FIN-COUVERT Abweichung mel←mx-tabbar
+dark 360x640 Team(actif:Team6) {"bar":[557,640,83],"side":false,"J":[497,545],"F":[429,485]} ERR J couvert FIN-COUVERT 🏠UnterkunftNo←mx-tabbar,📑LN-Managemen←mx-tabbar
+dark 360x640 Material(actif:Material1) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 360x640 Stunden(actif:Stunden) {"bar":[557,640,83],"side":false,"J":[497,545],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 375x667 Heute(actif:Heute) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ok
+dark 375x667 Team(actif:Team6) {"bar":[584,667,83],"side":false,"J":[524,572],"F":[456,512]} ERR J couvert FIN-COUVERT 👔Geschäftsfüh←mx-tabbar,🚗Fahrgemeinsc←mx-tabbar
+dark 375x667 Material(actif:Material1) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 375x667 Stunden(actif:Stunden) {"bar":[584,667,83],"side":false,"J":[524,572],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 390x844 Heute(actif:Heute) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ok
+dark 390x844 Team(actif:Team6) {"bar":[761,844,83],"side":false,"J":[701,749],"F":[633,689]} ERR J couvert FIN-COUVERT 👔Geschäftsfüh←mx-tabbar
+dark 390x844 Material(actif:Material1) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 390x844 Stunden(actif:Stunden) {"bar":[761,844,83],"side":false,"J":[701,749],"F":null} ERR J couvert
+dark 412x915 Heute(actif:Heute) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ok
+dark 412x915 Team(actif:Team6) {"bar":[832,915,83],"side":false,"J":[772,820],"F":[704,760]} ERR J couvert FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,🏠UnterkunftNo←mx-tabbar
+dark 412x915 Material(actif:Material1) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ERR J couvert
+dark 412x915 Stunden(actif:Stunden) {"bar":[832,915,83],"side":false,"J":[772,820],"F":null} ERR J couvert
+dark 430x932 Heute(actif:Heute) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ok
+dark 430x932 Team(actif:Team6) {"bar":[849,932,83],"side":false,"J":[789,837],"F":[721,777]} ERR J couvert FIN-COUVERT 👔Geschäftsfüh←mx-tabbar,🚗Fahrgemeinsc←mx-tabbar
+dark 430x932 Material(actif:Material1) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ERR J couvert
+dark 430x932 Stunden(actif:Stunden) {"bar":[849,932,83],"side":false,"J":[789,837],"F":null} ERR J couvert
+dark 568x320 Heute(actif:Heute) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ok FIN-COUVERT Abweichung mel←mx-tabbar
+dark 568x320 Team(actif:Team6) {"bar":[237,320,83],"side":false,"J":[177,225],"F":[109,165]} ERR J couvert FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,👔Geschäftsfüh←mx-tabbar,📑LN-Managemen←mx-tabbar
+dark 568x320 Material(actif:Material1) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 568x320 Stunden(actif:Stunden) {"bar":[237,320,83],"side":false,"J":[177,225],"F":null} ERR J couvert FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 667x375 Heute(actif:Heute) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok
+dark 667x375 Team(actif:Team6) {"bar":[293,375,82],"side":false,"J":[224,280],"F":[164,220]} ok FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,👔Geschäftsfüh←mx-tabbar
+dark 667x375 Material(actif:Material1) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 667x375 Stunden(actif:Stunden) {"bar":[293,375,82],"side":false,"J":[224,280],"F":null} ok
+dark 844x390 Heute(actif:Heute) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok
+dark 844x390 Team(actif:Team6) {"bar":[308,390,82],"side":false,"J":[239,295],"F":[179,235]} ok FIN-COUVERT 🚗Fahrgemeinsc←mx-tabbar,👔Geschäftsfüh←mx-tabbar
+dark 844x390 Material(actif:Material1) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok
+dark 844x390 Stunden(actif:Stunden) {"bar":[308,390,82],"side":false,"J":[239,295],"F":null} ok FIN-COUVERT Ein Antrag von←mx-tabbar
+dark 768x1024 Heute(actif:Heute) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+dark 768x1024 Team(actif:Team6) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":[813,869]} ok
+dark 768x1024 Material(actif:Material1) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+dark 768x1024 Stunden(actif:Stunden) {"bar":[942,1024,82],"side":false,"J":[873,929],"F":null} ok
+dark 1024x768 Heute(actif:Heute) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+dark 1024x768 Team(actif:Team6) {"bar":null,"side":true,"J":[696,752],"F":[636,692]} ok
+dark 1024x768 Material(actif:Material1) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+dark 1024x768 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[696,752],"F":null} ok
+dark 1280x800 Heute(actif:Heute) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+dark 1280x800 Team(actif:Team6) {"bar":null,"side":true,"J":[728,784],"F":[668,724]} ok
+dark 1280x800 Material(actif:Material1) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+dark 1280x800 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[728,784],"F":null} ok
+dark 1440x900 Heute(actif:Heute) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+dark 1440x900 Team(actif:Team6) {"bar":null,"side":true,"J":[828,884],"F":[768,824]} ok
+dark 1440x900 Material(actif:Material1) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+dark 1440x900 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[828,884],"F":null} ok
+dark 1920x1080 Heute(actif:Heute) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
+dark 1920x1080 Team(actif:Team6) {"bar":null,"side":true,"J":[1008,1064],"F":[948,1004]} ok
+dark 1920x1080 Material(actif:Material1) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
+dark 1920x1080 Stunden(actif:Stunden) {"bar":null,"side":true,"J":[1008,1064],"F":null} ok
