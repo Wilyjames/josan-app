@@ -119,3 +119,29 @@
 #komm-maquette.teamapp .km-halbfett{font-weight:var(--km-halb)}
 #komm-maquette.teamapp .km-willkommen{margin:var(--km-weit) auto}
 #komm-maquette.teamapp .km-menu{position:absolute;z-index:var(--km-menu-z)}
+
+/* 08.11 KOMM-DESIGN-7 · K1/K2 (C.rel-css) : boîte FLUIDE (data-fluid, posé par useResthoehe) — une liste en une colonne dans peu de
+   hauteur : plus de défilement intérieur, la page défile ; en bas, la place de la barre du téléphone et du bouton Josan. */
+#komm-maquette.teamapp[data-fluid]{overflow:visible;height:auto}
+#komm-maquette.teamapp[data-fluid] .app,
+#komm-maquette.teamapp[data-fluid] .app>*,
+#komm-maquette.teamapp[data-fluid] #left,
+#komm-maquette.teamapp[data-fluid] #left .list{height:auto;max-height:none;overflow:visible;flex:none}
+#komm-maquette.teamapp[data-fluid] #left{padding-bottom:var(--km-unten,0px)}
+#komm-maquette.teamapp .km-regeln-btn{display:none}
+#komm-maquette.teamapp[data-fluid] .km-regeln:not([data-auf]){display:none}
+#komm-maquette.teamapp[data-fluid] .km-regeln-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:var(--km-halb);cursor:pointer}
+
+/* 08.11 KOMM-DESIGN-7 · K4 (C.rel-css) : en sombre, la carte « Benachrichtigungen » passe sur les jetons sombres (comme l'épinglé) ;
+   texte et lien lisibles (lien ≥ 4,5:1 sur la carte, mesuré par le banc). */
+[data-theme=dark] #komm-maquette.teamapp .banner{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 30%,var(--flaeche));color:var(--ink)}
+[data-theme=dark] #komm-maquette.teamapp .banner .t{color:var(--ink)}
+[data-theme=dark] #komm-maquette.teamapp .banner :is(a,b,button:not(.ib)){color:var(--akzent)}
+
+/* 08.11 KOMM-DESIGN-7 · K3 (C.rel-css) : « Nach unten » au-dessus de la saisie (--km-comp-h, mesurée), jamais sur les puces. */
+#komm-maquette.teamapp #down{bottom:calc(var(--km-comp-h,68px) + var(--sp-2))}
+
+/* 08.11 KOMM-DESIGN-7 · K5 (C.rel-css) : au téléphone (rail en bande), ☀ et DU ont une cible tactile d'au moins 44 × 44. */
+@media (max-width:760px), (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp #rail .rb.sm{min-width:44px;min-height:44px;justify-content:center}
+}

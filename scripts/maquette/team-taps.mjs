@@ -7,7 +7,11 @@
 //   MJ-K1  #komm-maquette ne déborde pas de la boîte de .content (overflow-x:clip y rognait 4 px de chaque côté).
 //   MJ-K4  paysage bas (largeur > hauteur, hauteur < 430) : #msgs ≥ 150 px (deux bulles) ; bande des types ouverte par « + » :
 //          aucun de ses boutons sous le josan-knopf.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 | k4 | k4b retire la correction correspondante.
+//   rel-css K1/K2  une colonne, peu de hauteur : la dernière ligne de Chats, d'Anträge et le dernier bouton du Profil, page défilée
+//          jusqu'en bas, restent au-dessus du josan-knopf et de la barre fixe du bas ; K5 ☀ / DU du rail ≥ 44 × 44 au téléphone ;
+//          K3 (768×1024, 1024×768) « Nach unten » au-dessus de la saisie ; K4 (sombre, 390×844) lien de la carte Benachrichtigungen ≥ 4,5:1
+//          et carte pas crème.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 | k4 | k4b | css1 | css3 | css4 | css5.
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -26,6 +30,11 @@ const MUT_CSS = {
   // k4 : la bande des types, l'épinglé et l'en-tête reprennent leur hauteur ; k4b : la bande des types ne s'écarte plus du bouton Josan.
   k4: "@media (max-height:430px){#komm-maquette.teamapp .comp #typeRow{display:flex!important}#komm-maquette.teamapp #pinned{display:block!important}#komm-maquette.teamapp .chead{min-height:56px!important}}",
   k4b: "#komm-maquette.teamapp #typeRow{margin-right:0!important}",
+  // rel-css (C, b345863c5b) : css1 boîte fixe rendue (K1/K2) ; css3 « Nach unten » à 76 px ; css4 carte crème en sombre ; css5 cibles du rail 32 px.
+  css1: "#komm-maquette.teamapp[data-fluid]{height:420px!important;overflow:hidden!important}#komm-maquette.teamapp[data-fluid] #left{padding-bottom:0!important}",
+  css3: "#komm-maquette.teamapp #down{bottom:76px!important}",
+  css4: "[data-theme=dark] #komm-maquette.teamapp .banner{background:rgb(247,241,227)!important}",
+  css5: "#komm-maquette.teamapp #rail .rb.sm{min-width:0!important;min-height:0!important;width:32px!important;height:34px!important}",
 };
 const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -63,6 +72,35 @@ try {
       const a = t.getBoundingClientRect(), b = c.getBoundingClientRect(); return { l: a.left - b.left, r: b.right - a.right }; });
     if (!k1) rot.push({ g: `${w}x${h}`, was: "rahmen", art: "fehlt" });
     else if (k1.l < -0.5 || k1.r < -0.5) rot.push({ g: `${w}x${h}`, was: "rahmen", art: "rogne", px: [Math.round(k1.l), Math.round(k1.r)] });
+    // rel-css K5 : les cibles du rail au téléphone
+    const einspaltig = w <= 760 || (h <= 520 && w <= 1000);
+    if (einspaltig) for (const g of await pa.$$eval("#komm-maquette #rail .rb.sm", (l) => l.filter((b) => b.getClientRects().length).map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })))
+      if (g[0] < 44 || g[1] < 44) rot.push({ g: `${w}x${h}`, was: "rail", art: "cible", px: g });
+    // rel-css K1/K2 : la dernière ligne atteignable (page défilée jusqu'en bas), au-dessus de J et de la barre du bas
+    if (einspaltig) for (const [rub, sel] of [["chats", "#left .list > :last-child"], ["antr", "#left .list > :last-child"], ["me", "#left button:last-of-type"]]) {
+      await klick(pa, "team.rail." + rub);
+      const frei = await pa.evaluate(([s]) => { const l = [...document.querySelectorAll("#komm-maquette " + s)].filter((e) => e.getClientRects().length); const e = l[l.length - 1]; if (!e) return null;
+        // chaque conteneur défilant au-dessus de la ligne, jusqu'en bas (la page de l'app défile dans un conteneur, pas dans window)
+        for (let x = e.parentElement; x; x = x.parentElement) if (x !== document.documentElement && x.scrollHeight > x.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(x).overflowY)) x.scrollTo({ top: x.scrollHeight, behavior: "instant" });
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });   // la page défile en douceur (scroll-behavior) : saut immédiat
+        const r = e.getBoundingClientRect(); let grenze = innerHeight;
+        for (const q of ['[data-anker="josan-knopf"]', ".mobbar"]) { const x = document.querySelector(q); if (x && x.getClientRects().length && getComputedStyle(x).position === "fixed") { const b = x.getBoundingClientRect(); if (b.left < innerWidth && b.right > 0) grenze = Math.min(grenze, b.top); } }
+        return { u: Math.round(r.bottom), grenze: Math.round(grenze), sichtbar: r.top >= 0 && r.bottom <= innerHeight }; }, [sel]);
+      if (frei && (!frei.sichtbar || frei.u > frei.grenze + 1)) rot.push({ g: `${w}x${h}`, was: "liste:" + rub, art: "unter-J", px: [frei.u, frei.grenze] });
+      await pa.evaluate(() => { window.scrollTo({ top: 0, behavior: "instant" }); for (const x of document.querySelectorAll("#komm-maquette *")) if (x.scrollTop) x.scrollTo({ top: 0, behavior: "instant" }); });
+    }
+    await klick(pa, "team.rail.chats");
+    // rel-css K4 : la carte Benachrichtigungen en sombre
+    if (w === 390 && h === 844) {
+      await pa.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await pa.waitForTimeout(300);
+      const k = await pa.evaluate(() => { const cv = document.createElement("canvas").getContext("2d"); const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+        const L = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const b = document.querySelector("#komm-maquette .banner"); if (!b) return null; const bg = rgb(getComputedStyle(b).backgroundColor), a = b.querySelector("button:not(.ib), a");
+        const x = L(bg), y = L(rgb(getComputedStyle(a || b).color)); return { k: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), hell: x > 0.5 }; });
+      if (!k) rot.push({ g: `${w}x${h}`, was: "banner", art: "fehlt" });
+      else if (k.k < 4.5 || k.hell) rot.push({ g: `${w}x${h}`, was: "banner-dunkel", art: k.hell ? "creme" : "kontrast", px: [Math.round(k.k * 100) / 100] });
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme")); await pa.waitForTimeout(200);
+    }
     // le fil s'ouvre par son tap (comme un doigt : la ligne est d'abord amenée à l'écran par le navigateur)
     const z = await pa.$('[data-anker="team.zeile.team"]');
     if (z) { await z.scrollIntoViewIfNeeded(); await z.click(); }
@@ -90,6 +128,12 @@ try {
         if (unter.length) rot.push({ g: `${w}x${h}`, was: "typen", art: "josan-deckt", sur: unter.join("|") });
         await tog.evaluate((e) => e.click()); await pa.waitForTimeout(300);
       }
+    }
+    // rel-css K3 : « Nach unten » (rendu visible) au-dessus de la saisie
+    if ((w === 768 && h === 1024) || (w === 1024 && h === 768)) {
+      const d = await pa.evaluate(() => { const b = document.querySelector("#komm-maquette #down"), c = document.querySelector("#komm-maquette .comp"); if (!b || !c) return null; b.hidden = false;
+        const r = b.getBoundingClientRect(), q = c.getBoundingClientRect(); b.hidden = true; return [Math.round(r.bottom), Math.round(q.top)]; });
+      if (!d || d[0] > d[1]) rot.push({ g: `${w}x${h}`, was: "nach-unten", art: "deckt-saisie", px: d || [] });
     }
     const ta = await pa.$("#komm-maquette #text");
     if (ta) await ta.evaluate((e) => { const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set; set.call(e, "Test"); e.dispatchEvent(new Event("input", { bubbles: true })); });

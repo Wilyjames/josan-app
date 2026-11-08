@@ -77,6 +77,19 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
     return zu ? "nein" : "ja";
   });
   const typeRef = useRef(null);
+  // K3 (C.rel-css) : « Nach unten » se pose AU-DESSUS de la saisie, quelle que soit sa hauteur (bande des types, barres de mode) :
+  // 768 et 1024 de large, la saisie dépasse les 76 px de la palette et le bouton couvrait les puces.
+  const downRef = useRef(null);
+  const formRef = useRef(null);
+  useEffect(() => {
+    const d = downRef.current, f = formRef.current;
+    if (!d || !f) return undefined;
+    const setzen = () => d.style.setProperty("--km-comp-h", Math.ceil(f.getBoundingClientRect().height) + "px");
+    setzen();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+    if (ro) ro.observe(f);
+    return () => { if (ro) ro.disconnect(); };
+  }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la saisie renaît avec le fil ou le verrou
   const msgsRef = useRef(null);
   const taRef = useRef(null);
   const dateiRef = useRef(null);
@@ -145,9 +158,9 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
           : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id}
               reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} />])}
       </div>
-      <button className="down" id="down" aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
-      {sperre ? <form className="comp" id="form" autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
-        : <form className="comp" id="form" autoComplete="off" data-typen={typenAuf ? "auf" : undefined} onSubmit={(e) => { e.preventDefault(); senden(); }}>
+      <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
+      {sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
+        : <form className="comp" id="form" ref={formRef} autoComplete="off" data-typen={typenAuf ? "auf" : undefined} onSubmit={(e) => { e.preventDefault(); senden(); }}>
         <div className="types" id="typeRow" ref={typeRef} role="group" aria-label={tt("Art der Nachricht")}>
           {ORDER.map((k) => {
             const erlaubt = arten.includes(TY[k].art);
@@ -278,7 +291,19 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` �
         if (p === "fixed" || p === "sticky") { oben = Math.max(0, e.getBoundingClientRect().bottom); break; }
       }
       const h = Math.max(Math.min(420, unten - oben), unten - top);
-      el.style.height = h + "px";
+      // KOMM-DESIGN-7 · K1/K2 (C.rel-css) : en une colonne, une LISTE (pas le fil) dans moins de 520 px de reste (320×568, paysage bas)
+      // ne tient pas dans une boîte fixe (Chats 96 px, Anträge 26 px) : la boîte devient fluide (au moins h, la page défile) et garde en
+      // bas la place de la barre fixe du téléphone et du bouton Josan (--km-unten), pour que la dernière ligne reste atteignable.
+      const breite = el.clientWidth;
+      const fluid = ansicht !== "thread" && unten - top < 520 && (breite <= 720 || (h <= 520 && breite <= 1000));
+      if (fluid) {
+        let frei = window.innerHeight - unten;
+        const jk = document.querySelector('[data-anker="josan-knopf"]');
+        if (jk && getComputedStyle(jk).display !== "none") { const j = jk.getBoundingClientRect(); if (j.width > 0) frei = Math.max(frei, Math.ceil(window.innerHeight - j.top) + 8); }
+        el.style.height = ""; el.style.minHeight = h + "px"; el.style.setProperty("--km-unten", frei + "px"); el.dataset.fluid = "1";
+      } else {
+        el.style.minHeight = ""; el.style.height = h + "px"; el.style.removeProperty("--km-unten"); delete el.dataset.fluid;
+      }
       // un fil ouvert qui tient dans la fenêtre : la page se cale pour le montrer entier, sous la barre du haut
       if (ansicht === "thread") {
         const r = el.getBoundingClientRect();

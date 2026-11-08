@@ -578,3 +578,18 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   260700, remettre ✅ à la place de ❤️ dans kommWelt.js (alleReaktionen, komm-a1).
 - Mesures inchangées (16 sous le seuil). Bancs : team-taps VERT 0 (13 tailles) ; vitest dispoteam+demo+todo 530/530 (+1 skip) ;
   eslint dispoteam+demo+team-taps 0 ; ma-chat-termin-ui 5/5. App.jsx 22520.
+
+## KOMM-DESIGN-7 · tête 3 (suite) — verdicts C.rel-k4 (M1) et C.rel-css (K1–K5, preuve b345863c5b)
+- C.rel-k4 M1 : komm-vertrag ②b appelle CHAQUE méthode de kommServer (mock supabase.rpc, réponse ok puis PGRST202 pour suivre les
+  replis), relève [nom, clés des arguments] et exige : RPC dans KOMM_LIEST, arguments dans une signature SQL (k7 + migrations de l'arbre,
+  d'où team_alle_senden(p_id, p_text)), toute méthode de kommServer exercée (sauf les 4 de KOMM-3, hors contrat B.k7-s).
+  Contre-preuve M1 (gruppeGelesen { p_id }) : ROUGE.
+- K1/K2 : useResthoehe pose data-fluid quand une LISTE en une colonne a moins de 520 px de reste : boîte à hauteur minimale, la page
+  défile, padding-bas = place de la barre du téléphone et du josan-knopf (--km-unten). Le fil garde sa boîte fixe. Les règles d'Anträge
+  se replient derrière « Wer entscheidet was? » (en boîte fluide seulement). 320×568 : Chats 96 → 750 px de liste.
+- K3 : #down au-dessus de la saisie (--km-comp-h mesurée par ResizeObserver). K4 : carte Benachrichtigungen en sombre sur les jetons
+  sombres (lien 6,75:1, texte 10,33:1 ; clair inchangé 6,56). K5 : ☀ / DU du rail 44 × 44 au téléphone.
+- team-taps : critères rel-css K1/K2 (dernière ligne de Chats, Anträge, Profil au-dessus de J et de la barre, page défilée — saut
+  instantané, la page a scroll-behavior smooth), K3, K4, K5. Mutants css1 css3 css4 css5 k4 k4b : tous ROUGES. Complet : VERT 0 (13 tailles).
+- Mesures inchangées (16 sous le seuil). vitest dispoteam+demo+todo+ma-chat-termin 536/537 (+1 skip) — le rouge, modern-browser ①
+  (commit < 16 ms), vient de la charge : seul, 2 × vert ; ce banc ne touche pas KOMM. eslint 0. App.jsx 22520.

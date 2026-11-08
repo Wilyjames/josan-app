@@ -11,8 +11,9 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-vi.mock("../../../supabase.js", () => ({ supabase: { rpc: vi.fn() } }));
-const { KOMM_LIEST, alleAnzeige, gruppeErledigbar } = await import("../kommServer.js");
+const rpcSpy = vi.fn();
+vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpcSpy(...a) } }));
+const { KOMM_LIEST, alleAnzeige, gruppeErledigbar, kommServer } = await import("../kommServer.js");
 const { statusAusServer } = await import("../komm/kommRubriken.js");
 const { chatZeilen } = await import("../komm/kommAnsicht.js");
 const { gruppeNormalisieren } = await import("../gruppe.js");
@@ -30,6 +31,8 @@ function migrationen() {
   return git("ls-tree", "-r", "--name-only", ZWEIG, "supabase/migrations").split("\n").filter((f) => MIG.test(f)).sort().map((f) => [f, git("show", ZWEIG + ":" + f)]);
 }
 const SQL = migrationen();
+/** Les migrations déjà dans l'arbre (signatures plus anciennes, ex. team_alle_senden(p_id, p_text) : le repli de c). */
+const ALT = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => f.endsWith(".sql")).map((f) => [f, fs.readFileSync(path.join(WURZEL, "supabase/migrations", f), "utf8")]);
 
 /** La DERNIÈRE définition de public.<name> : signature + corps (jusqu'au $$; qui la ferme). */
 function definition(sqls, name) {
@@ -81,11 +84,59 @@ async function vertragB() {
   return import(pathToFileURL(datei).href);
 }
 
+/** Les appels RÉELS de kommServer (mock supabase.rpc, hors monde komm, hors nurLesen) : [[nom, [clés des arguments]]].
+ *  Une RPC qui répond « absente » (PGRST202) d'abord, pour suivre aussi les replis (ex. team_alle_senden(p_id, p_text)). */
+async function aufrufe() {
+  const l = [];
+  const mit = async (antwort, f) => { rpcSpy.mockReset(); rpcSpy.mockImplementation(async (name, args) => { l.push([name, Object.keys(args || {}).sort()]); return antwort(name); }); try { await f(); } catch { /* le refus compte peu : l'appel est relevé */ } };
+  const ok = () => ({ data: null, error: null });
+  const fehlt = () => ({ data: null, error: { code: "PGRST202", message: "Could not find the function" } });
+  const gruppenMethoden = Object.keys(kommServer);
+  for (const antwort of [ok, fehlt]) {
+    await mit(antwort, () => kommServer.statusLesen());
+    await mit(antwort, () => kommServer.gruppeGelesen("g1"));
+    await mit(antwort, () => kommServer.alleSenden("a1", { text: "t" }));
+    await mit(antwort, () => kommServer.alleSenden("a2", { text: "t", art: "erinnerung", frist: "2026-11-11", dringend: true }));
+    await mit(antwort, () => kommServer.alleErledigt("a1"));
+    await mit(antwort, () => kommServer.alleReaktionenLesen());
+    await mit(antwort, () => kommServer.alleReagieren("a1", "👍"));
+    await mit(antwort, () => kommServer.alleReagieren("a1", null));
+    await mit(antwort, () => kommServer.gruppeErledigt("n1"));
+  }
+  return { l, gruppenMethoden };
+}
+/** Les méthodes de kommServer exercées par aufrufe() (une méthode neuve sans appel relevé = rouge). */
+const GEPRUEFT = ["statusLesen", "gruppeGelesen", "alleSenden", "alleErledigt", "alleReaktionenLesen", "alleReagieren", "gruppeErledigt"];
+/** Hors contrat B.k7-s : les RPC posées plus tôt (KOMM-DESIGN-3, épinglé et Termine), lues aussi par kommServer. */
+const AELTER = ["angeheftetLesen", "anheften", "termineLesen", "terminZusagen"];
+
+/** Chaque appel relevé : la RPC est au contrat, et chacun de ses arguments existe dans la signature SQL. */
+function aufrufePruefen(sqls, l) {
+  const fehler = [];
+  for (const [name, keys] of l) {
+    if (!KOMM_LIEST[name]) { fehler.push(name + " : appelée, absente de KOMM_LIEST"); continue; }
+    const def = definition(sqls, name);
+    if (!def) { fehler.push(name + " : fonction absente du SQL"); continue; }
+    const sig = [];
+    for (const [, s] of [...sqls, ...ALT]) for (const m of s.matchAll(new RegExp("create or replace function public\\." + name + "\\(([^)]*)\\)", "g"))) sig.push(argumente(name + "(" + m[1] + ")"));
+    if (!sig.some((a) => keys.every((k) => a.includes(k)))) fehler.push(name + "(" + keys.join(", ") + ") : aucune signature SQL ne prend ces arguments");
+  }
+  return fehler;
+}
+
 describe("komm-vertrag · contrat client KOMM ↔ SQL B.k7-s", () => {
   it("les migrations de B.k7-s sont lisibles (260500 … 260970)", () => {
     expect(SQL.map(([f]) => f.match(/260\d{3}/)[0])).toEqual(expect.arrayContaining(["260500", "260600", "260700", "260800", "260900", "260950", "260960", "260970"]));
   });
   it("① ② champs, types, arguments et colonnes : aucun écart", () => { expect(pruefen(SQL)).toEqual([]); });
+  it("②b les appels RÉELS de kommServer (mock rpc) : chaque RPC au contrat, chaque argument dans une signature SQL ; toutes les méthodes exercées", async () => {
+    const { l, gruppenMethoden } = await aufrufe();
+    expect(l.length).toBeGreaterThan(0);
+    expect(aufrufePruefen(SQL, l)).toEqual([]);
+    expect(gruppenMethoden.filter((m) => !GEPRUEFT.includes(m) && !AELTER.includes(m))).toEqual([]);
+    const namen = new Set(l.map(([n]) => n));
+    for (const n of ["dispo_status_lesen", "team_gruppe_gelesen_setzen", "team_alle_senden", "team_alle_erledigt_setzen", "team_reaktionen_lesen", "team_reaktion_setzen", "dispo_gruppe_erledigt_setzen"]) expect(namen.has(n), n).toBe(true);
+  });
   it("③ les champs e, f, g lus par KOMM sont dans _vertrag.js de B (prouvé sur les réponses réelles)", async () => {
     const V = await vertragB();
     const sub = (a, b) => a.filter((x) => !b.includes(x));

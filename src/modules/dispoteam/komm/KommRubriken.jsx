@@ -86,12 +86,15 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   const regeln = useMemo(() => antragRegeln(drole, rechte
     ? { entscheidet: (d, k) => (rechte[k] || []).includes(d), entscheider: (k) => rechte[k] || [], label: (d) => DROLE_LABEL[d] || d }
     : { entscheidet: kannBearbeiten, entscheider: antragEntscheider, label: (d) => DROLE_LABEL[d] || d }), [drole, rechte]);
+  // K1 (C.rel-css) : dans la boîte fluide (téléphone court, paysage bas), les règles se replient derrière « Wer entscheidet was? ».
+  const [regelnAuf, setRegelnAuf] = useState(false);
   const alle = Array.isArray(antraege) ? antraege.filter((a) => a && a.id && !a.geloescht) : [];
   const liste = alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))).map((a) => antragZeile(a, jetzt));
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
     <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
-      {regeln.regeln.length > 0 && <span className="rq-hint km-block">{regeln.regeln.join(" · ")}</span>}</p>
+      {regeln.regeln.length > 0 && <span className="rq-hint km-block km-regeln" data-auf={regelnAuf ? "ja" : undefined}>{regeln.regeln.join(" · ")}</span>}
+      {regeln.regeln.length > 0 && <button type="button" className="km-regeln-btn" aria-expanded={regelnAuf} onClick={() => setRegelnAuf((x) => !x)} data-anker="team.antr.regeln">{tt(regelnAuf ? "Weniger" : "Wer entscheidet was?")}</button>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
     <div className="list">{liste.map((z) => (
       <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
