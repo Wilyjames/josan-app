@@ -1115,3 +1115,11 @@ Les règles fixes restent en vigueur :
 - pas de DELETE, aucune borne relevée, aucun secret ;
 - pas de PR, main, v2-socle ni force-push.
 Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tranchées par B, puis signalées à A.
+
+## 04:42Z
+- 250300 : A prend fe70f187c5 par cherry-pick (f2669f4dee contient ma-design, il n'est pas fusionné). Accepté par C.aud-droits et C.rel-dt.
+- FUITE PROD dispo_gruppe_lesen → B.k7-r en 260400 (haute) ; 240500/260200/260300 ACCEPTÉS (delta de banc A-kopf/G-konto).
+- B1-r2 : e1e4eda742 REJETÉ (4 Majeurs) ; corrections transmises. Jeton L663/L20012 seulement sur une tête acceptée.
+- B.ma2 : MJ-S2 sur une branche neuve sans ma-design.
+- Palette 5b66e3a595 (voile coupé) : B2 et B3 fusionnent. feaaf2d474 et 4bead8495b ACCEPTÉS.
+- Règle : aucune branche serveur ou hotfix ne fusionne claude/ma-design* ni komm-design.
