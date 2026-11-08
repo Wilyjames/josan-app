@@ -228,7 +228,7 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   };
   // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
-  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))   // le repli = le standard du catalogue, lu (KOMM-11 : plus de copie)
+  const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"]))   // le repli = le standard du catalogue (banc W4 : littéral, comparé au catalogue)
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
   // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).
