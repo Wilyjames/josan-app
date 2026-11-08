@@ -21,8 +21,16 @@ describe("komm-design-4", () => {
     const r = antragRegeln("chefin", { entscheidet: (d, t) => t !== "tausch", entscheider: (t) => (t === "krank" ? ["einsatzleiter", "chefin"] : ["chefin"]),
       label: (d) => ({ chefin: "Geschäftsführung", einsatzleiter: "Einsatzleitung" }[d]) });
     expect(r.meine).toEqual(["Urlaub / Abwesenheit", "Krankmeldung (AU)", "Vorschuss", "Mitarbeitergespräch", "Sonstiger Antrag"]);
-    expect(r.regeln[0]).toMatch(/^Urlaub, Schicht-Tausch, .* und Sonstiges: Geschäftsführung$/);
+    expect(r.regeln[0]).toMatch(/^Urlaub, Vorschuss, .* und Sonstiges: Geschäftsführung$/);
     expect(r.regeln).toContain("Krankmeldung: Einsatzleitung oder Geschäftsführung");
+    expect(r.regeln.some((x) => x.startsWith("Schicht-Tausch: Geschäftsführung, nachdem der Kollege zugesagt hat"))).toBe(true);   // KOMM-DESIGN-6 : à part, comme la palette
+  });
+  it("KOMM-DESIGN-6 · Anträge : la ligne des règles de l'image, mot pour mot, sur la matrice du monde komm", () => {
+    const R = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"], gespraech: ["chefin", "master"], sonstige: ["master", "chefin"] };
+    const L = { chefin: "Geschäftsführung", master: "Administrator", einsatzleiter: "Einsatzleitung", lohn: "Lohnbuchhaltung", teamleiter: "Teamleiter" };
+    const r = antragRegeln("chefin", { entscheidet: (d, k) => (R[k] || []).includes(d), entscheider: (k) => R[k] || [], label: (d) => L[d] });
+    expect(r.regeln.join(" · ")).toBe("Urlaub, Mitarbeitergespräch und Sonstiges: Geschäftsführung oder Administrator · Krankmeldung: Einsatzleitung oder Geschäftsführung · "
+      + "Schicht-Tausch: Einsatzleitung, nachdem der Kollege zugesagt hat · Vorschuss: Lohnbuchhaltung, Geschäftsführung oder Administrator. Der Teamleiter entscheidet keine Anträge.");
   });
   it("sombre : chaque texte --tm-nacht/--grund de la palette reçoit sa jumelle [data-theme=dark] sur --tinte, @media gardé ; le reste non", () => {
     const css = ".teamapp .a{color:var(--tm-nacht);margin:0}\n@media (min-width:0px){.teamapp.teamapp .m.me .bub{background:var(--tm-nacht);color:var(--grund)}}\n.teamapp .b{background-color:var(--tm-nacht)}";

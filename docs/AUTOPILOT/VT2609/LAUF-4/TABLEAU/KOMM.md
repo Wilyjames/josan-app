@@ -450,3 +450,19 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
   masqués SUR CET ÉCRAN seulement. dk-cockpit 16,00 → 5,77. Écart à proposer à A : la pastille « ☰ Alle Schirme » de l'image (texte)
   = bouton de recherche de la coque (App.jsx / mainbar, hors de mes jetons) : icône seule.
 - Bancs : team-taps VERT (MUTANT k1/k2/k3 rouges) ; vitest dispoteam 266 verts.
+- (2e tête) Monde komm, fragments DANS MON MODULE (kommWelt.js), rien écrit dans les magasins des autres lots :
+  · rôle du dev = « Geschäftsführung » (ICH_ROLLE chefin) — TeamChat le passe à KommTeam en monde komm seul ;
+  · Aufgaben : `kommTodos` remplace EN MÉMOIRE la liste lue par Team (useMeineTodos) par celle des images (4 tâches, porte todoFehler
+    verte), un geste reste en mémoire. PAS de seed dans state:koordination : le magasin du dev est partagé avec le monde normal ;
+  · Anträge : la matrice des règles du monde komm (antragRechte) injectée dans AntraegePanel ; ailleurs, les droits réels.
+  Contre-test (kommWelt.test ⑥) : prod et dev normal → kommWelt() null, kommTodos rend la liste du module telle quelle.
+- aufgPanel de la palette (AufgabenPanel, KommRubriken.jsx) remplace TeamAufgaben dans Team : teamAufgabenAnsicht + fuerAbteilungUebernehmen
+  + todoSpeichern (lot todo, lus, pas modifiés) ; banc team-aufgaben.test (ligne posée par KOMM, 4c1e987be5) mis à jour.
+- antragRegeln : ordre des profils (métier → direction), « Schicht-Tausch: …, nachdem der Kollege zugesagt hat », « Der Teamleiter
+  entscheidet keine Anträge. » quand il ne décide rien. Profil : « · „📢 An ALLE“, Anheften … nur … » tiré des droits réels
+  (ROLE_TOPICS, schreiben.chat_anheften, todosall). Groupes : couleurs de cav (--tm-name-9, --tm-name-0) par rang stable.
+- Mesures (bandes 120, tol 3) : dk anforderungen 5,63 · antraege 7,46 · aufgaben 4,34 · chats 5,12 · cockpit 5,51 · einstellungen 5,33 ·
+  mitteilungen 6,23 · postfach 5,74 · profil 6,88 ; ph anforderungen 4,22 · antraege 5,39 · aufgaben 2,40 · chat-offen 9,78 · chats 4,59 ·
+  mitteilungen 4,33 · postfach 8,06.
+- Bancs : vitest demo+dispoteam+todo+antraege+chat 1598 verts, 1 rouge PRÉEXISTANT (chat/ma-chat-termin-ui ⑤ : git diff contre
+  d853e899c1, rouge pour des fichiers KOMM antérieurs) ; team-taps VERT.

@@ -39,20 +39,19 @@ import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js";
 import { useQueries } from "@tanstack/react-query";
 import { wochenFaeden, vonNameAnzeige } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js";
-import { kommWelt } from "../../../lib/demo/kommWelt.js";
+import { kommWelt, kommTodos } from "../../../lib/demo/kommWelt.js";
 import { josanPlatzSetzen } from "../../chat/useTabbarHoehe.js";
 import { useMeineTodos } from "../../todo/hooks.js";
 import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
-import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
+import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
 import { antragZuEntscheiden, mitteilungenDesFadens } from "./kommRubriken.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
-const TeamAufgaben = lazy(() => import("../../todo/components/TeamAufgaben.jsx"));
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
@@ -328,7 +327,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
     return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
   })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
-  const todos = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
+  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch]));
+  // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
+  const [kommAufg, setKommAufg] = useState(null);
+  const todos = useMemo(() => kommTodos(todosEcht, bsKomm, kommAufg, setKommAufg), [todosEcht, bsKomm, kommAufg]);
   const [anfLesung, setAnfLesung] = useState(null);
   useEffect(() => { let lebt = true; anforderungenRepository.lesen().then((d) => { if (lebt) setAnfLesung(d || null); }, () => {}); return () => { lebt = false; }; }, []);
   const [wand, setWand] = useState("");
@@ -564,15 +566,14 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
       </span>
     </button>);
   let links;
-  if (panel === "aufg") links = <><div className="lh"><h1>{tt("Aufgaben")}</h1></div>
-    <div className="list"><Suspense fallback={null}><TeamAufgaben ich={aufgabenIch} toast={toast} go={go} darfModul={darfTodos} nurLesen={!!nurLesen} /></Suspense></div></>;
+  if (panel === "aufg") links = <AufgabenPanel todos={todos} ich={{ ...(aufgabenIch || {}), drole: ich.drole || "" }} jetzt={jetzt} darfModul={darfTodos} go={go} nurLesen={!!nurLesen} toast={toast} />;
   else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => setPanel("outboxVerwalten")}
     onErinnern={(ids) => mit(async () => { await anforderungenRepository.erinnern(ids); setAnfLesung(await anforderungenRepository.lesen()); if (toast) toast(tt("Erinnerung gesendet")); }, "Nicht gesendet")} />;
   else if (panel === "outboxVerwalten") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("outbox")}><Ic n="back" /></button><h1>{tt("Anforderungen")}</h1></div>
     <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense></div></>;
   else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} />;
   else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("msgs")} />;
-  else if (panel === "antr") links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("antr")} />;
+  else if (panel === "antr") links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={() => nach("antr")} rechte={(bsKomm && bsKomm.antragRechte) || null} />;
   else if (panel === "set") links = <EinstellungenPanel name={ich.name} pushStatus={pushStatus} onPush={pushAktivieren} onArchiv={() => panelWahl("archived")} onProfil={() => panelWahl("me")} wand={wand} setWand={setWand} />;
   else if (panel === "me") links = <ProfilPanel name={ich.name} drole={ich.drole} onKonto={() => nach("konto")} />;
   else if (panel === "archived") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => panelWahl("chats")}><Ic n="back" /></button><h1>{tt("Archiviert")}</h1></div>

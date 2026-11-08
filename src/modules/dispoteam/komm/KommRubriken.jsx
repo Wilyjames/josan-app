@@ -7,12 +7,14 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE } from "../../../lib/roles.js";
+import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { Ic, Av } from "./kommTeile.jsx";
 import { AVC, avatarFarbe, WALLS } from "./kommAnsicht.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln } from "./kommRubriken.js";
+import { mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, aufgabeZeile, profilRechteSatz } from "./kommRubriken.js";
+import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
+import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
 
 const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
@@ -74,9 +76,12 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen }) {
   </>;
 }
 
-export function AntraegePanel({ antraege, drole, jetzt, onOeffnen }) {
+export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null }) {
   const [f, setF] = useState("todo");
-  const regeln = useMemo(() => antragRegeln(drole, { entscheidet: kannBearbeiten, entscheider: antragEntscheider, label: (d) => DROLE_LABEL[d] || d }), [drole]);
+  // `rechte` : la matrice du monde komm (DEV, kommWelt.antragRechte) ; sinon les droits réels de l'écran Rechte.
+  const regeln = useMemo(() => antragRegeln(drole, rechte
+    ? { entscheidet: (d, k) => (rechte[k] || []).includes(d), entscheider: (k) => rechte[k] || [], label: (d) => DROLE_LABEL[d] || d }
+    : { entscheidet: kannBearbeiten, entscheider: antragEntscheider, label: (d) => DROLE_LABEL[d] || d }), [drole, rechte]);
   const alle = Array.isArray(antraege) ? antraege.filter((a) => a && a.id && !a.geloescht) : [];
   const liste = alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))).map((a) => antragZeile(a, jetzt));
   return <>
@@ -90,6 +95,41 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen }) {
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
           <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>))}
       {!liste.length && <div className="empty-l">{tt("Nichts in diesem Filter")}</div>}</div>
+  </>;
+}
+
+/** 08.11 KOMM-DESIGN-6 · aufgPanel de la palette, sur la liste du module Aufgaben (useMeineTodos → koordination, même cache) :
+ *  filtres et compteurs = teamAufgabenAnsicht (lot todo) ; « Für meine Abteilung übernehmen » = fuerAbteilungUebernehmen → todoSpeichern
+ *  (porte todoFehler). Une ligne ouvre le module (vue `todos`) si le profil l'a. */
+export function AufgabenPanel({ todos, ich, jetzt, darfModul = false, go = null, nurLesen = false, toast = null }) {
+  const [f, setF] = useState("mir");
+  const [laeuft, setLaeuft] = useState(false);
+  const wer = useMemo(() => ({ kontoId: (ich && ich.kontoId) || "", drole: (ich && ich.drole) || "" }), [ich]);
+  const alle = (todos && todos.alleTodos) || [];
+  const ansicht = useMemo(() => teamAufgabenAnsicht(alle, f, wer), [alle, f, wer]);
+  const zeilen = useMemo(() => ansicht.zeilen.map((z) => aufgabeZeile(z, alle.find((t) => t.id === z.id), wer, { jetzt, label: (d) => DROLE_LABEL[d] || d })), [ansicht, alle, wer, jetzt]);
+  const oeffnen = darfModul && typeof go === "function" ? () => go("todos") : null;
+  const uebernehmen = async (id) => {
+    const todo = alle.find((x) => x.id === id);
+    setLaeuft(true);
+    try {
+      await todos.todoSpeichern({ ...todo, ...fuerAbteilungUebernehmen(todo, { kontoId: wer.kontoId, name: (ich && ich.name) || "", drole: wer.drole }) });
+      if (toast) toast(tt("Übernommen"));
+    } catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
+  };
+  return <>
+    <div className="lh"><h1>{tt("Aufgaben")}</h1></div>
+    <p className="rq-lead">{tt("Dieselbe Liste wie im Modul Aufgaben. Was hier oder im Chat zugewiesen wird, steht in beiden. Aufgaben an eine Abteilung sieht jeder in dieser Abteilung, bis einer sie übernimmt.")}</p>
+    <Chips liste={TEAM_AUFGABEN_FILTER.map((x) => [x.k, x.label])} wert={f} setWert={setF} zahl={(k) => ansicht.zaehler[k] || 0} />
+    <div className="list" data-anker="team.aufgaben">{zeilen.map((z) => (<div key={z.id} data-anker={"team.aufgabe." + z.id}>
+      <button className="row au-prow" onClick={oeffnen || undefined} disabled={!oeffnen}>
+        <span className="an-av"><span className="av sm" style={{ "--ab": z.mein ? AVC[0] : avatarFarbe(z.name) }}>{z.ini}</span></span>
+        <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
+          <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>
+      {!nurLesen && z.uebernehmbar && <button type="button" className="btn sm pri" disabled={laeuft} onClick={() => uebernehmen(z.id)} data-anker={"team.aufgabe.uebernehmen." + z.id}>{tt("Für meine Abteilung übernehmen")}</button>}
+    </div>))}
+      {todos && todos.laedt && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}
+      {!(todos && todos.laedt) && !zeilen.length && <div className="empty-l">{tt("Nichts in diesem Filter")}</div>}</div>
   </>;
 }
 
@@ -113,6 +153,14 @@ export function ProfilPanel({ name, drole, onKonto }) {
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
   const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, std))
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
+  // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
+  // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).
+  const nT = Object.keys(TOPICS).length;
+  const gesten = profilRechteSatz([
+    ["„📢 An ALLE“", ALLE_PROFILE.filter((d) => (ROLE_TOPICS[d] || []).length === nT)],
+    ["Anheften", ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.chat_anheften", d, ["master", "chefin", "teamleiter"]))],
+    ["Aufgaben zuweisen", ALLE_PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("todosall"))],
+  ], (d) => tt(DROLE_LABEL[d] || d));
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>
     <div className="list" style={{ background: "var(--rail)" }}>
@@ -121,7 +169,7 @@ export function ProfilPanel({ name, drole, onKonto }) {
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
       <div className="rs"><h4>{tt("Dein Name")}</h4><div>{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
-        <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}.</div></div>
+        <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4><div className="ri" style={{ padding: "8px 0" }}><span className="t"><b>{tt("Verfügbar")}</b></span><span style={{ color: "var(--green)" }}><Ic n="check" /></span></div></div>
     </div>
   </>;

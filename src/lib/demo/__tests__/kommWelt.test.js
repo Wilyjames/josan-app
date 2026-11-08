@@ -1,7 +1,9 @@
 // 08.11.2026 · KOMM-DESIGN-2 — le monde « komm » (seed dev de l'écran Team d'après la palette de Wilfrid)
 // n'existe qu'en DEV et sous ?welt=komm ; ses personnes sont anonymes ; il ne pose que des champs du serveur.
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { kommWeltAktiv, _kommWeltBauen, um, PERSONEN } from "../kommWelt.js";
+import { kommWeltAktiv, _kommWeltBauen, um, PERSONEN, kommWelt, kommTodos, ICH_EMAIL } from "../kommWelt.js";
+import { todoFehler } from "../../../modules/koordination/logic.js";
+import { teamAufgabenAnsicht, teamAufgabenPastille } from "../../../modules/todo/teamAufgabenAnsicht.js";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -30,5 +32,36 @@ describe("kommWelt · le seed dev de Team", () => {
     const jetzt = new Date(2026, 10, 12, 10).getTime();
     const d = new Date(um(2, "08:02", jetzt));
     expect([d.getDate(), d.getHours(), d.getMinutes()]).toEqual([10, 8, 2]);
+  });
+  // 08.11 KOMM-DESIGN-6 · les fragments Aufgaben / Anträge (rôle Geschäftsführung, matrice des règles) — et le CONTRE-TEST.
+  it("⑥ CONTRE-TEST : monde normal et prod — kommWelt() vaut null, Team lit le module tel quel", () => {
+    const echt = { alleTodos: [{ id: "x" }], laedt: true, todoSpeichern: () => "echt" };
+    vi.stubEnv("DEV", false);
+    expect(kommWelt()).toBeNull();
+    expect(kommTodos(echt)).toBe(echt);
+    vi.stubEnv("DEV", true);   // dev sans ?welt=komm (l'adresse du banc n'en a pas)
+    expect(kommWelt()).toBeNull();
+    expect(kommTodos(echt)).toBe(echt);
+    expect(kommTodos(echt, null)).toBe(echt);
+  });
+  it("⑦ monde komm : les tâches passent la porte du module, donnent les compteurs des images, et un geste reste en mémoire", async () => {
+    const jetzt = new Date(2026, 10, 12, 10).getTime();
+    const w = _kommWeltBauen(jetzt);
+    for (const t of w.aufgaben) expect(todoFehler(t)).toBeNull();
+    const ich = { kontoId: ICH_EMAIL, drole: w.rolle };
+    const t = kommTodos({ alleTodos: [{ id: "demo-1" }], laedt: true }, w);
+    expect(t.alleTodos.map((x) => x.id)).toEqual(["komm-t1", "komm-t2", "komm-t3", "komm-t4"]);
+    expect(t.laedt).toBe(false);
+    expect(teamAufgabenAnsicht(t.alleTodos, "mir", ich, new Date(jetzt)).zaehler).toMatchObject({ mir: 1, vergeben: 1, abt: 2 });
+    expect(teamAufgabenPastille(t.alleTodos, ich)).toBe(1);
+    let neu = null;
+    await kommTodos({}, w, null, (n) => { neu = n; }).todoSpeichern({ id: "komm-t3", besitzerId: ICH_EMAIL, status: "in_arbeit" });
+    expect(neu.find((x) => x.id === "komm-t3")).toMatchObject({ besitzerId: ICH_EMAIL, status: "in_arbeit", titel: w.aufgaben[2].titel });
+  });
+  it("⑧ monde komm : le dev est Geschäftsführung ; la matrice des règles n'a pas le Teamleiter", () => {
+    const w = _kommWeltBauen();
+    expect(w.rolle).toBe("chefin");
+    expect(w.dispoprofiles[ICH_EMAIL].drole).toBe("chefin");
+    expect(Object.values(w.antragRechte).flat()).not.toContain("teamleiter");
   });
 });

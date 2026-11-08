@@ -21,6 +21,7 @@ import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import KommTeam from "../komm/KommTeam.jsx";
+import { kommWelt } from "../../../lib/demo/kommWelt.js";
 //  La conversion brute (scripts/maquette/team-app-jsx.mjs) : chargée seulement en dev, à la demande.
 //  08.11 KOMM-DESIGN-3 : `import.meta.env.DEV` à la compilation — au build de prod le morceau n'existe pas (aucune donnée de maquette livrée).
 const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppRoh.jsx")) : null;
@@ -30,8 +31,11 @@ const TeamAppRoh = import.meta.env.DEV ? lazy(() => import("../komm/roh/TeamAppR
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).
 //  L'ancien « Showroom » (sa clé de stockage) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
 
-export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null }) {
+export default function TeamChat({ nurLesen = false, account, drole: droleKonto, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null }) {
   const email = em(account && account.email);
+  // 08.11 KOMM-DESIGN-6 (décision de A) : dans le monde komm (DEV, ?welt=komm), le dev est « Geschäftsführung » dans Team ; ailleurs, le profil réel.
+  const welt = kommWelt();
+  const drole = (welt && welt.rolle) || droleKonto;
   const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // jamais l'adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);

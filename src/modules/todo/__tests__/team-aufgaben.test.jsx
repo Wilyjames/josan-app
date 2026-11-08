@@ -72,7 +72,10 @@ describe("KOMM-2 · Aufgaben — le panneau", () => {
     // le porteur est l'adresse en minuscules, comme la vue `todos` d'App.jsx (kontoId = emLow(email))
     expect(chat).toContain("({ kontoId: email, drole: drole || \"\", name: ichName })");
     expect(readFileSync("src/legacy/App.jsx", "utf8")).toMatch(/view==="todos"&&<AufgabeSchirm drole=\{drole\} kontoId=\{emLow\(props\.account\?\.email\)/);
-    // KOMM-DESIGN : le panneau « Aufgaben » du rail de la maquette (aufg) monte TeamAufgaben avec ce porteur.
-    expect(readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8")).toMatch(/panel === "aufg"\) links = [\s\S]*<TeamAufgaben ich=\{aufgabenIch\}/);
+    // KOMM-DESIGN : le panneau « Aufgaben » du rail de la maquette (aufg) lit la liste du module avec ce porteur.
+    // KOMM-DESIGN-6 : aufgPanel de la palette (AufgabenPanel, KommRubriken.jsx) sur useMeineTodos + teamAufgabenAnsicht + todoSpeichern.
+    expect(readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8")).toMatch(/panel === "aufg"\) links = <AufgabenPanel todos=\{todos\} ich=\{\{ \.\.\.\(aufgabenIch/);
+    const rub = readFileSync("src/modules/dispoteam/komm/KommRubriken.jsx", "utf8");
+    for (const s of ["teamAufgabenAnsicht(", "fuerAbteilungUebernehmen(", "todos.todoSpeichern("]) expect(rub).toContain(s);
   });
 });

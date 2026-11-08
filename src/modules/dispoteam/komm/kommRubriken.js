@@ -81,6 +81,9 @@ export function antragZeile(a, jetzt = Date.now()) {
 /** 08.11 KOMM-DESIGN-4 · l'en-tête des Anträge de la palette (« Angemeldet als … Du entscheidest: … » + qui décide chaque type),
  *  tiré des droits réels (antraege/logic.js : kannBearbeiten, antragEntscheider — l'écran Rechte) : rien d'écrit à la main.
  *  `entscheidet(drole, typ)` et `entscheider(typ)` sont injectés (bancs) ; `label(drole)` = DROLE_LABEL. Types dans l'ordre d'ANTRAG_TYP. */
+/** L'ordre des profils dans la ligne des règles (palette) : du métier vers la direction ; les autres après, dans l'ordre alphabétique. */
+const RANG = ["einsatzleiter", "lohn", "verwaltung", "teamleiter", "chefin", "master"];
+const nachRang = (l) => [...l].sort((a, b) => ((RANG.indexOf(a) + 1 || 99) - (RANG.indexOf(b) + 1 || 99)) || String(a).localeCompare(String(b)));
 export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d } = {}) {
   const typen = Object.keys(ANTRAG_TYP).filter((k) => k !== "sonst").concat("sonstige");
   const name = (k) => (ANTRAG_TYP[k === "sonstige" ? "sonst" : k] || ANTRAG_TYP.sonst).l;
@@ -90,10 +93,65 @@ export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d
   const oder = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " oder " + l[l.length - 1] : l[0] || "");
   const gruppen = [];
   for (const k of typen) {
-    const wer = typeof entscheider === "function" ? oder((entscheider(k) || []).map(label)) : "";
+    const wer = typeof entscheider === "function" ? oder(nachRang(entscheider(k) || []).map(label)) + (k === "tausch" ? ", nachdem der Kollege zugesagt hat" : "") : "";
     if (!wer) continue;
     const g = gruppen.find((x) => x.wer === wer);
     if (g) g.typen.push(kurz(k)); else gruppen.push({ wer, typen: [kurz(k)] });
   }
-  return { meine, regeln: gruppen.map((g) => oder(g.typen).replace(" oder ", " und ") + ": " + g.wer) };
+  const regeln = gruppen.map((g) => oder(g.typen).replace(" oder ", " und ") + ": " + g.wer);
+  // la palette nomme le Teamleiter quand il ne décide rien (il le faisait avant les droits nommés)
+  if (typeof entscheider === "function" && regeln.length && !typen.some((k) => (entscheider(k) || []).includes("teamleiter")))
+    regeln[regeln.length - 1] += ". Der " + label("teamleiter") + " entscheidet keine Anträge.";
+  return { meine, regeln };
+}
+
+/** 08.11 KOMM-DESIGN-6 · le jour d'une Frist comme la palette : « Heute », « Morgen », le jour de la semaine (≤ 6 jours), sinon « TT.MM. ». */
+const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+export function fristTag(iso, jetzt = Date.now()) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const h = new Date(jetzt); const t0 = new Date(h.getFullYear(), h.getMonth(), h.getDate()).getTime();
+  const tage = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - t0) / 86400000);
+  if (tage === 0) return "Heute";
+  if (tage === 1) return "Morgen";
+  if (tage > 1 && tage <= 6) return WOCHENTAG[d.getDay()];
+  return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + ".";
+}
+
+/** Les statuts du module (koordination/logic.js statusInfo) → la pastille `.ast` de la palette (AUFG_ST). */
+const AUFG_AST = { zugewiesen: "or", offen: "or", unzureichend: "or", blockiert: "rd", in_arbeit: "bl", erledigt: "gr", geprueft: "gr", storniert: "gy", verworfen: "gy" };
+const AUFG_L = { erledigt: "erledigt · zu prüfen" };
+
+/** 08.11 KOMM-DESIGN-6 · une tâche du module (sa ligne `teamAufgabeZeile`, et la tâche brute) → une ligne de aufgPanel :
+ *  titre, jour de la Frist, « für dich · von MA-1 · Frist Freitag », pastille de statut, avatar (DU / Abteilung / porteur). */
+export function aufgabeZeile(z, t, ich = {}, { jetzt = Date.now(), label = (d) => d } = {}) {
+  const x = t || {};
+  const mein = !!ich.kontoId && String(x.besitzerId || "") === String(ich.kontoId);
+  const abt = !!z.abteilung;
+  const fuer = mein ? "dich" : abt ? "Abteilung " + label(x.besitzerRolle) : z.traeger || label(x.besitzerRolle) || "";
+  const von = x.gesetztVon ? (x.gesetztVon === "Du" ? "dir" : x.gesetztVon) : !x.zugewiesenVon ? "" : x.zugewiesenVon === ich.drole ? "dir" : label(x.zugewiesenVon);
+  const tag = fristTag(z.frist, jetzt);
+  const pv = [fuer ? "für " + fuer : "", von ? "von " + von : "", tag ? "Frist " + tag : "ohne Frist"].filter(Boolean).join(" · ");
+  const name = mein ? "Du" : abt ? label(x.besitzerRolle) : z.traeger || "";
+  return { id: z.id, titel: z.titel, tm: tag, pv, mein, abt, name, ini: mein ? "DU" : initialen(name),
+    status: { k: z.ueberfaellig ? "rd" : AUFG_AST[z.status] || "gy", l: z.ueberfaellig ? "Überfällig" : AUFG_L[z.status] || z.statusLabel || z.status },
+    uebernehmbar: !!z.uebernehmbar };
+}
+
+/** 08.11 KOMM-DESIGN-6 · la suite de la phrase des droits du Profil (palette : « · „📢 An ALLE“, Anheften und Aufgaben zuweisen nur
+ *  Administrator, Geschäftsführung, Teamleiter. »), tirée des droits réels passés en listes de profils ; les gestes qui ont les
+ *  mêmes porteurs sont regroupés. `label(drole)` = DROLE_LABEL. */
+export function profilRechteSatz(gesten, label = (d) => d) {
+  const ordre = ["master", "chefin", "teamleiter"];
+  const rang = (d) => (ordre.indexOf(d) + 1 || 99);
+  const gruppen = [];
+  for (const [geste, wer] of gesten) {
+    const l = [...new Set(wer || [])].sort((a, b) => rang(a) - rang(b) || String(a).localeCompare(String(b)));
+    if (!l.length) continue;
+    const k = l.join(",");
+    const g = gruppen.find((x) => x.k === k);
+    if (g) g.gesten.push(geste); else gruppen.push({ k, l, gesten: [geste] });
+  }
+  const und = (x) => (x.length > 1 ? x.slice(0, -1).join(", ") + " und " + x[x.length - 1] : x[0]);
+  return gruppen.map((g) => und(g.gesten) + " nur " + g.l.map(label).join(", ")).join(" · ");
 }

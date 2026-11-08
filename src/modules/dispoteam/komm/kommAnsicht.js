@@ -132,10 +132,15 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     ts: k.letzte ? k.letzte.ts : "", tm: k.letzte ? zeileZeit(k.letzte.ts, jetzt) : "", wer: "", mein: !!(k.letzte && k.letzte.mein), stand: k.stand || null,
     pv: k.letzte ? (k.letzte.art ? k.letzte.art + ": " : "") + (k.letzte.inhalt || "") : "", u: k.ungelesen || 0, urg: !!k.dringend, pin: false }));
   // Les groupes team_gruppen (chat/gruppen.js) : une ligne par groupe, comme les autres fils.
+  // KOMM-DESIGN-6 · couleur des groupes comme cav de la palette (dispo #4E5D94, einsatz #2C5F9E, les autres #6b8fa3) :
+  // par rang STABLE dans la liste des groupes du serveur (les deux premiers non archivés), via les jetons --tm-name-9 / --tm-name-0.
+  const grpFarben = ["var(--tm-name-9)", "var(--tm-name-0)"];
+  let grpRang = 0;
   for (const g of Array.isArray(teamGruppen) ? teamGruppen : []) {
     if (!g || !g.id) continue;
+    const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
     const l = g.letzte || null;
-    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: GRP.gruppe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
+    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       wer: l && l.wer ? l.wer + ": " : "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false, archiviert: !!g.archiviert });
   }
   // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine (chat/logic.js wochenFaeden, BS-014 de la palette) :

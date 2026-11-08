@@ -30,6 +30,8 @@ export function kommWeltAktiv(suche) {
 }
 
 export const ICH_EMAIL = "master@josan.local";
+/** 08.11 KOMM-DESIGN-6 (décision de A) : dans le monde komm, le dev est « Geschäftsführung » (images dk-/ph-antraege, dk-profil). */
+export const ICH_ROLLE = "chefin";
 const mail = (id) => id + "@komm.demo";
 
 /** L'annuaire, dans l'ordre des images (l'index donne la couleur : AVC/NAMEC). */
@@ -55,7 +57,7 @@ export function um(tage, hhmm, jetzt = Date.now()) {
 
 function bauen(jetzt) {
   const dispoprofiles = {};
-  for (const [id, name, drole] of PERSONEN) dispoprofiles[emailVon(id)] = { email: emailVon(id), drole: id === "me" ? "master" : drole, name, kontoId: kontoVon(id) };
+  for (const [id, name, drole] of PERSONEN) dispoprofiles[emailVon(id)] = { email: emailVon(id), drole: id === "me" ? ICH_ROLLE : drole, name, kontoId: kontoVon(id) };
   const ich = ICH_EMAIL;
   const dm = (n, von, an, text, ts, extra = {}) => ({ id: "komm-dm" + n, from: emailVon(von), fromName: nameVon(von), to: [emailVon(an)], cc: [], text, ts,
     readBy: [emailVon(von)].concat(extra.gelesen ? [emailVon(an)] : []), ...extra.f });
@@ -193,7 +195,20 @@ function bauen(jetzt) {
   // ({ faden (chat/logic.js wochenFaeden), letzte (message du fil), u }) — remplace, dans ce monde seulement, les fils du plan de démo.
   const baustellen = [{ faden: { id: "komm-bs014", baustelle: "BS-014 Nordring", archiviert: false, zeitraumLabel: "" },
     letzte: { id: "komm-bs014-m1", ts: um(0, "06:58", jetzt), wer: "MA-17", text: "Signalhorn für Posten 2 fehlt noch." }, u: 1 }];
-  return { anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
+  // 08.11 KOMM-DESIGN-6 · Aufgaben (state:koordination, todos) : dk-/ph-aufgaben — « Für mich · 1 », « Von mir vergeben · 1 »,
+  // « An Abteilungen · 2 ». Les champs sont ceux de koordination/logic.js (todoFehler les accepte). Frist « Freitag » = le vendredi qui vient.
+  const freitag = (() => { const d = new Date(jetzt); d.setHours(16, 0, 0, 0); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); return d.toISOString(); })();
+  const T = (id, titel, extra) => ({ id: "komm-t" + id, titel, prioritaet: "wichtig", quelle: "zugewiesen", erstellt: um(1, "09:00", jetzt), ...extra });
+  const aufgaben = [
+    T(1, "Einsatzplan KW 46 prüfen und freigeben.", { status: "zugewiesen", besitzerId: ICH_EMAIL, besitzerName: "Du", besitzerRolle: ICH_ROLLE, gesetztVon: "MA-1", deadline: freitag }),
+    T(2, "Begehung BS-040 vorbereiten", { status: "zugewiesen", besitzerId: emailVon("m7"), besitzerName: "MA-7", besitzerRolle: "einsatzleiter", zugewiesenVon: ICH_ROLLE, gesetztVon: "Du" }),
+    T(3, "Stundenzettel KW 45 prüfen und Abweichungen bis Montag klären.", { status: "zugewiesen", besitzerId: null, besitzerRolle: "lohn", gesetztVon: "MA-1", deadline: um(-1, "17:00", jetzt) }),
+    T(4, "TÜV-Termine für die drei Transporter im Dezember planen.", { status: "zugewiesen", besitzerId: null, besitzerRolle: "fuhrpark", gesetztVon: "MA-1", prioritaet: "info" }),
+  ];
+  // Qui décide quel Antrag, DANS CE MONDE (la ligne des règles des images ; les droits réels, eux, restent ceux de l'écran Rechte).
+  const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"],
+    gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
+  return { aufgaben, antragRechte, rolle: ICH_ROLLE, anschlaege, eingaenge, ich, dispoprofiles, dispomsgs, showroom: [], gruppe, gruppen, alle, angeheftet, termine, mitteilungen, postfach, antraege, anforderungen, baustellen,
     // KOMM-DESIGN-4 : les Mitarbeiter de chantier, après les 18 profils — les images placent MA-k en k+6 (MA-13 → 19), d'où MA-20 en tête.
     verzeichnis: ["MA-20", "MA-13", "MA-14", "MA-15", "MA-16", "MA-17", "MA-18", "MA-19"].map((name) => ({ name })) };
 }
@@ -206,3 +221,14 @@ export function kommWelt() {
 }
 /** Pour les bancs. */
 export const _kommWeltBauen = (jetzt = Date.now()) => bauen(jetzt);
+
+/** 08.11 KOMM-DESIGN-6 · le fragment « Aufgaben » du monde komm, EN MÉMOIRE : rien n'est écrit dans `state:koordination`
+ *  (le magasin du dev est partagé avec le monde normal : une tâche semée y resterait). Dans le monde komm, la liste lue par
+ *  Team (useMeineTodos) est celle des images (`lokal` = l'état local après un geste, sinon `welt.aufgaben`), et l'écriture
+ *  (`todoSpeichern`) met à jour cet état local par `setzen`. Hors du monde komm (prod, dev normal) : `todos` tel quel. */
+export function kommTodos(todos, welt = kommWelt(), lokal = null, setzen = null) {
+  if (!welt || !Array.isArray(welt.aufgaben)) return todos;
+  const liste = Array.isArray(lokal) ? lokal : welt.aufgaben;
+  return { ...todos, laedt: false, alleTodos: liste, refresh: async () => {},
+    todoSpeichern: async (t) => { const n = liste.map((x) => (x.id === t.id ? { ...x, ...t } : x)); if (typeof setzen === "function") setzen(n); return t; } };
+}
