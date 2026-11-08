@@ -19,7 +19,9 @@
 //    pour chaque .mx-X.sm de la palette, padding et font-size que NI la base NI le .sm de la palette
 //    ne posent sont remis (padding 0, font-size inherit) — spécificité 0,3,0, sans !important ;
 //  · le voile .app-bg::after (écran incurvé, ≥ 1021 px) neutralisé sous la coque MA seulement
-//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z).
+//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z) ;
+//  · la COQUE MA (DÉCIDÉ A, 04:22Z) : marges du téléphone (.macontent + .mx-page), et sous le nouveau
+//    Heute les doublons de la palette masqués (Brett, LN fehlt, bouton J, bloc Abweichung d'avant).
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
@@ -84,6 +86,16 @@ const basis = `/* ---------- Base du prototype (absente de la palette) ---------
 css = basis + css + `
 /* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
 ${smFix.join("\n")}
+/* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
+/* les marges de la palette au téléphone : .macontent pose déjà 16 px, .mx-page n'en rajoute pas */
+@media (max-width:1023px){.maapp .macontent .mx-page{padding-left:0;padding-right:0}}
+/* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
+   (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
+   Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
+/* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+.maapp .mx-scrim{z-index:45}
+.maapp .mx-sheet{z-index:46}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"]){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;

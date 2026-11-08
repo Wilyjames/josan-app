@@ -34,6 +34,7 @@ import { checkinAusfuehren } from "../maHeute/checkin.js";
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
+import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -367,6 +368,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
+  // « Abweichung melden » (QM-01) : le formulaire d'avant ET la liste des Meldungen, dans une feuille de la palette
+  // (DÉCIDÉ A 04:22Z) ; sous Heute, le bloc d'avant est masqué en mode neuf (MA_APP_CSS, coque).
+  const [abwOffen, setAbwOffen] = useState(false);
   const zeit = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const breit = useBreit();
   const meId = (q && q.me && q.me.id) || "";
@@ -403,8 +407,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const alles = ms ? <AllesZurSchichtKarte ms={ms} chatUngelesen={q.teamUngelesen || 0} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
   const woche = q ? <WocheKarte tage={V.woche || wocheMoSo(q.data, name, zeit)} kw={kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
-  const leise = (onAbweichung || onJosan) ? <div className="mx-quiet">
-    {onAbweichung ? <button type="button" data-anker="heute.abweichung" onClick={onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
+  const abwBlatt = abwOffen && q && q.me ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
+    <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} /></div>
+  </Sheet> : null;
+  const leise = (onAbweichung || onJosan || q) ? <div className="mx-quiet">
+    {onAbweichung || q ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
     {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Josan")}</button> : null}</div> : null;
   const josan = josanHinweis ? <div className="mx-josan" data-anker="heute.josan-denkt-mit"><Ic n="spark" />
     <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
@@ -416,5 +423,6 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
         <div className="mx-col">{held}{aushaenge}{aufgaben}{leise}{josan}</div>
         <div className="mx-col">{zu}{alles}{woche}{neu}</div>
       </>) : (<>{held}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}</>)}
+      {abwBlatt}
     </div>);
 }

@@ -106,7 +106,7 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
     expect(h).toMatch(/^<div data-anker="lage-ma\.tor"><div class="mx-page" data-anker="ma-heute"/);
     expect(h).not.toContain("alt-sakra");
   });
-  it("⑦ en-tête : neuf = .mx-top, cloche et avatar devant, autres gestes gardés ; repli = l'en-tête d'avant", () => {
+  it("⑦ en-tête : neuf = exactement la palette (date, salut, cloche, avatar-menu) ; repli = l'en-tête d'avant", () => {
     const Bell = () => <button data-anker="glocke">b</button>;
     const alt = (<header className="mahead"><div className="mahead-l">L</div><div className="mahead-r">
       <button data-anker="ma-avatar" title="Profil" aria-label="Profil" onClick={() => {}}>MN</button>
@@ -114,8 +114,9 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
     const neu = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt={false} />);
     expect(neu).toContain('<header class="mx-top" data-anker="ma-kopf">');
     expect(neu).toContain('data-anker="ma-gruss"');
-    expect(neu).toMatch(/data-anker="glocke".*class="mx-avb no-print" data-anker="ma-avatar".*<span class="mx-av">13<\/span>/);
-    expect(neu).toContain('data-anker="ma-tutorial"'); expect(neu).toContain('class="ma-aus"');
+    expect(neu).toMatch(/data-anker="glocke".*class="mx-avb no-print" data-anker="ma-kopf-menu".*<span class="mx-av">13<\/span>/);
+    // les autres gestes ne sont plus dans l'en-tête : ils vivent dans le menu (feuille fermée au rendu)
+    expect(neu).not.toContain('data-anker="ma-tutorial"'); expect(neu).not.toContain('class="ma-aus"');
     expect(neu).not.toContain("mahead");
     expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" alt />)).toBe(renderToStaticMarkup(alt));
   });

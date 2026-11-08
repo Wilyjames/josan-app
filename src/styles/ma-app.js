@@ -1097,6 +1097,16 @@ export const MA_APP_CSS = `
 .maapp .mx-av.sm{padding:0}
 .maapp .mx-nk-g.sm{padding:0}
 .maapp .mx-seg.sm{font-size:inherit}
+/* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
+/* les marges de la palette au téléphone : .macontent pose déjà 16 px, .mx-page n'en rajoute pas */
+@media (max-width:1023px){.maapp .macontent .mx-page{padding-left:0;padding-right:0}}
+/* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
+   (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
+   Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
+/* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+.maapp .mx-scrim{z-index:45}
+.maapp .mx-sheet{z-index:46}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"]){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;
