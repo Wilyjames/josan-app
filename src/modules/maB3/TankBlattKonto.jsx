@@ -33,7 +33,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
       </div>
       <div className="mx-sh-b">
         <div className="mx-tkk big">
-          <b className={saldo < 0 ? "r" : ""}>
+          <b className={saldo < 0 ? "mx-r" : ""}>
             {euro(saldo)}
           </b>
           <span>

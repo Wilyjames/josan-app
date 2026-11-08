@@ -159,7 +159,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <div className="mx-tkwk">
             {kacheln.map((k) => (
-              <button key={k.key} className={k.key === "rest" ? "mx-on on" : ""} data-a="tkWk" data-v={k.key}>
+              <button key={k.key} className={k.key === "rest" ? "mx-on" : ""} data-a="tkWk" data-v={k.key}>
                 <small>
                   {k.label}
                 </small>
@@ -265,8 +265,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="mx-tkk tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
-            <b className={u.saldo < 0 ? "r" : ""}>
+          <button className="mx-tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
+            <b className={u.saldo < 0 ? "mx-r" : ""}>
               {euro(u.saldo)}
             </b>
             <span>
