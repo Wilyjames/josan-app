@@ -322,3 +322,10 @@ QUI FAIT QUOI
 
 TRAIN MA : quand tous ACCEPTÉS. Conflits connus : App L20011–20016 (B1 teamAlt × 2b onUrlaub, union A) ; tokens.js union ; qualitaet.js cascade MA puis TEAM ; klassen union STYLE.
 STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ; dispo-saldo ; banc ⑧.
+
+## 08.11 12:50Z — veille
+- PROD = coord/hotfix-accueil 407c22c317 / index-CpR-vUW_.js (josan-cockpit.de, www). STAGING = 1c0e01bb45, même bundle : 270100–270400 et 270600 (verrou Prüfer, posé 12:23Z) en plus de la prod.
+- En attente du feu vert C pour le staging : 270700 (B.ks2-f d87177b967, SQL identique à a9d592ece7, banc doublon en plus) et 270500 E8 n/m (a86030933e, aud-droits ✓ ; la prod exige deux bancs de plus, N-gruppe et N-retire-msg).
+- Train MA bloqué par 1b : gate-sweep est levé (578e013dab) ; restent MJ1 (3 entrées ⑨ sans adossement = borne montée), m1, m2, S1 (fait selon 1b), T1, recherche 44. B1-r7 fdd44550ee rejeté (n0→x44), remplacé par B1-r8. 2b : jours de la semaine 44 + PSA 23px (9nzm).
+- KOMM : KOMM-9 (B5 1–6, jetons KommTeam L51/L239/L269-271/L752, contrastes, 44, B4 prêt contre p_ma), KOMM-10 32e3fef43b en contrôle strict (entrées ⑨/SANS_DEFAUT).
+- B : B3, B1-r8, B.c1-f (rendu), B.gs (dette W0 de gate-sweep, *.demodata.js ignorés), ks3-f.
