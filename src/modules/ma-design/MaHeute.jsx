@@ -130,6 +130,8 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
+        {/* Téléphone : le Chat sur sa propre ligne (heute-vor.png) ; bureau : une seule rangée (dk-heute.png). */}
+        {onChat ? <span className="mx-brk" aria-hidden="true" /> : null}
         {onChat ? <button type="button" className="mx-btn glass" data-anker="heute.schicht-chat" aria-label={tt("Schicht-Chat")} onClick={() => onChat(schicht)}><Ic n="team" /></button> : null}
       </div>
     </section>);
