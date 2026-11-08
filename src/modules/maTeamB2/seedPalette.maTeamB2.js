@@ -30,3 +30,19 @@ export const SEED_GRUPPE_LESEN = Object.freeze({
       zurueckgezogen: false, bestaetigung: true, bestaetigt: false, bestaetigt_zahl: 0, bestaetigt_von: null },
   ]),
 });
+
+/** Le Sakra-Kanal dans la forme du magasin state:sakrakanal (kanalRepository.list), vu par MA-13. */
+export const SEED_SAKRA_STORE = Object.freeze({
+  messages: Object.freeze([
+    { id: "x35", text: "Leistungsnachweise bitte spätestens am Folgetag bis 12 Uhr hochladen. Unterschrift vom Bauleiter nicht vergessen.",
+      vonName: "MA-21", vonRolle: "lnb", vonId: "ma-21", ts: "2026-11-02T06:00:00.000Z", gepinnt: true, an: null, dateien: [],
+      schichtRef: null, baustelleRef: null, typ: "nachricht", gelesenVon: [] },
+    { id: "x36", text: "An die Sakras von BS-021: Für Di., 03.11. fehlt noch der LN.",
+      vonName: "MA-21", vonRolle: "lnb", vonId: "ma-21", ts: "2026-11-08T07:05:00.000Z", gepinnt: false, an: null, dateien: [],
+      schichtRef: null, baustelleRef: { baustelle: "BS-021 Hafenblock" }, typ: "bericht", gelesenVon: [] },
+    { id: "x37", text: "BS-033 ist hochgeladen.",
+      vonName: "MA-20", vonRolle: "sakra", vonId: "ma-20", ts: "2026-11-08T07:20:00.000Z", gepinnt: false, an: null, dateien: [],
+      schichtRef: null, baustelleRef: null, typ: "nachricht", gelesenVon: [] },
+  ]),
+});
+export const SEED_SAKRA_LESER = Object.freeze({ michId: "ma-13", michName: "MA-13", baustelle: "BS-014" });
