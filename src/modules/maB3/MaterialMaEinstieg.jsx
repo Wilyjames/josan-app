@@ -8,7 +8,7 @@ export default function MaterialMaEinstieg(props) {
   const alter = <Alt {...alt} />;
   if (props.openId) return alter;
   return (
-    <Rueckfall fallback={alter}>
+    <Rueckfall fallback={alter} wo="material">
       <MaterialMa maName={props.maName} maId={props.maId} weeks={props.weeks} toast={props.toast} nurLesen={props.nurLesen}
         updateWeek={props.updateWeek} onTeam={onTeam} />
     </Rueckfall>

@@ -55,6 +55,7 @@ Les seuils valent pour une fenêtre de 15 minutes, sauf mention contraire. Ils s
 | **M2c** | `kollisionen (jour)` : collisions de version au serveur (compteur du jour, cumulatif) | deux appareils écrivent la même clé | **delta de l'heure > 2 × delta de la même heure à J−7** (deux lectures, T−5 et T+60) | même commande que M2b, puis lire la `rangliste` : la domaine en tête nomme l'écran |
 | **M3** | `glocken / dont push` : cloches créées, et parmi elles celles parties en push | les avis partent encore, et une seule fois | **0 cloche** sur 30 min alors que la référence en a ≥ 3 ; ou **push / cloches < 50 %** de la part de référence ; ou **> 3 × référence** (doublons) | 0 cloche ou push en chute : `node scripts/k4/notif-kv-messung.mjs --ref $REF --fenster 30` (la table vit-elle, et le commutateur ?), puis vérifier dans l'app l'état de la chaîne push (Einstellungen → Push). En cas de doublons : vérifier si la même ref sonne deux fois sur un compte de test de A, jamais sur un compte réel |
 | **M4** | `akteure / schreiber` : auteurs distincts au journal, profils distincts qui ont écrit (`schreib_quittungen`) | les gens peuvent encore ouvrir l'app et travailler | **< 50 % de la référence** sur 15 min pendant les heures de travail, deux fenêtres de suite | regarder M1 d'abord : une chute d'actifs avec une hausse de `client_fehler` évoque un écran blanc ou une boucle. Sinon, vérifier que le paquet servi est le bon (`scripts/deploy-zeuge.mjs`, la routine du déploiement). Retour arrière : même décision qu'en M1 |
+| **M5** | `messages MA chat/gruppen` : messages écrits par des comptes de rôle `mitarbeiter`, dans `nachrichten` (conversations) et `team_gruppen_nachrichten` (groupes Team). Compte seul, ni texte ni auteur | le Team MA fonctionne : une panne d'affichage rattrapée par une barrière d'erreur, ou un envoi sans effet, ne laisse aucun `client_fehler`, mais ce compte tombe | **0 sur 30 min en heures de travail** alors que la référence en a ≥ 3 ; ou **< 30 % de la référence** deux fenêtres de suite | 1) Le kit de recette sur la tête déployée (`--profils ma`), en dev local. 2) Demander à un MA de test de A d'ouvrir Team et d'envoyer, jamais sur un compte réel. 3) Retour arrière : même décision qu'en M1 |
 
 ## Lecture rapide
 
@@ -65,5 +66,6 @@ Les seuils valent pour une fenêtre de 15 minutes, sauf mention contraire. Ils s
 ## Ce que la surveillance ne voit pas
 
 - Les refus du serveur (RLS) qui ne passent par aucune garde de l'app : ils remontent au mieux en `client_fehler` (M1).
+- Une panne d'écran sans exception (bouton sans effet, liste vide) : seuls des comptes d'usage comme M5 la trahissent.
 - Les erreurs d'un appareil hors ligne : elles remontent quand il revient (file `diag:errors`).
 - La qualité des écrans : c'est le travail du kit de recette, avant le déploiement.

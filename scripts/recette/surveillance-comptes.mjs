@@ -44,6 +44,10 @@ export function abfragen(f = 15, v = 0) {
     // M4 — utilisateurs actifs : auteurs distincts au journal, profils distincts qui ont écrit (quittances)
     aktive_akteure: `select count(distinct akteur)::bigint as n from public.event_log where ${zeit("am")} and akteur is not null and not demo`,
     aktive_schreiber: `select count(distinct profil)::bigint as n, count(*)::bigint as schreibungen from public.schreib_quittungen where ${zeit("am")}`,
+    // M5 — le Team MA parle-t-il ? Messages écrits par des comptes de rôle mitarbeiter (conversations + groupes Team).
+    // Compte seul, ni texte ni auteur. Une panne d'affichage rattrapée par une barrière d'erreur ne laisse pas de client_fehler :
+    // ce compte, lui, tombe à 0.
+    ma_nachrichten: `select (select count(*) from public.nachrichten n join public.profiles p on p.id = n.autor_id where ${zeit("n.created_at")} and p.role = 'mitarbeiter')::bigint as n, (select count(*) from public.team_gruppen_nachrichten g join public.profiles p on p.id = g.von where ${zeit("g.am")} and p.role = 'mitarbeiter')::bigint as gruppen`,
   };
 }
 
@@ -75,6 +79,7 @@ export function zeilen(l) {
     `M2c kollisionen (jour)      ${n(l.kollisionen_heute)}`,
     `M3 glocken / dont push      ${n(l.glocken)} / ${n(l.glocken, "push")}`,
     `M4 akteure / schreiber      ${n(l.aktive_akteure)} / ${n(l.aktive_schreiber)} (écritures ${n(l.aktive_schreiber, "schreibungen")})`,
+    `M5 messages MA chat/gruppen ${n(l.ma_nachrichten)} / ${n(l.ma_nachrichten, "gruppen")}`,
   ];
   return out;
 }
