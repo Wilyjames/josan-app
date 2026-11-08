@@ -129,10 +129,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
-  if (ansicht === "unter" && unter) {
-    return <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
-      baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;
-  }
+  // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
+  const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
+    baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /> : null;
+  if (unterEl && !breit) return unterEl;
   if (ansicht === "alle") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
   if (ansicht === "sakra") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
@@ -151,7 +151,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo} />
+      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
   </>);
 }
 
