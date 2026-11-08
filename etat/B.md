@@ -1005,3 +1005,9 @@
 - k5 43f74928ae ACCEPTÉ (fm6t) → prêt pour la pose par A.
 - Relances Tank : pas de trou en prod, trou latent → CHECK proposé à A.
 - Attendus de A : plages B.k5/B.k7, 4 questions, jetons B2/B3, poussée de ma-design-3, identifiant de A joignable.
+
+## 02:16Z — PAUSE MAQUETTES (Wilfrid 02:13Z, A 5z1t)
+- B1, B2, B3 : STOP ; elles poussent ce qui est fait et attendent la reprise de A.
+- B.ma3 : mtfoto en pause, reds continue. B.design prévenu.
+- Gardés pour la reprise : asn6 (module + bascule de la ligne de montage avec repli) ; 684t (B3 Material 26e7af29ae puis Tank 88ffc4ed47 ; B2 barre 6551ac14f9 + jeton L738/L19914/L19916/L20043 ; B1 Team de zéro).
+- Le serveur continue : B.k5 (Heute = seule migration FG, numéro attendu), B.k7, B.ma2 (MJ-V4 urgent), B.dispo (W3b).
