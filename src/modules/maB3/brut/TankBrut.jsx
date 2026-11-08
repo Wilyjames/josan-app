@@ -3,9 +3,9 @@
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
 export default function TankBrut() {
   return (
-    <div className="mad">
-      <header className="md-top">
-        <span className="md-hi">
+    <div>
+      <header className="mx-top">
+        <span className="mx-hi">
           <small>
             {"Mo., 09.11.2026"}
           </small>
@@ -13,24 +13,24 @@ export default function TankBrut() {
             {"Tank"}
           </b>
         </span>
-        <button className="md-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="md-dotn">
+          <i className="mx-dotn">
             {"5"}
           </i>
         </button>
-        <button className="md-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="md-av">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
             {"13"}
           </span>
         </button>
       </header>
-      <div className="md-page">
-        <section className="md-hero md-tkh">
-          <div className="md-k">
+      <div className="mx-page">
+        <section className="mx-hero mx-tkh">
+          <div className="mx-k">
             {"Kraftstoff"}
           </div>
           <h2>
@@ -38,16 +38,16 @@ export default function TankBrut() {
             <br />
             {"dann tanken."}
           </h2>
-          <p className="md-hp">
+          <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach schickst du den Beleg in Team."}
           </p>
-          <button className="md-btn md-gold md-hcta" data-a="tkNew">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <button className="mx-btn gold mx-hcta" data-a="tkNew">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
           </button>
-          <div className="md-hst md-c3">
+          <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef">
               <b>
                 {"1"}
@@ -55,96 +55,96 @@ export default function TankBrut() {
               <small>
                 {"in Prüfung"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-warn" data-a="tf" data-v="tank">
+            <button className="warn" data-a="tf" data-v="tank">
               <b>
                 {"2"}
               </b>
               <small>
                 {"Belege offen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
             <button data-a="tkKonto">
-              <b className="md-neg">
+              <b className="neg">
                 {"−3,20 €"}
               </b>
               <small>
                 {"Mein Konto"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
         </section>
-        <section className="md-card md-tkw">
-          <div className="md-sec-h">
+        <section className="mx-card mx-tkw">
+          <div className="mx-sec-h">
             <h3>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                 <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
               </svg>
               {"Tankbeleg fehlt (2)"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Geld wurde ausgezahlt, der Beleg fehlt noch. Beleg fotografieren und in Team zur Anfrage senden."}
           </p>
-          <div className="md-rows">
-            <div className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-118">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-rows">
+            <div className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-118">
+              <span className="mx-ri r">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                   <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"BS-021 · Hafenblock"}
                 </b>
                 <small>
                   {"KA-118 · 68,40 € am Mo., 02.11."}
                 </small>
-                <span className="md-mst md-r">
+                <span className="mx-mst r">
                   {"seit einer Woche offen"}
                 </span>
               </span>
-              <button className="md-mini md-gold" data-a="tkBeleg" data-v="KA-118">
+              <button className="mx-mini gold" data-a="tkBeleg" data-v="KA-118">
                 {"Senden"}
               </button>
             </div>
-            <div className="md-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-121">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <div className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v="KA-121">
+              <span className="mx-ri r">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                   <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Besonderheit · Werkstatt"}
                 </b>
                 <small>
                   {"KA-121 · 42,00 € am Fr., 06.11."}
                 </small>
-                <span className="md-mst md-o">
+                <span className="mx-mst o">
                   {"Tankbeleg fehlt noch"}
                 </span>
               </span>
-              <button className="md-mini md-gold" data-a="tkBeleg" data-v="KA-121">
+              <button className="mx-mini gold" data-a="tkBeleg" data-v="KA-121">
                 {"Senden"}
               </button>
             </div>
           </div>
         </section>
-        <section className="md-card">
-          <div className="md-sec-h">
+        <section className="mx-card">
+          <div className="mx-sec-h">
             <h3>
               {"Meine Woche · Kraftstoff"}
             </h3>
@@ -152,7 +152,7 @@ export default function TankBrut() {
               {"KW 46"}
             </small>
           </div>
-          <div className="md-tkwk">
+          <div className="mx-tkwk">
             <button className="" data-a="tkWk" data-v="schaetz">
               <small>
                 {"Schätzung"}
@@ -163,7 +163,7 @@ export default function TankBrut() {
               <span>
                 {"1 Fahrt mit Auto · 152 km"}
               </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -177,7 +177,7 @@ export default function TankBrut() {
               <span>
                 {"noch nichts ausgezahlt"}
               </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -191,7 +191,7 @@ export default function TankBrut() {
               <span>
                 {"Schicht ohne „Du fährst“"}
               </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -205,11 +205,11 @@ export default function TankBrut() {
               <span>
                 {"Besonderheiten"}
               </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-on" data-a="tkWk" data-v="rest">
+            <button className="mx-on" data-a="tkWk" data-v="rest">
               <small>
                 {"Rest"}
               </small>
@@ -219,17 +219,17 @@ export default function TankBrut() {
               <span>
                 {"noch nichts ausgezahlt"}
               </span>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"KA-124 wartet auf die Prüfung (Vorschlag 14,77 €). Tippe auf eine Zahl für die Details."}
           </p>
         </section>
-        <section className="md-card" id="tk-liste">
-          <div className="md-sec-h">
+        <section className="mx-card" id="tk-liste">
+          <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
             </h3>
@@ -237,27 +237,27 @@ export default function TankBrut() {
               {"6"}
             </small>
           </div>
-          <div className="md-tkl">
-            <button className="md-tkc" data-a="tkDet" data-v="KA-124">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-tkl">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-124">
+              <span className="mx-tkc-i">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                   <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"BS-014 · Nordring"}
                   </b>
-                  <span className="md-mst md-o">
+                  <span className="mx-mst o">
                     {"eingereicht"}
                   </span>
                 </span>
                 <small>
                   {"KA-124 · Fr., 06.11. · 07:00 – 16:00"}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 80 km ⇄"}
                   </i>
@@ -266,38 +266,38 @@ export default function TankBrut() {
                   </i>
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-121">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-121">
+              <span className="mx-tkc-i bes">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
                   <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"Besonderheit · Werkstatt"}
                   </b>
-                  <span className="md-mst md-g">
+                  <span className="mx-mst g">
                     {"angenommen"}
                   </span>
                 </span>
                 <small>
                   {"KA-121 · Fr., 06.11. · Inspektion FZ-07 nach Schichtende"}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 228 km ⇄"}
                   </i>
-                  <i className="md-g">
+                  <i className="g">
                     {"✓ Freigegeben 42,00 €"}
                   </i>
-                  <i className="md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <i className="r">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                       <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                     </svg>
@@ -305,38 +305,38 @@ export default function TankBrut() {
                   </i>
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-118">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-118">
+              <span className="mx-tkc-i">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                   <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"BS-021 · Hafenblock"}
                   </b>
-                  <span className="md-mst md-g">
+                  <span className="mx-mst g">
                     {"angenommen"}
                   </span>
                 </span>
                 <small>
                   {"KA-118 · Mo., 02.11. · 07:00 – 15:30"}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 352 km ⇄"}
                   </i>
-                  <i className="md-g">
+                  <i className="g">
                     {"✓ Freigegeben 68,40 €"}
                   </i>
-                  <i className="md-r">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <i className="r">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                       <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
                     </svg>
@@ -344,34 +344,34 @@ export default function TankBrut() {
                   </i>
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-109">
-              <span className="md-tkc-i md-schicht">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-109">
+              <span className="mx-tkc-i">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                   <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"BS-021 · Hafenblock"}
                   </b>
-                  <span className="md-mst md-b">
+                  <span className="mx-mst b">
                     {"Beleg erhalten"}
                   </span>
                 </span>
                 <small>
                   {"KA-109 · Di., 27.10. · 07:00 – 15:30"}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 298 km ⇄"}
                   </i>
-                  <i className="md-g">
+                  <i className="g">
                     {"✓ Freigegeben 55,10 €"}
                   </i>
                   <i>
@@ -379,34 +379,34 @@ export default function TankBrut() {
                   </i>
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-102">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-102">
+              <span className="mx-tkc-i bes">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
                   <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"Besonderheit · Materialabholung"}
                   </b>
-                  <span className="md-mst md-p">
+                  <span className="mx-mst p">
                     {"abgeschlossen"}
                   </span>
                 </span>
                 <small>
                   {"KA-102 · Do., 22.10."}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 101 km ⇄"}
                   </i>
-                  <i className="md-g">
+                  <i className="g">
                     {"✓ Freigegeben 18,60 €"}
                   </i>
                   <i>
@@ -414,30 +414,30 @@ export default function TankBrut() {
                   </i>
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button className="md-tkc" data-a="tkDet" data-v="KA-097">
-              <span className="md-tkc-i md-bes">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-tkc" data-a="tkDet" data-v="KA-097">
+              <span className="mx-tkc-i bes">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z" />
                   <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
                 </svg>
               </span>
-              <span className="md-tx">
-                <span className="md-l1">
+              <span className="mx-tx">
+                <span className="mx-l1">
                   <b>
                     {"Besonderheit · Fahrt für das Büro"}
                   </b>
-                  <span className="md-mst md-r">
+                  <span className="mx-mst r">
                     {"abgelehnt"}
                   </span>
                 </span>
                 <small>
                   {"KA-097 · Mo., 19.10."}
                 </small>
-                <span className="md-tkc-n">
+                <span className="mx-tkc-n">
                   <i>
                     {"≈ 122 km ⇄"}
                   </i>
@@ -445,16 +445,16 @@ export default function TankBrut() {
                     {"Vorschlag 22,40 €"}
                   </i>
                 </span>
-                <span className="md-tkc-x">
+                <span className="mx-tkc-x">
                   {"✕ Ablehnungsgrund: Die Fahrt wurde schon mit KA-095 abgerechnet."}
                 </span>
               </span>
-              <svg className="md-i md-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
-          <p className="md-lead" style={{ paddingBottom: "12px" }}>
+          <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
             <b>
               {"Kraftstoff"}
@@ -462,21 +462,21 @@ export default function TankBrut() {
             {" in Team."}
           </p>
         </section>
-        <section className="md-card">
-          <div className="md-sec-h">
+        <section className="mx-card">
+          <div className="mx-sec-h">
             <h3>
               {"Mein Kraftstoff-Konto"}
             </h3>
           </div>
-          <button className="md-tkk" data-a="tkKonto">
-            <b className="md-r">
+          <button className="mx-tkk" data-a="tkKonto">
+            <b className="r">
               {"−3,20 €"}
             </b>
             <span>
               {"Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet."}
             </span>
           </button>
-          <button className="md-tkv" data-a="tkKonto">
+          <button className="mx-tkv" data-a="tkKonto">
             {"Verlauf ansehen (3)"}
           </button>
         </section>

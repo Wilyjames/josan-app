@@ -3,9 +3,9 @@
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
 export default function MaterialBrut() {
   return (
-    <div className="mad">
-      <header className="md-top">
-        <span className="md-hi">
+    <div>
+      <header className="mx-top">
+        <span className="mx-hi">
           <small>
             {"Mo., 09.11.2026"}
           </small>
@@ -13,24 +13,24 @@ export default function MaterialBrut() {
             {"Material"}
           </b>
         </span>
-        <button className="md-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
-          <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+        <button className="mx-ib" data-a="open" data-v="bell" aria-label="Benachrichtigungen">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="md-dotn">
+          <i className="mx-dotn">
             {"5"}
           </i>
         </button>
-        <button className="md-avb" data-a="tab" data-v="profil" aria-label="Profil">
-          <span className="md-av">
+        <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil">
+          <span className="mx-av">
             {"13"}
           </span>
         </button>
       </header>
-      <div className="md-page">
-        <section className="md-hero md-mth">
-          <div className="md-k">
+      <div className="mx-page">
+        <section className="mx-hero mx-mth">
+          <div className="mx-k">
             {"Mein Material"}
           </div>
           <h2>
@@ -38,11 +38,11 @@ export default function MaterialBrut() {
             <br />
             {"Alles sauber zurück."}
           </h2>
-          <p className="md-hp">
+          <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          <button className="md-btn md-gold md-mt-scan" data-a="mtScan">
-            <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <button className="mx-btn gold mx-mt-scan" data-a="mtScan">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
             </svg>
@@ -55,7 +55,7 @@ export default function MaterialBrut() {
               </small>
             </span>
           </button>
-          <div className="md-hst md-c4">
+          <div className="mx-hst c4">
             <button data-a="mtJump" data-v="bei">
               <b>
                 {"4"}
@@ -63,7 +63,7 @@ export default function MaterialBrut() {
               <small>
                 {"offene Positionen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -74,7 +74,7 @@ export default function MaterialBrut() {
               <small>
                 {"Teile bei dir"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -85,7 +85,7 @@ export default function MaterialBrut() {
               <small>
                 {"Baustellen"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
@@ -96,30 +96,30 @@ export default function MaterialBrut() {
               <small>
                 {"in Prüfung"}
               </small>
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
           </div>
         </section>
-        <section className="md-card md-mtu" id="mt-ueb">
-          <div className="md-sec-h">
+        <section className="mx-card mx-mtu" id="mt-ueb">
+          <div className="mx-sec-h">
             <h3>
               {"Übergabe am Einsatzort bestätigen (1)"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Das Lager hat dir Material hingelegt. Prüfe es und bestätige die Übernahme."}
           </p>
-          <div className="md-mtu-c">
-            <div className="md-mtu-h">
-              <span className="md-ri">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-mtu-c">
+            <div className="mx-mtu-h">
+              <span className="mx-ri">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
                   <path d="M3 8l9 5 9-5M12 13v8" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Absperrbake · 6 Stück"}
                 </b>
@@ -128,7 +128,7 @@ export default function MaterialBrut() {
                 </small>
               </span>
             </div>
-            <div className="md-mtu-g">
+            <div className="mx-mtu-g">
               <button data-a="mtFoto" data-v="u1">
                 <small>
                   {"Zustand bei Ausgabe"}
@@ -137,7 +137,7 @@ export default function MaterialBrut() {
                   {"Einsatzbereit"}
                 </b>
                 <span>
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
                     <path d="m21 15-5-5L5 21" />
@@ -153,7 +153,7 @@ export default function MaterialBrut() {
                   {"Liegen auf LKW 7, Ladefläche hinten."}
                 </b>
                 <span>
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
                     <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
                   </svg>
@@ -161,8 +161,8 @@ export default function MaterialBrut() {
                 </span>
               </button>
             </div>
-            <button className="md-mtu-f" data-a="mtFoto" data-v="u1">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-mtu-f" data-a="mtFoto" data-v="u1">
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="3" />
                 <circle cx="8.5" cy="8.5" r="1.8" />
                 <path d="m21 15-5-5L5 21" />
@@ -171,32 +171,32 @@ export default function MaterialBrut() {
                 {"Foto des Ablageorts ansehen (zuerst öffnen)"}
               </span>
             </button>
-            <div className="md-mtu-a">
-              <button className="md-btn md-gold" data-a="mtUeb" data-v="u1|all" disabled>
+            <div className="mx-mtu-a">
+              <button className="mx-btn gold" data-a="mtUeb" data-v="u1|all" disabled>
                 {"✓ Alles annehmen"}
               </button>
-              <button className="md-btn md-line" data-a="mtUeb" data-v="u1|teil" disabled>
+              <button className="mx-btn line" data-a="mtUeb" data-v="u1|teil" disabled>
                 {"◐ Nur teilweise …"}
               </button>
-              <button className="md-btn md-line md-no" data-a="mtUeb" data-v="u1|ab" disabled>
+              <button className="mx-btn line no" data-a="mtUeb" data-v="u1|ab" disabled>
                 {"✗ Ablehnen"}
               </button>
             </div>
           </div>
         </section>
-        <section className="md-card" id="mt-bei">
-          <div className="md-sec-h">
+        <section className="mx-card" id="mt-bei">
+          <div className="mx-sec-h">
             <h3>
               {"Noch bei mir (4)"}
             </h3>
           </div>
-          <p className="md-lead">
+          <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
-          <div className="md-mtl">
-            <button className="md-mtc" data-a="mtArt" data-v="M-4F7K2Q|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
+          <div className="mx-mtl">
+            <button className="mx-mtc" data-a="mtArt" data-v="M-4F7K2Q|BS-014">
+              <span className="mx-mtc-q">
+                <svg className="mx-qr" viewBox="-1 -1 11 11" aria-hidden="true">
                   <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
                   <rect x="0" y="0" width="1" height="1" />
                   <rect x="1" y="0" width="1" height="1" />
@@ -265,37 +265,37 @@ export default function MaterialBrut() {
                   {"M-4F7K2Q"}
                 </small>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Handlampe"}
                 </b>
                 <small>
                   {"Beleuchtung · 2 Stück"}
                 </small>
-                <span className="md-mtc-m">
+                <span className="mx-mtc-m">
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                       <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                     </svg>
                     {"BS-014"}
                   </i>
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     {"seit 02.11."}
                   </i>
                 </span>
-                <span className="md-mtc-b">
+                <span className="mx-mtc-b">
                   {"↩ Ins Lager zurückbringen"}
                 </span>
               </span>
             </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-9P3W1X|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
+            <button className="mx-mtc" data-a="mtArt" data-v="M-9P3W1X|BS-014">
+              <span className="mx-mtc-q">
+                <svg className="mx-qr" viewBox="-1 -1 11 11" aria-hidden="true">
                   <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
                   <rect x="0" y="0" width="1" height="1" />
                   <rect x="1" y="0" width="1" height="1" />
@@ -359,37 +359,37 @@ export default function MaterialBrut() {
                   {"M-9P3W1X"}
                 </small>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Signalhorn"}
                 </b>
                 <small>
                   {"Warnmittel · 1 Stück"}
                 </small>
-                <span className="md-mtc-m">
+                <span className="mx-mtc-m">
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                       <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                     </svg>
                     {"BS-014"}
                   </i>
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     {"seit 02.11."}
                   </i>
                 </span>
-                <span className="md-mtc-b">
+                <span className="mx-mtc-b">
                   {"↩ Ins Lager zurückbringen"}
                 </span>
               </span>
             </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-2R8T5Z|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
+            <button className="mx-mtc" data-a="mtArt" data-v="M-2R8T5Z|BS-014">
+              <span className="mx-mtc-q">
+                <svg className="mx-qr" viewBox="-1 -1 11 11" aria-hidden="true">
                   <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
                   <rect x="0" y="0" width="1" height="1" />
                   <rect x="1" y="0" width="1" height="1" />
@@ -450,37 +450,37 @@ export default function MaterialBrut() {
                   {"M-2R8T5Z-007"}
                 </small>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Funkgerät"}
                 </b>
                 <small>
                   {"Kommunikation · 1 Stück"}
                 </small>
-                <span className="md-mtc-m">
+                <span className="mx-mtc-m">
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                       <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                     </svg>
                     {"BS-014"}
                   </i>
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     {"seit 06.11."}
                   </i>
                 </span>
-                <span className="md-mtc-b">
+                <span className="mx-mtc-b">
                   {"↩ Ins Lager zurückbringen"}
                 </span>
               </span>
             </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-3V6B9J|BS-007">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
+            <button className="mx-mtc" data-a="mtArt" data-v="M-3V6B9J|BS-007">
+              <span className="mx-mtc-q">
+                <svg className="mx-qr" viewBox="-1 -1 11 11" aria-hidden="true">
                   <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
                   <rect x="0" y="0" width="1" height="1" />
                   <rect x="1" y="0" width="1" height="1" />
@@ -532,58 +532,58 @@ export default function MaterialBrut() {
                   {"M-3V6B9J"}
                 </small>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Absperrgitter"}
                 </b>
                 <small>
                   {"Absperrung · 4 Stück"}
                 </small>
-                <span className="md-mtc-m">
+                <span className="mx-mtc-m">
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
                       <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
                     </svg>
                     {"BS-007"}
                   </i>
                   <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="12" cy="12" r="9.5" />
                       <path d="M12 6.5V12l3.5 2" />
                     </svg>
                     {"seit 28.10."}
                   </i>
-                  <i className="md-due">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <i className="mx-due">
+                    <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
                       <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
                     </svg>
                     {"zurück bis Fr., 13.11."}
                   </i>
                 </span>
-                <span className="md-mtc-b">
+                <span className="mx-mtc-b">
                   {"↩ Ins Lager zurückbringen"}
                 </span>
               </span>
             </button>
           </div>
         </section>
-        <section className="md-card" id="mt-verl">
-          <div className="md-sec-h">
+        <section className="mx-card" id="mt-verl">
+          <div className="mx-sec-h">
             <h3>
               {"Mein Verlauf (6)"}
             </h3>
           </div>
-          <div className="md-rows">
-            <button className="md-row" data-a="mtArt" data-v="M-8C4L7S">
-              <span className="md-ri md-g">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="mx-rows">
+            <button className="mx-row" data-a="mtArt" data-v="M-8C4L7S">
+              <span className="mx-ri g">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="4.5" rx="1" />
                   <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Kabeltrommel 25 m · 1 Stück"}
                 </b>
@@ -591,18 +591,18 @@ export default function MaterialBrut() {
                   {"Do., 05.11. 09:10 · BS-021 · Prüfer: MA-5 · neues Foto"}
                 </small>
               </span>
-              <span className="md-mst md-g">
+              <span className="mx-mst g">
                 {"Rückgabe akzeptiert"}
               </span>
             </button>
-            <button className="md-row" data-a="mtArt" data-v="M-8C4L7S">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-row" data-a="mtArt" data-v="M-8C4L7S">
+              <span className="mx-ri r">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="4.5" rx="1" />
                   <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Kabeltrommel 25 m · 1 Stück"}
                 </b>
@@ -610,18 +610,18 @@ export default function MaterialBrut() {
                   {"Mi., 04.11. 15:40 · BS-021 · Prüfer: MA-5 · Foto unscharf, bitte erneut senden"}
                 </small>
               </span>
-              <span className="md-mst md-r">
+              <span className="mx-mst r">
                 {"Rückgabe abgelehnt"}
               </span>
             </button>
-            <button className="md-row" data-a="mtArt" data-v="M-3V6B9J">
-              <span className="md-ri md-g">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-row" data-a="mtArt" data-v="M-3V6B9J">
+              <span className="mx-ri g">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="4.5" rx="1" />
                   <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Absperrgitter · 8 Stück"}
                 </b>
@@ -629,18 +629,18 @@ export default function MaterialBrut() {
                   {"Di., 03.11. 16:10 · BS-021 · Prüfer: MA-5"}
                 </small>
               </span>
-              <span className="md-mst md-g">
+              <span className="mx-mst g">
                 {"Rückgabe akzeptiert"}
               </span>
             </button>
-            <button className="md-row" data-a="mtArt" data-v="M-2R8T5Z">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-row" data-a="mtArt" data-v="M-2R8T5Z">
+              <span className="mx-ri b">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 3 10.5 13.5" />
                   <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Funkgerät · 1 Stück"}
                 </b>
@@ -648,18 +648,18 @@ export default function MaterialBrut() {
                   {"Fr., 06.11. 06:40 · BS-014"}
                 </small>
               </span>
-              <span className="md-mst">
+              <span className="mx-mst">
                 {"mitgenommen"}
               </span>
             </button>
-            <button className="md-row" data-a="mtArt" data-v="M-4F7K2Q">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-row" data-a="mtArt" data-v="M-4F7K2Q">
+              <span className="mx-ri b">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 3 10.5 13.5" />
                   <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Handlampe · 2 Stück"}
                 </b>
@@ -667,18 +667,18 @@ export default function MaterialBrut() {
                   {"Mo., 02.11. 06:20 · BS-014"}
                 </small>
               </span>
-              <span className="md-mst">
+              <span className="mx-mst">
                 {"mitgenommen"}
               </span>
             </button>
-            <button className="md-row" data-a="mtArt" data-v="M-9P3W1X">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+            <button className="mx-row" data-a="mtArt" data-v="M-9P3W1X">
+              <span className="mx-ri b">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 3 10.5 13.5" />
                   <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
                 </svg>
               </span>
-              <span className="md-tx">
+              <span className="mx-tx">
                 <b>
                   {"Signalhorn · 1 Stück"}
                 </b>
@@ -686,7 +686,7 @@ export default function MaterialBrut() {
                   {"Mo., 02.11. 06:20 · BS-014"}
                 </small>
               </span>
-              <span className="md-mst">
+              <span className="mx-mst">
                 {"mitgenommen"}
               </span>
             </button>
