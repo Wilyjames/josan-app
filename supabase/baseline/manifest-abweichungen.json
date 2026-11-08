@@ -205,6 +205,27 @@
     "20261108250300": [
       "koerper:ma_chat_termin_absagen(p_id text)",
       "koerper:ma_chat_termin_zusagen(p_id text, p_ja boolean)"
+    ],
+    "20261108240500": [
+      "koerper:dispo_gruppe_senden(p_id text, p_inhalt jsonb)"
+    ],
+    "20261108260100": [
+      "constraint:team_anforderung.team_anforderung_typ_check",
+      "koerper:team_anforderung_fluss(p_typ text)",
+      "koerper:team_anforderung_titel(p_typ text)"
+    ],
+    "20261108260200": [
+      "funktion:team_gruppe_verlassen(p_gruppe uuid)",
+      "koerper:team_gruppe_darf_verwalten(p_gruppe uuid, p_profil uuid)",
+      "koerper:team_gruppe_lesen(p_gruppe uuid)",
+      "koerper:team_gruppe_mitglied(p_gruppe uuid, p_profil uuid)",
+      "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
+      "koerper:team_gruppe_verlassen(p_gruppe uuid)",
+      "koerper:team_gruppen_meine()",
+      "spalte:team_gruppen_mitglieder.ausgetreten_am"
+    ],
+    "20261108260300": [
+      "koerper:team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)"
     ]
   }
 }
