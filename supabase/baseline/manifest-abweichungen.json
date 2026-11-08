@@ -73,7 +73,6 @@
       "koerper:team_checkin_korrigieren(p_id text, p_profil uuid, p_ref text, p_feld text, p_neu timestamp with time zone, p_grund text)",
       "koerper:team_checkin_protokoll(p_profil uuid, p_seit date)",
       "koerper:team_checkin_pruefer(p_profil uuid)",
-      "koerper:team_checkin_pruefung_entscheiden(p_korrektur text, p_ergebnis text, p_notiz text)",
       "koerper:team_checkin_pruefung_offen(p_alle boolean)",
       "koerper:team_checkin_zeile(p_profil uuid, p_ref text)",
       "koerper:team_postfach_buero(p_profil uuid)",
@@ -156,6 +155,9 @@
       "constraint:team_markierungen.team_markierungen_quelle_check",
       "koerper:team_markierung_lesbar(p_quelle text, p_id text, p_profil uuid)",
       "koerper:team_nachricht_markieren(p_quelle text, p_id text)"
+    ],
+    "20261108270600": [
+      "koerper:team_checkin_pruefung_entscheiden(p_korrektur text, p_ergebnis text, p_notiz text)"
     ]
   }
 }
