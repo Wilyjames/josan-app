@@ -147,6 +147,13 @@ ${smFix.join("\n")}
    rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
 .maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
+/* C ebhm (A 13:30Z) : « Neue Benachrichtigung » (.nbell-ruf de NotificationBell, position fixed au téléphone, absolute au
+   bureau) recouvrait le héros à 10:00. Dans l'en-tête de la palette elle entre DANS LE FLUX : une ligne pleine sous le
+   salut, qui pousse le contenu, rien de masqué (320 / 390 / 1440). L'enveloppe de la cloche s'efface (display:contents)
+   le temps de la bannière seulement ; la cloche et sa pastille ne bougent pas. */
+.maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
+.maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
+.maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
 /* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
    maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
    finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
