@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · KOMM-DESIGN-9 — B4 « Postfach › Aktionen » sur le serveur de B.ks2 (20261108270100, contrat POSTFACH
-//  de _vertrag.js) avec les surcharges « p_ma » de 20261108270700 (A : la personne est désignée par « ma:<mitarbeiter_id> »,
+//  de _vertrag.js) avec les surcharges « p_ma » de 20261108270700 (contrat POSTFACH_MA, posé au staging : coord/komm-serveur-2 d87177b967) (A : la personne est désignée par « ma:<mitarbeiter_id> »,
 //  résolue CÔTÉ SERVEUR avec les mêmes gardes ; le client ne connaît jamais le profil).
 //  Ce qui est branché : le Check-in-Protokoll, la correction À QUATRE YEUX (une correction est un VORSCHLAG ; un Prüfer
 //  l'übernimmt ou la verwirft ; la valeur affichée = la dernière übernommen), les Schulungen (zuweisen / archivieren).
@@ -15,7 +15,7 @@ export const B4 = Object.freeze({
   PERSON: "p_ma",
   PROTOKOLL: "team_checkin_protokoll", KORRIGIEREN: "team_checkin_korrigieren",
   PRUEFUNG_OFFEN: "team_checkin_pruefung_offen", ENTSCHEIDEN: "team_checkin_pruefung_entscheiden",
-  SCHULUNG_ZUWEISEN: "team_schulung_zuweisen", SCHULUNG_ARCHIVIEREN: "team_schulung_archivieren", SCHULUNGEN: "team_schulungen_verwaltung_lesen",
+  SCHULUNG_ZUWEISEN: "team_schulung_zuweisen", SCHULUNG_ARCHIVIEREN: "team_schulung_archivieren", SCHULUNGEN: "team_schulungen_lesen",
 });
 export const KORREKTUR_FELDER = Object.freeze([["vor_ort", "Vor Ort"], ["unterwegs", "Unterwegs"], ["feierabend", "Feierabend"]]);
 const FELD_SPALTE = { unterwegs: "unterwegsAm", vor_ort: "vorOrtAm", feierabend: "feierabendAm" };
@@ -91,8 +91,8 @@ export const postfachAktionen = {
   schulungen: async (maId, o) => {
     if (!maSchluessel(maId) || nurAnsicht(o)) return null;
     const kw = kommWelt(); if (kw) return JSON.parse(JSON.stringify(D(kw).schulungen.filter((s) => s.mitarbeiter_id === maId && !s.archiviert_am)));
-    const r = await lesen(B4.SCHULUNGEN, { p_seit: null, p_mit_archiv: false });
-    return Array.isArray(r) ? r.filter((s) => s && s.mitarbeiter_id === maId && !s.archiviert_am) : null;
+    const r = await lesen(B4.SCHULUNGEN, { [B4.PERSON]: maSchluessel(maId) });   // 270700 : team_schulungen_lesen(p_ma text) — la Dispo y voit aussi l'archive
+    return Array.isArray(r) ? r.filter((s) => s && !s.archiviert_am) : null;
   },
   schulungZuweisen: async (maId, { thema, datum = null, notiz = null }, o) => {
     const ma = maSchluessel(maId); if (!ma || nurAnsicht(o)) return null;
