@@ -33,12 +33,15 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 |---|---|---|---|---|
 | e | 260500 | dispo_gruppe_senden : + frage / aufgabe / erinnerung (champs vérifiés, aufgabe = sonder.aufgabe_geben) | team-dispo-server-k7/gruppe-arten-pglite 10/10, 4 mutants | 8 rouges sans 260500 |
 | c | 260600 | team_alle_nachrichten + art/dringend/frist ; team_alle_senden(id, jsonb) ; team_alle_erledigt + team_alle_erledigt_setzen ; team_alle_lesen typé | team-dispo-server-k7/alle-typisiert-pglite 9/9, 4 mutants | 9 rouges sans 260600 |
+| b | 260700 | team_reaktion_* : clé 'team:alle' (porte team_alle_mitglied) ; retrait Alle = emoji null | team-dispo-server-k7/reaktion-alle-pglite 8/8, 4 mutants | 7 rouges sans 260700 |
 
 ## Décidé (pas demandé)
+- b : clé dédiée 'team:alle' dans team_reaktionen (pas de table neuve) ; AUCUN DELETE neuf : sur Alle, le retrait met emoji à null (colonne rendue nullable) ; le DELETE de 203100 pour chat:konv est recopié inchangé. Les portes team_alle_mitglied et team_dispo_konto/team_ma_konto ont les mêmes règles : mutants R1/R4 retirent les deux.
 - c : « erledigt » personnel et définitif (consigne à chacun ; décocher = DELETE) ; droits inchangés, tout membre peut envoyer Erinnerung/Dringend (D6), aucun push (décision 202200). L'ancienne team_alle_senden(id, text) reste.
 - e : sichtbarAb = instant affiché, la carte n'est pas cachée avant (pas de réécriture de dispo_gruppe_lesen, que 260400 réécrit ailleurs) ; pas de réponse de groupe ni d'« erledigt » de groupe (le manque dit « accepte »).
 - e : le PDF (240500) suit DATEI_ARTEN ∩ arts du groupe → nachricht, frage, aufgabe, empfehlung. Mutant A4 de gruppe-anhang aligné sur la nouvelle garde (même mutation).
 
 ## État
 - 08.11 : e vert (260500).
+- 08.11 : b vert (260700) ; team-reaktionen vert.
 - 08.11 : c vert (260600) ; t2i vert (une Nachricht garde ses 8 clés).
