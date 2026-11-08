@@ -114,4 +114,10 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
  ${l(".uke-fall.card", UK)}{padding:12px 14px}
 }
 @media print{${l(".sec")}{box-shadow:none}}
+/* == ANKER-css-seite-fahrgemeinschaft == Le mot « Tag » tombait sous la ligne de son champ de date (le
+   label en bloc, le champ en ligne : le mot se calait sur le bas du champ et le chevauchait). Le mot et son
+   champ se tiennent maintenant sur une même ligne, centrés l un sur l autre. */
+.shell .rf-log.rf-log-fg .kf-lt-akt>label.lbl:has(>.datum-feld){display:inline-flex;align-items:center;gap:var(--sp-2);margin:0;max-width:100%}
+.shell .rf-log.rf-log-fg .kf-lt-akt>label.lbl>.datum-feld{flex:0 1 auto;min-width:0;max-width:calc(100% - 40px)}
+/* ---- fin ANKER-css-seite-fahrgemeinschaft ---- */
 `;
