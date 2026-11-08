@@ -76,10 +76,16 @@ Reste, avec son propriétaire :
 ## Écarts tolérés (A)
 | # | Écart | Image côte à côte | Décision |
 |---|---|---|---|
-| T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 %. |
+| T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 % ; masqué (les deux lignes ôtées de l'image : `RAPPORTS/MA-DESIGN/nach-masque-image.png`) 5,00 %. |
+| T2 | Zur Unterschrift : LN BS-021 « Version 1 · 0/2 » au lieu de « Version 2 · 2/5 » — le modèle LNW-INFRAGO a 2 zones ; 2/5 serait inventé | `RAPPORTS/MA-DESIGN/ln021-zonen-toleriert.png` | A 07:28Z : l'app montre le vrai compte de zones. |
 
 État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
  · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
  · « Nur unbestätigte zeigen » : cible 44 px hors du flux (19 px sous le bandeau, comme l'image) ;
  · bande Josan de fin de page masquée dans le monde palette seulement (DEV, html[data-welt=palette]) : le Führerschein de KW 49 l'allumait sous Plan, Stunden… ;
  · .mx-mnav : pas touché (2b garde son 44×44, Stunden seul).
+
+État 08.11 · Unterweisung de Team (DÉCIDÉ A 07:28Z) : aufgabenQuellen lit team_gruppen_meine (gruppenServer.meine, store B1-r4, lecture
+seule, jamais en viewAs) → « Unterweisung lesen und bestätigen / <thème> · im Team / bis <Frist> » ; champs lus : typ « unterweisung »,
+offen > 0, thema (sinon dernier message sans « Unterweisung: », sinon name), frist (ISO). Repli : l'Aushang du Schwarzes Brett.
+Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (frist 10.11 pour MA-13) : B1-r4.
