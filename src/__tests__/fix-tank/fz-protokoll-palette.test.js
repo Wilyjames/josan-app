@@ -11,7 +11,7 @@ const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta
 const FZ = lies("modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"), SHELL = lies("modules/ma-design/ma-shell.css");
 const icons = (q) => q.includes('<div className="modal-h"><b>{secIkone("🚗")} {fahrzeug.kennzeichen}') && q.includes("<FsIc /> <span>{tt(\"Führerschein\")}")
   && !/<b>🚗 \{fahrzeug/.test(q) && !/^\s*🪪 <span>/m.test(q);
-const block = (q) => q.slice(q.indexOf("/* FIX-TANK 08.11 (inventaire n°15)"));
+const block = (q) => { const i = q.indexOf("/* FIX-TANK 08.11 (inventaire n°15)"); const j = q.indexOf("/* FIX-TANK", i + 10); return q.slice(i, j < 0 ? undefined : j); };   // le bloc n°15 seul
 const haut = (q) => { const R = block(q).replace(/\/\*[\s\S]*?\*\//g, "").split("}").map((r) => r.trim()).filter((r) => r.includes("{"));
   const sel = R.map((r) => r.replace(/^@media[^{]*\{/, "").split("{")[0]);
   return R.length >= 10 && sel.every((s) => s.split(",").every((x) => x.trim().startsWith(".maapp ")))
