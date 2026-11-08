@@ -15,3 +15,4 @@ Référence : `coord/uebergabe` `maquettes/palette/` (INTEGRATION.md) ; Profil n
 Dernier état : 2026-11-08 — RENDU envoyé (tête 5b28c18775) ; chaîne au point fixe, banc lauf4 207/207, Profil 12/12, eslint = base.
 
 Dernier état : 2026-11-08 — fusions base 8af76ac805 puis coque bb8e336ce4 faites ; M9 (banc mx-prof-* + mutant) vert ; M22 (px bruts → jetons --mx-px-N, banc + mutant) vert ; M23 toléré. M2 BLOQUÉ (voir RENDU à B).
+REPRENDRE ICI : M2 en attente de la décision d'A (option c : règle Heute logic.js:95 ; repli a : jeton App.jsx, verfProfil). Banc croisé sur coord/preuves-ma-design-c1 (a614b55a58), ROUGE voulu. Le reste du lot est livré (c1 ebb0dde889, c2 d5adc00784).
