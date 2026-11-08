@@ -93,3 +93,32 @@ Têtes prévues (a), dans l'ordre :
   koordination), filtres Für mich · Von mir vergeben · An Abteilungen · Alle ; statut/retard/tri lus dans le module ;
   « Für meine Abteilung übernehmen » = fuerAbteilungUebernehmen → todoSpeichern (porte todoFehler) ; lien « Im Modul
   Aufgaben öffnen » seulement si le profil a `todos`. Porteur = adresse en minuscules (comme la vue `todos` d'App.jsx).
+
+## PASSATION KOMM-3 → KOMM-DESIGN (08.11, ~01:35Z)
+Méthode changée par Wilfrid : la maquette (coord/uebergabe, maquettes/kommunikation/) transposée TELLE QUELLE, puis branchée.
+Têtes en relecture (logique seule, non déployées) : claude/komm-cablage fdec110807 (Anträge reste, K1, B1),
+claude/komm-cablage-2 (t1 Anforderungen, t2 Aufgaben ; cette passation par-dessus). Tête 3 non commencée.
+
+### Branchements réutilisables (côté client, serveur déjà posé)
+- Bande / onglets : `gemeinsam/zentralen.js` (`zentraleSicht`, `TEAM_KOPF="showroom"`, `TEAM_WORT`, `menueZentrale`, `zentraleZiel` = pastille) ; `ZentraleBand.jsx` (`go(view)`).
+- Chat Team : `dispoteam/components/TeamChat.jsx` (monté par App.jsx:6136, props account/drole/dispoProfiles/dispoMsgs/go/data) ;
+  `DispoTeamPanel.jsx` modus="tab" (`TeamListe`, `Gespraech`, `Blase`, `TextMitFormat`, `MeinStatus` ; slots `seiteKopf`/`seiteInhalt`/`seiteFuss`) ;
+  `dispoteam/hooks.js` `useDispoPraesenz`, `useDispoGruppe` ; `dispoteam/logic.js` (`teamListe`, `faden`, `anzeigeName`, `em`, `ungelesenJeAbsender`, `dispoTeamOeffnen`) ;
+  `nachrichtenRepository.js` ; groupes `chat/components/TeamGruppen.jsx` ; « Alle Mitarbeiter » `chat/components/AlleMitarbeiterKanal.jsx` ; `TeamPushHinweis.jsx`.
+- « Team online » : `DispoTeamLeiste.jsx` (App.jsx:5719, se tait sur Team depuis K1).
+- Anforderungen : `anforderungen/index.js` `anforderungenRepository` (stellen/lesen/erinnern/zurueckziehen → team_anforderung_*, 20261108203000) ;
+  `anforderungen/dispoAnsicht.js` (vue pure) ; `components/DispoAnforderungen.jsx`.
+- Aufgaben : `todo/hooks.js` `useMeineTodos` (cache ["koordination"], `todoSpeichern`) ; `todo/teamAufgabe.js` (`fuerAbteilungUebernehmen`, `teamAufgabeAusNachricht`, `TEAM_ABTEILUNGEN`) ;
+  `todo/teamAufgabenAnsicht.js` ; `koordination/logic.js` (`statusInfo`, `istUeberfaellig`, `todosSortiert`, `massgeblicheFrist`).
+- Données MA : `data.stammdaten.mitarbeiter` ({id,name,aktiv}) ; droits : `DISPO_ALLOW[drole]` (lecture seule).
+
+### Pièges
+- Porteur d'une Aufgabe = ADRESSE en minuscules (App.jsx `todos` : kontoId = emLow(email)), pas account.id.
+- `istOffen` de koordination n'est pas exporté (copie gardée par un banc dans team-aufgaben).
+- `.dt-tab-rahmen>.alle-kanal` (dispoTeam.js) : sélecteurs enfant direct — ne pas envelopper le contenu de TeamChat.
+- `.zentrale` est une rangée flex (zentraleV2/modulPremium) : une barre ajoutée se pose À CÔTÉ sans `flex-wrap` + `flex:1 0 100%`.
+- Garde ⑥ de chat/__tests__/ma-chat-sprache-ui : réduit à dispoteam/audio + DispoChatFaeden (3a54f2b741) ; tout autre garde « dispoteam inchangé » est à vérifier.
+- `react-refresh/only-export-components` : une constante exportée hors d'un fichier de composant (cf. teamRail.js).
+- Mode dev `?dev=dispo` : pas de session Supabase → les RPC échouent ; le panneau doit le DIRE (« gerade nicht lesbar »).
+- Bancs : komm-team-ersetzt (règles de la bande), komm-team-groessen (15 tailles, lignes par onglet, chat au premier écran) — à refaire selon la maquette si elle diffère (la maquette gagne).
+- vitest sur tout `src` : > 30 min (4875 fichiers) ; 12 rouges préexistants sur la prod (audit-schirm-rendu, charte4b.sweep-29-09, lauf4/kontrollen).
