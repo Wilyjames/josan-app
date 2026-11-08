@@ -2,12 +2,14 @@
 // La vraie app servie par vite, monde de démo « palette » (DEV + ?dev=ma&welt=palette, jamais en prod),
 // horloge figée au lundi 09.11.2026 10:00 Berlin, police Inter vérifiée, page entière.
 // node app-uhr.cjs <reiter (Text der Leiste, z. B. "Plan")> <sortie.png> [port=5179] [largeur=390] [dpr=1] [thema=hell|dunkel] [woche=Text der Wochenzeile, z. B. "09. – 15. Nov."]
+//   [uhr=2026-11-09T09:00:00Z] [hauteur=900] — FIX-TEAM : l'horloge de l'image (scripts/maquette/portes-geometrie.mjs, UHR) et la
+//   hauteur de fenêtre du protocole bureau (hauteur du PNG / DPR) ; par défaut, l'heure et la fenêtre d'avant.
 // La démo ouvre la 2e semaine du monde (App.jsx) : `woche` avance par « Nächste Woche » jusqu'au texte voulu.
 const { chromium } = require("playwright");
-const [, , reiter, png, port = "5179", w = "390", dpr = "1", thema = "hell", woche = ""] = process.argv;
+const [, , reiter, png, port = "5179", w = "390", dpr = "1", thema = "hell", woche = "", uhr = "2026-11-09T09:00:00Z", hauteur = "900"] = process.argv;
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: 900 }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin", colorScheme: thema === "dunkel" ? "dark" : "light" });
-  await p.clock.setFixedTime(new Date("2026-11-09T09:00:00Z"));
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +hauteur }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin", colorScheme: thema === "dunkel" ? "dark" : "light" });
+  await p.clock.setFixedTime(new Date(uhr));
   const errs = []; p.on("pageerror", (e) => errs.push(e.message));
   await p.goto(`http://localhost:${port}/?dev=ma&welt=palette&mid=ma-13`);
   await p.waitForSelector(".maapp", { timeout: 60000 });

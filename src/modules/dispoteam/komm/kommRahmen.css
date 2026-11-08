@@ -254,7 +254,7 @@
 #komm-maquette.teamapp .km-pop-schirm{position:fixed;inset:0;z-index:var(--km-schirm-z);background:transparent}
 /* KOMM-10 · contraste ≥ 4,5:1 en clair (A, liste prioritaire 6) — LISTE, RAIL et FIL, comme KOMM-9 dans les rubriques : la teinte de la
    palette assombrie vers la nuit juste assez, jamais une autre couleur. Mêmes valeurs --km-av-* que kommRubriken.css (.km-rubrik). */
-html:not([data-theme=dark]) #komm-maquette.teamapp{--km-av-0:color-mix(in srgb,var(--tm-av-0) 78%,var(--tm-nacht));--km-av-1:color-mix(in srgb,var(--tm-av-1) 60%,var(--tm-nacht));--km-av-2:color-mix(in srgb,var(--tm-av-2) 81%,var(--tm-nacht));--km-av-3:color-mix(in srgb,var(--tm-av-3) 65%,var(--tm-nacht));--km-av-4:color-mix(in srgb,var(--tm-av-4) 56%,var(--tm-nacht));--km-av-5:color-mix(in srgb,var(--tm-av-5) 72%,var(--tm-nacht));--km-av-6:color-mix(in srgb,var(--tm-av-6) 68%,var(--tm-nacht));--km-av-7:color-mix(in srgb,var(--tm-av-7) 72%,var(--tm-nacht));--km-av-8:color-mix(in srgb,var(--tm-av-8) 78%,var(--tm-nacht));--km-av-9:color-mix(in srgb,var(--tm-av-9) 74%,var(--tm-nacht));--km-av-10:color-mix(in srgb,var(--tm-av-10) 67%,var(--tm-nacht));--km-av-11:color-mix(in srgb,var(--tm-av-11) 82%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp{--km-av-0:oklch(from var(--tm-av-0) 0.562 c h);--km-av-1:oklch(from var(--tm-av-1) 0.578 c h);--km-av-2:oklch(from var(--tm-av-2) 0.565 c h);--km-av-3:oklch(from var(--tm-av-3) 0.576 c h);--km-av-4:oklch(from var(--tm-av-4) 0.565 c h);--km-av-5:oklch(from var(--tm-av-5) 0.542 c h);--km-av-6:oklch(from var(--tm-av-6) 0.586 c h);--km-av-7:oklch(from var(--tm-av-7) 0.555 c h);--km-av-8:oklch(from var(--tm-av-8) 0.568 c h);--km-av-9:oklch(from var(--tm-av-9) 0.569 c h);--km-av-10:oklch(from var(--tm-av-10) 0.552 c h);--km-av-11:oklch(from var(--tm-av-11) 0.572 c h)}
 html:not([data-theme=dark]) #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .badge:not(.dot):not(.urg){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .bub .due{color:color-mix(in srgb,var(--badge) 75%,var(--tm-nacht))}
@@ -404,3 +404,17 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp #typeRow[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 #komm-maquette.teamapp #typeRow[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 #komm-maquette.teamapp #typeRow[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+/* KOMM-11 · ⌄ du sondage dans MA bulle : l'heure (.meta, flottante, AVANT le sondage dans le DOM) montait en haut à droite, sous le ⌄
+   du menu de la bulle. Dans une bulle de sondage, l'heure se range sous le sondage, à droite, comme dans les autres bulles. */
+#komm-maquette.teamapp .bub:has(>.poll){display:flex;flex-direction:column}
+#komm-maquette.teamapp .bub:has(>.poll)>.poll{order:1}
+#komm-maquette.teamapp .bub:has(>.chev):has(>.poll)>.poll>.q{padding-right:var(--sp-6,28px)}
+#komm-maquette.teamapp .bub:has(>.poll)>.meta{order:2;float:none;align-self:flex-end;margin-top:var(--sp-1)}
+#komm-maquette.teamapp .bub:has(>.poll)>.qr{order:3}
+/* KOMM-11 · carte Termin à 320 : .event de la palette a min-width 270 ; dans une bulle de 262 (320 px) elle débordait de 24 px
+   (« Halle 1 » collé au bord, « 1 » seul à la ligne). Elle prend au plus la largeur de la bulle ; le texte passe à la ligne entre les mots. */
+#komm-maquette.teamapp .bub .event{min-width:min(270px,100%);max-width:100%;box-sizing:border-box}
+#komm-maquette.teamapp .bub .event>.t{min-width:0;overflow-wrap:break-word}
+/* KOMM-11 · inventaire 31 : les avatars étaient mélangés vers la nuit (color-mix --tm-nacht) — la teinte tournait (saumon → terre cuite,
+   lavande → violet foncé). Désormais la teinte et la saturation de la palette sont GARDÉES (oklch relatif) ; seule la luminosité descend,
+   juste assez pour 4,6:1 sous le blanc (AA). Valeurs L calculées une fois par teinte (--tm-av-0…11), mêmes dans kommRubriken.css. */
