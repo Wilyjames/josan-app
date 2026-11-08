@@ -11,3 +11,4 @@ Ordre de Wilfrid (03:42Z, par B). Base : prod d74040e7a0 + 48c4cdc3a7 (240400). 
 
 ## État
 - 08.11 : 260100 vert.
+- 08.11 : RENDU 260100 (bancs-gardes verts, wache1 = rouge de la base). RECYCLE B.k7 (428k tokens) : 240500 et 260200+ à une fenêtre neuve.
