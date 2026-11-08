@@ -35,6 +35,10 @@ ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;
 ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
 ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
 ersetze("var(--bc))", "var(--bc)");
+// L'or de la palette (#B0893C, tokens.json « --gold » → --akzent) est plus sombre que l'or de la maison (C.prim #C9A44C) :
+// les barres « geleistet », les puces et les boutons or sortaient plus clairs (2b, A 05:15Z). Aucun nouveau hex :
+// --mx-gold = 60 % --akzent + 40 % --mx-gold-tief (C.primDeep) ≈ #B08D3A, défini sur .maapp (bloc « coque »).
+css = css.split("var(--akzent)").join("var(--mx-gold)");
 // Charte 4b : un jeton de texte ne peint que « color ». Les étiquettes SVG du graphique (Stunden)
 // prennent donc la couleur du texte par color et la passent au tracé par currentColor — même rendu.
 ersetze(".mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);", ".mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;");
@@ -101,9 +105,27 @@ ${smFix.join("\n")}
    (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
    Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
 /* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+/* L'emplacement d'action de l'en-tête (MaKopfSlot, A 05:12Z) : le geste de l'écran y est un enfant direct de .mx-top. */
+.maapp{--mx-gold:color-mix(in srgb,var(--akzent) 60%,var(--mx-gold-tief))}
+.maapp .mx-kopf-slot{display:contents}
+/* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
+   1. Ablehnen / Noch unsicher / Bestätigen : pistes minmax(0,…), « Bestätigen » jamais sous sa largeur ; les deux
+      autres se rognent (icône d'abord) au lieu de déborder ou de se chevaucher. */
+.maapp .mx-sc-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,1.35fr)}
+.maapp .mx-sc-a .mx-sa{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub : la ligne passe à la ligne, la puce se rogne. */
+.maapp .mx-ur{flex-wrap:wrap}
+.maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
+.maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
+.maapp .mx-num:has(.mx-cpy){padding-right:38px}
+.maapp .mx-num b{overflow-wrap:anywhere}
 .maapp .mx-scrim{z-index:45}
 .maapp .mx-sheet{z-index:46}
-.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="josan-knopf"],[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
+/* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
+   il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
+.maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 `;

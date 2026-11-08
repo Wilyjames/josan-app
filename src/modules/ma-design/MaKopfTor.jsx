@@ -12,8 +12,11 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel } from "./kopfLogik.js";
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, kopfNurTitel } from "./kopfLogik.js";
+import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
+import { josanUeberKnopf } from "./josanOeffnen.js";
+import { glockePalette } from "./paletteKopf.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -30,6 +33,10 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
   useEffect(() => { if (alt) return undefined; let lebt = true; nichtStoerenLesen().then((x) => { if (lebt) setNs(x); }, () => {}); return () => { lebt = false; }; }, [alt]);
+  // Monde « palette » (DEV) : la cloche garde 5 non lues, comme les captures (vraies lectures, paletteKopf.js).
+  const glockeWer = (rechtsVon(altEl).find((k) => isValidElement(k) && k.props && k.props.who && k.props.who.art === "ma") || { props: {} }).props.who || null;
+  const werId = glockeWer ? glockeWer.id : null;
+  useEffect(() => { if (alt || !werId) return; glockePalette(glockeWer).catch(() => {}); }, [alt, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (alt) return altEl;
   const jetzt = new Date();
   let phase;
@@ -39,6 +46,8 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
   const neben = rechts.filter((k) => !istHaupt(k));
   const zu = () => setMenu(false);
+  // Hors Heute : le titre de l'écran (date sans KW) ; Team : le titre seul et son geste à droite (team.png).
+  const titel = kopfTitel(tab), nurTitel = kopfNurTitel(tab);
   // Une ligne du menu par geste : son mot (title / aria-label), son icône d'avant, SON onClick ; un geste
   // sans onClick (TutorialAnstoss, Avatar) est rendu tel quel.
   const zeile = (k, i) => {
@@ -49,20 +58,23 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <span className="mx-ri" aria-hidden="true">{k.props.children}</span><span className="mx-tx"><b>{tt(wort)}</b></span><Ic n="chev" /></button>);
   };
   return (<>
-    <header className="mx-top" data-anker="ma-kopf">
+    <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined}>
       <span className="mx-hi">
-        <small data-anker="ma-kopf-datum">{kopfDatum(jetzt)}{ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
-        {kopfTitel(tab) ? <b data-anker="ma-kopf-titel">{tt(kopfTitel(tab))}</b>
+        {nurTitel ? null : <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>}
+        {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
       </span>
-      {glocke}
-      <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
-        title={tt("Menü")} aria-label={tt("Menü")} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>
+      <KopfSlotPlatz />
+      {nurTitel ? null : glocke}
+      {nurTitel ? null : <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
+        title={tt("Menü")} aria-label={tt("Menü")} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>}
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
       <div className="mx-rows" data-anker="ma-kopf-gesten">
         {profil ? zeile(profil, "p") : null}
         {neben.map(zeile)}
+        <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
+          <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
       </div>
     </Sheet> : null}</>);
 }
