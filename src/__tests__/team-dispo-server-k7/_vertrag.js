@@ -29,30 +29,42 @@ export const STATUS_STATUS = Object.freeze(["bis", "emoji", "text"]);
 //  08.11.2026 · B.ks2 — lot komm-serveur-2 (A jin9), pour KOMM-7. Ajout seul.
 // ============================================================
 
-/** B4 · Postfach › Aktionen — 20261108270100. Garde : compte Dispo actif (team_dispo_konto).
+/** B4 · Postfach › Aktionen — 20261108270100. Gardes : compte Dispo actif (team_dispo_konto ; GF = chefin et master en sont) ;
+ *  les heures en plus durchfuehrung.write | zeitbefund.write ; la file « zu prüfen » schreiben.verwaltung | lohn.write.
  *  RPC (args) → rendu :
  *   team_checkin_protokoll(p_profil uuid, p_seit date = J-31)        → PROTOKOLL_ZEILE[] (Dispo : le MA ; MA : p_profil null = soi)
  *   team_checkin_korrigieren(p_id, p_profil, p_ref, p_feld, p_neu timestamptz, p_grund)
- *        p_feld ∈ KORREKTUR_FELDER              → { id, neu: bool, zeile: PROTOKOLL_ZEILE }
+ *        p_feld ∈ KORREKTUR_FELDER              → { id, neu: bool, zeile: PROTOKOLL_ZEILE }  (+ cloche « zu prüfen » chez les Prüfer)
+ *   team_checkin_pruefung_offen(p_alle bool = false)                  → PRUEFUNG_ZEILE[] (status offen | uebernommen | verworfen)
+ *   team_checkin_pruefung_entscheiden(p_korrektur, p_ergebnis ∈ PRUEFUNG_ERGEBNISSE, p_notiz?) → PRUEFUNG_ENTSCHEIDEN
+ *        (une décision par correction ; jamais par son auteur : 42501)
  *   team_abwesenheit_erfassen(p_id, p_profil, p_typ ∈ ABWESENHEIT_TYPEN, p_von date, p_bis date = p_von, p_notiz)
  *        → { id, neu: true, status: "eingereicht" } | { id, neu: false } (rejeu) | { id, neu: false, konflikt: <id> }
  *   team_anforderung_stellen(p_id, "dokument_anfordern", p_frist, p_an, { dokument: "…", text? })   (RPC existante)
- *   team_schulung_erfassen(p_id, p_profil, p_thema, p_datum date?, p_notiz?)  → { id, neu }
+ *   team_schulung_zuweisen(p_id, p_profil, p_thema, p_datum date?, p_notiz?)  → { id, neu }
  *   team_schulung_archivieren(p_id)                                            → { id, archiviert_am }
  *   team_schulungen_lesen(p_profil uuid?)                                      → SCHULUNG[] (MA : les siennes, non archivées)
+ *   team_schulungen_verwaltung_lesen(p_seit date = J-366, p_mit_archiv = false) → SCHULUNG_VERWALTUNG[] (droit schulungen.select)
  *  Erreurs : 42501 (pas le droit), 22023 (refus nommé, message allemand), PT409 (state:antraege changé : relire). */
 export const POSTFACH = Object.freeze({
   RPC: Object.freeze([
     "team_checkin_protokoll(uuid, date)",
     "team_checkin_korrigieren(text, uuid, text, text, timestamptz, text)",
     "team_abwesenheit_erfassen(text, uuid, text, date, date, text)",
-    "team_schulung_erfassen(text, uuid, text, date, text)",
+    "team_checkin_pruefung_offen(boolean)",
+    "team_checkin_pruefung_entscheiden(text, text, text)",
+    "team_schulung_zuweisen(text, uuid, text, date, text)",
     "team_schulung_archivieren(text)",
     "team_schulungen_lesen(uuid)",
+    "team_schulungen_verwaltung_lesen(date, boolean)",
   ]),
   PROTOKOLL_ZEILE: Object.freeze(["baustelle", "feierabendAm", "korrekturen", "korrigiert", "minuten", "original", "ref", "startAm", "unterwegsAm", "vorOrtAm"]),
   PROTOKOLL_ORIGINAL: Object.freeze(["feierabendAm", "minuten", "unterwegsAm", "vorOrtAm"]),
-  KORREKTUR: Object.freeze(["alt", "am", "feld", "grund", "id", "neu", "wer"]),
+  KORREKTUR: Object.freeze(["alt", "am", "feld", "grund", "id", "neu", "pruefung", "wer"]),   // pruefung : null | uebernommen | verworfen
+  PRUEFUNG_ZEILE: Object.freeze(["alt", "am", "entschieden_am", "entschieden_von", "feld", "grund", "korrektur", "ma_name", "neu", "notiz", "profil", "ref", "status", "wer"]),
+  PRUEFUNG_ENTSCHEIDEN: Object.freeze(["am", "ergebnis", "korrektur", "neu"]),
+  PRUEFUNG_ERGEBNISSE: Object.freeze(["uebernommen", "verworfen"]),
+  SCHULUNG_VERWALTUNG: Object.freeze(["am", "archiviert_am", "datum", "id", "ma_name", "mitarbeiter_id", "notiz", "profil", "thema", "von_name"]),
   KORREKTUR_FELDER: Object.freeze(["unterwegs", "vor_ort", "feierabend"]),
   ABWESENHEIT_TYPEN: Object.freeze(["krank", "abwesend"]),
   SCHULUNG: Object.freeze(["am", "archiviert_am", "datum", "id", "notiz", "thema", "von_name"]),

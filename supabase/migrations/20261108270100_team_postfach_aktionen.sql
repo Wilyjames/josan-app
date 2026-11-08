@@ -38,42 +38,57 @@
 --      dernière correction, sinon l'original ; original et historique rendus ;
 --      minuten recalculées depuis le début planifié quand vor_ort est corrigé.
 --    · team_checkin_korrigieren(p_id, p_profil, p_ref, p_feld, p_neu, p_grund)
---      — Dispo seul. Idempotent par p_id. Refuse : pas de check-in, champ
+--      — le bureau qui touche aux heures (team_postfach_buero). Idempotent par p_id. Refuse : pas de check-in, champ
 --      inconnu, heure absente / future / hors fenêtre du plan, ordre cassé
 --      (unterwegs ≤ vor_ort ≤ feierabend ; feierabend exige un vor_ort),
---      motif < 3 caractères, aucune différence.
+--      motif < 3 caractères, aucune différence. Chaque correction entre dans
+--      la file « zu prüfen » (①bis) et sonne UNE fois chez chaque Prüfer.
+--    · team_checkin_pruefung_offen(p_alle) / team_checkin_pruefung_entscheiden
+--      (p_korrektur, uebernommen|verworfen, p_notiz) — le Prüfer ; une décision
+--      par correction, jamais par son auteur (quatre yeux).
 --    · team_abwesenheit_erfassen(p_id, p_profil, p_typ, p_von, p_bis, p_notiz)
 --      — Dispo AVEC le droit existant de poser une absence au bureau (r32 :
 --      domaine abwesenheit ou zeitbefund ; la garde trg_17 juge de même).
 --      krank | abwesend, « eingereicht », quelle buero (la seule source qu'une
 --      entrée neuve du bureau peut porter), kanal team_postfach ;
 --      refuse un chevauchement avec une absence non close du même MA (rendu
---      konflikt, rien n'est écrit) ; idempotent par p_id.
+--      konflikt, rien n'est écrit) ; idempotent par p_id ; trace event_log
+--      (précédent r33), sans le type (donnée de santé).
 --    · team_anforderung_* : le type dokument_anfordern (details.dokument,
 --      1-120 caractères, obligatoire) ; fluss NULL (aucun saut client, comme
 --      erinnerung). Les trois fonctions sont recopiées À L'IDENTIQUE de
 --      203000 / 260100 avec une ligne de plus ; droits reposés à l'identique.
---    · team_schulung_erfassen / team_schulung_archivieren / team_schulungen_lesen.
---  GARDE : public.team_dispo_konto(auth.uid()) (role disposition, actif, pas
---  de Testkonto). Côté Team il n'existe pas de helper GF : GF n'est pas ouvert
---  ici. L'absence ne crée AUCUN droit : elle demande celui de r32 (un drole
+--    · team_schulung_zuweisen / team_schulung_archivieren / team_schulungen_lesen
+--      (Dispo : un MA ; MA : les siennes) / team_schulungen_verwaltung_lesen
+--      (droit existant schulungen.select : la Verwaltung lit les affectations).
+--  GARDES : public.team_dispo_konto(auth.uid()) (role disposition, actif, pas
+--  de Testkonto) — la GF (drole chefin) et master SONT des profils
+--  disposition : elles y sont, sans helper inventé. Les heures demandent en
+--  plus un droit existant (durchfuehrung.write | zeitbefund.write), la file
+--  « zu prüfen » schreiben.verwaltung | lohn.write. L'absence ne crée AUCUN droit : elle demande celui de r32 (un drole
 --  sans domaine abwesenheit / zeitbefund est refusé, 42501). DROIT NEUF pour
 --  la Dispo : l'inscription de Schulung (4) — signalé à C.aud-droits.
 --  Pas de DELETE (archivage pour ③), pas de trigger, aucune policy existante
 --  changée, ma_checkin_status / state:anwesen / state:ist non touchés.
 -- Banc : src/__tests__/komm-serveur-2/postfach-aktionen-pglite.test.js (KS2_ROT=1 : rouge).
 -- ROLLBACK (seulement si aucune ligne n'a été posée) :
+--   drop function if exists public.team_schulungen_verwaltung_lesen(date, boolean);
+--   drop function if exists public.team_checkin_pruefung_entscheiden(text, text, text);
+--   drop function if exists public.team_checkin_pruefung_offen(boolean);
+--   drop function if exists public.team_checkin_pruefer(uuid);
+--   drop function if exists public.team_postfach_buero(uuid);
 --   drop function if exists public.team_schulungen_lesen(uuid);
 --   drop function if exists public.team_schulung_archivieren(text);
---   drop function if exists public.team_schulung_erfassen(text, uuid, text, date, text);
+--   drop function if exists public.team_schulung_zuweisen(text, uuid, text, date, text);
 --   drop function if exists public.team_abwesenheit_erfassen(text, uuid, text, date, date, text);
 --   drop function if exists public.team_checkin_korrigieren(text, uuid, text, text, timestamptz, text);
 --   drop function if exists public.team_checkin_protokoll(uuid, date);
 --   drop function if exists public.team_checkin_zeile(uuid, text);
 --   drop function if exists public.team_postfach_ma(uuid);
 --   rejouer team_anforderung_titel / _fluss / _details_rein et le CHECK de 260100 ;
---   delete from public.tabellen_klassen where tabelle in ('team_checkin_korrekturen', 'team_schulungen');
---   drop table if exists public.team_schulungen; drop table if exists public.team_checkin_korrekturen;
+--   delete from public.tabellen_klassen where tabelle in ('team_checkin_korrekturen', 'team_checkin_pruefungen', 'team_schulungen');
+--   drop table if exists public.team_schulungen; drop table if exists public.team_checkin_pruefungen;
+--   drop table if exists public.team_checkin_korrekturen;
 -- =============================================================================
 
 -- ------------------------------------------------------------
@@ -99,6 +114,29 @@ comment on table public.team_checkin_korrekturen is
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
   ('team_checkin_korrekturen', 'betrieb',
    'komm-serveur-2 (08.11.2026) : la trace des corrections de check-in posées par la Dispo depuis le Postfach. Suit son check-in.',
+   null, 2)
+on conflict (tabelle) do nothing;
+
+-- ①bis LA FILE « ZU PRÜFEN » (décision B 09:38Z) : chaque correction attend
+--  une décision de la Verwaltung / Lohn (übernommen | verworfen). UNE décision
+--  par correction, jamais changée ; jamais par l'auteur de la correction
+--  (quatre yeux). La paie ne bouge que quand la Verwaltung reporte l'heure
+--  dans l'app (Ist) : ce lot ne pose AUCUN pont vers state:anwesen / state:ist.
+create table if not exists public.team_checkin_pruefungen (
+  korrektur_id text primary key references public.team_checkin_korrekturen (id) on delete cascade,
+  ergebnis     text not null check (ergebnis in ('uebernommen', 'verworfen')),
+  notiz        text check (notiz is null or char_length(notiz) <= 500),
+  von          uuid references public.profiles (id) on delete set null,
+  am           timestamptz not null default now()
+);
+alter table public.team_checkin_pruefungen enable row level security;
+revoke all on public.team_checkin_pruefungen from public, anon, authenticated;
+comment on table public.team_checkin_pruefungen is
+  'komm-serveur-2 (08.11.2026) : la décision de la Verwaltung / Lohn sur une correction de check-in (übernommen / verworfen). '
+  'Une par correction, jamais réécrite, jamais par l''auteur de la correction.';
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('team_checkin_pruefungen', 'betrieb',
+   'komm-serveur-2 (08.11.2026) : la file « zu prüfen » des corrections de check-in, tranchée par la Verwaltung. Suit sa correction.',
    null, 2)
 on conflict (tabelle) do nothing;
 
@@ -146,6 +184,40 @@ revoke execute on function public.team_postfach_ma(uuid) from public, anon, auth
 grant execute on function public.team_postfach_ma(uuid) to service_role;
 
 -- ------------------------------------------------------------
+--  LE BUREAU QUI TOUCHE AUX HEURES : compte Dispo (team_dispo_konto : la GF
+--  — drole chefin — et master en sont, ce sont des profils disposition) ET un
+--  droit EXISTANT sur les heures : durchfuehrung.write ou zeitbefund.write
+--  (master, chefin, teamleiter, einsatzleiter, lohn ; mesuré au banc).
+--  LE PRÜFER (file « zu prüfen ») : compte Dispo ET schreiben.verwaltung ou
+--  lohn.write (master, chefin, verwaltung, lohn).
+-- ------------------------------------------------------------
+create or replace function public.team_postfach_buero(p_profil uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.team_dispo_konto(p_profil)
+     and (public.hat_recht_fuer(p_profil, 'durchfuehrung.write') or public.hat_recht_fuer(p_profil, 'zeitbefund.write'));
+$$;
+revoke execute on function public.team_postfach_buero(uuid) from public, anon, authenticated;
+grant execute on function public.team_postfach_buero(uuid) to service_role;
+
+create or replace function public.team_checkin_pruefer(p_profil uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.team_dispo_konto(p_profil)
+     and (public.hat_recht_fuer(p_profil, 'schreiben.verwaltung') or public.hat_recht_fuer(p_profil, 'lohn.write'));
+$$;
+revoke execute on function public.team_checkin_pruefer(uuid) from public, anon, authenticated;
+grant execute on function public.team_checkin_pruefer(uuid) to service_role;
+
+-- ------------------------------------------------------------
 --  Une ligne de Protokoll : original + corrections, valeur effective.
 -- ------------------------------------------------------------
 create or replace function public.team_checkin_zeile(p_profil uuid, p_ref text)
@@ -181,7 +253,8 @@ begin
     'korrekturen', coalesce((
       select jsonb_agg(jsonb_build_object('id', k.id, 'feld', k.feld, 'alt', k.alt, 'neu', k.neu, 'grund', k.grund,
                'wer', (select public.dispo_anzeige_vorname(p.name, p.email) from public.profiles p where p.id = k.akteur),
-               'am', k.am) order by k.am, k.id)
+               'am', k.am,
+               'pruefung', (select x.ergebnis from public.team_checkin_pruefungen x where x.korrektur_id = k.id)) order by k.am, k.id)
         from public.team_checkin_korrekturen k where k.profile_id = p_profil and k.zuweisung_ref = p_ref), '[]'::jsonb));
 end $$;
 revoke execute on function public.team_checkin_zeile(uuid, text) from public, anon, authenticated;
@@ -198,7 +271,7 @@ declare
   ich uuid := auth.uid();
   wer uuid;
 begin
-  if public.team_dispo_konto(ich) then
+  if public.team_postfach_buero(ich) or public.team_checkin_pruefer(ich) then
     if not public.team_postfach_ma(p_profil) then raise exception 'Kein Mitarbeiter' using errcode = '22023'; end if;
     wer := p_profil;
   elsif public.team_ma_konto(ich) and (p_profil is null or p_profil = ich) then
@@ -232,8 +305,9 @@ declare
   w_alt timestamptz;
   u timestamptz; v timestamptz; f timestamptz;
   g   text := btrim(coalesce(p_grund, ''));
+  pr  record;
 begin
-  if not public.team_dispo_konto(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  if not public.team_postfach_buero(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   if p_id is null or p_id !~ '^[A-Za-z0-9_.:-]{6,80}$' then raise exception 'Id ungültig' using errcode = '22023'; end if;
   select * into alt from public.team_checkin_korrekturen k where k.id = p_id;
   if found then
@@ -262,10 +336,80 @@ begin
   end if;
   insert into public.team_checkin_korrekturen (id, profile_id, zuweisung_ref, feld, alt, neu, grund, akteur)
   values (p_id, p_profil, p_ref, p_feld, w_alt, p_neu, g, ich);
+  -- « zu prüfen » : une cloche, une fois, chez chaque Prüfer actif autre que l'auteur (comme krank
+  -- « eingereicht » sonne chez la Verwaltung). Ni le motif ni les heures dans la cloche : le nom et la Schicht.
+  for pr in select p.id from public.profiles p
+             where p.role = 'disposition' and p.id <> ich and public.team_checkin_pruefer(p.id) loop
+    perform public.notification_upsert(pr.id, 'team_checkin_korrektur', 'wichtig'::public.notification_prioritaet,
+      'Check-in korrigiert — zu prüfen',
+      coalesce((select public.team_anzeige_name(p.name, p.email) from public.profiles p where p.id = p_profil), 'Mitarbeiter')
+        || ' : eine Zeit der Schicht ' || p_ref || ' wurde vom Büro korrigiert. Bitte prüfen und ggf. in die Ist-Zeiten übernehmen.',
+      jsonb_build_object('team', 'checkin_pruefung', 'korrektur', p_id), 'tck:' || p_id || ':konto:' || pr.id::text, ich);
+  end loop;
   return jsonb_build_object('id', p_id, 'neu', true, 'zeile', public.team_checkin_zeile(p_profil, p_ref));
 end $$;
 revoke execute on function public.team_checkin_korrigieren(text, uuid, text, text, timestamptz, text) from public, anon;
 grant execute on function public.team_checkin_korrigieren(text, uuid, text, text, timestamptz, text) to authenticated, service_role;
+
+create or replace function public.team_checkin_pruefung_offen(p_alle boolean default false)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+begin
+  if not public.team_checkin_pruefer(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+             'korrektur', k.id, 'profil', k.profile_id,
+             'ma_name', (select public.team_anzeige_name(p.name, p.email) from public.profiles p where p.id = k.profile_id),
+             'ref', k.zuweisung_ref, 'feld', k.feld, 'alt', k.alt, 'neu', k.neu, 'grund', k.grund, 'am', k.am,
+             'wer', (select public.dispo_anzeige_vorname(p.name, p.email) from public.profiles p where p.id = k.akteur),
+             'status', coalesce(x.ergebnis, 'offen'), 'entschieden_am', x.am,
+             'entschieden_von', (select public.dispo_anzeige_vorname(p.name, p.email) from public.profiles p where p.id = x.von),
+             'notiz', x.notiz)
+           order by k.am desc, k.id)
+      from (select * from public.team_checkin_korrekturen k0
+             where coalesce(p_alle, false) or not exists (select 1 from public.team_checkin_pruefungen y where y.korrektur_id = k0.id)
+             order by k0.am desc limit 500) k
+      left join public.team_checkin_pruefungen x on x.korrektur_id = k.id), '[]'::jsonb);
+end $$;
+revoke execute on function public.team_checkin_pruefung_offen(boolean) from public, anon;
+grant execute on function public.team_checkin_pruefung_offen(boolean) to authenticated, service_role;
+
+create or replace function public.team_checkin_pruefung_entscheiden(p_korrektur text, p_ergebnis text, p_notiz text default null)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+  k   public.team_checkin_korrekturen;
+  x   public.team_checkin_pruefungen;
+  nz  text := nullif(btrim(coalesce(p_notiz, '')), '');
+begin
+  if not public.team_checkin_pruefer(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  if p_ergebnis is null or p_ergebnis not in ('uebernommen', 'verworfen') then raise exception 'Ergebnis unbekannt' using errcode = '22023'; end if;
+  if char_length(coalesce(nz, '')) > 500 then raise exception 'Notiz zu lang' using errcode = '22023'; end if;
+  select * into k from public.team_checkin_korrekturen where id = p_korrektur;
+  if not found then raise exception 'Unbekannt' using errcode = '22023'; end if;
+  if k.akteur is not distinct from ich then raise exception 'Vier-Augen : nicht die eigene Korrektur' using errcode = '42501'; end if;
+  select * into x from public.team_checkin_pruefungen where korrektur_id = p_korrektur;
+  if found then
+    if x.ergebnis = p_ergebnis then return jsonb_build_object('korrektur', p_korrektur, 'ergebnis', x.ergebnis, 'am', x.am, 'neu', false); end if;
+    raise exception 'Schon entschieden' using errcode = '22023';
+  end if;
+  insert into public.team_checkin_pruefungen (korrektur_id, ergebnis, notiz, von) values (p_korrektur, p_ergebnis, nz, ich)
+  returning * into x;
+  return jsonb_build_object('korrektur', p_korrektur, 'ergebnis', x.ergebnis, 'am', x.am, 'neu', true);
+end $$;
+revoke execute on function public.team_checkin_pruefung_entscheiden(text, text, text) from public, anon;
+grant execute on function public.team_checkin_pruefung_entscheiden(text, text, text) to authenticated, service_role;
 
 -- ------------------------------------------------------------
 --  ABWESENHEIT ERFASSEN — une ligne « eingereicht » dans state:antraege.
@@ -352,6 +496,14 @@ begin
      where key = 'state:antraege' and version is not distinct from v_ver;
     if not found then raise exception 'state:antraege wurde inzwischen geändert, bitte neu laden' using errcode = 'PT409'; end if;
   end if;
+  -- la trace (précédent r33) : qui, quand, quoi — SANS le type (« krank » est une donnée de santé).
+  insert into public.event_log (am, typ, domaene, aktion, akteur, ref_text, tabelle,
+                                vorher, nachher, grund, payload, demo, quelle_key)
+  values (now(), 'antraege.abwesenheit_erfasst', 'antraege', 'abwesenheit_erfasst', ich, p_id, 'app_state',
+          null, 'eingereicht', 'Team-Postfach: vom Büro erfasst',
+          jsonb_build_object('key', 'state:antraege', 'id', p_id, 'maId', v_ma, 'von', to_char(p_von, 'YYYY-MM-DD'),
+                             'bis', to_char(v_bis, 'YYYY-MM-DD'), 'kanal', 'team_postfach'),
+          false, 'team_abwesenheit_erfassen');
   return jsonb_build_object('id', p_id, 'neu', true, 'status', 'eingereicht');
 end $$;
 revoke execute on function public.team_abwesenheit_erfassen(text, uuid, text, date, date, text) from public, anon;
@@ -451,7 +603,7 @@ revoke execute on function public.team_anforderung_details_rein(text, jsonb) fro
 -- ------------------------------------------------------------
 --  SCHULUNG
 -- ------------------------------------------------------------
-create or replace function public.team_schulung_erfassen(p_id text, p_profil uuid, p_thema text, p_datum date default null, p_notiz text default null)
+create or replace function public.team_schulung_zuweisen(p_id text, p_profil uuid, p_thema text, p_datum date default null, p_notiz text default null)
 returns jsonb
 language plpgsql
 volatile
@@ -480,8 +632,8 @@ begin
   insert into public.team_schulungen (id, profil, thema, datum, notiz, von) values (p_id, p_profil, th, p_datum, nz, ich);
   return jsonb_build_object('id', p_id, 'neu', true);
 end $$;
-revoke execute on function public.team_schulung_erfassen(text, uuid, text, date, text) from public, anon;
-grant execute on function public.team_schulung_erfassen(text, uuid, text, date, text) to authenticated, service_role;
+revoke execute on function public.team_schulung_zuweisen(text, uuid, text, date, text) from public, anon;
+grant execute on function public.team_schulung_zuweisen(text, uuid, text, date, text) to authenticated, service_role;
 
 create or replace function public.team_schulung_archivieren(p_id text)
 returns jsonb
@@ -537,3 +689,34 @@ begin
 end $$;
 revoke execute on function public.team_schulungen_lesen(uuid) from public, anon;
 grant execute on function public.team_schulungen_lesen(uuid) to authenticated, service_role;
+
+-- La Verwaltung LIT les affectations (décision B : « pas de fonction qui écrit sans que personne ne la
+-- lise ») : droit EXISTANT schulungen.select (master, chefin, teamleiter, verwaltung, qm, statistiker).
+create or replace function public.team_schulungen_verwaltung_lesen(p_seit date default null, p_mit_archiv boolean default false)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+begin
+  if not (public.team_dispo_konto(ich) and public.hat_recht_fuer(ich, 'schulungen.select')) then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('id', s.id, 'profil', s.profil,
+             'ma_name', (select public.team_anzeige_name(p.name, p.email) from public.profiles p where p.id = s.profil),
+             'mitarbeiter_id', (select p.mitarbeiter_id from public.profiles p where p.id = s.profil),
+             'thema', s.thema, 'datum', s.datum, 'notiz', s.notiz, 'am', s.am,
+             'von_name', (select public.dispo_anzeige_vorname(p.name, p.email) from public.profiles p where p.id = s.von),
+             'archiviert_am', s.archiviert_am)
+           order by s.am desc, s.id)
+      from (select * from public.team_schulungen x
+             where x.am >= coalesce(p_seit, (now() at time zone 'Europe/Berlin')::date - 366)::timestamp at time zone 'Europe/Berlin'
+               and (coalesce(p_mit_archiv, false) or x.archiviert_am is null)
+             order by x.am desc limit 1000) s), '[]'::jsonb);
+end $$;
+revoke execute on function public.team_schulungen_verwaltung_lesen(date, boolean) from public, anon;
+grant execute on function public.team_schulungen_verwaltung_lesen(date, boolean) to authenticated, service_role;

@@ -21,13 +21,28 @@ import { POSTFACH } from "../team-dispo-server-k7/_vertrag.js";
 
 export const AKTIONEN = "20261108270100_team_postfach_aktionen.sql";
 const ROT = process.env.KS2_ROT === "1";
-const id = (n) => KONTEN[n].sub;
+// Trois comptes Dispo de plus, INVENTÉS : Vera (verwaltung, Prüfer), Gina (chefin = GF), Mats (material, sans droit d'heures).
+const EXTRA = Object.freeze({
+  vera: { sub: "00000000-0000-4000-8000-000027010001", email: "vera.verwaltung@ks2.test", drole: "verwaltung", name: "Vera Verwaltung" },
+  gina: { sub: "00000000-0000-4000-8000-000027010002", email: "gina.gf@ks2.test", drole: "chefin", name: "Gina Gf" },
+  mats: { sub: "00000000-0000-4000-8000-000027010003", email: "mats.material@ks2.test", drole: "material", name: "Mats Material" },
+});
+const id = (n) => (EXTRA[n] || KONTEN[n]).sub;
 let db;
+async function alsX(name, fn) {
+  if (!EXTRA[name]) return als(db, name, fn);
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: id(name), role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
 const START = new Date(Date.now() - 3 * 3600e3);
 const plus = (min) => new Date(START.getTime() + min * 60e3).toISOString();
 const REF = "2026-W45:0:2:anna-a";
 const REF2 = "2026-W45:1:3:anna-a";
-const rpc = (wer, sql, p = []) => als(db, wer, () => db.query(sql, p));
+const rpc = (wer, sql, p = []) => alsX(wer, () => db.query(sql, p));
 const r1 = (wer, sql, p) => rpc(wer, sql, p).then((x) => x.rows[0].r, (e) => e.code);
 const prot = (wer, profil = null) => r1(wer, "select public.team_checkin_protokoll($1) r", [profil]);
 const korr = (wer, kid, feld, neu, grund = "Telefonisch bestätigt", ref = REF, profil = id("anna")) =>
@@ -40,6 +55,10 @@ const tag = (d) => new Date(Date.now() + d * 86400e3).toISOString().slice(0, 10)
 beforeAll(async () => {
   if (!ROT) expect(migrationsListe()).toContain(AKTIONEN);
   db = await weltAufbauen({ ohne: ROT ? [AKTIONEN] : [] });
+  for (const k of Object.values(EXTRA)) {
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+    await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, 'disposition', $3, $4, true)", [k.sub, k.email, k.drole, k.name]);
+  }
   const zeile = "insert into public.ma_checkin_status (profile_id, zuweisung_ref, mitarbeiter_id, baustelle, start_am, unterwegs_am, vor_ort_am, feierabend_am, minuten) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)";
   await db.query(zeile, [id("anna"), REF, "anna-a", "Baustelle Nord", plus(0), plus(-30), plus(10), null, 10]);
   await db.query(zeile, [id("anna"), REF2, "anna-a", "Baustelle Süd", plus(-1440), plus(-1470), plus(-1435), plus(-960), 5]);
@@ -109,14 +128,57 @@ describe("② Check-in korrigieren", () => {
     expect(await korr("tom", "korr_m010", "vor_ort", plus(30), "x", "2026-W45:9:9:anna-a")).toBe("22023");   // pas de check-in
     expect(await korr("tom", "korr_m011", "vor_ort", plus(30), "Grund", REF, id("eva"))).toBe("22023");      // cible non-MA
     expect(await korr("tom", "x", "vor_ort", plus(30))).toBe("22023");                      // id
+    expect(await korr("mats", "korr_m013", "vor_ort", plus(30))).toBe("42501");             // Dispo sans droit d'heures (material)
+    expect(await korr("vera", "korr_m014", "vor_ort", plus(30))).toBe("42501");             // Verwaltung : prüft, ne corrige pas
+    expect(await prot("mats", id("anna"))).toBe("42501");
     const ben = await korr("tom", "korr_m012", "feierabend", plus(60), "Grund", "2026-W45:0:2:ben-b", id("ben"));
     expect(ben.neu).toBe(true);
     expect((await eins(db, "select count(*)::int n from public.team_checkin_korrekturen")).n).toBe(3);
   });
 });
 
+describe("②bis la file « zu prüfen » (Verwaltung / Lohn)", () => {
+  const offen = (wer, alle = false) => r1(wer, "select public.team_checkin_pruefung_offen($1) r", [alle]);
+  const entsch = (wer, k, e, n = null) => r1(wer, "select public.team_checkin_pruefung_entscheiden($1, $2, $3) r", [k, e, n]);
+  it("chaque correction sonne UNE fois chez chaque Prüfer (pas chez l'auteur), sans motif ni heure dans la cloche", async () => {
+    const n = (await db.query("select empfaenger_id, text, ziel from public.notifications where typ = 'team_checkin_korrektur' and quelle_id like 'tck:korr_0001:%'")).rows;
+    expect(new Set(n.map((x) => x.empfaenger_id))).toEqual(new Set([id("vera"), id("gina")]));
+    expect(n[0].text).not.toContain("Polier");
+    expect(n[0].ziel).toEqual({ team: "checkin_pruefung", korrektur: "korr_0001" });
+    expect((await eins(db, "select count(*)::int n from public.notifications where empfaenger_id = $1 and typ = 'team_checkin_korrektur'", [id("tom")])).n).toBe(0);
+  });
+  it("Vera lit la file (forme du contrat), tranche ; la décision est unique ; le Protokoll la montre", async () => {
+    const l = await offen("vera");
+    expect(l.map((x) => x.korrektur).sort()).toEqual(["korr_0001", "korr_0002", "korr_m012"]);
+    expect(Object.keys(l[0]).sort()).toEqual(POSTFACH.PRUEFUNG_ZEILE);
+    const e = await entsch("vera", "korr_0001", "uebernommen", "in Ist übernommen");
+    expect(Object.keys(e).sort()).toEqual(POSTFACH.PRUEFUNG_ENTSCHEIDEN);
+    expect(e).toMatchObject({ korrektur: "korr_0001", ergebnis: "uebernommen", neu: true });
+    expect((await entsch("vera", "korr_0001", "uebernommen")).neu).toBe(false);
+    expect(await entsch("gina", "korr_0001", "verworfen")).toBe("22023");                  // déjà tranchée
+    expect((await offen("vera")).map((x) => x.korrektur).sort()).toEqual(["korr_0002", "korr_m012"]);
+    expect((await offen("vera", true)).find((x) => x.korrektur === "korr_0001")).toMatchObject({ status: "uebernommen", entschieden_von: "Vera" });
+    expect((await prot("tom", id("anna")))[0].korrekturen.map((k) => k.pruefung)).toEqual(["uebernommen", null]);
+  });
+  it("la GF (chefin) corrige — elle est du bureau — mais ne tranche pas sa propre correction (quatre yeux)", async () => {
+    expect((await korr("gina", "korr_g001", "feierabend", plus(-900), "laut Bauleiter", REF2)).neu).toBe(true);
+    expect((await korr("gina", "korr_g002", "unterwegs", plus(-1480), "laut Bauleiter", REF2)).neu).toBe(true);
+    expect(await entsch("gina", "korr_g001", "uebernommen")).toBe("42501");
+    expect(await entsch("gina", "korr_g002", "uebernommen")).toBe("42501");
+    expect((await entsch("vera", "korr_g001", "verworfen")).ergebnis).toBe("verworfen");
+  });
+  it("hors Prüfer : Tom (teamleiter), Mats, Anna (MA), Testkonto, anon → 42501 ; résultat inconnu → 22023", async () => {
+    for (const n of ["tom", "mats", "anna", "probe", null]) {
+      expect(await offen(n), String(n)).toBe("42501");
+      expect(await entsch(n, "korr_0002", "uebernommen"), String(n)).toBe("42501");
+    }
+    expect(await entsch("vera", "korr_0002", "vielleicht")).toBe("22023");
+    expect(await entsch("vera", "korr_nichtda", "verworfen")).toBe("22023");
+  });
+});
+
 describe("③ tables fermées", () => {
-  for (const t of ["team_checkin_korrekturen", "team_schulungen"]) {
+  for (const t of ["team_checkin_korrekturen", "team_checkin_pruefungen", "team_schulungen"]) {
     it(`${t} : RLS sans policy, aucun droit de table (même rejouée après les droits par défaut), classe betrieb`, async () => {
       if (!ROT) await spielen(db, AKTIONEN);    // en contre-preuve, la migration reste absente
       for (const r of ["authenticated", "anon"]) {
@@ -125,12 +187,12 @@ describe("③ tables fermées", () => {
       const z = await eins(db, `select c.relrowsecurity rls, (select count(*) from pg_policy p where p.polrelid = c.oid)::int pol from pg_class c where c.oid = 'public.${t}'::regclass`);
       expect(z).toEqual({ rls: true, pol: 0 });
       expect(await rpc("tom", `delete from public.${t}`).then(() => "ok", (e) => e.code)).toBe("42501");
-      expect(await rpc("tom", `update public.${t} set id = id`).then(() => "ok", (e) => e.code)).toBe("42501");
+      expect(await rpc("tom", `update public.${t} set am = am`).then(() => "ok", (e) => e.code)).toBe("42501");
       expect((await eins(db, "select klasse from public.tabellen_klassen where tabelle = $1", [t])).klasse).toBe("betrieb");
     });
   }
   it("les aides internes ne s'appellent pas ; les RPC : authenticated oui, anon non", async () => {
-    for (const f of ["team_postfach_ma(uuid)", "team_checkin_zeile(uuid, text)"]) {
+    for (const f of ["team_postfach_ma(uuid)", "team_checkin_zeile(uuid, text)", "team_postfach_buero(uuid)", "team_checkin_pruefer(uuid)"]) {
       expect((await eins(db, `select has_function_privilege('authenticated', 'public.${f}', 'execute') a`)).a, f).toBe(false);
     }
     for (const f of POSTFACH.RPC) {
@@ -152,6 +214,10 @@ describe("④ Abwesenheit erfassen", () => {
     // le lecteur des absences ACCORDÉES (plan / Bestätigung) ne la compte pas
     const n = (await eins(db, "select count(*)::int n from public.bestaetigung_abwesenheiten($1::jsonb, null) a where a.antrag_id = 'abw_00001'", [JSON.stringify(l)])).n;
     expect(n).toBe(0);
+    // la trace event_log (précédent r33) : qui, quoi — sans le type (« krank » = donnée de santé)
+    const ev = await eins(db, "select akteur, typ, payload from public.event_log where quelle_key = 'team_abwesenheit_erfassen' and ref_text = 'abw_00001'");
+    expect(ev).toMatchObject({ akteur: id("tom"), typ: "antraege.abwesenheit_erfasst", payload: { maId: "anna-a", kanal: "team_postfach" } });
+    expect(JSON.stringify(ev.payload)).not.toContain("krank");
   });
   it("rejeu : rien ; chevauchement : konflikt, rien d'écrit ; un autre MA sur des jours libres : écrit", async () => {
     expect(await abw("tom", "abw_00001", "krank", tag(0), tag(1))).toEqual({ id: "abw_00001", neu: false });
@@ -171,9 +237,7 @@ describe("④ Abwesenheit erfassen", () => {
     expect((await antraege()).length).toBe(3);
   });
   it("le droit existant décide : un drole sans domaine abwesenheit / zeitbefund (material) est refusé", async () => {
-    await db.query("update public.profiles set drole = 'material' where id = $1", [id("eva")]);
-    try { expect(await abw("eva", "abw_m0007", "krank", tag(9))).toBe("42501"); }
-    finally { await db.query("update public.profiles set drole = 'einsatzleiter' where id = $1", [id("eva")]); }
+    expect(await abw("mats", "abw_m0007", "krank", tag(9))).toBe("42501");
     expect((await antraege()).length).toBe(3);
   });
   it("state:antraege absente : la clé naît avec la ligne", async () => {
@@ -210,7 +274,7 @@ describe("⑤ Dokument anfordern", () => {
 
 describe("⑥ Schulung", () => {
   const erf = (wer, sid, profil = id("anna"), thema = "Sicherheitsunterweisung Gleisbau") =>
-    r1(wer, "select public.team_schulung_erfassen($1, $2, $3, $4, $5) r", [sid, profil, thema, tag(10), "Raum 2"]);
+    r1(wer, "select public.team_schulung_zuweisen($1, $2, $3, $4, $5) r", [sid, profil, thema, tag(10), "Raum 2"]);
   const les = (wer, profil = null) => r1(wer, "select public.team_schulungen_lesen($1) r", [profil]);
   it("inscrire ; la Dispo et Anna la lisent ; Ben non", async () => {
     expect(await erf("tom", "sch_00001")).toEqual({ id: "sch_00001", neu: true });
@@ -226,6 +290,13 @@ describe("⑥ Schulung", () => {
     expect(await erf("tom", "sch_m0002", id("anna"), " ")).toBe("22023");
     expect(await erf("tom", "sch_m0003", id("eva"))).toBe("22023");
   });
+  it("la Verwaltung lit les affectations (schulungen.select) ; ni Mats, ni Anna, ni Ben", async () => {
+    const v = await r1("vera", "select public.team_schulungen_verwaltung_lesen() r");
+    expect(v.map((x) => x.id)).toEqual(["sch_00001"]);
+    expect(Object.keys(v[0]).sort()).toEqual(POSTFACH.SCHULUNG_VERWALTUNG);
+    expect(v[0]).toMatchObject({ profil: id("anna"), ma_name: "Anna Arndt", mitarbeiter_id: "anna-a", von_name: "Tom" });
+    for (const n of ["mats", "anna", "ben", "probe", null]) expect(await r1(n, "select public.team_schulungen_verwaltung_lesen() r"), String(n)).toBe("42501");
+  });
   it("archiver : Anna ne la voit plus, la Dispo la voit archivée ; la ligne reste", async () => {
     const a = await r1("tom", "select public.team_schulung_archivieren('sch_00001') r");
     expect(a.archiviert_am).toBeTruthy();
@@ -233,6 +304,8 @@ describe("⑥ Schulung", () => {
     expect(await r1("anna", "select public.team_schulung_archivieren('sch_00001') r")).toBe("42501");
     expect(await les("anna")).toEqual([]);
     expect((await les("tom", id("anna")))[0].archiviert_am).toBeTruthy();
+    expect(await r1("vera", "select public.team_schulungen_verwaltung_lesen() r")).toEqual([]);
+    expect((await r1("vera", "select public.team_schulungen_verwaltung_lesen(null, true) r")).length).toBe(1);
     expect((await eins(db, "select count(*)::int n from public.team_schulungen")).n).toBe(1);
   });
 });
@@ -258,7 +331,7 @@ const KSQL = "select public.team_checkin_korrigieren($1, $2, $3, $4, $5, $6) r";
 
 describe("mutants (chacun tué)", () => {
   it("M1 sans la porte du bureau : Anna corrige sa propre heure", async () => {
-    const r = await mutant(KORR, "if not public.team_dispo_konto(ich) then raise", "if false then raise",
+    const r = await mutant(KORR, "if not public.team_postfach_buero(ich) then raise", "if false then raise",
       "anna", KSQL, ["korr_mu01", id("anna"), REF, "vor_ort", plus(1), "selbst"]);
     expect(r.neu).toBe(true);
   });
@@ -325,6 +398,32 @@ describe("mutants (chacun tué)", () => {
   it("M10 sans le filtre d'archive pour le MA : Anna voit une Schulung archivée", async () => {
     const r = await mutant("public.team_schulungen_lesen(uuid)", "and (dispo or s.archiviert_am is null)", "",
       "anna", "select public.team_schulungen_lesen(null) r");
+    expect(r.length).toBe(1);
+  });
+  it("M12 sans le droit d'heures du bureau : Mats (material) corrige", async () => {
+    const r = await mutant("public.team_postfach_buero(uuid)",
+      "and (public.hat_recht_fuer(p_profil, 'durchfuehrung.write') or public.hat_recht_fuer(p_profil, 'zeitbefund.write'))", "",
+      "mats", KSQL, ["korr_mu12", id("anna"), REF, "vor_ort", plus(2), "Grund"]);
+    expect(r.neu).toBe(true);
+  });
+  it("M13 sans les quatre yeux : Gina tranche sa propre correction", async () => {
+    const r = await mutant("public.team_checkin_pruefung_entscheiden(text, text, text)", "if k.akteur is not distinct from ich then raise", "if false then raise",
+      "gina", "select public.team_checkin_pruefung_entscheiden('korr_g002', 'uebernommen', null) r");
+    expect(r.neu).toBe(true);
+  });
+  it("M14 sans la porte Prüfer : Tom (teamleiter) lit la file", async () => {
+    const r = await mutant("public.team_checkin_pruefung_offen(boolean)", "if not public.team_checkin_pruefer(ich) then raise", "if false then raise",
+      "tom", "select public.team_checkin_pruefung_offen(false) r");
+    expect(Array.isArray(r)).toBe(true);
+  });
+  it("M15 sans « p_profil = ich » pour le MA : Ben lit les Schulungen d'Anna", async () => {
+    const r = await mutant("public.team_schulungen_lesen(uuid)", "and (p_profil is null or p_profil = ich) then\n    wer := ich;",
+      "then\n    wer := coalesce(p_profil, ich);", "ben", "select public.team_schulungen_lesen($1) r", [id("anna")]);
+    expect(Array.isArray(r)).toBe(true);
+  });
+  it("M16 sans la porte schulungen.select : Mats lit toutes les affectations", async () => {
+    const r = await mutant("public.team_schulungen_verwaltung_lesen(date, boolean)", "and public.hat_recht_fuer(ich, 'schulungen.select')", "",
+      "mats", "select public.team_schulungen_verwaltung_lesen(null, true) r");
     expect(r.length).toBe(1);
   });
   it("M11 un « grant select … to authenticated » dans la migration : le droit de table revient", async () => {
