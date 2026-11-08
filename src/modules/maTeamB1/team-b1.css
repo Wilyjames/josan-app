@@ -31,7 +31,7 @@
 .maapp .mx-team-held-kopf>span{display:block}
 .maapp .mx-team-held-fuss{display:flex;align-items:center;gap:calc(var(--sp-2) + calc(var(--sp-1)/2));width:calc(100% + calc(var(--sp-6) + var(--sp-1)));margin:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(-1*calc(var(--sp-4) + calc(var(--sp-1)/2))) calc(-1*var(--sp-4));padding:calc(var(--sp-3) + calc(var(--sp-1)/2)) calc(var(--sp-4) + calc(var(--sp-1)/2));color:var(--mx-auf-nacht);
   background:color-mix(in srgb,var(--mx-auf-nacht) 6%,transparent);border-top:calc(var(--sp-1)/4) solid color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);font-weight:var(--fw-text);text-align:left}
-.maapp .mx-team-held-fuss>span:first-of-type{flex:none}
+.maapp .mx-team-held-fuss>span:first-of-type,.maapp .mx-team .mx-trow.arch .mx-tx{flex:none}
 .maapp .mx-team-held-fuss>span:last-child{margin-left:auto}
 .maapp .mx-team-ueber{font-style:normal;font-size:var(--mx-fs-sm);font-weight:var(--fw-stark);padding:calc(var(--sp-1)/2) var(--sp-2);border-radius:calc(var(--sp-2) + calc(var(--sp-1)/4));background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 
@@ -42,7 +42,6 @@
 /* coche bleue « lu par tous » (team_alle_lesen.leser, B1-r4) ; simple = gris */
 .maapp .mx-team .mx-team-haken.mx-team-allegelesen{color:var(--st-info)}
 /* « Archiviert » comme team.png : libellé en graisse normale, le compte juste après (pas au bord droit) */
-.maapp .mx-team .mx-trow.arch .mx-tx{flex:none}
 /* B1-r4 : « Anträge & Belege » est dans l'en-tête de la coque (MaKopfSlot). Repli ma.kopf=alt seulement : le bouton d'avant,
    dans sa ligne, montrée aussi au téléphone (la palette y cache .mx-tl-head). */
 @media (max-width:63.9375em){.maapp .macontent .mx-team .mx-tl-head.mx-team-ersatz{display:flex}.maapp .mx-team .mx-team-push-ic,.maapp .mx-team .mx-team-tabik{display:none}.maapp .mx-team .mx-trow{padding-block:calc(var(--sp-3) + var(--sp-1)/2)}}
@@ -116,9 +115,8 @@
    lieu en graisse normale ; pilules de 37 px ; pied plus bas. Surcharge sous .mx-team-held : la palette (.mx-hero) reste à A1. */
 .maapp .mx-team .mx-team-held .mx-k{font-size:var(--mx-fs-xs);font-weight:normal;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent)}
 .maapp .mx-team .mx-team-held .mx-site{font-size:var(--mx-fs-lg);font-weight:normal}
-/* filigrane maison à droite du héros (image team.png) : fond SVG, blanc à 12 %, sans règle de plus. */
-/* dégradé du héros : sur l'image le vert FONCÉ est en haut à gauche, le clair à droite (la règle d'A1 ma-app.js L1254 les inverse : b→a). Mêmes jetons, ordre et angle de l'image. */
-.maapp .mx-team .mx-team-held.mx-hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='.12' d='M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z'/%3E%3C/svg%3E") no-repeat right calc(-1*var(--sp-1)) top var(--sp-5)/calc(var(--sp-7)*2 + var(--sp-2)) auto,linear-gradient(110deg,var(--mx-team-held-a),var(--mx-team-held-b))}
+/* filigrane maison à droite du héros (image team.png) : pseudo-élément SVG blanc à 12 % ; le dégradé est celui de la coque (a→b, ma-app.js L1264), plus de surcharge. */
+.maapp .mx-team .mx-team-held::after{content:"";position:absolute;right:calc(-1*var(--sp-1));top:var(--sp-5);width:calc(var(--sp-7)*2 + var(--sp-2));aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='.12' d='M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 /* pied du héros et pilule « Ich bin da » comme sur l'image : compteur en disque blanc à chiffre vert, pied de 53 px, maison pleine et verte */
 .maapp .mx-team .mx-team-held-fuss .mx-ub{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--sp-5) + calc(var(--sp-1)/4));height:calc(var(--sp-5) + calc(var(--sp-1)/4));border-radius:var(--sp-7);background:var(--mx-auf-nacht);color:var(--mx-team-held-a)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child .mx-i{fill:currentColor}
