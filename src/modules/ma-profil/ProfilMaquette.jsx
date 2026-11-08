@@ -1,40 +1,87 @@
-// AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c1-profil.json (conversion brute)
-// Source : maquettes/ma-mitarbeiter-app.html, état « W.tab='profil';W.sheet=null;render() », conteneur .pf-page.
-// BRANCHEMENTS (MA-C1, à la main, après la conversion brute) : valeurs réelles et
-// gestionnaires du Profil de la prod (App.jsx, MaProfil) — mêmes dépôts, mêmes RPC,
-// mêmes gardes `nurLesen` / `viewAs`. Sous une vue empruntée (`viewAs`), aucune
-// lecture qui se referme sur la session (auth.uid()) : ni `meine_lohnabrechnungen`,
-// ni la table `schulungen`, ni Push, ni « Nicht stören », ni le mot de passe.
-import "./ma-c1-profil.css";
+// ============================================================
+//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE WILFRID LE DESSINE.
+//
+//  Structure : la conversion brute de la maquette (scripts/maquette/extraire.mjs,
+//  commit 308b053f4f), classes passées à la palette « mx- » par
+//  scripts/maquette/mx-zuordnung.mjs. Style : palette seule (MA_APP_CSS,
+//  intégrée par A1), plus les 9 règles de mise en page du Profil que la palette
+//  n'a pas reprises (profil-ergaenzung.css, jetons seulement — signalé à A).
+//
+//  Logique : REPRISE À L'IDENTIQUE de l'ancien écran (App.jsx MaProfil,
+//  MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel) — mêmes
+//  dépôts, mêmes RPC, mêmes gardes `nurLesen`. Sous une vue empruntée
+//  (`viewAs`), aucune lecture qui se referme sur la session (auth.uid()) :
+//  ni `meine_lohnabrechnungen`, ni la table `schulungen`, ni les cloches,
+//  ni Push, ni « Nicht stören », ni le mot de passe.
+//
+//  Bureau (≥ 1024 px) : 2 colonnes, comme la maquette (col. 1 : Foto … Unterweisungen
+//  puis Fahrzeug, Unterkunft, Fahrgemeinschaft ; col. 2 : Anzeige … Passwort, pied).
+// ============================================================
+import "./profil-ergaenzung.css";
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js";
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl } from "../../lib/files.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js";
-import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
-import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel } from "../../lib/dates.js";
+import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
 import { qualisVon, qualisMit, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
+import { treffpunktTeile } from "../../lib/treffpunkt.js";
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
-import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben } from "../../lib/ui-schrift.js";
+import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
 import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { useFuhrpark } from "../fuhrpark/hooks.js";
+import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
+import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
+import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
+import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
+import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x));
 const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
+const BUERO = "(min-width:1024px)";
 
-export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, nurLesen = false, fotos = {} }) {
+/** Bureau ou téléphone : la maquette rend deux arbres différents (1 colonne / 2 colonnes). */
+function useBuero() {
+  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BUERO) : null;
+  const [an, setAn] = useState(() => !!(mq && mq.matches));
+  useEffect(() => {
+    if (!mq) return undefined;
+    const f = () => setAn(mq.matches);
+    if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f);
+    return () => { if (mq.removeEventListener) mq.removeEventListener("change", f); else if (mq.removeListener) mq.removeListener(f); };
+  }, [mq]);
+  return an;
+}
+
+const Kopf = ({ n, t, sub }) => (
+  <div className="mx-pfs-h">
+    <span className="mx-pfs-n">{n}</span>
+    <span>
+      <h3>{t}</h3>
+      {sub ? <p>{sub}</p> : null}
+    </span>
+  </div>);
+
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} }) {
   const ui = uiRoh || {};
   const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   const nurLesenFeld = nurLesen ? { readOnly: true, disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   const sperrHinweis = () => toast(tt(MA_ANSICHT_SPERRWORT), "warn");
   const meId = me ? me.id : null;
+  const nm = (me && me.name) || name;
+  const buero = useBuero();
   const [bump, setBump] = useState(0);
   const [qn, setQn] = useState(""); const [qd, setQd] = useState(""); const [qf, setQf] = useState(null);
   const [maVorschau, setMaVorschau] = useState(null);
@@ -43,9 +90,18 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
   const [vomServer, setVomServer] = useState(null);
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
+  const [glocken, setGlocken] = useState([]);
+  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
+  const [anfrage, setAnfrage] = useState(null);
+  const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refGeb = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  // Unterweisungen : sous une vue empruntée, le seul magasin (le dossier du
-  // Mitarbeiter regardé) — jamais la table que la politique rend à la SESSION.
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
+  const fp = useFuhrpark();
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+
+  // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
+  // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
   useEffect(() => {
     if (!meId) return undefined;
     let vivant = true;
@@ -55,23 +111,26 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
     lesen.then((r) => { if (vivant) setMeineUw(r); });
     return () => { vivant = false; };
   }, [meId, viewAs]);
-  // Bulletins : la RPC se referme sur auth.uid() — sous viewAs elle rendrait ceux
-  // de la Disposition. On garde alors la liste du magasin, filtrée sur `me`.
+  // Bulletins : la RPC se referme sur auth.uid() — sous viewAs, la liste du magasin.
   useEffect(() => {
     if (!meId || viewAs) return undefined;
     let lebt = true;
     meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
     return () => { lebt = false; };
   }, [meId, viewAs]);
+  // Push, « Nicht stören », cloches (Dokument angefordert, Lohnabrechnung) : la session.
   useEffect(() => {
-    if (viewAs) return undefined;
+    if (viewAs || !meId) return undefined;
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
+    notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"])
+      .then((l) => { if (lebt) setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId)); }, () => {});
     return () => { lebt = false; };
-  }, [viewAs]);
-  if (!me) return <div className="mc1"><div className="mc1-page mc1-pf-page"><div className="mc1-none">{tt("Profil nicht gefunden.")}</div></div></div>;
+  }, [viewAs, meId]);
+  if (!me) return <div className="mx-page mx-pf-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
 
+  // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
     if (nurLesen) return sperrHinweis();
     return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });
@@ -90,6 +149,7 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
     const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
     if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
   };
+  // ---------- Verfügbarkeit (AV-01) ----------
   const cycVerf = (iso) => {
     if (nurLesen) return sperrHinweis();
     const my = { ...((verf || {})[me.id] || {}) };
@@ -97,6 +157,7 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
     if (nx) my[iso] = nx; else delete my[iso];
     setVerf({ ...(verf || {}), [me.id]: my });
   };
+  // ---------- Nachweise (NW-01, NW-02) ----------
   const meineQ = qualisVon(qualis, me.id);
   const addQuali = async () => {
     if (nurLesen) return sperrHinweis();
@@ -110,9 +171,13 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
       setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
     } catch (err) { toast(err.message, "err"); }
   };
+  const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
+  // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
+  const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
   const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
   const down = async (l) => { const f = await getFile(l.fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  // ---------- Foto (NW-04) ----------
   const upFoto = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
     if (nurLesen) { e.target.value = ""; return sperrHinweis(); }
@@ -125,6 +190,7 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
     if (!await frage({ titel: tt("Profilfoto entfernen?"), text: me.name || "", details: tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."), gefahr: true, okLabel: tt("Ja, entfernen") })) return;
     try { await sSet("foto:" + me.id, null); delete fotos[me.id]; setBump((b) => b + 1); toast(tt("Profilfoto entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
   };
+  // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
     if (viewAs) return sperrHinweis();
     if (p1.length < 6) return toast(tt("Passwort: mindestens 6 Zeichen"), "warn");
@@ -144,11 +210,104 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
     setPushBusy(false);
     getPushStatus().then(setPush).catch(() => setPush("unsupported"));
   };
+  // « Wie im Haus » pour les trois réglages : comme setUiWieImHaus (App) champ par
+  // champ — l'affichage reprend le standard de la maison, le choix de l'appareil s'efface.
+  const ANZEIGE_FELDER = ["theme", "fsProzent", "schrift"];
+  const wieImHaus = () => {
+    const std = {};
+    for (const k of ANZEIGE_FELDER) std[k] = (ui.standard && ui.standard[k] != null) ? ui.standard[k] : normUi({})[k];
+    setUi({ ...ui, ...std });
+    for (const k of ANZEIGE_FELDER) lokaleAnzeigeLoeschen(k);
+  };
   const nsUmschalten = async () => {
     if (viewAs || !ns) return;
     const r = await nichtStoerenSetzen(!ns.an);
     if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
   };
+  // ---------- Fahrzeug (FZ-01 … FZ-04), comme MaFahrzeugPanel ----------
+  const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
+  const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  const panneMelden = async (fz) => {
+    if (nurLesen) return sperrHinweis();
+    panneRufRef.current = null;
+    const a = await frage({ titel: tt("Panne melden"), gefahr: false,
+      text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
+      eingabe: { label: "Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)", pflicht: true, mehrzeilig: true },
+      okLabel: tt("Melden") });
+    if (!a.ok) return;
+    try {
+      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, clientRequestId: ruf(panneRufRef) });
+      panneRufRef.current = null;
+      toast("✓ " + tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));
+    } catch (e) { toast(tt(e.message), "err"); }
+  };
+  const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
+  const anfrageSenden = async () => {
+    if (!anfrage || anfrage.busy) return;
+    const g = (anfrage.grund || "").trim(); if (!g) return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn");
+    setAnfrage((x) => x && { ...x, busy: true });
+    try {
+      await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
+      anfrageRufRef.current = null; setAnfrage(null);
+      toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
+    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
+  };
+  // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
+  const heute = isoDay(new Date());
+  const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
+  const problemMelden = async () => {
+    if (nurLesen) return sperrHinweis();
+    const text = clean(ukText); if (!text) return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn");
+    if (ukSendetRef.current) return;
+    ukSendetRef.current = true; setUkSendet(true);
+    try {
+      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
+      setUkText("");
+      toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
+    } catch (e) { toast(tt(e.message), "err"); }
+    finally { ukSendetRef.current = false; setUkSendet(false); }
+  };
+  // ---------- Fahrgemeinschaft (FG-01 … FG-05), comme MaFahrgemeinschaftPanel ----------
+  const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
+  const fgMeine = (fgQ.data || [])
+    .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4);
+  const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
+  const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
+  const fgMelden = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+      eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
+    if (!a.ok) return;
+    try {
+      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${f.datum}): ${a.text}` }, nm);
+      toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
+    } catch (e) { toast(tt(e.message), "err"); }
+  };
+  const fgKomme = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
+    catch (e) { toast(tt(e.message), "err"); }
+  };
+  const fgZurueck = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+      details: tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
+      eingabe: { label: tt("Warum kannst du doch nicht mitfahren? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Zurückziehen") });
+    if (!a || !a.ok) return;
+    try { await fahrgemeinschaftenRepository.empfangZurueckziehen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Zusage zurückgezogen — der Fahrer ist informiert.")); }
+    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); }
+  };
+  const fgAbsagen = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+      details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
+      eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
+    if (!a.ok) return;
+    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+    catch (e) { toast(tt(e.message), "err"); }
+  };
+
   const soc = (data.stammdaten && data.stammdaten.social) || {};
   const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
   const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
@@ -158,344 +317,377 @@ export default function MaC1ProfilRoh({ me, data, lohn = [], setStammdaten, toas
   const meineVerf = (verf || {})[me.id] || {};
   const vPlus = Object.values(meineVerf).filter((x) => x === "plus").length, vNein = Object.values(meineVerf).filter((x) => x === "nein").length;
   const fs = ui.fsProzent || 100;
-  return (
-    <div className="mc1">
-      <div className="mc1-page mc1-pf-page" style={{zoom: "1"}}>
-        <section className="mc1-card mc1-pfs" id="pf-foto" key={bump}>
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">☺</span>
-            <span>
-              <h3>PROFILFOTO</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-foto">
-              {foto ? <span className="mc1-av mc1-xl mc1-img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mc1-av mc1-xl">{initials(me.name || "")}</span>}
-              <div>
-                <div className="mc1-pf-ac">
-                  <label className="mc1-btn mc1-line mc1-sm2" title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}>
-                    <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
-                      <circle cx="12" cy="13" r="3.5" />
-                    </svg>
-                    {tt("Foto ändern")}
-                    <input type="file" accept="image/*" id="pfFoto" hidden disabled={nurLesen} onChange={upFoto} />
-                  </label>
-                  {foto && <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
-                </div>
-                <p className="mc1-hint2">
-                  {tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-        {(soc.facebook || soc.instagram || soc.tiktok) && <section className="mc1-card mc1-pfs" id="pf-folgen">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">📱</span>
-            <span>
-              <h3>{tt("JOSAN FOLGEN")}</h3>
-              <p>Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.</p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-soc">
-              {soc.facebook && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
-              {soc.instagram && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.instagram)}>Instagram</button>}
-              {soc.tiktok && <button className="mc1-btn mc1-line" onClick={() => oeffnen(soc.tiktok)}>TikTok</button>}
-            </div>
-          </div>
-        </section>}
-        <section className="mc1-card mc1-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">≡</span>
-            <span>
-              <h3>MEINE LOHNABRECHNUNGEN</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            {meine.length ? meine.map((l) => <div className="mc1-mat" key={l.id || l.fileId}>
-              <span className="mc1-ri">
-                <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
-                </svg>
-              </span>
-              <span className="mc1-tx">
-                <b>{monthLabel(l.monat)}</b>
-                <small>{l.ts ? "bereitgestellt am " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
-              </span>
-              <button className="mc1-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
-              <button className="mc1-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
-            </div>) : <div className="mc1-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">☰</span>
-            <span>
-              <h3>MEINE DATEN</h3>
-              <p>
-                Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-fr">
-              <label className="mc1-fld">
-                {tt("Startpunkt / Adresse")}
-                <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
-              </label>
-              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveStart}>{tt("Speichern")}</button>
-            </div>
-            <div className="mc1-pf-fr">
-              <label className="mc1-fld">
-                {tt("Telefon")}
-                <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
-              </label>
-              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveTel}>{tt("Speichern")}</button>
-            </div>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-nachw">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🎓</span>
-            <span>
-              <h3>MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)</h3>
-              <p>
-                Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            {meineQ === null ? <div className="mc1-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
-              const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
-              const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
-              return <div className="mc1-mat" key={q.id}>
-                <span className="mc1-tx">
-                  <b>{q.name}</b>
-                  <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
-                </span>
-                <span className={"mc1-mst mc1-" + c}>{lab}</span>
-              </div>;
-            }) : <div className="mc1-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
-            <div className="mc1-pf-add">
-              <label className="mc1-fld">
-                {tt("Bezeichnung (z. B. Sehtest G25)")}
-                <input id="nwN" value={qn} onChange={(e) => setQn(e.target.value)} {...nurLesenFeld} />
-              </label>
-              <label className="mc1-fld">
-                {tt("Ablaufdatum")}
-                <input id="nwD" type="date" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
-              </label>
-              <button className={"mc1-file" + (qf ? " mc1-ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
-                <svg className="mc1-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 15.5V3.5M7 8l5-5 5 5M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15" />
-                </svg>
-                <span className="mc1-tx">
-                  <b>{qf ? qf.name : tt("Datei (optional)")}</b>
-                  <small style={{display: "block", color: "var(--muted)"}}>{qf ? "bereit" : "Foto oder PDF"}</small>
-                </span>
-              </button>
-              <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
-              <button className="mc1-btn mc1-pri mc1-full" data-anker="mitarbeiter-nachweise" {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button>
-            </div>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-schul">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🛡</span>
-            <span>
-              <h3>{"MEINE UNTERWEISUNGEN & SCHULUNGEN"}</h3>
-              <p>Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).</p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            {meineUw === null ? <div className="mc1-none">{tt("wird geladen …")}</div>
-              : !meineUw.ok ? <div className="mc1-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
-              : !meineUw.zeilen.length ? <div className="mc1-none" data-uw-stand="keine">{tt("Noch keine Unterweisung eingetragen.")}</div>
-              : meineUw.zeilen.map((z) => <div className="mc1-mat mc1-pf-u" key={z.id}>
-              <span className="mc1-tx">
-                <b>{z.thema || tt("Unterweisung")}</b>
-                <small>
-                  {(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}
-                </small>
-                <small>{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
-              </span>
-            </div>)}
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-anz">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🎨</span>
-            <span>
-              <h3>ANZEIGE</h3>
-              <p>
-                Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas.
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-row">
-              <span>{tt("Hell oder dunkel")}</span>
-              <span className="mc1-seg">
-                <button aria-pressed={ui.theme !== "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "hell" })}>Hell</button>
-                <button aria-pressed={ui.theme === "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "dunkel" })}>Dunkel</button>
-              </span>
-            </div>
-            <div className="mc1-pf-row">
-              <span>{tt("Schriftgröße")}</span>
-              <span className="mc1-seg">
-                <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
-                <button disabled>{fs + " %"}</button>
-                <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
-              </span>
-            </div>
-            <div className="mc1-pf-row">
-              <span>{tt("Schriftart")}</span>
-              <select id="pfFont" className="mc1-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
-                {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
-              </select>
-            </div>
-            <div className="mc1-pf-row">
-              <small className="mc1-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
-              <button className="mc1-btn mc1-line mc1-sm2" data-a="anzReset">Wie im Haus</button>
-            </div>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🌐</span>
-            <span>
-              <h3>{"GEBURTSTAG & NOTFALLKONTAKT"}</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-pf-fr">
-              <label className="mc1-fld">
-                {tt("Geburtstag")}
-                <input id="pfGeb" type="date" ref={refGeb} defaultValue={me.geburtstag || ""} {...nurLesenFeld} />
-              </label>
-              <button className="mc1-btn mc1-line mc1-sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
-            </div>
-            <label className="mc1-fld">
-              {tt("Notfallkontakt — Name")}
-              <input id="nfN" ref={refNfN} defaultValue={me.notfallName || ""} placeholder={tt("z. B. Ehepartner, Eltern …")} {...nurLesenFeld} />
-            </label>
-            <label className="mc1-fld">
-              {tt("Notfallkontakt — Telefon")}
-              <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
-            </label>
-            <button className="mc1-btn mc1-line mc1-full" {...gesperrt} onClick={saveNotfall}>{tt("Speichern")}</button>
-            <p className="mc1-hint2">
-              {tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}
-            </p>
-          </div>
-        </section>
-        <section className="mc1-card mc1-pfs" id="pf-verf">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">📅</span>
-            <span>
-              <h3>MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN</h3>
-              <p>
-                Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <div className="mc1-vgrid" data-anker="ma-verfuegbarkeit">
-              {tage.map((d) => {
-                const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
-                return <button key={iso} className={"mc1-vd mc1-" + c} aria-label={`${wd} ${k}: ${txt}`} {...gesperrt} onClick={() => cycVerf(iso)}>
-                  <small>{wd}</small>
-                  <b>{k}</b>
-                  <i>{sy}</i>
-                </button>;
-              })}
-            </div>
-            <div className="mc1-vleg">
-              <span className="mc1-b">
-                <i>✚</i>
-                {vPlus} {tt("Tage möchte arbeiten")}
-              </span>
-              <span className="mc1-r">
-                <i>✕</i>
-                {vNein} {tt("Tage nicht verfügbar")}
-              </span>
-              <span>
-                <i>·</i>
-                Aus dem Wochenplan deiner Schichten
-              </span>
-            </div>
-            <p className="mc1-hint2">
-              {tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}
-            </p>
-          </div>
-        </section>
-        {!viewAs && <section className="mc1-card mc1-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">🔔</span>
-            <span>
-              <h3>{tt("BENACHRICHTIGUNGEN")}</h3>
-              <p>
-                {tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}
-              </p>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <button className="mc1-tgl" disabled={pushBusy || push === null} onClick={pushUmschalten}>
-              <span className="mc1-grow">
-                <b>{push === "aktiv" ? "🔔 Push ist aktiv" : "🔕 Push aufs Handy"}</b>
-              </span>
-              <span className="mc1-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
-            </button>
-            {ns && ns.moeglich && <button className="mc1-tgl" onClick={nsUmschalten}>
-              <span className="mc1-grow">
-                <b>🌙 {tt("Nicht stören außerhalb meiner Schichten")}</b>
-                <br />
-                <small>
-                  Kommt trotzdem sofort: Notfall, Änderungen an deiner Schicht von heute oder morgen, „Dringend“.
-                </small>
-              </span>
-              <span className="mc1-switch" role="switch" aria-checked={ns.an ? "true" : "false"} />
-            </button>}
-          </div>
-        </section>}
-        {!viewAs && <section className="mc1-card mc1-pfs" id="pf-pw">
-          <div className="mc1-pfs-h">
-            <span className="mc1-pfs-n">✱</span>
-            <span>
-              <h3>{tt("Passwort ändern")}</h3>
-            </span>
-          </div>
-          <div className="mc1-pfs-b">
-            <label className="mc1-fld">
-              {tt("Neues Passwort")}
-              <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
-            </label>
-            <label className="mc1-fld">
-              {tt("Wiederholen")}
-              <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
-            </label>
-            <div className="mc1-pf-row">
-              <button className="mc1-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
-              <small className="mc1-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
-            </div>
-            <button className="mc1-btn mc1-pri mc1-full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
-          </div>
-        </section>}
-        <div className="mc1-pf-foot">
-          {!viewAs && typeof onTutorial === "function" && <button className="mc1-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>Ersteinrichtung ansehen (erste Anmeldung)</button>}
-          <button className="mc1-btn mc1-line mc1-full" data-a="pfGo" data-v="ab">Abmelden</button>
+
+  const sFoto = (
+    <section className="mx-card mx-pfs" id="pf-foto" key={"foto" + bump}>
+      <Kopf n="☺" t="PROFILFOTO" />
+      <div className="mx-pfs-b">
+        <div className="mx-pf-foto">
+          {foto ? <span className="mx-av xl img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mx-av xl">{initials(me.name || "")}</span>}
           <div>
-            <button className="mc1-lnk" data-a="toast" data-v="Impressum öffnet als Seite">Impressum</button>
-            {" · "}
-            <button className="mc1-lnk" data-a="toast" data-v="Datenschutzerklärung öffnet als Seite">Datenschutz</button>
+            <div className="mx-pf-ac">
+              <label className="mx-btn line sm2" title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                {tt("Foto ändern")}
+                <input type="file" accept="image/*" id="pfFoto" hidden disabled={nurLesen} onChange={upFoto} />
+              </label>
+              {foto && <button className="mx-btn line sm2" {...gesperrt} onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
+            </div>
+            <p className="mx-hint2">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</p>
           </div>
         </div>
-        <div style={{height: "6px"}} />
       </div>
+    </section>);
+  const sFolgen = (soc.facebook || soc.instagram || soc.tiktok) ? (
+    <section className="mx-card mx-pfs" id="pf-folgen" key="folgen">
+      <Kopf n="📱" t={tt("JOSAN FOLGEN")} sub="Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr." />
+      <div className="mx-pfs-b">
+        <div className="mx-pf-soc">
+          {soc.facebook && <button className="mx-btn line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
+          {soc.instagram && <button className="mx-btn line" onClick={() => oeffnen(soc.instagram)}>Instagram</button>}
+          {soc.tiktok && <button className="mx-btn line" onClick={() => oeffnen(soc.tiktok)}>TikTok</button>}
+        </div>
+      </div>
+    </section>) : null;
+  const sLohn = (
+    <section className="mx-card mx-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung" key="lohn">
+      <Kopf n="≡" t="MEINE LOHNABRECHNUNGEN" />
+      <div className="mx-pfs-b">
+        {meine.length ? meine.map((l, k) => <div className="mx-mat" key={l.id || l.fileId}>
+          <span className="mx-ri">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
+            </svg>
+          </span>
+          <span className="mx-tx">
+            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">neu</i></> : null}</b>
+            <small>{l.ts ? "bereitgestellt am " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
+          </span>
+          <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
+          <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
+        </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
+      </div>
+    </section>);
+  const sDaten = (
+    <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
+      <Kopf n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
+      <div className="mx-pfs-b">
+        <div className="mx-pf-fr">
+          <label className="mx-fld">
+            {tt("Startpunkt / Adresse")}
+            <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
+          </label>
+          <button className="mx-btn line sm2" {...gesperrt} onClick={saveStart}>{tt("Speichern")}</button>
+        </div>
+        <div className="mx-pf-fr">
+          <label className="mx-fld">
+            {tt("Telefon")}
+            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+          </label>
+          <button className="mx-btn line sm2" {...gesperrt} onClick={saveTel}>{tt("Speichern")}</button>
+        </div>
+      </div>
+    </section>);
+  const sNachw = (
+    <section className="mx-card mx-pfs" id="pf-nachw" key="nachw">
+      <Kopf n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
+      <div className="mx-pfs-b">
+        {angefordert.map((n) => <div className="mx-sd-warn sm" key={n.id} data-anker="ma-profil-dokument-angefordert">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+            <path d="M12 9.5v4M12 17h.01" />
+          </svg>
+          <span>
+            <b>{tt("Dokument angefordert")}</b>
+            {(n.text || "") + " · von der Verwaltung"}
+          </span>
+        </div>)}
+        {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
+          const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          return <div className="mx-mat" key={q.id}>
+            <span className="mx-tx">
+              <b>{q.name}</b>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
+            </span>
+            <span className={"mx-mst " + c}>{lab}</span>
+          </div>;
+        }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
+        <div className="mx-pf-add">
+          <label className="mx-fld">
+            {tt("Bezeichnung (z. B. Sehtest G25)")}
+            <input id="nwN" value={qn} onChange={(e) => setQn(e.target.value)} {...nurLesenFeld} />
+          </label>
+          <label className="mx-fld">
+            {tt("Ablaufdatum")}
+            <input id="nwD" type="date" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
+          </label>
+          <button className={"mx-file" + (qf ? " ok" : "")} {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); if (refDatei.current) refDatei.current.click(); }}>
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5V3.5M7 8l5-5 5 5M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15" />
+            </svg>
+            <span className="mx-tx">
+              <b>{qf ? qf.name : tt("Datei (optional)")}</b>
+              <small style={{display: "block", color: "var(--tx-muted)"}}>{qf ? "bereit" : "Foto oder PDF"}</small>
+            </span>
+          </button>
+          <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} disabled={nurLesen} onChange={(e) => setQf(e.target.files?.[0] || null)} />
+          <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button>
+        </div>
+      </div>
+    </section>);
+  const sSchul = (
+    <section className="mx-card mx-pfs" id="pf-schul" key="schul">
+      <Kopf n="🛡" t={"MEINE UNTERWEISUNGEN & SCHULUNGEN"} sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12)." />
+      <div className="mx-pfs-b">
+        {meineUw === null ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : !meineUw.ok ? <div className="mx-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
+          : !meineUw.zeilen.length ? <div className="mx-none" data-uw-stand="keine">{tt("Noch keine Unterweisung eingetragen.")}</div>
+          : meineUw.zeilen.map((z) => <div className="mx-mat mx-pf-u" key={z.id}>
+          <span className="mx-tx">
+            <b>{z.thema || tt("Unterweisung")}</b>
+            <small style={{display: "block"}}>{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
+            <small style={{display: "block"}}>{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
+          </span>
+        </div>)}
+      </div>
+    </section>);
+  const sAnz = (
+    <section className="mx-card mx-pfs" id="pf-anz" key="anz">
+      <Kopf n="🎨" t="ANZEIGE" sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas." />
+      <div className="mx-pfs-b">
+        <div className="mx-pf-row">
+          <span>{tt("Hell oder dunkel")}</span>
+          <span className="mx-seg">
+            <button aria-pressed={ui.theme !== "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "hell" })}>Hell</button>
+            <button aria-pressed={ui.theme === "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "dunkel" })}>Dunkel</button>
+          </span>
+        </div>
+        <div className="mx-pf-row">
+          <span>{tt("Schriftgröße")}</span>
+          <span className="mx-seg">
+            <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
+            <button disabled>{fs + " %"}</button>
+            <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
+          </span>
+        </div>
+        <div className="mx-pf-row">
+          <span>{tt("Schriftart")}</span>
+          <select id="pfFont" className="mx-inp2" style={{maxWidth: "170px"}} value={ui.schrift || "standard"} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
+            {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
+          </select>
+        </div>
+        <div className="mx-pf-row">
+          <small className="mx-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
+          <button className="mx-btn line sm2" onClick={wieImHaus}>Wie im Haus</button>
+        </div>
+      </div>
+    </section>);
+  const sNotf = (
+    <section className="mx-card mx-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall" key="notf">
+      <Kopf n="🌐" t={"GEBURTSTAG & NOTFALLKONTAKT"} />
+      <div className="mx-pfs-b">
+        <div className="mx-pf-fr">
+          <label className="mx-fld">
+            {tt("Geburtstag")}
+            <input id="pfGeb" type="date" ref={refGeb} defaultValue={me.geburtstag || ""} {...nurLesenFeld} />
+          </label>
+          <button className="mx-btn line sm2" {...gesperrt} onClick={saveGeb}>{tt("Speichern")}</button>
+        </div>
+        <label className="mx-fld">
+          {tt("Notfallkontakt — Name")}
+          <input id="nfN" ref={refNfN} defaultValue={me.notfallName || ""} placeholder={tt("z. B. Ehepartner, Eltern …")} {...nurLesenFeld} />
+        </label>
+        <label className="mx-fld">
+          {tt("Notfallkontakt — Telefon")}
+          <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+        </label>
+        <button className="mx-btn line full" {...gesperrt} onClick={saveNotfall}>{tt("Speichern")}</button>
+        <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
+      </div>
+    </section>);
+  const sVerf = (
+    <section className="mx-card mx-pfs" id="pf-verf" key="verf">
+      <Kopf n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN" sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung." />
+      <div className="mx-pfs-b">
+        <div className="mx-vgrid" data-anker="ma-verfuegbarkeit">
+          {tage.map((d) => {
+            const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
+            return <button key={iso} className={"mx-vd " + c} aria-label={`${wd} ${k}: ${txt}`} {...gesperrt} onClick={() => cycVerf(iso)}>
+              <small>{wd}</small>
+              <b>{k}</b>
+              <i>{sy}</i>
+            </button>;
+          })}
+        </div>
+        <div className="mx-vleg">
+          <span className="mx-b"><i>✚</i>{vPlus} {tt("Tage möchte arbeiten")}</span>
+          <span className="mx-r"><i>✕</i>{vNein} {tt("Tage nicht verfügbar")}</span>
+        </div>
+        <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
+      </div>
+    </section>);
+  const sPush = viewAs ? null : (
+    <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">
+      <Kopf n="🔔" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
+      <div className="mx-pfs-b">
+        <button className="mx-tgl" disabled={pushBusy || push === null} onClick={pushUmschalten}>
+          <span className="mx-grow"><b>{push === "aktiv" ? "🔔 Push ist aktiv" : "🔕 Push aufs Handy"}</b></span>
+          <span className="mx-switch" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} />
+        </button>
+        {ns && ns.moeglich && <button className="mx-tgl" onClick={nsUmschalten}>
+          <span className="mx-grow">
+            <b>🌙 {tt("Nicht stören außerhalb meiner Schichten")}</b>
+            <br />
+            <small>Kommt trotzdem sofort: Notfall, Änderungen an deiner Schicht von heute oder morgen, „Dringend“.</small>
+          </span>
+          <span className="mx-switch" role="switch" aria-checked={ns.an ? "true" : "false"} />
+        </button>}
+      </div>
+    </section>);
+  const sPw = viewAs ? null : (
+    <section className="mx-card mx-pfs" id="pf-pw" key="pw">
+      <Kopf n="✱" t={tt("Passwort ändern")} />
+      <div className="mx-pfs-b">
+        <label className="mx-fld">
+          {tt("Neues Passwort")}
+          <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
+        </label>
+        <label className="mx-fld">
+          {tt("Wiederholen")}
+          <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
+        </label>
+        <div className="mx-pf-row">
+          <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
+          <small className="mx-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
+        </div>
+        <button className="mx-btn pri full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
+      </div>
+    </section>);
+  const tuev = meins ? maTuevChip(meins) : null;
+  const sFz = (
+    <section className="mx-card mx-pfs" id="pf-fz" data-anker="fuhrpark-qr-selfservice-ma" key="fz">
+      <Kopf n="🚗" t={tt("MEIN FAHRZEUG")} />
+      <div className="mx-pfs-b">
+        {fp.fehler ? <div className="mx-none">{tt("Der Fuhrpark konnte nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>
+          : fp.laedt ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : meins ? <>
+            <div className="mx-kv">
+              <span>Bei mir</span>
+              <b>{[meins.name, meins.modell].filter(Boolean).join(" · ") || meins.kennzeichen}</b>
+              <span>Kennzeichen</span>
+              <b>{meins.kennzeichen || "—"}</b>
+              {tuev && <><span>{tt(tuev.text)}</span><b>{dateLabel(tuev.datum)}</b></>}
+            </div>
+            {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
+            <div className="mx-fg-a">
+              <button className="mx-btn line" {...gesperrt} onClick={() => { if (nurLesen) return sperrHinweis(); setSheetFz(meins); }}>📝 {tt("Rückgabe / Protokoll")}</button>
+              <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" {...gesperrt} onClick={() => panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+            </div>
+          </> : <>
+            <div className="mx-none">— kein Fahrzeug —</div>
+            {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
+          </>}
+        {anfrage ? <div className="mx-pf-add">
+          <label className="mx-fld">
+            {tt("Welches Fahrzeug? (optional)")}
+            <select id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
+              <option value="">— egal —</option>
+              {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
+                .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
+            </select>
+          </label>
+          <label className="mx-fld">
+            Grund (Pflicht)
+            <input id="faG" placeholder="z. B. Nachtschicht BS-040, kein Mitfahrer" value={anfrage.grund} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, grund: v }); }} />
+          </label>
+          <div className="mx-fg-a">
+            <button className="mx-btn line" disabled={anfrage.busy} onClick={() => setAnfrage((x) => (x && x.busy ? x : null))}>{tt("Abbrechen")}</button>
+            <button className="mx-btn pri" disabled={anfrage.busy || !anfrage.grund.trim()} title={anfrage.grund.trim() ? undefined : tt("Bitte das Pflichtfeld ausfüllen")} onClick={anfrageSenden}>{anfrage.busy ? tt("Wird gesendet …") : tt("Anfrage senden")}</button>
+          </div>
+        </div> : <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" {...gesperrt} onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>}
+        <p className="mx-hint2">{tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}</p>
+      </div>
+    </section>);
+  const sUnterk = (
+    <section className="mx-card mx-pfs" id="pf-unterk" key="unterk">
+      <Kopf n="🏠" t={tt("MEINE UNTERKUNFT")} />
+      <div className="mx-pfs-b" data-anker="mitarbeiter-unterkunft" data-wert={uh ? undefined : "keine"}>
+        {ukQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : uh ? (() => { const u = uh.unterkunft, b = uh.belegung || {}; return <div className="mx-kv" data-id={u.id}>
+            <span>Unterkunft</span>
+            <b>{u.name}</b>
+            <span>📆</span>
+            <b>{(b.von ? tag(b.von) : "?") + " → " + (b.bis ? tag(b.bis) : tt("offen"))}</b>
+            {u.adresse && <><span>📍</span><b>{u.adresse}</b></>}
+            {u.kontakt && <><span>☎</span><b>{u.kontakt}</b></>}
+            {u.baustelle && <><span>🏗</span><b>{u.baustelle}</b></>}
+          </div>; })()
+          : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
+        <label className="mx-fld">
+          ⚠ Problem in der Unterkunft melden
+          <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} onChange={(e) => setUkText(e.target.value)} {...nurLesenFeld} />
+        </label>
+        <button className="mx-btn line full" data-anker="ma-unterkunft-problem" {...gesperrt} disabled={ukSendet || !!gesperrt.disabled} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>
+      </div>
+    </section>);
+  const sFg = (
+    <section className="mx-card mx-pfs" id="pf-fg" data-anker="mitarbeiter-fahrgemeinschaft" key="fg">
+      <Kopf n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
+      <div className="mx-pfs-b">
+        {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
+          const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
+          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f);
+          const empfangen = !!(f.empfangen || {})[me.id || clean(nm)];
+          const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
+            : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
+            : binFahrer ? ["g", tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
+          const tp = f.treffpunkt ? treffpunktTeile(f.treffpunkt) : null;
+          // n°481 / EXT-02, comme l'ancien panneau : qui a sauté (le motif des AUTRES jamais), le sien à part.
+          const abgesprungen = [
+            ...Object.entries(f.absagen || {}).filter(([, x]) => x !== eigeneAbsage).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
+            ...Object.entries(f.empfangZurueckgezogen || {}).filter(([, x]) => x !== eigenZurueck).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
+          ].filter((x) => x && (x.name || x.grund));
+          return <div className="mx-pf-fg" key={f.id}>
+            <div className="mx-pf-fgh">
+              <b>{tag(f.datum) + " · " + (f.baustelle || "—")}</b>
+              <span className={"mx-mst " + mc}>{ml}</span>
+            </div>
+            <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
+              (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
+            {eigeneAbsage && <small>{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
+            {!binFahrer && <div className="mx-fg-a">
+              {!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" {...gesperrt} onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
+              {empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" {...gesperrt} onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
+              {!empfangen && !eigeneAbsage && <button className="mx-btn line sm2" {...gesperrt} onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
+              <button className="mx-lnk" {...gesperrt} onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>
+            </div>}
+            {binFahrer && <div className="mx-fg-a"><button className="mx-lnk" {...gesperrt} onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
+          </div>;
+        }) : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+      </div>
+    </section>);
+  const fuss = (
+    <div className="mx-pf-foot" key="fuss">
+      {!viewAs && typeof onTutorial === "function" && <button className="mx-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>Ersteinrichtung ansehen (erste Anmeldung)</button>}
+      {!viewAs && typeof onProfilwahl === "function" && <button className="mx-lnk" data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}
+      {typeof onAbmelden === "function" && <button className="mx-btn line full" onClick={onAbmelden}>{viewAs ? tt("Zurück zur Disposition") : "Abmelden"}</button>}
+    </div>);
+
+  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg];
+  return (
+    <>
+      {buero
+        ? <div className="mx-page mx-pf-page"><div className="mx-col">{A.slice(0, 6)}{B}</div><div className="mx-col">{A.slice(6)}{fuss}</div></div>
+        : <div className="mx-page mx-pf-page">{A}{B}{fuss}<div style={{height: "6px"}} /></div>}
       {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
-    </div>
+      {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
+    </>
   );
 }

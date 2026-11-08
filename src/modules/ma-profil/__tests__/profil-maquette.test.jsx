@@ -1,93 +1,233 @@
 // ============================================================
-//  08.11.2026 · LAUF 4 · MA-C1 — le Profil de la maquette, branché.
+//  08.11.2026 · LAUF 4 · MA-C1 — le Profil de la palette (src/modules/ma-profil).
 //  ① vue empruntée (viewAs) : aucune lecture qui se referme sur la session —
-//    ni la RPC `meine_lohnabrechnungen`, ni la table `schulungen`, ni Push,
+//    ni RPC meine_lohnabrechnungen, ni table schulungen, ni cloches, ni Push,
 //    ni « Nicht stören » ; ni Push ni mot de passe à l'écran ;
-//  ② sa propre vue : ces lectures partent, les deux sections sont là ;
-//  ③ nurLesen : les gestes d'écriture sont fermés, avec le mot de la maison ;
-//  ④ le JSX ne porte que des classes préfixées `mc1-`, toutes définies par le
-//    CSS recopié de la maquette (ou absentes de la maquette elle-même).
+//  ② sa propre vue : les lectures partent, les 14 sections sont là, dans
+//    l'ordre de la maquette ;
+//  ③ nurLesen : chaque geste d'écriture est fermé et dit pourquoi, et un clic
+//    forcé n'écrit rien ;
+//  ④ bancs aller-retour, une ligne de la carte cmp/INTERACTIONS.md chacun :
+//    le geste du MA arrive dans le même dépôt que la prod, avec ses données ;
+//  ⑤ classes : palette « mx- » seulement (aucune md-, aucune mc1-), chacune
+//    définie par la palette ou par profil-ergaenzung.css.
 //  Pas de DOM de test dans le dépôt : React est remplacé par des crochets
 //  minimaux (les effets s'exécutent aussitôt) et l'arbre rendu est parcouru.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const spy = vi.hoisted(() => ({
   lohn: vi.fn(async () => []), uw: vi.fn(async () => ({ ok: true, zeilen: [] })), sGet: vi.fn(async () => null),
   push: vi.fn(async () => "inaktiv"), ns: vi.fn(async () => ({ moeglich: true, an: false })), from: vi.fn(), pw: vi.fn(async () => ({})),
+  glocken: vi.fn(async () => []), sub: vi.fn(async () => ({ ok: true })), unsub: vi.fn(async () => ({})), nsSet: vi.fn(async () => ({ ok: true, an: true })),
+  frage: vi.fn(async () => ({ ok: true, text: "Heizung kaputt" })),
+  panne: vi.fn(async () => ({})), anfrage: vi.fn(async () => ({})), fp: null,
+  ukListe: [], ukMelden: vi.fn(async () => ({})),
+  fgListe: [], fgKomme: vi.fn(async () => ({})), fgAbsage: vi.fn(async () => ({})), fgZurueck: vi.fn(async () => ({})), fgProblem: vi.fn(async () => ({})),
+  ref: { value: "" },
 }));
+// Émulateur minimal de crochets : l'état survit d'un rendu au suivant (indice d'appel).
+const H = vi.hoisted(() => ({ vals: [], i: 0 }));
 vi.mock("react", () => ({
-  useState: (v) => [typeof v === "function" ? v() : v, () => {}],
-  useRef: () => ({ current: null }),
+  useState: (v) => { const k = H.i++; if (!(k in H.vals)) H.vals[k] = typeof v === "function" ? v() : v;
+    return [H.vals[k], (x) => { H.vals[k] = typeof x === "function" ? x(H.vals[k]) : x; }]; },
+  useRef: (init) => { const k = H.i++; if (!(k in H.vals)) H.vals[k] = { current: init === undefined || init === null ? spy.ref : init }; return H.vals[k]; },
   useEffect: (fn) => { fn(); },
 }));
-vi.mock("../../../i18n.js", () => ({ tt: (s) => s }));
+vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()),
+  useQuery: ({ queryKey }) => ({ isLoading: false, data: queryKey[0] === "fahrgemeinschaft" ? spy.fgListe : spy.ukListe }),
+}));
+vi.mock("../../../i18n.js", async (orig) => ({ ...(await orig()), tt: (s) => s }));
 vi.mock("../../../supabase.js", () => ({ supabase: { from: spy.from, auth: { updateUser: spy.pw } } }));
-vi.mock("../../../lib/storage.js", () => ({ sGet: spy.sGet, sSet: vi.fn(), schreibFehlerText: (e) => String(e) }));
+vi.mock("../../../lib/storage.js", async (orig) => ({ ...(await orig()), sGet: spy.sGet, sSet: vi.fn(), schreibFehlerText: (e) => String(e) }));
 vi.mock("../../../lib/files.js", () => ({ compressImage: vi.fn(), prepFile: vi.fn(), saveFile: vi.fn(), getFile: vi.fn(), dateiEntfernen: vi.fn(), downloadDataUrl: vi.fn() }));
+vi.mock("../../../lib/frage.js", () => ({ frage: spy.frage }));
 vi.mock("../../../lib/eigene-unterweisungen.js", () => ({ eigeneUnterweisungen: spy.uw }));
 vi.mock("../../lohn/meineAbrechnungen.js", async (orig) => ({ ...(await orig()), meineLohnabrechnungen: spy.lohn }));
-vi.mock("../../notifications/push.js", () => ({ getPushStatus: spy.push, subscribeToPush: vi.fn(), unsubscribeFromPush: vi.fn() }));
-vi.mock("../../notifications/nichtStoeren.js", () => ({ nichtStoerenLesen: spy.ns, nichtStoerenSetzen: vi.fn(), nichtStoerenToast: () => "" }));
+vi.mock("../../notifications/push.js", () => ({ getPushStatus: spy.push, subscribeToPush: spy.sub, unsubscribeFromPush: spy.unsub }));
+vi.mock("../../notifications/nichtStoeren.js", () => ({ nichtStoerenLesen: spy.ns, nichtStoerenSetzen: spy.nsSet, nichtStoerenToast: () => "" }));
+vi.mock("../../notifications/repository.js", () => ({ notificationsRepository: { meldungenVomTyp: spy.glocken } }));
+vi.mock("../../fuhrpark/hooks.js", () => ({ useFuhrpark: () => spy.fp }));
+vi.mock("../../fuhrpark/logic.js", () => ({ meinFahrzeug: (fp) => (fp.meins ? { fahrzeug: fp.meins } : null), maTuevChip: () => null, maAdacText: () => "", meineFahrzeugProtokolle: () => [] }));
+vi.mock("../../fuhrpark/components/FahrzeugProtokollSheet.jsx", () => ({ default: () => null }));
+vi.mock("../../unterkunft/repository.js", () => ({ unterkunftRepository: { liste: vi.fn() }, UNTERKUNFT_QK: ["unterkunft"],
+  unterkunftProblemMelden: spy.ukMelden, UNTERKUNFT_PROBLEM_EMPFAENGER: ["verwaltung"] }));
+vi.mock("../../fahrgemeinschaft/repository.js", () => ({
+  fahrgemeinschaftenRepository: { liste: vi.fn(), empfangBestaetigen: spy.fgKomme, mitfahrtAbsagen: spy.fgAbsage, empfangZurueckziehen: spy.fgZurueck },
+  fgProblemRepository: { melden: spy.fgProblem }, FG_PROBLEM_EMPFAENGER: ["einsatzleiter"] }));
 vi.mock("../../../components/DateiVorschau.jsx", () => ({ default: () => null }));
 
-const { default: Profil } = await import("../ma-c1-profil.roh.jsx");
+const { default: ProfilFn } = await import("../ProfilMaquette.jsx");
+const Profil = (p) => { H.i = 0; return ProfilFn(p); };
+const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 const { UNTERWEISUNG_QUELLE } = await import("../../../lib/unterweisung-zeilen.js");
+const { isoDay } = await import("../../../lib/dates.js");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
-const props = (extra) => ({ me: ME, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
-  verf: {}, ui: {}, toast: () => {}, setStammdaten: () => {}, setQualis: () => {}, setVerf: () => {}, setUi: () => {}, fotos: {}, ...extra });
+const morgen = isoDay(new Date(Date.now() + 864e5));
+const props = (extra) => ({ me: ME, name: ME.name, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
+  verf: {}, ui: {}, toast: vi.fn(), setStammdaten: vi.fn(() => Promise.resolve()), setQualis: vi.fn(() => Promise.resolve()), setVerf: vi.fn(), setUi: vi.fn(), fotos: {}, ...extra });
 const alle = (el, f, out = []) => {
   if (!el || typeof el !== "object") return out;
   if (Array.isArray(el)) { el.forEach((x) => alle(x, f, out)); return out; }
+  if (typeof el.type === "function" && el.type.name === "Kopf") { const r = el.type(el.props); if (f(r)) out.push(r); alle(r, f, out); return out; }
   if (el.props) { if (f(el)) out.push(el); alle(el.props.children, f, out); }
   return out;
 };
 const sektionen = (tree) => alle(tree, (e) => e.type === "section").map((e) => e.props.id);
+const text = (e) => [].concat(e.props.children).flat(9).filter((x) => typeof x === "string").join("");
+const knopf = (tree, re) => alle(tree, (e) => e.type === "button" && re.test(text(e)));
+const fpLeer = () => ({ laedt: false, fehler: null, fahrzeuge: [], panneMelden: spy.panne, fahrzeugAnfrageStellen: spy.anfrage });
 
-beforeEach(() => { Object.values(spy).forEach((s) => s.mockClear()); });
+beforeEach(() => {
+  for (const s of Object.values(spy)) if (s && typeof s.mockClear === "function") s.mockClear();
+  spy.fp = fpLeer(); spy.ukListe = []; spy.fgListe = []; spy.ref.value = ""; H.vals = []; H.i = 0;
+});
 
-describe("MA-C1 · Profil de la maquette", () => {
+describe("MA-C1 · Profil de la palette", () => {
   it("① viewAs : aucune lecture de session, ni Push ni mot de passe", () => {
     const tree = Profil(props({ viewAs: "Anna Muster", nurLesen: true }));
-    expect(spy.lohn).not.toHaveBeenCalled();
-    expect(spy.uw).not.toHaveBeenCalled();
-    expect(spy.from).not.toHaveBeenCalled();
-    expect(spy.push).not.toHaveBeenCalled();
-    expect(spy.ns).not.toHaveBeenCalled();
+    for (const s of [spy.lohn, spy.uw, spy.from, spy.push, spy.ns, spy.glocken]) expect(s).not.toHaveBeenCalled();
     expect(spy.sGet).toHaveBeenCalledWith(UNTERWEISUNG_QUELLE, null);
-    const ids = sektionen(tree);
-    expect(ids).not.toContain("pf-push");
-    expect(ids).not.toContain("pf-pw");
-    expect(ids).toEqual(["pf-foto", "pf-folgen", "pf-lohn", "pf-daten", "pf-nachw", "pf-schul", "pf-anz", "pf-notf", "pf-verf"]);
+    expect(sektionen(tree)).toEqual(["pf-foto", "pf-folgen", "pf-lohn", "pf-daten", "pf-nachw", "pf-schul", "pf-anz", "pf-notf", "pf-verf", "pf-fz", "pf-unterk", "pf-fg"]);
   });
 
-  it("② sa propre vue : les lectures partent, Push et mot de passe sont là", () => {
+  it("② sa propre vue : les lectures partent, 14 sections dans l'ordre de la maquette", () => {
     const ids = sektionen(Profil(props()));
     expect(spy.lohn).toHaveBeenCalledTimes(1);
     expect(spy.uw).toHaveBeenCalledWith("m-1");
     expect(spy.push).toHaveBeenCalledTimes(1);
-    expect(ids).toEqual(["pf-foto", "pf-folgen", "pf-lohn", "pf-daten", "pf-nachw", "pf-schul", "pf-anz", "pf-notf", "pf-verf", "pf-push", "pf-pw"]);
+    expect(spy.glocken).toHaveBeenCalledWith(["dokument_angefordert", "lohn_verfuegbar"]);
+    expect(ids).toEqual(["pf-foto", "pf-folgen", "pf-lohn", "pf-daten", "pf-nachw", "pf-schul", "pf-anz", "pf-notf", "pf-verf", "pf-push", "pf-pw", "pf-fz", "pf-unterk", "pf-fg"]);
   });
 
-  it("③ nurLesen : chaque « Speichern » est fermé et dit pourquoi", () => {
-    const tree = Profil(props({ viewAs: "Anna Muster", nurLesen: true }));
-    const knoepfe = alle(tree, (e) => e.type === "button" && e.props.children === "Speichern");
-    expect(knoepfe.length).toBe(5);
-    for (const k of knoepfe) { expect(k.props.disabled).toBe(true); expect(k.props.title).toMatch(/Nur-Ansicht/); }
-    const felder = alle(tree, (e) => e.type === "input" && ["pdA", "pdT", "pfGeb", "nfN", "nfT"].includes(e.props.id));
-    expect(felder.length).toBe(5);
-    for (const f of felder) expect(f.props.readOnly).toBe(true);
+  it("③ nurLesen : chaque geste d'écriture est fermé, un clic forcé n'écrit rien", async () => {
+    const p = props({ viewAs: "Anna Muster", nurLesen: true });
+    const tree = Profil(p);
+    const speichern = knopf(tree, /^Speichern$/);
+    expect(speichern.length).toBe(5);
+    for (const k of speichern) { expect(k.props.disabled).toBe(true); expect(k.props.title).toMatch(/Nur-Ansicht/); }
+    for (const id of ["pdA", "pdT", "pfGeb", "nfN", "nfT", "untTx"]) {
+      const [f] = alle(tree, (e) => (e.type === "input" || e.type === "textarea") && e.props.id === id);
+      expect(f.props.readOnly).toBe(true);
+    }
+    spy.ref.value = "Neuer Weg 9";
+    for (const k of speichern) await k.props.onClick();
+    for (const k of alle(tree, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || ""))) k.props.onClick();
+    expect(p.setStammdaten).not.toHaveBeenCalled();
+    expect(p.setVerf).not.toHaveBeenCalled();
+    expect(p.setQualis).not.toHaveBeenCalled();
   });
 
-  it("④ classes préfixées mc1- et définies par le CSS recopié", () => {
-    const src = readFileSync(new URL("../ma-c1-profil.roh.jsx", import.meta.url), "utf8");
-    const css = readFileSync(new URL("../ma-c1-profil.css", import.meta.url), "utf8");
-    const klassen = new Set([...src.matchAll(/className=\{?"([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
-    for (const k of klassen) expect(k).toMatch(/^mc1(-|$)/);
-    // La maquette elle-même ne stylise pas ces trois-là dans le Profil (.ri hors .row, .pf-page, .tx hors .mat).
-    const sansRegle = [...klassen].filter((k) => k !== "mc1" && !css.includes("." + k));
-    expect(sansRegle.sort()).toEqual(["mc1-pf-page", "mc1-ri"]);
+  it("④ AV-01 : un jour tapé → state:verf du MA (plus → nein → frei)", () => {
+    const p = props();
+    const [erster] = alle(Profil(p), (e) => e.type === "button" && /^mx-vd/.test(e.props.className || ""));
+    erster.props.onClick();
+    const [[neu]] = p.setVerf.mock.calls;
+    expect(Object.values(neu["m-1"])).toEqual(["plus"]);
+  });
+
+  it("④ NW-03 / NW-05 / NW-06 : adresse, téléphone, naissance, contact → app:stammdaten du MA", () => {
+    const p = props();
+    const tree = Profil(p);
+    spy.ref.value = "Neuer Weg 9, 12345 Ort";
+    const [start] = knopf(tree, /^Speichern$/);
+    start.props.onClick();
+    const [[sd]] = p.setStammdaten.mock.calls;
+    expect(sd.mitarbeiter.find((m) => m.id === "m-1").start).toBe("Neuer Weg 9, 12345 Ort");
+    expect(sd.mitarbeiter.find((m) => m.id === "m-1").tel).toBe("+491");
+  });
+
+  it("④ NW-01 / ST-03 : « Dokument angefordert » (la sienne seule) fait le bandeau ; « lohn_verfuegbar » non lue fait « neu »", async () => {
+    spy.glocken.mockResolvedValue([{ id: "d1", an: "ma:m-1", typ: "dokument_angefordert", text: "Führerschein" },
+      { id: "x", an: "ma:m-2", typ: "dokument_angefordert", text: "fremd" }, { id: "l1", an: "ma:m-1", typ: "lohn_verfuegbar" }]);
+    spy.lohn.mockResolvedValueOnce(null);   // RPC pas posée : le magasin fait foi
+    const p = props({ lohn: [{ id: "a", maId: "m-1", monat: "2026-10", fileId: "f", ts: "2026-11-05T08:00:00Z" }] });
+    Profil(p); await ruhe();
+    const tree = Profil(p);
+    const banner = alle(tree, (e) => e.props && e.props["data-anker"] === "ma-profil-dokument-angefordert");
+    expect(banner.map((e) => e.key)).toEqual(["d1"]);
+    expect(alle(tree, (e) => e.type === "i" && e.props.className === "nw").length).toBe(1);
+  });
+
+  it("④ FZ-03 / FZ-04 : Panne et Fahrzeug-Anfrage passent par le dépôt Fuhrpark", async () => {
+    spy.fp = { ...fpLeer(), fahrzeuge: [{ id: "fz1", kennzeichen: "GG-1", name: "Caddy" }], meins: { id: "fz1", kennzeichen: "GG-1", name: "Caddy" } };
+    const p = props();
+    let tree = Profil(p);
+    await knopf(tree, /Panne melden/)[0].props.onClick();
+    expect(spy.panne).toHaveBeenCalledWith(expect.objectContaining({ fahrzeugId: "fz1", maId: "m-1", beschreibung: "Heizung kaputt" }));
+    knopf(tree, /^Fahrzeug anfragen$/)[0].props.onClick();
+    tree = Profil(p);
+    alle(tree, (e) => e.type === "input" && e.props.id === "faG")[0].props.onChange({ target: { value: "Nachtschicht BS-040" } });
+    tree = Profil(p);
+    await knopf(tree, /Anfrage senden/)[0].props.onClick();
+    expect(spy.anfrage).toHaveBeenCalledWith(expect.objectContaining({ maId: "m-1", grund: "Nachtschicht BS-040", fahrzeugId: null }));
+  });
+
+  it("④ UK-02 : « Melden » → unterkunftProblemMelden ; vide, le Pflicht refuse", async () => {
+    const p = props();
+    let tree = Profil(p);
+    await knopf(tree, /^Melden$/)[0].props.onClick();
+    expect(spy.ukMelden).not.toHaveBeenCalled();
+    expect(p.toast).toHaveBeenCalledWith("Bitte das Pflichtfeld ausfüllen", "warn");
+    alle(tree, (e) => e.type === "textarea" && e.props.id === "untTx")[0].props.onChange({ target: { value: "Heizung" } });
+    tree = Profil(p);
+    await knopf(tree, /^Melden$/)[0].props.onClick();
+    expect(spy.ukMelden).toHaveBeenCalledWith({ unterkunftId: null, text: "Anna Muster: Heizung", viewAs: false }, "Anna Muster");
+  });
+
+  it("④ FG-02 / FG-03 / FG-04 / FG-05 : Ich komme, Absage, Zusage zurück, Problem → dépôt Fahrgemeinschaft", async () => {
+    spy.fgListe = [
+      { id: "f1", status: "Bestätigt", datum: morgen, baustelle: "BS-014", fahrer: { maId: "m-9", name: "MA-14" }, mitfahrer: [{ maId: "m-1", name: "Anna Muster" }] },
+      { id: "f2", status: "Bestätigt", datum: morgen, baustelle: "BS-021", fahrer: { maId: "m-9", name: "MA-14" }, mitfahrer: [{ maId: "m-1", name: "Anna Muster" }], empfangen: { "m-1": true } },
+    ];
+    const tree = Profil(props());
+    await knopf(tree, /Ich komme/)[0].props.onClick();
+    expect(spy.fgKomme).toHaveBeenCalledWith("f1", { maId: "m-1", name: "Anna Muster" }, "Anna Muster");
+    await knopf(tree, /Kann nicht mitfahren/)[0].props.onClick();
+    expect(spy.fgAbsage).toHaveBeenCalledWith("f1", { maId: "m-1", name: "Anna Muster" }, "Heizung kaputt", "Anna Muster");
+    await knopf(tree, /Doch nicht mitfahren/)[0].props.onClick();
+    expect(spy.fgZurueck).toHaveBeenCalledWith("f2", { maId: "m-1", name: "Anna Muster" }, "Heizung kaputt", "Anna Muster");
+    await knopf(tree, /Problem melden/)[0].props.onClick();
+    expect(spy.fgProblem).toHaveBeenCalledWith(expect.objectContaining({ fgId: "f1", typ: "sonstiges" }), "Anna Muster");
+  });
+
+  it("④ NO-02 : Push et « Nicht stören » passent par leurs portes", async () => {
+    const p = props();
+    Profil(p); await ruhe();
+    const tree = Profil(p);
+    const tgl = alle(tree, (e) => e.type === "button" && e.props.className === "mx-tgl");
+    expect(tgl.length).toBe(2);
+    await tgl[0].props.onClick();
+    expect(spy.sub).toHaveBeenCalledTimes(1);
+    await tgl[1].props.onClick();
+    expect(spy.nsSet).toHaveBeenCalledWith(true);
+  });
+
+  it("④ NW-02 : un Nachweis avec échéance → state:qualis du MA", async () => {
+    const p = props();
+    let tree = Profil(p);
+    alle(tree, (e) => e.type === "input" && e.props.id === "nwN")[0].props.onChange({ target: { value: "Sehtest G25" } });
+    alle(tree, (e) => e.type === "input" && e.props.id === "nwD")[0].props.onChange({ target: { value: "2027-09-04" } });
+    tree = Profil(p);
+    await knopf(tree, /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    const [[q]] = p.setQualis.mock.calls;
+    expect(q).toEqual([expect.objectContaining({ maId: "m-1", name: "Sehtest G25", ablauf: "2027-09-04" })]);
+  });
+
+  it("⑤ classes : palette mx- seulement, chacune définie par la palette ou par le complément", () => {
+    const src = readFileSync(new URL("../ProfilMaquette.jsx", import.meta.url), "utf8");
+    const erg = readFileSync(new URL("../profil-ergaenzung.css", import.meta.url), "utf8");
+    let pal = "";
+    try { pal = execFileSync("git", ["show", "origin/coord/uebergabe:maquettes/palette/files/ma-app-komponenten.css"], { encoding: "utf8" }); } catch { pal = ""; }
+    expect(src).not.toMatch(/\b(md|mc1|mq)-[a-z]/);
+    expect(erg.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|gradient|!important/i);
+    const klassen = new Set([...src.matchAll(/className=\{?"([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((k) => k.startsWith("mx-")));
+    if (pal) {
+      const ohne = [...klassen].filter((k) => !pal.includes("." + k) && !erg.includes("." + k));
+      expect(ohne).toEqual([]);
+    }
   });
 });

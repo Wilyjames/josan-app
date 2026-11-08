@@ -1,0 +1,39 @@
+/* ============================================================
+   PROFIL · les règles de mise en page que la palette n'a pas reprises.
+   Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
+   (.pf-ac .pf-foto .pf-soc .pf-fr .pf-row .pf-add .pf-u .pf-fg .pf-fgh .pf-foot),
+   converties comme le reste de la palette (INTEGRATION.md) : classe « mx- »,
+   rattachées à .maapp, couleurs et tailles en jetons (table ma-app-tokens.json :
+   --muted → --tx-muted, --line → --linie, --line-s → --linie-weich ;
+   12,5 px → --fs-sm, 13 px → --fs-md, 14 px → --fs-lg). 0 hex, 0 rgba, 0 dégradé,
+   0 !important. À verser dans MA_APP_CSS par A1 (signalé à A) ; ce fichier
+   disparaît alors.
+   ============================================================ */
+.maapp .mx-pf-ac{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.maapp .mx-pf-ac label{cursor:pointer}
+.maapp .mx-pf-foto{display:flex;align-items:center;gap:14px}
+.maapp .mx-pf-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.maapp .mx-pf-soc .mx-btn{min-width:0;padding:0 6px;font-size:var(--fs-md)}
+.maapp .mx-pf-fr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.maapp .mx-pf-fr>*{min-width:0}
+.maapp .mx-pf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:var(--fs-lg)}
+.maapp .mx-pf-add{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--linie-weich)}
+.maapp .mx-pf-u .mx-tx small+small{margin-top:2px}
+.maapp .mx-pf-fg{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linie)}
+.maapp .mx-pf-fgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.maapp .mx-pf-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-pf-foot{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px 16px 16px;font-size:var(--fs-md);color:var(--tx-muted)}
+
+/* Base du prototype (règles globales « button », « svg.i », hors palette parce que
+   globales) : ramenée au seul Profil et à spécificité nulle (:where), pour que
+   chaque règle mx- de la palette passe devant. Redondante dès que l'intégration
+   d'A1 pose la base commune ; à retirer alors. */
+.maapp :where(.mx-pf-page) :where(button){cursor:pointer;background:none;border:0;padding:0;text-align:inherit;font:inherit;color:inherit}
+.maapp :where(.mx-pf-page) :where(input,textarea){font:inherit;color:inherit}
+.maapp :where(.mx-pf-page) :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
+   sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
+.maapp .mx-pf-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
+/* 320 px : 7 cases sur ~37 px — la date passe au palier inférieur pour tenir. */
+@media (max-width:359px){.maapp .mx-pf-page .mx-vd b{font-size:var(--fs-xs);letter-spacing:-.02em}}

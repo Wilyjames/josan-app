@@ -1,12 +1,15 @@
-# MA-C1 — Profil (app Mitarbeiter, maquette ma-mitarbeiter-app.html)
+# MA-C1 — Profil (app Mitarbeiter, palette de Wilfrid)
 
 Branche `claude/ma-design-c1`, base `coord/hotfix-accueil` d74040e7a0 (= prod).
-Méthode : `scripts/maquette/extraire.mjs` + `scripts/maquette/ecrans/ma-c1-profil.json` (conversion brute
-par script, CSS à l'octet préfixé `mc1-`, portée `.mc1`), puis branchements à la main.
+Référence : `coord/uebergabe` `maquettes/palette/` (INTEGRATION.md) ; Profil n'a pas d'image dans `ecrans/`.
 
-| Paquet | État |
+| Étape | État |
 |---|---|
-| 1 · Foto, Folgen, Lohn, Daten, Nachweise, Unterweisungen, Anzeige, Geburtstag/Notfall, Verfügbarkeit, Push, Passwort, pied | branché ; App.jsx (2 lignes) en attente du jeton de A — patch RAPPORTS/MA-C1/profil-app-jsx.patch |
-| 2 · Fahrzeug, Unterkunft, Fahrgemeinschaft | à faire (aujourd'hui : panneaux de la prod, rendus par l'hôte sous le Profil) |
+| Conversion brute (prototype, script `scripts/maquette/extraire.mjs`) | 308b053f4f — reste la base de la structure |
+| Classes → palette `mx-` (script `scripts/maquette/mx-zuordnung.mjs`) | fait |
+| Module `src/modules/ma-profil/ProfilMaquette.jsx` : 14 sections, logique de MaProfil + 3 panneaux reprise | fait |
+| Bureau ≥ 1024 : 2 colonnes (comme la maquette) | fait |
+| Règles Profil absentes de la palette (`profil-ergaenzung.css`, jetons) | fait — à verser dans MA_APP_CSS par A1 (signalé à A, bus 2m77) |
+| App.jsx : L654 + L20045 (jeton cklk) ; L20046, L20049, L20053, L20057 | patch `RAPPORTS/MA-C1/profil-app-jsx.patch`, jetons demandés (bus 2m77 + suite) |
 
-Dernier état : 2026-11-08 — paquet 1 livré côté module, jeton App.jsx demandé (bus yi31).
+Dernier état : 2026-11-08 — module livré, App.jsx en attente des jetons L20046/49/53/57.

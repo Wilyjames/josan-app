@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index a64d1c8f8f..e6738efadc 100644
+index a64d1c8f8f..8aa06a0c8c 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -651,7 +651,7 @@ const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m
@@ -7,16 +7,32 @@ index a64d1c8f8f..e6738efadc 100644
  // gemessen », jamais une Mappe vide.
  const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
 -const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
-+const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MaC1Profil=faul(()=>import("../modules/ma-design/ma-c1-profil.roh.jsx"));   // MA-C1 : le Profil de la maquette (mêmes props que MaProfil, + le cache des portraits)
++const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx"));   // MA-C1 (jeton A cklk) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil
  // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
  // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
  // ce barrel est importé EN DUR plus bas (l.262, pour les seeds et les portes),
-@@ -20042,7 +20042,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
+@@ -20042,19 +20042,19 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
        {tab==="antr"&&<MaNkErklaerungen me={me} toast={toast} nurLesen={nurLesen}/>}
        {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
          openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
 -      {tab==="profil"&&<MaProfil onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
-+      {tab==="profil"&&<MaC1Profil fotos={FOTO} onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
-       ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
+-      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
++      {tab==="profil"&&MQ_PROFIL&&<ProfilMaquette fotos={FOTO} name={name} onAbmelden={onHome} onProfilwahl={onProfilwahl} ui={ui} setUi={setUi} onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}/>}{!MQ_PROFIL&&<>{tab==="profil"&&<MaProfil onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
++      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}</>}
        {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
            Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
+-      <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
++      <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"&&!MQ_PROFIL}
+         fzDeepId={fzDeepId} onFzConsumed={()=>setFzDeepId(null)} nurLesen={nurLesen}/>
+       {/* Konzept 07.08 §10 : le Mitarbeiter voit SA Unterkunft — adresse,
+           période, contact. JAMAIS les finances (loyers, contrats, Zahlungen). */}
+-      {tab==="profil"&&<MaUnterkunftPanel me={me} name={name} toast={toast} nurLesen={nurLesen}/>}
++      {tab==="profil"&&!MQ_PROFIL&&<MaUnterkunftPanel me={me} name={name} toast={toast} nurLesen={nurLesen}/>}
+       {/* Konzept FG 07.08 §12 : le Mitarbeiter voit SA Fahrgemeinschaft —
+           Treffpunkt, heure, conducteur/passagers. Jamais les coûts internes
+           ni les adresses privées des autres. */}
+-      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}
++      {tab==="profil"&&!MQ_PROFIL&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}
+       {!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}</div>
+     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
+       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
