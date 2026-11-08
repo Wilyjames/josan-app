@@ -113,3 +113,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.c1-h | session_013TyqLEX7zoxMs2QxUQDf3m | Profil 1 px + mineurs css fxwi | c1 56c7 / c2 5a83 | ouverte 13:10Z |
 
 - 13:14Z : 270800 définitif (A tlxr) et ✓ trig (sp9y). B1 tête 7ccd6008a1 (B1-r8 en cours).
+- 13:16Z : B.gs-m → B.gs-m2 session_013TyqLJNaf9yPAg6atwaqRE.
