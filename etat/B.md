@@ -1399,3 +1399,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 
 ## 10:43Z
 - PROD posée (A vg8w, go Wilfrid) : 15 migrations 221000…260970, bundle index-iIjtqJfB.js, manifeste ca77b2a1fa ; ausstehend = 030100. → B.ks2 fusionne ca77b2a1fa. KOMM-8 verdicts aud-droits (r7bg/fz16) = lot A, notés.
+- 10:45Z B3 retire c7374d0bbd (preuve vide) → 387bc4d86a ; ordre imposé : fusion 8af7+bb8e+B1, M20/M12/M25, une seule série. C.rel-css prévenu.
