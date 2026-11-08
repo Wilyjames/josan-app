@@ -76,6 +76,20 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-push:${C.teamPush};
   --mx-team-rot:${C.teamRot};
   --mx-team-zeit:${C.teamZeit};
+  /* Avatars de Heute (A 10:45Z) : Neu in Team et Kontakte. */
+  --mx-avatar-neu:${C.avatarNeu};
+  --mx-avatar-see:${C.avatarSee};
+  /* Avatars d'Abteilung (A 10:25Z) : fond et lettre, clair ; repris par B1. */
+  --mx-team-abt-kr-bg:${C.teamAbtKrBg};
+  --mx-team-abt-kr-fg:${C.teamAbtKrFg};
+  --mx-team-abt-qu-bg:${C.teamAbtQuBg};
+  --mx-team-abt-qu-fg:${C.teamAbtQuFg};
+  --mx-team-abt-ei-bg:${C.teamAbtEiBg};
+  --mx-team-abt-ei-fg:${C.teamAbtEiFg};
+  --mx-team-abt-ma-bg:${C.teamAbtMaBg};
+  --mx-team-abt-ma-fg:${C.teamAbtMaFg};
+  --mx-team-abt-ve-bg:${C.teamAbtVeBg};
+  --mx-team-abt-ve-fg:${C.teamAbtVeFg};
 }
 /* Clair seulement : en sombre, la maison garde ses jetons sémantiques (le prototype est « bewusst nur hell »). */
 html:not([data-theme="dark"]) .maapp{
@@ -110,5 +124,18 @@ html:not([data-theme="dark"]) .maapp{
   --mx-team-neu:${C.teamNeuNacht};
   --mx-team-aktion-a:${C.teamAktionANacht};
   --mx-team-aktion-b:${C.teamAktionBNacht};
+  --mx-avatar-neu:${C.avatarNeuNacht};
+  --mx-avatar-see:${C.avatarSeeNacht};
+  /* Avatars d'Abteilung en sombre : fond de nuit teinté, lettre claire (≥ 9,5:1). */
+  --mx-team-abt-kr-bg:${C.teamAbtKrNacht};
+  --mx-team-abt-kr-fg:${C.teamAbtKrBg};
+  --mx-team-abt-qu-bg:${C.teamAbtQuNacht};
+  --mx-team-abt-qu-fg:${C.teamAbtQuBg};
+  --mx-team-abt-ei-bg:${C.teamAbtEiNacht};
+  --mx-team-abt-ei-fg:${C.teamAbtEiBg};
+  --mx-team-abt-ma-bg:${C.teamAbtMaNacht};
+  --mx-team-abt-ma-fg:${C.teamAbtMaBg};
+  --mx-team-abt-ve-bg:${C.teamAbtVeNacht};
+  --mx-team-abt-ve-fg:${C.teamAbtVeBg};
 }
 `;
