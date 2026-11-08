@@ -169,3 +169,10 @@ Témoin positif (premier passage) : --hd-nacht-1 décalé à #1c222d → 33 pixe
 - Borne de wortlaut-556 : 180 → 175 (resserrement). La feuille porte 175.
 - Mutant : L3342 remise en littéral → 176 → wortlaut-556 EXIT=1 « expected 176 to be less than or equal to 175 ». Remis ensuite.
 - p0, p2, wortlaut-556, wortlaut-444 : EXIT=0 (146/146). ESLint sur le banc : EXIT=0.
+
+## 08.11.2026 · 15:55Z — rouges de l'arbre b407/21c2 (C tyha, A f8zh)
+Mesuré sur 21c2015678 + 006c42e32e (fusion locale, rien poussé) :
+1. z5-buero-kalender (« var(--hd-nacht-1) to match /^#hex$/ ») et 2. kontrast-dunkel / mq2-kontrast-dunkel (« null reading '1' ») : déjà VERTS avec 006c. 894485104b avait rendu le littéral aux déclarations de jetons (--card, --flaeche, --linie, --bd). Le rouge venait de 3afb2e7f83 seul. Aucun lecteur adapté.
+3. messung-k1843-k1844 : ROUGE avec 006c. Le banc lit le texte `[data-theme=dark] .table-scroll .tbl td.b:first-child,…{background:#1B222D}`. Le rendu n'avait pas changé (var → même valeur), mais le texte gardé par le banc, lui, avait changé. Correction : L4844 reprend son littéral, à l'octet près celui de la base. Pour que le plafond ne monte pas, compensation de −1 : L634 `.wm-slot:hover .wm-slot-ic` cite `var(--auf-akzent)` (jeton existant, `:root` L9430, valeur constante #221A08) au lieu de `#221A08`. Les comptes restent à 3808 / 175 / 1597.
+4. p1.schirme-premium (Material, écrans 4/5) : déjà VERT avec 006c. La cause était la même que pour 1 et 2 (résolveur sur des jetons de surface).
+Mutant 3 : remettre var(--hd-nacht-1) à L4844 → messung-k1843 EXIT=1, c'est-à-dire l'état de 006c mesuré plus haut.

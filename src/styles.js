@@ -631,7 +631,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .wm-slot-hn{color:${C.primSoft};font-size:var(--fs-sm);font-weight:800;letter-spacing:.2px}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
-.wm-slot:hover .wm-slot-ic{background:var(--hd-verlauf-prim);color:#221A08;border-color:${C.prim}}
+.wm-slot:hover .wm-slot-ic{background:var(--hd-verlauf-prim);color:var(--auf-akzent);border-color:${C.prim}}
 /* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
    ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
    Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
@@ -4841,7 +4841,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
 .table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
-[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--hd-nacht-1)}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son
    prefixe de theme — en theme CLAIR, une notification qui prend le focus au
