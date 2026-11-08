@@ -98,7 +98,8 @@ const SONDE = ({ racine, tel }) => {
     if (!vis(e) || e.disabled) continue; const r = e.getBoundingClientRect();
     if (r.width < 44 || r.height < 44) petits.push(`${nom(e)} ${Math.round(r.width)}×${Math.round(r.height)}`);
   }
-  const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter(vis).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
+  // L'input interne de DatumFeld (src/components/DatumFeld.jsx, span.datum-feld) est voulu : texte transparent sous le calque maison.
+  const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter((e) => vis(e) && !e.closest(".datum-feld")).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
   return { deb, petits, natifs };
 };
 
@@ -159,7 +160,8 @@ async function knopf(pa, re, scope = "body") {
   return null;
 }
 async function versuche(gestes, geste, fn) {
-  try { const r = await fn(); gestes.push({ geste, ok: r !== false, detail: typeof r === "string" ? r : r === false ? "élément introuvable" : "ok" }); }
+  // fn rend : false (introuvable → rouge), { ok:false, detail } (échec dit → rouge), une chaîne (succès commenté), sinon succès.
+  try { const r = await fn(); if (r && typeof r === "object" && r.ok === false) gestes.push({ geste, ok: false, detail: r.detail }); else gestes.push({ geste, ok: r !== false, detail: typeof r === "string" ? r : r === false ? "élément introuvable" : "ok" }); }
   catch (e) { gestes.push({ geste, ok: false, detail: String(e && e.message || e).split("\n")[0].slice(0, 100) }); }
 }
 const escape = async (pa) => { await pa.keyboard.press("Escape").catch(() => {}); await pa.waitForTimeout(400); };
@@ -182,9 +184,15 @@ async function maGestes(pa, ecran) {
   } else if (ecran === "tank") {
     await versuche(g, "Neue Anfrage ouvre", async () => { const b = await knopf(pa, /Neue Anfrage/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "material") {
-    await versuche(g, "Nur teilweise ouvre", async () => { const b = await knopf(pa, /Nur teilweise/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
+    // « Nur teilweise » reste inerte tant que le Foto du lieu de dépôt n'est pas ouvert (MaterialMa.jsx, fotoGesehen) : d'abord le Foto.
+    await versuche(g, "Foto des Ablageorts ouvert", async () => { const f = pa.locator('button[data-a="mtFoto"]').filter({ visible: true }).first(); if (!(await f.count())) return "aucun Foto à ouvrir (pas exigé)"; await f.click(); await pa.waitForTimeout(800); await escape(pa); });
+    await versuche(g, "Nur teilweise ouvre", async () => {
+      const b = await knopf(pa, /Nur teilweise/); if (!b) return false;
+      if (!(await b.isEnabled())) return { ok: false, detail: `bouton inerte : ${(await b.getAttribute("title")) || "sans title"}` };
+      await b.click(); await pa.waitForTimeout(800); await escape(pa);
+    });
   } else if (ecran === "profil") {
-    await versuche(g, "Profil ouvert", async () => (await pa.locator('[data-anker="ma-avatar"], [data-anker^="ma-profil"], [data-anker^="profil"]').count()) > 0 || "aucune ancre de profil");
+    await versuche(g, "Profil ouvert", async () => ((await pa.locator('[data-anker="ma-avatar"], [data-anker^="ma-profil"], [data-anker^="profil"]').count()) > 0 || { ok: false, detail: "aucune ancre de profil" }));
   }
   return g;
 }
