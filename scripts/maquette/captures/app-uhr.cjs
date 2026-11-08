@@ -11,7 +11,8 @@ const [, , reiter, png, port = "5179", w = "390", dpr = "1", thema = "hell", woc
   const errs = []; p.on("pageerror", (e) => errs.push(e.message));
   await p.goto(`http://localhost:${port}/?dev=ma&welt=palette&mid=ma-13`);
   await p.waitForSelector(".maapp", { timeout: 60000 });
-  await p.waitForTimeout(2500); // paletteVersen (App.jsx, après les seedeDemo*) verse le monde au magasin de façon asynchrone : on ouvre l'onglet ensuite
+  await p.waitForTimeout(2500);
+  // ↑ paletteVersen (App.jsx, après les seedeDemo*) verse le monde au magasin de façon asynchrone : on ouvre l'onglet ensuite
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   if (reiter) { const t = p.locator(".maapp nav button, .maapp nav a, .maapp [role=tab]").filter({ hasText: reiter }).first(); if (await t.count()) await t.click(); else errs.push("reiter fehlt: " + reiter); }
   for (let i = 0; woche && i < 12 && !(await p.locator(".maapp").innerText()).includes(woche); i++) await p.getByRole("button", { name: "Nächste Woche" }).first().click();

@@ -107,7 +107,10 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
 
 /** Assemblage (seedPalette.js de 1b) : `stammdaten.vertragsWochenstunden` se pose dans les stammdaten du
  *  monde, que l'écran reçoit avant tout versement au magasin (paletteVersen ne peut plus l'y mettre). */
-export default function stammdatenPalette(welt) {
+export default function stammdatenPalette(welt, h) {
+  // La fiche de MA-13 (Fahrzeug-Start « Depot Nord, Halle 2 », Funktion) : l'assembleur ne prend `mitarbeiter`
+  // que sous forme de liste ; posée ici, avant le fragment Heute (reihenfolge 90, qui garde une fiche existante).
+  if (h && h.person) h.person(stundenPalette().mitarbeiter);
   welt.stammdaten.vertragsWochenstunden = { ...(welt.stammdaten.vertragsWochenstunden || {}), [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
   // Dans l'app, la porte de confirmation (BestaetigungsTor) ne compte qu'une Schicht confirmée : MA-13 a
   // confirmé ses semaines KW 40–45 et 47 (le banc isolé n'a pas de porte). FUSION avec le conf2 du Plan

@@ -175,3 +175,18 @@ Bureau : la coque de l'app n'a pas encore le menu latéral .mx-side (1b) — non
   DÉCIDÉ : pas de bouton en prod tant qu'App.jsx ne passe pas `onChat` (ouvrir l'onglet Team/Chat =
   `setTab("chat")`, absent de MaPlan) — un bouton sans geste serait faux ; demande de jeton à A.
 - Porte (harnais isolé, bandes 120 + tol3) : Plan 1440 9,37 % (9,72 avant), Plan 390 6,58 %.
+
+## Mise à jour 08.11 (A 04:40Z / 04:42Z)
+
+- Fahrzeug-Start : la fiche de MA-13 n'entrait pas dans le monde (l'assembleur ne prend `mitarbeiter`
+  qu'en liste) ; posée par le fragment par défaut de seedPalette.stunden.js (`h.person`) → bandeau
+  « Du fährst diese Woche · Depot Nord, Halle 2 » présent.
+- « LN fehlt » (k.lnZeile) masqué dans le Plan neuf ; le repli MaPlan le garde.
+- « Zeiterfassung — mein Team » (sakraTeil) : l'item Heute « Präsenz deines Teams melden » ouvre la
+  Schicht (`onSchicht` → panneau, présence par personne), PAS le composant Zeiterfassung (Nachweis,
+  LNW-Vorbereitung, Monat abschließen) → reste dans le Plan sous la semaine (écart accepté par A).
+- zeitbefunde par rechargement du harnais : essayé, sans effet — en démo le magasin est refait à chaque
+  démarrage et la lecture de démarrage précède le versement asynchrone ; « Ist-Zeit fehlt 2 » reste.
+- Chat : MaPlan (App.jsx L20492–20494) ne reçoit pas `onChat` ; il faut aussi la signature (L20494).
+- Coque entière téléphone (bandes 120 + tol3) : Plan 12,34 % (16,97 avant), Stunden 10,42 %.
+  Images `coque-plan-390.jpg`, `coque-stunden-390.jpg` (app | palette).

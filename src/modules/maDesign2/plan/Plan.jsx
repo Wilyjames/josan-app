@@ -247,7 +247,7 @@ export function Plan({ k }) {
           <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen}>{GLOCKE}{notif === "aktiv" ? "🔔" : "🔕"} {tt("Push aufs Handy")}</button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
-        {k.lnZeile}{k.josanZeile}
+        {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
         {k.sakraTeil}
         <div style={{ height: "6px" }} />
         </div>
