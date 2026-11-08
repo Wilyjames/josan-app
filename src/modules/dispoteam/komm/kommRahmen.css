@@ -221,3 +221,16 @@
 }
 /* ti4p (C) : l'avatar de groupe de l'en-tête du fil garde l'icône claire de la liste (la couleur des boutons de l'en-tête la grisait). */
 #komm-maquette.teamapp .chead .av.grp{color:var(--tm-auf-nacht)}
+/* E10 (inventaire) : au téléphone, l'onglet du rail est une pastille de 34 px dans l'image ; la loi du pouce (button min-height 44, styles.js)
+   la portait à 44. La cible garde 44 px, la pastille dessinée revient à 34 (bord transparent haut/bas, fond limité au rembourrage) ;
+   le libellé de l'onglet actif suit l'image (--fs-sm). */
+#komm-maquette.teamapp{--km-rail-chip:34px}
+@media (max-width:760px), (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp #rail .rb:not(.sm){min-height:var(--tap);border-style:solid;border-color:transparent;border-width:calc((var(--tap) - var(--km-rail-chip)) / 2) 0;background-clip:padding-box;box-sizing:border-box}
+  #komm-maquette.teamapp #rail .rb[aria-current="true"] .lb{font-size:var(--fs-sm)}
+}
+/* E16 (inventaire) : au bureau, la bulle garde la taille de la palette bureau (--fs-md, interligne 1.45 : team.js l.119) ; la règle téléphone
+   (--fs-lg, l.197) posée sans requête l'écrasait — texte plus large que l'image, l'heure de « Danke! » passait à la ligne. */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp .bub{font-size:var(--fs-md);line-height:1.45}
+}

@@ -92,7 +92,7 @@ function bauen(jetzt) {
     // KOMM-DESIGN-6 : l'Erinnerung de l'image (API e de B.k7-s : art erinnerung + sichtbarAb), échéance le vendredi qui vient.
     gn(5, "m11", um(2, "08:02", jetzt), { art: "erinnerung", text: "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", sichtbarAb: freitagAb(jetzt) },
       B11_SEED ? { erledigt: false } : {}),   // B11 (inventaire) : 260970 rend `erledigt` (le mien) — voir B11_SEED
-    gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf 14 Uhr.", art: "verweis", verweis: { typ: "baustelle", id: "bs-040", label: "BS-040 Schulhaus" } }),
+    gn(6, "m7", um(2, "09:15", jetzt), { text: "Begehung BS-040 verschiebt sich auf *14 Uhr*.", art: "verweis", verweis: { typ: "baustelle", id: "bs-040", label: "BS-040 Schulhaus" } }),
   ];
   const alleIds = PERSONEN.map((p) => k(p[0]));
   const vermerke = [];
@@ -124,7 +124,7 @@ function bauen(jetzt) {
     { id: "komm-a1", ts: um(3, "06:30", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Guten Morgen zusammen! Ab Montag gilt der neue Einsatzplan. Ihr findet ihn auch im Büro am Brett.", drole: ICH_ROLLE, leser: 26 },
     { id: "komm-a2", ts: um(2, "07:00", jetzt), wer: "MA-1", seite: "dispo", mein: false, gelesen: true, text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch.", drole: "chefin",
       art: "erinnerung", frist: naechsterTag(3, jetzt), erledigt: false },
-    { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um 8 Uhr.", drole: ICH_ROLLE, dringend: true, leser: 26 },
+    { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um *8 Uhr*.", drole: ICH_ROLLE, dringend: true, leser: 26 },
     { id: "komm-a4", ts: um(0, "06:24", jetzt), wer: "MA-13", seite: "baustelle", mein: false, gelesen: false, text: "Verstanden, gebe ich an meine Kolonne weiter.", funktion: "Sakra" },
   ] };
   // KOMM-DESIGN-7 · API b : les réactions d'Alle (team_reaktionen_lesen('team:alle')) — les sept emojis du serveur (✅ : 260700, décision A),

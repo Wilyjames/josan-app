@@ -57,3 +57,24 @@ describe("KOMM · chaque classe km-* écrite existe dans kommRahmen.css (classes
     expect(kmFehlend(css.split(".km-umfrage").join(".km-xx"), quellen)).toContain("km-umfrage");
   });
 });
+
+const { textTeile, ohneZeichen, chatZeilen } = await import("../komm/kommAnsicht.js");
+describe("E13 / E14 · aperçu des Eingänge, texte riche de la palette", () => {
+  it("textTeile : *gras*, _italique_, ~barré~, `code`, lien, @mention ; le reste en texte", () => {
+    expect(textTeile("Arbeitsbeginn erst um *8 Uhr*.")).toEqual([["", "Arbeitsbeginn erst um "], ["b", "8 Uhr"], ["", "."]]);
+    expect(textTeile("ein _kleiner_ ~alter~ `x` Test @MA-13 https://josan.de/a")).toEqual([["", "ein "], ["i", "kleiner"], ["", " "], ["s", "alter"], ["", " "], ["code", "x"],
+      ["", " Test "], ["mention", "@MA-13"], ["", " "], ["a", "https://josan.de/a"]]);
+    expect(textTeile("snake_case_wort")).toEqual([["", "snake_case_wort"]]);
+    expect(textTeile("javascript:alert(1)")).toEqual([["", "javascript:alert(1)"]]);
+    expect(textTeile(null)).toEqual([]);
+  });
+  it("ohneZeichen : l'aperçu sans les marques (plain de la palette)", () => {
+    expect(ohneZeichen("auf *14 Uhr*.")).toBe("auf 14 Uhr.");
+  });
+  it("Eingänge : l'aperçu nomme l'Abteilung qui reçoit", () => {
+    const e = [{ id: "e1", art: "urlaub", abteilung: "verwaltung", ts: "2026-11-12T05:58:00Z", wer: "MA-17" }];
+    const z = chatZeilen({ eingaenge: e, abteilungName: (id) => (id === "verwaltung" ? "Verwaltung" : "") }).find((r) => r.titel === "Eingänge von Mitarbeitern");
+    expect(z.pv).toBe("Eingang: Urlaubsantrag · weiter in Anträge · Verwaltung");
+    expect(chatZeilen({ eingaenge: e }).find((r) => r.titel === "Eingänge von Mitarbeitern").pv).toBe("Eingang: Urlaubsantrag · weiter in Anträge");
+  });
+});

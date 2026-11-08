@@ -753,3 +753,16 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   einst 3,68 mitt 4,97 post 4,44 profil 6,50 ; ph anf 5,51 antr 6,73 aufg 2,64 chat-offen 8,37 chats 4,94 mitt 4,95 post 5,44.
   KOPF=zu (dessin de Wilfrid, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
   Bande du haut (y 0–120) auf/zu : ph-chats 6,9/8,4 % ; dk-chats 2,0/8,9 % ; ph-chat-offen 7,5/29,7 %.
+
+## KOMM-DESIGN-10 · tête 2 (08.11) — E9, E10, E13–E16 ; QUICK 7 rendu (fusion locale 8af76ac805, non poussée)
+- E9 : le rail défile (lui seul) jusqu'à l'onglet actif à chaque rubrique / bloc montré. E10 : au téléphone, pastille de 34 px (image) dans une
+  cible de 44 (bord transparent haut/bas, fond au rembourrage) ; libellé actif --fs-sm.
+- E13 : aperçu « Eingänge » + « · <Abteilung> » (team_eingaenge_lesen rend `abteilung` ; libellés CHAT_ABTEILUNGEN passés par KommTeam,
+  kommAnsicht reste pure). E14 : texte riche de la palette (fmt : *gras* _ital_ ~barré~ `code` lien @mention) en éléments React
+  (kommAnsicht textTeile, KommTeam Reich), aperçus/épinglé sans marques (ohneZeichen) ; seed « *8 Uhr* », « *14 Uhr* » comme la palette.
+- E15 : Alle ouvert → lecture posée PUIS fil relu (compteur Chats 5 → 4) ; barre « ungelesen » figée à l'ouverture (S.unreadFrom) ;
+  monde komm : teamRechte alleGelesen marque, alleLesen rend une copie. Défilement initial : même règle que la palette (barre en haut,
+  bornée par la fin) ; l'image montre la dernière bulle SOUS la saisie (artefact de la palette) — non recopié.
+- E16 : au bureau .bub --fs-md / 1.45 (palette bureau team.js l.119 ; la règle téléphone l.197 sans requête l'écrasait) → « Danke! » sur une ligne.
+- BANCS : team-taps 13 géométries VERT (E9 E10 E14 E15 E16 ajoutés) ; mutants e9 e10 e16 ROUGE ; E15 sans relecture → ROUGE [5,5] ;
+  komm-design-10 10/10 ; vitest KOMM : 2 rouges hors KOMM (klassen .mc-frist hérité ; modern-browser sous charge, 8/8 seul) ; eslint 0.
