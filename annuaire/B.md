@@ -90,5 +90,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.kz (OUVERTE 05:54Z, Opus) | session_013TyqLJ1WtTTJjcw7KDa9dA | kopfzeile-viewas (A r37p) : KopfZeile nicht_stoeren_lesen sans lecture sous viewAs | coord/kopfzeile-viewas depuis ed3ae15da2 | C.rel-dt + C.aud-droits | — | (ARCHIVÉE 08:09Z, kopfzeile 6f13c44ce5 fusionnée fe359b50aa)
 | B2-fix | session_013TyqLHnM7weG4DtW1453CF | Sonnet | coord/ma-design-b2-fix | B.b2 | ad00a999b4 ACCEPTÉ (dqj5) | archivé |
 | B.tg | session_013TyqLJAKijKGkFaHNxXamH | Sonnet | coord/termin-garde | B.tg | garde ⑤ ma-chat-termin réécrite (r0yb) → RENDU C.rel-cets | archivé 07:52Z (3830480c17, ACCEPTÉ 9154 + delta prre) |
-| B.perf | session_013TyqLHc8xA7SXDRrwLv6pi | Opus | coord/perf-b1-kosten | B.perf | b1-kosten-perf ③(b) sans monter la borne, mig. prov. 251000 → RENDU C.aud-droits | actif |
+| B.perf | session_013TyqLHc8xA7SXDRrwLv6pi | Opus | coord/perf-b1-kosten | B.perf | b1-kosten-perf ③(b) sans monter la borne, mig. prov. 251000 → RENDU C.aud-droits | actif | — ARCHIVÉE 09:00Z
 | B1-r5 | session_013TyqLJdCj5nq7KGbDqycxA | Sonnet | claude/ma-design-b1 (de0a05c0a7) | B.b1 | jetons c73f71bfb1, 29 px, styles, 44 px, branchement L663/L20012, seed Gleisbereich, porte brute → RENDU C.rel-k4/css/cets | actif |
