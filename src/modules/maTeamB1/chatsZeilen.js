@@ -124,3 +124,9 @@ export function chatsZahlen(zeilen) {
   const z = zeilen || [];
   return { chats: z.filter((x) => !x.archiviert && x.ungelesen > 0).length, archiviert: z.filter((x) => x.archiviert).length };
 }
+
+/** B1-r6 (M27) : le segment « Mitteilungen » — les cloches du MA (même source que la pastille : useNotifications) en lignes de la palette. */
+export function mitteilungsZeilen(list = [], jetzt = new Date()) {
+  return (list || []).filter(Boolean).map((n, i) => ({ id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+    zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am }));
+}
