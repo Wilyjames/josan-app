@@ -3,6 +3,9 @@
 //  Les 6 boutons `disabled` sans title (MaHeute.jsx : Zur Unterschrift, Nächste Schicht, Aushang, tâche de la liste ;
 //  HeuteHeld.jsx : Zur Unterschrift, Alles unterschrieben) portent title={cond ? tt("…") : ""}.
 //  Mutant tué : un title retiré → rouge.
+//  FIX-HEUTE (A 16:11Z, viewAs) : les 4 boutons grisés « In dieser Ansicht nicht verfügbar » sont devenus ABSENTS
+//  (heute-viewas-absent.test.jsx) ; restent 3 boutons désactivés à motif (check-in hors du jour ×2, « Alles
+//  unterschrieben ») — compte ÉPINGLÉ exact : un bouton grisé de plus (ou de moins) se décide ici, à la main.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -20,6 +23,6 @@ describe("Heute · chaque bouton désactivé dit pourquoi", () => {
         expect(b, `${f} : ${b.slice(0, 90)}`).toMatch(/\btitle=\{[^}]*tt\(|\btitle=\{tt\(/);
       }
     }
-    expect(n).toBeGreaterThanOrEqual(6);
+    expect(n).toBe(3);
   });
 });

@@ -563,7 +563,7 @@ export const MA_APP_CSS = `
 .maapp .mx-fimg{width:220px;max-width:100%;aspect-ratio:4/3;border-radius:10px;background:var(--mx-linie-stark) center/cover}
 .maapp .mx-lnk{align-self:flex-start;color:var(--mx-gold-tief);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-md)}
 .maapp .mx-comp{display:flex;align-items:center;gap:4px;padding:8px 10px 10px;background:var(--grund);box-shadow:0 -1px 0 var(--linie);flex:none}
-.maapp .mx-comp input{flex:1;min-width:0;height:42px;text-overflow:ellipsis;border-radius:21px;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
+.maapp .mx-comp input{flex:1;min-width:0;height:var(--mx-ziel);text-overflow:ellipsis;border-radius:calc(var(--mx-ziel) / 2);border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);padding:0 14px;font-size:var(--mx-fs-lg);outline:none}
 .maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);border-radius:50%;background:var(--mx-nacht);color:var(--mx-auf-nacht);display:grid;place-items:center;flex:none}
 .maapp .mx-sendb svg{width:18px;height:18px}
 /* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */

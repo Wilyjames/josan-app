@@ -1,0 +1,18 @@
+// FIX-TANK 08.11 (n°8) : les règles de la feuille palette du Beleg (TankBlattBeleg.jsx), sans composant (fast refresh).
+import { tt } from "../../i18n.js";
+import { belegFehlt } from "../kraftstoff/logic.js";
+
+/** Quelle porte la feuille ouvre-t-elle ? « einreichen » (Beleg manquant), « nachreichen » (n°249), sinon null. */
+export function belegModus(a) {
+  if (!a || !a.transaktion) return null;
+  if (belegFehlt(a)) return "einreichen";
+  if (a.beleg && a.beleg.status === "eingereicht") return "nachreichen";
+  return null;
+}
+
+/** Les Schichten que la Tankfüllung a servies (même règle que BelegUpload). */
+export function belegOptionen(a) {
+  const mit = Array.isArray(a.baustellen) ? a.baustellen.filter((b) => b.schichtId) : [];
+  if (mit.length) return mit;
+  return a.schichtId ? [{ schichtId: a.schichtId, baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || tt("Schicht") }] : [];
+}

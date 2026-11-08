@@ -227,7 +227,7 @@ function verschiebe(anker, periode, richtung) {
 }
 
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
-function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
+export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
   return (
     <div data-anker="statistiker-periode" className="st-period">
       <div className="seg">
@@ -261,7 +261,7 @@ const SEAU_WORT = {
 };
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
-function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null }) {
+export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null, ablegen = true }) {   // B.r33 (08.11.2026, R3.3) : exporté pour le Lohn-Monat (LohnkostenAblage.jsx) ; `ablegen` faux = pas de dépôt avant le geste — la Statistik garde son défaut (vrai)
   const lohnZaehlt = useLohnPforte(data);   // LAUF 4 · R2 : la porte de la paie (nur bestätigt)
   const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
     const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) });   // LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
@@ -357,21 +357,21 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
-  const [ablageFehler, setAblageFehler] = useState(null);
+  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null);   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
-    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
+    if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     let vivant = true;
     // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT.
     lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
       .then((r) => {
         if (!vivant) return;
-        setAblageFehler(r.fehler || null);
+        setAblageFehler(r.fehler || null); setAblageStand(r);
         if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
       });
     return () => { vivant = false; };
-  }, [ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
+  }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, ablageFehler }), [fertig, ablageFehler]);
+  return useMemo(() => ({ ...fertig, ablageFehler, ablageStand }), [fertig, ablageFehler, ablageStand]);
 }
 
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).

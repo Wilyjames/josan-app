@@ -7,7 +7,8 @@
 //    bulle reste entier dans #msgs (retourné vers le haut). Échap ferme le menu.
 // ③ COMMANDES (dt svvg) : à 320×568 et 844×390 au toucher et à 1440, les onglets du rail et les boutons de l'en-tête du fil ≥ 44 × 44 ;
 //    la saisie vide, à 320 comme ailleurs : le texte indicatif sur UNE ligne (scrollHeight ≤ clientHeight).
-// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu] ; MUTANT=ziele | hoch | breit (CSS) → le banc doit être rouge ;
+// ④ h5cg (KOMM-11) : cibles des rubriques au toucher, rond ⌃ entier.
+// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg] ; MUTANT=ziele | hoch | breit | h5cg | rond (CSS) → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import { chromium } from "playwright";
@@ -22,6 +23,8 @@ const MUTANT = process.env.MUTANT || "";
 const MUT_CSS = {
   breit: "#komm-maquette.teamapp .reacts button{min-width:var(--tap)!important}",
   ziele: "#komm-maquette.teamapp .chip::after,#komm-maquette.teamapp .rail .rb.sm::after,#komm-maquette.teamapp .reacts button::after{content:none!important}#komm-maquette.teamapp .reacts button,#komm-maquette.teamapp .rail .rb.sm{min-width:0!important;min-height:0!important}",
+  h5cg: "#komm-maquette.teamapp :is(.km-vorschau-btn,.pf-akte,.rolesel,.ib)::after{content:none!important}#komm-maquette.teamapp :is(.tgl,.rq-all,.btn,#text,#lq,.pinbar,input.inp){min-height:0!important;height:32px!important}",
+  rond: "#komm-maquette.teamapp .chead .ib[aria-expanded=true]{background:#ddd!important}",
   hoch: "#komm-maquette.teamapp .km-menu.km-menu-hoch{top:auto!important;bottom:auto!important}#komm-maquette.teamapp .km-menu{max-height:none!important}",
 };
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -108,6 +111,46 @@ try {
     if (!ta2) rot.push({ g, was: "saisie", art: "fehlt" });
     else if (ta2.sh > ta2.ch + 1) rot.push({ g, was: "texte indicatif", art: "deux-lignes", sh: ta2.sh, ch: ta2.ch });
     console.log(`③ ${g} : rail ${rail.length} + en-tête ${kopf.length} commandes, ${[...rail, ...kopf].filter((z) => z.daneben.length).length} sous 44 ; saisie vide ${ta2 ? ta2.sh + "/" + ta2.ch : "?"}`);
+    await ctx.close();
+  }
+  // ④ KOMM-11 · R3 / h5cg (C css2 chni, dt f78j) : au toucher, 320×568 et 844×390, chaque cible des rubriques ≥ 44 (les 9 points) —
+  // Neuer Chat, menu de la liste, recherche ; « Alle gelesen », Vorschau ; interrupteurs et Archivierte ; Erinnern ; Aktionen ; Profil
+  // (Foto hochladen, OK, statuts, sélecteur, Info-Text) ; saisie et barre épinglée du fil. Et le rond de ⌃ (en-tête ouvert) est un disque
+  // ENTIER (dessiné dans la cible, pas raboté par la barre épinglée). Mutants h5cg, rond.
+  if (!NUR || NUR === "h5cg") for (const [w, h] of [[320, 568], [844, 390]]) {
+    const { ctx, pa } = await team(w, h, true);
+    const g = `${w}x${h} toucher`;
+    const RUBRIKEN = [
+      ["chats", '#komm-maquette [aria-label="Neuer Chat"], #komm-maquette [data-anker="team.links.menue"], #komm-maquette #lq'],
+      ["bell", '#komm-maquette [data-anker="team.bell.alle"], #komm-maquette [data-anker="team.push.vorschau"]'],
+      ["set", "#komm-maquette .tgl"],
+      ["outbox", '#komm-maquette [data-anker^="team.anf.erinnern"]'],
+      ["post", '#komm-maquette [data-anker^="team.post.aktionen"]'],
+      ["me", '#komm-maquette .btn, #komm-maquette [data-anker^="team.me.info"], #komm-maquette [data-anker="team.me.profil"], #komm-maquette input.inp'],
+    ];
+    let n = 0;
+    for (const [r, sel] of RUBRIKEN) {
+      await klick(pa, "team.rail." + r); await pa.waitForTimeout(500);
+      const z = await pa.evaluate(CIBLE, [sel, PUNKTE]);
+      if (!z.length) rot.push({ g, was: "h5cg " + r, art: "fehlt" });
+      n += z.length;
+      for (const x of z) if (x.daneben.length) rot.push({ g, was: "h5cg " + r + " " + x.was, art: "cible<44", box: x.box, daneben: x.daneben.slice(0, 2) });
+    }
+    await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(800);
+    const f = await pa.evaluate(CIBLE, ['#komm-maquette #text, #komm-maquette [data-anker="team.pin"]', PUNKTE]);
+    if (f.length < 2) rot.push({ g, was: "h5cg faden", art: "fehlt", n: f.length });
+    for (const x of f) if (x.daneben.length) rot.push({ g, was: "h5cg faden " + x.was, art: "cible<44", box: x.box, daneben: x.daneben.slice(0, 2) });
+    if (await pa.$eval('#komm-maquette [data-anker="team.kopf.umschalten.faden"]', (e) => e.getAttribute("aria-expanded") !== "true").catch(() => false)) { await klick(pa, "team.kopf.umschalten.faden"); await pa.waitForTimeout(400); }
+    const rd = await pa.evaluate(() => { const e = document.querySelector('#komm-maquette [data-anker="team.kopf.umschalten.faden"]'); if (!e) return null;
+      const cs = getComputedStyle(e), b = e.getBoundingClientRect(), p = document.querySelector('#komm-maquette [data-anker="team.pin"]'), pb = p && p.getClientRects().length ? p.getBoundingClientRect() : null;
+      const flaeche = cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
+      const px = (cs.backgroundImage.match(/[\d.]+px/g) || []).map(parseFloat);
+      const radius = flaeche ? Math.min(b.width, b.height) / 2 : (cs.backgroundImage.includes("radial-gradient") && px.length ? Math.max(...px) : 0);
+      const unten = b.top + b.height / 2 + radius;
+      return { offen: e.getAttribute("aria-expanded"), flaeche, radius, frei: pb ? pb.top - unten : 99 }; });
+    if (!rd || rd.offen !== "true") rot.push({ g, was: "rond ⌃", art: "fehlt" });
+    else if (rd.flaeche || !rd.radius || rd.radius > 20 || rd.frei < 1) rot.push({ g, was: "rond ⌃", art: "rabote", sur: JSON.stringify(rd) });
+    console.log(`④ ${g} : ${n + f.length} cibles des rubriques et du fil ; rond ⌃ ${rd ? (rd.radius || "?") + " px de rayon, " + Math.round(rd.frei) + " px libre" : "?"}`);
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {
