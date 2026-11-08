@@ -1,0 +1,124 @@
+# KOMM — Team remplace Showroom et Mitteilungen (côté Dispo) ; Anträge reste
+
+Branche `claude/komm-cablage`, partie de `coord/hotfix-accueil` e8154a83a5. Coordinatrice : A.
+
+## Périmètre (Wilfrid, 08.11, messages directs dans la fenêtre KOMM)
+- « dans le module Kommunikation tu ne reprends que l'onglet Team » ;
+- « tu remplaces Showroom, Mitteilungen et Anträge par Team ; le reste, c'est la version actuellement en ligne qui continue » ;
+- « WhatsApp, Durchführung et Abwesenheiten restent comme en production » ; la maquette en porte une autre version : « n'y touche pas, je ne veux pas de cette nouvelle version, concentre-toi juste sur Team ».
+- Bestätigungen : la version en ligne, intacte.
+- 00:42Z : « bon, Anträge peut rester également » → Anträge garde SA carte et son écran de prod ; Team = « Chats · Mitteilungen » (t1b).
+
+## Inventaire maquette ↔ prod (Team seulement)
+| Maquette | Prod | Statut | Porte réelle |
+|---|---|---|---|
+| 10-Team : bande Ressort à 5 cartes (Team, WhatsApp, Bestätigungen, Durchführung, Abwesenheiten), Team = « Chats, Mitteilungen und Anträge. » | bande à 7 cartes (msgs, wa, unbest, durchfuehrung, antr, abwesenheiten, showroom) | FAIT (t1) | `go(view)`, même chemin que le menu |
+| Team = le chat seul, pleine page | `TeamChat` (vue `showroom`) | EXISTE | DispoTeamPanel, TeamGruppen, AlleMitarbeiterKanal (lots team-chat, inchangés ici) |
+| Mitteilungen dans Team | vue `msgs` (MitteilungenZentrale, DispoChatFaeden, DispoPosteingang, MsgsView) | FAIT (t1) : onglet « Mitteilungen » de Team | l'écran `msgs` tel quel (aucune ligne changée) |
+| Anträge | vue `antr` (Antraege, SonstigeAntraegeBereich) | RESTE (t1b, Wilfrid 00:42Z) : sa propre carte, écran de prod | l'écran `antr` tel quel (aucune ligne changée) |
+| Menu : une entrée Kommunikation | déjà ainsi (tête de Zentrale) | EXISTE | `menueZentrale` ; pastille = somme de tous les écrans, msgs et antr compris |
+| team-app : rail Aufgaben, Anforderungen, Status 24 h, sondage/Termin en DM/groupe, modifier/épingler un message | — | HORS PÉRIMÈTRE de KOMM | lots team-chat phase 2 / ma-chat-* (serveur à numéroter par A) |
+| team-app : vue « Mitarbeiter-Handy » | simulation de l'app MA | HORS PÉRIMÈTRE | l'app MA a sa propre mise à jour (ma-v22) |
+
+## Ce qui ne change pas
+Aucune ligne d'App.jsx ni de roles.js ; aucun SQL ; aucun droit : les onglets suivent le menu filtré du profil
+(Anträge n'apparaît qu'aux profils qui ont `antr`). Les liens profonds (cloche `{view:"msgs",konvId}`, cockpit
+`goto("antr")`) arrivent sur le même écran, désormais sous l'onglet Team correspondant.
+
+## État
+- t1 : bande + onglets Team, banc `komm-team-ersetzt` (15 cas, ROUGE sur e8154a83a5, VERT ici), banc responsive `scripts/v10/komm-team-groessen.mjs`.
+- t1 RENDU : responsive 0 défaut sur 15 tailles × 4 écrans (Team, Mitteilungen, Anträge, WhatsApp) ; fusion prod fa52d75a50.
+- t1b (KOMM-3) : Anträge redevient une carte (ordre de prod, entre Durchführung et Abwesenheiten), bande à 6 cartes, onglets Team « Chats · Mitteilungen » ; pastille : `menueZentrale` compte toujours `antr` et `zentraleZiel` y mène. Banc `komm-team-ersetzt` 18 cas (7 ROUGES sur 4235f3dd25, VERTS ici) ; responsive 0 défaut sur 15 tailles × 4 écrans (Team, Mitteilungen, Anträge hors Team, WhatsApp) ; prod coord/hotfix-accueil fa52d75a50 déjà fusionnée.
+- t1c (KOMM-3, renvoi de C sur 4235f3dd25) : prod 06626b3822 fusionnée. K1 (C.rel-k4) : Team = le chat seul — « Team online » (DispoTeamLeiste) se tait sur Team, le bandeau des notifications et les Gruppen passent dans la colonne liste (DispoTeamPanel seiteKopf/seiteFuss) ; B1 (C.rel-css) : barre d'onglets SOUS les cartes (flex-wrap, 100 %), un libellé = une ligne. Banc komm-team-groessen : + lignes par onglet (Range.getClientRects), onglets sous les cartes, rien entre bande et chat, chat ≥ 240 px au premier écran (toute taille ≥ 700 px de haut, dont 390 et 1440) — 108 défauts avant, 0 après. Garde ⑥ de ma-chat-sprache-ui réduit à dispoteam/audio + DispoChatFaeden (commit séparé 3a54f2b741, accord de A).
+
+## Showroom (question de A)
+La vue `showroom` EST Team : le menu la nomme « Team » (App.jsx:3459) et elle monte `TeamChat` (App.jsx:6136) depuis
+le lot team-chat du 07.11. L'id ne change pas : tout lien profond `showroom`, toute pastille et les droits (`showroom`
+dans DISPO_ALLOW de chaque profil Dispo) mènent au chat Team, onglet « Chats ». Aucun accès retiré. Les anciens posts
+`state:showroom` sont gardés et ne sont plus affichés (DÉCISION #48 de TEAM-CHAT-ECARTS.md, toujours ouverte).
+
+## team-app ↔ chat Team Dispo en prod (mesuré sur fa52d75a50) — pour B, phase 2
+| Fonction team-app | Prod (dispoteam, TeamGruppen, AlleMitarbeiterKanal) |
+|---|---|
+| DM, « Ganzes Team », groupes (créer, renommer, membres, image, types Allgemein/Unterweisung/Projekt) | EXISTE |
+| Lesebestätigung → Nachweis (groupe Unterweisung) | EXISTE (team_gruppen) |
+| « Alle Mitarbeiter » | EXISTE (team_alle) |
+| Types Nachricht / Frage / Aufgabe / Empfehlung / Verweis / Erinnerung, Dringend | EXISTE en DM ; en groupe : DÉCISION #14 (refusés par dispo_gruppe_senden) |
+| Réactions, citer, coches de lecture, « schreibt … », audio, pièces jointes, mise en forme, recherche de liste, puces | EXISTE |
+| Info personnelle (Verfügbar, Auf der Baustelle…) | EXISTE (MeinStatus) |
+| Sourdine | EXISTE (groupe) ; DM : MANQUE |
+| Rail **Aufgaben** (liste « Für mich / Von mir vergeben / An Abteilungen ») | MANQUE dans Team (l'écran Meine Aufgaben existe ; `todo/teamAufgabe.js` est pur, pas câblé) |
+| Rail **Anforderungen** (« Anforderung an Mitarbeiter », relances, frist) | MANQUE |
+| Rail **Mitteilungen** (cloche filtrée Alle/Ungelesen/Erwähnungen/Aufgaben) | MANQUE dans Team (la cloche de l'en-tête existe) ; cloche « Erwähnung » : MANQUE (serveur) |
+| Rail **Postfach** (Abteilungs-Post + Posteingang MA) | dans l'onglet Mitteilungen (DispoPosteingang) — pas dans la liste des chats |
+| Rail **Anträge** dans le chat (cartes à décider) | dans l'onglet Anträge (écran de prod) — pas dans la liste des chats |
+| **Status 24 h** (stories) | MANQUE (serveur, P2-6) |
+| **Sondage** et **Termin** (RSVP) en DM / groupe Dispo | MANQUE (existent seulement dans les fils MA : ma_chat_umfragen) |
+| **Épingler** un message, **Modifier** (fenêtre), **Transférer**, **Contact** | MANQUE (P2-4, P2-3 DÉCISION, P2-8) |
+| **Markieren** (étoile), **Archiver** un chat, **fond** du fil, supprimer pour moi | MANQUE (UI, cet appareil) |
+| Sélecteur @-mention, appareil photo (`capture`), recherche dans un fil | MANQUE (UI) |
+| Baustellen-Chats dans la liste, « Vor Ort n/m » (check-in) | MANQUE dans Team (les fils de chantier sont dans l'onglet Mitteilungen, DispoChatFaeden) |
+| Fiche MA « Aktionen » : corriger un check-in, Abwesenheit, Dokument/Schulung anfordern | MANQUE dans Team (les gestes existent dans leurs écrans) |
+| Schwarzes Brett comme chat | dans l'onglet Mitteilungen (MitteilungenZentrale) |
+
+## KOMM-2 — fonctions team-app côté client (ordre de A, 08.11) — REPRISE
+Branche `claude/komm-cablage-2`, partie de 4235f3dd25. Classement (a)/(b) envoyé à A ; (b) part chez B.
+Règles : un écran/une fonction par tête ; mêmes portes (vitest dossiers + large, eslint 0, liens --plan --controle 0,
+refus-motif-leer 0, artefacts régénérés, banc 320 px) ; App.jsx/roles.js sur jeton seulement ; pas de SQL.
+Aucune branche en cours ne touche `src/modules/dispoteam` (vérifié : team-chat-phase2 0 fichier src, ma-chat-termin
+= chat MA seul, ma-v22-dispo = MaStunden).
+
+Têtes prévues (a), dans l'ordre :
+1. **Anforderungen** dans Team : liste (X von Y, offen/überfällig, relances), « Erinnern », « Alle Überfälligen
+   erinnern », « Zurückziehen » (expéditeur), nouvelle Anforderung (7 types, frist obligatoire, destinataires MA).
+   Porte : `anforderungenRepository` (src/modules/anforderungen/index.js) → RPC team_anforderung_* (20261108203000, posée).
+   Accès sans App.jsx : onglets « Aufgaben » / « Anforderungen » de la bande = `go("showroom")` + petit magasin de module
+   (useSyncExternalStore) lu par TeamChat pour choisir le panneau.
+2. **Aufgaben** dans Team : Für mich / Von mir vergeben / An Abteilungen / Alle — porte todo (koordination
+   `todoFehler`, `koordinationRepository.todoSpeichern`, `todo/teamAufgabe.js`, `useMeineTodos`).
+3. Composer : **recherche dans un fil**, **sélecteur @** (insère @Nom, l'affichage existe), **caméra** (`capture` sur
+   l'envoi de pièce jointe existant), **transférer en copie** (nouveau message, sans marqueur).
+4. Réglages de l'appareil (préfixe `josan.dispoteam.`) : **étoile**, **archiver**, **fond**, **supprimer pour moi**.
+5. **Chantiers dans la liste** (DispoChatFaeden / chat:konv) + **« Vor Ort n/m »** (`ma_status_lesen`, profils
+   schreiben.plan) + **sondage dans les chats de chantier** (`umfragenRepository`, clé chat:konv).
+6. **Fiche MA « Aktionen »** : corriger un check-in (`sonstigeAntraegeRepository.checkinKorrigieren`, motif obligatoire),
+   Anforderung Dokument (tête 1).
+
+## KOMM-2 — état (KOMM-3)
+- t1 Anforderungen (0b2d129a23), refusionnée sur fdec110807 : le rail de Team (Chats · Anforderungen) est en tête de la
+  COLONNE LISTE (K1 : rien au-dessus du chat) ; le panneau Anforderungen remplace la liste (DispoTeamPanel `seiteInhalt`),
+  la conversation ouverte reste montée. Porte : anforderungenRepository → team_anforderung_* (20261108203000, posée).
+  Hors session (dev), le panneau dit « gerade nicht lesbar » — rien n'est inventé. Banc dispo-anforderungen ; responsive 0 défaut.
+- t2 Aufgaben : rail « Chats · Aufgaben · Anforderungen » ; panneau = la liste du module (useMeineTodos, même cache que
+  koordination), filtres Für mich · Von mir vergeben · An Abteilungen · Alle ; statut/retard/tri lus dans le module ;
+  « Für meine Abteilung übernehmen » = fuerAbteilungUebernehmen → todoSpeichern (porte todoFehler) ; lien « Im Modul
+  Aufgaben öffnen » seulement si le profil a `todos`. Porteur = adresse en minuscules (comme la vue `todos` d'App.jsx).
+
+## PASSATION KOMM-3 → KOMM-DESIGN (08.11, ~01:35Z)
+Méthode changée par Wilfrid : la maquette (coord/uebergabe, maquettes/kommunikation/) transposée TELLE QUELLE, puis branchée.
+Têtes en relecture (logique seule, non déployées) : claude/komm-cablage fdec110807 (Anträge reste, K1, B1),
+claude/komm-cablage-2 (t1 Anforderungen, t2 Aufgaben ; cette passation par-dessus). Tête 3 non commencée.
+
+### Branchements réutilisables (côté client, serveur déjà posé)
+- Bande / onglets : `gemeinsam/zentralen.js` (`zentraleSicht`, `TEAM_KOPF="showroom"`, `TEAM_WORT`, `menueZentrale`, `zentraleZiel` = pastille) ; `ZentraleBand.jsx` (`go(view)`).
+- Chat Team : `dispoteam/components/TeamChat.jsx` (monté par App.jsx:6136, props account/drole/dispoProfiles/dispoMsgs/go/data) ;
+  `DispoTeamPanel.jsx` modus="tab" (`TeamListe`, `Gespraech`, `Blase`, `TextMitFormat`, `MeinStatus` ; slots `seiteKopf`/`seiteInhalt`/`seiteFuss`) ;
+  `dispoteam/hooks.js` `useDispoPraesenz`, `useDispoGruppe` ; `dispoteam/logic.js` (`teamListe`, `faden`, `anzeigeName`, `em`, `ungelesenJeAbsender`, `dispoTeamOeffnen`) ;
+  `nachrichtenRepository.js` ; groupes `chat/components/TeamGruppen.jsx` ; « Alle Mitarbeiter » `chat/components/AlleMitarbeiterKanal.jsx` ; `TeamPushHinweis.jsx`.
+- « Team online » : `DispoTeamLeiste.jsx` (App.jsx:5719, se tait sur Team depuis K1).
+- Anforderungen : `anforderungen/index.js` `anforderungenRepository` (stellen/lesen/erinnern/zurueckziehen → team_anforderung_*, 20261108203000) ;
+  `anforderungen/dispoAnsicht.js` (vue pure) ; `components/DispoAnforderungen.jsx`.
+- Aufgaben : `todo/hooks.js` `useMeineTodos` (cache ["koordination"], `todoSpeichern`) ; `todo/teamAufgabe.js` (`fuerAbteilungUebernehmen`, `teamAufgabeAusNachricht`, `TEAM_ABTEILUNGEN`) ;
+  `todo/teamAufgabenAnsicht.js` ; `koordination/logic.js` (`statusInfo`, `istUeberfaellig`, `todosSortiert`, `massgeblicheFrist`).
+- Données MA : `data.stammdaten.mitarbeiter` ({id,name,aktiv}) ; droits : `DISPO_ALLOW[drole]` (lecture seule).
+
+### Pièges
+- Porteur d'une Aufgabe = ADRESSE en minuscules (App.jsx `todos` : kontoId = emLow(email)), pas account.id.
+- `istOffen` de koordination n'est pas exporté (copie gardée par un banc dans team-aufgaben).
+- `.dt-tab-rahmen>.alle-kanal` (dispoTeam.js) : sélecteurs enfant direct — ne pas envelopper le contenu de TeamChat.
+- `.zentrale` est une rangée flex (zentraleV2/modulPremium) : une barre ajoutée se pose À CÔTÉ sans `flex-wrap` + `flex:1 0 100%`.
+- Garde ⑥ de chat/__tests__/ma-chat-sprache-ui : réduit à dispoteam/audio + DispoChatFaeden (3a54f2b741) ; tout autre garde « dispoteam inchangé » est à vérifier.
+- `react-refresh/only-export-components` : une constante exportée hors d'un fichier de composant (cf. teamRail.js).
+- Mode dev `?dev=dispo` : pas de session Supabase → les RPC échouent ; le panneau doit le DIRE (« gerade nicht lesbar »).
+- Bancs : komm-team-ersetzt (règles de la bande), komm-team-groessen (15 tailles, lignes par onglet, chat au premier écran) — à refaire selon la maquette si elle diffère (la maquette gagne).
+- vitest sur tout `src` : > 30 min (4875 fichiers) ; 12 rouges préexistants sur la prod (audit-schirm-rendu, charte4b.sweep-29-09, lauf4/kontrollen).

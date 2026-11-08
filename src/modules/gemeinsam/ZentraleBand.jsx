@@ -54,5 +54,15 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
             </span>
           </button>))}
       </nav>
+      {z.team && (
+        // KOMM 08.11 (Wilfrid) : « Team » remplace Showroom et Mitteilungen (Anträge garde sa carte) —
+        // leurs écrans s'ouvrent ici, comme onglets de Team ; même `go`, mêmes droits (seuls les écrans du menu).
+        <nav className="zentrale-team" data-anker={`zentrale.${z.id}.team`} aria-label={tt("Team")}>
+          {z.team.map((t) => (
+            <button key={t.view} type="button" className={"zentrale-team-reiter" + (t.an ? " an" : "")} aria-current={t.an ? "page" : undefined}
+              data-anker={`zentrale.${z.id}.team.${t.view}`} onClick={() => { if (!t.an && typeof go === "function") go(t.view); }}>
+              {tt(t.label)}
+            </button>))}
+        </nav>)}
     </section>);
 }
