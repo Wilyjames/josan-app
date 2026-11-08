@@ -60,9 +60,7 @@
       "spalte:team_reaktionen.emoji"
     ],
     "20261108260800": [
-      "funktion:team_drole_label(p_drole text)",
-      "koerper:team_alle_lesen(p_seit timestamp with time zone)",
-      "koerper:team_drole_label(p_drole text)"
+      "koerper:team_alle_lesen(p_seit timestamp with time zone)"
     ],
     "20261108260900": [
       "koerper:team_alle_lesen(p_seit timestamp with time zone)"

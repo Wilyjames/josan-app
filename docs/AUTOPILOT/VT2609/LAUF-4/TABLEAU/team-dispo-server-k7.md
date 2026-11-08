@@ -34,14 +34,14 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 | e | 260500 | dispo_gruppe_senden : + frage / aufgabe / erinnerung (champs vérifiés, aufgabe = sonder.aufgabe_geben) | team-dispo-server-k7/gruppe-arten-pglite 10/10, 4 mutants | 8 rouges sans 260500 |
 | c | 260600 | team_alle_nachrichten + art/dringend/frist ; team_alle_senden(id, jsonb) ; team_alle_erledigt + team_alle_erledigt_setzen ; team_alle_lesen typé | team-dispo-server-k7/alle-typisiert-pglite 9/9, 4 mutants | 9 rouges sans 260600 |
 | b | 260700 | team_reaktion_* : clé 'team:alle' (porte team_alle_mitglied) ; retrait Alle = emoji null | team-dispo-server-k7/reaktion-alle-pglite 8/8, 4 mutants | 7 rouges sans 260700 |
-| a | 260800 | team_drole_label (copie de DROLE_LABEL) ; team_alle_lesen + rolle (Dispo) / funktion (1re de la fiche Stammdaten, MA) | team-dispo-server-k7/alle-rolle-pglite 8/8, 3 mutants | 8 rouges sans 260800 |
+| a | 260800 | team_alle_lesen + drole (code, Dispo ; le client l'écrit avec DROLE_LABEL) / funktion (1re de la fiche Stammdaten, MA) | team-dispo-server-k7/alle-rolle-pglite 7/7, 3 mutants | 6 rouges sans 260800/260900 |
 | d | 260900 | team_alle_lesen + leser (nombre de lecteurs de MES messages, l'auteur exclu, jamais qui) | team-dispo-server-k7/alle-leser-pglite 5/5, 2 mutants | 5 rouges sans 260900 |
 | f | 260950 | team_gruppen_meine : letzte.wer/mein + ungelesen ; table team_gruppen_gelesen (repère « lu jusqu'à », classe betrieb) + team_gruppe_gelesen_setzen | team-dispo-server-k7/gruppen-liste-pglite 8/8, 3 mutants | 8 rouges sans 260950 |
 | g | 260960 | dispo_status_lesen() : la LECTURE du statut choisi (écriture = dispo_status_setzen 150050, existante) pour les membres actifs de la Dispo ; expiré caché ; jamais d'e-mail | team-dispo-server-k7/dispo-info-status-garde-pglite 8/8, 4 mutants | 4 rouges sans 260960 |
 
 ## Décidé (pas demandé)
 - f : un repère « lu jusqu'à » par membre et groupe (avance seulement, pas de DELETE, pas de cascade) ; ungelesen part de mon entrée (m.seit) ; offen reste les confirmations.
-- a : la funktion d'un MA est montrée à tout membre du fil, comme son prénom (étiquette de poste, D6) ; rien d'autre de la fiche. t2i : la liste des clés d'un message Dispo gagne « rolle ».
+- a : la funktion d'un MA est montrée à tout membre du fil, comme son prénom (étiquette de poste, D6) ; rien d'autre de la fiche. t2i : la liste des clés d'un message Dispo gagne « drole ». CORRIGÉ : plus de team_drole_label (des noms de rôle en dur en SQL faisaient rougir rechte/rollen-inventar-wache, et doublaient roles.js) ; le serveur rend le code.
 - b : clé dédiée 'team:alle' dans team_reaktionen (pas de table neuve) ; AUCUN DELETE neuf : sur Alle, le retrait met emoji à null (colonne rendue nullable) ; le DELETE de 203100 pour chat:konv est recopié inchangé. Les portes team_alle_mitglied et team_dispo_konto/team_ma_konto ont les mêmes règles : mutants R1/R4 retirent les deux.
 - c : « erledigt » personnel et définitif (consigne à chacun ; décocher = DELETE) ; droits inchangés, tout membre peut envoyer Erinnerung/Dringend (D6), aucun push (décision 202200). L'ancienne team_alle_senden(id, text) reste.
 - e : sichtbarAb = instant affiché, la carte n'est pas cachée avant (pas de réécriture de dispo_gruppe_lesen, que 260400 réécrit ailleurs) ; pas de réponse de groupe ni d'« erledigt » de groupe (le manque dit « accepte »).
@@ -57,3 +57,4 @@ Ordre : e, c, b, a, d, f, g. Constat lu (jamais fusionné) : KOMM.md sur claude/
 - 08.11 : a vert (260800) ; t2i aligné (+ rolle) ; m02 vert.
 - 08.11 : d vert (260900) ; m02 vert.
 - 08.11 : f vert (260950) ; m02 vert ; wache1 = les 8 tables de la base.
+- 08.11 : base 9f5a2c069c fusionnée (CSS seul). a corrigé : code du drole au lieu du libellé (rechte vert).

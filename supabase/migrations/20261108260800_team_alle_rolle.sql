@@ -3,57 +3,28 @@
 -- team_alle_lesen rend le RÔLE de l'auteur (08.11.2026 ; manque n° 1 de
 -- KOMM-DESIGN-4, « Geschäftsführung », « Sakra » ; plage 260500-260999).
 -- =============================================================================
--- QUOI (rejouable) :
---  ① team_drole_label(drole) : le libellé du drole, copie MOT POUR MOT de
---     DROLE_LABEL (src/lib/roles.js) ; null pour un drole inconnu. Pur
---     (immutable), jamais pour anon ni authenticated (service_role seul).
---  ② team_alle_lesen — version 260600 + une clé :
---     · auteur Dispo        → rolle    = team_drole_label(profiles.drole) ;
---     · auteur Mitarbeiter  → funktion = la 1re entrée de funktionen de SA fiche
---       app:stammdaten (profiles.mitarbeiter_id = fiche.id), 40 caractères au
---       plus, telle que stockée (« SAKRA ») ; le client la met en forme.
---     Rien d'autre de la fiche (ni tel, ni e-mail, ni id) ; clé absente quand
---     on ne sait pas. Un message retiré garde son auteur et donc son rôle,
---     comme son « wer ».
+-- QUOI (rejouable) : team_alle_lesen — version 260600 + une clé :
+--  · auteur Dispo        → drole    = le CODE du drole (profiles.drole, forme
+--    [a-z_]{1,40}) ; le client l'écrit avec DROLE_LABEL (src/lib/roles.js :
+--    chefin → « Geschäftsführung ») ;
+--  · auteur Mitarbeiter  → funktion = la 1re entrée de funktionen de SA fiche
+--    app:stammdaten (profiles.mitarbeiter_id = fiche.id), 40 caractères au
+--    plus, telle que stockée (« SAKRA ») ; le client la met en forme.
+--  Rien d'autre de la fiche (ni tel, ni e-mail, ni id) ; clé absente quand on
+--  ne sait pas. Un message retiré garde son auteur, donc son rôle (comme « wer »).
 --
--- DÉCIDÉ (pas demandé) : la funktion d'un MA est montrée à tout membre du fil,
---  comme son prénom (« wer ») : c'est une étiquette de poste, pas une donnée de
---  santé ni de paie, et le fil Alle est ouvert à toute l'entreprise (D6). Le
---  libellé est copié de roles.js (le banc vérifie l'égalité), roles.js n'est
---  pas touché.
--- DROITS : team_alle_lesen inchangée en droits (même porte team_alle_mitglied) ;
---  team_drole_label neuve, fermée (service_role). Aucune table, aucun DELETE.
--- ROLLBACK : rejouer team_alle_lesen de 20261108260600 ;
---   drop function if exists public.team_drole_label(text);
+-- DÉCIDÉ (pas demandé) :
+--  · le CODE et pas le libellé : copier DROLE_LABEL en SQL mettrait des noms de
+--    rôle en dur côté serveur (garde rechte/rollen-inventar-wache) et ferait
+--    deux sources du même libellé ; le client a déjà la table.
+--  · la funktion d'un MA est montrée à tout membre du fil, comme son prénom
+--    (« wer ») : c'est une étiquette de poste, pas une donnée de santé ni de
+--    paie, et le fil Alle est ouvert à toute l'entreprise (D6).
+-- DROITS : team_alle_lesen inchangée en droits (même porte team_alle_mitglied).
+--  Aucune table, aucune fonction neuve, aucun DELETE.
+-- ROLLBACK : rejouer team_alle_lesen de 20261108260600.
 -- Banc : src/__tests__/team-dispo-server-k7/alle-rolle-pglite.test.js.
 -- =============================================================================
-
-create or replace function public.team_drole_label(p_drole text)
-returns text
-language sql
-immutable
-set search_path = ''
-as $$
-  select case btrim(coalesce(p_drole, ''))
-    when 'master' then 'Administrator'
-    when 'chefin' then 'Geschäftsführung'
-    when 'teamleiter' then 'Teamleiter'
-    when 'einsatzleiter' then 'Einsatzleitung'
-    when 'statistiker' then 'Statistiker'
-    when 'kraftstoff' then 'Kraftstoff'
-    when 'fuhrpark' then 'Fuhrpark'
-    when 'verwaltung' then 'Verwaltung'
-    when 'lohn' then 'Lohnbuchhaltung'
-    when 'material' then 'Materialwirtschaft'
-    when 'lnb' then 'LN-Management'
-    when 'projektmanager' then 'Projektmanager'
-    when 'unterkunft' then 'Unterkunft'
-    when 'fahrgemeinschaft' then 'Fahrgemeinschaft'
-    when 'qm' then 'Qualitätsmanagement'
-  end;
-$$;
-revoke all on function public.team_drole_label(text) from public, anon, authenticated;
-grant execute on function public.team_drole_label(text) to service_role;
 
 -- team_alle_lesen — version 20261108260600 + ROLLE (Dispo) / FUNKTION (Baustelle).
 create or replace function public.team_alle_lesen(p_seit timestamptz default null)
@@ -91,9 +62,9 @@ begin
                   'erledigt', exists (select 1 from public.team_alle_erledigt e where e.nachricht_id = n.id and e.profil = ich))
                 else '{}'::jsonb end
              || case when n.dringend then jsonb_build_object('dringend', true) else '{}'::jsonb end
-             -- 260800 (y6dp a) : le rôle de l'auteur — le libellé du drole (Dispo), la 1re funktion de la fiche (Baustelle).
-             || case when p.role::text = 'disposition' and public.team_drole_label(p.drole) is not null
-                       then jsonb_build_object('rolle', public.team_drole_label(p.drole))
+             -- 260800 (y6dp a) : le rôle de l'auteur — le code du drole (Dispo), la 1re funktion de la fiche (Baustelle).
+             || case when p.role::text = 'disposition' and btrim(coalesce(p.drole, '')) ~ '^[a-z_]{1,40}$'
+                       then jsonb_build_object('drole', btrim(p.drole))
                      when p.role::text = 'mitarbeiter' and f.funktion is not null
                        then jsonb_build_object('funktion', f.funktion)
                      else '{}'::jsonb end

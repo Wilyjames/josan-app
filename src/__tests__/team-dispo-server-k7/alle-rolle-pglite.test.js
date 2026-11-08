@@ -2,10 +2,10 @@
 //  08.11.2026 · LAUF 4 · B.k7-s — lot y6dp (A), point a — 20261108260800 :
 //  team_alle_lesen rend le rôle de l'auteur, sous un vrai Postgres (PGlite),
 //  monde team-chat-t2.
-//  ① auteur Dispo → rolle = le libellé de DROLE_LABEL (roles.js), pour les 15 droles
+//  ① auteur Dispo → drole = le code de son drole ; le client l'écrit avec DROLE_LABEL (roles.js), pour les 15
 //  ② auteur MA → funktion = la 1re funktion de SA fiche ; rien d'autre de la fiche
 //  ③ fiche sans funktion, fiche absente, Stammdaten illisible → clé absente, pas d'erreur
-//  ④ droits : team_drole_label fermée ; non-membre null
+//  ④ droits : non-membre null ; un drole hors forme n'est pas rendu
 //  Mutants à la fin (chacun tué). Rouge sans 260800. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -34,27 +34,22 @@ const alle = async (wer = "ma2") => (await als(db, wer, async () => (await eins(
 const msg = async (id, wer) => (await alle(wer)).nachrichten.find((m) => m.id === id);
 
 describe("Alle · le rôle de l'auteur", () => {
-  it("① auteur Dispo : rolle = DROLE_LABEL, pour chacun des 15 droles", async () => {
+  it("① auteur Dispo : drole = son code, que DROLE_LABEL écrit, pour chacun des 15 droles", async () => {
     expect(DROLES.length).toBe(15);
     for (const d of DROLES) {
       const m = await msg("ro-" + d);
       const drole = (await eins(db, "select drole from public.profiles p join public.team_alle_nachrichten n on n.von = p.id where n.id = $1", ["ro-" + d])).drole;
-      expect(m.rolle, d).toBe(DROLE_LABEL[drole]);
+      expect(m.drole, d).toBe(drole);
+      expect(DROLE_LABEL[m.drole], d).toBeTruthy();
       expect(m.funktion).toBeUndefined();
     }
-    expect((await msg("ro-chefin")).rolle).toBe("Geschäftsführung");
-  });
-
-  it("① le libellé du serveur = DROLE_LABEL de roles.js, mot pour mot, et null pour l'inconnu", async () => {
-    for (const [k, v] of Object.entries(DROLE_LABEL)) expect((await eins(db, "select public.team_drole_label($1) l", [k])).l, k).toBe(v);
-    expect((await eins(db, "select public.team_drole_label('zauberer') l")).l).toBe(null);
-    expect((await eins(db, "select public.team_drole_label(null) l")).l).toBe(null);
+    expect(DROLE_LABEL[(await msg("ro-chefin")).drole]).toBe("Geschäftsführung");
   });
 
   it("② auteur MA : funktion = la 1re de SA fiche ; ni tel, ni e-mail, ni id de fiche", async () => {
     const a = await msg("ro-anna");
     expect(a).toMatchObject({ wer: "Anna", seite: "baustelle", funktion: "SAKRA" });
-    expect(a.rolle).toBeUndefined();
+    expect(a.drole).toBeUndefined();
     const r = JSON.stringify(await alle());
     expect(r).not.toMatch(/0151|@|anna-a|Bauhelfer/);
   });
@@ -67,14 +62,16 @@ describe("Alle · le rôle de l'auteur", () => {
     expect((await msg("ro-anna")).funktion).toBeUndefined();
     await stamm("kein json {");
     expect((await msg("ro-anna")).funktion).toBeUndefined();
-    expect((await msg("ro-chefin")).rolle).toBe("Geschäftsführung");
+    expect((await msg("ro-chefin")).drole).toBe("chefin");
     await stamm(SD([{ id: "anna-a", name: "Anna Arndt", funktionen: ["  " + "x".repeat(50)] }]));
     expect((await msg("ro-anna")).funktion).toBe("x".repeat(40));
   });
 
-  it("④ droits : team_drole_label fermée ; non-membre null", async () => {
-    expect(await eins(db, `select has_function_privilege('anon', 'public.team_drole_label(text)', 'execute') n,
-      has_function_privilege('authenticated', 'public.team_drole_label(text)', 'execute') a`)).toEqual({ n: false, a: false });
+  it("④ droits : non-membre null ; un drole hors forme n'est pas rendu", async () => {
+    const tl = (await eins(db, "select id from public.profiles where drole = 'teamleiter' limit 1")).id;
+    await db.query("update public.profiles set drole = $1 where id = $2", ["Team Leiter<script>", tl]);
+    expect((await msg("ro-teamleiter")).drole).toBeUndefined();
+    await db.query("update public.profiles set drole = 'teamleiter' where id = $1", [tl]);
     for (const n of ["ma_weg", "test", "ma_test"]) expect(await als(db, n, async () => (await eins(db, "select public.team_alle_lesen() as r")).r)).toBe(null);
   });
 });

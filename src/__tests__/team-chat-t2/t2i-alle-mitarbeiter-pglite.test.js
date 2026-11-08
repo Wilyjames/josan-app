@@ -87,8 +87,8 @@ describe("T2-i ④ données : personne ne voit qui a lu", () => {
     expect((await lesen("ma2")).nachrichten.find((m) => m.id === "n-einsatzleiter").gelesen).toBe(false);
     const r = await lesen("ma2");
     expect(JSON.stringify(r)).not.toMatch(/@|[0-9a-f]{8}-[0-9a-f]{4}-/);
-    // 260800 (y6dp a) : l'auteur Dispo porte son rôle (libellé du drole) — toujours ni e-mail ni uuid.
-    expect(Object.keys(r.nachrichten[0]).sort()).toEqual(["gelesen", "id", "mein", "rolle", "seite", "text", "ts", "wer", "zurueckgezogen"]);
+    // 260800 (y6dp a) : l'auteur Dispo porte son rôle (le code du drole) — toujours ni e-mail ni uuid.
+    expect(Object.keys(r.nachrichten[0]).sort()).toEqual(["drole", "gelesen", "id", "mein", "seite", "text", "ts", "wer", "zurueckgezogen"]);
   });
 });
 

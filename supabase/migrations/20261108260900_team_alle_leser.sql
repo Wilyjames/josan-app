@@ -51,9 +51,9 @@ begin
                   'erledigt', exists (select 1 from public.team_alle_erledigt e where e.nachricht_id = n.id and e.profil = ich))
                 else '{}'::jsonb end
              || case when n.dringend then jsonb_build_object('dringend', true) else '{}'::jsonb end
-             -- 260800 (y6dp a) : le rôle de l'auteur — le libellé du drole (Dispo), la 1re funktion de la fiche (Baustelle).
-             || case when p.role::text = 'disposition' and public.team_drole_label(p.drole) is not null
-                       then jsonb_build_object('rolle', public.team_drole_label(p.drole))
+             -- 260800 (y6dp a) : le rôle de l'auteur — le code du drole (Dispo), la 1re funktion de la fiche (Baustelle).
+             || case when p.role::text = 'disposition' and btrim(coalesce(p.drole, '')) ~ '^[a-z_]{1,40}$'
+                       then jsonb_build_object('drole', btrim(p.drole))
                      when p.role::text = 'mitarbeiter' and f.funktion is not null
                        then jsonb_build_object('funktion', f.funktion)
                      else '{}'::jsonb end
