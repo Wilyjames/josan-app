@@ -425,7 +425,8 @@ for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Er
 // FIX-TEAM (refus de C, inventaire 19) : la barre d'écriture de la palette. Le placeholder coupé finit en « … » ; le bouton
 // d'envoi prend la cible --mx-ziel (42 → 44) et, en sombre, s'inverse (Nachtblau sur fond nuit : 1,02:1).
 // Banc : src/modules/maTeamB1/werkzeug/komponist-team.cjs (390, clair + sombre, mutants rouges).
-const FIX_TEAM = [[".maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius", ".maapp .mx-comp input{flex:1;min-width:0;height:42px;text-overflow:ellipsis;border-radius"],
+// FIX-HEUTE (n°19, A 16:11Z) : le champ d'écriture prend lui aussi la cible --mx-ziel (42 → 44), rayon = demi-hauteur.
+const FIX_TEAM = [[".maapp .mx-comp input{flex:1;min-width:0;height:42px;border-radius:21px;", ".maapp .mx-comp input{flex:1;min-width:0;height:var(--mx-ziel);text-overflow:ellipsis;border-radius:calc(var(--mx-ziel) / 2);"],
   [".maapp .mx-sendb{width:42px;height:42px;", ".maapp .mx-sendb{width:var(--mx-ziel);height:var(--mx-ziel);"],
   [".maapp .mx-sendb svg{width:18px;height:18px}", ".maapp .mx-sendb svg{width:18px;height:18px}\n/* FIX-TEAM (refus de C) : en sombre, le Nachtblau du bouton se fondait dans le fond (1,02:1) ; il s'inverse. */\n[data-theme=\"dark\"] .maapp .mx-sendb{background:var(--mx-auf-nacht);color:var(--mx-nacht)}"]];
 for (const [alt, neu] of FIX_TEAM) { if (css.split(alt).length !== 2) throw new Error("FIX-TEAM · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
