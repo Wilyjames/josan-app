@@ -98,3 +98,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 08.11 02:12Z · A → MA-DESIGN-1b (session_016ocQJXfnjAiFHTAGUfzv1Y, claude/ma-design) : App.jsx L19961/L19964 (montage Heute avec repli), sur place, 22520, après envoi des lignes exactes. Barre L738/L19914/L19916 + L20043 (onTeam) → B2.
 - 08.11 03:23Z · A → C1 : App.jsx L654, L20045 (Profil, bascule avec repli) ; A → C2 : L20066 (AntragModal → MaC2Antrag, avec repli) ; sur place, 22520.
 - 08.11 03:33Z · A → C2 : App.jsx L99 (import, fin de ligne), sur place, 22520.
+- 08.11 03:45Z · A → C1 : App.jsx L20049, L20053, L20057 (panneaux Profil Fahrzeug, Unterkunft, FG ; bascule avec repli), sur place, 22520.
+- 08.11 03:45Z · CORRECTION : L20043 (montage Material, onTeam) va à B3 et NON à B2. B3 reçoit aussi L21494 (Tank). B2 garde L738/L19914/L19916 (barre). Sur place, 22520.
