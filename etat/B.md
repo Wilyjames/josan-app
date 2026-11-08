@@ -1499,3 +1499,9 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B1-r8 : fa2e46dfb8 poussé, banc tap complet en cours. B.ks3-f : d28e2e73fe (270500 rétabli, delta 270800 provisoire), gardes en cours. B3 : d815e90c1a, en cours. B.gs-m : démarre.
 - Rappels : 1 « Bus B 8 min » (13:15Z) + veille horaire.
 - 13:11Z : B.ks3-f RENDU d28e2e73fe (270500 identique au staging, vérifié ; delta stellen 270800 provisoire, 33/33, MS rouge, gardes 905/905) relayé trig/aud-droits/A → ARCHIVÉE. Numéro 270800 attendu de A.
+
+## B 13:14Z — SYNC
+- 270800 (delta stellen, d28e2e73fe) : numéro confirmé par A (tlxr), ACCEPTÉ par trig (sp9y) ; bey7 levée (hp4p).
+- Fenêtres ouvertes : B1-r8 (b1 7ccd6008a1, en cours), B3 (081e2bce4c), B.c1-h (c1 56c7 / c2 5a83), B.gs-m (m1 w0-saat).
+- Hors B : 2b N112, KOMM-10 MJ1–4.
+- SYNC envoyé à A (o2ka) et C (e5wt) ; 7 acks.
