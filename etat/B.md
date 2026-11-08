@@ -1321,3 +1321,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:18Z
 - B1-r5 RENDU 2e45 (5f796f78e9) : porte app réelle 39,87/16,28 % ROUGE (données palette ≠ team.png). Décision B : monde palette = team.png (source gardée), Unterweisung par team_gruppen_meine, pushAus à brancher, contre-preuves des bancs modifiés. A : --mx-tabbar-h périmé (A1).
+
+## 08:19Z
+- B.k5 : 250800 Δ d229a3acbd vert 136/136, RENDU k8xj à C.rel-trig. 250900 v2 c93e2a2a1c (table+AFTER+RPC, 6/6, gardes 235/235). Écart validé B : 2 séquences (prod / demo:), unique par quelle.
