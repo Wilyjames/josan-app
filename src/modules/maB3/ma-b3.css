@@ -28,3 +28,41 @@
 /* B3-6 : die Codes der Kachel (« M-9P3W1X », 8 Zeichen) sind enger gesetzt und treten nicht aus den 76 px aus */
 .maapp .mx-mtc-q{padding-inline:var(--sp-1)}
 .maapp .mx-mtc-q small{letter-spacing:-.03em}
+/* FIX-TANK 08.11 (n°8) : feuille palette du Beleg — une ligne par fichier, nom et « entfernen » côte à côte */
+.maapp .mx-nk-sum>.mxb3-datei{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.maapp .mx-nk-sum>.mxb3-datei b{min-width:0;overflow-wrap:anywhere}
+.maapp .mx-sh-b .mx-fld input{width:100%;min-width:0;box-sizing:border-box}
+/* FIX-TANK 08.11 (n°9) : l'assistant KraftstoffAnfrage dans la feuille palette — sa peau, jetons palette seulement */
+.maapp .mxb3-nk .kfs{background:none;box-shadow:none;border:0;padding:0;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-1);background:none;border:0;box-shadow:none;padding:0}
+.maapp .mxb3-nk .kfs-dot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);background:none;border:0;box-shadow:none;color:var(--tx-muted);font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);min-width:0}
+.maapp .mxb3-nk .kfs-dot i{width:calc(var(--sp-5) + var(--sp-1) / 2);height:calc(var(--sp-5) + var(--sp-1) / 2);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:var(--mx-fs-sm);background:var(--grund);box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
+.maapp .mxb3-nk .kfs-dot.on{color:var(--tinte)}
+.maapp .mxb3-nk .kfs-dot.on i{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mxb3-nk .kfs-dot.done i{background:var(--st-ok);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mxb3-nk .kfs-bar{display:none}
+.maapp .mxb3-nk .kfs-body{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.maapp .mxb3-nk .kfs-t{font-size:var(--mx-fs-lg);font-weight:var(--mx-fw-stark);color:var(--tinte);margin:var(--sp-1) 0 0}
+.maapp .mxb3-nk .lbl{display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-md);color:var(--tx-muted);font-weight:500}
+.maapp .mxb3-nk .inp{width:100%;min-width:0;box-sizing:border-box;min-height:var(--mx-ziel);border-radius:var(--sp-3);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);padding:0 var(--sp-3);font-size:var(--mx-fs-lg);color:var(--tinte);background:var(--flaeche)}
+.maapp .mxb3-nk .inp:focus{outline:none;box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold)}
+.maapp .mxb3-nk .hint{color:var(--tx-muted);font-size:var(--mx-fs-sm);background:none;border:0;padding:0}
+.maapp .mxb3-nk .kfs-opt,.maapp .mxb3-nk .kfs-opts button{border-radius:var(--sp-3);background:var(--flaeche);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
+.maapp .mxb3-nk .kfs-opt.on,.maapp .mxb3-nk .kfs-opts button.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
+.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}
+.maapp .mxb3-nk .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--fw-text)}
+.maapp .mxb3-nk .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);background:none;border:0}
+.maapp .mxb3-nk .kfs-nav{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3);padding:0;background:none;border:0;position:static}
+.maapp .mxb3-nk .kfs-recap,.maapp .mxb3-nk .kfs-list{border-radius:var(--sp-4);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);border:0}
+.maapp .mxb3-nk .errbox{border-radius:var(--sp-3);background:var(--st-gefahr-fl);color:var(--st-gefahr);border:0}
+.maapp .mx-sh-b .mx-file .mx-tx b,.maapp .mx-sh-b .mx-file .mx-tx small{display:block}
+.maapp .mx-sh-b .mx-file .mx-tx small{color:var(--tx-muted)}
+.maapp .mxb3-nk .kfs-motive{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.maapp .mxb3-nk .kfs-motiv{min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:999em;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);font-size:var(--mx-fs-md);font-weight:500;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-motiv.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
+.maapp .mxb3-nk .kfs-motive-t{font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);color:var(--tx-muted);letter-spacing:.06em;text-transform:uppercase}
+.maapp .mxb3-nk .kfs-list{display:flex;flex-direction:column;overflow:hidden}
+.maapp .mxb3-nk .kfs-schicht{display:flex;gap:var(--sp-3);align-items:flex-start;width:100%;text-align:left;padding:var(--sp-3);background:none;border:0;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-schicht+.kfs-schicht{border-top:calc(var(--sp-1) / 4) solid var(--linie-weich)}
+.maapp .mxb3-nk .kfs-schicht.on{background:var(--mx-hover);box-shadow:inset calc(var(--sp-1) * .75) 0 0 var(--mx-gold)}
+.maapp .mxb3-nk .kfs-heute{border-radius:var(--sp-4);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);border:0}
