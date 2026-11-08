@@ -18,3 +18,5 @@ APRÈS 220100 (prod), 220300 (B.ma2) et 220400 (B.ma2, archivage des vocaux : ne
 - 08.11 : RENDU. Banc 19/19, 8 mutants. Bancs EXIT 0 : ma-chat-plus (B.ma2, mêmes tables), team-gruppen,
   dispoteam-gruppe, droits-fuites, rechte, rechte-niemand, w4, kv-droits, team-t2k. wache1 EXIT 1 = rouge IDENTIQUE
   à la base (8 tables team_* d'autres lots ; 240400 ne crée aucune table). ESLint 0 sur les fichiers touchés, total 200.
+- 08.11 : ACCEPTÉ en droits (C.aud-droits 6d05). DELTA : prod d74040e7a0 fusionnée, manifest-abweichungen ausstehend += 220300 et 240400 (m02 vert),
+  2 cas de banc (partie de DM désactivée/Testkonto → 42501 ; clés hors forme → 23514), contre-preuves M9 et M10 ; banc 22/22, 10 mutants. ANKER vert.
