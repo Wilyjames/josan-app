@@ -26,4 +26,4 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
   manifest-abweichungen.json : 270500 ET 270600 gardées ; vergleich EXIT 0. SQL 270500 INCHANGÉ.
   Banc ⑦ « unterwiesen » : Z (message retiré), G (message d'un autre groupe), B (sans Bestätigung :
   l'écriture refuse, 22023 ; ligne posée en base ne compte pas) → 0 von 2 ; mutants MZ, MG, MB tués. 31/31.
-REPRENDRE ICI : 31/31 ; bancs-gardes EXIT voir RENDU ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
+REPRENDRE ICI : 31/31 ; bancs-gardes EXIT 0, 76 fichiers, 883/883 ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
