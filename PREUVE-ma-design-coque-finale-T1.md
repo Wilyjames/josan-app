@@ -234,3 +234,13 @@ Mutants rejoués sur SA tête :
   - A2 : branche de l'amorce ôtée (2) ;
   - A3 : règle `:has` ôtée (1).
 - Bancs : ma-design, gate-sweep, audits et charte, 432 sur 434. Les 2 rouges sont hérités : ChatTermin (KOMM-10) et MaTeamHeld (B1). ESLint 0. Invariants ✓. 0 px ajouté.
+
+## 1b 936cd24fe3 (= c0ad + bannière « Neue Benachrichtigung » dans le flux, C ebhm) — C.rel-cets 08.11 ~17:45Z — ACCEPTÉ
+- Trois règles portées par l'en-tête de la palette : `.mx-top:has(.nbell-ruf){flex-wrap:wrap}`, l'enveloppe `.nbell-wrap` en `display:contents` le temps de la bannière, et la bannière en `position:static` sur toute la largeur.
+- Spécificité : `.maapp .mx-top .nbell-ruf` (0,3,0) l'emporte sur `.nbell-ruf{position:fixed}` (0,1,0) de styles.js:2562 (@media ≤ 620), et il n'y a pas de !important. Les top/left/right hérités sont sans effet en static. Jetons seuls (--sp-2).
+- Mutants, tous ROUGES :
+  - B1 : `position:fixed` remis (2) ;
+  - B2 : `display:contents` ôté (1) ;
+  - B3 : une autre règle `.nbell-ruf{position:fixed}` ajoutée dans la coque (1).
+- Bancs ma-design, notifications, gate-sweep, audit-schirm-rendu et charte : 1044 sur 1046. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. ESLint 0.
+- m : le chevauchement 0 px² est affirmé par une sonde navigateur, mais il n'est pas rejoué (pas de JSON commité). La vérification à l'œil revient à css.
