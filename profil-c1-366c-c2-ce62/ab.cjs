@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();for(const [w,h] of [[390,844],[1440,900]]){const t=w<1024;const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:t,hasTouch:t,locale:'de-DE'});const p=await ctx.newPage();
+const tap=async l=>{await l.evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(150);const bb=await l.boundingBox();t?await p.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2):await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2)};
+await p.goto('http://localhost:5241/ma/heute?dev=ma&welt=palette&mid=ma-13');await p.waitForSelector('.maapp');await p.waitForTimeout(2500);
+try{await p.waitForSelector('.nbell-ruf',{timeout:6000});await tap(p.locator('.nbell-ruf-x').first());await p.waitForTimeout(300)}catch(e){}
+await tap(p.locator('.mx-tabbar button:has-text("Team"), .mx-side nav button:has-text("Team")').filter({visible:true}).first());await p.waitForTimeout(900);
+await tap(p.locator('.maapp [data-anker="ma-einreichen"]').filter({visible:true}).first());await p.waitForTimeout(900);
+await tap(p.locator('[data-anker="ma-einreichen.blatt"] :is(button,[role=button],a):has-text("Krankmeldung")').first());await p.waitForTimeout(900);
+console.log(w,await p.evaluate(()=>{const d=document.querySelector('.maapp .mx-c2-dat');const l=d.previousElementSibling;const q=l.getBoundingClientRect(),cs=getComputedStyle(l);const c=document.elementFromPoint(q.left+5,q.top+q.height/2);let anc=[];for(let y=l;y&&anc.length<4;y=y.parentElement)anc.push(y.tagName+'.'+String(y.className).slice(0,30));return JSON.stringify({tag:l.tagName,cls:l.className,html:l.outerHTML.slice(0,200),rect:[q.left,q.top,q.width,q.height].map(Math.round),disp:cs.display,vis:cs.visibility,op:cs.opacity,clip:cs.clip,clipPath:cs.clipPath,pos:cs.position,col:cs.color,fs:cs.fontSize,hit:c?c.tagName+'.'+String(c.className).slice(0,30)+' '+c.textContent.trim().slice(0,20):'∅',anc})}));
+await p.screenshot({path:process.env.S+'/c2-krank-ab-'+w+'.png'});await ctx.close()}await b.close()})();

@@ -1,0 +1,4 @@
+C.rel-css2 · Profil c1 366c7bf19f / c2 ce62b49ea4 · vite dev 5240 (c1) / 5241 (c2), Chromium, taps touchscreen aux coordonnées.
+pc1.cjs (Profil) et pc5.cjs (Einreichen→Krankmeldung) : 320,360,390,430,568x320,667x375,768,1024,1440 × clair/sombre (data-theme forcé).
+pts.cjs : date Krank (label), croix Schließen, Schrift A−/A+, Verfügbarkeit (largeur RENDUE), .mx-qt colonnes.
+ab.cjs : visibilité du label « Ab* » (elementFromPoint). con.cjs / mess3.js : contrastes précis.
