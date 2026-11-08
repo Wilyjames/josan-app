@@ -41,6 +41,11 @@ describe("CSS-MOBILE-A · ce qui colle dans la page, au téléphone", () => {
   it("couché (pointeur grossier, hauteur ≤ 500 px), aucun en-tête d'écran ne colle", () => {
     expect(REFONTE_TELEFON_KLEBEND_CSS).toMatch(/@media \(pointer:coarse\) and \(max-height:500px\)\{\s*\.shell \.main \.schirm-kopf,[^{]*\{position:static\}/);
   });
+  it("③ couché, l'en-tête de la recherche de l'app ne colle plus (clavier sorti : 84 px sur 118)", () => {
+    expect(REFONTE_TELEFON_KLEBEND_CSS).toMatch(/@media \(pointer:coarse\) and \(max-height:500px\)\{[^}]*\}\s*\.modal-bg>\.suche-modal>\.modal-h\{position:static\}/);
+    const tel = R.rechnen([racine(), el("body", []), el("div", ["modal-bg"]), el("div", ["modal", "suche-modal"]), el("div", ["modal-h"])], { breite: 568, zeiger: "fein" });
+    expect(R.wert(tel, "position"), "pointeur fin : le bureau et la tablette gardent l'en-tête collé").toBe("sticky");
+  });
   it("aucune taille ni couleur en dur : seulement des jetons", () => {
     const corps = REFONTE_TELEFON_KLEBEND_CSS.replace(/@media[^{]*\{/g, "");
     expect(corps).not.toMatch(/\d+px/);
