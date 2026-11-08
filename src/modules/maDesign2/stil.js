@@ -57,7 +57,7 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-mnav button.mx-q-ziel{width:${ZIEL};height:${ZIEL};padding:calc((${ZIEL} - var(--sp-6)) / 2);margin:calc((var(--sp-6) - ${ZIEL}) / 2);background-clip:content-box}
 .maapp .mx-wk-c.mx-q-wk b{line-height:1.2}
 .maapp .mx-sd-links.mx-q-links{align-items:stretch}
-.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:center;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.maapp .mx-sd-links.mx-q-links button{height:auto;min-height:calc(var(--sp-6) + var(--sp-2));padding:var(--sp-2);text-align:start;line-height:1.25;min-width:0;overflow-wrap:break-word;hyphens:manual}
 .maapp .mx-sd-links.mx-q-links button svg{flex:none}
 /* 44 px de cible (règle de la maison) sans bouger la page ni le rond de 40 : bord transparent de 2, fond au padding-box,
    marge négative (40 − 44) / 2. */
@@ -82,6 +82,8 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 /* MA-DESIGN-2c (CHARTE PREMIUM) : l'émoticône de la palette (Emo.jsx) — même boîte partout (--mx-ic-m, glyphe aux 5/6),
    police d'émoticône nommée (aucun carré vide), centrée sur la ligne (middle), jamais rétrécie dans un flex. */
 .maapp .mx-emo{display:inline-flex;align-items:center;justify-content:center;width:var(--mx-ic-m);height:var(--mx-ic-m);font-size:calc(var(--mx-ic-m) * 5 / 6);flex:none;line-height:1;vertical-align:middle;font-style:normal;font-weight:400;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* Variante texte (Emo text) : un signe que la maquette dessine en GLYPHE noir (⚠ de « Problem … melden », dk-plan.png). */
+.maapp .mx-emo.mx-emo-t{font-family:inherit;font-size:inherit;color:currentColor}
 /* MA-DESIGN-2c (CHARTE PREMIUM) : les champs de la palette (.mx-fld) — les champs de date et d'heure de la maison (DatumFeld,
    ZeitFeld de KOMM-11) prennent la forme de l'input de la palette (46 de haut = cible + 2, rayon 12 = (r-s + r-m) / 2, liseré --linie, fond --flaeche, texte --tinte) ; l'input natif
    remplit le cadre, sans liseré propre. États, en clair comme en sombre (jetons seulement) : focus → --akzent ;
