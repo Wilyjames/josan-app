@@ -1340,3 +1340,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 08:35Z
 - B.k5 RENDU 250900 v2 (f6d7051134, fe359b50aa fusionnée) → C.aud-droits u304 + C.rel-trig t379 ; 7/7, mutants 0/W/M/R/E/T/D tués, 173/173 ; J3 joint. Forme B3 : kraftstoff_anfrage_nummern_lesen({p_ids}) → [{anfrage_id, nummer:"KA-n"}]. Suite k5 : 18px (A1), mesures uk-leerstand/uk-freigabe.
+
+## 08:37Z
+- B1-r5 delta 2 2110f3dec9 (fe359 fusionnée, App 22520) : klassen + seed hors prod + mineurs. Conflit App L19794 → à vérifier par A. Rouges hérités schrift (MaTeamHeld, maHeute/stil) + t2a ① → A.
