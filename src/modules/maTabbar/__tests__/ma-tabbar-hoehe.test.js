@@ -25,5 +25,9 @@ describe("MA · --mx-tabbar-h suit la barre", () => {
     expect(tabbarCss).toContain("padding-bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px))");
     expect(tabbarCss).not.toMatch(/padding-bottom:calc\(8[34]px/);
     expect(tabbarCss).toContain(".jd-knopf{bottom:calc(var(--mx-tabbar-h)");
+    // A (C.rel-cets y8d2) : « Neue Nachricht » (.chat-fab) lit le jeton aussi, jamais une hauteur de barre en dur.
+    expect(tabbarCss).toContain(".chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h)");
+    const css = typeof MA_APP_CSS === "string" ? MA_APP_CSS : String(MA_APP_CSS);
+    for (const t of [tabbarCss, css]) expect(t).not.toMatch(/\.chat-fab[^{}]*\{[^}]*bottom:calc\(\d+px/);
   });
 });
