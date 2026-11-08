@@ -1,0 +1,41 @@
+// ============================================================
+//  SEED DEV « palette » — fragment du Profil (MA-C1), importé par
+//  l'assembleur d'A1 (src/modules/ma-design/seedPalette.js, ?dev=ma&welt=palette).
+//  DONNÉES SEULEMENT, aux formes que lisent les hooks de la prod. Jamais dans
+//  le bundle de prod (banc d'A1). Le Profil n'a pas d'image propre dans
+//  maquettes/palette/ecrans/ : les valeurs sont celles du prototype validé
+//  (Profil de MA-13), à la date des images (Mo., 09.11.2026).
+// ============================================================
+
+/** La personne des images. L'assembleur peut la remplacer par la sienne. */
+export const PROFIL_MA = Object.freeze({ id: "ma-13", name: "MA-13" });
+
+/** state:qualis — Nachweise (une ligne par pièce ; `ablauf` en ISO). */
+export const PROFIL_QUALIS = Object.freeze([
+  { id: "pq-fs", maId: "ma-13", name: "Führerschein Klasse B", ablauf: "2026-11-30" },
+  { id: "pq-sipo", maId: "ma-13", name: "Sicherungsposten-Schein (SiPo)", ablauf: "2027-08-31" },
+  { id: "pq-eh", maId: "ma-13", name: "Erste-Hilfe-Kurs", ablauf: "2027-03-15" },
+  { id: "pq-g25", maId: "ma-13", name: "Arbeitsmedizinische Untersuchung G25", ablauf: "2027-02-02" },
+]);
+
+/** state:lohn — bulletins (forme du magasin et de meine_lohnabrechnungen). */
+export const PROFIL_LOHN = Object.freeze([
+  { id: "pl-10", maId: "ma-13", monat: "2026-10", fname: "Lohn_2026-10.pdf", fileId: "pl-10-f", ts: "2026-11-05T08:00:00.000Z" },
+  { id: "pl-09", maId: "ma-13", monat: "2026-09", fname: "Lohn_2026-09.pdf", fileId: "pl-09-f", ts: "2026-10-05T08:00:00.000Z" },
+  { id: "pl-08", maId: "ma-13", monat: "2026-08", fname: "Lohn_2026-08.pdf", fileId: "pl-08-f", ts: "2026-09-04T08:00:00.000Z" },
+]);
+
+/** state:verf — Verfügbarkeit (✚ plus, ✕ nein), clés ISO. */
+export const PROFIL_VERF = Object.freeze({ "ma-13": { "2026-11-18": "plus", "2026-11-21": "nein", "2026-11-22": "nein" } });
+
+/** Cloches du MA lues par le Profil : bandeau « Dokument angefordert » (NW-01)
+ *  et pastille « neu » de la Lohnabrechnung (ST-03). */
+export const PROFIL_GLOCKEN = Object.freeze([
+  { id: "dokument-angefordert:ma-13:fuehrerschein", an: "ma:ma-13", typ: "dokument_angefordert", prioritaet: "wichtig",
+    titel: "Dokument angefordert", text: "Führerschein Klasse B (Vorder- und Rückseite)", created_at: "2026-11-08T09:00:00.000Z", ziel: { view: "konto" } },
+  { id: "lohn-verfuegbar:ma-13:2026-10", an: "ma:ma-13", typ: "lohn_verfuegbar", prioritaet: "info",
+    titel: "Lohnabrechnung verfügbar", text: "Deine Abrechnung für Oktober 2026 liegt im Profil bereit.", created_at: "2026-11-05T08:00:00.000Z", ziel: { tab: "profil" } },
+]);
+
+/** Stammdaten du MA (champs que le Profil lit et écrit). */
+export const PROFIL_STAMM = Object.freeze({ start: "Musterweg 1, 00000 Musterstadt", tel: "+490000000013", geburtstag: "", notfallName: "", notfallTel: "" });

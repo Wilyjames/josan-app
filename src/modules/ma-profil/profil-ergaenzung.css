@@ -6,8 +6,8 @@
    rattachées à .maapp, couleurs et tailles en jetons (table ma-app-tokens.json :
    --muted → --tx-muted, --line → --linie, --line-s → --linie-weich ;
    12,5 px → --fs-sm, 13 px → --fs-md, 14 px → --fs-lg). 0 hex, 0 rgba, 0 dégradé,
-   0 !important. À verser dans MA_APP_CSS par A1 (signalé à A) ; ce fichier
-   disparaît alors.
+   0 !important. Décidé par A (7y0p) : elles vivent dans ce module. La base
+   (boutons nus, svg.mx-i) vient de la palette d'A1, pas d'ici.
    ============================================================ */
 .maapp .mx-pf-ac{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .maapp .mx-pf-ac label{cursor:pointer}
@@ -24,16 +24,8 @@
 .maapp .mx-pf-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .maapp .mx-pf-foot{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px 16px 16px;font-size:var(--fs-md);color:var(--tx-muted)}
 
-/* Base du prototype (règles globales « button », « svg.i », hors palette parce que
-   globales) : ramenée au seul Profil et à spécificité nulle (:where), pour que
-   chaque règle mx- de la palette passe devant. Redondante dès que l'intégration
-   d'A1 pose la base commune ; à retirer alors. */
-.maapp :where(.mx-pf-page) :where(button){cursor:pointer;background:none;border:0;padding:0;text-align:inherit;font:inherit;color:inherit}
-.maapp :where(.mx-pf-page) :where(input,textarea){font:inherit;color:inherit}
-.maapp :where(.mx-pf-page) :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
 /* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
    sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
 .maapp .mx-pf-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
-/* 320 px : 7 cases sur ~37 px — la date passe au palier inférieur pour tenir. */
-@media (max-width:359px){.maapp .mx-pf-page .mx-vd b{font-size:var(--fs-xs);letter-spacing:-.02em}}
+/* 320 px : 7 cases sur ~33 px — la date passe au palier inférieur pour tenir. */
+@media (max-width:359px){.maapp .mx-pf-page .mx-vgrid{gap:3px}.maapp .mx-pf-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
