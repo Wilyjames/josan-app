@@ -66,6 +66,22 @@
     ],
     "20261108260900": [
       "koerper:team_alle_lesen(p_seit timestamp with time zone)"
+    ],
+    "20261108260950": [
+      "constraint:team_gruppen_gelesen.team_gruppen_gelesen_gruppe_fkey",
+      "constraint:team_gruppen_gelesen.team_gruppen_gelesen_pkey",
+      "constraint:team_gruppen_gelesen.team_gruppen_gelesen_profil_fkey",
+      "funktion:team_gruppe_gelesen_setzen(p_gruppe uuid)",
+      "index:team_gruppen_gelesen_pkey",
+      "koerper:team_gruppe_gelesen_setzen(p_gruppe uuid)",
+      "koerper:team_gruppen_meine()",
+      "recht:team_gruppen_gelesen anon",
+      "recht:team_gruppen_gelesen authenticated",
+      "recht:team_gruppen_gelesen service_role",
+      "spalte:team_gruppen_gelesen.bis",
+      "spalte:team_gruppen_gelesen.gruppe",
+      "spalte:team_gruppen_gelesen.profil",
+      "tabelle:team_gruppen_gelesen"
     ]
   }
 }
