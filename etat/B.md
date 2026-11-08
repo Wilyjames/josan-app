@@ -1018,3 +1018,9 @@
 - B.k5 240000 : ACCEPTÉ sous condition (yk3t), cas de banc M2 à ajouter.
 - B.dispo : W3b 8d47b1bd1b et Nachweis bf32fbfa94 livrés, verdicts attendus.
 - B.ma3 : mtfoto b7fd597354 chez C.rel-dt ; reds en cours.
+
+## 02:43Z
+- DÉCISIONS DE WILFRID (via B.design, e2n6) relayées à A : D1A D2A D3A D5B D7A D9A D10A, D11 a/c/d oui et b non, #14 A, Bearbeiten NON. Panneaux à prendre dans la v21 (« Maquette 9 · alle Tabs »).
+- Reste ouvert : Ist ±15 min auto.
+- B.k5 : Nachweis fusionné 74a1d2f08f → C.rel-css ; cas M2 de 240000 rappelé.
+- Pause maquettes : B1 ac32f32321, B2 7e7bb50d10, B3 ce2474f2de (arrêtées).
