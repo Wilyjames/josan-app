@@ -21331,15 +21331,15 @@ function MaStunden({data,name,befund,onZuSchicht,onZuUrlaub}){ // 22.10, ordre d
     uebertrag,rest:restA.unbekannt?null:rest,restUnbekannt:!!restA.unbekannt,saldo,gutschrift:gs.minuten,gutschriftTitel:gs.tage.map(t=>t.tag+" "+tt(t.art)).join(" · "),
     vertragH:sk.fehlt?ziel:sk.von,kontoLabel:skLbl,hinweis:skFehlt||null,kontoNet,
     // W3b (27.10.2026, sombre à 360 px) : soldes verts = jeton du thème, ambre/rouge par kvFarbe — faits ICI, le module les applique.
-    restStil:{color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"},saldoStil:{color:saldo>=0?"var(--green)":kvFarbe(C.red)},saldoWert:<b style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</b>};
+    restStil:{color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"},saldoStil:{color:saldo>=0?"var(--green)":kvFarbe(C.red)},saldoWert:<b style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</b>,
+    // n°132 (31.03, une seule date) et G6 (une Woche illisible se dit, quelle plan:week:*) : les textes restent ICI, le module les montre.
+    uebertragZeile:<span>{tt("Übertrag aus")} {yr-1} ({tt("gilt bis")} 31.03.{yr})</span>,hinweisText:tt("Resturlaub aus dem Vorjahr gilt bis 31.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet."),
+    leerWochen:<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>};
   return(<MaStundenV5 teil={teil} karte={befund} proWoche={proWoche} gesamt={{label:zr.label,net:qNet}} urlaub={urlaubV5}
     onZuSchicht={onZuSchicht} onUrlaub={onZuUrlaub}/>);   // décision A (b, 07.11) : « Urlaub beantragen » = porte de NAVIGATION vers Anträge, aucun set* (n303 ⑳)
   // Lignes libérées par d-1 (App.jsx reste à 22520, condition de A) : l'ancien
   // rendu (geld-hero, seg2, Sec VERLAUF / NETTO-STUNDEN JE WOCHE / URLAUB &
   // STUNDENKONTO) est remplacé par MaStundenV5 ; l'historique git le garde.
-  //
-  //
-  //
   //
   //
   //

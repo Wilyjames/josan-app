@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T22:43:56.579Z",
+ "erzeugtAm": "2026-11-08T01:05:47.012Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3175,
+  "ancresDansLeCode": 3198,
   "vues": 76,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -1619,6 +1619,11 @@
     "zeile": 29
    },
    {
+    "anker": "fuer-dich-karte",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 86
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 141
@@ -1657,6 +1662,81 @@
     "anker": "glocke.push-erreichbarkeit",
     "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
     "zeile": 21
+   },
+   {
+    "anker": "heute.alles-zur-schicht",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "heute.alles-zur-schicht.zeile",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "heute.checkin",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "heute.checkin.ok",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "heute.erledigt",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "heute.fahrgemeinschaft",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "heute.fuer-dich",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "heute.gruppe",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "heute.held",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "heute.neu-in-team",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "heute.neu-in-team.msg",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "heute.neu-in-team.oeffnen",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "heute.ring",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "heute.route",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "heute.schicht-chat",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 58
    },
    {
     "anker": "import-vorschau",
@@ -2581,47 +2661,47 @@
    {
     "anker": "lage-ma",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 246
+    "zeile": 245
    },
    {
     "anker": "lage-ma-dimension",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 274
+    "zeile": 273
    },
    {
     "anker": "lage-ma-dimension-oeffnen",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 277
+    "zeile": 276
    },
    {
     "anker": "lage-ma-grund",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 297
+    "zeile": 296
    },
    {
     "anker": "lage-ma-horizont",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 49
+    "zeile": 56
    },
    {
     "anker": "lage-ma-nachweis",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 82
+    "zeile": 89
    },
    {
     "anker": "lage-ma-offen",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 59
+    "zeile": 66
    },
    {
     "anker": "lage-ma-punkt",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 71
+    "zeile": 78
    },
    {
     "anker": "lage-ma-stumm",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 248
+    "zeile": 247
    },
    {
     "anker": "ln-unterwegs",
@@ -3207,6 +3287,11 @@
     "anker": "mitarbeiter-sans-fiche",
     "datei": "src/legacy/App.jsx",
     "zeile": 3129
+   },
+   {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 83
    },
    {
     "anker": "mitarbeiter-stunden",
@@ -3826,67 +3911,67 @@
    {
     "anker": "start.ma",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 170
+    "zeile": 186
    },
    {
     "anker": "start.ma.alles",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 207
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 54
    },
    {
     "anker": "start.ma.countdown",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 150
+    "zeile": 166
    },
    {
     "anker": "start.ma.heute",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 183
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 31
    },
    {
     "anker": "start.ma.kw",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 173
+    "zeile": 189
    },
    {
     "anker": "start.ma.mehr",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 254
+    "zeile": 253
    },
    {
     "anker": "start.ma.naechste",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 181
+    "zeile": 199
    },
    {
     "anker": "start.ma.ohne-plan",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 212
+    "zeile": 205
    },
    {
     "anker": "start.ma.stand",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 176
+    "zeile": 192
    },
    {
     "anker": "start.ma.tag",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 223
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 24
    },
    {
     "anker": "start.ma.tun",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 201
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 48
    },
    {
     "anker": "start.ma.woche",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 214
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 14
    },
    {
     "anker": "start.ma.woche.zahl",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 217
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 17
    },
    {
     "anker": "start.push-blockiert",
@@ -4721,6 +4806,11 @@
     "zeile": 116
    },
    {
+    "anker": "fuer-dich-karte",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 86
+   },
+   {
     "anker": "fuhrpark-anfrage-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20447
@@ -4774,6 +4864,81 @@
     "anker": "glocke.push-erreichbarkeit",
     "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
     "zeile": 21
+   },
+   {
+    "anker": "heute.alles-zur-schicht",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "heute.alles-zur-schicht.zeile",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "heute.checkin",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "heute.checkin.ok",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "heute.erledigt",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "heute.fahrgemeinschaft",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "heute.fuer-dich",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "heute.gruppe",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "heute.held",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "heute.neu-in-team",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "heute.neu-in-team.msg",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "heute.neu-in-team.oeffnen",
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "heute.ring",
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "heute.route",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "heute.schicht-chat",
+    "datei": "src/modules/maHeute/components/HeuteHeld.jsx",
+    "zeile": 58
    },
    {
     "anker": "import-vorschau",
@@ -5198,47 +5363,47 @@
    {
     "anker": "lage-ma",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 246
+    "zeile": 245
    },
    {
     "anker": "lage-ma-dimension",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 274
+    "zeile": 273
    },
    {
     "anker": "lage-ma-dimension-oeffnen",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 277
+    "zeile": 276
    },
    {
     "anker": "lage-ma-grund",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 297
+    "zeile": 296
    },
    {
     "anker": "lage-ma-horizont",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 49
+    "zeile": 56
    },
    {
     "anker": "lage-ma-nachweis",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 82
+    "zeile": 89
    },
    {
     "anker": "lage-ma-offen",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 59
+    "zeile": 66
    },
    {
     "anker": "lage-ma-punkt",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 71
+    "zeile": 78
    },
    {
     "anker": "lage-ma-stumm",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 248
+    "zeile": 247
    },
    {
     "anker": "ln-sakra.einheit",
@@ -5786,6 +5951,11 @@
     "zeile": 3129
    },
    {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 83
+   },
+   {
     "anker": "mitarbeiter-sonstige",
     "datei": "src/legacy/App.jsx",
     "zeile": 21525
@@ -6268,67 +6438,67 @@
    {
     "anker": "start.ma",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 170
+    "zeile": 186
    },
    {
     "anker": "start.ma.alles",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 207
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 54
    },
    {
     "anker": "start.ma.countdown",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 150
+    "zeile": 166
    },
    {
     "anker": "start.ma.heute",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 183
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 31
    },
    {
     "anker": "start.ma.kw",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 173
+    "zeile": 189
    },
    {
     "anker": "start.ma.mehr",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 254
+    "zeile": 253
    },
    {
     "anker": "start.ma.naechste",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 181
+    "zeile": 199
    },
    {
     "anker": "start.ma.ohne-plan",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 212
+    "zeile": 205
    },
    {
     "anker": "start.ma.stand",
     "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 176
+    "zeile": 192
    },
    {
     "anker": "start.ma.tag",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 223
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 24
    },
    {
     "anker": "start.ma.tun",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 201
+    "datei": "src/modules/maHeute/components/HeuteAufgaben.jsx",
+    "zeile": 48
    },
    {
     "anker": "start.ma.woche",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 214
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 14
    },
    {
     "anker": "start.ma.woche.zahl",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 217
+    "datei": "src/modules/maHeute/components/HeuteKarten.jsx",
+    "zeile": 17
    },
    {
     "anker": "start.push-blockiert",
