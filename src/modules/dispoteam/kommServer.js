@@ -180,7 +180,9 @@ export const kommServer = {
   // B12 (inventaire) · Umfragen des fils Dispo (240400) : DM, groupe Dispo, groupes team_gruppen. Lecture silencieuse ; écritures qui lèvent.
   /** [{ id, frage, optionen, mehrfach, von_name, eigene, am, geschlossen, stimmen, meine, waehler, namen }] */
   umfragenLesen: (faden) => { const kw = kommWelt(); return kw ? Promise.resolve(((kw.umfragen || {})[faden] || []).map((u) => ({ ...u }))) : still("dispo_chat_umfragen_lesen", { p_faden: faden }); },
-  umfrageAnlegen: (faden, id, frage, optionen, mehrfach) => {
+  // U2 (C, KOMM-DESIGN-10) : les trois écritures portent aussi la garde du compte en lecture seule (comme gruppeErledigt), pas seulement l'écran.
+  umfrageAnlegen: (faden, id, frage, optionen, mehrfach, o) => {
+    if (nurAnsicht(o)) return null;
     const kw = kommWelt();
     if (kw) {
       const l = ((kw.umfragen = kw.umfragen || {})[faden] = kw.umfragen[faden] || []);
@@ -190,7 +192,8 @@ export const kommServer = {
     }
     return rpc("dispo_chat_umfrage_anlegen", { p_faden: faden, p_id: id, p_frage: frage, p_optionen: optionen, p_mehrfach: !!mehrfach });
   },
-  umfrageAbstimmen: (id, wahl) => {
+  umfrageAbstimmen: (id, wahl, o) => {
+    if (nurAnsicht(o)) return null;
     const kw = kommWelt();
     if (kw) {
       for (const l of Object.values(kw.umfragen || {})) for (const u of l) if (u.id === id) {
@@ -203,7 +206,8 @@ export const kommServer = {
     }
     return rpc("dispo_chat_umfrage_abstimmen", { p_id: id, p_optionen: wahl });
   },
-  umfrageSchliessen: (id) => {
+  umfrageSchliessen: (id, o) => {
+    if (nurAnsicht(o)) return null;
     const kw = kommWelt();
     if (kw) { for (const l of Object.values(kw.umfragen || {})) for (const u of l) if (u.id === id && u.eigene) u.geschlossen = true; return Promise.resolve(null); }
     return rpc("dispo_chat_umfrage_schliessen", { p_id: id });

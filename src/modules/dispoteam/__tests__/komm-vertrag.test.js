@@ -182,6 +182,32 @@ describe("komm-vertrag · contrat client KOMM ↔ SQL B.k7-s", () => {
     expect(gleich(REAKTIONEN.filter((e) => e !== "✅"), check)).toBe(false);                 // contre-preuve côté client
     expect(gleich(REAKTIONEN, check.filter((e) => e !== "✅"))).toBe(false);                  // contre-preuve côté serveur
   });
+  it("⑦ Umfragen : chaque argument de la signature SQL est ENVOYÉ (défauts compris) — sans p_mehrfach, une Umfrage à choix multiple partait à choix unique", async () => {
+    const l = [];
+    rpcSpy.mockReset(); rpcSpy.mockImplementation(async (name, args) => { l.push([name, args]); return { data: null, error: null }; });
+    await kommServer.umfrageAnlegen("dispo:gruppe", "u-000002", "F?", ["a", "b"], true);
+    await kommServer.umfrageAbstimmen("u-000002", [0, 1]);
+    await kommServer.umfrageSchliessen("u-000002");
+    for (const [name, args] of l) {
+      const def = definition(SQL, name) || definition(ALT, name);
+      expect(argumente(def).filter((a) => !(a in args)), name).toEqual([]);
+    }
+    expect(l.find(([n]) => n === "dispo_chat_umfrage_anlegen")[1].p_mehrfach).toBe(true);
+  });
+  it("⑧ U2 : compte en lecture seule ({ nurLesen }) → aucune écriture Umfrage n'atteint le serveur ; KommTeam passe la garde aux trois", async () => {
+    rpcSpy.mockReset(); rpcSpy.mockImplementation(async () => ({ data: null, error: null }));
+    const o = { nurLesen: true };
+    expect(await kommServer.umfrageAnlegen("dispo:gruppe", "u-3", "F?", ["a", "b"], false, o)).toBeNull();
+    expect(await kommServer.umfrageAbstimmen("u-3", [0], o)).toBeNull();
+    expect(await kommServer.umfrageSchliessen("u-3", o)).toBeNull();
+    expect(rpcSpy).not.toHaveBeenCalled();
+    const quelle = fs.readFileSync(path.join(WURZEL, "src/modules/dispoteam/komm/KommTeam.jsx"), "utf8");
+    for (const f of ["umfrageAnlegen", "umfrageAbstimmen", "umfrageSchliessen"]) {
+      const aufruf = new RegExp("kommServer\\." + f + "\\(([^;]*?)\\);").exec(quelle);
+      expect(aufruf, f).not.toBeNull();
+      expect(/\{ nurLesen \}\)?$/.test(aufruf[1].trim()), f + " : { nurLesen } absent").toBe(true);
+    }
+  });
   it("⑤ mutants (tués) : un champ renommé côté serveur, un type changé, un argument renommé → écart", () => {
     const mut = (von, nach) => SQL.map(([f, s]) => [f, s.split(von).join(nach)]);
     expect(pruefen(mut("'ungelesen',", "'neu',"))).toContain("team_gruppen_meine.gruppe.ungelesen : pas construit");

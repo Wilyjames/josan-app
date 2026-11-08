@@ -83,7 +83,7 @@ function bauen(jetzt) {
   const k = (id) => kontoVon(id);
   // B11 : l'image montre « Als erledigt markieren » sous l'Erinnerung (seed erledigt:false). EN ATTENTE de A : la ligne (+42 px) cale le
   // fil 42 px plus haut que la capture (qui coupe déjà MA-7, artefact KOMM-6) → dk-profil 6,47 % > 6. Le geste est câblé (gruppe.js).
-  const B11_SEED = false;
+  const B11_SEED = true;
   const gn = (n, von, ts, inhalt, extra = {}) => ({ id: "komm-g" + n, von: k(von), ts, inhalt, ...extra });
   const nachrichten = [
     gn(1, "m1", um(3, "07:30", jetzt), { text: "Ab Montag gilt der neue Einsatzplan. Bitte alle bis Freitag lesen, Rückfragen gern hier." }),

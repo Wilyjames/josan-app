@@ -136,6 +136,8 @@
 #komm-maquette.teamapp[data-fluid] #left,
 #komm-maquette.teamapp[data-fluid] #left .list{height:auto;max-height:none;overflow:visible;flex:none}
 #komm-maquette.teamapp[data-fluid] #left{padding-bottom:var(--km-unten,0px)}
+/* KOMM-DESIGN-10 · N1 (C.rel-css) : la boîte fluide ne rend pas au rail son défilement latéral (.app>* l'écrasait : 320–375, onglets hors d'atteinte). */
+#komm-maquette.teamapp[data-fluid] #rail{overflow-x:auto;overflow-y:hidden}
 #komm-maquette.teamapp .km-regeln-btn{display:none}
 #komm-maquette.teamapp[data-fluid] .km-regeln:not([data-auf]){display:none}
 #komm-maquette.teamapp[data-fluid] .km-regeln-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:var(--km-halb);cursor:pointer}
@@ -171,7 +173,7 @@
 #komm-maquette.teamapp .badge.urg{background:var(--crit)}
 /* B13 : les réponses d'une Frage (2 à 4) dans la barre de mode, en pastilles saisissables. */
 #komm-maquette.teamapp .km-antw input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:9ch;min-width:0}
-#komm-maquette.teamapp .km-antw .ib{width:24px;height:24px}
+#komm-maquette.teamapp .km-antw .ib{width:var(--sp-5);height:var(--sp-5)}
 #komm-maquette.teamapp .mode button.sel{gap:var(--sp-1);padding-right:var(--km-eng);color:var(--link,var(--akzent))}
 /* B12 : la barre d'une option (part des votants, --w) et le formulaire « Umfrage erstellen » (newPoll). */
 #komm-maquette.teamapp .opt .bar i{width:var(--w,0%)}
@@ -184,3 +186,38 @@
   #komm-maquette.teamapp .banner .t{font-size:var(--fs-md);line-height:1.2}
   #komm-maquette.teamapp .banner .t button{margin-top:0;font-size:var(--fs-md);line-height:1.2}
 }
+
+/* 08.11 KOMM-DESIGN-10 · DEMANDE DE WILFRID : tout l'écran au chat. Le bloc du haut (rail des rubriques, bandeau Push, recherche,
+   puces, ligne « Archiviert ») se masque d'un bouton toujours visible (ligne « Chats » et en-tête du fil) : masqué par défaut,
+   mémorisé par appareil (KommTeam.jsx, data-kopf). Le bloc rendu glisse en place (court ; rien si prefers-reduced-motion). */
+#komm-maquette.teamapp .km-kopf{display:contents}
+#komm-maquette.teamapp .app[data-kopf="zu"] #rail,
+#komm-maquette.teamapp .app[data-kopf="zu"] .km-kopf,
+#komm-maquette.teamapp .app[data-kopf="zu"] #clist>.arch{display:none}
+#komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
+#komm-maquette.teamapp .km-kopfknopf>svg{transition:transform var(--km-kopf-zeit)}
+#komm-maquette.teamapp .km-kopfknopf[aria-expanded="true"]>svg{transform:rotate(180deg)}
+#komm-maquette.teamapp .km-kopfzahl{min-width:var(--sp-4);height:var(--sp-4);padding:0 var(--sp-1);border-radius:var(--sp-4);box-sizing:border-box;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xxs);font-weight:var(--fw-stark);line-height:var(--sp-4);text-align:center}
+#komm-maquette.teamapp .km-kopfzahl.urg{background:var(--crit)}
+#komm-maquette.teamapp{--km-kopf-zeit:.18s}
+@media (prefers-reduced-motion:no-preference){
+  #komm-maquette.teamapp .app[data-kopf="auf"] :is(#rail,.km-kopf>*,#clist>.arch){animation:km-kopf-ein var(--km-kopf-zeit) ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+  #komm-maquette.teamapp .km-kopfknopf>svg{transition:none}
+}
+@keyframes km-kopf-ein{from{opacity:0;transform:translateY(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
+/* au bureau (cartes), sans le rail la carte garde l'air du haut de la palette */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp .app[data-kopf="zu"]{padding-top:var(--sp-4)}
+}
+/* N2 (C.rel-css) : la ligne de chat suit la largeur de sa liste — la palette la pose à 100 % PLUS sa marge de 8 px (déborde de 8). */
+#komm-maquette.teamapp .row{width:calc(100% - 2 * var(--sp-2))}
+/* KOMM-DESIGN-10 : sous 390 px, l'en-tête du fil garde la place du nom — 🔍 passe au menu ⋮ (« Suchen » y est déjà) ; nom et
+   sous-titre (liste des membres) se coupent proprement (… ; ti4p : plus de coupe au milieu d'un caractère). */
+#komm-maquette.teamapp .chead .who .km-min0>:is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:389px){
+  #komm-maquette.teamapp .chead [data-anker="team.kopf.suchen"]{display:none}
+}
+/* ti4p (C) : l'avatar de groupe de l'en-tête du fil garde l'icône claire de la liste (la couleur des boutons de l'en-tête la grisait). */
+#komm-maquette.teamapp .chead .av.grp{color:var(--tm-auf-nacht)}
