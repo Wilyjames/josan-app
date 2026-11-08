@@ -97,3 +97,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.c1 | session_013TyqLJJA18pyuL2w7AsioF | ma-design-c1/c2 Profil (M2, M9, C2, M22) | c1 b607703c43 / c2 3d5025a947 | ouverte 10:23Z |
 | B2-r | session_013TyqLFJktetjcMTc4NDGF3 | sous-écrans B2 → palette + garde nurLesen (claude/ma-design-b1-sous) | depuis aedec79603 | ouverte 11:13Z |
 | B.ks3 | session_013TyqLGRsHgyykCXAobjz6H | KOMM E8 bezug.konv (coord/komm-e8-bezug, 270500 provisoire) | depuis 789859abbb | ouverte 11:19Z |
+| B.k5-r | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
