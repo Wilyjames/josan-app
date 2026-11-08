@@ -63,7 +63,7 @@ describe("MA-DESIGN-2b · la coque régénérée porte les corrections 2b (gén�
     expect(zeile(COQUE, 141)).toContain("--mxw-e:max(");
     expect(zeile(COQUE, 184)).toContain(".maapp .mx-sh-h .mx-x::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel))");
     expect(zeile(COQUE, 531)).toContain(".maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel))");
-    expect(COQUE.split("\n")).toHaveLength(1407);   // 1406 lignes + la fin de fichier : aucune ligne ajoutée
+    expect(zeile(COQUE, 146)).toBe(".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}");
   });
   it.skipIf(!quelle)("① régénérée depuis la palette, la sortie est la coque commise, octet pour octet", () => {
     const r = lauf(GEN_SRC, quelle);
@@ -87,6 +87,8 @@ describe("MA-DESIGN-2b · la coque régénérée porte les corrections 2b (gén�
     expect(r.code, r.err).toBe(0);
     expect(r.aus).not.toBe(COQUE);
     expect(zeile(r.aus, 141)).toContain("gap:6px");
+    // le bloc 2b n'ajoute aucune ligne : sans lui, la coque a exactement autant de lignes (quoi que 1b y ajoute)
+    expect(r.aus.split("\n").length).toBe(COQUE.split("\n").length);
     expect(r.aus).not.toContain(".mx-sh-h .mx-x::after");
     expect(r.aus).not.toContain(".mx-ib0::after");
     // la sortie mutante sert à la sonde des jours (--modul) : on la garde pour la rejouer à la main
