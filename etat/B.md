@@ -1060,3 +1060,11 @@
   - G7 : lecture et confirmation seulement ;
   - D4, D6 et D8 selon la carte.
 - Numéros, jetons, pose et déploiement : A seul.
+
+## 03:50Z
+- MJ-V4 2d57b1fe15 ACCEPTÉ (C.rel-dt) → A pour pose/déploiement. 74a1d2f08f ACCEPTÉ (C.rel-css), présentation Team k5 dépassée par la palette → B1-r.
+- B1 RECYCLE → B1-r session_013TyqLEpdCtxtdqZJWTwsfS ouverte ; B1 archivé.
+- B.k7 : fusion 240400 + nouveau 240500 (pièce jointe dispo_gruppe_senden) ; B.k5 : fusion 240000, puis 250100/250200.
+- B3 : Material = maquette ; feuilles converties sans toucher l'outil ; fusion ma-design ; fragment seed.
+- Rapport B.design réparti : B.dispo (Saldo L11208, Wochenplan 300 px), B.ma2 (charte4b baustellenChat), B.ma3 (v10, r355 ③, a5), A (lohn).
+- Bus → A hcei. 9 messages acquittés.
