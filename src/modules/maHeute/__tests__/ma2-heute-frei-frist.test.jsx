@@ -16,10 +16,10 @@ const NICHTS = "Nichts mit Frist heute";
 const NAECHSTE = { wochentag: "Mo", von: "07:00", baustelle: "BS-014" };
 
 describe("Heute frei · Fristen du jour", () => {
-  it("① le compte : Dringend ou `heute` dans la liste ; überfällig / dringend / « heute HH:MM » dans Für dich", () => {
+  it("① le compte : Dringend ou `heute` dans la liste ; überfällig / « heute HH:MM » dans Für dich", () => {
     const L = [{ id: "unterschreiben", g: 0 }, { id: "fg", g: 1, heute: true }, { id: "bestaetigen", g: 1 }, { id: "verfuegbarkeit", g: 2 }];
     const F = [{ etikett: "heute 14:00" }, { etikett: "Überfällig", ueberfaellig: true }, { etikett: "in 2 Std.", dringend: true }, { etikett: "morgen" }, { etikett: "12.11." }];
-    expect(fristHeuteZahl({ aufgaben: L, fuerDich: F })).toBe(5);
+    expect(fristHeuteZahl({ aufgaben: L, fuerDich: F })).toBe(4);   // « in 2 Std. » sans Frist : pas « heute » (strict, 08.11)
     expect(fristHeuteZahl({ aufgaben: [{ g: 1 }, { g: 2 }], fuerDich: [{ etikett: "morgen" }] })).toBe(0);
     expect(fristHeuteZahl({ aufgaben: [], fuerDich: null })).toBeNull();          // Für dich illisible : on ne sait pas
     expect(fristHeuteZahl({ aufgaben: [{ g: 0 }], fuerDich: null })).toBe(1);
@@ -105,7 +105,7 @@ describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'es
     const q = readFileSync(new URL("../../smart/components/LageMitarbeiter.jsx", import.meta.url), "utf8");
     expect(q).toMatch(/basisGelesen: !!\(zurUnterschrift && zurUnterschrift\.gemessen && Array\.isArray\(lnFehlt\)\)/);
     const f = readFileSync(new URL("../components/HeuteFreiQuellen.jsx", import.meta.url), "utf8");
-    expect(f).toMatch(/fristHeuteZahl\(\{ aufgaben: liste, fuerDich, gelesen \}\)/);
+    expect(f).toMatch(/fristHeuteZahl\(\{ aufgaben: liste, fuerDich, gelesen[,}]/);
   });
 });
 
@@ -136,3 +136,30 @@ describe("Heute frei · M1 : en vue empruntée (nurLesen = viewAs), aucune lectu
   });
 });
 const noop2 = () => {};
+
+describe("Heute frei · « heute » strict (décision A, réserve 1)", () => {
+  const J19 = new Date("2026-11-09T19:00:00+01:00"), J13 = new Date("2026-11-09T13:00:00+01:00"), J22 = new Date("2026-11-09T22:00:00+01:00");
+  it("une Frist de demain 06:00 vue à 19:00 ne compte pas", () => {
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [{ etikett: "morgen", frist: "2026-11-10T06:00:00+01:00" }], jetzt: J19 })).toBe(0);
+  });
+  it("« dringend » (< 6 h) ne suffit pas : demain 02:00 vu à 22:00 (« in 4 Std. ») ne compte pas", () => {
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [{ etikett: "in 4 Std.", dringend: true, frist: "2026-11-10T02:00:00+01:00" }], jetzt: J22 })).toBe(0);
+  });
+  it("aujourd'hui compte, même étiquetée « in 2 Std. » ; überfällig compte", () => {
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [{ etikett: "in 2 Std.", dringend: true, frist: "2026-11-09T15:00:00+01:00" }], jetzt: J13 })).toBe(1);
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [{ etikett: "Überfällig", ueberfaellig: true, frist: "2026-11-08T10:00:00+01:00" }], jetzt: J13 })).toBe(1);
+    expect(fristHeuteZahl({ aufgaben: [], fuerDich: [{ etikett: "heute 18:00" }], jetzt: J13 })).toBe(1);   // sans frist : l'étiquette du serveur
+  });
+  it("fuerDichLaden garde la Frist du serveur sur chaque carte", async () => {
+    const { fuerDichLaden } = await import("../aufgabenQuellen.js");
+    const lesung = { offen: [{ id: "a1", typ: "checkliste", faelligkeit: { gruppe: "dringend", etikett: "in 2 Std.", frist: "2026-11-09T15:00:00+01:00" } }] };
+    let karten = null;
+    fuerDichLaden({ repo: { fuerDich: () => Promise.resolve(lesung) }, aktiv: true, setzen: (k) => { karten = k; } });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(karten.map((k) => k.frist)).toEqual(["2026-11-09T15:00:00+01:00"]);
+  });
+  it("HeuteFreiQuellen passe l'heure de la page (jetzt) au compte", () => {
+    const f = readFileSync(new URL("../components/HeuteFreiQuellen.jsx", import.meta.url), "utf8");
+    expect(f).toMatch(/fristHeuteZahl\(\{ aufgaben: liste, fuerDich, gelesen, jetzt: quellen\.jetzt \}\)/);
+  });
+});

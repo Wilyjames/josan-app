@@ -8,3 +8,4 @@
 - 07.11 · prod 680bd30511 fusionnée (ANKER côté prod puis régénéré, LIENS régénéré) ; bancs verts.
 - 08.11 · relecture C.rel-k4 (MAJEUR) : « Heute frei » ne dit plus « Nichts mit Frist heute » en dur — compte fristHeuteZahl aux mêmes sources que la liste (useHeuteAufgaben, aufgabenQuellen.js) et Für dich ; 0 / n / inconnu ; banc ma2-heute-frei-frist vert, mutant (texte forcé) rouge (4).
 - 08.11 · relecture C.rel-k4 tête 2 : M1 viewAs (Für dich jamais lu en nurLesen : HeuteFreiQuellen + FuerDichPlatz déjà en prod) ; M2 « Nichts » seulement si toutes les sources sont lues (basisGelesen = règle tunLeer, FG + Kraftstoff réussis). Banc rouge (6) → vert ; 3 mutants rouges.
+- 08.11 · « heute » strict (décision A) : Für dich compte seulement überfällig ou Frist du jour (jour de Berlin) ; plus « dringend » seul. Banc rouge (3) → vert ; mutant dringend rouge.

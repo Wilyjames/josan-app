@@ -16,5 +16,5 @@ import { HeuteFrei } from "./HeuteKarten.jsx";
 export default function HeuteFreiQuellen({ naechste = null, onPlan = null, quellen = {}, repo = anforderungenRepository }) {
   const { liste, gelesen } = useHeuteAufgaben(quellen);
   const fuerDich = useFuerDichKarten(repo, !quellen.nurLesen);   // vue empruntée : rien n'est lu au nom du compte connecté
-  return <HeuteFrei naechste={naechste} onPlan={onPlan} fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich, gelesen })} />;
+  return <HeuteFrei naechste={naechste} onPlan={onPlan} fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich, gelesen, jetzt: quellen.jetzt })} />;
 }

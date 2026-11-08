@@ -194,14 +194,19 @@ export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, na
 /** « Heute frei » : combien de choses ont leur Frist AUJOURD'HUI (ou sont déjà en retard).
  *  Mêmes sources que la liste à faire et que Für dich, aucune règle d'échéance recopiée :
  *   · liste à faire : groupe Dringend (g 0 : überfällig, in der App, vor Beginn…) ou `heute` posé par la source ;
- *   · Für dich (cartes de fuerDichAnsicht, échéance du serveur) : überfällig, dringend (< 6 h) ou étiquette « heute HH:MM ».
+ *   · Für dich (cartes de fuerDichAnsicht + Frist du serveur) : überfällig, ou Frist aujourd'hui (jour de Berlin).
  *  `fuerDich === null` = Für dich illisible (démo, hors ligne) : sans rien de daté côté liste, on rend null
  *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». Idem si `gelesen` est faux. */
-export function fristHeuteZahl({ aufgaben = [], fuerDich = [], gelesen = true } = {}) {
+const berlinTag = (d) => { const x = new Date(d); return isNaN(x) ? null : x.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
+export function fristHeuteZahl({ aufgaben = [], fuerDich = [], gelesen = true, jetzt = new Date() } = {}) {
   const a = (Array.isArray(aufgaben) ? aufgaben : []).filter((z) => z && (z.g === 0 || z.heute === true)).length;
   // Une source pas encore lue (Für dich illisible ou en vue empruntée ; Mappe, LN, FG, Kraftstoff : `gelesen` faux)
   // = on ne sait pas : n si du daté est déjà là, sinon null — jamais 0.
   if (fuerDich === null || gelesen === false) return a > 0 ? a : null;
-  const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig || k.dringend || /^heute\b/i.test(String(k.etikett || "")))).length;
+  // « heute » STRICT (décision A, 08.11) : überfällig, ou la Frist tombe AUJOURD'HUI (jour de Berlin, comme le serveur).
+  // « dringend » (< 6 h) ne suffit pas : après 18:00, une Frist de demain à l'aube l'est aussi. Sans `frist` : l'étiquette « heute HH:MM ».
+  const heuteTag = berlinTag(jetzt);
+  const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig
+    || (k.frist ? berlinTag(k.frist) === heuteTag : /^heute\b/i.test(String(k.etikett || ""))))).length;
   return a + f;
 }

@@ -13,7 +13,7 @@ import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
 import { isoDay } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
-import { anforderungenRepository } from "../anforderungen/index.js";
+import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/index.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
@@ -75,7 +75,12 @@ export function fuerDichLaden({ repo = anforderungenRepository, aktiv = true, se
   if (!aktiv) { setzen(null); return () => {}; }
   let tot = false;
   Promise.resolve().then(() => repo.fuerDich())
-    .then((l) => { if (!tot) setzen(fuerDichAnsicht(l).gruppen.flatMap((g) => g.karten)); })
+    .then((l) => {
+      if (tot) return;
+      // La carte de fuerDichAnsicht, plus la Frist du serveur (faelligkeit.frist) : « heute » se juge au jour, pas à l'étiquette.
+      const frist = new Map(fuerDichGruppiert(l).flatMap((g) => g.punkte).map((p) => [p.id, (p.faelligkeit && p.faelligkeit.frist) || null]));
+      setzen(fuerDichAnsicht(l).gruppen.flatMap((g) => g.karten).map((k) => ({ ...k, frist: frist.get(k.id) || null })));
+    })
     .catch(() => { if (!tot) setzen(null); });
   return () => { tot = true; };
 }
