@@ -80,7 +80,11 @@ const knoepfe = (p) => p.evaluate(() => [...document.querySelectorAll(".shell .m
 }).filter((k) => k.ok && !/^(☰|menü|menu)$/i.test(k.t) && !/abmelden|löschen|entfernen|storn|logout|drucken|export|pdf|csv|herunterladen|download|senden|speichern|bestätigen/i.test(k.t)));
 const druecke = (p, k) => p.evaluate(({ i, t }) => { const all = [...document.querySelectorAll(".shell .main button:not(.burger), .shell .main [role=button]:not(.burger)")]; let e = all[i];
   const tt = (x) => (x.getAttribute("aria-label") || x.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
-  if (!e || tt(e) !== t) e = all.find((x) => tt(x) === t); if (!e) return false; e.scrollIntoView({ block: "center", behavior: "instant" }); e.click(); return true; }, k);
+  if (!e || tt(e) !== t) e = all.find((x) => tt(x) === t); if (!e) return false; e.scrollIntoView({ block: "center", behavior: "instant" });
+  // au doigt seulement : un bouton couvert (feuille déjà ouverte, voile, tiroir) ne se presse pas
+  const r = e.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  if (!o || !(o === e || e.contains(o))) return false;
+  e.click(); return true; }, k);
 
 const titel = (p) => p.evaluate(() => (document.querySelector(".mainbar-t") || {}).textContent || "");
 
