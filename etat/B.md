@@ -1530,3 +1530,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 14:05Z : B3 caa1 : MaTeamHeld vert avec b1 ; seul ChatTermin (KOMM-9). B3-r2 attend verdicts.
 - 14:06Z : B1 a2077dd746 (2 rouges Team corrigés) relayé.
 - 14:10Z : B3 caa1 VERT k4 sauf la matrice QR aléatoire (a.id) → B3-r2 avec les mineurs kzxl. Bannière de la coque (brut 5,23/5,70) → 1b via A. r332 + design.* → B.rouges. Profil c1/c2 ✓ cets ; k4 maintient 2 rejets sur c2.
+- 14:12Z VEILLE : rappels = 1 « Bus B 8 min » (14:18Z) + veille horaire, aucun rappel de fenêtre. Fenêtres : B.rouges (au travail : fusions), B3-r2 (au travail : ids QR), B1-r8 (au repos, attend css), B.c1-h (au repos : c2 4fb7c244a6 relayée, attend les verdicts k4/css2). Rien à archiver tant que les verdicts manquent.
