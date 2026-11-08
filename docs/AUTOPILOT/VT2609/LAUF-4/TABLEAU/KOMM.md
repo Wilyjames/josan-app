@@ -480,6 +480,13 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
 - dk-cockpit, coque Dispo : ordre du menu latéral, « Profil wechseln », rubriques par rôle, onglet Anträge, compteurs réels — A, 08.11.
 - « ☰ Alle Schirme » : la pastille dorée de la Kopfleiste est le bouton de recherche de la coque, icône seule, sans ce texte
   (il le décrirait mal) ; mainbar d'App.jsx non touchée — A, 08.11 (sur c4c8920ee0).
+  Image : KOMM-DESIGN/komm6-kopf-alle-schirme.png.
+- Frist « Morgen » au lieu de « Freitag » (Aufgaben, Erinnerung) : la porte fige l'horloge au jeudi 12.11, vendredi = demain ;
+  fristTag dit vrai — A, 08.11 (sur 8d154cefcc). Image : KOMM-DESIGN/komm6-aufgaben-frist.png.
+- Anträge « Du entscheidest » sans Schicht-Tausch : l'image se contredit (sa ligne des règles ne donne le Tausch qu'à l'Einsatzleitung) ;
+  la phrase suit la matrice — A, 08.11. Image : KOMM-DESIGN/komm6-antraege-regeln.png.
+- Profil « Aufgaben zuweisen nur … » = le droit todosall réel (+ Einsatzleitung, Qualitätsmanagement) — A, 08.11.
+  Image : KOMM-DESIGN/komm6-profil-rechte-info.png.
 
 ## KOMM-DESIGN-6 · câblage client de l'API B.k7-s (team-dispo-server-k7.md, tête c4f434bd08 ; rien n'est encore posé)
 - e : liste blanche de gruppe.js + antworten, faellig, sichtbarAb, dringend (la bulle les rend déjà ; absents = Nachricht). Seed komm :
