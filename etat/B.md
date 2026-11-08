@@ -1153,3 +1153,10 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 05:26Z
 - A vgy1 (palette a03d5ff545) et la réserve C.rel-css tmcd (Gelesen sous .mx-comp, à prouver au montage) : transmises à B1-r3 (bus B.b1). B2 : T3 ACCEPTÉ sous réserve par C.rel-css.
+
+## 05:36Z
+- 260400 ACCEPTÉ par C.aud-droits (stsl). B.k7-r refusionne a0914353a2, résout le manifeste par l'union des clés, vérifie M02, puis donne la tête à A pour la pose (pjnk). Après ce geste, B.k7-r prend le lot y6dp (7 manques serveur KOMM-4) : 260500-260999, coord/team-dispo-server-k7.
+- B2 ACCEPTÉ sans condition (C.rel-k4 yxhc, e9fda15485). Reste la fusion de la coque finale 808d2c72b5, puis l'archivage.
+- B1-r3 : coque 808d2c72b5. C.rel-css fm7e : FAB au-dessus de J et Anträge par MaKopfSlot (n12s).
+- B3 : coque 808d2c72b5 ; propriétaire des magasins Material et Tank (A xj87).
+- Coque MA finale : claude/ma-design 808d2c72b5. Règle A xj87 : un propriétaire par magasin.
