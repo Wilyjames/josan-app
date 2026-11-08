@@ -1,0 +1,112 @@
+light VGruppeB 320x568 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:CACHÉ 0-567/312
+light VGruppeB 360x640 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:CACHÉ 0-551/352
+light VGruppeB 375x667 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:CACHÉ 0-541/367
+light VGruppeB 390x844 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:CACHÉ 0-541/464
+light VGruppeB 412x915 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:CACHÉ 0-541/503
+light VGruppeB 430x932 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:CACHÉ 0-522/513
+light VGruppeB 568x320 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:CACHÉ 0-490/176
+light VGruppeB 667x375 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:CACHÉ 0-490/206
+light VGruppeB 844x390 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←"],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:CACHÉ 0-490/215
+light VGruppeB 768x1024 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+light VGruppeB 1024x768 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+light VGruppeB 1280x800 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+light VGruppeB 1440x900 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+light VGruppeB 1920x1080 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+light VGruppeInfoB 320x568 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:CACHÉ 0-567/312
+light VGruppeInfoB 360x640 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:CACHÉ 0-551/352
+light VGruppeInfoB 375x667 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:CACHÉ 0-541/367
+light VGruppeInfoB 390x844 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:CACHÉ 0-541/464
+light VGruppeInfoB 412x915 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:CACHÉ 0-541/503
+light VGruppeInfoB 430x932 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:CACHÉ 0-522/513
+light VGruppeInfoB 568x320 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:CACHÉ 0-490/176
+light VGruppeInfoB 667x375 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:CACHÉ 0-490/206
+light VGruppeInfoB 844x390 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:CACHÉ 0-490/215
+light VGruppeInfoB 768x1024 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+light VGruppeInfoB 1024x768 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+light VGruppeInfoB 1280x800 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+light VGruppeInfoB 1440x900 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+light VGruppeInfoB 1920x1080 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+light VSakraB 320x568 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:vis
+light VSakraB 360x640 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:vis
+light VSakraB 375x667 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:vis
+light VSakraB 390x844 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:vis
+light VSakraB 412x915 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:vis
+light VSakraB 430x932 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:vis
+light VSakraB 568x320 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:vis
+light VSakraB 667x375 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:vis
+light VSakraB 844x390 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:vis
+light VSakraB 768x1024 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+light VSakraB 1024x768 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+light VSakraB 1280x800 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+light VSakraB 1440x900 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+light VSakraB 1920x1080 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+light VBrettB 320x568 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 360x640 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 375x667 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 390x844 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 412x915 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 430x932 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 568x320 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 667x375 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 844x390 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 768x1024 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 1024x768 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 1280x800 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 1440x900 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+light VBrettB 1920x1080 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VGruppeB 320x568 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:CACHÉ 0-567/312
+dark VGruppeB 360x640 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:CACHÉ 0-551/352
+dark VGruppeB 375x667 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:CACHÉ 0-541/367
+dark VGruppeB 390x844 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:CACHÉ 0-541/464
+dark VGruppeB 412x915 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:CACHÉ 0-541/503
+dark VGruppeB 430x932 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:CACHÉ 0-522/513
+dark VGruppeB 568x320 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:CACHÉ 0-490/176
+dark VGruppeB 667x375 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←mx-comp"],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:CACHÉ 0-490/206
+dark VGruppeB 844x390 {"hs":"","n":5,"nb":1,"bad":["Gelesen & ve←"],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:CACHÉ 0-490/215
+dark VGruppeB 768x1024 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+dark VGruppeB 1024x768 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+dark VGruppeB 1280x800 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+dark VGruppeB 1440x900 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+dark VGruppeB 1920x1080 {"hs":"","n":5,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+dark VGruppeInfoB 320x568 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:CACHÉ 0-567/312
+dark VGruppeInfoB 360x640 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:CACHÉ 0-551/352
+dark VGruppeInfoB 375x667 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:CACHÉ 0-541/367
+dark VGruppeInfoB 390x844 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:CACHÉ 0-541/464
+dark VGruppeInfoB 412x915 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:CACHÉ 0-541/503
+dark VGruppeInfoB 430x932 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:CACHÉ 0-522/513
+dark VGruppeInfoB 568x320 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:CACHÉ 0-490/176
+dark VGruppeInfoB 667x375 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:CACHÉ 0-490/206
+dark VGruppeInfoB 844x390 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-mrow","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:CACHÉ 0-490/215
+dark VGruppeInfoB 768x1024 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-mrow"],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+dark VGruppeInfoB 1024x768 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+dark VGruppeInfoB 1280x800 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+dark VGruppeInfoB 1440x900 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+dark VGruppeInfoB 1920x1080 {"hs":"","n":7,"nb":5,"bad":["Zurück←mx-scrim on","Info zur Gru←mx-scrim on","Gelesen & ve←mx-scrim on","Nachricht←mx-scrim on"],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+dark VSakraB 320x568 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"416-458/568 vis"} clavier:vis
+dark VSakraB 360x640 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"488-530/640 vis"} clavier:vis
+dark VSakraB 375x667 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"515-557/667 vis"} clavier:vis
+dark VSakraB 390x844 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"692-734/844 vis"} clavier:vis
+dark VSakraB 412x915 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"763-805/915 vis"} clavier:vis
+dark VSakraB 430x932 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"780-822/932 vis"} clavier:vis
+dark VSakraB 568x320 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"168-210/320 vis"} clavier:vis
+dark VSakraB 667x375 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"223-265/375 vis"} clavier:vis
+dark VSakraB 844x390 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"237-281/390 vis"} clavier:vis
+dark VSakraB 768x1024 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"871-915/1024 vis"} clavier:vis
+dark VSakraB 1024x768 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"631-675/768 vis"}
+dark VSakraB 1280x800 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"665-707/800 vis"}
+dark VSakraB 1440x900 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"765-807/900 vis"}
+dark VSakraB 1920x1080 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":"945-987/1080 vis"}
+dark VBrettB 320x568 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 360x640 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 375x667 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 390x844 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 412x915 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 430x932 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 568x320 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 667x375 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 844x390 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 768x1024 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 1024x768 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 1280x800 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 1440x900 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
+dark VBrettB 1920x1080 {"hs":"","n":3,"nb":0,"bad":[],"deb":[],"cut":[],"comp":null}
