@@ -32,3 +32,11 @@ Essayé et retiré (aucun gain) : avatar 52 px.
 ## Bancs
 maTeamB1 + ma-design + maDesign2 : 171/171 (maTeamB1 : 83 + ⑤ + ⑥) ; contre-preuve sur l'ancien CSS : ④ ⑤ ⑥ rouges, EXIT=1. Borne « < 80 règles » de team-ma-jetons TENUE sans la toucher : 79 (fusion de sélecteurs). tap-team 28/28. ESLint 0.
 **droits-fuites : objets touchés = team-b1.css, bancs maTeamB1 (team-b1-keine-rohen-px) ; aucune table, RPC ni droit ; App.jsx 22520 / roles.js 1901 / styles.js 21440 inchangés ; bancs-gardes = EXIT 0 (voir message).**
+
+## Suite 09:56Z (décision A dn3f)
+- Fusionné : coque f1147cd749 puis base 8af76ac805 (seul conflit : LIENS-LAUF-4.json, version de la base). Invariants 22520 / 1901 / 21440.
+- Banc de la coque : src/modules/ma-design/__tests__/kontrast-dunkel.test.js (autre fichier que mon werkzeug/kontrast-dunkel.cjs : pas de conflit, rien supprimé). Mon banc juge maintenant AUSSI les compteurs en sombre ; option « hell » pour le relevé en clair.
+- Dégradé : la coque garde b→a (ma-app.js L1257, ex-L1254) → ma surcharge (a→b, 110°) est CONSERVÉE.
+- Étiquette « Heute · 07:00–16:00 » : le fichier est TeamChats.jsx (pas de MaTeamHeld.jsx). Casse normale et blanc 92 % déjà dans e52ce1643f ; filigrane maison ajouté (fond SVG blanc 12 %, à droite, sans règle de plus : 79 règles). Capture app : b1r6-held-app390.png (image de référence non versée).
+- Mesure : sombre réel : compteurs 5,02:1 (1,93 avant), Einschalten 9,14, surtitre 5,97, lieu/titre/pied ≥ 5,4 ; banc EXIT 0. Clair : compteurs 1,93 (jeton de l'image, relevé seulement), Einschalten 5,99, surtitre 5,97.
+- Porte BRUTE : 390 **6,87 %** ; bureau **7,05 %** → toujours ROUGE (> 5 %) ; le reste est le thème clair d'A1/1b (liste b).

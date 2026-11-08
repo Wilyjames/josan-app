@@ -117,8 +117,9 @@
    lieu en graisse normale ; pilules de 37 px ; pied plus bas. Surcharge sous .mx-team-held : la palette (.mx-hero) reste à A1. */
 .maapp .mx-team .mx-team-held .mx-k{font-size:var(--mx-fs-xs);font-weight:normal;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent)}
 .maapp .mx-team .mx-team-held .mx-site{font-size:var(--mx-fs-lg);font-weight:normal}
+/* filigrane maison à droite du héros (image team.png) : fond SVG, blanc à 12 %, sans règle de plus. */
 /* dégradé du héros : sur l'image le vert FONCÉ est en haut à gauche, le clair à droite (la règle d'A1 ma-app.js L1254 les inverse : b→a). Mêmes jetons, ordre et angle de l'image. */
-.maapp .mx-team .mx-team-held.mx-hero{background:linear-gradient(110deg,var(--mx-team-held-a),var(--mx-team-held-b))}
+.maapp .mx-team .mx-team-held.mx-hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='.12' d='M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z'/%3E%3C/svg%3E") no-repeat right calc(-1*var(--sp-1)) top var(--sp-5)/calc(var(--sp-7)*2 + var(--sp-2)) auto,linear-gradient(110deg,var(--mx-team-held-a),var(--mx-team-held-b))}
 /* pied du héros et pilule « Ich bin da » comme sur l'image : compteur en disque blanc à chiffre vert, pied de 53 px, maison pleine et verte */
 .maapp .mx-team .mx-team-held-fuss .mx-ub{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--sp-5) + calc(var(--sp-1)/4));height:calc(var(--sp-5) + calc(var(--sp-1)/4));border-radius:var(--sp-7);background:var(--mx-auf-nacht);color:var(--mx-team-held-a)}
 .maapp .mx-team .mx-team-held .mx-acts>.mx-btn:first-child .mx-i{fill:currentColor}

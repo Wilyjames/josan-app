@@ -55,7 +55,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     const c = ohneKommentar(lies("team-b1.css"));
     expect(c).toMatch(/\.mx-team-held \.mx-k\{[^}]*text-transform:none/);
     expect(c).toMatch(/\.mx-acts>\.mx-btn\{height:calc\(var\(--sp-6\) \+ var\(--sp-1\) \+ calc\(var\(--sp-1\)\/4\)\);/);
-    expect(c).toMatch(/\.mx-team-held\.mx-hero\{background:linear-gradient\(110deg,var\(--mx-team-held-a\),var\(--mx-team-held-b\)\)\}/);
+    expect(c).toMatch(/\.mx-team-held\.mx-hero\{background:url\([^)]*d='M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z'[^)]*\) no-repeat right [^,]*,linear-gradient\(110deg,var\(--mx-team-held-a\),var\(--mx-team-held-b\)\)\}/);
     expect(c).toMatch(/\.mx-team-held-fuss \.mx-ub\{[^}]*background:var\(--mx-auf-nacht\);color:var\(--mx-team-held-a\)/);
     expect(c).toMatch(/\.mx-tc \.mx-tempty svg\{box-sizing:content-box;width:calc\(var\(--sp-4\) \+ var\(--sp-1\)\);[^}]*padding:calc\(var\(--sp-4\) \+ calc\(var\(--sp-1\)\/2\)\)/);
   });
