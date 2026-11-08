@@ -1297,3 +1297,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:54Z
 - B.k5 charte a24f7a5494 (schrift 49, klassen 62, delta r7qd à C.rel-cets). B demande : 18px→17 = écart image ? (jeton --mx-fs-* à 18) ; .brk-* dans le jsx = pas de contournement (mutant). Puis 250800, puis 250900.
+
+## 07:55Z
+- B.k7-s RENDU-delta 0167b28ad0 → C.aud-droits (nsnf) : 9p9o + remarques + 260970 + ⑤ KOMM gardé + contrat _vertrag.js ; ordre 260500→260600→260950 avant KOMM. wache1 rouge (8 tables) : B demande si hérité.
