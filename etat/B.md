@@ -1585,3 +1585,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 16:04Z : B.r33 finale 696b → A ; archivée. Reste B.rouges.
 - 16:05Z : GEL terminé, 10/10 archivées, liste finale envoyée à A et C. Aucune fenêtre B active.
 - 16:10Z : B.apres active (4 points), aucune autre fenêtre B.
+- 16:14Z : B.apres sans point 0 (A jbl8). B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (Sonnet) sur coord/css-mobile-b (A olt9).
