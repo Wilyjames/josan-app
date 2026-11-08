@@ -30,5 +30,5 @@ Plage de migrations (A) : 20261108220000-221999. Team DISPO : en pause, non touc
   - posé / accepté : t-1 statut (220000, 220150 sans 🤒), t-2 sondages (220100), t-3 vocaux (220200), viewAs MJ-V1/V2 + K4-PLUS (589a4bc02b, en prod d74040e7a), t-4 Termin (220300), MJ-T2/MJ-T3 rangée d'envoi, MJ-V3 Termine, vocaux 90 jours (220400, archivage seul), forme chat:konv (250300, en staging), MJ-S2 contraste (coord/ma-chat-vocaux-s2 58c97240ed, ACCEPTÉ dpzc).
   - en attente de verdict : MJ-V4 réactions viewAs (coord/ma-chat-viewas-v4 2d57b1fe15, sur d74040e7a0 ; fuite en prod).
   - coord/ma-chat-termin : GELÉE par B (contient claude/ma-design), hors train.
-  - optionnel non fait : mutant « zz:chat:konv: » du banc 250300.
+  - piste, non retenue (décision de B : 250300 accepté et posé, pas de relecture) : mutant « zz:chat:konv: » du banc 250300.
   - signalé, hors lot : charte4b .mx-wchart dans src/styles/ma-app.js (palette de A1).
