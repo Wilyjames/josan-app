@@ -24,7 +24,10 @@ const HELL = 'html:not([data-theme="dark"]) .maapp';
 describe("contraste · « frei » et les textes pâles (--mx-blass)", () => {
   it("① clair : --mx-blass = --tx-muted, ≥ 4,5:1 sur --grund et sur la carte", () => {
     const roh = bloecke(ROH, HELL).find((b) => wert(b, "--tx-muted"));
-    expect(wert(roh, "--mx-blass")).toBe("var(--tx-muted)");
+    // A 08.11 : la même couleur que --tx-muted du bloc, en littéral — charte4b interdit qu un jeton de texte (--tx-*) serve
+    // de valeur à un jeton qui peint aussi un fond (team-b1.css:75). Même rigueur : valeur identique exigée, et l alias interdit.
+    expect(wert(roh, "--mx-blass").toUpperCase()).toBe(wert(roh, "--tx-muted").toUpperCase());
+    expect(wert(roh, "--mx-blass")).not.toBe("var(--tx-muted)");
     const b = bloecke(T, HELL).find((x) => wert(x, "--tx-muted"));
     const auf = (v) => (/^var\(--[\w-]+\)$/.test(v) ? wert(b, v.slice(4, -1)) : v);
     const blass = auf(wert(b, "--mx-blass")), grund = wert(b, "--grund");
