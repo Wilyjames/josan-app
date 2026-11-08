@@ -80,7 +80,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       await p.addScriptTag({ type: "module", content: `
         import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
         const c = document.querySelector(".maapp .macontent"); for (const k of c.children) k.style.display = "none";
-        const d = document.createElement("div"); d.id = "b1-vue"; c.appendChild(d); window.__b1d = d;
+        const d = document.createElement("div"); d.id = "b1-vue"; d.style.display = "contents"; /* B1-r6 : sans boîte propre, comme dans l app réelle (.mx-tdk est l enfant direct de .macontent) : le bureau borne la liste, pas la page */ c.appendChild(d); window.__b1d = d;
         // l'app remonte .macontent (minuteries de la coque) : le MÊME nœud est raccroché, la racine React garde son état
         const halte = () => { const n = window.__b1d, cc = document.querySelector(".maapp .macontent"); if (!n || !cc) return;
           if (n.parentNode !== cc) cc.appendChild(n); for (const k of cc.children) if (k !== n && k.style.display !== "none") k.style.display = "none"; };
