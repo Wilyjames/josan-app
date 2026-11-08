@@ -22,4 +22,4 @@ Branche `coord/komm-e8-bezug` : base 789859abbb, puis fusion avance-rapide de co
   Banc 24/24 : « Schwarzes Brett · 4 von 8 », « Unterweisung Gleisbereich · 2 von 5 » ; mutants M5 (m compte les
   retirés), M6 (sans unterwiesen), M7 (sans garde m = 0) tués ; ancien 270500 → 6 rouges (5 von 10, 1 von 6, 0 von 1) ;
   KE8_ROT=1 → 23 rouges. Fusion coord/hotfix-accueil 0b072c4552 (LIENS seul).
-REPRENDRE ICI : bancs de garde rejoués (voir RENDU) ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
+REPRENDRE ICI : bancs-gardes (droits-fuites, kv-droits, rechte, team-*, komm-e8-bezug, komm-serveur-2) EXIT 0, 75 fichiers, 872/872 ; ESLint 0 ; reste la pose de 270500 (A/coordinatrice). Rien d'autre à faire.
