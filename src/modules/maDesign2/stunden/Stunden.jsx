@@ -128,7 +128,7 @@ function WeekChart({ ws, sollMin }) {
   </>);
 }
 
-export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null }) {
+export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false }) {
   mq2StilEinsetzen();
   const breit = useBreit();
   const sd = data.stammdaten || {};
@@ -246,7 +246,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         <div className="mx-kpis">
           <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
           <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
-          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b><span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span></button>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b>{nurLesen && miss.length ? null : <span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}</button>
         </div>
   );
   const balken = (
@@ -278,7 +278,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
             <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
-            <button className="mx-btn line full" data-anker="ma-stunden-urlaub" disabled={!onUrlaub} onClick={onUrlaub || undefined}>{SONNE}{tt("Urlaub beantragen")}</button>
+            {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
           </div>
         </section>
   );
@@ -295,7 +295,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         )}
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
-        {offen && <TagBlatt r={offen} zu={!!zu[monthKey(offen.e.date)]} onClose={() => setTagId(null)}
+        {offen && <TagBlatt r={offen} zu={!!zu[monthKey(offen.e.date)]} nurLesen={nurLesen} onClose={() => setTagId(null)}
           onPlan={onZuSchicht ? () => { setTagId(null); onZuSchicht(offen.ziel); } : null} />}
       </Blatt>
     </div>
@@ -303,11 +303,13 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
 }
 
 /** stdDaySheet(id) der Maquette */
-function TagBlatt({ r, zu, onClose, onPlan }) {
+export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan }) {
   const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : r.src === "pruef" ? [["Ist (wird geprüft)", r.ist, r.net]] : []),
     ...(r.korr ? [["Abgerechnet", r.korr.text || r.korr.label || "", r.net]] : [])];
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
-  const fuss = r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
+  // Sous la vue empruntée (nurLesen) : aucune invitation à saisir — seulement voir la Schicht dans le Plan (lecture).
+  const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)
+    : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen")}</button>
     : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
       : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan || undefined} disabled={!onPlan}>{UHR}{tt("Zeiten erfassen")}</button> : null;
   return (<>
