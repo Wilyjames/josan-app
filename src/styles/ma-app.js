@@ -6,7 +6,8 @@
 // ============================================================
 export const MA_APP_CSS = `
 /* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
-.maapp{--mx-fs-11:11px;--mx-fs-12:12px;--mx-fs-16:16px;--mx-fs-26:26px;--mx-fs-3xs:9px;--mx-fs-xxs:10.5px;--mx-fs-xs:11.5px;--mx-fs-sm:12.5px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:21px;--mx-fs-4xl:25px;--mx-fs-5xl:30px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fw-stark:700}
+.maapp{--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
+@media (min-width:1024px){.maapp{--mx-fs-3xs:9px;--mx-fs-xxs:10px;--mx-fs-xs:11px;--mx-fs-sm:12px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px}}
 /* ---------- Base du prototype (absente de la palette) ---------- */
 .maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}
 .maapp :where(.mx-app,.mx-top,.mx-page){color:var(--tinte);font-family:var(--jf);font-size:var(--mx-fs-lg);line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -61,17 +62,17 @@ export const MA_APP_CSS = `
 
 /* Hero: die Schicht */
 .maapp .mx-hero{border-radius:24px;background:var(--mx-nacht);color:var(--mx-auf-nacht);padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}
-.maapp .mx-hero .mx-k{display:flex;align-items:center;gap:8px;font-size:var(--mx-fs-12);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--ma-gold-hell)}
+.maapp .mx-hero .mx-k{display:flex;align-items:center;gap:8px;font-size:var(--mx-fs-12-5);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--ma-gold-hell)}
 .maapp .mx-hero .mx-k .mx-live{width:7px;height:7px;border-radius:50%;background:var(--mx-live);box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-live) 22%,transparent)}
 .maapp .mx-hero h2{margin:8px 0 2px;font-size:var(--mx-fs-4xl);font-weight:var(--mx-fw-stark);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-.maapp .mx-hero .mx-site{font-size:var(--mx-fs-16);font-weight:var(--fw-text);color:var(--mx-auf-nacht)}
-.maapp .mx-hero .mx-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--nacht-dunst);font-size:var(--mx-fs-md)}
+.maapp .mx-hero .mx-site{font-size:var(--mx-fs-16-5);font-weight:var(--fw-text);color:var(--mx-auf-nacht)}
+.maapp .mx-hero .mx-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--nacht-dunst);font-size:var(--mx-fs-13-5)}
 .maapp .mx-hero .mx-meta span{display:inline-flex;align-items:center;gap:5px}
 .maapp .mx-hero .mx-meta svg{width:15px;height:15px}
 .maapp .mx-hero .mx-bar{margin-top:14px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);overflow:hidden}
 .maapp .mx-hero .mx-bar i{display:block;height:100%;border-radius:3px;background:var(--mx-gold)}
 .maapp .mx-hero .mx-acts{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
-.maapp .mx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:var(--fw-text);font-size:var(--mx-fs-lg);white-space:nowrap}
+.maapp .mx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:var(--fw-text);font-size:var(--mx-fs-15-5);white-space:nowrap}
 .maapp .mx-btn svg{width:19px;height:19px}
 .maapp .mx-btn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold),var(--ma-gold-hell) 22%),var(--mx-gold));color:var(--auf-akzent);flex:1;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--mx-gold) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent)}
 .maapp .mx-btn.glass{background:color-mix(in srgb,var(--mx-auf-nacht) 9%,transparent);color:var(--mx-auf-nacht);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);padding:0 14px}
@@ -83,7 +84,7 @@ export const MA_APP_CSS = `
 /* Karten */
 .maapp .mx-card{background:var(--flaeche);border-radius:var(--mx-r);box-shadow:var(--sh-2)}
 .maapp .mx-sec-h{display:flex;align-items:baseline;gap:8px;padding:16px 16px 6px}
-.maapp .mx-sec-h h3{margin:0;font-size:var(--mx-fs-16);font-weight:var(--mx-fw-stark);letter-spacing:-.005em}
+.maapp .mx-sec-h h3{margin:0;font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark);letter-spacing:-.005em}
 .maapp .mx-sec-h small{color:var(--tx-muted);font-size:var(--mx-fs-sm)}
 .maapp .mx-sec-h .mx-r{margin-left:auto;font-size:var(--mx-fs-md);color:var(--mx-gold-tief);font-weight:var(--fw-text)}
 /* Anneau de progression en SVG (optional.css n'entre pas) :
@@ -98,7 +99,7 @@ export const MA_APP_CSS = `
 .maapp .mx-ring b{width:26px;height:26px;border-radius:50%;background:var(--flaeche);display:grid;place-items:center;font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark)}
 
 /* Liste offen */
-.maapp .mx-grp-l{padding:10px 16px 4px;font-size:var(--mx-fs-11);font-weight:var(--mx-fw-stark);letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);display:flex;align-items:center;gap:6px}
+.maapp .mx-grp-l{padding:10px 16px 4px;font-size:var(--mx-fs-11-5);font-weight:var(--mx-fw-stark);letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);display:flex;align-items:center;gap:6px}
 .maapp .mx-grp-l.u{color:var(--st-gefahr)}
 .maapp .mx-grp-l.u:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--st-gefahr)}
 .maapp .mx-task{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px 11px 16px;position:relative}
@@ -107,7 +108,7 @@ export const MA_APP_CSS = `
 .maapp .mx-tic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--c-s);color:var(--c)}
 .maapp .mx-tic svg{width:19px;height:19px}
 .maapp .mx-task .mx-tx{flex:1;min-width:0}
-.maapp .mx-task .mx-tx b{display:block;font-weight:var(--fw-text);font-size:var(--mx-fs-14-5);line-height:1.3}
+.maapp .mx-task .mx-tx b{display:block;font-weight:var(--fw-text);font-size:var(--mx-fs-lg);line-height:1.3}
 .maapp .mx-task .mx-tx small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-sm);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .maapp .mx-due{flex:none;font-size:var(--mx-fs-xs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;background:var(--linie-weich);color:var(--tx-body);white-space:nowrap}
 .maapp .mx-due.u{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
@@ -129,7 +130,7 @@ export const MA_APP_CSS = `
 .maapp .mx-row .mx-ri svg{width:17px;height:17px}
 .maapp .mx-row .mx-tx{flex:1;min-width:0}
 .maapp .mx-row .mx-tx b{display:block;font-weight:var(--fw-text);font-size:var(--mx-fs-14-5)}
-.maapp .mx-row .mx-tx small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-12);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.maapp .mx-row .mx-tx small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-12-5);white-space:nowrap;overflow:hidden;text-overflow:clip}
 .maapp .mx-row .mx-cnt{font-size:var(--mx-fs-sm);font-weight:var(--fw-text);color:var(--tx-muted)}
 .maapp .mx-row .mx-cnt.u{color:var(--st-gefahr)}
 .maapp .mx-avs{display:flex}
@@ -140,7 +141,7 @@ export const MA_APP_CSS = `
 .maapp .mx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:4px 14px 16px}
 .maapp .mx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;background:var(--grund);font-size:var(--mx-fs-xs);color:var(--tx-muted)}
 .maapp .mx-day b{font-size:var(--mx-fs-lg);color:var(--tinte);font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
-.maapp .mx-day i{font-style:normal;font-size:var(--mx-fs-3xs);font-weight:var(--fw-text);color:var(--mx-gold-tief);height:13px}
+.maapp .mx-day i{font-style:normal;font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);color:var(--mx-gold-tief);height:13px}
 .maapp .mx-day.off i{color:var(--mx-blass)}
 .maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}
 .maapp .mx-day.today b{color:var(--mx-auf-nacht)}
@@ -155,7 +156,7 @@ export const MA_APP_CSS = `
 
 /* Fußzeile */
 .maapp .mx-quiet{display:flex;gap:8px;flex-wrap:wrap}
-.maapp .mx-quiet button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:14px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-13-5);color:var(--tx-body);white-space:nowrap;min-width:140px}
+.maapp .mx-quiet button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:14px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-md);color:var(--tx-body);white-space:nowrap;min-width:140px}
 .maapp .mx-quiet button svg{width:17px;height:17px;color:var(--mx-gold-tief)}
 .maapp .mx-josan{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--akzent-weich);color:var(--mx-gold-tief);font-size:var(--mx-fs-md)}
 .maapp .mx-josan svg{color:var(--mx-gold-tief)}
@@ -325,7 +326,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sd-r>span:not(.mx-pc):not(.mx-av){flex:1;min-width:0}
 .maapp .mx-sd-r small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-sm)}
 .maapp .mx-sd-r b{display:block;font-size:var(--mx-fs-lg);color:var(--tinte);font-weight:var(--fw-text)}
-.maapp .mx-mini{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-md);white-space:nowrap}
+.maapp .mx-mini{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:10px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-sm);white-space:nowrap}
 .maapp .mx-mini svg{width:15px;height:15px}
 .maapp .mx-mini.gold{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
 .maapp .mx-chk.sm{padding:8px 10px;background:var(--flaeche);font-size:var(--mx-fs-md)}
@@ -893,7 +894,7 @@ export const MA_APP_CSS = `
 .maapp .mx-zu-i .mx-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
 .maapp .mx-zu-i .mx-tx b{font-size:var(--mx-fs-lg);font-weight:650}
 .maapp .mx-zu-i .mx-tx small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
-.maapp .mx-zu-h{font-size:var(--mx-fs-12);color:var(--st-warn);line-height:1.4;margin-top:2px}
+.maapp .mx-zu-h{font-size:var(--mx-fs-sm);color:var(--st-warn);line-height:1.4;margin-top:2px}
 .maapp .mx-zu-h.ok{color:var(--st-ok);display:inline-flex;gap:5px;align-items:flex-start}
 .maapp .mx-zu-h svg{width:14px;height:14px;flex:none;margin-top:1px}
 .maapp .mx-zu-i .mx-mini{grid-column:2;justify-self:start;margin-top:4px}
@@ -1141,7 +1142,12 @@ export const MA_APP_CSS = `
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
 .maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
 .maapp .mx-top .nbell:hover{transform:none;box-shadow:inset 0 0 0 1px var(--linie-stark)}
-.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund)}
+.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund);top:3px;right:3px;min-width:16px;height:16px;line-height:16px;padding:0 4px;font-size:var(--mx-fs-xxs)}
+/* En-tête comme l'image (heute-*.png, mesuré à la corrélation) : la ligne date / salut / cloche 6 px plus bas que la
+   palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
+   .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
+.maapp .mx-top{padding-top:16px;padding-bottom:10px}
+.maapp .macontent.macontent:has(.mx-page){padding-top:0}
 /* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
 [data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :

@@ -159,7 +159,12 @@ ${smFix.join("\n")}
    encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
 .maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
 .maapp .mx-top .nbell:hover{transform:none;box-shadow:inset 0 0 0 1px var(--linie-stark)}
-.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund)}
+.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund);top:3px;right:3px;min-width:16px;height:16px;line-height:16px;padding:0 4px;font-size:var(--mx-fs-xxs)}
+/* En-tête comme l'image (heute-*.png, mesuré à la corrélation) : la ligne date / salut / cloche 6 px plus bas que la
+   palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
+   .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
+.maapp .mx-top{padding-top:16px;padding-bottom:10px}
+.maapp .macontent.macontent:has(.mx-page){padding-top:0}
 /* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
 [data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
 /* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
@@ -229,17 +234,18 @@ const kopf = `// ============================================================
 // TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les tailles et la graisse de l'IMAGE, en jetons propres à la palette,
 // définis UNE fois à la racine .maapp (charte C.rel-cets : aucun px brut dans les règles). Les --fs-* de la maison grossissent
 // sous 640 px (3xs 11 px à 390) ; l'image garde les tailles du prototype, quelle que soit la largeur.
-// Valeurs de l'image : la table « Schrift & Form » de la palette (index.html, tokens.json → typo) et, règle par règle, la
-// largeur des mots de heute-*.png rapportée à celle de l'app (mesure OCR, 4 moments, RAPPORTS/MA-DESIGN/heute-bandes.md).
-const MX_FS = { "3xs": 9, xxs: 10.5, xs: 11.5, sm: 12.5, md: 13, lg: 15, xl: 17, "2xl": 19, "3xl": 21, "4xl": 25, "5xl": 30,
-  "11": 11, "12": 12, "13-5": 13.5, "14-5": 14.5, "16": 16, "26": 26 };
-// Les règles dont la taille d'image n'est pas celle de leur palier (le prototype avait 14 à 16 px sous « lg », etc.).
+// Valeurs de l'image, MESURÉES : chaque élément de heute-vor.png dont le texte est le même dans l'app, rendu à
+// plusieurs tailles et comparé au pixel (scripts maquette, sonde de taille) — la table « Schrift & Form » de la palette
+// (21 px pour le salut, 25 px pour l'heure) ne correspond pas à l'image (22 et 26). L'échelle du téléphone est celle que
+// la maison rendait sous 1024 px (bloc EXT-11) ; au bureau, celle de FS_SKALA. Définies UNE fois, sur .maapp.
+const MX_FS = { "3xs": 11, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
+  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26 };
+const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), v]));
+// Les règles dont la taille mesurée n'est pas celle de leur palier.
 const GROESSE = [
-  [".maapp .mx-hero .mx-site", "16"], [".maapp .mx-sec-h h3", "16"],
-  [".maapp .mx-task .mx-tx b", "14-5"], [".maapp .mx-row .mx-tx b", "14-5"],
-  [".maapp .mx-quiet button", "13-5"], [".maapp .mx-mini", "md"],
-  [".maapp .mx-hero .mx-k", "12"], [".maapp .mx-row .mx-tx small", "12"], [".maapp .mx-zu-h", "12"],
-  [".maapp .mx-grp-l", "11"], [".maapp .mx-day i", "3xs"],
+  [".maapp .mx-hero .mx-site", "16-5"], [".maapp .mx-hero .mx-meta", "13-5"], [".maapp .mx-hero .mx-k", "12-5"],
+  [".maapp .mx-sec-h h3", "xl"], [".maapp .mx-row .mx-tx b", "14-5"], [".maapp .mx-row .mx-tx small", "12-5"],
+  [".maapp .mx-grp-l", "11-5"], [".maapp .mx-btn", "15-5"],
 ];
 for (const [sel, t] of GROESSE) {
   const i = css.indexOf("\n" + sel + "{"); if (i < 0) throw new Error("règle introuvable : " + sel);
@@ -253,6 +259,7 @@ const MX_FW_STARK = 700;   // l'image : 700 (la palette convertie l'avait passé
 css = css.split("var(--fs-").join("var(--mx-fs-").split("var(--fw-stark)").join("var(--mx-fw-stark)");
 css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
 .maapp{${Object.entries(MX_FS).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")};--mx-fw-stark:${MX_FW_STARK}}
+@media (min-width:1024px){.maapp{${Object.entries(MX_FS_BUREAU).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")}}}
 ` + css;
 fs.writeFileSync(out, kopf + "export const MA_APP_CSS = `\n" + css.trim() + "\n`;\n\n// Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).\nexport const MA_APP_DRUCK_CSS = `\n" + druck.trim() + "\n`;\n");
 console.log("coquilles corrigées :", [...korrigiert].map(([a, b]) => `${a} → ${b}`).join(" ; ") || "aucune");

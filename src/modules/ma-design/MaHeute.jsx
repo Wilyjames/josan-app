@@ -205,6 +205,9 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
     </section>);
 }
 
+// Le titre d'un document : le mot et le code de la Baustelle (« Leistungsnachweis · BS-021 », heute-*.png) ; sans code,
+// le nom tel qu'il est.
+const bsKurz = (b) => { const m = /\bBS-\d+\b/.exec(String(b || "")); return m ? m[0] : String(b || ""); };
 export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
   if (!zu || !zu.gemessen || !Array.isArray(zu.liste) || !zu.liste.length) return null;
   const n = zu.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN).length;
@@ -218,7 +221,7 @@ export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
           return (
             <div key={d.id} className={"mx-zu-i " + art} data-anker="sakra-mappe-zu-dokument" data-dokument={d.id} data-vorlage={d.vorlage}>
               <span className="mx-zu-ic"><Ic n={/check/i.test(d.vorlage || d.wort || "") ? "list" : /kontroll/i.test(d.vorlage || d.wort || "") ? "shield" : "doc"} /></span>
-              <span className="mx-tx"><b>{tt(d.wort || "Dokument")}{d.baustelle ? ` · ${d.baustelle}` : ""}</b>
+              <span className="mx-tx"><b>{tt(d.wort || "Dokument")}{d.baustelle ? ` · ${bsKurz(d.baustelle)}` : ""}</b>
                 <small>{d.von ? berlinDatum(d.von) : ""}{d.bis && d.bis !== d.von ? ` – ${berlinDatum(d.bis)}` : ""}{` · ${tt("Version")} ${d.version}`}
                   {d.gabarit ? ` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}` : ""}
                   {d.gabarit && d.fuerMich && d.fuerMich.length ? ` · ${d.fuerMich.length} ${tt("zu unterschreiben")}` : ""}</small>
