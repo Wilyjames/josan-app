@@ -4,3 +4,10 @@
 - Mutants, 2/2 tués : 18px brut (2 rouges) et jeton à 20px.
 - Mineur : width/height 36px bruts sur .brk-ic et .mtk-ic. Ils existaient avant, hors delta.
 - Verdict : ACCEPTÉ.
+
+## k5-r2 f8d5fc1c12 (delta 24ce899964 : 36 px → calc(--sp-6 + --sp-1)) — C.rel-cets 08.11 ~13:55Z — ACCEPTÉ
+
+- Le calcul tombe juste : --sp-6 = 32px et --sp-1 = 4px (styles.js:5603), donc 36 px exacts ; 0 px brut dans .brk-ic et .mtk-ic.
+- Banc ma-v22-k5-icone-18px : 5/5. gate-sweep 40/40 (base 578e incluse), klassen et schrift verts. ESLint 0.
+- Mutants : K1 (`width:36px` remis) ROUGE ; K2 (`height` à --sp-6 seul) ROUGE.
+- m (hors delta, déjà présent en 90bf) : .brk-zeile et .mtk-zeile gardent `gap:12px`, `padding:10px 16px` et `border-radius:16px` en brut.
