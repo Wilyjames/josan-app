@@ -19725,7 +19725,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       if(tor.konflikt)
         return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
       if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
-      setModal(null);teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
+      setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
       logEreignis({domaene:"antraege",aktion:"antrag_eingereicht",

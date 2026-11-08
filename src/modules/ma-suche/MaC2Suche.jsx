@@ -82,7 +82,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
     else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
   };
   return (
-    <div className="ma-c2-hote" style={{ position: "fixed", inset: 0, zIndex: 1000 }} data-anker="ma-suche">
+    <div className="ma-c2-hote ma-c2-fix" data-anker="ma-suche">
       <C2SucheBlatt q={q} onQ={setQ} results={results} aktiv={aktiv} onAktiv={setAktiv} onWahl={waehle}
         onClose={onClose} onTaste={tastatur} inputRef={inputRef} />
     </div>

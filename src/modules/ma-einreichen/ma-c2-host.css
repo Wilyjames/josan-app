@@ -32,3 +32,5 @@
   .maapp .ma-c2-hote .mx-sheet>form.mx-sh-b{flex:none;overflow:visible}
   .maapp .ma-c2-hote .mx-sheet>.mx-sh-f{position:sticky;bottom:0;background:var(--flaeche)}
 }
+/* Cadre fixe de l'hôte (m2 0huc) : la feuille couvre la fenêtre, sans portail. */
+.ma-c2-fix{position:fixed;inset:0;z-index:1000}

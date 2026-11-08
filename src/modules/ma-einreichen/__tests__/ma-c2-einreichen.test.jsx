@@ -79,11 +79,13 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const zeilen = app.split("\n");
     const i = zeilen.findIndex((z) => z.includes("teamServer.eingangMelden("));
     expect(i).toBeGreaterThan(0);
-    expect(zeilen[i]).toBe('      setModal(null);teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));');
+    expect(zeilen[i]).toBe('      setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));');
     // la ligne d'avant porte les refus de la porte (!ok, doppelt) : ils sortent AVANT l'annonce
     expect(zeilen[i - 1]).toMatch(/if\(!tor\.ok\)\{[^}]*return;\}if\(tor\.doppelt\)\{setModal\(null\);return;\}/);
     expect(zeilen.slice(i - 4, i).join("\n")).toMatch(/if\(tor\.konflikt\)/);
     expect(app.split("teamServer.eingangMelden(").length - 1).toBe(1); // un seul appel, aucun chemin parallèle
+    // m1 (0huc) : sous viewAs, aucun appel (la RPC n'accepte qu'une session MA) ; viewAs est un prop de MA
+    expect(app).toMatch(/^function MA\(\{[^)]*\bviewAs\b/m);
     // chaque typ d'Antrag a une Art connue de team_einreichen_ziel (migration t2b)
     const mig = lies(join(ICI, "../../../../supabase/migrations/20261108202000_team_t2b_einreichen_ziel_bauleitung.sql"));
     for (const t of ["krank", "urlaub", "gespraech", "vorschuss", "sonstige", "tausch"]) expect(mig, t).toContain("('" + (EINGANG_ART[t] || t) + "'");
