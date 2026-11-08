@@ -105,7 +105,7 @@ html:not([data-theme="dark"]) .maapp{
   --linie-weich:#F1ECE2;
   --akzent:#B0893C;
   --mx-gold:#B0893C;
-  --mx-gold-tief:#8F7434;
+  --mx-gold-tief:#8A6F31; /* A 14:22Z (css2 46qc) : blanc des pastilles .mx-bdg.g 4,45 → 4,77:1 */
   --akzent-weich:#F4EBD6;
   --ma-gold-blass:#F4EBD6;
   --st-ok:#376E44;

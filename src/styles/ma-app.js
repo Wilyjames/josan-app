@@ -1134,6 +1134,11 @@ export const MA_APP_CSS = `
 .maapp .mx-top:has(.nbell-ruf){flex-wrap:wrap}
 .maapp .mx-top .nbell-wrap:has(> .nbell-ruf){display:contents}
 .maapp .mx-top .nbell-ruf{position:static;order:99;flex:1 0 100%;width:auto;max-width:none;margin:var(--sp-2) 0 0;box-shadow:none}
+/* A 14:22Z (DÉCIDÉ) : elle se retire seule, sans bloquer — entrée puis repli en douceur, calés sur les 9 s de la cloche
+   (RUF_MS, NotificationBell.jsx) : à 9 s elle est déjà repliée quand React la retire. Sans mouvement si l'appareil le demande. */
+@keyframes mx-ruf{0%{opacity:0;max-height:0;margin-top:0}6%,88%{opacity:1;max-height:calc(var(--sp-7) * 3);margin-top:var(--sp-2)}100%{opacity:0;max-height:0;margin-top:0}}
+.maapp .mx-top .nbell-ruf{overflow:hidden;animation:mx-ruf 9s ease both}
+@media (prefers-reduced-motion:reduce){.maapp .mx-top .nbell-ruf{animation:none}}
 /* A 13:34Z (« tout corriger ») : le salut de connexion (.wtoast, WelcomeSplash, fixed en haut, hors de .maapp) passait sur
    le salut de l'en-tête et le héros. Dans l'app MA il s'affiche en bas : au-dessus de la barre d'onglets au téléphone
    (60 px = --sp-7 + --sp-3), au bas de l'écran au bureau (pas de barre) — jamais sur le salut ni le héros. */
