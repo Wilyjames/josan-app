@@ -306,7 +306,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .m.me{justify-content:flex-end}
 .teamapp .m.has-r{margin-bottom:var(--sp-4)}
 .teamapp .m.sel .bub{background:color-mix(in srgb,var(--st-info) 10%,var(--st-info-fl))}
-.teamapp .bub{position:relative;max-width:min(560px,65%);background:var(--in);border-radius:7.5px;padding:6px 7px var(--sp-2) 9px;box-shadow:var(--shadow);overflow-wrap:anywhere;font-size:var(--fs-lg);line-height:19px;min-width:90px}
+.teamapp .bub{position:relative;max-width:min(560px,65%);background:var(--in);border-radius:7.5px;padding:6px 7px var(--sp-2) 9px;box-shadow:var(--shadow);overflow-wrap:break-word;font-size:var(--fs-lg);line-height:19px;min-width:90px}
 .teamapp .me .bub{background:var(--out)}
 .teamapp .m.first:not(.me) .bub{border-top-left-radius:0}
 .teamapp .m.first.me .bub{border-top-right-radius:0}
@@ -495,7 +495,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .hero .acts button{width:88px;height:68px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-size:var(--fs-md);color:var(--green-d)}
 .teamapp .hero .acts button:hover{background:var(--hover)}
 .teamapp .media{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.teamapp .media div{aspect-ratio:1;border-radius:6px;background:var(--head);display:grid;place-items:center;color:var(--icon);font-size:var(--fs-xs);text-align:center;padding:6px;overflow:hidden;background-size:cover;background-position:center;overflow-wrap:anywhere}
+.teamapp .media div{aspect-ratio:1;border-radius:6px;background:var(--head);display:grid;place-items:center;color:var(--icon);font-size:var(--fs-xs);text-align:center;padding:6px;overflow:hidden;background-size:cover;background-position:center;overflow-wrap:break-word}
 .teamapp .ri{display:flex;gap:var(--sp-4);align-items:center;padding:10px 0;width:100%;text-align:left}
 .teamapp .ri:hover{background:var(--hover);margin:0 -28px;padding:10px 28px;width:calc(100% + 56px)}
 .teamapp .ri .t{flex:1;min-width:0}
@@ -924,7 +924,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .me .req{background:color-mix(in srgb,var(--tm-auf-nacht) 72%,transparent);box-shadow:none}
 .teamapp .req .rh{display:flex;gap:10px;align-items:center;margin-bottom:var(--sp-2);height:auto;padding:0;background:none;font-size:inherit}
 .teamapp .req .rh .grow{flex:1;min-width:0}
-.teamapp .req .rh b{overflow-wrap:anywhere}
+.teamapp .req .rh b{overflow-wrap:break-word}
 .teamapp .req .rh small{display:block;font-size:var(--fs-xs);font-weight:var(--fw-text);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
 .teamapp .req .rh b{display:block;font-size:var(--fs-lg);color:var(--ink);line-height:1.3}
 .teamapp .req .sh-ic{width:36px;height:36px;border-radius:11px}
