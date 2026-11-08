@@ -382,3 +382,14 @@ KOMM-DESIGN-5 · verdict C.rel-dt qnxr sur b696dcdf02 (règle 389 ACCEPTÉE, fil
 - MJ-K3 : paysage bas — le plancher de 420 px tient sous la barre collante, la page se cale sur le fil ouvert, le rail se retire
   quand un fil est ouvert (hauteur ≤ 520, largeur ≤ 1000). La règle 389 n'est pas touchée.
 Banc de vrais taps scripts/maquette/team-taps.mjs (13 tailles, josan-knopf présent) : avant 19 défauts → 0 ; mutants k1 / k2 / k3 → rouge.
+KOMM-DESIGN-5 · ph-chat-offen (ordre de A, verdict a4nd) :
+- Défilement de la palette (renderMsgs) : à l'ouverture, la barre « ungelesen » en haut (bornée par la fin), sinon la fin.
+- Ouvrir un fil lit ses Mitteilungen (daten.chat ; mitteilungenDesFadens, banc komm-rubriken) : cloche 10 → 9 comme l'image.
+- Seed komm : 19 Dispo ; Mitteilungen 08:40 / 08:30 lues (dk-mitteilungen) ; + MA-4 · Einsatzleitung (erwähnt) et MA-13 · Alle
+  Mitarbeiter (lié au fil) sous le pli — la cloche reste à 10.
+Mesures brutes (bandes+tol3) : ph-chat-offen 23,53 → 23,39 · ph-mitteilungen 6,46 → 6,31 · ph-chats 5,92 · dk-mitteilungen 6,26 · dk-chats 5,58.
+RESTE ph-chat-offen, pas à moi :
+- Aufgaben « 1 » (rail) et la liste ph-aufgaben : le store koordination/todo (uebersicht) n'a pas de branche monde komm → propriétaire
+  du store (seed : « Einsatzplan KW 46 prüfen und freigeben », für mich, von MA-1, Frist Freitag, zugewiesen ; + 1 vergeben).
+- Serveur (B.k7-s) : MANQUES 1–4 ci-dessus (rôle, réactions, Erinnerung/Dringend, coches) + 6 (non-lus et auteur des groupes :
+  Dispo « 4 », Einsatzleitung « 1 », préfixe « MA-1: », Chats 5 → 4).

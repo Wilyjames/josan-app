@@ -26,6 +26,11 @@ export function mitteilungZeile(n, jetzt = Date.now()) {
   return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: kopf ? roh.slice(kopf[0].length) : roh, pvIc,
     ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null };
 }
+/** Les Mitteilungen non lues d'un fil (`daten.chat`) : ouvrir le fil les lit (palette : la cloche 10 → 9 en ouvrant « Alle »). */
+export function mitteilungenDesFadens(liste, chat) {
+  if (!chat) return [];
+  return (Array.isArray(liste) ? liste : []).filter((n) => n && !n.gelesen_am && n.daten && n.daten.chat === chat).map((n) => n.id);
+}
 export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
 export function mitteilungenFiltern(zeilen, f) {
   return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && z.aufgabe));

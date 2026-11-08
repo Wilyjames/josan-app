@@ -1,7 +1,7 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les rubriques de Team (Mitteilungen, Postfach, Anträge), l'épinglé et les Termine.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { mitteilungZeile, mitteilungenFiltern, postZeile, antragZeile, antragPasst } from "../komm/kommRubriken.js";
+import { mitteilungZeile, mitteilungenFiltern, mitteilungenDesFadens, postZeile, antragZeile, antragPasst } from "../komm/kommRubriken.js";
 import { terminAnzeige, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { chatZeilen, FIX } from "../komm/kommAnsicht.js";
 
@@ -23,6 +23,13 @@ describe("komm-rubriken · lecture", () => {
     const umfrage = mitteilungZeile({ id: "n4", titel: "MA-2 · Dispo", text: "📊 Umfrage: Wann?", created_at: iso(8, 30) }, JETZT);
     expect(umfrage).toMatchObject({ pvIc: "poll", pv: "Umfrage: Wann?", aufgabe: true });
     expect(mitteilungZeile({ id: "n5", titel: "x", text: "Hallo 🎤", created_at: iso(8, 0) }, JETZT)).toMatchObject({ pvIc: null, pv: "Hallo 🎤" });
+  });
+  it("Mitteilungen d'un fil : ouvrir le fil lit ses Mitteilungen non lues (palette : cloche 10 → 9 à l'ouverture de Alle)", () => {
+    const L = [{ id: "a", gelesen_am: null, daten: { chat: "alle" } }, { id: "b", gelesen_am: "x", daten: { chat: "alle" } },
+      { id: "c", gelesen_am: null, daten: { chat: "team" } }, { id: "d", gelesen_am: null }];
+    expect(mitteilungenDesFadens(L, "alle")).toEqual(["a"]);
+    expect(mitteilungenDesFadens(L, "")).toEqual([]);
+    expect(mitteilungenDesFadens(null, "alle")).toEqual([]);
   });
   it("Postfach : l'Abteilung, son sigle, le dernier mot", () => {
     const z = postZeile({ konvId: "k", abteilung: { label: "LN-Management" }, letzteTs: iso(16, 30, 1), letzterVon: "MA-21", letzterText: "abgelehnt", ungelesen: 2 }, JETZT);

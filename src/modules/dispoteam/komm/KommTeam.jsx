@@ -47,7 +47,7 @@ import { anforderungenRepository } from "../../anforderungen/index.js";
 import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx";
-import { antragZuEntscheiden } from "./kommRubriken.js";
+import { antragZuEntscheiden, mitteilungenDesFadens } from "./kommRubriken.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
@@ -73,7 +73,15 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const dateiRef = useRef(null);
   const [unten, setUnten] = useState(true);
   const anzahl = eintraege.length;
-  useEffect(() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }, [anzahl, zeile.id]);
+  // Le défilement de la palette (renderMsgs) : à l'ouverture d'un fil, la barre « ungelesen » en haut s'il y en a une
+  // (scrollIntoView block:start, borné par la fin du fil), sinon la fin ; un message de plus ramène à la fin.
+  const offenId = useRef(null);
+  useEffect(() => {
+    const b = msgsRef.current; if (!b) return;
+    const neu = offenId.current !== zeile.id; if (anzahl) offenId.current = zeile.id;   // le fil chargé (pas la coquille vide) compte comme ouvert
+    const u = neu ? b.querySelector(".unreadbar") : null;
+    b.scrollTop = u ? u.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop : b.scrollHeight;
+  }, [anzahl, zeile.id]);
   // MJ-K2 (C.rel-dt qnxr) : le bouton flottant Josan (fixe, en bas à droite) recouvrait ➤ — un tap ouvrait Josan.
   // Comme MJ-T3 du chat MA : s'il chevauche la rangée d'envoi, elle lui laisse sa largeur à droite (+ 8 px).
   const crowRef = useRef(null);
@@ -457,6 +465,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
   }, [gZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const alleZuLesen = cur === FIX.alle && sichtbar && !nurLesen ? alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id).join(",") : "";
   useEffect(() => { if (alleZuLesen) Promise.resolve(teamServer.alleGelesen(alleZuLesen.split(","))).catch(() => {}); }, [alleZuLesen]);
+  // Le fil ouvert et visible lit aussi ses Mitteilungen (daten.chat) — en une colonne, seulement une fois ouvert.
+  const glockeZuLesen = sichtbar && !nurLesen && (ansicht === "thread" || !mobil) ? mitteilungenDesFadens(glocke.list, cur).join(",") : "";
+  useEffect(() => { if (glockeZuLesen) for (const id of glockeZuLesen.split(",")) Promise.resolve(glocke.markGelesen(id)).catch(() => {}); }, [glockeZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps -- glocke change à chaque lecture ; la liste des ids suffit
 
   // --- les gestes ---
   const mit = async (lauf, fehler) => {

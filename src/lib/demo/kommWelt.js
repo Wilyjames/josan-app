@@ -103,7 +103,7 @@ function bauen(jetzt) {
   };
 
   // « Alle Mitarbeiter » (team_alle_lesen).
-  const alle = { zaehler: { dispo: 18, baustelle: 8 }, nachrichten: [
+  const alle = { zaehler: { dispo: 19, baustelle: 8 }, nachrichten: [
     { id: "komm-a1", ts: um(3, "06:30", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Guten Morgen zusammen! Ab Montag gilt der neue Einsatzplan. Ihr findet ihn auch im Büro am Brett." },
     { id: "komm-a2", ts: um(2, "07:00", jetzt), wer: "MA-1", seite: "dispo", mein: false, gelesen: true, text: "Sicherheitsschuhe und Helm sind auf allen Baustellen Pflicht. Kontrolle ab Mittwoch." },
     { id: "komm-a3", ts: um(0, "06:20", jetzt), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: "Morgen ist Glatteis angekündigt: Arbeitsbeginn auf allen Baustellen erst um 8 Uhr." },
@@ -117,7 +117,7 @@ function bauen(jetzt) {
 
   // Mitteilungen (la cloche Dispo) : les images dk-/ph-mitteilungen.
   const N = (n, von, wo, text, ts, extra = {}) => ({ id: "komm-n" + n, an: "dispo", typ: "dispo_nachricht", prioritaet: "info", titel: von + " · " + wo, text,
-    created_at: ts, gelesen_am: extra.gelesen ? ts : null, ziel: { view: "showroom" }, daten: { von, art: extra.art || "nachricht", erwaehnt: !!extra.erwaehnt } });
+    created_at: ts, gelesen_am: extra.gelesen ? ts : null, ziel: { view: "showroom" }, daten: { von, art: extra.art || "nachricht", erwaehnt: !!extra.erwaehnt, ...(extra.chat ? { chat: extra.chat } : {}) } });
   const mitteilungen = [
     N(1, "MA-17", "Posteingang", "Wo finde ich die neue Lohnabrechnung?", um(0, "06:20", jetzt)),
     N(2, "MA-5", "Lager & Material", "Warnwesten sind nachbestellt, Lieferung Freitag.", new Date(2026, 10, 4, 10, 20).toISOString(), { gelesen: true }),
@@ -125,11 +125,14 @@ function bauen(jetzt) {
     N(4, "MA-3", "Dispo", "Verweis: BS-021 Hafenblock · Zufahrt über Tor 2", um(0, "09:26", jetzt), { art: "verweis" }),
     N(5, "MA-2", "Dispo", "🎤 0:14", um(0, "09:20", jetzt)),
     N(6, "MA-1", "Dispo", "Aufgabe: Einsatzplan KW 46 prüfen und freigeben", um(0, "09:05", jetzt), { art: "aufgabe" }),
-    N(7, "MA-2", "Dispo", "Frage: Wer fährt Dienstag früh die ATWS-Anlage zum Lager?", um(0, "08:40", jetzt), { art: "frage" }),
-    N(8, "MA-2", "Dispo", "📊 Umfrage: Wann passt die Baubesprechung?", um(0, "08:30", jetzt)),
+    N(7, "MA-2", "Dispo", "Frage: Wer fährt Dienstag früh die ATWS-Anlage zum Lager?", um(0, "08:40", jetzt), { art: "frage", gelesen: true }),
+    N(8, "MA-2", "Dispo", "📊 Umfrage: Wann passt die Baubesprechung?", um(0, "08:30", jetzt), { gelesen: true }),
     N(9, "MA-3", "Dispo", "Sperrpause für BS-014 ist ab Donnerstag bestätigt, wir können umplanen.", um(0, "08:12", jetzt)),
     N(10, "MA-11", "Verwaltung", "Bitte Abwesenheiten für Dezember bis 20.11. eintragen.", um(0, "08:02", jetzt)),
     N(11, "MA-7", "Einsatzleitung", "Begehung BS-040 verschiebt sich auf 14 Uhr.", um(0, "07:40", jetzt)),
+    // KOMM-DESIGN-5 : les images ph-chats → ph-chat-offen (cloche 10 → 9 en ouvrant « Alle ») ; 08:40 / 08:30 lues (dk-mitteilungen).
+    N(12, "MA-4", "Einsatzleitung", "Zwei Leute fehlen am Donnerstag. Ich melde mich, sobald ich Ersatz habe.", um(0, "07:48", jetzt), { erwaehnt: true, chat: "g:komm-einsatz" }),
+    N(13, "MA-13", "Alle Mitarbeiter", "Verstanden, gebe ich an meine Kolonne weiter.", um(0, "06:24", jetzt), { chat: "alle" }),
   ];
 
   // Postfach : le Posteingang des Abteilungen (abteilungPosteingang), un homme, ses fils.
