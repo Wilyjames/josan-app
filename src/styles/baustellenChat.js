@@ -215,4 +215,7 @@ export const BAUSTELLEN_CHAT_CSS = `
    La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h
    (0 si la barre n'est pas fixe) sert aussi de marge quand le navigateur l'amène à l'écran (focus). */
 .ma-chat-eingabe{scroll-margin-bottom:calc(var(--ma-tabbar-h,0px) + var(--sp-2))}
+/* MJ-T3 (C.rel-dt scsy) : si la saisie ne tient pas au-dessus du bouton flottant Josan, elle lui laisse sa
+   largeur à droite (--ma-josan-platz, posée par josanPlatzSetzen ; 0 sinon). */
+.ma-chat-eingabe{padding-right:var(--ma-josan-platz,0px)}
 `;

@@ -1,7 +1,7 @@
 // 08.11.2026 · B.ma2 · MJ-T2 — la hauteur visible de la barre d'onglets fixe, et la saisie collante.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { tabbarHoehe, fadenEndeZeigen } from "../useTabbarHoehe.js";
+import { tabbarHoehe, fadenEndeZeigen, untenBelegt } from "../useTabbarHoehe.js";
 
 const doc = (rect, position = "fixed") => ({ querySelector: () => (rect ? { getBoundingClientRect: () => rect, _p: position } : null) });
 const win = (innerHeight, position = "fixed") => ({ innerHeight, getComputedStyle: () => ({ position }) });
@@ -33,5 +33,16 @@ describe("MJ-T2 · tabbarHoehe", () => {
     const jsx = readFileSync("src/modules/chat/components/MaChatSchichten.jsx", "utf8");
     expect(jsx).toContain('className="chat-input big ma-chat-eingabe" ref={eingabeRef}');
     expect(jsx).toContain("fadenEndeZeigen(endRef.current, eingabeEl.current)");
+  });
+  it("MJ-T3 · le bouton Josan au-dessus de la barre, à droite, compte s'il chevauche la saisie en x", () => {
+    const R = { '[data-anker="ma-tabbar"]': { top: 602, bottom: 667, left: 0, right: 375, width: 375, height: 65 },
+      '[data-anker="josan-knopf"]': { top: 542, bottom: 590, left: 315, right: 363, width: 48, height: 48 } };
+    const d = { querySelector: (q) => (R[q] ? { getBoundingClientRect: () => R[q] } : null) };
+    const w = { innerHeight: 667, document: d, getComputedStyle: () => ({ position: "fixed", display: "block" }) };
+    const saisie = { getBoundingClientRect: () => ({ top: 400, bottom: 560, left: 14, right: 361 }) };
+    expect(untenBelegt(saisie, d, w)).toBe(125);   // 667 − 542 : le haut du bouton, pas celui de la barre
+    const schmal = { getBoundingClientRect: () => ({ top: 400, bottom: 560, left: 14, right: 300 }) };
+    expect(untenBelegt(schmal, d, w)).toBe(65);    // pas de chevauchement en x : la barre seule
+    expect(untenBelegt(saisie, d, { ...w, getComputedStyle: () => ({ position: "fixed", display: "none" }) })).toBe(65);   // bouton masqué : la barre seule
   });
 });
