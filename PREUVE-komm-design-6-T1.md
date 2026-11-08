@@ -196,3 +196,15 @@ La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touc
   - MJ3 gruppen-ui ⑦ ;
   - MJ4 (M4 de KOMM-9) : ôter `nurLesen={nurLesen}` de MarkiertListe → dispoteam VERT, 301 tests.
 - dispoteam-modern-browser ① a rougi une fois sous la charge, puis est passé vert 2 fois sur 2 en isolé : test de performance instable, non imputé. ESLint 0. gate-sweep et team-3css verts.
+
+## KOMM-9 be841c4380 (8434 + verdict 76de, fusion KOMM-10 b611, base 1e64, B4 sur 270700, MJ4) — C.rel-cets 08.11 ~17:30Z — part KOMM-9 ACCEPTÉE
+- **MJ4 (M4 de yy0r) LEVÉ.** `MarkiertListe({ nurLesen = true, … })` : le défaut est sûr. Mutants, tous ROUGES :
+  - M4 prop ôtée (2) : la liste devient lecture seule et le banc la voit ;
+  - M4b défaut false (1) ;
+  - M4c `nurLesen={false}` forcé (1).
+- Bancs dispoteam, gate-sweep, audits, team-3css et team-gruppen : 670 sur 676 verts. Rouges, tous HÉRITÉS par la fusion de KOMM-10 b611 et non imputés à KOMM-9 :
+  - gesten ①② (TeamAppRoh, MJ2 de KOMM-10) ;
+  - gruppen-ui ⑦ (MJ3 de KOMM-10) ;
+  - klassen 1 (.mc-frist) et schrift 34 (MaTeamHeld), soit le dump identique à fe35, 0 nouveau.
+- ESLint 0 (dispoteam, team.js, dispoTeam.js, AM depuis 8434). gate-sweep vert.
+- B4 et 270700 (p_ma) : droits, à juger par aud-droits. B5 au doigt et les contrastes : dt et k4.
