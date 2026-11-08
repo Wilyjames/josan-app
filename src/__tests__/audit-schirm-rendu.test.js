@@ -735,8 +735,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // `maHeute/SchichtFahrgemeinschaft` (`if (!f) return null` — aucune FG pour ce jour) ; `anforderungen/MaFuerDich`
       // (`offenAnf === 0 && tausch.length === 0` → rien à demander) ; `chat/ChatStatus` (`if (!geladen) return null` —
       // l'écran ne devine pas un statut qu'il n'a pas lu) ; `chat/MaGesendet` (`liste === null` — rien n'est encore lu).
-      // Tous PEIGNENT nourris : maHeute/__tests__ (heute-aufgaben-palette, ma-cablage-heute), anforderungen/__tests__,
-      // chat/__tests__ (ma-chat-plus, team-ma-gesendet).
+      // Tous PEIGNENT nourris, et le mutant `return null` rougit leur banc (C.rel-cets MJ1) : FuerDichPlatz,
+      // SchichtFahrgemeinschaft, MaGesendet, MaFuerDich et HeuteHeld dans dispoteam/__tests__/komm-schirm-nourri (banc de
+      // KOMM-10, repris à l'identique, A 13:15Z) — et aussi ma-design/__tests__/vide-par-dessein-nourris et
+      // vide-par-dessein-fg-nourrie ; HeuteHeld encore dans
+      // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
       "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
       "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet",
     ];

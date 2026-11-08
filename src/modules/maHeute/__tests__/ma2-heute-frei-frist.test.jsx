@@ -96,7 +96,8 @@ describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'es
       const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(Sonde)));
       let s = ""; for await (const t of prelude) s += t; return /data-g="(\w+)"/.exec(s)[1];
     };
-    const ohneTeam = (qc) => { qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["kraftstoff", "uebersicht", "ma-1"], { anfragen: [] }); };
+    const ohneLnTeam = (qc) => { qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["kraftstoff", "uebersicht", "ma-1"], { anfragen: [] }); };
+    const ohneTeam = (qc) => { ohneLnTeam(qc); qc.setQueryData(["ln", "state"], {}); };   // A 12:28Z : state:ln lu aussi
     // C 11:06Z : la Unterweisung de Team (team_gruppen_meine) compte aussi.
     const geladen = (qc) => { ohneTeam(qc); qc.setQueryData(["team-gruppen-meine", "heute"], null); };
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, geladen)).toBe("true");
@@ -104,6 +105,7 @@ describe("Heute frei · M2 : rien n'est dit « Nichts » tant qu'une source n'es
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, null)).toBe("false");      // FG et Kraftstoff en chargement
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, ohneTeam)).toBe("false");  // Team en chargement
     expect(await lies({ me: ME, name: ME.name, basisGelesen: true, nurLesen: true }, ohneTeam)).toBe("true");   // viewAs : jamais lue
+    expect(await lies({ me: ME, name: ME.name, basisGelesen: true }, (qc) => { ohneLnTeam(qc); qc.setQueryData(["team-gruppen-meine", "heute"], null); })).toBe("false");   // state:ln en chargement
   });
   it("l'hôte : basisGelesen = la règle de tunLeer (zurUnterschrift.gemessen && Array.isArray(lnFehlt)) ; HeuteFreiQuellen passe `gelesen`", () => {
     const q = readFileSync(new URL("../../smart/components/LageMitarbeiter.jsx", import.meta.url), "utf8");
