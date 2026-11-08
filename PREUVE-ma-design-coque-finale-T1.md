@@ -244,3 +244,14 @@ Mutants rejoués sur SA tête :
   - B3 : une autre règle `.nbell-ruf{position:fixed}` ajoutée dans la coque (1).
 - Bancs ma-design, notifications, gate-sweep, audit-schirm-rendu et charte : 1044 sur 1046. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. ESLint 0.
 - m : le chevauchement 0 px² est affirmé par une sonde navigateur, mais il n'est pas rejoué (pas de JSON commité). La vérification à l'œil revient à css.
+
+## 1b c7717c45cf (= 936c + salut en bas dans l'app MA, grussVorname) — C.rel-cets 08.11 ~18:20Z — ACCEPTÉ
+- `.app-bg:has(.maapp) > .wtoast{top:auto;bottom:calc(--sp-7 + 2×--sp-3 + safe-area)}`, et `bottom:--sp-6` au bureau. La règle (0,2,1) bat `.wtoast{top:…}` de styles.js:240 (0,1,0). Le toast est enfant direct de l'app-bg principal (App.jsx:3147/3262). Jetons seuls.
+- grussVorname : premier mot, ou "" s'il ressemble à un identifiant (MA-13, chiffres, e-mail). App.jsx L962 et L71 sont des remplacements purs : invariants 22520 / 1901 / 21440 ✓.
+- Mutants, tous ROUGES :
+  - G1 : règle .wtoast ôtée ;
+  - G2 : filtre d'identifiant ôté (2) ;
+  - G3 : filtre e-mail ôté ;
+  - G4 : ancien `split(" ")[0]` remis dans App.jsx.
+- Bancs ma-design, gate-sweep, audits et charte : 438 sur 440. Les 2 rouges sont hérités : ChatTermin et MaTeamHeld. ESLint 0.
+- m : le salut de la Dispo et du bureau change aussi (même WelcomeSplash). Un nom contenant un chiffre ne reçoit plus de suffixe. C'est voulu et couvert par ③.
