@@ -35,7 +35,7 @@
 /* FIX-TANK 08.11 (n°8) : feuille palette du Beleg — une ligne par fichier, nom et « entfernen » côte à côte */
 .maapp .mx-nk-sum>.mxb3-datei{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--sp-2)}
 .maapp .mx-nk-sum>.mxb3-datei b{min-width:0;overflow-wrap:anywhere}
-.maapp .mx-sh-b .mx-fld input{width:100%;min-width:0;box-sizing:border-box}
+.maapp .mx-sh-b .mx-fld input,.maapp .mx-sh-b .mx-fld textarea{width:100%;min-width:0;box-sizing:border-box}
 /* FIX-TANK 08.11 (n°9) : l'assistant KraftstoffAnfrage dans la feuille palette — sa peau, jetons palette seulement */
 .maapp .mxb3-nk .kfs{background:none;box-shadow:none;border:0;padding:0;color:var(--tinte)}
 .maapp .mxb3-nk .kfs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-1);background:none;border:0;box-shadow:none;padding:0}

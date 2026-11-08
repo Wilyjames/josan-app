@@ -8,7 +8,7 @@
 //                   horloge figée lundi 09.11.2026 10:00 Berlin, police Inter vérifiée, page entière) ;
 //  · capture KOMM : scripts/maquette/team-palette-porte.mjs (?dev=dispo&welt=komm, 16 vues, triptyque image|app|diff) ;
 //  · mesure       : scripts/maquette/ecart-bandes.cjs, bandes 120 px recalées (fenêtre 60), --tolerance 3.
-// Horloge MA : celle de CHAQUE image (UHR de portes-geometrie.mjs, sources nommées) — AVANT : 10:00 pour toutes.
+// Horloge MA : celle de CHAQUE image, par écran ET par vue (uhrFuer de portes-geometrie.mjs, sources nommées) — AVANT : 10:00 pour toutes.
 // Règle MA brute : < 5 %, et DEUX captures doivent donner le même chiffre (sinon ROUGE « instable »).
 // Règle KOMM : les seuils de sa porte (team-palette-porte.mjs : < 6 % bureau, < 11 % téléphone), même mesure par bandes.
 // Viewports : 390 (dpr 530/390, l'échelle des images), bureau (FIX-TEAM, ordre de A 17:26Z : 1285 CSS × DPR = largeur de
@@ -28,7 +28,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
-import { UHR, bureauGeometrie } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
+import { UHR, uhrFuer, bureauGeometrie, maskeAnwenden, pruefeMaske, LOGO_MASKE } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
 
 const ICI = fileURLToPath(new URL("..", import.meta.url));
 const args = process.argv.slice(2);
@@ -103,18 +103,22 @@ if (NUR !== "komm") {
     for (const [reiter, bild] of MA) for (const [vpName, w0, dpr0, thema, pre] of VP) {
       const ref = path.join(REF, "maquettes/palette/ecrans", (pre === "dk-" ? "dk-" + bild.replace("heute-waehrend", "heute") : bild) + ".png");
       const geo = pre === "dk-" ? bureauGeometrie(ref) : { w: +w0, dpr: +dpr0, h: 900 };
-      const w = String(geo.w), dpr = String(geo.dpr), uhr = UHR[reiter].iso;
+      const w = String(geo.w), dpr = String(geo.dpr), uhr = uhrFuer(reiter, vpName).iso;
       const nom = `ma-${reiter}-${vpName.replace(" ", "-")}`.toLowerCase();
-      const pct = [];
+      const pct = [], mas = [];   // brut ; masqué (T-LOGO, bureau seulement)
+      const refM = pre === "dk-" ? maskeAnwenden(PNG, ref, path.join(SORTIE, `${nom}-ref-maske.png`), pruefeMaske(LOGO_MASKE)) : null;
       for (const n of [1, 2]) {
         const png = path.join(SORTIE, `${nom}-${n}.png`);
         const r = lauf("node", [OUTIL("scripts/maquette/captures/app-uhr.cjs"), reiter, png, String(PORT), w, dpr, thema, "", uhr, String(geo.h)]);
-        pct.push(r.status === 0 && fs.existsSync(png) ? bandes(ref, png, path.join(SORTIE, `${nom}-${n}-diff.png`), 5) : NaN);
+        const ok = r.status === 0 && fs.existsSync(png);
+        pct.push(ok ? bandes(ref, png, path.join(SORTIE, `${nom}-${n}-diff.png`), 5) : NaN);
+        if (refM) mas.push(ok ? bandes(refM, maskeAnwenden(PNG, png, path.join(SORTIE, `${nom}-${n}-maske.png`)), path.join(SORTIE, `${nom}-${n}-maske-diff.png`), 5) : NaN);
       }
-      const stabil = Number.isFinite(pct[0]) && pct[0] === pct[1];
+      const stabil = Number.isFinite(pct[0]) && pct[0] === pct[1] && (!refM || (Number.isFinite(mas[0]) && mas[0] === mas[1]));
       let txt;
       if (thema === "dunkel") { txt = stabil ? `stable (${fmt(pct[0])} vs claire) · VERT` : `ROUGE (instable ${fmt(pct[0])} / ${fmt(pct[1])})`; if (!stabil) rouge++; }
       else if (!stabil) { txt = `ROUGE (instable ${fmt(pct[0])} / ${fmt(pct[1])})`; rouge++; }
+      else if (refM) { const v = mas[0] < 5; txt = `brut ${fmt(pct[0])} · masqué T-LOGO ${fmt(mas[0])} · ${v ? "VERT" : "ROUGE"}`; if (!v) rouge++; }
       else if (pct[0] < 5) txt = `${fmt(pct[0])} · VERT`;
       else { txt = `${fmt(pct[0])} · ROUGE`; rouge++; }
       zellen.push({ porte: "MA", ecran: reiter, vp: vpName, txt });
@@ -141,7 +145,7 @@ if (NUR !== "ma") {
 
 // ── le tableau ──────────────────────────────────────────────────────────────────────────────────
 const md = [`# Portes pixel MA + KOMM · arbre ${kopf} (${cible})`, "",
-  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA : celle de chaque image (${Object.entries(UHR).map(([k, v]) => `${k} ${v.berlin.replace(/^lun\. 09\.11 /, "")}`).join(", ")}, lun. 09.11, Berlin) · bureau : 1285 CSS × largeur dk/1285 · deux captures par case MA`, ""];
+  `build : ${build} · mesure : ecart-bandes 120/60 --tolerance 3 · horloge MA : celle de chaque image, téléphone / bureau (${Object.entries(UHR).map(([k, v]) => `${k} ${v["390"].berlin.slice(-5)}/${v.bureau.berlin.slice(-5)}`).join(", ")}, lun. 09.11, Berlin) · bureau : 1285 CSS × largeur dk/1285, verdict sur le chiffre masqué T-LOGO (logo de la barre, x ${LOGO_MASKE.x}–${LOGO_MASKE.x + LOGO_MASKE.w} y ${LOGO_MASKE.y}–${LOGO_MASKE.y + LOGO_MASKE.h} px de dk-*.png, décision de Wilfrid 18:07Z), brut affiché · deux captures par case MA`, ""];
 for (const porte of ["MA", "KOMM"]) {
   const z = zellen.filter((c) => c.porte === porte); if (!z.length) continue;
   const vps = [...new Set(z.map((c) => c.vp))], ecrans = [...new Set(z.map((c) => c.ecran))];
