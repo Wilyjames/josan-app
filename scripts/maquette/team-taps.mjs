@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -516,6 +516,29 @@ try {
       }
       await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
       await klick(pa, "team.rail.chats");
+    }
+    // C dt n°4 (A 15:37Z) : le cadre Team et l'en-tête du fil ne passent jamais sous la mainbar ni sur la barre Kommunikation ;
+    // l'en-tête est entièrement visible (le point en son centre est à lui). 320, 390, 768, 844×390, 1440, clair et sombre. Mutant n4 (-22 partout).
+    // + KOMM-9 (A 15:35Z) : 320×568 et 844×390, où .chead commençait à 49 et 55 sous la mainbar sticky (0–61).
+    if ((w === 390 && h === 844) || (w === 768 && h === 1024) || (w === 1440 && h === 900) || (w === 320 && h === 568) || (w === 844 && h === 390)) {
+      if (MUTANT === "n4") await pa.addStyleTag({ content: "#komm-maquette.teamapp{margin-top:-22px!important}" });
+      // C css2 N1 (A 16:12Z) : les réponses rapides .qr (Zusagen, Als erledigt markieren, Gelesen und verstanden…) font ≥ 44. Mutant qr44.
+      if (MUTANT === "qr44") await pa.addStyleTag({ content: "#komm-maquette.teamapp .qr button{min-height:42px!important;height:42px!important}" });
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team"); await pa.waitForTimeout(400);
+      for (const th of ["", "dark"]) {
+        await pa.evaluate((t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }, th); await pa.waitForTimeout(200);
+        const n4 = await pa.evaluate(() => { const k = document.querySelector("#komm-maquette"), ch = document.querySelector("#komm-maquette .chead"), mb = document.querySelector(".mainbar");
+          if (!k || !ch) return null; const kb = k.getBoundingClientRect(), cb = ch.getBoundingClientRect(), p = k.previousElementSibling;
+          const decke = Math.max(mb ? mb.getBoundingClientRect().bottom : 0, p && p.getClientRects().length ? p.getBoundingClientRect().bottom : 0);
+          const mitte = document.elementFromPoint(cb.left + cb.width / 2, cb.top + 2);
+          return { unter: Math.round(decke - kb.top), kopf: Math.round(decke - cb.top), sicht: !!(mitte && mitte.closest("#komm-maquette .chead")) }; });
+        const g = `${w}x${h}${th ? "-dunkel" : ""}`;
+        const qr = await pa.evaluate(() => [...document.querySelectorAll("#komm-maquette .qr button")].filter((b) => b.getClientRects().length).map((b) => Math.round(b.getBoundingClientRect().height)));
+        if (!qr.length) rot.push({ g, was: "qr44", art: "fehlt" }); else if (Math.min(...qr) < 44 - 0.5) rot.push({ g, was: "qr44", art: "cible", px: [Math.min(...qr)] });
+        if (!n4) rot.push({ g, was: "n4", art: "fehlt" });
+        else if (n4.unter > 0.5 || n4.kopf > 0.5 || !n4.sicht) rot.push({ g, was: "n4", art: "sous-mainbar", px: [n4.unter, n4.kopf, n4.sicht ? 1 : 0] });
+      }
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
     }
     // E16 (1440) : au bureau, « Danke! » et son heure sur une ligne (taille de la palette bureau) ; mutant e16.
     if (w === 1440 && h === 900) {
