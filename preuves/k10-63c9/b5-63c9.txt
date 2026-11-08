@@ -1,0 +1,4 @@
+320x568 react-btn none 0x0 · menu après tap bulle: false
+390x844 react-btn none 0x0 · menu après tap bulle: false
+667x375 react-btn none 0x0 · menu après tap bulle: false
+1440x900 react-btn grid 30x30 · tap ok · menu 648-801 ROGNÉ par msgs (18 px) Markieren visible

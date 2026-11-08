@@ -1,0 +1,12 @@
+320 rail none 0x0
+ lh btns [ 'Bereiche einblenden ', 'Neuer Chat', 'Menü' ]
+320 L rq12+verwalten rows 12 [{"kopf":[294,84],"titel":"Aushang mit Lesebestätigung","qi":{"txt":"aus Schwarzes Brett · 4 von 8","w":200,"rog":false,"disp":"block","cr":"4.8"}},{"kopf":[294,81],"titel":"Baustellen-Checkliste","qi":{"txt":"aus Unterweisung Gleisbereich · 2 von 5","w":200,"rog":false,"disp":"block","cr":"4.8"}}]
+390 rail none 0x0
+ lh btns [ 'Bereiche einblenden ', 'Neuer Chat', 'Menü' ]
+390 D rq12+verwalten rows 12 [{"kopf":[364,62],"titel":"Aushang mit Lesebestätigung","qi":{"txt":"aus Schwarzes Brett · 4 von 8","w":270,"rog":false,"disp":"block","cr":"6.8"}},{"kopf":[364,62],"titel":"Baustellen-Checkliste","qi":{"txt":"aus Unterweisung Gleisbereich · 2 von 5","w":270,"rog":false,"disp":"block","cr":"6.8"}}]
+1280 rail none 0x0
+ lh btns [ 'Bereiche einblenden ', 'Neuer Chat', 'Menü' ]
+1280 L rq12+verwalten rows 12 [{"kopf":[332,59],"titel":"Aushang mit Lesebestätigung","qi":{"txt":"aus Schwarzes Brett · 4 von 8","w":243,"rog":false,"disp":"block","cr":"4.8"}},{"kopf":[332,59],"titel":"Baustellen-Checkliste","qi":{"txt":"aus Unterweisung Gleisbereich · 2 von 5","w":243,"rog":false,"disp":"block","cr":"4.8"}}]
+1280 rail none 0x0
+ lh btns [ 'Bereiche einblenden ', 'Neuer Chat', 'Menü' ]
+1280 D rq12+verwalten rows 12 [{"kopf":[332,59],"titel":"Aushang mit Lesebestätigung","qi":{"txt":"aus Schwarzes Brett · 4 von 8","w":243,"rog":false,"disp":"block","cr":"6.8"}},{"kopf":[332,59],"titel":"Baustellen-Checkliste","qi":{"txt":"aus Unterweisung Gleisbereich · 2 von 5","w":243,"rog":false,"disp":"block","cr":"6.8"}}]
