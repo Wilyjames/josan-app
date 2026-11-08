@@ -4,7 +4,7 @@
 // liest kein Konto.
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { kartenStatus, kuerzel, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
+import { kartenStatus, kuerzel, avFarbe, zeit, spanne, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
 import { MQ2 } from "../index.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -37,6 +37,17 @@ describe("MA-DESIGN-2b · Plan", () => {
   it("Avatar-Kürzel : Nummer am Ende, sonst Initialen", () => {
     expect(kuerzel("MA-14")).toBe("14");
     expect(kuerzel("Marek Nowak")).toBe("MN");
+  });
+  it("Avatarfarbe je Person, aus Jetons : 14 blau, 15 grün, 16 violett, 17 grün, 18 braun ; stabil", () => {
+    expect(["MA-14", "MA-15", "MA-16", "MA-17", "MA-18"].map(avFarbe))
+      .toEqual(["var(--st-info)", "var(--st-ok)", "var(--lila)", "var(--st-ok)", "var(--st-warn)"]);
+    expect(avFarbe("Marek Nowak")).toBe(avFarbe("Marek Nowak"));
+    expect(avFarbe("Marek Nowak")).toMatch(/^var\(--[a-z-]+\)$/);
+  });
+  it("Schreibweise der Palette : « 07:00 – 16:00 », « 09. – 15. Nov. 2026 »", () => {
+    expect(zeit("07:00-16:00")).toBe("07:00 – 16:00");
+    expect(spanne(new Date(2026, 10, 9), new Date(2026, 10, 15))).toBe("09. – 15. Nov. 2026");
+    expect(spanne(new Date(2026, 10, 30), new Date(2026, 11, 6))).toBe("30. Nov. – 06. Dez. 2026");
   });
   it("Schalter an, Lücken benannt, MaPlan als Rückfall in App.jsx (nur das Rendu kippt)", () => {
     expect(MQ2.plan).toBe(true);

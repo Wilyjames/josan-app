@@ -7,6 +7,7 @@ import { PALETTE_ICH } from "../seedPalette.plan.js";
 import { weekEinsaetze, allEinsaetze } from "../../../lib/woche.js";
 import { befundKarte } from "../../zeitbefund/leser.js";
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
+import { belegteTageAusFakten, urlaubGenommenEffektiv } from "../../verwaltung/logic.js";
 
 describe("MA-DESIGN-2b · seedPalette.stunden", () => {
   const s = stundenPalette();
@@ -24,6 +25,12 @@ describe("MA-DESIGN-2b · seedPalette.stunden", () => {
     const ohneIst = allEinsaetze({ weeks: s.weeks.slice(0, 6) }).filter((x) => x.name === PALETTE_ICH && !spiegelFuer(x, karte).istZeit && !spiegelFuer(x, karte).abrechnung);
     expect(ohneIst.length).toBe(1);   // « Ist-Zeit fehlt 1 »
     expect(sp(4).abrechnung && sp(4).echt).toBe(480);
+  });
+  it("Urlaubskonto wie im Bild : gebucht 14 · −1 verdrängt (Krank mit AU am 14.10.) → 13 genommen", () => {
+    const konto = s.urlaubKonto[s.mitarbeiter.id];
+    const belegt = belegteTageAusFakten({ ma: s.mitarbeiter, antraege: s.antraege, buero: [], schulungen: [], feiertage: [] });
+    const g = urlaubGenommenEffektiv(konto, belegt);
+    expect([g.gebucht, g.verdraengt, g.effektiv]).toEqual([14, 1, 13]);
   });
   it("nur Daten, kein Netz, kein Konto", () => {
     expect(readFileSync(new URL("../seedPalette.stunden.js", import.meta.url), "utf8")).not.toMatch(/supabase|fetch\(|auth\.|localStorage|sSet\(/);

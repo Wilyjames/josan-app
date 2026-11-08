@@ -8,8 +8,10 @@
 //   · zeitbefunde : state:zeitbefunde (le sidecar du Lohn-Manager)
 //                  { [zeitbefundId]: { korrekturen: [{ art:"abrechnung", minuten, … }] } } ;
 //   · mitarbeiter : la fiche de MA-13 (stammdaten.mitarbeiter) ;
+//   · vertragsWochenstunden : stammdaten.vertragsWochenstunden (40 h ab 01.01.2026) ;
 //   · urlaubKonto : Verwaltung { [maId]: { jahr, anspruch, uebertrag, genommen } } ;
-//   · antraege    : state:antraege, un Urlaub accordé 19.–20.11.
+//   · antraege    : state:antraege (status « genehmigt », abwesenheitInKraft) : Urlaub + Krank
+//                  le 14.10. (Gutschrift, « verdrängt »), Urlaub 19.–20.11. (verplant).
 //  Contenu : ecrans/stunden.png et dk-stunden.png (Netto je Woche 39 · 41 ·
 //  32 · 40 · 37 · 32 ; KW 45 : Mo Ist, Di Ist fehlt, Do Ist, Fr abgerechnet).
 //  La semaine KW 46 (geplant) vient du fragment Plan (seedPalette.plan.js).
@@ -50,7 +52,7 @@ function woche(monday, tage) {
   return { tag: weekTagFor(mo), monday: mo, blocks };
 }
 
-/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege } — KW 40–45 et KW 47
+/** { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden } — KW 40–45 et KW 47
  *  (la KW 46 vient du fragment Plan ; l'assembleur range les semaines par date). */
 export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00`)) {
   const mon = (wochenZurueck) => { const m = new Date(montagKw46); m.setDate(m.getDate() - 7 * wochenZurueck); return m; };
@@ -88,8 +90,16 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
     { id: "palette-abr-1", art: "abrechnung", minuten: 480, kategorie: "sonstiges", text: "laut Leistungsnachweis", von: "Lohn", ts: ts(6) },
   ] } };
   const mitarbeiter = { id: PALETTE_MA_ID, name: PALETTE_ICH, funktion: "150 SA", urlaubTage: 24 };
-  const urlaubKonto = { [PALETTE_MA_ID]: { jahr: 2026, anspruch: 24, uebertrag: 0, genommen: 13 } };
-  const antraege = [{ id: "palette-urlaub-1", typ: "urlaub", maId: PALETTE_MA_ID, name: PALETTE_ICH,
-    von: "2026-11-19", bis: "2026-11-20", st: "ok", ts: "2026-10-20T09:00:00.000Z" }];
-  return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege };
+  // Urlaubskonto : 14 gebucht ; der Krank-Tag am 14.10. verdrängt den Urlaubstag (« −1 verdrängt »).
+  const urlaubKonto = { [PALETTE_MA_ID]: { jahr: 2026, anspruch: 24, uebertrag: 0, genommen: 14,
+    gebuchteAntraege: { "palette-urlaub-1410": { von: "2026-10-14", bis: "2026-10-14" } } } };   // verdraengteUrlaubstage liest hier
+  const antrag = (id, typ, von, bis) => ({ id, typ, maId: PALETTE_MA_ID, name: PALETTE_ICH, von, bis, status: "genehmigt", ts: "2026-10-01T09:00:00.000Z" });
+  const antraege = [
+    antrag("palette-urlaub-1410", "urlaub", "2026-10-14", "2026-10-14"),   // KW 42, der freie Mittwoch
+    { ...antrag("palette-krank-1410", "krank", "2026-10-14", "2026-10-14"), auVorhanden: true },   // mit AU : verdrängt den Urlaubstag (§ 9 BUrlG)
+    antrag("palette-urlaub-1911", "urlaub", "2026-11-19", "2026-11-20"),   // verplant
+  ];
+  // stammdaten.vertragsWochenstunden : « Vertrag 40 h/Woche » (sonst Standard + Hinweis « fehlen »)
+  const vertragsWochenstunden = { [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
+  return { weeks, ist, zeitbefunde, mitarbeiter, urlaubKonto, antraege, vertragsWochenstunden };
 }

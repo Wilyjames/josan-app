@@ -54,7 +54,20 @@ const WERKZEUG = <I d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.
 const ROUTE = <I d="M3.5 11 21 3l-8 17.5-2-7.5z" />;
 const UHR = <I><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></I>;
 const WT = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
-const AV = ["--st-info", "--mx-nacht3", "--st-ok", "--lila", "--st-warn", "--mx-gold-tief"];
+// Avatarfarbe JE PERSON (stabil auf allen Karten) : Nummer am Namensende, sonst Prüfsumme,
+// über fünf Jetons der Palette — so dass MA-14 blau, 15 grün, 16 violett, 17 grün, 18 braun wie im Bild.
+const AV = ["--st-ok", "--lila", "--st-ok", "--st-warn", "--st-info"];
+// eslint-disable-next-line react-refresh/only-export-components
+export const avFarbe = (n) => {
+  const s = String(n || "");
+  const z = s.match(/(\d+)\s*$/);
+  const k = z ? +z[1] : [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return `var(${AV[k % AV.length]})`;
+};
+// Ziffer im Avatar : var(--flaeche) kippt mit dem Thema wie die Statusjetons (hell : weiß auf
+// dunklem Grund ; dunkel : dunkel auf Pastell) — fest weiß wäre im Dunkelmodus unlesbar.
+// padding 0 : die alte globale Regel « .sm{padding:9px 13px} » (styles.js) trifft den
+// Palette-Modifikator .mx-av.sm und schob die Ziffer aus dem Kreis — an 1b gemeldet.
 
 /** Kürzel im Avatar : Zahl am Ende des Namens (MA-14 → 14), sonst Initialen. */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -270,8 +283,8 @@ function Avatare({ m, name }) {
   const leute = [{ name, du: true }, ...((m && m.team) || [])].slice(0, 4);
   return (
     <span className="mx-avs">
-      {leute.filter((p) => !p.du).map((p, i) => (
-        <span key={p.name} className="mx-av sm" style={{ background: `var(${AV[i % AV.length]})` }}>{kuerzel(p.name)}</span>
+      {leute.filter((p) => !p.du).map((p) => (
+        <span key={p.name} className="mx-av sm" style={{ background: avFarbe(p.name), color: "var(--flaeche)", padding: 0 }}>{kuerzel(p.name)}</span>
       ))}
     </span>
   );
@@ -438,10 +451,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         {(m.team || []).length > 0 && (
           <div className="mx-sd-sec">
             <h4>{LEUTE}{tt("Team")}{" "}<small>{m.team.length + 1} {tt("Personen")}</small></h4>
-            <div className="mx-tm"><span className="mx-av sm" style={{ background: "var(--mx-nacht3)" }}>{kuerzel(name)}</span>
+            <div className="mx-tm"><span className="mx-av sm" style={{ background: "var(--mx-nacht3)", padding: 0 }}>{kuerzel(name)}</span>
               <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? " · Sakra ⭐" : ""}{fz.du ? " · 🚗" : ""}</small></span></div>
-            {m.team.map((p, i) => (
-              <div key={p.name} className="mx-tm"><span className="mx-av sm" style={{ background: `var(${AV[i % AV.length]})` }}>{kuerzel(p.name)}</span>
+            {m.team.map((p) => (
+              <div key={p.name} className="mx-tm"><span className="mx-av sm" style={{ background: avFarbe(p.name), color: "var(--flaeche)", padding: 0 }}>{kuerzel(p.name)}</span>
                 <span><b>{p.name}{p.auto ? " 🚗" : ""}</b><small>{funktionAnzeige(p.funktion, p.zweitfunktion)}{p.sakra ? " · Sakra ⭐" : ""}{p.tel ? ` · ${p.tel}` : ""}</small></span></div>
             ))}
           </div>

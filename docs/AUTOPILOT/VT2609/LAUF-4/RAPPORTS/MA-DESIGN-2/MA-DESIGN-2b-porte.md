@@ -65,3 +65,52 @@ node scripts/maquette/ecart.cjs ref.png app.png diff.png 5
 ```
 (bureau : largeur 1124, dpr 1, référence recadrée x 250–1374, bornes 100 et 1874 / 1121 ;
 `BANDES=40 RAYON=12` pour l'alignement par bandes, `FLOU=1` pour la mesure floutée.)
+
+
+## Mise à jour 08.11 (décisions de A, 04:08Z)
+
+Mesure de la porte : `ecart.cjs --tolerance 3` (b937a3e4f9 ; un pixel est égal si un voisin de
+l'autre image à ≤ 3 px est dans les 24 niveaux, contrôlé dans les deux sens). Seuil inchangé < 5 %.
+
+| Écran | strict | --tolerance 3 | bandes 120 px + --tolerance 3 |
+|---|---|---|---|
+| Plan 390 | 17,33 % | 10,84 % | 6,58 % |
+| Plan 1440 (contenu) | 17,87 % | 15,50 % | 10,00 % |
+| Stunden 390 | 17,34 % | 13,82 % | 5,38 % |
+| Stunden 1440 (contenu) | 16,30 % | 13,42 % | 7,16 % |
+
+**Toujours au-dessus de 5 %.** Les images `porte-*.jpg` montrent maintenant référence · app ·
+différences en mode « bandes + --tolerance 3 ». Ce qui reste, lu sur les images :
+- la graisse 800 (différence voulue) sur tous les textes gras ;
+- le décalage vertical de la loi du pouce (≈ 15–29 px), que ±3 px n'absorbe pas sans les bandes ;
+- les teintes d'avatar : jetons de la palette (`--st-info`, `--st-ok`, `--lila`, `--st-warn`), plus
+  sombres en clair que les hex du prototype ;
+- Plan bureau : la section « Meine Fahrgemeinschaft » est un composant hérité monté par App.jsx
+  (slot), absent du harnais vorschau ;
+- Stunden : période « seit dd.mm.yy » et Stundenkonto de la prod (voir plus haut).
+
+Contrôles sans seuil (`kontrolle-*-dunkel-768-1024.jpg`) : sombre 390 et 1440, clair 768 et 1024,
+Plan et Stunden — rendu correct ; au bureau ≥ 1024 deux colonnes.
+
+### Corrections faites (point 2 de A)
+- (a) Avatars : couleur par personne (n° en fin de nom, sinon somme), jetons de la palette, ordre
+  tel que MA-14 bleu, 15 vert, 16 violet, 17 vert, 18 brun ; chiffre en `var(--flaeche)` (lisible
+  en clair et en sombre).
+- (b) Seed Stunden : Ist KW 40–44 (« Ist-Zeit fehlt 1 »), KW 47 geplant (17), Urlaub + Krank avec
+  AU le 14.10. (« gebucht 14 · −1 verdrängt », 13 genommen, Resturlaub 11), Vertrag 40 h/Woche par
+  `stammdaten.vertragsWochenstunden` (plus de « Vertragsstunden fehlen »). Antrags au statut
+  `genehmigt` (`abwesenheitInKraft`).
+- (c) Verlauf : même colonne que la palette ; le retour à la ligne vient du texte (voir DÉCIDÉ).
+
+### DÉCIDÉ (suite)
+- DÉCIDÉ : Stundenkonto, Gutschrift et « Gesamt » restent ceux de la prod (période glissante
+  « seit 17.08.26 » ; −11:05 h, Gutschrift 8:00 h avec les faits du seed), parce que « Okt.–Nov. » et
+  +3:30 h n'existent pas dans la sémantique de `maStundenZeitraum` / `stundenkontoSoll`.
+- DÉCIDÉ : le Verlauf montre le nom complet de la Baustelle (« BS-014 · Nordring · Gleis 3 »), comme
+  le Plan, parce que la prod n'a qu'un nom par Schicht ; l'image Stunden l'abrège, d'où le retour à
+  la ligne au téléphone.
+- DÉCIDÉ : `padding: 0` en ligne sur les avatars, parce que la règle globale ancienne
+  `.sm{padding:9px 13px}` (src/styles.js) touche le modificateur de palette `.mx-av.sm` et poussait
+  le chiffre hors du cercle. **Collision générale à corriger par 1b** : `.sm` touche aussi
+  `.mx-sd-warn.sm`, `.mx-seg.sm`, `.mx-btn.sm`…
+- DÉCIDÉ : barre Resturlaub bicolore non tenue — « verplant » reste dans MQ2_MANQUE_STUNDEN.

@@ -15,6 +15,7 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
 
 - 08.11 · MA-DESIGN-2b · Plan branché (Plan.jsx + planGesten.js, classes mx- de la palette, script scripts/maquette/md-zu-mx.mjs ; PlanBrut converti md→mx). App.jsx L20784/L21217/L376 (jeton A), 22520 lignes, repli MaPlan. Banc mq2-plan. En attente : palette de MA-DESIGN-1b (claude/ma-design) → fusion, Stunden/Blatt md→mx, porte < 5 % à 390/1440.
 - 08.11 · MA-DESIGN-2b · palette fusionnée, Stunden/Blatt en mx- (script corrigé : contexte bloc/modificateur), Stunden bureau en 2 .mx-col, fragments seedPalette.plan/.stunden, harnais vorschau-uhr + vergleich. Porte mesurée : Plan 17,3/17,9 %, Stunden 17,4/16,6 % — non atteinte (1 px de décalage = 6–7 %), voir RAPPORTS/MA-DESIGN-2/MA-DESIGN-2b-porte.md.
+- 08.11 · MA-DESIGN-2b · décisions A 04:08Z : ecart.cjs --tolerance (b937a3e4f9), avatars par jetons, seed Stunden (Ist KW40–44, Urlaub/Krank AU, Vertrag 40 h), Verlauf nowrap. Porte bandes+tol3 : Plan 6,58/10,00 %, Stunden 5,38/7,16 % — toujours > 5 %. Contrôles sombre/768/1024 OK.
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
