@@ -105,6 +105,9 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
 /* 2c (inventaire n°24) : « Datei wählen & hochladen » tient sur une ligne à 390 (le libellé ne se replie pas)… */
 .maapp .mx-q-einzeilig{white-space:nowrap}
+/* 2c : Unterkunft du Plan — le numéro de la maison en lien tel: à l'encre du texte, souligné au liseré (pas le bleu du navigateur). */
+.maapp .mx-q-uk .mx-kv2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:calc(var(--sp-1) / 2)}
+.maapp .mx-q-uk .mx-kv2 a:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--akzent);outline-offset:calc(var(--sp-1) / 2);border-radius:calc(var(--sp-1) / 2)}
 /* … et pour qu'elle tienne entière (rien de rogné, 320 compris), le pied de la feuille LN empile ses deux boutons,
    l'action principale au-dessus, chacun sur toute la largeur. */
 .maapp .mx-sh-f.mx-q-stapel{flex-direction:column-reverse}
