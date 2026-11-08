@@ -121,3 +121,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 13:56Z : coque fa30a7d668 ; gate-sweep-w0 3bb2 clos ; B.gs-m2 archivée.
 - 14:03Z : B.rouges session_013TyqLJd5Hse7uQVabEYcNc ; règle « tous les rouges corrigés ».
 - 14:12Z : Profil c2 4fb7c244a6 (Krank von, Häufig 4 col.) ; c1 366c7bf19f.
+- 14:24Z : coque a2ab0c2549 ; hotfix 1dcb21f581 ; têtes finales b1 a207 / b3 7aa5 / c1 366c / c2 4fb7.
