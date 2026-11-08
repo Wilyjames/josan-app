@@ -16,7 +16,6 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
-import { PROFIL_STIL } from "../modules/ma-profil/profilStil.js"; // MA-C1 : feuille propre au Profil de la palette, posée en <style> (ProfilMaquette)
 
 const SRC = path.resolve(process.cwd(), "src");
 // Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
@@ -24,7 +23,12 @@ const SRC = path.resolve(process.cwd(), "src");
 import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
-const STYLE = css + PW_STIL + PROFIL_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// UNION des feuilles (C.rel-cets, 08.11) — texte IDENTIQUE sur MA-C1 et MA-C2, pour que la fusion C1 × C2 ne conflite pas :
+// la feuille du Profil (ma-profil/profilStil.js) et celle de l'hôte Einreichen (ma-einreichen/ma-c2-host.css) sont lues en texte ;
+// un fichier absent de la branche compte pour vide. Aucune borne relâchée : une classe sans style reste rouge.
+const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
+const PROFIL_BLATT = lesen("src/modules/ma-profil/profilStil.js");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + PROFIL_BLATT + lesen("src/modules/ma-einreichen/ma-c2-host.css") + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -81,12 +85,13 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
   const profKlassen = [...new Set([...profJsx.matchAll(/\bmx-prof-[a-z0-9-]+/g)].map((m) => m[0]).filter((k) => !k.endsWith("-")))];
   const fehlt = (sheet) => profKlassen.filter((k) => !new RegExp(`\\.${k}(?![a-z0-9-])`).test(sheet));
   it("M9 · les classes .mx-prof-* de ProfilMaquette sont toutes définies par profilStil.js", () => {
+    expect(PROFIL_BLATT.length).toBeGreaterThan(0);
     expect(profKlassen.length).toBeGreaterThanOrEqual(10);
     expect(fehlt(STYLE)).toEqual([]);
   });
   it("M9 · mutant : une classe .mx-prof-* retirée de la feuille rend le banc ROUGE", () => {
     const k = profKlassen[0];
-    const mutiert = PROFIL_STIL.replace(new RegExp(`\\.${k}(?![a-z0-9-])`, "g"), ".mx-prof-weg");
+    const mutiert = PROFIL_BLATT.replace(new RegExp(`\\.${k}(?![a-z0-9-])`, "g"), ".mx-prof-weg");
     expect(fehlt(css + PW_STIL + mutiert)).toContain(k);
   });
 });
