@@ -21,7 +21,8 @@ function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
     <li className={"dt-anf" + (z.status === "ueberfaellig" ? " u" : "")} data-anker={"team.anforderung." + z.id}>
       <button type="button" className="dt-anf-kopf" aria-expanded={offen} onClick={onAuf} data-anker={"team.anforderung.auf." + z.id}>
         <span className="dt-anf-text"><b>{tt(z.titel)}</b>
-          <small>{z.stand}{z.erinnert ? " · " + tt("erinnert") + " " + z.erinnert + "×" : ""}{z.vonName ? " · " + tt("von") + " " + (z.meine ? tt("dir") : z.vonName) : ""}</small></span>
+          <small>{z.stand}{z.erinnert ? " · " + tt("erinnert") + " " + z.erinnert + "×" : ""}{z.vonName ? " · " + tt("von") + " " + (z.meine ? tt("dir") : z.vonName) : ""}</small>
+          {z.quelle && <small data-anker={"team.anforderung.quelle." + z.id}>{tt("aus")} {z.quelle}</small>}</span>
         <span className={"dt-anf-frist" + (z.status === "ueberfaellig" ? " u" : "")}>{tt(z.etikett)}</span>
       </button>
       {offen && <div className="dt-anf-detail">

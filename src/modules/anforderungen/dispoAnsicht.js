@@ -20,6 +20,13 @@ const liste = (lesung) => (Array.isArray(lesung && lesung.anforderungen) ? lesun
 const zahl = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const offenZahl = (a) => Math.max(0, zahl(a.gesamt) - zahl(a.erledigt));
 const zurueck = (a) => !!a.zurueckgezogen_am;
+// E8 (KOMM-10, contrat KOMM_E8 / 270500) : la source lue par le serveur — « name · n von m » côté Dispo ;
+// n / m null (lecture MA) → le nom seul ; quelle null (source illisible maintenant) → rien.
+const quelleText = (q) => {
+  const name = q && typeof q.name === "string" ? q.name.trim() : "";
+  if (!name) return "";
+  return Number.isFinite(q.n) && Number.isFinite(q.m) ? `${name} · ${q.n} von ${q.m}` : name;
+};
 
 /** Une ligne lisible : « 2 von 5 », état, étiquette d'échéance du serveur. */
 export function anforderungZeile(a) {
@@ -32,6 +39,7 @@ export function anforderungZeile(a) {
     titel: t ? t.dispo : String(a.typ || ""),
     text: (a.details && typeof a.details.text === "string") ? a.details.text : "",
     stand: `${zahl(a.erledigt)} von ${zahl(a.gesamt)}`,
+    quelle: quelleText(a.quelle),
     offen,
     status,
     etikett: zurueck(a) ? "Zurückgezogen" : offen === 0 ? "Erledigt" : String(f.etikett || ""),

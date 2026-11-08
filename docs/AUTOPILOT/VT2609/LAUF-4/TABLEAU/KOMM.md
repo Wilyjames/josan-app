@@ -889,3 +889,13 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   ph anf 5,90 antr 6,32 aufg 2,66 chat-offen 8,40 chats 4,71 mitt 6,16 post 5,42.
   Suite (A 13:12Z) : banc menu au toucher réel à 390×844, 320×568, 667×375 et 568×320 VERT (le menu se replace aussi quand il grandit — « Markieren » arrive après la lecture — et quand le fil défile) ; MJ4 : banc rouge si Einstellungen ne passe plus nurLesen à MarkiertListe (L188). Ligne « DU » d'Einstellungen : 3,39 → assombrie dans les rubriques (la règle .av.lg de KOMM-10 l'avait remise). T5 8 modes : 0 texte sous le seuil hors « 29 » (km-kopfzahl.urg, sombre, 2,25 — périmètre KOMM-10, signalé). Postfach, Anträge, Profil : 0 sous 4,5 en clair et en sombre après la fusion b6117e0e70.
   Porte officielle (bandes 120/60, tol. 3) : dk 2,72–5,78 (dk-profil 6,52 → 5,78), ph 2,89–8,62, tout sous les seuils. team-taps VERT, gate-sweep 40/40, vitest dispoteam + liens + team-3css + k7 455/455, ESLint 0, build vert. KommTeam.jsx : 884 lignes (875 + 9 de KOMM-10 à b6117e0e70), mes jetons sur place.
+
+## Tête 6 — 08.11.2026 · preuve ⑨, E8 quelle, fusion hotfix 1e6414f522
+- ⑨ / SANS_DEFAUT (ordre A 12:41Z) : mutant `return null` par entrée — ChatStatus 1, ChatTermin 1, MaTeamHeld 1, TabBadges 1 (bancs
+  existants) ; MaFuerDich, FuerDichPlatz, MaGesendet, HeuteHeld, SchichtFahrgemeinschaft étaient à 0 → nouveau banc NOURRI
+  modules/dispoteam/__tests__/komm-schirm-nourri (état de lecture posé, React réel) : les cinq à 1. Citation ⑨ mise à jour (même ligne).
+  Composants des autres lots non touchés.
+- E8 : la ligne Dispo lit `quelle` (contrat KOMM_E8) — « name · n von m », nom seul si n/m null, rien si null ; la création ne
+  dépend d'aucune colonne neuve (details.bezug jsonb), repo.stellen sous try/catch → message, jamais d'écran blanc.
+- Fusion coord/hotfix-accueil 1e6414f522 (LIENS : le nôtre). D7 laissé en place.
+- BANCS : portes 0 / 0 ; lauf4 + gate-sweep + KOMM : mêmes 3 rouges hérités (kontrollen ①⑦, leser-anker-poser ⑬) ; klassen .mc-frist (1b).

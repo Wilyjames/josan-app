@@ -106,4 +106,17 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     expect(k).toContain("setAnfBezug(anforderungBezug(cur))");
     expect(k).toMatch(/<DispoAnforderungen [^>]*bezug=\{anfBezug\} startNeu/);
   });
+  it("la ligne Dispo lit quelle (contrat KOMM_E8) : « name · n von m » ; n/m null (MA) → le nom seul ; quelle null → rien", async () => {
+    const { anforderungZeile } = await import("../../anforderungen/dispoAnsicht.js");
+    const { KOMM_E8 } = await import("../../../__tests__/team-dispo-server-k7/_vertrag.js");
+    const q = { art: "gruppe", gruppe_typ: "team", konv: "gruppe:6f1c2a3b-0000-4000-8000-00000000ab12", m: 5, n: 2, nachricht: null, name: "Kolonne Nord" };
+    expect(Object.keys(q).sort()).toEqual([...KOMM_E8.QUELLE]);
+    const a = { id: "a1", typ: "ln_anfordern", gesamt: 5, erledigt: 2 };
+    expect(anforderungZeile({ ...a, quelle: q }).quelle).toBe("Kolonne Nord · 2 von 5");
+    expect(anforderungZeile({ ...a, quelle: { ...q, n: null, m: null } }).quelle).toBe("Kolonne Nord");
+    expect(anforderungZeile({ ...a, quelle: null }).quelle).toBe("");
+    expect(anforderungZeile(a).quelle).toBe("");
+    const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
+    expect(d).toMatch(/z\.quelle && <small data-anker=\{"team\.anforderung\.quelle\." \+ z\.id\}>/);
+  });
 });
