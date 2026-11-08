@@ -30,3 +30,14 @@ Seed en `modules/demo/` (écrivains DEV, hors bundle prod) ; Verlauf 7 lignes ga
 - Texte Tankbeleg de Heute (aufgabenQuellen.js:62) : A1
 - Cibles < 44 px (Senden, relances, Foto ansehen) : A1 (classes palette intactes)
 - 11 rouges de base (chat_gruppen etc.) et 1 erreur eslint de trop : base v2-socle, coordinatrice
+
+---
+# DELTA 08.11 (tête 892445f256) — porte brute NON atteinte à l'origine (mesure brute inchangée, à refaire sur la coque finale) ; vitest complet de la tête : voir plus bas
+Fusions : coque 5ac88a4d5e (contient bb8e336ce4 et M20), B1 93e6861387 (seed-prod-banc : UNION des 16 marques, dont pal-chat-014 ; contre-épreuve : une marque présente dans dist le rend ROUGE, EXIT 1, vue sur « Benachrichtigungen »), base coord/hotfix-accueil ca77b2a1fa (⊃ 8af76ac805).
+1. Responsive (C.rel-css) : héros Material 2×2 < 390 px ; titre Übergabe à la ligne ; Tank 3 tuiles < 360 px. Preuve 16 tailles × 2 thèmes (data-theme) × Tank/Material : 64 cas, 0 débordement/rognage, 0 cible < 44 (preuve rendue sensible : page non vide exigée) — preuve-16x2-892445f256.txt. Contre-preuve sur a1c8c75621 : 8/8 rouges — contre-preuve-a1c8c75621.txt. Erreur de départ corrigée : première preuve vide (serveur tombé) et règles dans la feuille d'impression.
+2. M20 : le lien « Kraftstoff » = ::after max(100%, var(--mx-ziel)), plus de marge négative ; banc ziel-kraftstoff (2 mutants ROUGES).
+3. Or sombre (data-theme=dark réel) : jeton de la coque ; mesuré 8,63:1 sur Verlauf ansehen, Foto ansehen, Foto des Ablageorts, Ins Lager zurück (≥ 4,5).
+4. M12 : Noch bei mir = Handlampe, Signalhorn, Funkgerät, Absperrgitter ; Beleuchtung / Warnmittel / Kommunikation / Absperrung (champ gruppe de l'article) ; BS ; « zurück bis Fr., 13.11. » ; ordre = ordre de la Zuordnung ; banc material-ma (M12) + 2 contre-épreuves. Données : monde palette seulement (modules/demo).
+5. M25 : banc gesten-klick (9 gestes, 18 tests, mutants « sans onClick » et « onClick vide » ROUGES). Pas de DOM dans le projet : lecture de la ligne du geste ; le clic réel est joué par Playwright.
+6. werkstattTermin câblé (repli) ; numéro KA : RPC kraftstoff_anfrage_nummern_lesen à brancher APRÈS verdict de C (pas fait).
+Invariants : maB3 + ma-design + maHeute + kraftstoff + material + gesten + schirm-rendu = 5 rouges / 3114, tous hérités (chat/ChatTermin, chat/MaTeamHeld, maHeute/TabBadges, todoKarten.js:59, portée du rendu) ; eslint maB3/demo = 0 (breiteFein.js : 2 erreurs héritées).
