@@ -17,6 +17,7 @@ import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 import * as V from "../team-dispo-server-k7/_vertrag.js";
 
 export const BEZUG = "20261108270500_team_anforderung_bezug_quelle.sql";
+export const STELLEN_DELTA = "20261108270800_team_anforderung_stellen_quelle_nachricht.sql";   // numéro provisoire
 const ROT = process.env.KE8_ROT === "1";
 const id = (n) => KONTEN[n].sub;
 const inStunden = (h) => new Date(Date.now() + h * 3600e3).toISOString();
@@ -29,10 +30,11 @@ const dispo = async (wer, aid) => (await r1(wer, "select public.team_anforderung
 const fuerDich = async (wer, aid) => (await r1(wer, "select public.team_fuer_dich_lesen() r")).offen.find((a) => a.id === aid);
 
 beforeAll(async () => {
-  if (!ROT) expect(migrationsListe()).toContain(BEZUG);
+  if (!ROT) { expect(migrationsListe()).toContain(BEZUG); expect(migrationsListe()).toContain(STELLEN_DELTA); }
   db = await weltAufbauen({ ohne: ROT ? [BEZUG] : [] });
   // Unterweisung : Tom (Verwalter) + Anna. Eva (Dispo) et Ben (MA) n'en sont PAS membres.
   g = (await als(db, "tom", () => db.query("select public.team_gruppe_anlegen('Unterweisung Gleisbereich', 'unterweisung', $1) r", [[id("anna")]]))).rows[0].r;
+  await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_000001', 'Gleisbereich', false)", [g]));
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
@@ -187,6 +189,53 @@ describe("⑥ n von m depuis le seed (règle A 8g45)", () => {
   });
 });
 
+// ⑦ « unterwiesen » serré (C.rel-trig) : seule compte la confirmation d'un message À CONFIRMER,
+//    NON retiré, du MÊME groupe que bezug.konv. Destinataires s12, s13 (actifs).
+describe("⑦ unterwiesen : message retiré, autre groupe, sans Bestätigung", () => {
+  const unt = (aid, nachricht) => stellen("tom", aid, [12, 13].map(S),
+    { punkte: ["Unterwiesen"], bezug: { konv: `gruppe:${gU}`, nachricht } }, "checkliste");
+  beforeAll(async () => {
+    // Z : s12 confirme tg_e8_z1, puis Tom le retire.
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_z1', 'Bitte lesen (alt)', true)", [gU]));
+    await alsSub(S(12), "select public.team_gruppe_bestaetigen('tg_e8_z1') r");
+    await als(db, "tom", () => db.query("select public.team_gruppe_zurueckziehen('tg_e8_z1')"));
+    expect((await unt("e8-untZ", "tg_e8_z1")).neu).toBe(true);
+    // G : tg_e8_g1 vit dans un AUTRE groupe Unterweisung, où s12 le confirme.
+    const gW = (await als(db, "tom", () => db.query("select public.team_gruppe_anlegen('Unterweisung Weiche', 'unterweisung', $1) r", [[S(12)]]))).rows[0].r;
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_g1', 'Weiche lesen', true)", [gW]));
+    await alsSub(S(12), "select public.team_gruppe_bestaetigen('tg_e8_g1') r");
+    // La création refuse ce lien (cas « G à la création ») : la ligne est posée avec un message de gU,
+    // puis réécrite en base vers tg_e8_g1 (ligne d'avant le correctif) pour éprouver la lecture.
+    expect((await unt("e8-untG", "tg_e8_u2")).neu).toBe(true);
+    await db.query("update public.team_anforderung set details = jsonb_set(details, '{bezug,nachricht}', '\"tg_e8_g1\"') where id = 'e8-untG'");
+    // B : tg_e8_b1 sans Bestätigung ; une ligne de lecture posée en base (l'écriture la refuse, voir le cas).
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_b1', 'Nur Info', false)", [gU]));
+    await db.query("insert into public.team_gruppen_bestaetigungen (nachricht, profil) values ('tg_e8_b1', $1)", [S(12)]);
+    expect((await unt("e8-untB", "tg_e8_b1")).neu).toBe(true);
+  });
+  it("Z : confirmation d'un message RETIRÉ → ne compte plus (0 von 2)", async () => {
+    expect(nm(await dispo("tom", "e8-untZ"))).toBe("0 von 2");
+  });
+  it("G à la création : bezug.nachricht d'un AUTRE groupe ou inconnu → 22023, rien n'est créé", async () => {
+    expect(await unt("e8-untG2", "tg_e8_g1")).toBe("22023");
+    expect(await unt("e8-untG3", "tg_e8_xx")).toBe("22023");
+    expect(await roh("e8-untG2")).toBeUndefined();
+    expect(await roh("e8-untG3")).toBeUndefined();
+  });
+  it("G : bezug.nachricht désigne le message d'un AUTRE groupe → 0 von 2", async () => {
+    expect(nm(await dispo("tom", "e8-untG"))).toBe("0 von 2");
+  });
+  it("B : l'écriture refuse la confirmation d'un message sans Bestätigung (22023) ; une ligne en base ne compte pas (0 von 2)", async () => {
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_b2', 'Nur Info 2', false)", [gU]));
+    const code = await alsSub(S(13), "select public.team_gruppe_bestaetigen('tg_e8_b2') r").then(() => "ok", (e) => e.code);
+    expect(code).toBe("22023");
+    expect(nm(await dispo("tom", "e8-untB"))).toBe("0 von 2");
+  });
+  it("l'ancien compte ne bouge pas : Unterweisung Gleisbereich · 2 von 5", async () => {
+    expect(nm(await dispo("tom", "e8-unt25"))).toBe("2 von 5");
+  });
+});
+
 const mutant = async (fn, alt, neu, wer, sql, p) => {
   const def = (await eins(db, `select pg_get_functiondef('${fn}'::regprocedure) as d`)).d;
   expect(def).toContain(alt);
@@ -240,5 +289,23 @@ describe("mutants (chacun tué)", () => {
   it("M7 sans la garde m = 0 : « 0 von 0 » inventé", async () => {
     const r = await mutant(LESEN, "case when z.m > 0 then", "case when true then", "eva", D_SQL);
     expect(zeile(r, "e8-leer").quelle.m).toBe(0);
+  });
+  it("MZ sans « non retiré » : la confirmation d'un message retiré compte (e8-untZ)", async () => {
+    const r = await mutant(LESEN, "and gn.bestaetigung and gn.zurueckgezogen is null", "and gn.bestaetigung", "tom", D_SQL);
+    expect(nm(zeile(r, "e8-untZ"))).not.toBe("0 von 2");
+  });
+  it("MG sans « même groupe » : le message d'un autre groupe compte (e8-untG)", async () => {
+    const r = await mutant(LESEN, "and gn.gruppe::text = substr(s.q ->> 'konv', 8)", "", "tom", D_SQL);
+    expect(nm(zeile(r, "e8-untG"))).not.toBe("0 von 2");
+  });
+  it("MB sans « avec Bestätigung » : la ligne d'un message sans Bestätigung compte (e8-untB)", async () => {
+    const r = await mutant(LESEN, "and gn.bestaetigung and gn.zurueckgezogen is null", "and gn.zurueckgezogen is null", "tom", D_SQL);
+    expect(nm(zeile(r, "e8-untB"))).not.toBe("0 von 2");
+  });
+  it("MS sans le refus « message de ce groupe » à la création : le lien vers un autre groupe est créé", async () => {
+    const r = await mutant(STELLEN, "raise exception 'Nachricht nicht in der Quelle' using errcode = '22023';", "null;", "tom",
+      "select public.team_anforderung_stellen('e8-mus', 'checkliste', now() + interval '1 day', $1::text[], $2::jsonb) r",
+      [[S(12)], JSON.stringify({ punkte: ["x"], bezug: { konv: `gruppe:${gU}`, nachricht: "tg_e8_g1" } })]);
+    expect(r.neu).toBe(true);
   });
 });
