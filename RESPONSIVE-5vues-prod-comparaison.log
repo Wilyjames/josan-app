@@ -1,0 +1,30 @@
+light plan 320x640 {"hs":"","n":120,"nb":5,"bad":["Ausgewogen▾←dispo-falte-kopf","Feinjustierung←","Warum?←dispo-falte-titel"],"deb":[]}
+light plan 390x844 {"hs":"","n":120,"nb":8,"bad":["Ausgewogen▾←dispo-falte-titel","Feinjustierung←dispo-falte-kopf","Warum?←dispo-falte-titel"],"deb":[]}
+light plan 768x1024 {"hs":"","n":120,"nb":11,"bad":["Karlsruhe Gbf1←wm-n","BÜ Wiesloch2←wm-band","Kaiserslautern←wm-band-tun no-pri"],"deb":[]}
+light plan 1024x768 {"hs":"","n":120,"nb":12,"bad":["Karlsruhe Gbf1←wm-kopfzeile","BÜ Wiesloch2←wm-n","Kaiserslautern←wm-band"],"deb":[]}
+light plan 1280x800 {"hs":"","n":120,"nb":11,"bad":["Karlsruhe Gbf1←wm-kopfzeile","BÜ Wiesloch2←wm-dh wm-kopf","Kaiserslautern←wm-band"],"deb":[]}
+light plan 1440x900 {"hs":"","n":120,"nb":13,"bad":["BÜ Wiesloch2←wm-n","Kaiserslautern←wm-band","Mannheim Rbf3←wm-zl-plus"],"deb":[]}
+light material 320x640 {"hs":"","n":42,"nb":1,"bad":["Material-Rückg←"],"deb":[]}
+light material 390x844 {"hs":"","n":42,"nb":1,"bad":["Material-Rückg←"],"deb":[]}
+light material 768x1024 {"hs":"","n":58,"nb":0,"bad":[],"deb":[]}
+light material 1024x768 {"hs":"","n":58,"nb":0,"bad":[],"deb":[]}
+light material 1280x800 {"hs":"","n":58,"nb":0,"bad":[],"deb":[]}
+light material 1440x900 {"hs":"","n":58,"nb":0,"bad":[],"deb":[]}
+light postfach 320x640 {"hs":"","n":63,"nb":0,"bad":[],"deb":[]}
+light postfach 390x844 {"hs":"","n":63,"nb":4,"bad":["✅ Leistungsnac←sec-sub","🧾 Rechnung←sec-sub","⛽ Tankbeleg←sec-sub"],"deb":[]}
+light postfach 768x1024 {"hs":"","n":63,"nb":0,"bad":[],"deb":[]}
+light postfach 1024x768 {"hs":"","n":63,"nb":0,"bad":[],"deb":[]}
+light postfach 1280x800 {"hs":"","n":63,"nb":0,"bad":[],"deb":[]}
+light postfach 1440x900 {"hs":"","n":63,"nb":0,"bad":[],"deb":[]}
+light gfcockpit 320x640 {"hs":"","n":51,"nb":0,"bad":[],"deb":[]}
+light gfcockpit 390x844 {"hs":"","n":51,"nb":1,"bad":["Öffnen←"],"deb":[]}
+light gfcockpit 768x1024 {"hs":"","n":51,"nb":1,"bad":["Öffnen←sm-stumm-punkt"],"deb":[]}
+light gfcockpit 1024x768 {"hs":"","n":51,"nb":1,"bad":["Öffnen←sm-stumm-punkt"],"deb":[]}
+light gfcockpit 1280x800 {"hs":"","n":51,"nb":1,"bad":["Öffnen←sm-stumm-punkt"],"deb":[]}
+light gfcockpit 1440x900 {"hs":"","n":51,"nb":1,"bad":["Öffnen←sm-stumm-punkt"],"deb":[]}
+light rentab 320x640 {"hs":"","n":94,"nb":0,"bad":[],"deb":[]}
+light rentab 390x844 {"hs":"","n":94,"nb":2,"bad":["INPUT←hint","INPUT←"],"deb":[]}
+light rentab 768x1024 {"hs":"","n":94,"nb":8,"bad":["INPUT←hint","INPUT←r","INPUT←r tnum"],"deb":[]}
+light rentab 1024x768 {"hs":"","n":94,"nb":18,"bad":["INPUT←hint","INPUT←r","INPUT←r tnum"],"deb":[]}
+light rentab 1280x800 {"hs":"","n":94,"nb":8,"bad":["INPUT←hint","INPUT←hint","INPUT←r tnum"],"deb":[]}
+light rentab 1440x900 {"hs":"","n":94,"nb":10,"bad":["INPUT←hint","INPUT←hint","INPUT←r tnum"],"deb":[]}
