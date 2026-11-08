@@ -391,4 +391,43 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
   .dt-panel.dt-tab.dt-mit-faden{height:calc(100dvh - 48px);min-height:0}
   .dt-faden{padding:8px 12px;gap:8px}
 }
+/* — 08.11.2026 · KOMM-2 (a) : le rail de Team (Chats · Anforderungen …), en tête de la colonne liste (K1),
+   et le panneau Anforderungen, qui prend la place de la liste. Jetons seuls ; rien ne défile en largeur. */
+.dt-rail{display:flex;flex-wrap:wrap;gap:8px;min-width:0;padding:12px 12px 0}
+.dt-rail-k{flex:0 1 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:break-word}
+.dt-rail-k[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte,#fff)}
+.dt-rail-k:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.dt-anforderungen{display:flex;flex-direction:column;gap:12px;padding:12px;color:var(--tinte);min-width:0;overflow-y:auto}
+.dt-anf-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.dt-anf-leiste h2{margin:0;font-size:var(--fs-lg)}
+.dt-anforderungen .btn{min-height:44px}
+.dt-anf-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dt-anf{border:1px solid var(--linie);border-radius:12px;background:var(--flaeche-tief);min-width:0}
+.dt-anf.u{border-color:color-mix(in srgb,var(--st-gefahr) 40%,var(--linie))}
+.dt-anf-kopf{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.dt-anf-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px;border-radius:12px}
+.dt-anf-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dt-anf-text b,.dt-anf-text small{overflow-wrap:anywhere}
+.dt-anf-text small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.dt-anf-frist{flex:0 0 auto;padding:2px 10px;border-radius:999px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
+.dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}
+.dt-anf-detail{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.dt-anf-notiz{margin:0;overflow-wrap:anywhere}
+.dt-anf-lead{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.4}
+.dt-anf-empf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.dt-anf-empf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;overflow-wrap:anywhere}
+.dt-anf-empf li small{color:var(--tx-muted)}
+.dt-anf-empf li[data-status=ueberfaellig] small{color:var(--st-gefahr)}
+.dt-anf-empf li[data-status=erledigt] small{color:var(--st-ok)}
+.dt-anf-aktionen{display:flex;flex-wrap:wrap;gap:8px}
+.dt-anf-neu{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--linie);border-radius:12px;min-width:0}
+.dt-anf-neu h3{margin:0;font-size:var(--fs-md)}
+.dt-feld{display:flex;flex-direction:column;gap:4px;min-width:0;border:0;padding:0;margin:0}
+.dt-feld>span,.dt-feld>legend{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);padding:0}
+.dt-feld select,.dt-feld input,.dt-feld textarea{min-height:44px;max-width:100%;min-width:0;font:inherit}
+.dt-anf-kand{display:flex;flex-direction:column;max-height:240px;overflow-y:auto;margin-top:6px}
+.dt-anf-ma{display:flex;align-items:center;gap:10px;min-height:44px;overflow-wrap:anywhere}
+.dt-anf-ma input{width:20px;height:20px;min-height:0;flex:0 0 auto}
+.dt-anf-fehler{margin:0;color:var(--st-gefahr);font-weight:600}
+.dt-anf-erledigt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 `;

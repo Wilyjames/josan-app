@@ -43,6 +43,7 @@ export function neueAnforderungId(jetzt = Date.now(), zufall = Math.random) {
   return "anf-" + jetzt.toString(36) + "-" + Math.floor(zufall() * 36 ** 6).toString(36).padStart(6, "0");
 }
 
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 async function rpc(name, args) {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
@@ -55,7 +56,7 @@ export const anforderungenRepository = Object.freeze({
   stellen: ({ id, typ, frist, an, details = {} }) =>
     rpc("team_anforderung_stellen", { p_id: id, p_typ: typ, p_frist: frist, p_an: an, p_details: details }),
   /** Dispo : le panneau « Anforderungen » (toutes, Q11). */
-  lesen: ({ mitZurueckgezogenen = false } = {}) => rpc("team_anforderungen_lesen", { p_mit_zurueckgezogenen: mitZurueckgezogenen }),
+  lesen: ({ mitZurueckgezogenen = false } = {}) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.anforderungen) : rpc("team_anforderungen_lesen", { p_mit_zurueckgezogenen: mitZurueckgezogenen }); },
   /** Dispo : « Erinnern » (une) ou « Alle Überfälligen erinnern » (plusieurs). */
   erinnern: (ids) => rpc("team_anforderung_erinnern", { p_ids: Array.isArray(ids) ? ids : [ids] }),
   /** Dispo : retirer (l'auteur seul). */

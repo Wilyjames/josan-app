@@ -1,0 +1,139 @@
+// ============================================================
+//  08.11.2026 · KOMM-2 (a) tête 1 — « Anforderungen » dans Team (côté Dispo).
+//  Maquette team-app (rail « Anforderungen ») : la liste (X von Y, offen /
+//  überfällig, relances), « Erinnern », « Alle Überfälligen erinnern »,
+//  « Zurückziehen » (l'auteur seul), « Neue Anforderung » (7 types, Frist
+//  obligatoire, destinataires Mitarbeiter).
+//  Porte : anforderungenRepository → RPC team_anforderung_* (20261108203000,
+//  posée). Le serveur juge tout ; sans session (démo, hors ligne) la lecture
+//  échoue et le panneau le DIT — rien n'est inventé. Aucun droit ajouté :
+//  team_dispo_konto décide au serveur.
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
+import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl } from "../dispoAnsicht.js";
+
+const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
+
+function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
+  return (
+    <li className={"dt-anf" + (z.status === "ueberfaellig" ? " u" : "")} data-anker={"team.anforderung." + z.id}>
+      <button type="button" className="dt-anf-kopf" aria-expanded={offen} onClick={onAuf} data-anker={"team.anforderung.auf." + z.id}>
+        <span className="dt-anf-text"><b>{tt(z.titel)}</b>
+          <small>{z.stand}{z.erinnert ? " · " + tt("erinnert") + " " + z.erinnert + "×" : ""}{z.vonName ? " · " + tt("von") + " " + (z.meine ? tt("dir") : z.vonName) : ""}</small></span>
+        <span className={"dt-anf-frist" + (z.status === "ueberfaellig" ? " u" : "")}>{tt(z.etikett)}</span>
+      </button>
+      {offen && <div className="dt-anf-detail">
+        {z.text && <p className="dt-anf-notiz">{z.text}</p>}
+        <ul className="dt-anf-empf">{z.empfaenger.map((e) => (
+          <li key={e.profil} data-status={e.status}><span>{e.name}</span><small>{tt(STATUS_WORT[e.status] || e.status)}{e.erinnert ? " · " + e.erinnert + "×" : ""}</small></li>))}</ul>
+        {!nurLesen && (z.darfErinnern || z.darfZurueckziehen) && <div className="dt-anf-aktionen">
+          {z.darfErinnern && <button type="button" className="btn sm" disabled={laeuft} onClick={onErinnern} data-anker={"team.anforderung.erinnern." + z.id}>{tt("Erinnern")}</button>}
+          {z.darfZurueckziehen && <button type="button" className="btn sm" disabled={laeuft} onClick={onZurueck} data-anker={"team.anforderung.zurueck." + z.id}>{tt("Zurückziehen")}</button>}
+        </div>}
+      </div>}
+    </li>);
+}
+
+function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast }) {
+  const [typ, setTyp] = useState(ANFORDERUNG_TYPEN[0].typ);
+  const [frist, setFrist] = useState("");
+  const [suche, setSuche] = useState("");
+  const [wahl, setWahl] = useState([]);
+  const [text, setText] = useState("");
+  const [punkte, setPunkte] = useState("");
+  const [fehler, setFehler] = useState([]);
+  const [laeuft, setLaeuft] = useState(false);
+  const [id] = useState(() => neueAnforderungId());   // idempotence : un double clic = la même Anforderung
+  const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche), [mitarbeiter, suche]);
+  const umschalten = (mid) => setWahl((w) => (w.includes(mid) ? w.filter((x) => x !== mid) : [...w, mid]));
+  const senden = async () => {
+    const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte }, id);
+    setFehler(f);
+    if (!anfrage) return;
+    setLaeuft(true);
+    try {
+      const r = await repo.stellen(anfrage);
+      const ohne = (r && Array.isArray(r.ohne_konto)) ? r.ohne_konto.length : 0;
+      if (toast) toast(tt("Anforderung gesendet") + (r && r.empfaenger ? " · " + r.empfaenger : "") + (ohne ? " · " + ohne + " " + tt("ohne Konto") : ""));
+      onFertig();
+    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { setLaeuft(false); }
+  };
+  return (
+    <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
+      <h3>{tt("Anforderung an Mitarbeiter")}</h3>
+      <label className="dt-feld"><span>{tt("Typ")}</span>
+        <select value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ">
+          {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</select></label>
+      <label className="dt-feld"><span>{tt("Frist")} *</span>
+        <input type="datetime-local" required value={frist} onChange={(e) => setFrist(e.target.value)} data-anker="team.anforderung.neu.frist" /></label>
+      {typ === "checkliste"
+        ? <label className="dt-feld"><span>{tt("Punkte (einer pro Zeile)")} *</span>
+          <textarea rows={4} value={punkte} onChange={(e) => setPunkte(e.target.value)} data-anker="team.anforderung.neu.punkte" /></label>
+        : <label className="dt-feld"><span>{tt("Hinweis")}</span>
+          <textarea rows={2} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} data-anker="team.anforderung.neu.text" /></label>}
+      <fieldset className="dt-feld dt-anf-wahl"><legend>{tt("An")} * {wahl.length ? "· " + wahl.length : ""}</legend>
+        <input type="search" value={suche} placeholder={tt("Mitarbeiter suchen")} aria-label={tt("Mitarbeiter suchen")} onChange={(e) => setSuche(e.target.value)} data-anker="team.anforderung.neu.suche" />
+        <div className="dt-anf-kand">{kandidaten.map((m) => (
+          <label key={m.id} className="dt-anf-ma"><input type="checkbox" checked={wahl.includes(m.id)} onChange={() => umschalten(m.id)} /><span>{m.name}</span></label>))}
+          {!kandidaten.length && <p className="dt-keine">{tt("Kein Mitarbeiter gefunden.")}</p>}</div>
+      </fieldset>
+      {fehler.length > 0 && <p className="dt-anf-fehler" role="alert" data-anker="team.anforderung.neu.fehler">{fehler.map((f) => tt(f)).join(" · ")}</p>}
+      <div className="dt-anf-aktionen">
+        <button type="submit" className="btn sm pri" disabled={laeuft} data-anker="team.anforderung.neu.senden">{tt("Senden")}</button>
+        <button type="button" className="btn sm" onClick={onAbbruch}>{tt("Abbrechen")}</button>
+      </div>
+    </form>);
+}
+
+export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository }) {
+  const [lesung, setLesung] = useState(null);
+  const [fehler, setFehler] = useState("");
+  const [filter, setFilter] = useState("alle");
+  const [auf, setAuf] = useState(null);
+  const [neu, setNeu] = useState(false);
+  const [laeuft, setLaeuft] = useState(false);
+  const [nachlauf, setNachlauf] = useState(0);
+
+  useEffect(() => {
+    let tot = false;
+    repo.lesen().then((d) => { if (!tot) { setLesung(d || { anforderungen: [] }); setFehler(""); } })
+      .catch((e) => { if (!tot) setFehler((e && e.message) || "Nicht geladen"); });
+    return () => { tot = true; };
+  }, [repo, nachlauf]);
+
+  const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
+  const tun = useCallback(async (fn, ok) => {
+    setLaeuft(true);
+    try { const r = await fn(); if (toast) toast(ok(r)); setNachlauf((n) => n + 1); }
+    catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
+  }, [toast]);
+  const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => tt("Erinnerung gesendet") + (Number(n) ? " · " + n : ""));
+  const zurueck = (id) => { if (typeof window !== "undefined" && window.confirm && !window.confirm(tt("Anforderung zurückziehen?"))) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
+
+  return (
+    <section className="dt-anforderungen" aria-label={tt("Anforderungen")} data-anker="team.anforderungen">
+      <div className="dt-anf-leiste">
+        <h2>{tt("Anforderungen")}</h2>
+        {!nurLesen && !neu && <button type="button" className="btn sm pri" onClick={() => setNeu(true)} data-anker="team.anforderung.neu.auf">{tt("Neue Anforderung")}</button>}
+      </div>
+      {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
+      {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)}</p>}
+      {!fehler && lesung === null && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
+      {!fehler && lesung !== null && <>
+        <div className="dt-chips" role="group" aria-label={tt("Filter")}>
+          {ANFORDERUNG_FILTER.map((f) => <button key={f.k} type="button" className="dt-chip" aria-pressed={filter === f.k} onClick={() => setFilter(f.k)} data-anker={"team.anforderungen.filter." + f.k}>
+            {tt(f.label)}{ansicht.zaehler[f.k] ? " · " + ansicht.zaehler[f.k] : ""}</button>)}
+        </div>
+        {!nurLesen && ansicht.ueberfaelligIds.length > 0 && <button type="button" className="btn sm" disabled={laeuft} onClick={() => erinnern(ansicht.ueberfaelligIds)} data-anker="team.anforderungen.alle-erinnern">
+          {tt("Alle Überfälligen erinnern")} · {ansicht.ueberfaelligIds.length}</button>}
+        {!ansicht.offen.length && !ansicht.erledigt.length && <p className="dt-keine" data-anker="team.anforderungen.leer">{tt("Keine offene Anforderung.")}</p>}
+        <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
+          onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul>
+        {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt"><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
+          <ul className="dt-anf-liste">{ansicht.erledigt.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
+            onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => {}} onZurueck={() => {}} />)}</ul></details>}
+      </>}
+    </section>);
+}

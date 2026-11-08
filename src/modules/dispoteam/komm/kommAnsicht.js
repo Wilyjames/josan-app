@@ -1,0 +1,256 @@
+// ============================================================
+//  08.11.2026 · KOMM-DESIGN — l'écran Team de la maquette de Wilfrid
+//  (coord/uebergabe, maquettes/kommunikation/p/team-app.html), transposé tel quel.
+//
+//  Ce fichier est la VUE PURE : il traduit les données réelles (fil Dispo-Team
+//  `dispomsgs`, groupe « Ganzes Team » gruppe:dispo, « Alle Mitarbeiter »,
+//  Archiv Showroom) dans les mots et les formes de la maquette (lignes de la
+//  liste, bulles, heures « 06:24 / Gestern / Dienstag / 04.11.2026 »).
+//  Aucune lecture, aucune écriture : les branchements restent ceux de
+//  DispoTeamPanel / DispoGruppe / AlleMitarbeiterKanal (passation KOMM-3).
+// ============================================================
+
+/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Wilfrid,
+ *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
+export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-av-${i})`));
+export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-name-${i})`));
+/** Les fonds des avatars de groupe (cav de la maquette). */
+export const GRP = Object.freeze({"alle": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "brett": "color-mix(in srgb,var(--flaeche) 5%,var(--lila))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
+
+/** Les genres de message de la maquette (TY / ORDER) et leur nom réel (dispoteam `art`). */
+export const TY = Object.freeze({
+  msg: { l: "Nachricht", i: "chats", art: "nachricht" },
+  q: { l: "Frage", i: "q", ph: "Frage an das Team", art: "frage" },
+  task: { l: "Aufgabe", i: "task", ph: "Was ist zu erledigen?", art: "aufgabe" },
+  rec: { l: "Empfehlung", i: "thumb", ph: "Was empfiehlst du?", art: "empfehlung" },
+  rem: { l: "Erinnerung", i: "alarm", ph: "Woran soll erinnert werden?", art: "erinnerung" },
+  ver: { l: "Verweis", i: "site", ph: "Kurzer Hinweis zum Verweis (optional)", art: "verweis" },
+});
+export const ORDER = Object.freeze(["msg", "q", "task", "rec", "ver", "rem"]);
+const ART_ZU_TY = Object.freeze({ nachricht: "msg", frage: "q", aufgabe: "task", empfehlung: "rec", erinnerung: "rem", verweis: "ver" });
+export const tyVonArt = (art) => ART_ZU_TY[art] || "msg";
+/** Fälligkeiten der Maquette (DUES) → Datum (JJJJ-MM-TT). */
+export const DUES = Object.freeze(["Heute", "Morgen", "Freitag", "Nächste Woche"]);
+export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);   // 7 avec ✅, comme REAKTIONEN_SCHNELL (modern.js, décision A 08.11)
+
+/** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Wilfrid) : la pastille du bouton = la somme des compteurs que le bloc
+ *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
+ *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
+export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false } = {}) {
+  const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
+  const summe = n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox) + n(archivU);
+  return { summe, rot: summe > 0 && (!!dringend || n(zahl.outbox) > 0) };
+}
+export const KOPF_KEY = "komm.team.kopf";
+/** Masqué par défaut ; « auf » seul le montre (localStorage indisponible : masqué). */
+export function kopfZuLesen(speicher) { try { return (speicher || window.localStorage).getItem(KOPF_KEY) !== "auf"; } catch { return true; } }
+export function kopfZuSchreiben(zu, speicher) { try { (speicher || window.localStorage).setItem(KOPF_KEY, zu ? "zu" : "auf"); } catch { /* stockage indisponible : le choix vit pour la séance */ } }
+export const EMO = Object.freeze(["😀", "😂", "😊", "😍", "🤔", "😅", "😮", "😢", "🙏", "👍", "👎", "👏", "💪", "🙌", "🔥", "❤️", "✅", "❌", "⚠️", "👀", "📌", "⏰", "🚧", "🚚", "🏗️", "🔧", "📋", "📎", "☕", "🎉", "🌧️", "☀️", "📞", "💡", "🕐", "👷"]);
+
+const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const zwei = (n) => String(n).padStart(2, "0");
+const alsDatum = (ts) => new Date(typeof ts === "number" ? ts : String(ts || ""));
+const tagZahl = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
+
+/** Le « jour » de la maquette : Heute | Gestern | Montag … (6 jours) | 04.11.2026. */
+export function tagWort(ts, jetzt = Date.now()) {
+  const d = alsDatum(ts);
+  if (Number.isNaN(d.getTime())) return "";
+  const j = new Date(jetzt);
+  const diff = Math.round((tagZahl(j) === tagZahl(d) ? 0 : (new Date(j.getFullYear(), j.getMonth(), j.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000));
+  if (diff <= 0) return "Heute";
+  if (diff === 1) return "Gestern";
+  if (diff < 7) return WOCHENTAG[d.getDay()];
+  return zwei(d.getDate()) + "." + zwei(d.getMonth() + 1) + "." + d.getFullYear();
+}
+export function uhr(ts) {
+  const d = alsDatum(ts);
+  return Number.isNaN(d.getTime()) ? "" : zwei(d.getHours()) + ":" + zwei(d.getMinutes());
+}
+/** L'heure d'une ligne de la liste : `m.day==='Heute' ? m.at : m.day`. */
+export const zeileZeit = (ts, jetzt = Date.now()) => { const t = tagWort(ts, jetzt); return t === "Heute" ? uhr(ts) : t; };
+
+/** Une couleur stable par personne (la maquette : une couleur par index ; ici : par clé). */
+export function farbIndex(schluessel) {
+  const s = String(schluessel || "");
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h % AVC.length;
+}
+// L'annuaire (l'ordre des dispoprofiles) : la couleur suit l'index, comme P[id].c de la maquette.
+let VERZ = null;
+/** KommTeam pose l'annuaire : une liste de { email, kontoId, name } dans l'ordre. */
+export function verzeichnisSetzen(liste) {
+  VERZ = new Map();
+  (Array.isArray(liste) ? liste : []).forEach((p, i) => { for (const k of [p && p.email, p && p.kontoId, p && p.id, p && p.name]) if (k) VERZ.set(String(k).trim().toLowerCase(), i); });
+}
+const verzIndex = (k) => (VERZ && VERZ.has(String(k || "").trim().toLowerCase()) ? VERZ.get(String(k).trim().toLowerCase()) % AVC.length : farbIndex(k));
+export const avatarFarbe = (k) => AVC[verzIndex(k)];
+export const nameFarbe = (k) => NAMEC[verzIndex(k)];
+/** Deux lettres, comme la maquette (« M3 », « DU ») : initiales du prénom et du nom. */
+export function initialen(name) {
+  const w = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return "?";
+  // Les personnes anonymes « MA-n » (palette Team) : « M3 », puis « 10 », « 17 » — les initiales de la maquette (PL).
+  const ma = /^MA-(\d+)$/i.exec(w.join(" "));
+  if (ma) return ma[1].length === 1 ? "M" + ma[1] : ma[1].slice(-2);
+  return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
+}
+
+/** L'aperçu d'un message (preview de la maquette) : « Frage: … », « Aufgabe: … ». */
+/** E14 (inventaire) : le texte riche de la palette (`fmt`) — lien http(s), *gras*, _italique_, ~barré~, `code`, @Du / @MA-n — en morceaux
+ *  [type, texte] (type "" = texte simple ; "a" b i s code mention), rendus en éléments React (jamais de HTML injecté). */
+const RICH = /(https?:\/\/[^\s<]+)|\*([^*\n]+)\*|(^|\s)_([^_\n]+)_|~([^~\n]+)~|`([^`\n]+)`|@(Du|MA-\d+)\b/g;
+export function textTeile(x) {
+  const s = String(x == null ? "" : x), out = [];
+  let i = 0;
+  for (const m of s.matchAll(RICH)) {
+    let von = m.index;
+    if (m[3] !== undefined && m[4] !== undefined) von += m[3].length;   // l'espace avant _x_ reste du texte
+    if (von > i) out.push(["", s.slice(i, von)]);
+    if (m[1]) out.push(["a", m[1]]);
+    else if (m[2] !== undefined) out.push(["b", m[2]]);
+    else if (m[4] !== undefined) out.push(["i", m[4]]);
+    else if (m[5] !== undefined) out.push(["s", m[5]]);
+    else if (m[6] !== undefined) out.push(["code", m[6]]);
+    else out.push(["mention", "@" + m[7]]);
+    i = m.index + m[0].length;
+  }
+  if (i < s.length) out.push(["", s.slice(i)]);
+  return out;
+}
+/** `plain` de la palette : l'aperçu d'une ligne sans les marques du texte riche. */
+export const ohneZeichen = (x) => String(x == null ? "" : x).replace(/[*_~`]/g, "");
+
+export function vorschau(m) {
+  if (!m) return "";
+  const ty = tyVonArt(m.art);
+  const text = m.art === "audio" ? "🎤 Sprachnachricht" : String(m.titel ? m.titel + (m.text ? " · " + m.text : "") : m.text || m.inhalt || "");
+  return (ty !== "msg" && !(ty === "ver" && text) ? TY[ty].l + ": " : "") + text;
+}
+
+/** Les fils fixes de la liste, dans l'ordre de la maquette, épinglés. */
+export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom", brett: "brett", eingang: "eingaenge" });
+const EINGANG_TEXT = Object.freeze({ urlaub: "Urlaubsantrag", krank: "Krankmeldung", abwesend: "Abwesenheit", vorschuss: "Vorschuss", schicht_tausch: "Schicht-Tausch", gespraech: "Gespräch", ln: "Leistungsnachweis", tankbeleg: "Tankbeleg" });
+const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", abwesend: "Anträge", vorschuss: "Anträge", schicht_tausch: "Anträge", gespraech: "Anträge" });
+
+/**
+ * La liste « Chats » : épinglés d'abord (Alle Mitarbeiter, Ganzes Team), puis les
+ * conversations réelles, la plus récente en haut. Chaque ligne a la forme de
+ * rowShell : { id, art: "grp" | "dm", titel, farbe, ikone, ini, tm, pv, wer, u, urg, pin, mein, stand }.
+ */
+/** B10 : la pastille rouge d'un groupe Team = des messages Dringend non lus. Le champ `dringend_ungelesen` de team_gruppen_meine est
+ *  à construire chez B : absent (serveur actuel) = pas de rouge ; présent = affiché, sans autre geste (comme `erledigt`, 260970). */
+export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen) > 0; }
+/** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
+export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
+
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, abteilungName = () => "" } = {}) {
+  const zeilen = [];
+  const al = alle && alle.nachrichten ? alle.nachrichten : [];
+  const la = al[al.length - 1] || null;
+  zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: GRP.alle, ikone: "mega", pin: true, ts: la ? la.ts : "",
+    tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
+    mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: !!(alle && alle.dringendU), leer: !alle || !alle.mitglied });
+  // Schwarzes Brett (state:anschlaege) : le dernier Aushang, épinglé (D10).
+  if (Array.isArray(brett)) {
+    const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
+    zeilen.push({ id: FIX.brett, art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
+      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
+  }
+  const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
+  const lg = gm[gm.length - 1] || null;
+  const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
+  zeilen.push({ id: FIX.team, art: "grp", titel: "Ganzes Team", farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
+    tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
+    pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
+  // Eingänge von Mitarbeitern (team_eingaenge_lesen, NO-06) : le dernier, épinglé ; non lus = sans Empfangsbestätigung.
+  if (Array.isArray(eingaenge)) {
+    const e = eingaenge[0] || null;
+    zeilen.push({ id: FIX.eingang, art: "grp", titel: "Eingänge von Mitarbeitern", farbe: GRP.eingang, ikone: "inbox", pin: true, ts: e ? e.ts : "", tm: e ? zeileZeit(e.ts, jetzt) : "",
+      wer: e && e.wer ? e.wer + ": " : "", pv: e ? "Eingang: " + (EINGANG_TEXT[e.art] || "Eingang") + " · weiter in " + (EINGANG_WEITER[e.art] || "Postfach") + (abteilungName(e.abteilung) ? " · " + abteilungName(e.abteilung) : "") : "Keine Eingänge",   // E13 : l'Abteilung qui reçoit, comme l'image
+      mein: false, u: eingaenge.filter((x) => !x.bestaetigt_am && !x.mein).length, urg: false });
+  }
+  const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),
+    ts: k.letzte ? k.letzte.ts : "", tm: k.letzte ? zeileZeit(k.letzte.ts, jetzt) : "", wer: "", mein: !!(k.letzte && k.letzte.mein), stand: k.stand || null,
+    pv: k.letzte ? (k.letzte.art ? k.letzte.art + ": " : "") + (k.letzte.inhalt || "") : "", u: k.ungelesen || 0, urg: !!k.dringend, pin: false }));
+  // Les groupes team_gruppen (chat/gruppen.js) : une ligne par groupe, comme les autres fils.
+  // KOMM-DESIGN-6 · couleur des groupes comme cav de la palette (dispo #4E5D94, einsatz #2C5F9E, les autres #6b8fa3) :
+  // par rang STABLE dans la liste des groupes du serveur (les deux premiers non archivés), via les jetons --tm-name-9 / --tm-name-0.
+  const grpFarben = ["var(--tm-name-9)", "var(--tm-name-0)"];
+  let grpRang = 0;
+  for (const g of Array.isArray(teamGruppen) ? teamGruppen : []) {
+    if (!g || !g.id) continue;
+    const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
+    const l = g.letzte || null;
+    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
+      // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
+      // l'auteur en préfixe sauf pour mes messages (`letzte.mein`).
+      wer: l && l.wer && !l.mein ? l.wer + ": " : "", mein: !!(l && l.mein), pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "",
+      u: Number.isFinite(g.ungelesen) ? g.ungelesen : Number(g.offen) || 0, urg: dringendUngelesen(g), pin: false, archiviert: !!g.archiviert });
+  }
+  // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine (chat/logic.js wochenFaeden, BS-014 de la palette) :
+  // { faden, letzte (dernier message du fil, chat/repository), u (non-lus, useSchichtUnread) }.
+  for (const b of Array.isArray(baustellen) ? baustellen : []) {
+    const f = b && b.faden; if (!f || !f.id) continue;
+    const l = b.letzte || null;
+    dms.push({ id: "bs:" + f.id, konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : GRP.site, ikone: "site",
+      ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
+      pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
+      u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
+  }
+  dms.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  zeilen.push(...dms);
+  const sr = Array.isArray(showroom) ? showroom : [];
+  const ls = sr.reduce((x, p) => (!x || String(p && p.ts) > String(x.ts) ? p : x), null);
+  zeilen.push({ id: FIX.archiv, art: "grp", titel: "Archiv Showroom", farbe: GRP.archiv, ikone: "archive", pin: false, ts: "",
+    tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
+    mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
+  const q = String(suche || "").trim().toLowerCase();
+  // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
+  return zeilen.filter((z) => {
+    if (archiv !== null && !!z.archiviert !== archiv) return false;
+    if (q && !(z.titel + " " + z.pv).toLowerCase().includes(q)) return false;
+    if (filter === "ungelesen") return z.u > 0;
+    if (filter === "gruppen") return z.art !== "dm";
+    if (filter === "aufgaben") return !!z.aufgabe;
+    return true;
+  });
+}
+
+/** Les bulles d'un fil, avec la pastille du jour (daypill) et `first` (premier d'une suite). */
+export function blasen(msgs, { istMein = () => false, jetzt = Date.now() } = {}) {
+  const aus = [];
+  let tag = null, vorher = null;
+  for (const m of Array.isArray(msgs) ? msgs : []) {
+    if (!m) continue;
+    const t = tagWort(m.ts, jetzt);
+    if (t && t !== tag) { tag = t; aus.push({ tag: t }); vorher = null; }
+    const mein = !!istMein(m);
+    const k = mein ? "ich" : String(m.from || m.fromId || m.wer || "");
+    aus.push({ m, mein, first: !vorher || vorher !== k });
+    vorher = k;
+  }
+  return aus;
+}
+
+/** Fälligkeit der Maquette → Tag (JJJJ-MM-TT) relativ zu jetzt. */
+export function faelligAus(due, jetzt = Date.now()) {
+  const d = new Date(jetzt);
+  const plus = (n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x.getFullYear() + "-" + zwei(x.getMonth() + 1) + "-" + zwei(x.getDate()); };
+  if (due === "Morgen") return plus(1);
+  if (due === "Freitag") return plus(((5 - d.getDay()) + 7) % 7);
+  if (due === "Nächste Woche") return plus(((8 - d.getDay()) % 7) || 7);
+  return plus(0);
+}
+
+/** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
+export function alleUntertitel(zaehler) {
+  const z = zaehler || {};
+  const d = Number(z.dispo || 0), b = Number(z.baustelle || z.mitarbeiter || 0);
+  return d || b ? d + " Dispo · " + b + " Baustelle · alle sehen alles" : "alle sehen alles";
+}
+
+/** Les fonds de chat de la palette (WALLS), en jetons --tm-wall-* (tokens.js, hex de la palette — E17 : les jetons approchés étaient plus pâles).
+ *  Le 1er est le fond de la charte (le fil reste blanc, comme dk-einstellungen) ; les autres teintent le fil par --wallc. */
+export const WALLS = Object.freeze([0, 1, 2, 3, 4, 5].map((i) => "var(--tm-wall-" + i + ")"));

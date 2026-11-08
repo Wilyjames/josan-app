@@ -1,0 +1,167 @@
+// ============================================================
+//  08.11.2026 · KOMM-DESIGN-3 — les RUBRIQUES de Team (palette de Wilfrid :
+//  « Chats, Mitteilungen, Postfach, Aufgaben, Anträge et Anforderungen sont des
+//  rubriques de Team »). Ici, la lecture seule : les données réelles de l'app →
+//  les lignes des panneaux bellPanel / postPanel / antrPanel de la maquette.
+//   · Mitteilungen = la cloche Dispo (useNotifications(glockeWer)) ;
+//   · Postfach     = le Posteingang des Abteilungen (useAbteilungPosteingang,
+//                    groupé par Mitarbeiter : posteingangNachMitarbeiter) ;
+//   · Anträge      = state:antraege (Urlaub, Krank, Tausch, Vorschuss…).
+//  Aucune donnée inventée : un champ absent laisse sa case vide.
+// ============================================================
+import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.js";
+
+/** Le nom de l'expéditeur d'une notification : `daten.von`, sinon le titre avant « · ». */
+export const glockeAbsender = (n) => String((n && n.daten && (n.daten.vonName || n.daten.von)) || String((n && n.titel) || "").split(" · ")[0] || "Josan").trim();
+
+/** Une notification → une ligne de bellPanel. */
+export function mitteilungZeile(n, jetzt = Date.now()) {
+  const d = (n && n.daten) || {};
+  const ty = tyVonArt(d.art);
+  const tags = [ty !== "msg" ? TY[ty].l : "", d.erwaehnt ? "Erwähnt" : "", n.prioritaet === "kritisch" ? "Dringend" : ""].filter(Boolean).join(" · ");
+  const wer = glockeAbsender(n);
+  // L'emoji de tête d'un aperçu (🎤 Sprachnachricht, 📊 Umfrage) → l'icône de la maquette (pvIcon : mic / poll) ; le texte reste.
+  const roh = String(n.text || ""), kopf = /^(🎤|📊)\uFE0F?\s*/u.exec(roh);
+  const pvIc = kopf ? (kopf[1] === "🎤" ? "mic" : "poll") : d.art === "audio" ? "mic" : d.art === "umfrage" ? "poll" : null;
+  return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: kopf ? roh.slice(kopf[0].length) : roh, pvIc,
+    ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null };
+}
+/** Les Mitteilungen non lues d'un fil (`daten.chat`) : ouvrir le fil les lit (palette : la cloche 10 → 9 en ouvrant « Alle »). */
+export function mitteilungenDesFadens(liste, chat) {
+  if (!chat) return [];
+  return (Array.isArray(liste) ? liste : []).filter((n) => n && !n.gelesen_am && n.daten && n.daten.chat === chat).map((n) => n.id);
+}
+export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
+export function mitteilungenFiltern(zeilen, f) {
+  return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && z.aufgabe));
+}
+
+/** Les deux lettres d'une Abteilung (« LN », « KR »). */
+export const abteilungKuerzel = (label) => String(label || "").replace(/[^A-Za-zÄÖÜäöü]/g, "").slice(0, 2).toUpperCase() || "?";
+
+/** Un fil du Posteingang → une ligne de postPanel. */
+export function postZeile(f, jetzt = Date.now()) {
+  const label = (f.abteilung && f.abteilung.label) || f.abteilungId || "Postfach";
+  return { id: f.konvId, titel: label, kuerzel: abteilungKuerzel(label), tm: f.letzteTs ? zeileZeit(f.letzteTs, jetzt) : "",
+    pv: f.letzterText ? (f.letzterVon ? f.letzterVon + ": " : "") + f.letzterText : "", u: Number(f.ungelesen) || 0, archiviert: !!f.archiviert };
+}
+
+/** Anträge : types de la maquette (ANTR_T) ↔ `typ` de state:antraege. */
+export const ANTRAG_TYP = Object.freeze({
+  urlaub: { l: "Urlaub / Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" },
+  krank: { l: "Krankmeldung (AU)", i: "med", c: "var(--crit)" },
+  tausch: { l: "Schicht-Tausch", i: "swap", c: "var(--tm-tinte)" },
+  vorschuss: { l: "Vorschuss", i: "euro", c: "var(--tm-bordeaux)" },
+  gespraech: { l: "Mitarbeitergespräch", i: "talk", c: "var(--tm-bordeaux)" },
+  sonst: { l: "Sonstiger Antrag", i: "task", c: "var(--tm-nacht)" },
+});
+const AST = Object.freeze({ eingereicht: ["offen", "or"], in_pruefung: ["in Prüfung", "bl"], beantragt: ["beantragt", "or"], kollege: ["wartet auf Kollegen", "or"],
+  pruefung: ["in Prüfung", "bl"], rueckfrage: ["Rückfrage", "or"], genehmigt: ["genehmigt", "gr"], abgelehnt: ["abgelehnt", "rd"], storniert: ["storniert", "gy"] });
+const ZU = ["abgelehnt", "storniert", "abgezogen", "umgesetzt", "entfallen", "zurueckgezogen"];
+export const antragStatus = (a) => { const s = AST[a.status] || [a.status || "offen", "gy"]; return { l: a.typ === "krank" && a.status === "genehmigt" ? "bestätigt" : s[0], k: s[1] }; };
+export const antragOffen = (a) => !ZU.includes(a.status) && !(["urlaub", "krank"].includes(a.typ) && a.status === "genehmigt");
+export const antragZuEntscheiden = (a) => ["eingereicht", "in_pruefung", "beantragt", "pruefung"].includes(a.status) || (a.typ === "tausch" && a.status === "genehmigt");
+export const ANTRAG_FILTER = Object.freeze([["todo", "Zu entscheiden"], ["offen", "Wartet"], ["zu", "Erledigt"], ["alle", "Alle"]]);
+export function antragPasst(a, f) {
+  return f === "alle" || (f === "todo" ? antragZuEntscheiden(a) : f === "offen" ? antragOffen(a) && !antragZuEntscheiden(a) : !antragOffen(a));
+}
+const datumKurz = (iso) => { const d = new Date(String(iso || "") + (String(iso || "").length === 10 ? "T12:00" : "")); if (Number.isNaN(d.getTime())) return "";
+  return ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(); };
+/** Un Antrag → une ligne de antrPanel. */
+export function antragZeile(a, jetzt = Date.now()) {
+  const T = ANTRAG_TYP[a.typ] || ANTRAG_TYP.sonst;
+  // KOMM-DESIGN-4 : la palette donne le jour ET l'heure (« Heute 06:58 », « Gestern 18:40 », « Di. 17:20 ») ; au-delà d'une semaine, la date.
+  const tag = tagWort(a.erstellt, jetzt);
+  const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
+  const zeitraum = a.von ? datumKurz(a.von) + (a.bis && a.bis !== a.von ? " – " + datumKurz(a.bis) : "") : "";
+  return { id: a.id, name: a.name || "", ini: initialen(a.name), typ: T, titel: (a.name || "") + " · " + T.l, tm: zeit,
+    pv: a.typ === "urlaub" && zeitraum ? zeitraum : a.detail || zeitraum || "", status: antragStatus(a) };
+}
+
+/** 08.11 KOMM-DESIGN-4 · l'en-tête des Anträge de la palette (« Angemeldet als … Du entscheidest: … » + qui décide chaque type),
+ *  tiré des droits réels (antraege/logic.js : kannBearbeiten, antragEntscheider — l'écran Rechte) : rien d'écrit à la main.
+ *  `entscheidet(drole, typ)` et `entscheider(typ)` sont injectés (bancs) ; `label(drole)` = DROLE_LABEL. Types dans l'ordre d'ANTRAG_TYP. */
+/** L'ordre des profils dans la ligne des règles (palette) : du métier vers la direction ; les autres après, dans l'ordre alphabétique. */
+const RANG = ["einsatzleiter", "lohn", "verwaltung", "teamleiter", "chefin", "master"];
+const nachRang = (l) => [...l].sort((a, b) => ((RANG.indexOf(a) + 1 || 99) - (RANG.indexOf(b) + 1 || 99)) || String(a).localeCompare(String(b)));
+export function antragRegeln(drole, { entscheidet, entscheider, label = (d) => d } = {}) {
+  const typen = Object.keys(ANTRAG_TYP).filter((k) => k !== "sonst").concat("sonstige");
+  const name = (k) => (ANTRAG_TYP[k === "sonstige" ? "sonst" : k] || ANTRAG_TYP.sonst).l;
+  // les noms courts de la ligne des règles (palette : « Urlaub, Mitarbeitergespräch und Sonstiges: … · Krankmeldung: … »)
+  const kurz = (k) => ({ urlaub: "Urlaub", krank: "Krankmeldung", sonstige: "Sonstiges" }[k] || name(k));
+  const meine = typeof entscheidet === "function" ? typen.filter((k) => entscheidet(drole, k)).map(name) : [];
+  const oder = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " oder " + l[l.length - 1] : l[0] || "");
+  const gruppen = [];
+  for (const k of typen) {
+    const wer = typeof entscheider === "function" ? oder(nachRang(entscheider(k) || []).map(label)) + (k === "tausch" ? ", nachdem der Kollege zugesagt hat" : "") : "";
+    if (!wer) continue;
+    const g = gruppen.find((x) => x.wer === wer);
+    if (g) g.typen.push(kurz(k)); else gruppen.push({ wer, typen: [kurz(k)] });
+  }
+  const regeln = gruppen.map((g) => oder(g.typen).replace(" oder ", " und ") + ": " + g.wer);
+  // la palette nomme le Teamleiter quand il ne décide rien (il le faisait avant les droits nommés)
+  if (typeof entscheider === "function" && regeln.length && !typen.some((k) => (entscheider(k) || []).includes("teamleiter")))
+    regeln[regeln.length - 1] += ". Der " + label("teamleiter") + " entscheidet keine Anträge.";
+  return { meine, regeln };
+}
+
+/** 08.11 KOMM-DESIGN-6 · le jour d'une Frist comme la palette : « Heute », « Morgen », le jour de la semaine (≤ 6 jours), sinon « TT.MM. ». */
+const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+export function fristTag(iso, jetzt = Date.now()) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const h = new Date(jetzt); const t0 = new Date(h.getFullYear(), h.getMonth(), h.getDate()).getTime();
+  const tage = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - t0) / 86400000);
+  if (tage === 0) return "Heute";
+  if (tage === 1) return "Morgen";
+  if (tage > 1 && tage <= 6) return WOCHENTAG[d.getDay()];
+  return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + ".";
+}
+
+/** Les statuts du module (koordination/logic.js statusInfo) → la pastille `.ast` de la palette (AUFG_ST). */
+const AUFG_AST = { zugewiesen: "or", offen: "or", unzureichend: "or", blockiert: "rd", in_arbeit: "bl", erledigt: "gr", geprueft: "gr", storniert: "gy", verworfen: "gy" };
+const AUFG_L = { erledigt: "erledigt · zu prüfen" };
+
+/** 08.11 KOMM-DESIGN-6 · une tâche du module (sa ligne `teamAufgabeZeile`, et la tâche brute) → une ligne de aufgPanel :
+ *  titre, jour de la Frist, « für dich · von MA-1 · Frist Freitag », pastille de statut, avatar (DU / Abteilung / porteur). */
+export function aufgabeZeile(z, t, ich = {}, { jetzt = Date.now(), label = (d) => d } = {}) {
+  const x = t || {};
+  const mein = !!ich.kontoId && String(x.besitzerId || "") === String(ich.kontoId);
+  const abt = !!z.abteilung;
+  const fuer = mein ? "dich" : abt ? "Abteilung " + label(x.besitzerRolle) : z.traeger || label(x.besitzerRolle) || "";
+  const von = x.gesetztVon ? (x.gesetztVon === "Du" ? "dir" : x.gesetztVon) : !x.zugewiesenVon ? "" : x.zugewiesenVon === ich.drole ? "dir" : label(x.zugewiesenVon);
+  const tag = fristTag(z.frist, jetzt);
+  const pv = [fuer ? "für " + fuer : "", von ? "von " + von : "", tag ? "Frist " + tag : "ohne Frist"].filter(Boolean).join(" · ");
+  const name = mein ? "Du" : abt ? label(x.besitzerRolle) : z.traeger || "";
+  return { id: z.id, titel: z.titel, tm: tag, pv, mein, abt, name, ini: mein ? "DU" : initialen(name),
+    status: { k: z.ueberfaellig ? "rd" : AUFG_AST[z.status] || "gy", l: z.ueberfaellig ? "Überfällig" : AUFG_L[z.status] || z.statusLabel || z.status },
+    uebernehmbar: !!z.uebernehmbar };
+}
+
+/** 08.11 KOMM-DESIGN-6 · la suite de la phrase des droits du Profil (palette : « · „📢 An ALLE“, Anheften und Aufgaben zuweisen nur
+ *  Administrator, Geschäftsführung, Teamleiter. »), tirée des droits réels passés en listes de profils ; les gestes qui ont les
+ *  mêmes porteurs sont regroupés. `label(drole)` = DROLE_LABEL. */
+export function profilRechteSatz(gesten, label = (d) => d) {
+  const ordre = ["master", "chefin", "teamleiter"];
+  const rang = (d) => (ordre.indexOf(d) + 1 || 99);
+  const gruppen = [];
+  for (const [geste, wer] of gesten) {
+    const l = [...new Set(wer || [])].sort((a, b) => rang(a) - rang(b) || String(a).localeCompare(String(b)));
+    if (!l.length) continue;
+    const k = l.join(",");
+    const g = gruppen.find((x) => x.k === k);
+    if (g) g.gesten.push(geste); else gruppen.push({ k, l, gesten: [geste] });
+  }
+  const und = (x) => (x.length > 1 ? x.slice(0, -1).join(", ") + " und " + x[x.length - 1] : x[0]);
+  return gruppen.map((g) => und(g.gesten) + " nur " + g.l.map(label).join(", ")).join(" · ");
+}
+
+/** 08.11 KOMM-DESIGN-6 · API g : MON statut dans la réponse de dispo_status_lesen ([{ id, wer, status }]). `undefined` = je n'y suis pas
+ *  (l'annuaire décide) ; `null` = je suis là sans statut (« Verfügbar »). Le serveur cache déjà les statuts expirés. */
+export function statusAusServer(liste, ich = {}) {
+  const ids = [ich.kontoId, ich.id].filter(Boolean).map(String);
+  const z = (Array.isArray(liste) ? liste : []).find((x) => x && ids.includes(String(x.id)));
+  if (!z) return undefined;
+  const st = z.status || null;
+  return st && (st.text || st.emoji) ? { text: st.text || "", emoji: st.emoji || "", bis: st.bis || null } : null;
+}
