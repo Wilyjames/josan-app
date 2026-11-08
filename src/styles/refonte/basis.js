@@ -92,4 +92,33 @@ export const REFONTE_BASIS_CSS = `
  .shell .content .linkbtn{min-height:40px;display:inline-flex;align-items:center}
 }
 [data-theme=dark] .datum-feld.leer .datum-anzeige.datum-anzeige{color:var(--tx-muted)}
+/* == ANKER-css-seite-josan-zeile == RÈGLE COMMUNE (la bande « Josan denkt mit » en bas des écrans de
+   la coque). Au téléphone, la pastille du lieu (nowrap) prenait toute la place et laissait 58 px au
+   texte, coupé à deux lignes : la phrase disparaissait. La rangée passe à la ligne : le texte garde
+   sa largeur, la pastille et la flèche vont dessous. L app MA (hors .shell) n est pas touchée. */
+@media (max-width:620px){
+ .shell .content .jd-band-zeile .jd-zeile-knopf{flex-wrap:wrap;row-gap:4px}
+ .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-text{flex:1 1 calc(100% - 40px)}
+ .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-art{margin-left:calc(18px + var(--sp-2));max-width:calc(100% - 64px);white-space:normal}
+}
+/* ---- fin ANKER-css-seite-josan-zeile ---- */
+/* == ANKER-css-seite-karten-titel == RÈGLE COMMUNE. Sous 620 px, la première colonne d un tableau
+   est plafonnée à 45vw parce qu elle colle à gauche (styles.js, « LA COLONNE COLLANTE »). Un tableau
+   devenu fiches (.tbl-karten) ne colle pas : son titre de fiche s arrêtait à 45vw et sa ligne
+   « Voraussetzung für … » était coupée. Le plafond est levé pour les fiches seulement, et une fiche sur deux n est plus grisée (le zèbre est
+   celui d un tableau ; une ligne choisie, .on, garde sa teinte). */
+@media screen and (max-width:620px){
+ .shell .table-scroll .tbl.tbl-karten td.b:first-child,.shell .table-scroll .tbl.tbl-karten th:first-child{max-width:none}
+ :where(.shell .table-scroll) .tbl.tbl-karten tbody tr:nth-child(even):not(.on)>td{background:transparent}
+}
+/* ---- fin ANKER-css-seite-karten-titel ---- */
+/* == ANKER-css-seite-kp-karten == RÈGLE COMMUNE (les cartes de faits .kp-a, sur la Lage et le
+   GF-Cockpit). Le bouton prend une colonne de 38 % à droite ; dans un cadre de 600 px la liste
+   dt/dd ne gardait que 197 px et la phrase « Die Schicht trägt den Problem-Status … » montait sur
+   quatre lignes. Entre 431 et 1279 px, le geste passe sous les champs, aligné à gauche. */
+@media (min-width:431px) and (max-width:1279px){
+ .shell .content .kp .kp-a{grid-template-columns:minmax(0,1fr)}
+ .shell .content .kp .kp-a>.kp-akt{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
+/* ---- fin ANKER-css-seite-kp-karten ---- */
 `;
