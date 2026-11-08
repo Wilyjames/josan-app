@@ -1521,3 +1521,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:53Z : B3-r2 28c3 partiel relayé ; DÉCIDÉ Verlauf = 7 derniers jours (image : 02.11–06.11) ; brut au pixel + beauté dus.
 - 13:53Z : Profil c1 e979 / c2 7d4f relayé (lr9w traité).
 - 13:54Z : B1 bd7ef862d9 (--mx-ziel) relayé ; css attendu.
+- 13:56Z SYNC : coque fa30a7d668 (merge propre b1/b3/c1/c2) ; B.gs-m2 archivée (3bb2 ✓ cets) ; fenêtres B1-r8, B3-r2, c1-h. SYNC A/C.
