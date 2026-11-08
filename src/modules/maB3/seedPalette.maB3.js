@@ -12,10 +12,16 @@ const PREIS = 1.85;
 export default function maB3Fragment(welt, h) {
   if (welt && welt.stammdaten) welt.stammdaten.preis = PREIS;   // 1,85 €/l comme sur l'image
   if (h && h.person) h.person({ id: MA, name: "MA-13", start: START });   // l'adresse de départ de la matrice de distances
+  // Die Fahrten von MA-13 im Plan des Mondes (Abfahrt = seine Adresse, Ziel = Adresse des Kastens) : DAS sind die Distanzpaare, die
+  // die Schätzung nachschlägt — nie fest eingetragen (der Baum der Integration trägt eine andere Adresse als die Schale).
+  const paare = [];
+  const ma13 = welt && welt.stammdaten && (welt.stammdaten.mitarbeiter || []).find((x) => x && x.id === MA);
+  for (const w of (welt && welt.weeks) || []) for (const b of w.blocks || []) for (const r of b.pers || []) for (const d of r.perDay || [])
+    if (d && d.gemeldet === "MA-13" && d.auto && ma13 && ma13.start && b.addr && !paare.some((q) => q.von === ma13.start && q.nach === b.addr)) paare.push({ von: ma13.start, nach: b.addr });
   if (typeof window === "undefined") return;
   // Das Semis läuft AUSSERHALB der Oktober-Kette : es trägt sich beim Monde ein (paletteSaatWarten), sonst schreibt es nach der Öffnung
   // des Mondes und die Glocke hält seine Avis für Ankünfte (7 Banner bei +4,2 s auf Tank, Material, Heute).
   paletteSaatWarten(new Promise((fertig) => {
-    setTimeout(() => import("../demo/maB3Palette.js").then((m) => m.seedAlles()).catch((e) => console.error("seedPalette.maB3", e && e.message)).finally(fertig), 2000);
+    setTimeout(() => import("../demo/maB3Palette.js").then((m) => m.seedAlles(paare)).catch((e) => console.error("seedPalette.maB3", e && e.message)).finally(fertig), 2000);
   }));
 }
