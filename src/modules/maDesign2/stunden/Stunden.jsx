@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
-import { allEinsaetze } from "../../../lib/woche.js";
+import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
@@ -23,7 +23,7 @@ import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
-import { maStundenTeilen, wocheImZeitraum } from "../../zeitbefund/maStundenZeitraum.js";
+import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, urlaubRestAnzeige } from "../../verwaltung/logic.js";
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js";
@@ -47,6 +47,8 @@ const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
 const KPI_TITEL = { whiteSpace: "normal", overflow: "visible", textOverflow: "clip", hyphens: "manual" };
 // Le solde « −11:05 h » reste sur une ligne : sous 390 px il rapetisse avec la largeur au lieu de sortir de la tuile.
 const KPI_SALDO = { whiteSpace: "nowrap", fontSize: "min(var(--fs-2xl), 4.85vw)" };
+// Verlauf wie die Palette : « BS-014 · Nordring » (Nummer · Name) ; der Abschnitt (« Gleis 3 ») steht im Tagesblatt.
+const baustelleKurz = (s) => String(s || "").split(" · ").slice(0, 2).join(" · ");
 const trenne = (s) => String(s).replace("Stundenkonto", "Stunden\u00ADkonto").replace("Resturlaub", "Rest\u00ADurlaub");
 // SRC der Maquette : Pastille je Quelle
 const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"] };
@@ -91,7 +93,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b>{r.site}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh">{fmtH(r.net)}</b>
     </button>
@@ -136,10 +138,13 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
   const [seg, setSeg] = useState("tag");
   const [tagId, setTagId] = useState(null);
 
-  const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
-    .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date && e.wirk.zaehlt)
-    .map((e) => ({ ...e, sp: spiegelFuer(e, befund) })), [data, name, befund]);
   const [jetztMin] = useState(() => Math.floor(Date.now() / 60000));
+  // Geleistet / Konto : nur was zählt (BestaetigungsTor). Geplant : die geplante Schicht der Prod (`geplanteSchicht` :
+  // zählt ODER wartet auf Antwort) — wie der Plan (« 5 Einsätze · 40:00 h ») ; eine vergangene unbestätigte zählt nie.
+  const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
+    .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
+    .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
+    .map((e) => ({ ...e, sp: spiegelFuer(e, befund) })), [data, name, befund, jetztMin]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));

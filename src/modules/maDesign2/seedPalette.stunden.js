@@ -101,6 +101,7 @@ export function stundenPalette(montagKw46 = new Date(`${PALETTE_MONTAG}T00:00:00
     antrag("palette-urlaub-1410", "urlaub", "2026-10-14", "2026-10-14"),   // KW 42, der freie Mittwoch
     { ...antrag("palette-krank-1410", "krank", "2026-10-14", "2026-10-14"), auVorhanden: true },   // mit AU : verdrängt den Urlaubstag (§ 9 BUrlG)
     antrag("palette-urlaub-1911", "urlaub", "2026-11-19", "2026-11-20"),   // verplant
+    { ...antrag("palette-krank-0411", "krank", "2026-11-04", "2026-11-04"), auVorhanden: true },   // KW 45, der freie Mittwoch : 2. Gutschrift-Tag (« inkl. Gutschrift 16:00 h »)
   ];
   // stammdaten.vertragsWochenstunden : « Vertrag 40 h/Woche » (sonst Standard + Hinweis « fehlen »)
   const vertragsWochenstunden = { [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
@@ -114,6 +115,9 @@ export default function stammdatenPalette(welt, h) {
   // que sous forme de liste ; posée ici, avant le fragment Heute (reihenfolge 90, qui garde une fiche existante).
   if (h && h.person) h.person(stundenPalette().mitarbeiter);
   welt.stammdaten.vertragsWochenstunden = { ...(welt.stammdaten.vertragsWochenstunden || {}), [PALETTE_MA_ID]: [{ ab: "2026-01-01", stunden: 40 }] };
+  // Pause wie die Palette : 07:00–16:00 = 8:15 (stunden.png, plan.png « 40:00 h ») — die Hausregel (ab 9 h 45 min)
+  // gilt im Palette-Welt das ganze Jahr ; der neue Stichtag (« über 9 h ») hier « aus ». Nur dieses Feld, nur DEV.
+  if (!welt.stammdaten.pausenregelAb) welt.stammdaten.pausenregelAb = "aus";
   // Dans l'app, la porte de confirmation (BestaetigungsTor) ne compte qu'une Schicht confirmée : MA-13 a
   // confirmé ses semaines KW 40–45 et 47 (le banc isolé n'a pas de porte). FUSION avec le conf2 du Plan
   // (KW 46, posé avant : « …plan.js#planPalette » passe avant « …stunden.js ») — jamais d'écrasement.
