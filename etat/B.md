@@ -1466,3 +1466,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - rel-trig ACCEPTÉ 270600 00c875ca7c (mbk3), condition = EXIT 0 des gardes. B.ks2-r les joue sur 978d4e8968 (couvre 270600 + 270700), RENDU dès l'EXIT.
 - B1-r7 RUNNING (bancs sur la tête fusionnée) ; B3 RUNNING (vitest complet) ; B.ks3 et B.k5-r PENDING (redémarrage du conteneur après désarchivage, messages en attente).
 - Rappels : un seul « Bus B 8 min » (12:14Z) + « Veille B horaire » ; aucun rappel de fenêtre.
+- 12:14Z : B.ks2-r RENDU a9d592ece7 (270600 + 270700, 18/18, rouge 17/18, gardes EXIT 0) relayé rel-trig/aud-droits/A (sha KOMM-9) → ARCHIVÉE.
