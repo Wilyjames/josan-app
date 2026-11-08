@@ -20,7 +20,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readdirSync, statSync } 
 import { join, relative, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { balayen, istSaatDatei, SAAT_SUFFIXE, importAliasVon } from "../../scripts/v10/gardes/gate-sweep.mjs";
+import { balayen, ruferVon, istSaatDatei, SAAT_SUFFIXE, importAliasVon, RACINE } from "../../scripts/v10/gardes/gate-sweep.mjs";
 
 const REPO = [
   'import { sSet, seriellesRepository } from "../../lib/storage.js";',
@@ -75,14 +75,21 @@ let WURZEL;
 let TORE;
 const wrongActor = (porte) => (TORE.find((t) => t.porte === porte)?.kontrollen || {})["WRONG ACTOR"];
 
+/** Plante l'arbre témoin sous `wurzel` (créé au besoin). */
+function pflanzen(wurzel) {
+  mkdirSync(join(wurzel, "modules", "w0"), { recursive: true });
+  mkdirSync(join(wurzel, "lib", "demo"), { recursive: true });
+  writeFileSync(join(wurzel, "modules", "w0", "repository.js"), REPO);
+  writeFileSync(join(wurzel, "modules", "w0", "service.js"), CODE);
+  writeFileSync(join(wurzel, "modules", "w0", "alias.js"), ALIAS);
+  writeFileSync(join(wurzel, "lib", "demo", "temoin.demodata.js"), SEMIS);
+  return wurzel;
+}
+/** Les verdicts de l'arbre témoin : porte → contrôles, triés. */
+const urteile = (tore) => Object.fromEntries(tore.map((t) => [t.porte, t.kontrollen]).sort(([a], [b]) => (a < b ? -1 : 1)));
+
 beforeAll(() => {
-  WURZEL = mkdtempSync(join(tmpdir(), "w0-saat-"));
-  mkdirSync(join(WURZEL, "modules", "w0"), { recursive: true });
-  mkdirSync(join(WURZEL, "lib", "demo"), { recursive: true });
-  writeFileSync(join(WURZEL, "modules", "w0", "repository.js"), REPO);
-  writeFileSync(join(WURZEL, "modules", "w0", "service.js"), CODE);
-  writeFileSync(join(WURZEL, "modules", "w0", "alias.js"), ALIAS);
-  writeFileSync(join(WURZEL, "lib", "demo", "temoin.demodata.js"), SEMIS);
+  WURZEL = pflanzen(mkdtempSync(join(tmpdir(), "w0-saat-")));
   TORE = balayen(WURZEL);
 });
 afterAll(() => { if (WURZEL) rmSync(WURZEL, { recursive: true, force: true }); });
@@ -153,5 +160,62 @@ describe("GATE SWEEP · W0 · le filtre des semis", () => {
     expect(erkannt.filter((f) => f.endsWith(".demodata.js")).length).toBeGreaterThan(0);
     // Aucun fichier de porte (repository/tor) n'est avalé.
     expect(erkannt.filter((f) => /(repository|Repository|Tor|tor)\.js$/.test(f))).toEqual([]);
+  });
+});
+
+// ============================================================
+//  08.11.2026 (lot gate-sweep-w0, mineur m1 de C.rel-cets) — LE VERDICT NE
+//  DÉPEND PAS DU CHEMIN DE LA RACINE.
+//
+//  Le filtre W0 lit le chemin d'un appelant. Il doit lire le chemin RELATIF à
+//  la racine du balayage (`src/modules/w0/service.js`), jamais le chemin
+//  absolu : sinon TMPDIR, le dossier de travail, ou un segment comme
+//  « Service » ou « demodata » au-dessus de la racine changent le verdict.
+//  Le même arbre témoin est balayé sous trois racines : celle du banc, une
+//  sous « /tmp/ » dont le chemin porte « Service » et « demodata », et une
+//  hors /tmp, sous le dépôt (dossier `tmp/`, ignoré par git, nettoyé après).
+// ============================================================
+describe("GATE SWEEP · W0 · indépendant du chemin de la racine", () => {
+  const AUTRES = [];
+  let TMP_SERVICE;
+  let IM_DEPOT;
+  beforeAll(() => {
+    TMP_SERVICE = pflanzen(join(mkdtempSync("/tmp/w0-saat-chemin-"), "Service", "demodata", "Repository", "racine"));
+    AUTRES.push(TMP_SERVICE.split(sep).slice(0, 3).join(sep));
+    mkdirSync(join(RACINE, "tmp"), { recursive: true });
+    IM_DEPOT = pflanzen(mkdtempSync(join(RACINE, "tmp", "w0-saat-")));
+    AUTRES.push(IM_DEPOT);
+  });
+  afterAll(() => { for (const d of AUTRES) rmSync(d, { recursive: true, force: true }); });
+
+  it("les racines témoins sont bien là où on le dit", () => {
+    expect(TMP_SERVICE.split(sep).join("/")).toMatch(/^\/tmp\/.*\/Service\/demodata\//);
+    expect(IM_DEPOT.split(sep).join("/").startsWith("/tmp/")).toBe(false);
+    expect(IM_DEPOT.startsWith(join(RACINE, "tmp") + sep)).toBe(true);
+  });
+
+  it("l'appelant est lu RELATIF à la racine : `src/…`, sous chaque racine", () => {
+    for (const w of [WURZEL, TMP_SERVICE, IM_DEPOT]) {
+      const r = ruferVon(w);
+      expect([...(r.get("w0Repository.vomCodeGerufen") || [])], w).toEqual(["src/modules/w0/service.js"]);
+      expect([...(r.get("w0Repository.vomSemisGerufen") || [])], w).toEqual(["src/lib/demo/temoin.demodata.js"]);
+      expect([...(r.get("w0Ablage.unterschreiben") || [])], w).toEqual(["src/modules/w0/alias.js"]);
+    }
+  });
+
+  it("sous /tmp/…/Service/demodata/… : les mêmes verdicts, porte par porte", () => {
+    const tore = balayen(TMP_SERVICE);
+    expect(urteile(tore)).toEqual(urteile(TORE));
+    expect(tore.find((t) => t.porte === "w0Repository.vomSemisGerufen").kontrollen["WRONG ACTOR"].grund).not.toBe("W0");
+    for (const p of ["w0Repository.vomCodeGerufen", "w0Repository.vomAliasGerufen", "w0Ablage.unterschreiben"])
+      expect(tore.find((t) => t.porte === p).kontrollen["WRONG ACTOR"].grund, p).toBe("W0");
+  });
+
+  it("hors /tmp, sous le dépôt : les mêmes verdicts, porte par porte", () => {
+    const tore = balayen(IM_DEPOT);
+    expect(urteile(tore)).toEqual(urteile(TORE));
+    expect(tore.find((t) => t.porte === "w0Repository.vomSemisGerufen").kontrollen["WRONG ACTOR"].grund).not.toBe("W0");
+    for (const p of ["w0Repository.vomCodeGerufen", "w0Repository.vomAliasGerufen", "w0Ablage.unterschreiben"])
+      expect(tore.find((t) => t.porte === p).kontrollen["WRONG ACTOR"].grund, p).toBe("W0");
   });
 });

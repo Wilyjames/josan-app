@@ -39,7 +39,7 @@
 //        du code d'un défaut de l'instrument.
 // ============================================================
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   repositoriesVon, schreibt, nacktAlle, methodenVonObjekt, domaenePortenVon,
@@ -321,7 +321,13 @@ function jsDateien(wurzel, aus = []) {
   return aus;
 }
 
-const relSrc = (p) => "src/" + p.slice(SRC.length + 1).split("\\").join("/");
+// 08.11.2026 (lot gate-sweep-w0, mineur m1 de C.rel-cets) — LE CHEMIN EST
+// RELATIF À LA RACINE DU BALAYAGE. Avant, on coupait `SRC.length + 1`
+// caractères, quelle que soit la racine : sous une racine témoin (un dossier
+// temporaire), le chemin rendu était un morceau du chemin absolu
+// (`src/es/w0/service.js`), et ce qu'en lisent les filtres (W0, semis,
+// module) dépendait de TMPDIR et du dossier de travail.
+const relSrc = (p, wurzel = SRC) => "src/" + relative(wurzel, p).split(sep).join("/").split(BS).join("/");
 
 // ============================================================
 //  16.10.2026 · BUGS-947 · JOSAN-V2-003 — LE BALAYAGE NE VOYAIT QUE LES .js.
@@ -375,7 +381,7 @@ export function schreibtOhneTor(wurzel = SRC) {
   const DEMO = /(^|\/)(demo|demoWelt[A-Za-z]*|saat)[^/]*$|\/demo\//;
   const raus = [];
   for (const p of quellDateien(wurzel)) {
-    const rel = relSrc(p);
+    const rel = relSrc(p, wurzel);
     if (DEMO.test(rel)) continue;
     const text = readFileSync(p, "utf8");
     if (!IDIOM.schreibMarke.test(text)) continue;
@@ -2319,7 +2325,7 @@ export function monatsModuleVon(wurzel = SRC) {
   for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!/istGeschlossen\s*\(|monatSperrePruefen\s*\(|monats?(?:Tor|Wache|Sperre)[a-zA-Z]*\s*\(/.test(text)) continue;
-    raus.add(modulVon(relSrc(p)));
+    raus.add(modulVon(relSrc(p, wurzel)));
   }
   return raus;
 }
@@ -2721,7 +2727,7 @@ export function ruferVon(wurzel = SRC) {
       for (const nom of [m[1], ...(echteNamen.get(m[1]) || [])]) {
         const cle = nom + "." + m[2];
         if (!raus.has(cle)) raus.set(cle, new Set());
-        raus.get(cle).add(relSrc(f));
+        raus.get(cle).add(relSrc(f, wurzel));
       }
     }
   }
@@ -2760,7 +2766,7 @@ export function balayen(wurzel = SRC, opt = {}) {
     // Q-B1 ⑤ — l'alias de la garde du fichier, et le droit importé.
     const wacheAlias = wacheAliasVon(nz);
     const fremdRecht = fremdRechtVon(text, p, rechtePruefer);
-    const rel = relSrc(p);
+    const rel = relSrc(p, wurzel);
     for (const repo of repositoriesVon(text, p)) {
       // 01.10.2026 · clause 301 ④ — LE NOM NE FAIT PLUS LE MAGASIN. Le filtre
       // écartait tout ce qui ne finit pas en `Repository`/`Tor`, et avec lui
@@ -2794,7 +2800,7 @@ export function balayen(wurzel = SRC, opt = {}) {
     const funktionen = hilfsFunktionen(zeilen, nz);
     const wacheAlias = wacheAliasVon(nz);
     const fremdRecht = fremdRechtVon(text, repo.datei, rechtePruefer);
-    const rel = relSrc(repo.datei);
+    const rel = relSrc(repo.datei, wurzel);
     tore.push(...portenAusRepo(repo, {
       zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
       rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
