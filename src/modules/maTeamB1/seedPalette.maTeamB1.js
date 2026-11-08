@@ -55,6 +55,12 @@ export const SEED_MA_TEAM_B1 = /* @__PURE__ */ Object.freeze({
   brett: { liste: [{ id: "an-1", titel: "Neue Sicherheitsunterweisung", von: "MA-1", ts: "2026-11-09T07:30:00" }], ungelesen: 1 },
   held: { konvId: "bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false },
   zahlen: { fuerDich: 14, mitteilungen: 20 },
+  // B1-r6 (M27) : quelques cloches du MA (forme de useNotifications) pour le segment « Mitteilungen » ; le compteur 20 reste celui de team.png
+  mitteilungen: [
+    { id: "n1", titel: "Neue Sicherheitsunterweisung", text: "Arbeiten im Gleisbereich · bis Di., 10.11.", erstellt_am: "2026-11-09T05:45:00Z", gelesen_am: null },
+    { id: "n2", titel: "Leistungsnachweis abgelehnt", text: "BS-014 Nordring · Fr., 06.11. · Unterschrift fehlt", erstellt_am: "2026-11-08T16:10:00Z", gelesen_am: null },
+    { id: "n3", titel: "Urlaub genehmigt", text: "19.11.–20.11.2026 · 2 Tage abgebucht", erstellt_am: "2026-11-02T09:00:00Z", gelesen_am: "2026-11-02T09:05:00Z" },
+  ],
   antraege: [
     { id: "a-urlaub-1", typ: "urlaub", name: "MA-13", von: "2026-11-19", bis: "2026-11-20", status: "genehmigt", erstellt: "2026-11-02T09:00:00Z" },
   ],

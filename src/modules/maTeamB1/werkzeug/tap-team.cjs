@@ -6,6 +6,7 @@
 //  Rouges :
 //   kopf-verdeckt  (B1) le centre de « Für dich » (.mx-tseg) n'est pas ce bouton (sous .mahead / un calque fixe)
 //   kopf-unter-mahead (B1) le haut de l'écran Team passe sous le bas de l'en-tête de la coque (header.mx-top, ou .mahead)
+//   pille-chats / pille-fuerdich (B1-r7) une pilule .mx-tseg coupée, hors de sa rangée, défilante ou non touchable (320–430 et bureau)
 //   fuerdich-tap   (B1) un vrai tap sur « Für dich » n'ouvre pas Für dich
 //   fab-verdeckt   (M1) le centre de « Neue Nachricht » n'est pas ce bouton
 //   fab-luecke     (C.rel-css ja61) J masqué : le FAB n'est pas à 12 px de la barre (téléphone) / 16 px du bas (bureau)
@@ -43,6 +44,21 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       if (mobil) await p.touchscreen.tap(m.x, m.y); else await p.mouse.click(m.x, m.y); await p.waitForTimeout(500);
       if (!(await p.locator("#b1-vue").count()) && !R.some((x) => x.art === "weg")) R.push({ art: "weg", was: "après " + art + " · " + p.url().replace(BASIS, "") });
       return true; };
+    // B1-r7 (C.rel-css) : pilules .mx-tseg (Chats | Für dich | Mitteilungen 20 ; Offen | Gesendet) — jamais coupées, jamais hors de leur rangée, rien n'y défile, et le centre de chacune reçoit le tap
+    const pille = async (art) => {
+      // pire cas MESURÉ sur une COPIE de chaque rangée (React ne la voit pas) : chaque pilule porte une pastille à deux chiffres (« Mitteilungen 20 ») ;
+      // le tap (frei) se mesure sur les vraies pilules
+      const l = await p.evaluate(() => [...document.querySelectorAll("#b1-vue .mx-tseg")].flatMap((c) => {
+        const k = c.cloneNode(true); c.after(k);
+        for (const bt of k.querySelectorAll("button")) { let i = bt.querySelector("i"); if (!i && !/·/.test(bt.textContent)) { i = document.createElement("i"); bt.append(i); } if (i) i.textContent = "20"; }
+        const cr = k.getBoundingClientRect(); const echt = [...c.querySelectorAll("button")];
+        const r = [...k.querySelectorAll("button")].map((bt, n) => { const b = bt.getBoundingClientRect(); const e = echt[n].getBoundingClientRect(); const o = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2);
+          return { t: bt.textContent.trim().slice(0, 16), cut: bt.scrollWidth > bt.clientWidth + 1, raus: b.left < cr.left - 0.5 || b.right > cr.right + 0.5, scroll: k.scrollWidth > k.clientWidth + 1, frei: !!o && (o === echt[n] || echt[n].contains(o)) }; });
+        k.remove(); return r; }));
+      if (process.env.DBGP) console.log(art, w, JSON.stringify(l));
+      if (!l.length) R.push({ art, was: "aucune pilule" });
+      for (const x of l) if (x.cut || x.raus || x.scroll || !x.frei) R.push({ art, was: JSON.stringify(x) });
+    };
     const zone = async (sel, art) => {
       // balaie 80×80 autour du centre (pas 1 px) : la boîte englobante des points qui TOUCHENT l'élément doit faire ≥ 44×44
       const z = await p.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" });
@@ -107,10 +123,11 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       else { if (!f.frei) R.push({ art: "fab-verdeckt", was: f.was }); if (f.tb) R.push({ art: "fab-ueber-tabbar" }); if (f.j) R.push({ art: "fab-ueber-j" });
         const soll = f.breit ? 16 : 17; /* B1-r5 : l image team.png fait foi (17 px de la barre au téléphone) */ if (f.luecke != null && Math.abs(f.luecke - soll) > 2) R.push({ art: "fab-luecke", was: `${Math.round(f.luecke)} px (attendu ${soll})` }); }
       await antraege("chats");
+      await pille("pille-chats");
       // B1 : vrai tap sur « Für dich »
       await tap('#b1-vue [data-a="w-tab"][data-v="todo"]', "fuerdich-tap");
       if (!(await p.locator('#b1-vue [data-anker="ma-team-b1.fuer-dich"]').count())) R.push({ art: "fuerdich-tap" });
-      else await antraege("fuer-dich");
+      else { await antraege("fuer-dich"); await pille("pille-fuerdich"); }
       // M2 : Offen | Gesendet | Zurück | Chats
       await tap('#b1-vue [data-a="w-seg2"][data-v="sent"]', "gesendet-tap");
       if (!(await p.locator('#b1-vue [data-a="w-seg2"][data-v="sent"][aria-pressed="true"]').count())) R.push({ art: "gesendet-tap" });

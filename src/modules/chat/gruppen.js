@@ -55,7 +55,8 @@ const rpc = async (name, args) => {
   return data;
 };
 const server = {
-  meine: () => rpc("team_gruppen_meine", {}),
+  // B1-r6 (M13, M24) : monde palette (DEV, ?dev=ma&welt=palette, DEMO faux) : la ligne de team.png, AUCUN appel serveur ; ailleurs le RPC
+  meine: async () => { const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); return pal || rpc("team_gruppen_meine", {}); },
   lesen: (g) => rpc("team_gruppe_lesen", { p_gruppe: g }),
   kandidaten: (g = null) => rpc("team_gruppe_kandidaten", { p_gruppe: g }),
   anlegen: (name, typ, mitglieder) => rpc("team_gruppe_anlegen", { p_name: name, p_typ: typ, p_mitglieder: mitglieder }),

@@ -33,6 +33,7 @@ import TeamGesendet from "./TeamGesendet.jsx";
 import TeamFuerDich from "./TeamFuerDich.jsx";
 import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
+import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
@@ -101,11 +102,13 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   // et que la feuille « destinataire » de la maquette n'existe pas encore — le plus réversible, sans écriture.
   const neu = useCallback(() => { if (nurLesen) return; setDispoThema("allgemein"); setAktiv(null); setAnsicht("dispo"); }, [nurLesen]);
   const tab = useCallback((v) => {
-    if (v === "bell") return onMitteilungen && onMitteilungen();
+    if (v === "bell") return onMitteilungen ? onMitteilungen() : setAnsicht("bell");   // M27 : sans cloche de l'app (démo, palette), le segment montre SES lignes
+    if (v === "archive") return setAnsicht("archiv");   // M28 : « Archiviert » mène aux chats archivés
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
   }, [onMitteilungen]);
+  const mitteilungsListe = mitteilungsZeilen(pz ? pz.mitteilungen : glocke.list, pz ? new Date(pz.jetzt) : new Date());
 
   // B1-r3 (b) : le fil ouvert sur la palette (TeamFil : CH-07/08/10) ; « Alle Funktionen » → ChatFil de prod
   // B1-r3 (c) CH-03 : un Thema de la Disposition qui a son Abteilung ouvre le fil de l'Abteilung, brouillon prérempli
@@ -126,10 +129,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
-  if (ansicht === "unter" && unter) {
-    return <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
-      baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;
-  }
+  // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
+  const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
+    baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /> : null;
+  if (unterEl && !breit) return unterEl;
   if (ansicht === "alle") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
   if (ansicht === "sakra") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
@@ -145,10 +148,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
-    <TeamChats zeilen={zeilen} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
+    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo} />
+      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
   </>);
 }
 

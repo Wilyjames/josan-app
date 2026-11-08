@@ -31,7 +31,7 @@ describe("Team MA · Chats branché", () => {
     expect(by["bau:k-bs014"]).toMatchObject({ vorschau: "MA-17: Signalhorn für Posten 2 fehlt noch.", zeit: "06:58", ungelesen: 1 });
     expect(by.alle).toMatchObject({ ungelesen: 1, dringend: true, zeit: "06:24" });
     expect(by["gruppe:g1"]).toMatchObject({ art: "unterweisung", ungelesen: 2, zeit: "Gestern" });   // G7 : les confirmations dues
-    expect(by["abt:ln"]).toMatchObject({ kurz: "LN", vorschau: "Leistungsnachweis abgelehnt", farbe: "var(--mx-gold-tief)" });
+    expect(by["abt:ln"]).toMatchObject({ kurz: "LN", vorschau: "Leistungsnachweis abgelehnt", farbe: "var(--mx-avatar-neu)" });
     expect(by.dispo).toMatchObject({ ungelesen: 1, vorschau: "Verfügbarkeit für KW 47 melden" });   // msgs d'un autre MA : ignoré
     expect(chatsZahlen(z)).toEqual({ chats: 5, archiviert: 1 });
   });

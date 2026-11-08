@@ -21,7 +21,7 @@ export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, 
         {gruppen.map((g) => (
           <Fragment key={g.label || "-"}>
             <div className="mx-sec-h mx-team-abt">
-              <span className="mx-cav t lg" style={{ "--c": g.farbe }}>{g.kurz}</span>
+              <span className="mx-cav t lg" style={{ "--c": g.farbe, "--av-bg": g.bg }}>{g.kurz}</span>
               <h3>{g.label}</h3>
             </div>
             {g.eintraege.map((k) => {

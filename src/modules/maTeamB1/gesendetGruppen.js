@@ -12,10 +12,18 @@ import { antragZiel } from "../antraege/logic.js";
 //  La teinte de l'avatar d'Abteilung : un JETON MA par destinataire (B1-r2, rejet C.rel-k4 M2 : plus de
 //  teinte inventée ; team-abteilungen.css retiré), indexé par le libellé que donne antragZiel.
 const JETON = Object.freeze({
-  Verwaltung: "--lila", Lohnbuchhaltung: "--st-warn", Einsatzleitung: "--st-info", "LN-Management": "--mx-gold-tief",
-  Kraftstoff: "--st-gefahr", Materialwirtschaft: "--mx-nacht3", Qualitätsstelle: "--lila", Fuhrpark: "--tx-body", Disposition: "--st-ok",
+  // B1-r6 (A cpl2, coque b5874232f3) : les cinq Abteilungen de team.png lisent les jetons --mx-team-abt-{kr,qu,ei,ma,ve}-fg (clair ET sombre, ≥ 4,5:1 avec leur -bg) ;
+  // le fond est le teinté de --c que pose la palette (.mx-cav.t, 14 %), à ≤ 7 niveaux du -bg de l'image : pas de règle de plus (borne « < 80 règles »).
+  Verwaltung: "--mx-team-abt-ve-fg", Lohnbuchhaltung: "--st-warn", Einsatzleitung: "--mx-team-abt-ei-fg", "LN-Management": "--mx-avatar-neu",
+  Kraftstoff: "--mx-team-abt-kr-fg", Materialwirtschaft: "--mx-team-abt-ma-fg", Qualitätsstelle: "--mx-team-abt-qu-fg", Fuhrpark: "--mx-avatar-see", Disposition: "--st-ok",
 });
 export const gruppenFarbe = (label) => `var(${JETON[label] || "--tx-muted"})`;
+// Le vrai fond de l'avatar (-bg de l'image) ; sans jeton -bg (LN, Lohn, Fuhrpark, Disposition) : rien, la règle .mx-cav.t teinte --c à 14 %.
+const BG = Object.freeze({
+  Verwaltung: "var(--mx-team-abt-ve-bg)", Einsatzleitung: "var(--mx-team-abt-ei-bg)", Kraftstoff: "var(--mx-team-abt-kr-bg)",
+  Materialwirtschaft: "var(--mx-team-abt-ma-bg)", Qualitätsstelle: "var(--mx-team-abt-qu-bg)",
+});
+export const gruppenBg = (label) => BG[label];
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
 
 /** Les envois du Mitarbeiter, groupés par destinataire, dans l'ordre de
@@ -27,7 +35,7 @@ export function gesendetGruppen(antraege, istEigener) {
   for (const k of gesendetAnsicht(antraege, istEigener)) {
     const ziel = antragZiel(typOf.get(k.id)).kommtAn || "";
     let g = gruppen.find((x) => x.label === ziel);
-    if (!g) { g = { label: ziel, kurz: gruppenKurz(ziel), farbe: gruppenFarbe(ziel), eintraege: [] }; gruppen.push(g); }
+    if (!g) { g = { label: ziel, kurz: gruppenKurz(ziel), farbe: gruppenFarbe(ziel), bg: gruppenBg(ziel), eintraege: [] }; gruppen.push(g); }
     g.eintraege.push({ ...k, an: ziel ? `An ${ziel}` : "" });
   }
   return gruppen;
