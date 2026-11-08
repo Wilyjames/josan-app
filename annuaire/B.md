@@ -94,7 +94,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B1-r5 | session_013TyqLJdCj5nq7KGbDqycxA | Sonnet | claude/ma-design-b1 (de0a05c0a7) | B.b1 | jetons c73f71bfb1, 29 px, styles, 44 px, branchement L663/L20012, seed Gleisbereich, porte brute → RENDU C.rel-k4/css/cets | actif | — ARCHIVÉE 09:02Z (recyclée)
 | B1-r6 (ARCHIVÉE 11:28Z, RECYCLE 1b596b978f) | session_013TyqLG2zNjBPehzzMrTuzZ | ma-design-b1 Team porte < 5 % | tête 65143e8c32 | ouverte 09:01Z |
 | B.ks2 (ARCHIVÉE 11:30Z, RECYCLE 5e47f00c73, gardes EXIT 0) | session_013TyqLFrniXQoMkyJgFrzpF | komm-serveur-2 (B4/B5/B10) | coord/komm-serveur-2 depuis fcb152fd5a | ouverte 09:28Z |
-| B.c1 (ARCHIVÉE 11:30Z, c1 3d917726b0 / c2 55d0292753) | session_013TyqLJJA18pyuL2w7AsioF | ma-design-c1/c2 Profil (M2, M9, C2, M22) | c1 b607703c43 / c2 3d5025a947 | ouverte 10:23Z |
+| B.c1 (DÉSARCHIVÉE 11:40Z : beauté usk7 ; avant ARCHIVÉE 11:30Z, c1 3d917726b0 / c2 55d0292753 ACCEPTÉS k4) | session_013TyqLJJA18pyuL2w7AsioF | ma-design-c1/c2 Profil (M2, M9, C2, M22) | c1 b607703c43 / c2 3d5025a947 | ouverte 10:23Z |
 | B2-r (ARCHIVÉE 11:28Z, RENDU 2b78a0868a) | session_013TyqLFJktetjcMTc4NDGF3 | sous-écrans B2 → palette + garde nurLesen (claude/ma-design-b1-sous) | depuis aedec79603 | ouverte 11:13Z |
 | B.ks3 (ARCHIVÉE 11:35Z, E8 e6a6778f52) | session_013TyqLGRsHgyykCXAobjz6H | KOMM E8 bezug.konv (coord/komm-e8-bezug, 270500 DÉFINITIF) | depuis 789859abbb | ouverte 11:19Z |
 | B.k5-r (ARCHIVÉE 11:36Z, 90bf09cc52) | session_013TyqLHtkbUCdfjW4USSY2t | ma-v22-k5 icônes 18 px --mx-ic-m + mesures | coque e3280666c5 | ouverte 11:23Z |
