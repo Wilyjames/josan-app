@@ -800,3 +800,29 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - Tête 7 (B5, étape 1) : markiert.js (team_markierte_lesen / markieren / entmarkieren, garde nurAnsicht, monde komm en mémoire sans serveur), Einstellungen › Markierte Nachrichten vivant (sous-vue, Entfernen), seed 2 marquées. Banc komm-markiert 7/7, mutants (garde nurLesen retirée, démo → serveur) rouges. RESTE : prop nurLesen/toast de KommTeam.jsx:754 (jeton) — défaut nurLesen=true, donc rien n'est lu tant qu'elle manque ; « Markieren » dans le menu d'un message (KommTeam.jsx Blase) ; B4 bloqué (p_profil uuid ↔ maId).
 - Tête 8 (B5 complet, jetons A L754→780, L170, L216, L257 sur place, KommTeam.jsx 851 lignes inchangé) : Einstellungen reçoit nurLesen/toast ; menu de la bulle « Markieren / Markierung entfernen » (MarkierenEintrag.jsx, source déduite de la forme : alle / gruppe / Ganzes Team gruppe.js / dm), défaut fermé. Banc komm-markiert 10/10 ; mutants rouges : Blase défaut false, MarkierenEintrag défaut false, appel L170 sans nurLesen, garde nurAnsicht, démo→serveur. Démo vérifiée : marquer → liste (3).
 - Tête 9 (B4 préparé contre p_ma « ma:<id> », 270700) : postfachAktionen.js (Check-in-Protokoll, correction à quatre yeux = Vorschlag, un AUTRE Prüfer übernimmt/verwirft ; Schulungen zuweisen/archivieren ; garde nurAnsicht ; monde komm en mémoire, aucun appel), sous-vue PostfachAktionen.jsx (bouton « ⋮ Aktionen » du Postfach, absent en Nur-Ansicht), seed postfachAktionen. Banc komm-postfach-aktionen 8/8 ; mutants rouges : garde korrigieren retirée, démo qui applique sans Prüfung, auteur qui décide, défaut nurLesen=false. RESTE : jeton KommTeam.jsx:752 (PostfachPanel nurLesen/toast ; sans lui, bouton caché) ; sha de B 270700 à fusionner.
+
+## KOMM-DESIGN-10 · tête 2 (08.11) — E9, E10, E13–E16 ; QUICK 7 rendu (fusion locale 8af76ac805, non poussée)
+- E9 : le rail défile (lui seul) jusqu'à l'onglet actif à chaque rubrique / bloc montré. E10 : au téléphone, pastille de 34 px (image) dans une
+  cible de 44 (bord transparent haut/bas, fond au rembourrage) ; libellé actif --fs-sm.
+- E13 : aperçu « Eingänge » + « · <Abteilung> » (team_eingaenge_lesen rend `abteilung` ; libellés CHAT_ABTEILUNGEN passés par KommTeam,
+  kommAnsicht reste pure). E14 : texte riche de la palette (fmt : *gras* _ital_ ~barré~ `code` lien @mention) en éléments React
+  (kommAnsicht textTeile, KommTeam Reich), aperçus/épinglé sans marques (ohneZeichen) ; seed « *8 Uhr* », « *14 Uhr* » comme la palette.
+- E15 : Alle ouvert → lecture posée PUIS fil relu (compteur Chats 5 → 4) ; barre « ungelesen » figée à l'ouverture (S.unreadFrom) ;
+  monde komm : teamRechte alleGelesen marque, alleLesen rend une copie. Défilement initial : même règle que la palette (barre en haut,
+  bornée par la fin) ; l'image montre la dernière bulle SOUS la saisie (artefact de la palette) — non recopié.
+- E16 : au bureau .bub --fs-md / 1.45 (palette bureau team.js l.119 ; la règle téléphone l.197 sans requête l'écrasait) → « Danke! » sur une ligne.
+- BANCS : team-taps 13 géométries VERT (E9 E10 E14 E15 E16 ajoutés) ; mutants e9 e10 e16 ROUGE ; E15 sans relecture → ROUGE [5,5] ;
+  komm-design-10 10/10 ; vitest KOMM : 2 rouges hors KOMM (klassen .mc-frist hérité ; modern-browser sous charge, 8/8 seul) ; eslint 0.
+
+## KOMM-DESIGN-10 · tête 3 (08.11) — dette D2, D3, D4, D6 ; D7 gardé
+- D2 : KommTeam.jsx sans couleur en ligne — expéditeur par jeton --nc, « erledigt »/« Bestätigt » .km-ok, coche de ligne .km-tick(.km-gelesen).
+  Restent en ligne des jetons seuls (--ab, --w, --nc), comme D1/B14.
+- D3 : kommRahmen.css 5 → 1 !important (.content padding-bottom : les .content du téléphone sont en !important dans styles.js) ;
+  44 → --tap, 32 → --sp-6, 4/5 → --sp-1, 999 → --sp-7, 14 → --sp-3. Restent : géométrie de la coque (113/57/22/26) et requêtes @media.
+- D4 : dispoTeam.js .dt-rail*/.dt-anf* : 4/8/12/16/44 px → jetons (valeurs identiques), repli #fff retiré (--akzent-tinte défini).
+- D6 : team.js 2353 → 1699 px : 654 valeurs à jeton EXACT (4 8 12 16 24 32 48 → --sp-*, 44 → --tap), hors conditions @media et
+  commentaires ; porte identique au centième sur les 16 vues (rendu inchangé). Les autres px (6, 10, 14, 18…) n'ont pas de jeton.
+- D7 : TeamAppRoh.jsx GARDÉ — à retirer « à la fin » (passation), Team pas fini (KOMM-9 sur les rubriques).
+- BANCS : team-taps 13 géométries VERT ; porte (bandes tol. 3) = tête 2 ; vitest KOMM + team-3css : rouges hors de cette tête — klassen
+  .mc-frist (hérité), modern-browser (charge, 8/8 seul), team-3css ①②③ (attend l'ancien montage Alle de TeamChat, remplacé par KommTeam
+  depuis KOMM-2 ; même rouge avec le dispoTeam.js d'avant) ; eslint 0.

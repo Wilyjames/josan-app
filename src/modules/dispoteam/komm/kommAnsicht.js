@@ -102,6 +102,30 @@ export function initialen(name) {
 }
 
 /** L'aperçu d'un message (preview de la maquette) : « Frage: … », « Aufgabe: … ». */
+/** E14 (inventaire) : le texte riche de la palette (`fmt`) — lien http(s), *gras*, _italique_, ~barré~, `code`, @Du / @MA-n — en morceaux
+ *  [type, texte] (type "" = texte simple ; "a" b i s code mention), rendus en éléments React (jamais de HTML injecté). */
+const RICH = /(https?:\/\/[^\s<]+)|\*([^*\n]+)\*|(^|\s)_([^_\n]+)_|~([^~\n]+)~|`([^`\n]+)`|@(Du|MA-\d+)\b/g;
+export function textTeile(x) {
+  const s = String(x == null ? "" : x), out = [];
+  let i = 0;
+  for (const m of s.matchAll(RICH)) {
+    let von = m.index;
+    if (m[3] !== undefined && m[4] !== undefined) von += m[3].length;   // l'espace avant _x_ reste du texte
+    if (von > i) out.push(["", s.slice(i, von)]);
+    if (m[1]) out.push(["a", m[1]]);
+    else if (m[2] !== undefined) out.push(["b", m[2]]);
+    else if (m[4] !== undefined) out.push(["i", m[4]]);
+    else if (m[5] !== undefined) out.push(["s", m[5]]);
+    else if (m[6] !== undefined) out.push(["code", m[6]]);
+    else out.push(["mention", "@" + m[7]]);
+    i = m.index + m[0].length;
+  }
+  if (i < s.length) out.push(["", s.slice(i)]);
+  return out;
+}
+/** `plain` de la palette : l'aperçu d'une ligne sans les marques du texte riche. */
+export const ohneZeichen = (x) => String(x == null ? "" : x).replace(/[*_~`]/g, "");
+
 export function vorschau(m) {
   if (!m) return "";
   const ty = tyVonArt(m.art);
@@ -125,7 +149,7 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 /** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, abteilungName = () => "" } = {}) {
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
@@ -148,7 +172,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   if (Array.isArray(eingaenge)) {
     const e = eingaenge[0] || null;
     zeilen.push({ id: FIX.eingang, art: "grp", titel: "Eingänge von Mitarbeitern", farbe: GRP.eingang, ikone: "inbox", pin: true, ts: e ? e.ts : "", tm: e ? zeileZeit(e.ts, jetzt) : "",
-      wer: e && e.wer ? e.wer + ": " : "", pv: e ? "Eingang: " + (EINGANG_TEXT[e.art] || "Eingang") + " · weiter in " + (EINGANG_WEITER[e.art] || "Postfach") : "Keine Eingänge",
+      wer: e && e.wer ? e.wer + ": " : "", pv: e ? "Eingang: " + (EINGANG_TEXT[e.art] || "Eingang") + " · weiter in " + (EINGANG_WEITER[e.art] || "Postfach") + (abteilungName(e.abteilung) ? " · " + abteilungName(e.abteilung) : "") : "Keine Eingänge",   // E13 : l'Abteilung qui reçoit, comme l'image
       mein: false, u: eingaenge.filter((x) => !x.bestaetigt_am && !x.mein).length, urg: false });
   }
   const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),

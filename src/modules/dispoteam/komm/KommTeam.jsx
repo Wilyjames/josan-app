@@ -17,13 +17,13 @@
 //     team_anforderung_*), Anträge / Mitteilungen / Postfach → leurs écrans (`go`).
 //  Ce qui n'existe pas au serveur reste visible, vide (« gerade nicht lesbar »).
 // ============================================================
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createElement, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./kommRahmen.css";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick } from "./kommTeile.jsx";
 import { Menue, RechtsPanel } from "./KommMenue.jsx";
-import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben } from "./kommAnsicht.js";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten } from "../logic.js";
@@ -38,7 +38,7 @@ import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notif
 import { useNotifications } from "../../notifications/hooks.js";
 import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js";
 import { useQueries } from "@tanstack/react-query";
-import { wochenFaeden, vonNameAnzeige } from "../../chat/logic.js";
+import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js";
 import { kommWelt, kommTodos, kommGruppen } from "../../../lib/demo/kommWelt.js";
 import { fristTag } from "./kommRubriken.js";
@@ -57,6 +57,8 @@ import { teamPushHinweisSichtbar } from "../modern.js";
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
+// E13 : le nom de l'Abteilung d'un Eingang (team_eingaenge_lesen rend son id) — les Abteilungen du chat (Posteingang).
+const abteilungName = (id) => { const a = CHAT_ABTEILUNGEN.find((x) => x.id === id); return a ? a.label : ""; };
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
@@ -128,8 +130,13 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
     return () => { window.removeEventListener("resize", setzen); window.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
   }, [zeile.id, !!sperre, typenAuf]);   // eslint-disable-line react-hooks/exhaustive-deps -- la rangée renaît avec le fil, le verrou ou la bande des types
   // « 1 ungelesene Nachricht » (.unreadbar de la palette) : avant la première bulle d'autrui que le serveur dit non lue (`neu`).
-  const erstNeu = eintraege.findIndex((e) => !e.tag && e.m && e.m.neu);
-  const nNeu = eintraege.filter((e) => !e.tag && e.m && e.m.neu).length;
+  // E15 : figée à l'ouverture du fil (S.unreadFrom de la palette) — la lecture posée ensuite ne l'efface pas sous les yeux.
+  const [neuStand, setNeuStand] = useState(null);
+  const neuJetzt = eintraege.filter((e) => !e.tag && e.m && e.m.neu);
+  const stand = neuStand || (anzahl ? { id: neuJetzt.length ? neuJetzt[0].m.id : null, n: neuJetzt.length } : null);
+  if (!neuStand && stand) setNeuStand(stand);   // l'état figé au premier rendu du fil chargé (motif « état d'un rendu précédent »)
+  const erstNeu = stand && stand.id ? eintraege.findIndex((e) => !e.tag && e.m && e.m.id === stand.id) : -1;
+  const nNeu = stand ? stand.n : 0;
   const grow = () => { const t = taRef.current; if (!t) return; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
   const kandidaten = useMemo(() => (typ === "ver" ? verweisKandidaten(quellen || {}, "", 60).filter((k) => k.typ === "baustelle") : []), [typ, quellen]);
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
@@ -160,7 +167,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         ...(umfrageNeu && !sperre ? [{ k: "umfrage", i: "poll", l: "Umfrage erstellen", tun: () => onRechts("umfrage") }] : []),
         { k: "schliessen", i: mobil ? "back" : "x", l: "Chat schließen", tun: mobil ? onZurueck : onSchliessen }]} />}
       <div id="pinned" data-zu={pinZu || undefined}>{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
-        <Ic n="pin" /><span><b className="pinwer km-halbfett">{pin.name}:</b> {pin.text}</span></button>}
+        <Ic n="pin" /><span><b className="pinwer km-halbfett">{pin.name}:</b> {ohneZeichen(pin.text)}</span></button>}
         {pin && <button type="button" className="ib pinzu" aria-label={tt("Einklappen")} title={tt("Einklappen")} onClick={() => setPinZu("ja")} data-anker="team.pin.zu"><Ic n="x" /></button>}</div>
       <div className="msgs" id="msgs" aria-live="polite" ref={msgsRef} onScroll={(e) => { const b = e.currentTarget; setUnten(b.scrollHeight - b.scrollTop - b.clientHeight < 140); }}>
         <div className="sys"><Ic n="lock" />{sys}</div>
@@ -212,6 +219,13 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   );
 }
 
+/** E14 : le texte riche d'une bulle (fmt de la palette), en éléments React. */
+function Reich({ text }) {
+  return textTeile(text).map(([t, x], i) => (t === "a" ? <a key={i} href={x} target="_blank" rel="noopener noreferrer">{x}</a>
+    : t === "mention" ? <span key={i} className="mention">{x}</span>
+    : t ? createElement(t, { key: i }, x) : x));
+}
+
 /** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
 function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null }) {
   const { m, mein, first } = e;
@@ -220,28 +234,28 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
   const summe = reacts.reduce((s, r) => s + r.zahl, 0);
   if (m.zurueckgezogen) return (
     <div className={"m " + (mein ? "me " : "") + (first ? "first" : "")} data-m={m.id}><div className="bub">
-      {!mein && first && istGruppe && <div className="sender" style={{ color: m.nc }}>{m.name}</div>}
+      {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}</div>}
       <span className="txt del"><em>{tt("Gelöscht")}</em></span><span className="meta">{uhr(m.ts)}</span></div></div>);
   return (
     <div className={"m " + (mein ? "me " : "") + (first ? "first " : "") + (reacts.length ? "has-r" : "")} data-m={m.id}>
       {!mein && istGruppe && <span className="gav">{first && <span className="av xs" style={{ "--ab": m.ac }}>{m.ini}</span>}</span>}
       <div className={"bub " + (m.dringend ? "urgent" : "")}>
         <button type="button" className="chev" aria-label={tt("Nachrichtenmenü")} onClick={onReaktMenu}><Ic n="chev" /></button>
-        {!mein && first && istGruppe && <div className="sender" style={{ color: m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
+        {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
         {m.datei && <div className="doc"><span className="fi">{m.datei.ext}</span><span><b>{m.datei.name}</b><small>{m.datei.ext}</small></span><span className="dl"><Ic n="dl" /></span></div>}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
         {m.verweis && !m.text && <span className="refcard"><Ic n="site" /><span><b>{m.verweis.label}</b><small>{tt("Baustelle · in der Disposition öffnen")}</small></span><Ic n="back" /></span>}
         {ty === "task" && !mein
           ? <label className={"todo " + (m.erledigt ? "done" : "")}><input type="checkbox" checked={!!m.erledigt} disabled={busy || m.erledigt || !m.aufgabeId} aria-label={tt("Erledigt")} onChange={() => onErledigt(m.roh)} /><span className="txt">{m.text}</span></label>
-          : m.text ? <span className="txt">{m.text}</span> : null}
+          : m.text ? <span className="txt"><Reich text={m.text} /></span> : null}
         {m.verweis && m.text && <div className="subl"><span><Ic n="site" />{m.verweis.label}</span></div>}
-        {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span style={{ color: "var(--green)" }}><Ic n="check" />{tt("Erledigt")}</span>}</div>}
+        {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
         {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
         <span className="meta">{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
         {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
         {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
-        {m.best && m.best.art !== "offen" && <div className="subl"><span style={{ color: "var(--green)" }}><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
+        {m.best && m.best.art !== "offen" && <div className="subl"><span className="km-ok"><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
         {ty === "rem" && m.erledigbar && <div className="qr"><button type="button" disabled={busy} onClick={() => onErledigt(m.roh, m.erledigbar)} data-anker="team.erinnerung.erledigt"><Ic n="check" />{tt("Als erledigt markieren")}</button></div>}
         {m.poll && <div className="poll" data-anker="team.umfrage"><div className="q">{m.poll.frage}</div>
           <div className="h"><Ic n="poll" />{tt(m.poll.geschlossen ? "Umfrage beendet" : m.poll.mehrfach ? "Wähle eine oder mehrere Optionen" : "Wähle eine Option")}</div>
@@ -483,9 +497,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // KOMM-DESIGN-6 · API f : le monde komm pose letzte.wer/mein + ungelesen (kommGruppen, en mémoire) ; ailleurs, la réponse du serveur.
   const [gGelesen, setGGelesen] = useState(() => new Set());
   const tGruppen = kommGruppen(gStand && Array.isArray(gStand.gruppen) ? gStand.gruppen : [], bsKomm, gGelesen);
-  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen,
+  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName,
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, filter, suche: q, archiv: q ? null : false,
+  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, filter, suche: q, archiv: q ? null : false,
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, filter, q]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
@@ -601,7 +615,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     dispoGruppeRepository.vermerken(meinIch, gZuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[komm] Gruppe gelesen", e));
   }, [gZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const alleZuLesen = cur === FIX.alle && sichtbar && !nurLesen ? alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id).join(",") : "";
-  useEffect(() => { if (alleZuLesen) Promise.resolve(teamServer.alleGelesen(alleZuLesen.split(","))).catch(() => {}); }, [alleZuLesen]);
+  // E15 : la lecture posée, le fil relu — la pastille de la ligne et le compteur Chats tombent (la barre « ungelesen » du fil reste, figée à l'ouverture).
+  useEffect(() => { if (alleZuLesen) Promise.resolve(teamServer.alleGelesen(alleZuLesen.split(","))).then(() => alleLaden(), () => {}); }, [alleZuLesen, alleLaden]);
   // Le fil ouvert et visible lit aussi ses Mitteilungen (daten.chat) — en une colonne, seulement une fois ouvert.
   const glockeZuLesen = sichtbar && !nurLesen && (ansicht === "thread" || !mobil) ? mitteilungenDesFadens(glocke.list, cur).join(",") : "";
   useEffect(() => { if (glockeZuLesen) for (const id of glockeZuLesen.split(",")) Promise.resolve(glocke.markGelesen(id)).catch(() => {}); }, [glockeZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps -- glocke change à chaque lecture ; la liste des ids suffit
@@ -744,6 +759,15 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const kopfAus = kopfZu && KOPF_PANELS.includes(panel);
   const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuSchreiben(zu); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };
   const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} wo={wo} />;
+  // E9 (inventaire) : au téléphone, le rail défile jusqu'à l'onglet actif (« Anforderung » restait coupé) — le rail seul, jamais la page.
+  useEffect(() => {
+    const r = rahmen.current && rahmen.current.querySelector("#rail");
+    const a = r && r.querySelector('.rb[aria-current="true"]');
+    if (!a || r.scrollWidth <= r.clientWidth + 1) return;
+    const ra = r.getBoundingClientRect(), aa = a.getBoundingClientRect();
+    if (aa.left >= ra.left && aa.right <= ra.right) return;
+    r.scrollTo({ left: r.scrollLeft + aa.left - ra.left - (ra.width - aa.width) / 2, behavior: "instant" });
+  }, [panel, kopfAus, mobil]);
   const kopfTaste = (e) => {   // Échap masque le bloc (sauf quand un menu ou le panneau de droite le prend)
     if (e.key !== "Escape" || kopfAus || menue || rechts || e.defaultPrevented) return;
     if (rahmen.current && rahmen.current.querySelector(".km-pop")) return;
@@ -761,7 +785,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       <Av z={z} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
-        <span className="l"><span className="pv">{z.mein && z.stand ? <span style={{ color: z.stand === "gelesen" ? "var(--tick)" : "var(--faint)" }}><Tick stand={z.stand} /></span> : z.wer}{tt(z.pv)}</span>
+        <span className="l"><span className="pv">{z.mein && z.stand ? <span className={"km-tick" + (z.stand === "gelesen" ? " km-gelesen" : "")}><Tick stand={z.stand} /></span> : z.wer}{ohneZeichen(tt(z.pv))}</span>
           <span className="ics">{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
             <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
               onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}
