@@ -16,9 +16,9 @@ describe("fx90 · Titel der Anfrage-Karte", () => {
   it("Mutant : text-overflow:clip als letzte Regel ist ROT", () => {
     expect(ok(B3_CSS + "\n.maapp .mx-tkc .mx-l1 b{text-overflow:clip}")).toBe(false);
   });
-  // B3-2 : unter 360 px bricht der Titel um (kein « Beson… »). Gemessen bei 320 : 6 abgeschnittene Titel ohne die Regel, 0 mit.
-  const UMBRUCH = /@media \(max-width:359px\)\{[^@]*?\.maapp \.mx-tkc \.mx-l1 b\{[^}]*white-space:normal;/;
-  it("B3-2 : unter 360 px darf der Titel umbrechen", () => { expect(UMBRUCH.test(B3_CSS)).toBe(true); });
+  // B3-2 : unter 380 px bricht der Titel um (kein « Beson… »). Gemessen bei 320 : 6 abgeschnittene Titel ohne die Regel, 0 mit.
+  const UMBRUCH = /@media \(max-width:379px\)\{[^@]*?\.maapp \.mx-tkc \.mx-l1 b\{[^}]*white-space:normal;/;
+  it("B3-2 : unter 380 px darf der Titel umbrechen", () => { expect(UMBRUCH.test(B3_CSS)).toBe(true); });
   it("B3-2 Mutant : ohne die Regel (Titel nowrap + …) ROT", () => {
     expect(UMBRUCH.test(B3_CSS.replace("white-space:normal;text-overflow:clip;overflow-wrap:break-word", ""))).toBe(false);
   });

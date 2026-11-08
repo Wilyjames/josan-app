@@ -12,7 +12,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
   const vorschlag = (lohnabzuege || []).find((l) => l.status === "vorgeschlagen") || null;
   const verlauf = [...bewegungen].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   return (
-    <div>
+    <>
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" }}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -94,6 +94,6 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
           {"Chat Kraftstoff"}
         </button>
       </div>
-    </div>
+    </>
   );
 }

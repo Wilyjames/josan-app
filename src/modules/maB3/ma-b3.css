@@ -15,7 +15,16 @@
 .maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 /* Schließen-Knopf der B3-Feuilles : Zielgröße --mx-ziel (44), nicht 34 */
 .maapp .mx-sh-h .mx-x.mxb3-x{width:var(--mx-ziel);height:var(--mx-ziel)}
-/* B3-2 / B3-5 : unter 360 px nimmt der Titel der Anfrage-Karte die ganze Zeile, die Pille geht darunter ; Umbruch nur an Wortgrenzen (kein Bruch mitten im Wort) */
-@media (max-width:359px){.maapp .mx-tkc .mx-l1{flex-wrap:wrap;align-items:flex-start}.maapp .mx-tkc .mx-l1 b{flex:1 1 100%;white-space:normal;text-overflow:clip;overflow-wrap:break-word}}
+/* B3-2 / B3-5 : unter 380 px nimmt der Titel der Anfrage-Karte die ganze Zeile, die Pille geht darunter ; Umbruch nur an Wortgrenzen (kein Bruch mitten im Wort) */
+@media (max-width:379px){.maapp .mx-tkc .mx-l1{flex-wrap:wrap;align-items:flex-start}.maapp .mx-tkc .mx-l1 b{flex:1 1 100%;white-space:normal;text-overflow:clip;overflow-wrap:break-word}}
 /* B3-6 : der Einzel-QR-Code (« M-2R8T5Z-007 ») hat die Einheitsnummer in einer eigenen Zeile, statt aus der Kachel zu treten ; die gewöhnlichen Codes bleiben eine Zeile */
 .maapp .mx-mtc-q small>span{display:block}
+/* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
+.maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
+.maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
+/* R3 : unter 380 px geht die Pille unter den Titel (Mein Verlauf), der Titel nimmt die ganze Breite ; keine Silbentrennung in der Übergabe-Karte (« Einsatzbe-/reit ») */
+@media (max-width:379px){.maapp #mt-verl .mx-row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-3);align-items:start}.maapp #mt-verl .mx-row .mx-ri{grid-row:1 / span 2}.maapp #mt-verl .mx-row .mx-mst{grid-column:2;justify-self:start;margin-top:var(--sp-1)}}
+@media (max-width:399px){.maapp .mx-mtu-g{grid-template-columns:1fr 1fr}.maapp .mx-mtu-g :is(small,b){hyphens:none;overflow-wrap:break-word}}
+/* B3-6 : die Codes der Kachel (« M-9P3W1X », 8 Zeichen) sind enger gesetzt und treten nicht aus den 76 px aus */
+.maapp .mx-mtc-q{padding-inline:var(--sp-1)}
+.maapp .mx-mtc-q small{letter-spacing:-.03em}

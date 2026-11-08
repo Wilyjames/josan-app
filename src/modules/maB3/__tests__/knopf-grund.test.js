@@ -7,14 +7,14 @@ import { fileURLToPath } from "node:url";
 const lies = (n) => readFileSync(fileURLToPath(new URL("../" + n, import.meta.url)), "utf8");
 const ohneGrund = (q) => (q.match(/<button\b[^>]*\bdisabled=\{[^>]*>/g) || []).filter((b) => !/\btitle=/.test(b));
 describe("B3 · Knopf ohne Grund", () => {
-  for (const [datei, anzahl] of [["MaterialMa.jsx", 4], ["TankMa.jsx", 2]]) {
+  for (const [datei, anzahl] of [["MaterialMa.jsx", 3], ["TankMa.jsx", 0]]) {
     it(datei + " : " + anzahl + " gesperrte Knöpfe, alle mit title", () => {
       const q = lies(datei);
       expect((q.match(/<button\b[^>]*\bdisabled=\{[^>]*>/g) || []).length).toBe(anzahl);
       expect(ohneGrund(q)).toEqual([]);
     });
-    it(datei + " Mutant : ein title entfernt → ROT", () => {
-      const q = lies(datei); const mut = q.replace(/ title=\{nurLesen \? tt\("[^"]*"\)[^}]*\}/, "");
+    if (anzahl > 0) it(datei + " Mutant : ein title entfernt → ROT", () => {
+      const q = lies(datei); const mut = q.replace(/ title=\{\(!!b\.fotoId[^}]*\}/, "");
       expect(mut).not.toBe(q); expect(ohneGrund(mut).length).toBe(1);
     });
   }

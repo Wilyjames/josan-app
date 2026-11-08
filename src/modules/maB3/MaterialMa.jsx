@@ -96,7 +96,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          <button className="mx-btn gold mx-mt-scan" data-a="mtScan" disabled={nurLesen} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : ""} onClick={() => setAlt({ id: null })}>
+          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-a="mtScan" onClick={() => setAlt({ id: null })}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -109,7 +109,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 {"Mitnehmen oder zurückbringen"}
               </small>
             </span>
-          </button>
+          </button>}
           <div className="mx-hst c4">
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
@@ -232,15 +232,15 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   {"Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach."}
                 </div>}
                 <div className="mx-mtu-a">
-                  <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : (!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
+                  {!nurLesen && <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
                     {"✓ Alles annehmen"}
-                  </button>
-                  <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : (!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
+                  </button>}
+                  {!nurLesen && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
                     {"◐ Nur teilweise …"}
-                  </button>
-                  <button className="mx-btn line no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen || (!!b.fotoId && !fotoGesehen[b.id])} title={nurLesen ? tt("Nur lesen — in dieser Ansicht kannst du nichts ändern.") : (!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
+                  </button>}
+                  {!nurLesen && <button className="mx-btn line no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setAlt({ id: null })}>
                     {"✗ Ablehnen"}
-                  </button>
+                  </button>}
                 </div>
               </div>
           ); })}
