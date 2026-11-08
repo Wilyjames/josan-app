@@ -234,7 +234,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
       expect(APP, t).toMatch(new RegExp(`<button \\{\\.\\.\\.gesperrt\\} onClick=\\{\\(\\)=>setModal\\("${t}"\\)\\}`));
     }
     // Vorschuss / Kraftstoff : l'argent passe par les modules, qui reçoivent le drapeau
-    expect(montage(APP, "KraftstoffBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    // B3 (08.11.2026, jeton de A) : le montage passe par KraftstoffEinstieg (qui rend TankMa ou l'ancien écran, même nurLesen).
+    expect(montage(APP, "KraftstoffEinstieg")).toMatch(/nurLesen=\{nurLesen\}/);
     expect(montage(APP, "MaSonstigeAntraege")).toMatch(/nurLesen=\{nurLesen\}/);
     // 05.09.2026 (verificateur) — motif elargi, regle inchangee : la vue
     // pretee ferme toujours ce bouton (`nurLesen` reste dans la condition, a sa
@@ -259,7 +260,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
   });
 
   it("⑭ MATERIAL — le scan, les trois issues d'une remise, le retour au Lager", () => {
-    expect(montage(APP, "MaterialMaBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    // B3 (08.11.2026, jeton de A) : le montage passe par MaterialMaEinstieg (MaterialMa ou l'ancien écran, même nurLesen).
+    expect(montage(APP, "MaterialMaEinstieg")).toMatch(/nurLesen=\{nurLesen\}/);
     expect(MATERIAL).toMatch(/nurLesen = false \}\) \{/);
     expect(MATERIAL).toMatch(/<button className="ma-mat-scan no-print" disabled=\{nurLesen\}/);
     expect(MATERIAL).toMatch(/const buchen = async \(typ\) => \{\s*\n\s*if \(nurLesen\) return toast/);
@@ -360,7 +362,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 // ============================================================
 describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   /** Les enfants de `MA` qui portent au moins un contrôle recensé le 20.08. */
-  const ENFANTS = ["MaPlan", "MaChat", "MaAntraege", "MaterialMaBereich", "MaProfil",
+  const ENFANTS = ["MaPlan", "MaChat", "MaAntraege", "MaterialMaEinstieg", "MaProfil",
     "MaFahrzeugPanel", "MaUnterkunftPanel", "MaFahrgemeinschaftPanel"];
 
   it("⑲ CHAQUE enfant qui écrit reçoit le drapeau — aucun n'est oublié", () => {

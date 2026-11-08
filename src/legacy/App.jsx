@@ -633,7 +633,7 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  remonter l'échec jusqu'à la racine : React démontait toute l'app, écran
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
-const KraftstoffEinstieg=faul(()=>import("../modules/maB3/KraftstoffEinstieg.jsx"));
+const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));const KraftstoffEinstieg=faul(()=>import("../modules/maB3/KraftstoffEinstieg.jsx"));
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx")); const MaTeamKanaele=faul(()=>import("../modules/chat/maKanaele/MaTeamKanaele.jsx")); const MaGruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then(m=>({default:m.GruppenNachweise}))); import { BrettAlsKanal } from "../modules/anschlaege/brettKanal.js";   // ma-v22-k5 J1 (jeton fyqo) : Team MA — Gruppen, Sakra-Kanal, Brett als Kanal, Nachweise
@@ -736,7 +736,7 @@ import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/b
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
 import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx";
-const MaterialMaEinstieg=faul(()=>import("../modules/maB3/MaterialMaEinstieg.jsx"));
+const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));const MaterialMaEinstieg=faul(()=>import("../modules/maB3/MaterialMaEinstieg.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
 
@@ -20040,7 +20040,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {/* 07.10.2026 — la question qu'une analyse qualité lui pose (concept QM,
           table des rôles) : il l'explique ici, sans sanction. */}
       {tab==="antr"&&<MaNkErklaerungen me={me} toast={toast} nurLesen={nurLesen}/>}
-      {tab==="material"&&<MaterialMaEinstieg onTeam={()=>setTab("chat")} maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
+      {tab==="material"&&<MaterialMaEinstieg Alt={MaterialMaBereich} onTeam={()=>setTab("chat")} maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
       {tab==="profil"&&<MaProfil onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
       ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
@@ -21491,7 +21491,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,oeff
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
-    return<KraftstoffEinstieg onTeam={onTeam} ohneZurueck={!!nur} /* 07.11 LAUF 4 MA : l onglet Tank (nur) n a pas d « Anträge » où revenir — le lien était inerte */ me={me} name={name} sd={data.stammdaten} toast={toast} nurLesen={nurLesen}
+    return<KraftstoffEinstieg Alt={KraftstoffBereich} onTeam={onTeam} ohneZurueck={!!nur} /* 07.11 LAUF 4 MA : l onglet Tank (nur) n a pas d « Anträge » où revenir — le lien était inerte */ me={me} name={name} sd={data.stammdaten} toast={toast} nurLesen={nurLesen}
       onZurueck={()=>setBereich(null)}
       /* n°243 : le chemin vers l'etape manquante — meme mecanique que la
          cloche (setWi + setSchichtZiel), le Plan s'ouvre sur la semaine ET

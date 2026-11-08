@@ -8,7 +8,7 @@ import { css } from "../../src/styles.js";
 import { setDemo } from "../../src/lib/storage.js";
 import TankMa from "../../src/modules/maB3/TankMa.jsx";
 import MaterialMa from "../../src/modules/maB3/MaterialMa.jsx";
-import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/maB3/seedPalette.maB3.js";
+import { seedTank, seedMaterial, seedWoche, DEMO_START, DEMO_PREIS } from "../../src/modules/demo/maB3Palette.js";
 
 const st = document.createElement("style");
 st.textContent = css;   // la palette et son reset de base (:where) sont dans css (A1) : aucun reset local
