@@ -33,6 +33,7 @@ export async function seedTank() {
       { id: "bw-3", maId: MA, betrag: 4.5, grund: "lohnabzug", createdAt: "2026-09-30T10:00:00Z" },
     ],
     konten: {}, chats: [], rueckzahlungen: [], lohnabzuege: [],
+    verbrauchRegeln: { wegToleranzProzent: 5 },   // Weg-Toleranz 5 % (les images) : 76 km aller → 152 km · 28,05 €
   });
   return tag(MA);
 }
@@ -50,6 +51,11 @@ export async function seedMaterial() {
     await raus(kabel, 1, "BS-021");
     const rg = await materialRepository.rueckgabeEinreichen({ artikelId: kabel.id, baustelle: "BS-021", menge: 1, maId: MA, maName: NAME, fotoId: "foto-" + grund.length, fotoName: "r.jpg" });
     await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
+  }
+  { // l'image ne montre, pour la Kabeltrommel, que les deux lignes de Prüfung (pas les deux sorties qui les précèdent)
+    const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
+    const M = await lies(MATERIAL_KEY, null);
+    if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.filter((b) => !(b.artikelId === kabel.id && b.typ === "ausgabe")) });
   }
   await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd", empfaenger: NAME, empfaengerId: MA,
     uebergabeArt: "depot", zustand: "einsatzbereit", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
@@ -112,8 +118,6 @@ export default function maB3Fragment(welt, h) {
     await set(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU_PALETTE }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
     const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
     await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" }).catch(() => {});
-    const { kraftstoffRepository } = await import("../kraftstoff/repository.js");
-    await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 5, akteur: "demo", rolle: "master" }).catch(() => {});
     const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();   // les écrans déjà montés relisent
   })().catch((e) => console.error("seedPalette.maB3", e && e.message)), 2000);
 }
