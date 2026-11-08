@@ -2640,6 +2640,20 @@ export function istMagasinKonstruiert(text, name) {
 export const SAAT_SUFFIXE = Object.freeze(["saat", "demoData", "demoWeltRest", "global"]);
 export const SAAT_DATEI = new RegExp("(" + SAAT_SUFFIXE.join("|") + ")\\.js$", "i");
 export function istSaatDatei(f) { return SAAT_DATEI.test(f); }
+/** Les alias d'import d'un fichier qui renomment un magasin ou une porte :
+ *  `import { aRepository as A, dokumentAblage as ablage } from "…"` rend
+ *  Map { A → aRepository, ablage → dokumentAblage }. Un nom importé qui
+ *  n'est ni en `…Repository|Tor` ni un magasin lu est ignoré. */
+export function importAliasVon(text, magasine = new Set()) {
+  const raus = new Map();
+  for (const b of text.matchAll(/\bimport\s*\{([^}]*)\}\s*from\b/g)) {
+    for (const sp of b[1].matchAll(/([A-Za-z_$][\w$]*)\s+as\s+([A-Za-z_$][\w$]*)/g)) {
+      if (sp[1] === sp[2]) continue;
+      if (/(Repository|Tor)$/.test(sp[1]) || magasine.has(sp[1])) raus.set(sp[2], sp[1]);
+    }
+  }
+  return raus;
+}
 export function ruferVon(wurzel = SRC) {
   const raus = new Map();
   const dateien = [...jsDateien(wurzel), ...jsxDateien(wurzel)];
@@ -2687,6 +2701,19 @@ export function ruferVon(wurzel = SRC) {
   for (const [f, text] of texte) {
     const treffer = [...text.matchAll(/\b([a-zA-Z_$][\w$]*(?:Repository|Tor))\s*\.\s*([a-zA-Z_$][\w$]*)\s*\(/g)];
     if (andere) treffer.push(...text.matchAll(andere));
+    // 08.11.2026 (lot gate-sweep-w0, ajout C h3g9) — L'ALIAS D'IMPORT.
+    // `import { dokumentAblage as ablage }` puis `ablage.unterschreiben(` :
+    // ni le motif en `…Repository|Tor` ni la carte des magasins ne voient
+    // `ablage`, et l'appelant disparaît. Le nom LOCAL est lu dans l'import du
+    // fichier, et l'appel est rendu au nom IMPORTÉ — seulement quand ce nom
+    // est un magasin ou une porte (`…Repository|Tor`, ou un magasin lu plus
+    // haut) : un alias de fonction ordinaire ne fabrique aucun appelant.
+    const lokal = importAliasVon(text, magasine);
+    if (lokal.size) {
+      const reAlias = new RegExp("\\b(" + [...lokal.keys()].map(regexSicher).join("|")
+        + ")\\s*\\.\\s*([a-zA-Z_$][\\w$]*)\\s*\\(", "g");
+      for (const m of text.matchAll(reAlias)) treffer.push([m[0], lokal.get(m[1]), m[2]]);
+    }
     for (const m of treffer) {
       if (new RegExp("export\\s+const\\s+" + regexSicher(m[1]) + "\\s*=").test(text)) continue;
       // L'appel est compté sous le nom ÉCRIT, et sous les noms RÉELS que cet
