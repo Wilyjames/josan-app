@@ -62,3 +62,13 @@ C2 : bancs ma-einreichen, ma-suche, px-brut-c2host, c2-schoenheit et chat, 428/4
 
 ### Mineur
 - m1 : C2, la « surface qui se détache en sombre » n'est pas bancée (C2f vert) ; seul le voile l'est. Elle relève de la beauté (k4).
+
+## C1 56c78143bb (= 90bf filet + correctif ESLint) / C2 be386cf3a0 (filet seul) — C.rel-cets 08.11 ~14:55Z
+
+- **C1 56c7 : ACCEPTÉ.**
+  - ESLint 0 sur les fichiers touchés (process importé ; mutation sortie du rendu par un rappel, relue).
+  - Bancs ma-profil, px-brut, klassen-profil-mx, heute-x-profil-seed et charte : 46/46.
+  - Mutant C1f (`1px` remis) : ROUGE (2). La tolérance 1 px est bien retirée du banc.
+  - Les mutants C1a–e de 4604 ne sont pas touchés par ce delta.
+- **C2 be38 : REJET MAINTENU.** ESLint reste à 5 erreurs (no-undef `process` dans design.c2-schoenheit et design.px-brut-c2host). Le correctif de C1 n'est pas porté. Le delta du filet est conforme.
+- m (C1 et C2) : `calc(var(--sp-1)*.375)` vaut **1,5 px** (--sp-1 = 4 px), pas 1 px. Le filet s'épaissit de moitié par un multiplicateur arbitraire. Il n'y a pas de jeton de filet dans la maison. Je propose à A un jeton de filet dans tokens.js (p. ex. `--filet:1px`), plutôt que ce calc. C'est de la beauté, pour k4.
