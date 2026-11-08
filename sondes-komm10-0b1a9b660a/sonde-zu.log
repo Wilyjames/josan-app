@@ -1,0 +1,31 @@
+light 320x568 vert {"liste":{"r":false,"o":true},"fil":{"taR":320,"h":[],"v":"thread","r":false,"o":false,"m":254,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 568x320 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":568,"h":[],"v":"thread","r":false,"o":false,"m":164,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 360x640 vert {"liste":{"r":false,"o":true},"fil":{"taR":360,"h":[],"v":"thread","r":false,"o":false,"m":326,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 375x667 vert {"liste":{"r":false,"o":true},"fil":{"taR":375,"h":[],"v":"thread","r":false,"o":false,"m":353,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 667x375 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":667,"h":[],"v":"thread","r":false,"o":false,"m":194,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 389x844 vert {"liste":{"r":false,"o":true},"fil":{"taR":389,"h":[],"v":"thread","r":false,"o":false,"m":530,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 390x844 ROUGE 390–414 rail retiré {"liste":{"r":false,"o":true},"fil":{"taR":390,"h":[],"v":"thread","r":false,"o":true,"m":424,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 844x390 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":844,"h":[],"v":"thread","r":false,"o":false,"m":213,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 414x896 ROUGE 390–414 rail retiré {"liste":{"r":false,"o":true},"fil":{"taR":414,"h":[],"v":"thread","r":false,"o":true,"m":476,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 896x414 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":896,"h":[],"v":"thread","r":false,"o":false,"m":237,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+light 768x1024 ROUGE flèche absent {"liste":{"r":false,"o":true},"fil":{"taR":768,"h":[],"v":"thread","r":false,"o":true,"m":721,"c":"ok","e":"ok","b":"absent"},"retour":null}
+light 1024x768 vert {"liste":{"r":false,"o":true},"fil":{"taR":1024,"h":[],"v":"thread","r":false,"o":true,"m":475,"c":"ok","e":"ok","b":"absent"},"retour":null}
+light 1280x800 vert {"liste":{"r":false,"o":true},"fil":{"taR":1280,"h":[],"v":"thread","r":false,"o":true,"m":507,"c":"ok","e":"ok","b":"absent"},"retour":null}
+light 1440x900 vert {"liste":{"r":false,"o":true},"fil":{"taR":1440,"h":[],"v":"thread","r":false,"o":true,"m":607,"c":"ok","e":"ok","b":"absent"},"retour":null}
+light 1920x1080 vert {"liste":{"r":false,"o":true},"fil":{"taR":1920,"h":[],"v":"thread","r":false,"o":true,"m":787,"c":"ok","e":"ok","b":"absent"},"retour":null}
+dark 320x568 vert {"liste":{"r":false,"o":true},"fil":{"taR":320,"h":[],"v":"thread","r":false,"o":false,"m":254,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 568x320 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":568,"h":[],"v":"thread","r":false,"o":false,"m":164,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 360x640 vert {"liste":{"r":false,"o":true},"fil":{"taR":360,"h":[],"v":"thread","r":false,"o":false,"m":326,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 375x667 vert {"liste":{"r":false,"o":true},"fil":{"taR":375,"h":[],"v":"thread","r":false,"o":false,"m":353,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 667x375 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":667,"h":[],"v":"thread","r":false,"o":false,"m":194,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 389x844 vert {"liste":{"r":false,"o":true},"fil":{"taR":389,"h":[],"v":"thread","r":false,"o":false,"m":530,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 390x844 ROUGE 390–414 rail retiré {"liste":{"r":false,"o":true},"fil":{"taR":390,"h":[],"v":"thread","r":false,"o":true,"m":424,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 844x390 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":844,"h":[],"v":"thread","r":false,"o":false,"m":213,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 414x896 ROUGE 390–414 rail retiré {"liste":{"r":false,"o":true},"fil":{"taR":414,"h":[],"v":"thread","r":false,"o":true,"m":476,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 896x414 ROUGE ≥390 onglets retirés {"liste":{"r":false,"o":true},"fil":{"taR":896,"h":[],"v":"thread","r":false,"o":false,"m":237,"c":"ok","e":"ok","b":"ok"},"retour":{"v":"list","r":false,"o":true}}
+dark 768x1024 ROUGE flèche absent {"liste":{"r":false,"o":true},"fil":{"taR":768,"h":[],"v":"thread","r":false,"o":true,"m":721,"c":"ok","e":"ok","b":"absent"},"retour":null}
+dark 1024x768 vert {"liste":{"r":false,"o":true},"fil":{"taR":1024,"h":[],"v":"thread","r":false,"o":true,"m":475,"c":"ok","e":"ok","b":"absent"},"retour":null}
+dark 1280x800 vert {"liste":{"r":false,"o":true},"fil":{"taR":1280,"h":[],"v":"thread","r":false,"o":true,"m":507,"c":"ok","e":"ok","b":"absent"},"retour":null}
+dark 1440x900 vert {"liste":{"r":false,"o":true},"fil":{"taR":1440,"h":[],"v":"thread","r":false,"o":true,"m":607,"c":"ok","e":"ok","b":"absent"},"retour":null}
+dark 1920x1080 vert {"liste":{"r":false,"o":true},"fil":{"taR":1920,"h":[],"v":"thread","r":false,"o":true,"m":787,"c":"ok","e":"ok","b":"absent"},"retour":null}
+ROUGES 14
