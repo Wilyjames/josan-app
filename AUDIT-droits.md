@@ -145,6 +145,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | SYNC (demande Wilfrid) | — | RENDU x36r/rt12/4l21 | Ouvert : KOMM M-info-rpc + garde ProfilPanel pour ⑤ (absente de 92e7ba8dc8) ; 250900 L-lesbar/L-aktiv |
 | komm-design KOMM ji66 | b74046c7f4 | ACCEPTÉ, 861l levée | M-info-rpc et setzen sans nurLesen tués ; garde ProfilPanel L170 ; ⑤ 13/13 dans k7-s 05354761be, rouge sans la garde ; KOMM et k7-s peuvent se poser ensemble |
 | ma-heute-srv 250900 delta 4lt3 | 609e500405 | ACCEPTÉ, lyj7 levée | SQL : ordre du tableau seulement (mêmes ids) ; 61/61 ; L-lesbar (⑧) et L-aktiv (⑨) tués ; plus aucune condition ouverte chez C.aud-droits |
+| komm-design KOMM tête 5 u82m | a9d52981cd | ACCEPTÉ | Delta : ✅ dans REAKTIONEN et REAKTIONEN_SCHNELL (= CHECK 260700 au staging), CSS MJ-K2b ; aucun appel ni garde touchés ; 121/121 ; mutant sosie tué |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
