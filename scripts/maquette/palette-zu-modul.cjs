@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+// La palette MA (coord/uebergabe, maquettes/palette/files) devient src/styles/ma-app.js.
+// Usage : node scripts/maquette/palette-zu-modul.cjs <dossier files/> src/styles/ma-app.js
+// Transformations, toutes listées ici (INTEGRATION.md, ordre A du 08.11) :
+//  · barre d'état (.mx-status) et cadre (.mx-device) retirés : ils appartiennent à la maquette ;
+//  · barre, sheet, scrim, toast : absolute → fixed, avec safe-area ;
+//  · .mx-app occupe l'écran (100dvh) au lieu du cadre du téléphone ;
+//  · .mx-side seulement ≥ 1024 px, .mx-tabbar seulement < 1024 px (décision de Wilfrid : menu repris) ;
+//  · l'anneau .mx-ring en SVG (optional.css n'entre pas) ;
+//  · coquille « var(--bc)) » de la palette corrigée ;
+//  · la BASE du prototype, absente de la palette (sans elle les boutons gardent le gris du
+//    navigateur et les icônes se remplissent de noir) : box-sizing, police, boutons nus,
+//    focus, svg.mx-i — sous :where(), donc spécificité 0,1,0 : ne bat aucune règle mx- ;
+//  · les COQUILLES de préfixe (A, 08.11, constat de B) : dans un sélecteur composé qui ne porte
+//    aucune classe mx- (button.tkk, button.on, i.due…), une classe X dont la palette définit la
+//    base .mx-X est une coquille et devient .mx-X ; accolée à une classe mx- (.mx-btn.gold,
+//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran ;
+//  · la collision « .sm » (styles.js : .sm{padding:9px 13px;font-size:var(--fs-sm)}, relevée par 2b) :
+//    pour chaque .mx-X.sm de la palette, padding et font-size que NI la base NI le .sm de la palette
+//    ne posent sont remis (padding 0, font-size inherit) — spécificité 0,3,0, sans !important ;
+//  · le voile .app-bg::after (écran incurvé, ≥ 1021 px) neutralisé sous la coque MA seulement
+//    (.app-bg:has(.maapp)) : la palette n'en a pas (DÉCIDÉ A, 08.11 04:17Z) ;
+//  · la COQUE MA (DÉCIDÉ A, 04:22Z) : marges du téléphone (.macontent + .mx-page), et sous le nouveau
+//    Heute les doublons de la palette masqués (Brett, LN fehlt, bouton J, bloc Abweichung d'avant).
+const fs = require("fs"), path = require("path");
+const [, , dir, out] = process.argv;
+let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
+// Charte (design.schrift-einheitlich, rejet C.rel-cets mf7s) : AUCUNE taille en px brut. Le papier (druck) écrit ses
+// tailles en px ; chacune passe au jeton FS_SKALA le plus proche, l'égalité tranchée vers le bas comme la maison
+// (12.5 → --fs-sm, 10.5 → --fs-xxs : banc « le texte courant n'a pas bougé de plus d'un demi-pixel »).
+// FS_SKALA lu dans src/styles/tokens.js (ESM) : la source unique de l'échelle, jamais recopiée ici.
+const FS_SKALA = Object.fromEntries([...(/export const FS_SKALA = \{([\s\S]*?)\};/.exec(fs.readFileSync(path.join(__dirname, "../../src/styles/tokens.js"), "utf8")) || [, ""])[1]
+  .matchAll(/"(--fs-[a-z0-9]+)":\s*(\d+(?:\.\d+)?)/g)].map((m) => [m[1], +m[2]]));
+if (Object.keys(FS_SKALA).length < 8) throw new Error("FS_SKALA illisible dans src/styles/tokens.js");
+const naechstesFs = (px) => Object.entries(FS_SKALA).sort((a, b) => (Math.abs(a[1] - px) - Math.abs(b[1] - px)) || (a[1] - b[1]))[0][0];
+const druck = fs.readFileSync(path.join(dir, "ma-app-komponenten-druck.css"), "utf8")
+  .replace(/font-size:(\d+(?:\.\d+)?)px/g, (m, px) => `font-size:var(${naechstesFs(+px)})`);
+const ersetze = (alt, neu) => { if (!css.includes(alt)) throw new Error("introuvable : " + alt); css = css.split(alt).join(neu); };
+css = css.split("\n").filter((l) => !/\.mx-status\b|\.mx-device\b/.test(l)).join("\n");
+ersetze(".maapp .mx-app{height:100%;", ".maapp .mx-app{height:100dvh;");
+// Barre du bas de l'image : 10 px dessus, 49 px de boutons, 1 px dessous (60 px en tout, plan.png / heute-*.png) ; la zone du geste
+// d'accueil (safe-area) reste réservée sur un vrai téléphone.
+ersetze(".maapp .mx-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px 26px;",
+  ".maapp .mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);padding:10px max(6px,env(safe-area-inset-right)) max(1px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));");
+// Barre du bas mesurée sur heute-*.png : les icônes 2 px plus bas, 2 px de moins dessous ; le trait or reste au bord.
+ersetze('.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-8px;', '.maapp .mx-tabbar button[aria-current="page"]:before{content:"";position:absolute;top:-10px;');
+ersetze(".maapp .mx-scrim{position:absolute;", ".maapp .mx-scrim{position:fixed;");
+ersetze(".maapp .mx-sheet{position:absolute;left:0;right:0;bottom:0;", ".maapp .mx-sheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);");
+ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));");
+ersetze("var(--bc))", "var(--bc)");
+// Sombre (passe de contrôle 390 sombre, A 05:56Z) : --mx-auf-nacht est le blanc FIXE posé SUR la nuit ; en fond d'une
+// surface ordinaire (barre du bas, message système), il restait blanc en thème sombre → --flaeche, qui suit le thème.
+ersetze("background:color-mix(in srgb,var(--mx-auf-nacht) 92%,transparent)", "background:color-mix(in srgb,var(--flaeche) 92%,transparent)");
+ersetze("background:color-mix(in srgb,var(--mx-auf-nacht) 75%,transparent)", "background:color-mix(in srgb,var(--flaeche) 75%,transparent)");
+// L'or de la palette (#B0893C, tokens.json « --gold » → --akzent) est plus sombre que l'or de la maison (C.prim #C9A44C) :
+// les barres « geleistet », les puces et les boutons or sortaient plus clairs (2b, A 05:15Z). Aucun nouveau hex :
+// --mx-gold = 60 % --akzent + 40 % --mx-gold-tief (C.primDeep) ≈ #B08D3A, défini sur .maapp (bloc « coque »).
+css = css.split("var(--akzent)").join("var(--mx-gold)");
+// TOUT CORRIGER : le halo et l'or de l'IMAGE (plus d'ombre intérieure, plus d'or plat). Halo mesuré sur heute-vor.png :
+// lueur --ma-gold-hell à 26 % au plus, centrée à 54 px du bord droit et 26 px du haut, nulle à 121 px (décroissance
+// linéaire) ; le reste du héros est l'aplat nachtblau, sans assombrissement du bas. Le « innerer Goldfaden » reste.
+css = css.replace(/\n\.maapp \.mx-hero\{box-shadow:inset 0 1px 0 [^}]*\}/, (m) => {
+  if (!m.includes("inset 0 -90px 90px -50px")) throw new Error("halo : règle inattendue");
+  return "\n.maapp .mx-hero{background-image:radial-gradient(circle 121px at calc(100% - 54px) 26px,color-mix(in srgb,var(--ma-gold-hell) 26%,transparent),transparent);"
+    + "box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ma-gold-hell) 22%,transparent),0 12px 30px -14px color-mix(in srgb,var(--mx-nacht) 55%,transparent)}";
+});
+// Bouton or : dégradé vertical de l'image (haut ≈ or + 22 % de --ma-gold-hell, bas = or).
+ersetze(".maapp .mx-btn.gold{background:var(--mx-gold);", ".maapp .mx-btn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--mx-gold),var(--ma-gold-hell) 22%),var(--mx-gold));");
+// Charte 4b : un jeton de texte ne peint que « color ». Les étiquettes SVG du graphique (Stunden)
+// prennent donc la couleur du texte par color et la passent au tracé par currentColor — même rendu.
+ersetze(".mx-ax{font-size:var(--fs-3xs);fill:var(--tx-muted);", ".mx-ax{font-size:var(--fs-3xs);color:var(--tx-muted);fill:currentColor;");
+ersetze(".mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);", ".mx-vl{font-size:var(--fs-3xs);color:var(--tx-body);fill:currentColor;");
+// Verlauf (Stunden) : « 09.11. » en graisse 800 mesure 46,8 px (Inter 15 px, chiffres tabulaires) ; 44 px le cassait (A, 08.11 04:08Z).
+ersetze(".maapp .mx-sdt{width:44px;", ".maapp .mx-sdt{width:50px;");
+ersetze(".maapp .mx-sdt b{font-size:var(--fs-lg);", ".maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);");
+ersetze("@media (max-width:1023px){\n", "@media (max-width:1023px){\n  .maapp .mx-side{display:none}\n");
+ersetze("@media (min-width:1024px){\n", "@media (min-width:1024px){\n  .maapp .mx-tabbar{display:none}\n");
+// Coquilles de préfixe : hors commentaires, sélecteur par sélecteur.
+const basen = new Set([...css.matchAll(/\.mx-([A-Za-z0-9_-]+)/g)].map((m) => m[1]));
+const korrigiert = new Map();
+css = css.split(/(\/\*[\s\S]*?\*\/)/).map((teil) => teil.startsWith("/*") ? teil : teil.replace(/([^{}]+)\{/g, (ganz, sel) => {
+  if (/^\s*@/.test(sel)) return ganz;
+  const neu = sel.replace(/[^\s,>+~()]+/g, (comp) => {
+    const cs = [...comp.matchAll(/\.([A-Za-z][A-Za-z0-9_-]*)/g)].map((m) => m[1]);
+    if (!cs.length || cs.some((c) => c.startsWith("mx-") || c === "maapp")) return comp;
+    return comp.replace(/\.([A-Za-z][A-Za-z0-9_-]*)/g, (m, c) => {
+      if (!basen.has(c)) return m;
+      korrigiert.set(comp, comp.replace("." + c, ".mx-" + c)); return ".mx-" + c;
+    });
+  });
+  return neu + "{";
+})).join("");
+// Collision « .sm » (après les coquilles : les sélecteurs sont alors définitifs).
+const regel = (sel) => [...css.matchAll(new RegExp("\\.maapp " + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}", "g"))].map((m) => m[1]).join(";");
+const smFix = [];
+for (const x of [...new Set([...css.matchAll(/\.mx-([A-Za-z0-9_-]+)\.sm\b/g)].map((m) => m[1]))].sort()) {
+  const basis = regel(".mx-" + x), sm = regel(".mx-" + x + ".sm"), decl = [];
+  if (!/(^|;)\s*padding\s*:/.test(basis) && !/(^|;)\s*padding\s*:/.test(sm)) decl.push("padding:0");
+  if (!/(^|;)\s*font-size\s*:/.test(basis) && !/(^|;)\s*font(-size)?\s*:/.test(sm)) decl.push("font-size:inherit");
+  if (decl.length) smFix.push(`.maapp .mx-${x}.sm{${decl.join(";")}}`);
+}
+const ring = `/* Anneau de progression en SVG (optional.css n'entre pas) :
+   <span class="mx-ring"><svg viewBox="0 0 36 36"><circle class="mx-ring-f" cx="18" cy="18" r="16"/>
+   <circle class="mx-ring-p" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="P 100"/></svg><b>…</b></span> */
+.maapp .mx-ring{width:34px;height:34px;position:relative;display:grid;place-items:center;flex:none;margin-left:auto;align-self:center}
+.maapp .mx-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.maapp .mx-ring circle{fill:none;stroke-width:4}
+.maapp .mx-ring .mx-ring-f{stroke:var(--linie-weich)}
+.maapp .mx-ring .mx-ring-p{stroke:var(--akzent)}
+.maapp .mx-ring b{position:relative}
+`;
+ersetze(".maapp .mx-ring b{", ring + ".maapp .mx-ring b{");
+const basis = `/* ---------- Base du prototype (absente de la palette) ---------- */
+.maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}
+.maapp :where(.mx-app,.mx-top,.mx-page){color:var(--tinte);font-family:var(--jf);font-size:var(--fs-lg);line-height:1.45;-webkit-font-smoothing:antialiased}
+.maapp :where([class*="mx-"] button,button[class*="mx-"],[class*="mx-"] input,[class*="mx-"] textarea){font:inherit;color:inherit}
+.maapp :where([class*="mx-"] button,button[class*="mx-"]){cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+.maapp :where([class*="mx-"]) :focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:8px}
+.maapp :where(svg.mx-i){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+`;
+css = basis + css + `
+/* ---------- Collision « .sm » de styles.js (voir l'en-tête du générateur) ---------- */
+${smFix.join("\n")}
+/* ---------- Coque MA (DÉCIDÉ A 08.11 04:22Z), tout réversible par les replis ma.heute / ma.kopf ---------- */
+/* UNE seule marge, celle de la palette (A 04:38Z) : quand .macontent porte un écran palette (.mx-page),
+   il ne pose plus de marge latérale ni de largeur maximale — .mx-page donne 16 px (téléphone) / 32 px (bureau). */
+/* (0,4,0) : bat styles/maPremium.js « .macontent:not([data-ma-tab=heute]):not([data-ma-tab=plan]) » (0,3,0), déclarée plus tard
+   (Stunden, Tank, Material, Team gardaient 14 px — 2b, A 05:05Z). Classe répétée, pas de !important. */
+.maapp .macontent.macontent:has(.mx-page){padding-left:0;padding-right:0}
+@media (min-width:1024px){.maapp .macontent.macontent:has(.mx-page){max-width:none}}
+/* Fin de page (A 06:xxZ) : sous la barre mx-tabbar, .maapp réserve déjà --mx-tabbar-h + safe-area (maquette-tabbar.css) ;
+   la dernière carte reste à 32 px (--sp-6) de la barre, comme l'image (34 px) ;
+   le contenu ne garde donc qu'un jeton d'espacement et finit juste au-dessus de la barre, comme la palette — au lieu des
+   120 px de maPremium. La safe-area, déjà comptée par .maapp, n'est pas ajoutée une seconde fois. Sans mx-tabbar
+   (repli), rien ne change. */
+.maapp:has(> .mx-tabbar) .macontent.macontent:has(.mx-page){padding-bottom:var(--sp-6)}
+/* M17 (A 10:31Z) : MÊME réserve sur les onglets sans .mx-page (Tank, Material…) — la palette finit ≈ 34 px au-dessus
+   de la barre partout (heute-vor.png : 46 px d'image / 1,359). Seul un onglet qui porte le bouton flottant du chat
+   (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
+/* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
+   maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
+   finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
+@media (min-width:1024px){.maapp .macontent.macontent.macontent{padding-bottom:var(--sp-6)}.maapp .macontent.macontent.macontent:has(.mx-page){padding-bottom:0}}
+/* sous le NOUVEAU Heute seulement (ancre ma-heute) : les doublons de la palette se taisent — Schwarzes Brett
+   (= Aushänge zu bestätigen), bannière LN fehlt (= Noch offen · Dringend), bouton J (= Frag Josan), et le bloc
+   Abweichung d'avant (repris dans la feuille « Abweichung melden » de Heute). Le repli les rend tous. */
+/* la feuille et son voile passent au-dessus de la barre d'onglets de la coque (z 30) et du voile écran (z 40) */
+/* L'emplacement d'action de l'en-tête (MaKopfSlot, A 05:12Z) : le geste de l'écran y est un enfant direct de .mx-top. */
+.maapp{--mx-gold:color-mix(in srgb,var(--akzent) 60%,var(--mx-gold-tief))}
+.maapp .mx-kopf-slot{display:contents}
+/* 1024–1199 px (menu de gauche + écran) : une colonne, lisible ; les deux colonnes de la palette dès 1200 px. */
+@media (min-width:1024px) and (max-width:1199px){.maapp .mx-page{grid-template-columns:minmax(0,1fr);max-width:760px}}
+/* Les sept jours se partagent la largeur sans jamais déborder (pistes minmax(0,…)). */
+.maapp .mx-week,.maapp .mx-vgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* 320 px (passe de contrôle) : « Abweichung melden » sortait de son bouton → chaque geste garde sa largeur et passe à
+   la ligne s'il ne tient pas ; les en-têtes de section gardent leur titre et leur lien sur une ligne, le sous-titre se rogne. */
+.maapp .mx-quiet button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+.maapp .mx-sec-h h3,.maapp .mx-sec-h .mx-r{white-space:nowrap;flex:none}
+.maapp .mx-sec-h small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Héros : au téléphone, le bouton Chat passe sur sa propre ligne (heute-vor.png) ; au bureau, une rangée (dk-heute.png). */
+.maapp .mx-hero .mx-acts{flex-wrap:wrap}
+.maapp .mx-hero .mx-brk{flex-basis:100%;height:0}
+/* läuft : le check-in devenu « Vor Ort seit … » (.here) prend toute la rangée ; Route et Chat partagent la suivante
+   (heute-waehrend.png) — le saut de ligne ne sert que derrière deux actions (vor : check-in + Route). */
+.maapp .mx-hero .mx-acts .mx-btn.here~.mx-brk{display:none}
+/* Sur le Nachtblau du héros, le vert « läuft » est celui de l'image (point #6BCB84, « Vor Ort seit » menthe sur fond teinté). */
+.maapp .mx-hero{--mx-live:var(--mx-live-nacht)}
+.maapp .mx-hero .mx-btn.here{color:color-mix(in srgb,var(--mx-live),white 62%)}
+/* Le pas du héros de l'image : le chantier 6 px plus bas que l'heure, des boutons de 48 px, et 8 px entre deux rangées
+   d'actions — le saut de ligne (.mx-brk, une rangée vide) ne double plus l'écart. */
+.maapp .mx-hero h2{margin-bottom:6px}
+.maapp .mx-hero .mx-acts .mx-btn{height:48px}
+.maapp .mx-hero .mx-acts{row-gap:0}
+.maapp .mx-hero .mx-hp{margin-top:7px}
+/* La ligne « BEGINN IN … / HEUTE · SO., 08.11. » 2 px plus haut (heute-vor/frei.png, mesuré ligne à ligne), sans bouger le reste. */
+.maapp .mx-hero .mx-k{position:relative;top:-2px}
+/* « Josan denkt mit » (heute-*.png) : « Im Profil ansehen » est un lien DANS la phrase, à sa taille et en gras or ; sa cible
+   de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
+.maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
+.maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
+.maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
+.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
+/* Le lien Fahrgemeinschaft garde sa cible de 44 px (pouce), mais hors du flux : la ligne garde le pas des autres
+   lignes du héros (heute-*.png), au lieu de 12,6 px de plus avant elle. */
+.maapp .mx-hero .mx-meta .mx-hm{margin-block:calc((1.45em - 44px) / 2)}
+/* « Zum Plan » (et tout geste .mx-r d'un titre de carte) : même règle, la cible garde 44 px sans grandir la ligne du titre. */
+.maapp .mx-sec-h .mx-r{margin-block:calc((1.45em - 44px) / 2)}
+/* Plan (plan.png) : « Nur unbestätigte zeigen » à 19 px sous le bandeau — sa cible de 44 px reste, hors du flux au
+   téléphone ; au bureau (dk-plan.png), dans le flux (2b, A 07:59Z). */
+@media (max-width:1023px){.maapp .mx-nub .mx-lnk{margin-block:calc((1.45em - 44px) / 2)}}
+/* Plan (plan.png, barre du bas à 36 %) : une feuille FERMÉE (sous l'écran, translateY) n'a pas d'ombre — la sienne
+   (0 -10px 40px) remontait sur la barre du bas et la grisait. */
+.maapp .mx-sheet:not(.on){box-shadow:none}
+/* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
+   une zone de tap transparente (::after), hors du flux. */
+.maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
+/* Squelette d'une carte dont les sources ne sont pas toutes lues (C 11:06Z, « Für dich ») : trois barres, aucun chiffre. */
+.maapp .mx-skel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2) 0}
+.maapp .mx-skel i{display:block;height:var(--sp-7);border-radius:var(--r-s);background:var(--linie-weich)}
+.maapp [data-anker="heute.neu-in-team"]>.mx-msgs{padding:var(--sp-1) 0 0;gap:var(--sp-1);overflow:visible}.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) var(--sp-4)}
+@media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:0}}
+/* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
+   encre ; plus de carré doré quand il y a du neuf (le compte le dit). 44 px : règle du pouce (écart toléré). */
+.maapp .mx-top .nbell,.maapp .mx-top .nbell.has{width:44px;height:44px;border-radius:50%;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--tinte)}
+.maapp .mx-top .nbell:hover{transform:none;box-shadow:inset 0 0 0 1px var(--linie-stark)}
+.maapp .mx-top .nbell-badge{box-shadow:0 0 0 2px var(--grund);top:3px;right:3px;min-width:16px;height:16px;line-height:16px;padding:0 4px;font-size:var(--mx-fs-xxs)}
+/* En-tête comme l'image (heute-*.png, mesuré à la corrélation) : la ligne date / salut / cloche 6 px plus bas que la
+   palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
+   .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
+.maapp .mx-top{padding-top:16px;padding-bottom:10px}
+/* La date et le salut / le titre 1,5 px plus haut que la cloche (heute-*.png, plan.png, mesuré ligne à ligne). */
+.maapp .mx-top .mx-hi{position:relative;top:-1.5px}
+/* La date de l'en-tête dans le gris du texte (heute-*.png), pas le gris atténué. */
+.maapp .mx-top .mx-hi small{color:var(--tx-body)}
+/* Bureau (dk-*.png) : l'en-tête garde son pas d'avant (24 / 14), et pas d'avatar — « MA-13 · Profil » du panneau ouvre
+   le même menu (kopfMenu.js), aucun geste perdu. */
+@media (min-width:1024px){.maapp .mx-top{padding-top:24px;padding-bottom:14px}.maapp .mx-top .mx-avb{display:none}}
+.maapp .macontent.macontent:has(.mx-page){padding-top:0}
+/* Sombre : la nuit du jour « heute » de la semaine se confond avec les cartes sombres → liseré or. */
+[data-theme="dark"] .maapp .mx-day.today{box-shadow:inset 0 0 0 1.5px var(--mx-gold)}
+/* Casses relevées par 2b (A 05:18Z, contrôle sans seuil, 390 et 1024 px) :
+   1. Ablehnen / Noch unsicher / Bestätigen : les trois libellés ENTIERS (A 07:02Z). À 390 px ils demandent 317 px pour
+      282 (l'image elle-même coupe « Bestätigen » au bord de la carte) : à 12,5 px et au jeu serré ils tiennent sur une
+      rangée ; plus étroit (320 px), la rangée passe à la ligne — chaque bouton garde son libellé ; jamais rogné ni débord. */
+.maapp .mx-sc-a{display:flex;flex-wrap:wrap;gap:4px;padding-left:12px}
+.maapp .mx-sc-a .mx-sa{flex:1 1 auto;min-width:min-content;padding:0 1px;gap:3px;font-size:var(--mx-fs-12-5)}
+/* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub, sur la même ligne (nowrap, la puce se rogne) ;
+      sous 360 px seulement, la ligne passe à la ligne. */
+.maapp .mx-ur{flex-wrap:nowrap}
+@media (max-width:359px){.maapp .mx-ur{flex-wrap:wrap}}
+.maapp .mx-ur b{flex-wrap:wrap;min-width:0;max-width:100%}
+.maapp .mx-ur .mx-mst{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* TEAM — la mise en page de team.png / dk-team.png fait foi, les couleurs restent celles de la maison ; seules les
+   pastilles de non-lus passent au vert de statut (A 05:31Z, relevé B1-r2 ECARTS-POUR-A1.md). Les fenêtres B suivent
+   ces classes, sans classe parallèle.
+   Ligne ~77 px : avatar rond 50 px + 13,5 px dessus/dessous ; séparateur sous le texte (pas sous l'avatar). */
+.maapp .mx-trow{padding:13px 16px}
+.maapp .mx-trow+.mx-trow::before{content:"";position:absolute;left:78px;right:0;top:0;height:1px;background:var(--linie-weich)}
+.maapp .mx-trow.arch::before{content:none}
+/* Avatar : rond 50 px, teinte PLEINE de la catégorie (--c), icône claire ; initiales (LN/DI/KR/QU/EI/MA/VE) sur fond pâle. */
+.maapp .mx-cav{width:50px;height:50px;border-radius:50%;background:var(--c);color:var(--mx-auf-nacht)}
+.maapp .mx-cav svg{width:23px;height:23px}
+.maapp .mx-cav.t{background:color-mix(in srgb,var(--c) 14%,var(--flaeche));color:var(--c)}
+.maapp .mx-cav.lg{width:38px;height:38px;border-radius:50%}
+/* Texte de ligne : paliers FS_SKALA les plus proches de 17 / 15 px de l'image. */
+.maapp .mx-trow .mx-l1 b{font-size:var(--fs-xl);font-weight:var(--fw-stark)}
+.maapp .mx-trow .mx-l2 span{font-size:var(--fs-lg)}
+/* Pastilles de non-lus : vert de statut. */
+.maapp .mx-ub{background:var(--st-ok)}
+/* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
+.maapp .mx-tseg{display:flex;gap:8px;padding:0;background:none;border-radius:0;overflow-x:auto}
+.maapp .mx-tseg button{flex:none;height:40px;padding:0 14px;border-radius:999px;background:var(--linie-weich);color:var(--tx-body)}
+.maapp .mx-tseg button[aria-pressed="true"]{background:var(--akzent-weich);color:var(--tinte);box-shadow:none}
+.maapp .mx-tseg i{background:var(--st-ok)}
+/* Bureau (dk-team.png) : la colonne liste fait 421 px CSS (450 px de l'image à l'échelle 1285/1374, A 10:25Z), et l'en-tête « Team » vit au-dessus d'ELLE seule. */
+@media (min-width:1024px){
+  .maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
+  .maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);box-sizing:border-box;border-right:1px solid var(--linie)}
+}
+/* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
+   « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
+   Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
+.maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
+/* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
+.maapp .mx-num:has(.mx-cpy){padding-right:38px}
+.maapp .mx-num b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* le numéro SAP sur UNE ligne, l'icône à côté (2b, A 05:36Z) */
+.maapp .mx-scrim{z-index:45}
+.maapp .mx-sheet{z-index:46}
+/* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
+   il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
+.maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+/* Heute palette : « Josan denkt mit » est la carte de la page (heute-*.png) ; le bandeau Josan de la maison, quand il ne
+   dit QUE ce même signal (une seule phrase, pas de « +N »), ne se répète pas en bas de page. Avec d'autres phrases, il reste. */
+.maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
+/* Monde palette (DEV, data-welt posé par paletteKopf.js) : aucune image ne montre la bande Josan de fin de page. */
+html[data-welt="palette"] .maapp .jd-band-ende{display:none}
+/* Sombre (A 09:46Z, C1) : les pastilles de la barre posent un fond clair en sombre (--st-gefahr, --mx-gold-tief = or clair) ;
+   le chiffre blanc y tombait à 1,9–2,3:1. Il prend la nuit, ≥ 7:1. */
+[data-theme="dark"] .maapp .mx-bdg{color:var(--mx-nacht)}
+/* Sombre (A 09:55Z) : « Neue Benachrichtigung » (.nbell-ruf-k, styles.js:2475) lit --tx-gold (#6F5926, l'or de texte du
+   clair) : 2,6:1 sur le bandeau sombre. Dans la coque seulement, il prend l'or clair ; styles.js n'est pas touché. */
+[data-theme="dark"] .maapp .nbell-ruf-k{color:var(--ma-gold-hell)}
+/* M20 (A, inventaire MA, verdict 6s0s) : CIBLE 44 PX PARTOUT, à la souris comme au doigt, sans rien changer au dessin.
+   Chaque geste plus bas que --mx-ziel reçoit une zone de clic invisible centrée (::after), au moins --mx-ziel de haut et de
+   large : barre latérale (40), pilules Team (40), « Anträge & Belege » (40), boutons .mx-btn (37–40 : héros Team, Material),
+   « Senden » (.mx-mini / .mc-mini, 32), « Verlauf ansehen » (.mx-tkv, 19), photo du dépôt (.mx-mtu-f, 39), l'avis de
+   notification (34) ; et dans Heute / Plan : « Zum Plan », « Team öffnen » (.mx-r, 19), le lien du héros (.mx-hm, 24),
+   Vorherige / Nächste Woche (.mx-ib, 40 ; M18) ; l'avatar du bouton Menü (.mx-avb, 40 ; C 11:06Z). La zone de .mx-zu-i .mx-mini (33) est désormais celle-ci. */
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib,.mx-avb){position:relative}
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib,.mx-avb)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* Là où la zone invisible ne suffit pas, la cible devient vraie : la barre latérale (voisins serrés : la zone du suivant
+   recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
+   (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
+.maapp .mx-side nav button{min-height:var(--mx-ziel)}
+.maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
+.maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
+.maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
+/* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
+   ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
+.maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
+[data-theme="dark"] .maapp .mx-av.mx-av-f{color:var(--mx-nacht)}
+/* 08.11 A (C.rel-k4 buob) : thème Team (team.png, mvzg). Sur l'écran Team (en-tête data-tab chat/team, ou .mx-team
+   posé par B1), le héros, « Anträge & Belege », les pastilles et la pilule active lisent les jetons --mx-team-*. */
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero,.maapp .mx-team .mx-hero{background:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--mx-team-held-a) 60%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
+/* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs ; pilule inactive grise ; « Einschalten » et
+   avatars info en bleu vif, pastille et « überfällig » en rouge vif (les jetons --st-info / --st-gefahr, sous .mx-team
+   seulement) ; heure non lue verte de l'image ; icônes d'avatar pleines. Le sombre garde ses jetons. Dégradé du héros :
+   held-a (foncé) en haut à gauche → held-b. */
+html:not([data-theme="dark"]) .maapp:has(.mx-team){--grund:var(--mx-team-seite)}
+html:not([data-theme="dark"]) .maapp .mx-team{--st-info:var(--mx-team-push);--st-gefahr:var(--mx-team-rot)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}
+html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}
+.maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}
+.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
+/* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
+@media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
+`;
+console.log("collision .sm :", smFix.join(" ") || "aucune");
+for (const t of [css, druck]) if (/[`\\]|\$\{/.test(t)) throw new Error("caractère à échapper dans la palette");
+const kopf = `// ============================================================
+//  Mitarbeiter-App · feuille des composants (palette « Atelier », coord/uebergabe
+//  maquettes/palette/files). FICHIER FABRIQUÉ : ne pas retoucher à la main,
+//  relancer scripts/maquette/palette-zu-modul.cjs (les écarts à la palette y sont listés).
+//  Tout est sous .maapp, classes mx-. Eingebunden in src/styles/qualitaet.js.
+// ============================================================
+`;
+// TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les tailles et la graisse de l'IMAGE, en jetons propres à la palette,
+// définis UNE fois à la racine .maapp (charte C.rel-cets : aucun px brut dans les règles). Les --fs-* de la maison grossissent
+// sous 640 px (3xs 11 px à 390) ; l'image garde les tailles du prototype, quelle que soit la largeur.
+// Valeurs de l'image, MESURÉES : chaque élément de heute-vor.png dont le texte est le même dans l'app, rendu à
+// plusieurs tailles et comparé au pixel (scripts maquette, sonde de taille) — la table « Schrift & Form » de la palette
+// (21 px pour le salut, 25 px pour l'heure) ne correspond pas à l'image (22 et 26). L'échelle du téléphone est celle que
+// la maison rendait sous 1024 px (bloc EXT-11) ; au bureau, celle de FS_SKALA. Définies UNE fois, sur .maapp.
+const MX_FS = { "3xs": 11, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
+  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26,
+  // A 08:45Z (rouges hérités design.schrift-einheitlich) : les tailles FIXES de maHeute/stil.js et MaTeamHeld.jsx, mêmes px
+  // à toute largeur (aucun rendu ne bouge), en jetons au lieu de px bruts.
+  "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "16": 16, "17": 17, "18": 18, "20": 20, "21": 21 };
+const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), v]));
+// Les règles dont la taille mesurée n'est pas celle de leur palier.
+const GROESSE = [
+  [".maapp .mx-hero .mx-site", "16-5"], [".maapp .mx-hero .mx-meta", "13-5"], [".maapp .mx-hero .mx-k", "12-5"],
+  [".maapp .mx-sec-h h3", "xl"], [".maapp .mx-row .mx-tx b", "14-5"], [".maapp .mx-row .mx-tx small", "12-5"],
+  [".maapp .mx-grp-l", "11-5"], [".maapp .mx-btn", "15-5"],
+];
+for (const [sel, t] of GROESSE) {
+  const i = css.indexOf("\n" + sel + "{"); if (i < 0) throw new Error("règle introuvable : " + sel);
+  const j = css.indexOf("}", i); const regel = css.slice(i, j);
+  if (!/font-size:var\(--fs-[a-z0-9]+\)/.test(regel)) throw new Error("pas de taille : " + sel);
+  css = css.slice(0, i) + regel.replace(/font-size:var\(--fs-[a-z0-9]+\)/, `font-size:var(--mx-fs-${t})`) + css.slice(j);
+}
+// Bureau : le titre de page à 26 px (tokens.json « 26px ab 1024 px »), plus le palier 4xl (25 px, l'heure du héros).
+css = css.split(".maapp .mx-top .mx-hi b{font-size:var(--fs-4xl)}").join(".maapp .mx-top .mx-hi b{font-size:var(--mx-fs-26)}");
+const MX_FW_STARK = 700;   // l'image : 700 (la palette convertie l'avait passée à 800)
+css = css.split("var(--fs-").join("var(--mx-fs-").split("var(--fw-stark)").join("var(--mx-fw-stark)");
+css = `/* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
+.maapp{${Object.entries(MX_FS).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")};--mx-fw-stark:${MX_FW_STARK}}
+@media (min-width:1024px){.maapp{${Object.entries(MX_FS_BUREAU).map(([k, v]) => `--mx-fs-${k}:${v}px`).join(";")}}}
+` + css;
+fs.writeFileSync(out, kopf + "export const MA_APP_CSS = `\n" + css.trim() + "\n`;\n\n// Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).\nexport const MA_APP_DRUCK_CSS = `\n" + druck.trim() + "\n`;\n");
+console.log("coquilles corrigées :", [...korrigiert].map(([a, b]) => `${a} → ${b}`).join(" ; ") || "aucune");
+console.log("écrit", out, css.length + druck.length, "octets");

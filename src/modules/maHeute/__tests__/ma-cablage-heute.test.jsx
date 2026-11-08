@@ -57,7 +57,9 @@ describe("Heute · logique", () => {
   });
   it("⑤ Verfügbarkeit, FG, Neu in Team, Team-Summe, KW", () => {
     expect(verfuegbarkeitOffen({}, "ma-1", JETZT)).toBe(true);
-    expect(verfuegbarkeitOffen({ "ma-1": { "2026-11-20": "nein" } }, "ma-1", JETZT)).toBe(false);
+    // M2 (c) : un jour posé ne tient qu'une semaine sur trois → la rangée reste ; un jour dans chacune → plus rien.
+    expect(verfuegbarkeitOffen({ "ma-1": { "2026-11-20": "nein" } }, "ma-1", JETZT)).toBe(true);
+    expect(verfuegbarkeitOffen({ "ma-1": { "2026-11-12": "nein", "2026-11-20": "nein", "2026-11-27": "plus" } }, "ma-1", JETZT)).toBe(false);
     const fg = [{ id: "f1", status: "Bestätigt", datum: "2026-11-10", fahrer: { maId: "ma-2" }, mitfahrer: [{ maId: "ma-1" }] },
       { id: "f2", status: "Bestätigt", datum: "2026-11-11", fahrer: { maId: "ma-1" }, empfangen: { "ma-1": true } },
       { id: "f3", status: "Bestätigt", datum: "2026-11-01", fahrer: { maId: "ma-1" } }];

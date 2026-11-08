@@ -91,13 +91,26 @@ export function aufgabenRing(offen = 0, erledigt = 0) {
   return { erledigt: Number(erledigt) || 0, gesamt: n, prozent: n ? Math.round(((Number(erledigt) || 0) / n) * 100) : 100 };
 }
 
-/** Disponibilité : « pflegen » tant qu'aucun des 21 prochains jours n'a de réponse. */
-export function verfuegbarkeitOffen(verf, maId, jetzt = new Date(), tage = 21) {
+/** Disponibilité (M2, option c, A 10:54Z) : « pflegen » tant qu'UNE des trois semaines calendaires à venir (lundi–dimanche,
+ *  la semaine en cours comptée à partir d'aujourd'hui) n'a aucun jour posé. La palette montre la rangée « Verfügbarkeit
+ *  pflegen · kein Termin » dans les quatre moments de Heute, alors que le Profil (seed c1) a posé 18, 21 et 22.11 — tous
+ *  dans la même semaine : quelques jours posés ne disent pas que les trois semaines sont tenues. Les trois semaines
+ *  ont chacune au moins un jour → plus rien à pflegen. */
+export function verfuegbarkeitOffen(verf, maId, jetzt = new Date(), wochen = 3) {
   if (!maId) return false;
   const mine = verf && verf[maId];
   if (!mine || typeof mine !== "object") return true;
-  for (let i = 0; i < tage; i++) { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); if (mine[isoDay(d)]) return false; }
-  return true;
+  const t0 = new Date(jetzt); t0.setHours(12, 0, 0, 0);
+  const mo = new Date(t0); mo.setDate(t0.getDate() - ((t0.getDay() + 6) % 7));
+  for (let w = 0; w < wochen; w++) {
+    let gepflegt = false;
+    for (let i = 0; i < 7 && !gepflegt; i++) {
+      const d = new Date(mo); d.setDate(mo.getDate() + w * 7 + i);
+      if (d >= t0 && mine[isoDay(d)]) gepflegt = true;
+    }
+    if (!gepflegt) return true;
+  }
+  return false;
 }
 
 /** Ses Fahrgemeinschaften qui attendent son « Ich komme » (aujourd'hui et ensuite). */
