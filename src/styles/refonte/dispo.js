@@ -201,7 +201,9 @@ ${alle(".kf-item", "padding:12px 14px")}
    ③ La barre de la Baustelle : gestes resserrés, la barre tient sur moins de lignes, rien n'est retiré.
    ④ Téléphone : plus de feuille « ⋯ ». Früh, Spät, Nacht, Rund um die Uhr, ↑ ↓, Soll, Zwilling, Zeile et
       Baustelle sont tous visibles sous « + Schicht », au pouce (44 px). Le nom long de la Baustelle passe à la
-      ligne en entier, A-Nr. comprise, au lieu de s'enrouler dans une colonne. */
+      ligne en entier, A-Nr. comprise, au lieu de s'enrouler dans une colonne.
+   ⑤ Au bureau, le « + » d un jour vide (« Tag für diese Baustelle ») n apparaît plus seulement au survol :
+      il est toujours là, discret à l encre douce ; le survol le fonce. */
 @media screen and (min-width:621px){
 .dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:178px}
 .dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:150px}
@@ -211,6 +213,8 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .wm .wm-linien .wm-card .wm-foot{border-bottom:1px solid var(--linie-weich)}
 .dispo-plan .wm .wm-band-tun>.wm-zl-plus{padding:0 var(--sp-2)}
 .dispo-plan .wm .wm-band-tun{gap:var(--sp-1)}
+.dispo-plan .wm .wm-linien .wm-leer .wm-tag-plus{opacity:1;color:var(--tx-muted);background:transparent}
+.dispo-plan .wm .wm-linien .wm-leer:hover .wm-tag-plus,.dispo-plan .wm .wm-linien .wm-leer .wm-tag-plus:focus-visible{color:var(--tinte);background:var(--akzent-weich)}
 }
 @media screen and (min-width:621px) and (max-width:1279px){
 .dispo-plan .wm .wm-linien .wm-k1{flex-wrap:wrap;row-gap:2px}
