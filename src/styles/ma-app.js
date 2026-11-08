@@ -429,8 +429,8 @@ export const MA_APP_CSS = `
 .maapp .mx-wchart .mx-vl{font-size:var(--fs-3xs);fill:var(--tx-body);font-weight:var(--fw-text);font-family:var(--jf)}
 .maapp .mx-wleg{display:flex;gap:14px;font-size:var(--fs-xs);color:var(--tx-muted);margin-top:6px}
 .maapp .mx-wleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--akzent)}
-.maapp .mx-wleg i.pl{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--ma-gold-hell)}
-.maapp .mx-wleg i.sl{height:0;border-top:1.5px dashed var(--st-gefahr);border-radius:0;vertical-align:3px}
+.maapp .mx-wleg i.mx-pl{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--ma-gold-hell)}
+.maapp .mx-wleg i.mx-sl{height:0;border-top:1.5px dashed var(--st-gefahr);border-radius:0;vertical-align:3px}
 .maapp .mx-lead{margin:0 16px 4px;font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
 .maapp .mx-seg.sm button{padding:4px 10px;font-size:var(--fs-sm)}
 .maapp .mx-srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;position:relative;text-align:left}
@@ -440,9 +440,9 @@ export const MA_APP_CSS = `
 .maapp .mx-srow.st:hover{background:none}
 .maapp .mx-srow.dim .mx-tx b{color:var(--tx-muted)}
 .maapp .mx-srow.dim .mx-hh{color:var(--tx-muted)}
-.maapp .mx-sdt{width:44px;flex:none;display:flex;flex-direction:column}
+.maapp .mx-sdt{width:50px;flex:none;display:flex;flex-direction:column}
 .maapp .mx-sdt small{font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--tx-muted);text-transform:uppercase}
-.maapp .mx-sdt b{font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
+.maapp .mx-sdt b{white-space:nowrap;font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
 .maapp .mx-srow .mx-tx{flex:1;min-width:0}
 .maapp .mx-srow .mx-tx b{display:block;font-size:var(--fs-lg);font-weight:var(--fw-text)}
 .maapp .mx-srow .mx-tx small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -458,16 +458,16 @@ export const MA_APP_CSS = `
 .maapp .mx-ur .mx-mst{font-size:var(--fs-xxs)}
 .maapp .mx-ubar{height:8px;border-radius:4px;background:var(--st-ok-fl);display:flex;overflow:hidden}
 .maapp .mx-ubar i{display:block;height:100%;background:var(--akzent)}
-.maapp .mx-ubar i.pl{background:var(--ma-gold-hell)}
+.maapp .mx-ubar i.mx-pl{background:var(--ma-gold-hell)}
 .maapp .mx-hint2{margin:2px 0 4px;font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
 .maapp .mx-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .maapp .mx-cmp div{padding:10px 12px;border-radius:13px;background:var(--grund)}
-.maapp .mx-cmp div.on{background:var(--mx-nacht);color:var(--mx-auf-nacht)}
+.maapp .mx-cmp div.mx-on{background:var(--mx-nacht);color:var(--mx-auf-nacht)}
 .maapp .mx-cmp small{display:block;font-size:var(--fs-xs);font-weight:var(--fw-text);text-transform:uppercase;letter-spacing:.05em;color:var(--tx-muted)}
-.maapp .mx-cmp div.on small{color:var(--ma-gold-hell)}
+.maapp .mx-cmp div.mx-on small{color:var(--ma-gold-hell)}
 .maapp .mx-cmp b{display:block;font-size:var(--fs-2xl);font-variant-numeric:tabular-nums}
 .maapp .mx-cmp span{display:block;font-size:var(--fs-sm);color:var(--tx-muted)}
-.maapp .mx-cmp div.on span{color:var(--nacht-dunst)}
+.maapp .mx-cmp div.mx-on span{color:var(--nacht-dunst)}
 
 /* ---------- Team ---------- */
 .maapp .mx-tph{display:flex;flex-direction:column;min-height:100%}
@@ -629,7 +629,7 @@ export const MA_APP_CSS = `
 .maapp .mx-row .mx-tx small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);margin-top:1px}
 .maapp .mx-tkwk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 16px 8px}
 .maapp .mx-tkwk>div{background:var(--grund);border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--linie-weich)}
-.maapp .mx-tkwk>div.on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mx-tkwk>div.mx-on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
 .maapp .mx-tkwk small{display:block;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
 .maapp .mx-tkwk .mx-on small{color:var(--ma-gold-hell)}
 .maapp .mx-tkwk b{display:block;font-size:var(--fs-xl);font-weight:var(--fw-stark);margin-top:2px;font-variant-numeric:tabular-nums}
@@ -649,16 +649,16 @@ export const MA_APP_CSS = `
 .maapp .mx-tkc small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);margin-top:2px}
 .maapp .mx-tkc-n{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
 .maapp .mx-tkc-n i{font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--tx-body);display:inline-flex;gap:4px;align-items:center}
-.maapp .mx-tkc-n i.g{color:var(--st-ok)}
-.maapp .mx-tkc-n i.r{color:var(--st-gefahr)}
+.maapp .mx-tkc-n i.mx-g{color:var(--st-ok)}
+.maapp .mx-tkc-n i.mx-r{color:var(--st-gefahr)}
 .maapp .mx-tkc-n svg{width:13px;height:13px}
 .maapp .mx-tkc-x{display:block;margin-top:6px;font-size:var(--fs-sm);color:var(--st-gefahr)}
 .maapp .mx-tkc .mx-chev{width:18px;height:18px;color:var(--tx-muted);transform:rotate(-90deg);margin-top:10px;flex:none}
 .maapp .mx-mst.b{background:var(--mx-info-fl);color:var(--st-info)}
 .maapp .mx-tkk{display:flex;flex-direction:column;gap:4px;padding:4px 16px 8px}
 .maapp .mx-tkk b{font-size:var(--fs-4xl);font-weight:var(--fw-stark);font-variant-numeric:tabular-nums}
-.maapp .mx-tkk b.r{color:var(--st-gefahr)}
-.maapp .mx-tkk b.g{color:var(--st-ok)}
+.maapp .mx-tkk b.mx-r{color:var(--st-gefahr)}
+.maapp .mx-tkk b.mx-g{color:var(--st-ok)}
 .maapp .mx-tkk span{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
 .maapp .mx-tkv{margin:0 16px 12px;font-size:var(--fs-md);font-weight:var(--fw-text);color:var(--mx-gold-tief)}
 .maapp b.neg{color:var(--st-gefahr);font-variant-numeric:tabular-nums}
@@ -684,8 +684,8 @@ export const MA_APP_CSS = `
 .maapp .mx-nk-fz{display:flex;flex-direction:column;gap:6px}
 .maapp .mx-nk-sh button{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 12px;border-radius:14px;background:var(--flaeche);box-shadow:inset 0 0 0 1.5px var(--linie)}
 .maapp .mx-nk-fz button{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 12px;border-radius:14px;background:var(--flaeche);box-shadow:inset 0 0 0 1.5px var(--linie)}
-.maapp .mx-nk-sh button.on{box-shadow:inset 0 0 0 2px var(--akzent);background:var(--akzent-weich)}
-.maapp .mx-nk-fz button.on{box-shadow:inset 0 0 0 2px var(--akzent);background:var(--akzent-weich)}
+.maapp .mx-nk-sh button.mx-on{box-shadow:inset 0 0 0 2px var(--akzent);background:var(--akzent-weich)}
+.maapp .mx-nk-fz button.mx-on{box-shadow:inset 0 0 0 2px var(--akzent);background:var(--akzent-weich)}
 .maapp .mx-nk-sh button.dis{opacity:.55}
 .maapp .mx-nk-fz button.dis{opacity:.55}
 .maapp .mx-nk-sh .mx-r{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--linie);flex:none;margin-top:1px}
@@ -702,7 +702,7 @@ export const MA_APP_CSS = `
 .maapp .mx-nk-fz em{font-style:normal;font-size:var(--fs-xs);color:var(--mx-gold-tief);font-weight:var(--fw-text)}
 .maapp .mx-nk-bes{display:flex;flex-wrap:wrap;gap:6px}
 .maapp .mx-nk-bes button{height:38px;padding:0 14px;border-radius:999px;background:var(--flaeche);box-shadow:inset 0 0 0 1.5px var(--linie);font-size:var(--fs-md);font-weight:500;color:var(--tinte)}
-.maapp .mx-nk-bes button.on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mx-nk-bes button.mx-on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
 .maapp .mx-nk-h{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
 .maapp .mx-nk-ad{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:-6px}
 .maapp .mx-lnk{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--mx-gold-tief);padding:2px 0}
@@ -816,23 +816,23 @@ export const MA_APP_CSS = `
 .maapp .mx-tkwk button{position:relative;display:block;width:100%;text-align:left;cursor:pointer;background:var(--grund);border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--linie-weich);transition:box-shadow .15s,transform .1s;color:inherit}
 .maapp .mx-tkwk button:hover{box-shadow:inset 0 0 0 1.5px var(--akzent)}
 .maapp .mx-tkwk button:active{transform:scale(.98)}
-.maapp .mx-tkwk button.on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
-.maapp .mx-tkwk button.on small{color:var(--ma-gold-hell)}
-.maapp .mx-tkwk button.on span{color:var(--nacht-dunst)}
-.maapp .mx-tkwk button.on.neg b{color:var(--mx-rot-nacht)}
+.maapp .mx-tkwk button.mx-on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mx-tkwk button.mx-on small{color:var(--ma-gold-hell)}
+.maapp .mx-tkwk button.mx-on span{color:var(--nacht-dunst)}
+.maapp .mx-tkwk button.mx-on.neg b{color:var(--mx-rot-nacht)}
 .maapp .mx-tkwk button small{display:block;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
 .maapp .mx-tkwk button b{display:block;font-size:var(--fs-xl);font-weight:var(--fw-stark);margin-top:2px;font-variant-numeric:tabular-nums}
 .maapp .mx-tkwk button span{display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
 .maapp .mx-tkwk button:last-child{grid-column:1/-1}
 .maapp .mx-tkwk .mx-i{position:absolute;top:11px;right:10px;width:13px;height:13px;color:var(--tx-muted);opacity:.6}
-.maapp button.tkk{width:100%;text-align:left;cursor:pointer;background:none;color:inherit;border-radius:12px}
-.maapp button.tkk:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.maapp button.mx-tkk{width:100%;text-align:left;cursor:pointer;background:none;color:inherit;border-radius:12px}
+.maapp button.mx-tkk:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .maapp .mx-tkk.big{padding:4px 0 10px}
 .maapp .mx-tkk.big b{font-size:var(--fs-5xl)}
 .maapp .mx-wk-f{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .maapp .mx-wk-f>div{flex:1;min-width:0;background:var(--grund);border-radius:12px;padding:8px 10px;box-shadow:inset 0 0 0 1px var(--linie-weich)}
-.maapp .mx-wk-f>div.on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
-.maapp .mx-wk-f>div.on small{color:var(--ma-gold-hell)}
+.maapp .mx-wk-f>div.mx-on{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mx-wk-f>div.mx-on small{color:var(--ma-gold-hell)}
 .maapp .mx-wk-f small{display:block;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
 .maapp .mx-wk-f b{font-size:var(--fs-lg);font-variant-numeric:tabular-nums;white-space:nowrap}
 .maapp .mx-wk-f>div.neg b{color:var(--st-gefahr)}
@@ -852,14 +852,14 @@ export const MA_APP_CSS = `
 .maapp .mx-row .mx-amt{font-variant-numeric:tabular-nums;font-size:var(--fs-lg);white-space:nowrap}
 .maapp .mx-row .mx-amt.neg{color:var(--st-gefahr)}
 .maapp .mx-row .mx-amt.pos{color:var(--st-ok)}
-.maapp button.mst{cursor:pointer;border:0}
+.maapp button.mx-mst{cursor:pointer;border:0}
 .maapp .mx-mtu-g button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--flaeche);border-radius:12px;padding:8px 10px;cursor:pointer;color:inherit;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
 .maapp .mx-mtu-g button:hover{box-shadow:inset 0 0 0 1.5px var(--akzent)}
 .maapp .mx-mtu-g button small{display:block;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:var(--fw-text)}
 .maapp .mx-mtu-g button b{display:block;font-size:var(--fs-md);font-weight:var(--fw-text);margin-top:1px}
 .maapp .mx-mtu-g button span{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:6px;font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--mx-gold-tief)}
 .maapp .mx-mtu-g button span svg{width:13px;height:13px}
-.maapp .mx-mtc-m i.due{color:var(--st-warn);font-weight:var(--fw-text)}
+.maapp .mx-mtc-m i.mx-due{color:var(--st-warn);font-weight:var(--fw-text)}
 .maapp .mx-mtc-m i.abh{color:var(--st-info);font-weight:var(--fw-text)}
 .maapp .mx-mt-ph{margin:0;border-radius:16px;overflow:hidden;background:var(--mx-nacht);box-shadow:var(--sh-2)}
 .maapp .mx-mt-ph svg{display:block;width:100%;height:auto}
@@ -956,7 +956,7 @@ export const MA_APP_CSS = `
 .maapp .mx-offb.on{background:var(--st-ok-fl);color:var(--st-ok)}
 .maapp .mx-offb button{margin-left:auto;height:32px;padding:0 12px;border-radius:10px;background:var(--mx-nacht);color:var(--mx-auf-nacht);font-weight:var(--fw-text)}
 .maapp .mx-hero .mx-meta .mx-hm{font:inherit;color:inherit;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.maapp a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.maapp a.mx-btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
 .maapp .mx-nub{display:flex;justify-content:flex-end;margin:-4px 2px 6px}
 .maapp .mx-mini.red{background:var(--st-gefahr-fl);color:var(--st-gefahr);box-shadow:none}
 .maapp .mx-sh-f .mx-btn.on{background:var(--st-warn-fl);color:var(--st-warn)}
@@ -1005,8 +1005,8 @@ export const MA_APP_CSS = `
 .maapp .mx-st-c .mx-fld{width:100%;text-align:left}
 .maapp .mx-st-dots{display:flex;justify-content:center;gap:6px}
 .maapp .mx-st-dots i{width:7px;height:7px;border-radius:50%;background:var(--linie)}
-.maapp .mx-st-dots i.on{background:var(--mx-nacht);width:18px;border-radius:4px}
-.maapp i.lab{display:inline-block;font-style:normal;font-size:var(--fs-xxs);font-weight:var(--fw-stark);letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--st-warn-fl);color:var(--st-warn);margin-right:4px}
+.maapp .mx-st-dots i.mx-on{background:var(--mx-nacht);width:18px;border-radius:4px}
+.maapp i.mx-lab{display:inline-block;font-style:normal;font-size:var(--fs-xxs);font-weight:var(--fw-stark);letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--st-warn-fl);color:var(--st-warn);margin-right:4px}
 .maapp .mx-seg.full{display:flex;width:100%}
 .maapp .mx-seg.full button{flex:1}
 .maapp .mx-sh-f>.mx-btn{min-width:0;white-space:normal;line-height:1.15;text-align:center}

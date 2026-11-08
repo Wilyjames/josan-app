@@ -4,7 +4,9 @@
 // 08.11.2026 (B1, ajout) : `stil` facultatif — un module de style de plus (ex. le CSS converti d'un écran).
 import { createRoot } from "react-dom/client";
 import { css } from "../../src/styles.js";
-export async function monte(chemin, stil = null, props = {}) {
+export async function monte(chemin, a = null, b = {}) {
+  // monte(chemin, props) (A1) ou monte(chemin, "/src/…css", props) (B1, --stil)
+  const stil = typeof a === "string" ? a : null, props = typeof a === "string" ? b || {} : a || {};
   if (stil) await import(/* @vite-ignore */ stil);
   const m = await import(/* @vite-ignore */ chemin);
   const st = document.createElement("style"); st.textContent = css + "html,body{margin:0;font-family:var(--jf)}"; /* comme index.html */ document.head.appendChild(st);
