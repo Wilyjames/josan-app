@@ -73,8 +73,35 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
       const n = (wirkt(lies(f)).match(FAUTE) || []).length;
       if (n) funde[f] = n;
     }
-    expect(funde).toEqual(HISTORISCH);
+    expect(funde).toEqual({ ...HISTORISCH, ...Object.fromEntries(Object.entries(ERSETZT).map(([d, e]) => [d, e.zeilen])) });
   });
+});
+
+// 08.11.2026 (B.sondes, rouge relevé par B.rouges) — 20261108250800_waechter_uk_bedarf.sql:132 (ebafaaf3ce,
+// B.k5) porte `(p::timestamp)::date` dans public._uk_js_berlin_tag : une heure MURALE sans décalage, que
+// dates.js lit à Berlin — juste, mais sous le motif interdit. Migration posée : elle ne se réécrit pas.
+// La ligne est REMPLACÉE par une redéfinition qui dit le fuseau sans changer la réponse
+// (20261108990000_provisoire_…, numéro provisoire demandé à A). Le banc ne l'excuse pas : il exige que la
+// DERNIÈRE définition de la fonction soit celle-là, sans la faute, et identique à sa source à cette ligne près.
+const UK_BERLIN = DATEIEN.find((f) => /_uk_berlin_tag_wanduhr\.sql$/.test(f));
+const ERSETZT = Object.freeze({
+  "20261108250800_waechter_uk_bedarf.sql": { zeilen: 1, funktion: "_uk_js_berlin_tag", durch: UK_BERLIN },
+});
+describe("K14 ① bis · une ligne historique remplacée l'est par la DERNIÈRE définition de sa fonction", () => {
+  for (const [datei, e] of Object.entries(ERSETZT)) {
+    it(`${datei} · ${e.funktion} : redéfinie en dernier sans instant tiré en jour, à une ligne près`, () => {
+      expect(e.durch, "la migration de remplacement existe").toBeTruthy();
+      expect(letzteDefinition(e.funktion)).toBe(e.durch);
+      const neu = koerper(e.durch, e.funktion); const alt = koerper(datei, e.funktion);
+      expect(wirkt(neu.join("\n")).match(FAUTE)).toBeNull();
+      expect((wirkt(alt.join("\n")).match(FAUTE) || []).length).toBe(e.zeilen);
+      expect(neu.length).toBe(alt.length);
+      const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i !== null);
+      expect(anders).toHaveLength(1);
+      expect(alt[anders[0]]).toMatch(FAUTE);
+      expect(neu[anders[0]]).toContain("at time zone 'Europe/Berlin') at time zone 'Europe/Berlin')::date");
+    });
+  }
 });
 
 // 22.10.2026 — CPU 2210 : plan_woche_schreiben est LEGITIMEMENT redéfinie par
