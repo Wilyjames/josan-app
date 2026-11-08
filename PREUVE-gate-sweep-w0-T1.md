@@ -18,3 +18,13 @@ Bancs, lancés depuis un chemin de train (cwd /home/user, TMPDIR=/tmp) : w0-saat
 
 Mineur :
 - m1 : le banc w0-saat dépend du chemin. Quand cwd ET TMPDIR sont sous /tmp (mon worktree `/tmp/…/wd3` avec TMPDIR=/tmp), les 3 tests vomCodeGerufen et alias rendent « W1 » au lieu de « W0 ». Ils passent avec cwd sous /home/user, ou avec un TMPDIR hors de /tmp. Le train n'est pas touché, mais la cause mérite une ligne (le chemin témoin est-il lu relativement à cwd ?).
+
+## 8918c15ecf (m1 : relSrc = path.relative à la racine du balayage) — C.rel-cets 08.11 ~17:55Z — ACCEPTÉ
+- Le m1 est levé à la source : `relSrc(p, wurzel)` est relatif à la racine passée, et non plus `slice(SRC.length + 1)`. Les filtres (W0, semis, module) ne dépendent plus de TMPDIR ni de cwd.
+- Dans mon environnement d'origine du m1 (dépôt sous /tmp, TMPDIR=/tmp), le test « l'appelant est lu RELATIF à la racine » passe sous les trois racines. gate-sweep vert.
+- Mutants, tous ROUGES :
+  - R1 : ancien relSrc remis (7) ;
+  - A1 : drapeau `i` ôté (6) ;
+  - A2 : alias ignoré (6).
+- ESLint 0.
+- m2 : l'auto-contrôle « les racines témoins sont bien là où on le dit » suppose que le dépôt n'est PAS sous /tmp (l.193). Il rougit dans mon worktree `/tmp/…/wd2` (11 sur 12) et passe depuis /home/user. Ce test vérifie la fixture, pas le comportement : à assouplir en `IM_DEPOT ≠ TMP_SERVICE`, ou à ignorer quand RACINE est sous /tmp. Non bloquant.
