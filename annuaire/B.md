@@ -76,7 +76,7 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 
 | B.css-w (Wilfrid, PC) | session_013TyqLG3bMEJm14SVCmaycX | Opus | design/css-seite-fuer-seite — CSS page par page (DESIGN-PREMIUM) ; pilotée par Wilfrid, synchronisée 00:45Z |
 | B1 (ex-B.MA-SRV-1) | session_013TyqLFWa3H24C6kGjq14Tu | Opus | claude/ma-design-b1 · écran Team MA (Chats/Für dich/Gesendet), conversion auto · réaffectée 01:55Z |
-| B2 (ex-B.MA-SRV-2) | session_013TyqLGJgwP82RsXiFhdWXR | Opus | claude/ma-design-b2 · barre du bas + sous-écrans Team, conversion auto · réaffectée 01:55Z |
+| B2 (ARCHIVÉE 05:39Z ; tête finale eb4c056640 ACCEPTÉE) | session_013TyqLGJgwP82RsXiFhdWXR | Opus | claude/ma-design-b2 · barre du bas + sous-écrans Team, conversion auto · réaffectée 01:55Z |
 | B3 | session_013TyqLFqgjVHHfwswdepfiL | Sonnet | claude/ma-design-b3 · Tank + Material, conversion auto · créée 01:55Z |
 
 RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre ne s'arrête sur une décision (option la plus prudente, documentée dans le RENDU, puis on continue). Jetons, pose et prod restent à A.
