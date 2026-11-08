@@ -24,7 +24,9 @@
 @media (max-width:63.9375em){.maapp .mx-team.mx-team-sakra,.maapp .mx-team.mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-bottom:env(safe-area-inset-bottom)}}
 .maapp .mx-team-sakra .mx-bm,.maapp .mx-team-gruppe .mx-bm{max-width:min(86%,var(--mx-team-liste-b))}
 /* B1-r8 (C.rel-css r1ic) · cibles tactiles : Zurück / Info (.mx-ib0 38) et « Gelesen & verstanden » (.mx-btn.sm 36) passent à --tap (44). */
-.maapp .mx-team-sakra .mx-ib0,.maapp .mx-team-gruppe .mx-ib0,.maapp .mx-team-brett .mx-ib0{width:var(--tap);height:var(--tap)}
+/* FIX-TEAM (recette APRÈS-A, boîte ≥ 44 × 44) : les fils de B1 aussi — Baustelle (.mx-team-fil : Zurück, Alle Funktionen,
+   Anhängen) et Disposition (.mx-team-dispo : Zurück), 38 → 44 de large. La zone grandit, l'icône (20 × 20) non. */
+.maapp .mx-team-sakra .mx-ib0,.maapp .mx-team-gruppe .mx-ib0,.maapp .mx-team-brett .mx-ib0,.maapp .mx-team-fil .mx-ib0,.maapp .mx-team-dispo .mx-ib0{width:var(--tap);height:var(--tap)}
 .maapp .mx-team-gruppe .mx-btn.sm,.maapp .mx-team-brett .mx-btn.sm{height:var(--tap)}
 /* B1-r8 · bureau : le fil gagne un fond de surface (les bulles --flaeche ne sont plus blanc sur blanc) et la barre Nachricht colle au bas du panneau
    (le padding-bas de .mx-team, fait pour la page, la laissait à mi-hauteur) ; l'en-tête garde le filet de la palette. */
