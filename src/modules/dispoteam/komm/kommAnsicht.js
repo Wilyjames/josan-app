@@ -12,7 +12,9 @@
 
 /** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Wilfrid,
  *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
-export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-av-${i})`));
+// KOMM-DESIGN-9 (A 11:18Z, contraste ≥ 4,5:1) : --km-av-* = la même teinte assombrie juste assez sous l'initiale blanche, posée dans les
+// rubriques seulement (kommRubriken.css, .km-rubrik) ; ailleurs, la couleur de la palette.
+export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--km-av-${i},var(--tm-av-${i}))`));
 export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-name-${i})`));
 /** Les fonds des avatars de groupe (cav de la maquette). */
 export const GRP = Object.freeze({"alle": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "brett": "color-mix(in srgb,var(--flaeche) 5%,var(--lila))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});

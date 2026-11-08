@@ -14,20 +14,22 @@ export function Menue({ anker, punkte, onZu, label = "Menü" }) {
     const m = ref.current; if (!m || !anker) return;
     setPos(menuPlatz(anker.getBoundingClientRect(), m.offsetWidth, m.offsetHeight, window.innerWidth, window.innerHeight));
   }, [anker]);
+  // KOMM-10 (v10.ladewache-echter-geste ⑦) : plus d'écouteur global sur le pointeur — un fond transparent SOUS le menu (React) prend le
+  // geste hors du menu et le referme (l'ancre comprise : un 2e toucher sur ⋮ ferme). Échap reste au clavier.
   useEffect(() => {
-    const weg = (e) => { if (ref.current && !ref.current.contains(e.target) && !(anker && anker.contains(e.target))) onZu(); };
     const esc = (e) => { if (e.key === "Escape") onZu(); };
-    document.addEventListener("pointerdown", weg, true);
     document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("pointerdown", weg, true); document.removeEventListener("keydown", esc); };
-  }, [anker, onZu]);
+    return () => document.removeEventListener("keydown", esc);
+  }, [onZu]);
   return (
+    <>
+    <div className="km-pop-schirm" aria-hidden="true" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); onZu(); }} />
     <div className="menu km-pop" role="menu" aria-label={tt(label)} ref={ref} data-pos={pos ? "1" : undefined}
       style={pos ? { "--km-mx": pos.x + "px", "--km-my": pos.y + "px" } : undefined}>
       {punkte.map((p) => (
         <button key={p.k} type="button" role="menuitem" className={p.gefahr ? "danger" : undefined} data-anker={"team.menue." + p.k}
           onClick={(e) => { e.stopPropagation(); onZu(); p.tun(); }}><Ic n={p.i} />{tt(p.l)}</button>))}
-    </div>);
+    </div></>);
 }
 
 function Markiert({ text, q }) {
