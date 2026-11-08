@@ -3,7 +3,7 @@ const [, , tab, w, out, dpr = String(530/390)] = process.argv;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: 900 }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin" });
   await p.clock.setFixedTime(new Date("2026-11-09T09:00:00Z"));
-  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error" || /B3FRAG/.test(m.text())) errs.push(m.text().slice(0, 160)); });
+  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error" || /seedPalette/.test(m.text()) || /B3FRAG/.test(m.text())) errs.push(m.text().slice(0, 160)); });
   await p.addInitScript(() => { window.__B3DBG = 1; });
   await p.goto("http://localhost:5173/?dev=ma&welt=palette&mid=ma-13", { waitUntil: "networkidle" }).catch((e) => console.log(e.message));
   await p.waitForTimeout(5500);

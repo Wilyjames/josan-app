@@ -1,6 +1,6 @@
 // B3 · données de démonstration LOCALES (?dev=ma, mode démo) = celles des images de la palette de Wilfrid
 // (maquettes/palette/ecrans/tank.png). Écrites par les magasins du dépôt (state:fuelreq), jamais par un SQL.
-import { sSet, setDemo } from "../../lib/storage.js";
+import { sSet, sGet, setDemo } from "../../lib/storage.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 
 const MA = "ma-13";
@@ -65,6 +65,14 @@ export async function seedMaterial() {
 export const DEMO_START = "Lindenallee 8, 67346 Speyer";
 export const DEMO_PREIS = 1.85;
 
+/** Le véhicule de l'image (XX-JB 107, 9,5 l/100 km) est celui de MA-13 : useVerbrauchsWochen le choisit par mitarbeiterId.
+ *  La Zuordnung exige un Führerschein : une fiche de démonstration est posée dans le magasin Fuhrpark (démo seulement). */
+async function fahrzeugMa13(fuhrparkRepository, FUHRPARK_KEY, fz) {
+  const S = (await sGet(FUHRPARK_KEY, null)) || {};
+  await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [MA]: { nummer: "DEMO-0001", gueltigBis: "2030-01-01" } } });
+  await fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: MA, mitarbeiterName: "MA-13", akteur: "demo", rolle: "master" });
+}
+
 /** Meine Woche (Tank) : une Schicht « Du fährst » cette semaine, 76 km aller, 9,5 l/100 km, 1,85 €/l, tolérance 5 % → 152 km · 28,05 €. */
 export async function seedWoche() {
   const { planungRepository } = await import("../../data/repositories/planung.js");
@@ -84,7 +92,8 @@ export async function seedWoche() {
   await planungRepository.writeWeek(tag, week);
   await planungRepository.writeIndex([tag]);
   await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU }, { km: 76, lage: "berechnet", quelle: "demo", am: iso }) });
-  await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });
+  const fz = await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });
+  { const { FUHRPARK_KEY } = await import("../fuhrpark/repository.js"); await fahrzeugMa13(fuhrparkRepository, FUHRPARK_KEY, fz).catch((e) => console.error("seedPalette.maB3 fuhrpark", e && e.message)); }
   await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 5, akteur: "demo", rolle: "master" });
   return tag;
 }
@@ -117,7 +126,8 @@ export default function maB3Fragment(welt, h) {
     const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
     await set(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU_PALETTE }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
     const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
-    await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" }).catch(() => {});
+    const fz = await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });
+    { const { FUHRPARK_KEY } = await import("../fuhrpark/repository.js"); await fahrzeugMa13(fuhrparkRepository, FUHRPARK_KEY, fz).catch((e) => console.error("seedPalette.maB3 fuhrpark", e && e.message)); }
     const { queryClient } = await import("../../data/queryClient.js"); await queryClient.invalidateQueries();   // les écrans déjà montés relisent
   })().catch((e) => console.error("seedPalette.maB3", e && e.message)), 2000);
 }
