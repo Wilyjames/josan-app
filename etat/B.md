@@ -1089,3 +1089,7 @@
 - 260100 ACCEPTÉ (hr7h), pose après 250300. B.k7-r fusionne 3b406fa50c.
 - Style MA = 6f72c5f69e + c716bb694a (reset sous :where), diffusé à B1-r, B2, B3.
 - B2 RENDU 19e2fd863e → C.rel-css + A. B.dispo : jeton App.jsx + styles.js demandé, lignes vidées, invariants tenus.
+
+## 04:10Z (veille horaire)
+- Fenêtres actives : B1-r (câblage des Chats ; outil corrigé 9f88ad7b2b), B2 (sous-écrans Team), B3 (monté, extension de jeton L636/L739/L21467 demandée à A), B.k5 (fest() = serveur, puis 250100/250200 sur 3b406fa50c), B.k7-r (au repos, fusion 3b406fa50c et 240500), B.ma2 (BLOQUÉ sur la question de la fusion : réponse OUI envoyée en now), B.ma3 (b78f3e47d6 en verdict chez C.rel-cets), B.dispo (jeton App.jsx + styles.js).
+- Déclencheurs : un seul « Bus B 8 min » (04:13Z) et la veille horaire. Aucun rappel de fenêtre.
