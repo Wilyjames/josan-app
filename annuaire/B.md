@@ -133,3 +133,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B1-r9 (OUVERTE 15:44Z, Opus) | session_013TyqLFBRs3cGDGvdp5jCsG | ma-design-b1 tête finale : coque, 4 mutants SSR, Ich bin da, L20005, barrel, ma.team, r35, 484 | claude/ma-design-b1 depuis 1af9e16fff | k4, css, cets, dt, aud |
 | B.reseau (OUVERTE 15:48Z, Opus) | session_013TyqLJN7PHiuQG5iqGTH21 | URGENT palette → *.supabase.co : appelants + banc réseau ; r25-r26 ⑥ instable | coord/b-palette-reseau depuis b407 | cets, aud-droits |
 | B.fin16 (OUVERTE 15:49Z, Sonnet) | session_013TyqLH22cQNodZz9FVAEXz | FINITIONS 16 Bestaetigen → mx-sheet dans .maapp | coord/b-fin16-bestaetigen depuis b407 | css, k4 |
+| B3-r2 (ARCHIVÉE 15:53Z, RECYCLE 38c355cba4 ; code 58a48bc739) | session_013TyqLFQG2Hw89rVQJ9yLfy | ma-design-b3 | | |
+| B3-r3 (OUVERTE 15:52Z, Sonnet) | session_013TyqLEA2k2AJocetT7J11v | semis Material/Fuhrpark, FINITIONS 8/9/15/17/21/22/28/42/46, p1 Material | claude/ma-design-b3 depuis 38c355cba4 | k4, css, css2, cets |
+| B.c1-h (ARCHIVÉE 15:53Z, RECYCLE c1 c19908d464 / c2 582da6f3af) | session_013TyqLEX7zoxMs2QxUQDf3m | Profil | | |
+| B.c1-i (OUVERTE 15:52Z, Opus) | session_013TyqLG3hYkApFMHKN6udfs | train-r35, mq2-urlaub, FINITIONS 13/14/18/25/35 | claude/ma-design-c1 et c2 depuis c199/582d | k4, css2, cets2, aud |
