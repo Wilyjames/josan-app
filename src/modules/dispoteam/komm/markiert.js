@@ -7,6 +7,7 @@
 // ============================================================
 import { kommWelt } from "../../../lib/demo/kommWelt.js";
 import { nurAnsicht } from "../kommServer.js";
+import { GRUPPE_ID } from "../gruppe.js";
 
 export const MARKIERT_QUELLEN = Object.freeze(["gruppe", "alle", "dispo_gruppe", "dm"]);
 
@@ -63,3 +64,39 @@ export function markiertZeile(z, zeit = (t) => t) {
   return { key: (z && z.quelle) + ":" + (z && z.id), kopf: [n && n.wer, ort, n && n.ts ? zeit(n.ts) : ""].filter(Boolean).join(" · "),
     text: z && z.verfuegbar && n ? n.text || "" : "Nachricht nicht mehr verfügbar", weg: !(z && z.verfuegbar && n) };
 }
+
+/** La source d'un message, à sa FORME (contrats _vertrag.js) : fil Alle (team_alle_lesen : `seite`), groupe Team (GRUPPE_NACHRICHT :
+ *  `am` + `bestaetigung`), Ganzes Team (gruppe.js : `gruppe` = GRUPPE_ID ; brut FADEN_NACHRICHT : `von` + `inhalt`), DM (state:dispomsgs : `from` + `to`). Termin, Umfrage
+ *  ou forme inconnue : null (pas d'entrée « Markieren »). */
+export function markiertQuelle(roh) {
+  if (!roh || typeof roh !== "object" || !roh.id || typeof roh.id !== "string") return null;
+  if ("seite" in roh) return "alle";
+  if ("am" in roh && "bestaetigung" in roh) return "gruppe";
+  if (roh.gruppe === GRUPPE_ID || ("von" in roh && "inhalt" in roh)) return "dispo_gruppe";   // Ganzes Team : remappé par gruppe.js
+  if ("from" in roh && Array.isArray(roh.to)) return "dm";
+  return null;
+}
+/** Ce que la liste montre d'un message qu'on vient de marquer (monde komm ; le serveur le relit lui-même). */
+export function markiertNachricht(roh) {
+  const i = roh && roh.inhalt;
+  const text = (roh && (roh.text || (i && typeof i === "object" ? i.text : i))) || "";
+  return { wer: (roh && (roh.wer || roh.fromName || roh.von_name)) || "", ts: (roh && (roh.ts || roh.am)) || "", text: String(text), ort: null };
+}
+
+// Les marques connues de CET écran (lues une fois, tenues à jour par les gestes) — pour dire « Markieren » ou « Markierung entfernen ».
+let bekannt = null;
+const schluessel = (q, id) => q + ":" + id;
+export async function markiertBekannt(o) {
+  if (nurAnsicht(o)) return new Set();
+  if (!bekannt) bekannt = markiertServer.lesen(o).then((l) => new Set((l || []).map((z) => schluessel(z.quelle, z.id))), () => new Set());
+  return bekannt;
+}
+export async function markiertUmschalten(roh, an, o) {
+  const q = markiertQuelle(roh);
+  if (!q || nurAnsicht(o)) return null;
+  const r = an ? await markiertServer.markieren(q, roh.id, markiertNachricht(roh), o) : await markiertServer.entmarkieren(q, roh.id, o);
+  const s = await markiertBekannt(o);
+  if (an) s.add(schluessel(q, roh.id)); else s.delete(schluessel(q, roh.id));
+  return r;
+}
+export const _bekanntVergessen = () => { bekannt = null; };

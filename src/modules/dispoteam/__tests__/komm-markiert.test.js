@@ -8,9 +8,9 @@ vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpc(...a).th
 let welt = null;
 vi.mock("../../../lib/demo/kommWelt.js", () => ({ kommWelt: () => welt }));
 
-const { markiertServer, markiertZeile, MARKIERT_QUELLEN, _demoVergessen } = await import("../komm/markiert.js");
+const { markiertServer, markiertZeile, MARKIERT_QUELLEN, _demoVergessen, markiertQuelle, markiertUmschalten, markiertBekannt, _bekanntVergessen } = await import("../komm/markiert.js");
 
-beforeEach(() => { rpc.mockClear(); welt = null; _demoVergessen(); });
+beforeEach(() => { rpc.mockClear(); welt = null; _demoVergessen(); _bekanntVergessen(); });
 
 describe("B5 · markiertServer", () => {
   it("contrat : mêmes RPC et mêmes sources que _vertrag.js MARKIERT", () => {
@@ -52,5 +52,33 @@ describe("B5 · markiertServer", () => {
     const src = readFileSync("src/modules/dispoteam/komm/KommRubriken.jsx", "utf8");
     expect(src).not.toMatch(/disabled title=\{tt\("Bald verfügbar"\)\}><Ic n="star" \/>/);
     expect(src).toMatch(/nurLesen = true, toast = null \}\) \{\n {2}const \[markiert, setMarkiert\]/);
+  });
+  it("menu de la bulle : la source se lit à la forme du message (contrats), sinon pas d'entrée", () => {
+    expect(markiertQuelle({ id: "a", seite: "dispo", wer: "MA-1", text: "x" })).toBe("alle");
+    expect(markiertQuelle({ id: "g", am: "t", bestaetigung: true, text: "x", wer: "MA-1" })).toBe("gruppe");
+    expect(markiertQuelle({ id: "d", von: "u", inhalt: { text: "x" }, ts: "t" })).toBe("dispo_gruppe");
+    expect(markiertQuelle({ id: "m", from: "a@b", to: ["c@d"], text: "x" })).toBe("dm");
+    expect(markiertQuelle({ id: "k", gruppe: "gruppe:dispo", from: "a@b", to: [], text: "x" })).toBe("dispo_gruppe");   // Ganzes Team (gruppe.js), pas un DM
+    expect(markiertQuelle({ id: "t", titel: "Termin", beginn: "t" })).toBe(null);
+    expect(markiertQuelle(null)).toBe(null);
+  });
+  it("menu de la bulle : marquer puis démarquer met à jour l'état connu ; sous Nur-Ansicht rien", async () => {
+    const roh = { id: "m1", from: "a@b", to: ["c@d"], text: "Hallo", ts: "t" };
+    await markiertUmschalten(roh, true, {});
+    expect((await markiertBekannt({})).has("dm:m1")).toBe(true);
+    await markiertUmschalten(roh, false, {});
+    expect((await markiertBekannt({})).has("dm:m1")).toBe(false);
+    rpc.mockClear();
+    expect(await markiertUmschalten(roh, true, { nurLesen: true })).toBe(null);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("Blase : l'entrée est branchée sur le composant, avec la garde nurLesen", () => {
+    const src = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    expect(src).toMatch(/<MarkierenEintrag roh=\{m\.roh\} nurLesen=\{nurLesen\}/);
+    expect(src).toMatch(/<Blase key=\{e\.m\.id \|\| i\} e=\{e\} nurLesen=\{!kannSchreiben\}/);   // sans écriture possible → nurLesen
+    expect(src).toMatch(/function Blase\(\{[^}]*nurLesen = true[^}]*\}\)/);   // défaut fermé : pas d'entrée
+    const e = readFileSync("src/modules/dispoteam/komm/MarkierenEintrag.jsx", "utf8");
+    expect(e).toMatch(/nurLesen = true/);
+    expect(e).toMatch(/const quelle = nurLesen \? null : markiertQuelle\(roh\)/);
   });
 });
