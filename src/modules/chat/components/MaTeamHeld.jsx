@@ -36,7 +36,7 @@ const CSS = `
 .maapp .mth-punkte .mth-ue{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffdde3;color:#b0002b;font-size:var(--mx-fs-12);font-weight:700;opacity:1}
 .maapp .mth-suche{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp-3);min-height:44px;padding:0 var(--sp-3);border-radius:12px;background:var(--flaeche-tief,#eef1f0);border:1px solid var(--linie-weich,transparent)}
 .maapp .mth-suche:focus-within{box-shadow:var(--ring,0 0 0 2px #008069)}
-.maapp .mth-suche input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:var(--mx-fs-16);min-height:44px}
+.maapp .mth-suche input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:var(--mx-fs-16);min-height:var(--mx-ziel)}
 .maapp .mth-suche button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:var(--mx-fs-18)}
 `;
 function stilEinsetzen() {
