@@ -47,7 +47,13 @@ export const C={
   /* Avatars de Heute (A 10:45Z, dk-heute.png / heute-*.png) : l'indigo de « Neu in Team » et du 2e avatar des Kontakte
      (#5C6AD4, lettre blanche 4,7:1), le bleu-vert du 3e (#3C7B9D, 4,65:1) ; en sombre, la teinte éclaircie sous la
      lettre de nuit (8,44:1 et 9,1:1). */
-  avatarNeu:"#5C6AD4", avatarNeuNacht:"#A5AEF0", avatarSee:"#3C7B9D", avatarSeeNacht:"#8CC0DC"
+  avatarNeu:"#5C6AD4", avatarNeuNacht:"#A5AEF0", avatarSee:"#3C7B9D", avatarSeeNacht:"#8CC0DC",
+  /* 08.11.2026, KOMM-DESIGN-6 (décision de A) : les 12 couleurs d'avatar / de nom de la palette Team de Wilfrid
+     (maquettes/palette-team, AVC / NAMEC), lues par team-tokens.js (--tm-av-*, --tm-name-*). */
+  teamAv0:"#5B8FC7", teamAv1:"#ff8f6b", teamAv2:"#A8822F", teamAv3:"#a791f6", teamAv4:"#D9AE54", teamAv5:"#02a698", teamAv6:"#fd6c96", teamAv7:"#5f9ea0", teamAv8:"#B7832F", teamAv9:"#7b8cde", teamAv10:"#00a5f4", teamAv11:"#9A7BB0",
+  /* 08.11.2026, KOMM-DESIGN-8 (inventaire B14/E17) : les 6 fonds de chat de la palette Team (WALLS), lus par team-tokens.js (--tm-wall-*). */
+  teamWall0:"#F1EDE4", teamWall1:"#D9E8E3", teamWall2:"#E5DFD8", teamWall3:"#DFE7EF", teamWall4:"#F0E6D8", teamWall5:"#E8E2EF",
+  teamName0:"#2C5F9E", teamName1:"#d35400", teamName2:"#A8822F", teamName3:"#8e44ad", teamName4:"#c8901c", teamName5:"#029d8f", teamName6:"#e91e63", teamName7:"#3E6680", teamName8:"#b5651d", teamName9:"#4E5D94", teamName10:"#0288d1", teamName11:"#a854b5"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle

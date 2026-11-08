@@ -41,24 +41,47 @@ async function oeffnen(param, breite = 1440, hoehe = 900, vorher = null) {
 }
 
 describe("Teil 4 · im Browser", () => {
+  // Règle C (h5cg, 08.11) : le chiffre est la MÉDIANE des p90 de 5 passes (chaque passe : la phrase tapée, ≥ 20 commits) ; le fichier
+  // est un banc de temps (projet « zeitbaenke » de vite.config.js : après le reste, seul, sans parallélisme). Borne inchangée : 16 ms.
+  // Le mutant ?bremse=30 (30 ms de travail dans l'arbre mesuré à chaque touche) doit faire franchir la borne (①b).
+  const PASSES = 5;
+  async function messen(page) {
+    await page.click(".dt-ta");
+    const p90s = [], alle = [];
+    let faden = 0;
+    for (let i = 0; i < PASSES; i++) {
+      await page.fill(".dt-ta", "");
+      await page.evaluate(() => { window.__bank.faden = 0; window.__bank.commits = []; });
+      await page.keyboard.type("Hallo Ben, kurze Frage", { delay: 20 });
+      const b = await page.evaluate(() => ({ faden: window.__bank.faden, commits: window.__bank.commits }));
+      expect(b.commits.length).toBeGreaterThanOrEqual(20);
+      faden += b.faden;
+      const s = [...b.commits].sort((x, y) => x - y);
+      p90s.push(s[Math.floor(s.length * 0.9)]); alle.push(...b.commits);
+    }
+    const m = [...p90s].sort((x, y) => x - y)[Math.floor(PASSES / 2)];
+    const a = alle.sort((x, y) => x - y);
+    return { faden, median: m, p90s, mitte: a[Math.floor(a.length / 2)], max: a[a.length - 1] };
+  }
   it("① 1000 Nachrichten, 40 Profile : eine Taste malt den Faden nicht neu, Commit < 16 ms", async () => {
     const page = await oeffnen("szene=haken&n=1000&p=40");
     await page.waitForSelector(".dt-ta");
     expect(await page.locator(".dt-msg").count()).toBeGreaterThanOrEqual(1000);
-    await page.click(".dt-ta");
-    await page.evaluate(() => { window.__bank.faden = 0; window.__bank.commits = []; });
-    await page.keyboard.type("Hallo Ben, kurze Frage", { delay: 20 });
-    const b = await page.evaluate(() => ({ faden: window.__bank.faden, commits: window.__bank.commits }));
-    expect(b.commits.length).toBeGreaterThanOrEqual(20);
-    expect(b.faden, "der Faden wird je Taste NICHT neu gemalt").toBe(0);
-    // p90 statt max : im vollen Lauf teilen sich vier Arbeiter den Prozessor — ein einzelner
-    // Ausreißer ist die Maschine, nicht das Fenster. Der Faden selbst wird NIE gemalt (oben, 0).
-    const sortiert = [...b.commits].sort((x, y) => x - y);
-    const p90 = sortiert[Math.floor(sortiert.length * 0.9)];
-    console.log("[bank] Commit je Taste ms : median", sortiert[Math.floor(sortiert.length / 2)].toFixed(2), "p90", p90.toFixed(2), "max", sortiert[sortiert.length - 1].toFixed(2));
-    expect(p90, "Commit je Taste, p90 (ms)").toBeLessThan(16);
+    const r = await messen(page);
+    expect(r.faden, "der Faden wird je Taste NICHT neu gemalt").toBe(0);
+    console.log("[bank] Commit je Taste ms : p90 je Durchgang", r.p90s.map((x) => x.toFixed(2)).join(" / "), "· Median der p90", r.median.toFixed(2), "· Median aller", r.mitte.toFixed(2), "· max", r.max.toFixed(2));
+    expect(r.median, "Commit je Taste, Median der p90 über " + PASSES + " Durchgänge (ms)").toBeLessThan(16);
     await page.close();
-  }, 180000);
+  }, 120000);
+
+  it("①b le banc VOIT une frappe lente : ?bremse=30 (mutant) franchit la borne de 16 ms", async () => {
+    const page = await oeffnen("szene=haken&n=1000&p=40&bremse=30");
+    await page.waitForSelector(".dt-ta");
+    const r = await messen(page);
+    console.log("[bank] mutant bremse=30 : Median der p90", r.median.toFixed(2));
+    expect(r.median, "le mutant à 30 ms doit rougir le banc ①").toBeGreaterThanOrEqual(16);
+    await page.close();
+  }, 120000);
 
   it("② « ↓ neue Nachrichten », Zitat rollt zum Original, Reaktionen beim Überfahren, Emoji-Suche", async () => {
     const page = await oeffnen("szene=haken&n=60");

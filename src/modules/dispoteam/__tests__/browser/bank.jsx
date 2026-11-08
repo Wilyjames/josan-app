@@ -4,7 +4,7 @@
 //  (dispoteam-modern-browser.test.js) : das ECHTE Fenster, mit ERFUNDENEN
 //  Daten (example.test), ohne Netz. ?szene=… wählt das Bild, ?n=1000 die Last.
 // ============================================================
-import { Profiler, useState } from "react";
+import { Profiler, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../../data/queryClient.js";
@@ -69,6 +69,15 @@ const praesenz = { personen: [
 window.__bank = { faden: 0, commits: [] };
 window.__dtProfil = () => { window.__bank.faden += 1; };
 const onRender = (id, phase, dauer) => { if (id === "fenster") window.__bank.commits.push(dauer); };
+// 08.11.2026 · KOMM-DESIGN-9 (règle C du banc de temps) : ?bremse=30 — le MUTANT du banc ①. Chaque frappe coûte 30 ms de vrai travail
+// DANS l'arbre mesuré (un composant sous le Profiler « fenster » qui se repeint à chaque touche) : le banc doit le voir et rougir.
+const BREMSE = Number(q.get("bremse") || 0);
+function Bremse({ ms }) {
+  const [, setN] = useState(0);
+  useEffect(() => { const f = () => setN((x) => x + 1); window.addEventListener("keydown", f, true); return () => window.removeEventListener("keydown", f, true); }, []);
+  const t = performance.now(); while (performance.now() - t < ms) { /* travail réel pendant le rendu */ }
+  return null;
+}
 if (szene === "schreibt") setTimeout(() => schreibtEmpfangen({ von: BEN.id, an: "k-ida" }), 50);
 
 function Buehne() {
@@ -82,6 +91,7 @@ function Buehne() {
   window.__bank.lesen = () => sGet(NACHRICHTEN_KEY, []);
   return (
     <Profiler id="fenster" onRender={onRender}>
+      {BREMSE > 0 && <Bremse ms={BREMSE} />}
       <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={pr} start={szene === "liste" || szene === "status" ? "" : szene === "gruppe" || szene === "gruppe-info" ? GRUPPE_ID : BEN.email}
         onListe={setListe} konten={null} toast={() => {}} setDispoProfiles={(v) => { setProf(v); return true; }} />
     </Profiler>
