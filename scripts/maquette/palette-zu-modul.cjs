@@ -196,6 +196,9 @@ ${smFix.join("\n")}
 /* Zur Unterschrift : « Öffnen und unterschreiben » visible à 33 px comme l'image ; la cible de 44 px est gardée par
    une zone de tap transparente (::after), hors du flux. */
 .maapp .mx-zu-i .mx-mini{min-height:33px;height:33px;position:relative}
+/* Squelette d'une carte dont les sources ne sont pas toutes lues (C 11:06Z, « Für dich ») : trois barres, aucun chiffre. */
+.maapp .mx-skel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2) 0}
+.maapp .mx-skel i{display:block;height:var(--sp-7);border-radius:var(--r-s);background:var(--linie-weich)}
 .maapp [data-anker="heute.neu-in-team"]>.mx-msgs{padding:var(--sp-1) 0 0;gap:var(--sp-1);overflow:visible}.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding:var(--sp-2) 0}
 @media (min-width:1024px){.maapp .mx-hero .mx-acts{flex-wrap:nowrap}.maapp .mx-hero .mx-brk{display:none}.maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:0}}
 /* Cloche de l'en-tête palette : la NotificationBell de l'hôte, dessinée comme la palette — cercle blanc, liseré fin,
@@ -253,8 +256,8 @@ ${smFix.join("\n")}
 .maapp .mx-tseg i{background:var(--st-ok)}
 /* Bureau (dk-team.png) : la colonne liste fait 421 px CSS (450 px de l'image à l'échelle 1285/1374, A 10:25Z), et l'en-tête « Team » vit au-dessus d'ELLE seule. */
 @media (min-width:1024px){
-  .maapp .mx-tdk{grid-template-columns:421px minmax(0,1fr)}
-  .maapp .mx-top[data-tab="chat"]{max-width:421px;box-sizing:border-box;border-right:1px solid var(--linie)}
+  .maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
+  .maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);box-sizing:border-box;border-right:1px solid var(--linie)}
 }
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
@@ -285,9 +288,9 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    large : barre latérale (40), pilules Team (40), « Anträge & Belege » (40), boutons .mx-btn (37–40 : héros Team, Material),
    « Senden » (.mx-mini / .mc-mini, 32), « Verlauf ansehen » (.mx-tkv, 19), photo du dépôt (.mx-mtu-f, 39), l'avis de
    notification (34) ; et dans Heute / Plan : « Zum Plan », « Team öffnen » (.mx-r, 19), le lien du héros (.mx-hm, 24),
-   Vorherige / Nächste Woche (.mx-ib, 40 ; M18). La zone de .mx-zu-i .mx-mini (33) est désormais celle-ci. */
-.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib){position:relative}
-.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+   Vorherige / Nächste Woche (.mx-ib, 40 ; M18) ; l'avatar du bouton Menü (.mx-avb, 40 ; C 11:06Z). La zone de .mx-zu-i .mx-mini (33) est désormais celle-ci. */
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib,.mx-avb){position:relative}
+.maapp :is(.mx-side nav button,.mx-tseg button,.mx-einr,.mx-btn,.mx-mini,.mc-mini,.mx-tkv,.mx-mtu-f,.nbell-ruf-b,.nbell-ruf-x,.mx-r,.mx-hm,.mx-ib,.mx-avb)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 /* Là où la zone invisible ne suffit pas, la cible devient vraie : la barre latérale (voisins serrés : la zone du suivant
    recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
    (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */

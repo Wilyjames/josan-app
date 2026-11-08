@@ -188,7 +188,13 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt" }) {
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true }) {
+  // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
+  if (!bereit) return (
+    <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
+      <div className="mx-sec-h"><h3>{tt(titel)}</h3></div>
+      <div className="mx-skel" data-anker="heute.aufgaben.laedt" aria-label={tt("Wird geladen")}><i /><i /><i /></div>
+    </section>);
   const r = aufgabenRing(liste.length, erledigt);
   return (
     <section className="mx-card" data-anker="start.ma.heute">
@@ -457,7 +463,10 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
+  // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
+  // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
+  const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
+  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;
