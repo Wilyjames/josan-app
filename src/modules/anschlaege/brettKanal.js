@@ -19,31 +19,8 @@ export const BRETT_KANAL_TEXT = Object.freeze({
   knopf: "Gelesen & verstanden",
 });
 
-const STIL_ID = "ma-brett-kanal-stil";
-const CSS = `
-.brk-zeile{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap,48px);margin:0 0 var(--sp-3,12px);padding:10px 16px;border-radius:16px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;min-width:0}
-.brk-zeile:focus-visible{outline:none;box-shadow:var(--ring)}
-.brk-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--flaeche-tief);font-size:18px}
-.brk-t{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
-.brk-t b{font-weight:var(--fw-stark,700)}
-.brk-t small{color:var(--tx-muted);font-size:var(--t-klein,13px)}
-.brk-pfeil{flex:0 0 auto;color:var(--tx-muted)}
-.brk-fenster{max-width:min(640px,100%);width:100%}
-.brk-fenster .ma-anschlaege{margin:0;max-height:none}
-.brk-fenster .ma-an-head{display:none}
-.brk-hinweis{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--t-klein,13px);overflow-wrap:anywhere}
-.brk-fuss{display:flex;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-top:1px solid var(--linie);color:var(--tx-muted);font-size:var(--t-klein,13px);text-align:center;overflow-wrap:anywhere}
-.brk-fenster [data-anker="team.ma.brett.gelesen"]{min-height:var(--tap,44px);padding:8px 14px;border-radius:12px;background:var(--brand,var(--tinte));color:var(--on-brand,var(--flaeche));font-weight:var(--fw-stark,700);text-decoration:none;white-space:normal}
-`;
-function stilEinsetzen() {
-  if (typeof document === "undefined" || !document.head || document.getElementById(STIL_ID)) return;
-  const st = document.createElement("style");
-  st.id = STIL_ID;
-  st.textContent = CSS;
-  document.head.appendChild(st);
-}
-
+// La feuille des lignes .brk-* vit dans MaAnschlaege.jsx, le fichier qui les porte
+// (charte : design.klassen-existieren juge la classe là où elle est écrite).
 export function BrettAlsKanal({ children }) {
-  stilEinsetzen();
   return createElement(BrettKanalKontext.Provider, { value: true }, children);
 }
