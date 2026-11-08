@@ -233,9 +233,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const held = (
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
-            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : ""} aria-label="Vormonat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
             <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
-            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : ""} aria-label="Nächster Monat" className="mx-q-ziel">{CHEV}</button>
+            <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>

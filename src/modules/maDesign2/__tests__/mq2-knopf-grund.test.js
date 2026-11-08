@@ -50,8 +50,8 @@ describe("MA-DESIGN-2b · un bouton désactivé dit pourquoi (Plan, Stunden)", (
     expect(PLAN.split("disabled={!!gesperrt} title={gesperrt}").length - 1).toBe(7);
     expect(PLAN).toContain('const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");');
     expect(PLAN.split("disabled={nurLesen} title={lesenGrund(nurLesen)}").length - 1).toBeGreaterThanOrEqual(15);
-    expect(PLAN).toContain('title={wi === 0 ? tt("Keine frühere Woche im Plan") : ""}');
-    expect(STUNDEN).toContain('disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : ""}');
+    expect(PLAN).toContain('title={wi === 0 ? tt("Keine frühere Woche im Plan") : tt("Vorherige Woche")}');   // 2c : actif, la flèche dit où elle mène
+    expect(STUNDEN).toContain('disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")}');
     // Stunden, feuille du jour, Plan injoignable : le bouton désactivé porte son motif
     const r = { d: "Do", n: "05", m: "11", j: "2026", site: "BS-014", fn: "", geplant: true, src: "plan", plan: "07:00 – 16:00", planNet: 480, net: 0 };
     const ohne = renderToStaticMarkup(createElement(TagBlatt, { r, zu: false, onClose: () => {} }));
