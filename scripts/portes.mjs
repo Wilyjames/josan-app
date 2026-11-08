@@ -29,6 +29,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { UHR, uhrFuer, bureauGeometrie, maskeAnwenden, pruefeMaske, LOGO_MASKE } from "./maquette/portes-geometrie.mjs";   // FIX-TEAM : horloge par écran, bureau au protocole des images
+import { menage, groupeTuer } from "./maquette/portes-menage.mjs";   // FIX-TEAM (FIX-TANK) : vite (groupe), worktree et tmp nettoyés à toute sortie
 
 const ICI = fileURLToPath(new URL("..", import.meta.url));
 const args = process.argv.slice(2);
@@ -41,6 +42,10 @@ if (!cible) { console.error("usage : node scripts/portes.mjs <ref|chemin> [--nur
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portes-"));
 const SORTIE = path.resolve(opt("--sortie", path.join(tmp, "sortie")));
 fs.mkdirSync(SORTIE, { recursive: true });
+// FIX-TEAM : le ménage à TOUTE sortie (verdict, process.exit(2), exception, Ctrl-C) — vite (son groupe), worktree, tmp sauf la sortie.
+const MENAGE = { vite: null, worktree: null, ici: ICI, tmp, sortie: SORTIE };
+process.on("exit", () => menage(MENAGE));
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => process.exit(130));
 
 const git = (...a) => execFileSync("git", ["-C", ICI, ...a], { encoding: "utf8" }).trim();
 const ENV = {
@@ -53,7 +58,7 @@ const ENV = {
 let ARBRE, worktree = null;
 if (fs.existsSync(cible) && fs.statSync(cible).isDirectory()) ARBRE = path.resolve(cible);
 else {
-  worktree = path.join(tmp, "arbre");
+  worktree = path.join(tmp, "arbre"); MENAGE.worktree = worktree;
   execFileSync("git", ["-C", ICI, "worktree", "add", "-q", "--detach", worktree, cible], { stdio: "ignore" });
   fs.symlinkSync(path.join(ICI, "node_modules"), path.join(worktree, "node_modules"));
   ARBRE = worktree;
@@ -95,7 +100,8 @@ const MA = [["Heute", "heute-waehrend"], ["Plan", "plan"], ["Stunden", "stunden"
 const VP = [["390", "390", String(530 / 390), "hell", ""], ["bureau", "bureau", "", "hell", "dk-"], ["sombre 390", "390", String(530 / 390), "dunkel", ""]];
 if (NUR !== "komm") {
   const PORT = 5179;
-  const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ARBRE, env: ENV, stdio: "ignore" });
+  const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ARBRE, env: ENV, stdio: "ignore", detached: true });
+  MENAGE.vite = vite;
   try {
     let up = false;
     for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(`http://127.0.0.1:${PORT}/`)).ok; } catch { /* pas encore */ } if (!up) await new Promise((r) => setTimeout(r, 500)); }
@@ -123,7 +129,7 @@ if (NUR !== "komm") {
       else { txt = `${fmt(pct[0])} · ROUGE`; rouge++; }
       zellen.push({ porte: "MA", ecran: reiter, vp: vpName, txt });
     }
-  } finally { vite.kill("SIGTERM"); }
+  } finally { groupeTuer(vite); }
 }
 
 // ── KOMM ────────────────────────────────────────────────────────────────────────────────────────
@@ -156,5 +162,4 @@ for (const porte of ["MA", "KOMM"]) {
 md.push(`VERDICT ${rouge ? `ROUGE (${rouge})` : "VERT"} · images : ${SORTIE}`);
 fs.writeFileSync(path.join(SORTIE, "portes.md"), md.join("\n") + "\n");
 console.log(md.join("\n"));
-if (worktree) { try { execFileSync("git", ["-C", ICI, "worktree", "remove", "--force", worktree], { stdio: "ignore" }); } catch { fs.rmSync(worktree, { recursive: true, force: true }); spawnSync("git", ["-C", ICI, "worktree", "prune"]); } }
 process.exit(rouge ? 1 : 0);
