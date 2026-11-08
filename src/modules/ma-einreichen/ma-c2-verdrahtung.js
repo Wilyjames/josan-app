@@ -1,0 +1,69 @@
+// Branchement des écrans C2 convertis (MaC2Einreichen.jsx) : la maquette
+// nomme ses gestes par data-a / data-v ; chaque bouton les rend à l'hôte (tippe).
+// Aucune écriture, aucune lecture d'identité : le geste remonte à l'hôte.
+export function tippe(e, onAktion) {
+  const b = e.currentTarget;
+  if (onAktion) onAktion({ a: b.getAttribute("data-a"), v: b.getAttribute("data-v") });
+}
+
+// clé de la maquette (team.html FORMS) → id de l'entrée de prod
+export const C2_ZU_PROD = Object.freeze({
+  ln: "ln", tank: "tankbeleg", krank: "krank", urlaub: "urlaub", tausch: "schicht_tausch",
+  problem: "problem", material: "material", vorschuss: "vorschuss", gespraech: "gespraech", sonst: "sonstiges",
+});
+
+// Les types que MaC2Antrag sait monter ; les autres (urlaub, tausch) restent sur AntragModal.
+export const C2_ANTRAG_TYPEN = Object.freeze(["krank", "gespraech", "sonstige", "vorschuss"]);
+// ANTRAG_META[typ].label d'App.jsx (repli du detail), mêmes mots.
+export const ANTRAG_LABEL = Object.freeze({ krank: "Krankmeldung (AU)", gespraech: "Mitarbeitergespräch", vorschuss: "Vorschuss", sonstige: "Sonstiger Antrag" });
+
+/** Les valeurs du formulaire converti, lues par leurs id (wf-*), au format d'AntragModal. */
+export function antragWerte(typ, form) {
+  const v = (id) => { const e = form.querySelector("#" + id); return e ? String(e.value || "") : ""; };
+  const f = form.querySelector("#wf-file");
+  const detail = typ === "krank" ? v("wf-bem") : typ === "gespraech" ? v("wf-thema") : typ === "sonstige" ? v("wf-anl") : typ === "vorschuss" ? v("wf-grund") : "";
+  const roh = v("wf-betrag").replace(/\s|€/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".");
+  return { von: v("wf-von"), bis: v("wf-bis"), detail, betrag: roh, datei: (f && f.files && f.files[0]) || null };
+}
+
+// TK-03 : l'entrée Tankbeleg ouvre l'onglet Tank (einreichen({tab}) d'App.jsx, déjà câblé).
+export const C2_TANKBELEG_FORMULAR = Object.freeze({ tab: "tank" });
+
+/** L'entrée de prod que rend un geste « w-form » de la feuille (TK-03 inclus). */
+export function c2Eintrag(v, eintraege) {
+  const e = (eintraege || []).find((x) => x.id === C2_ZU_PROD[v]);
+  if (!e) return null;
+  return e.id === "tankbeleg" ? { ...e, formular: C2_TANKBELEG_FORMULAR } : e;
+}
+
+// EI-07 / FZ-05 : chaque catégorie de « Problem melden » mène au geste existant.
+//   baustelle  → l'entrée de prod « problem » (fil Disposition, topic problem)
+//   material   → l'entrée de prod « material » (fil Materialwirtschaft)
+//   unterkunft, fahrzeug → onglet Profil (MaUnterkunftPanel, MaFahrzeugPanel « Panne melden »)
+//   abweichung → onglet Heute (MaAbweichungMelden)
+export function c2ProblemZiel(k, eintraege) {
+  const e = (id) => (eintraege || []).find((x) => x.id === id) || null;
+  const p = e("problem");
+  if (k === "baustelle") return p;
+  if (k === "material") return e("material");
+  const tab = k === "abweichung" ? "heute" : (k === "unterkunft" || k === "fahrzeug") ? "profil" : null;
+  return tab && p ? { ...p, formular: { tab } } : null;
+}
+
+// Les catégories de « Problem melden » (libellés de FORMS.problem, team.html).
+export const PROBLEM_KATEGORIEN = Object.freeze([
+  { k: "baustelle", t: "Baustelle", s: "an die Einsatzleitung" },
+  { k: "unterkunft", t: "Unterkunft", s: "an Unterkunft · Verwaltung und Einsatzleitung informiert" },
+  { k: "fahrzeug", t: "Fahrzeug", s: "an den Fuhrpark · Panne melden" },
+  { k: "material", t: "Material", s: "an die Materialwirtschaft" },
+  { k: "abweichung", t: "Abweichung", s: "an die Qualitätsstelle" },
+]);
+
+// NO-06 : après un dépôt accepté, l'Antrag est annoncé à team_eingang_melden
+// (Empfangsbestätigung). Le typ d'App.jsx → la clé de team_einreichen_ziel ;
+// les autres (krank, urlaub, gespraech, vorschuss) portent déjà le même nom.
+export const EINGANG_ART = Object.freeze({ sonstige: "sonstiges", tausch: "schicht_tausch" });
+
+// Règle viewAs de A (08.11, C aztw / k4 ti4p) : sous nurLesen la feuille Einreichen (si un lien direct l'ouvre) n'affiche QUE cette ligne :
+// ni intro, ni titre de section, ni liste vide.
+export const NUR_ANSICHT_EINREICHEN = "In der Nur-Ansicht kann nichts eingereicht werden";

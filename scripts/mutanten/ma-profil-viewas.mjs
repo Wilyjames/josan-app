@@ -24,6 +24,8 @@ for (const m of orig.matchAll(/!nurLesen && /g)) { const zl = orig.slice(orig.la
   const rest = orig.slice(m.index + m[0].length, m.index + m[0].length + 90).replace(/\s+/g, " "); M.push({ art: "absence", name: rest.slice(0, 58), zeile: zeile(m.index), code: orig.slice(0, m.index) + orig.slice(m.index + m[0].length) }); }
 // 3) la case de Verfügbarkeit : l'affichage seul <div> est choisi par nurLesen
 { const m = /nurLesen\s*\? <div key=\{iso\}/.exec(orig); if (m) M.push({ art: "absence", name: "case Verfügbarkeit (div) → bouton", zeile: zeile(m.index), code: orig.slice(0, m.index) + "false ? <div key={iso}" + orig.slice(m.index + m[0].length) }); }
+// 4) la porte unique d'une feuille Einreichen sous nurLesen (une seule ligne, aucune action) : « {nurLesen ? <p … » → « {false ? <p … »
+{ const m = /\{nurLesen \? <p className="mx-lead" data-anker="ma-einreichen\.nur-ansicht">/.exec(orig); if (m) M.push({ art: "porte", name: "feuille d'une ligne (nur-ansicht) → actions de retour", zeile: zeile(m.index), code: orig.slice(0, m.index) + m[0].replace("{nurLesen ?", "{false ?") + orig.slice(m.index + m[0].length) }); }
 let rot = 0, gruen = 0; const out = [];
 try {
   for (const m of M) {

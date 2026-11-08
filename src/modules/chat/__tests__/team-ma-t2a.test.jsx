@@ -33,7 +33,7 @@ vi.mock("../hooks.js", async () => {
 const { EINREICHEN, einreichenHaeufig, einreichenNachAbteilung, einreichenZiel } = await import("../einreichen.js");
 const { CHAT_ABTEILUNGEN, abteilungKonvId } = await import("../logic.js");
 const { EINREICHEN_ZIEL, TEAM_DISPOSITION } = await import("../einreichenZiel.js");
-const { default: MaEinreichen } = await import("../components/MaEinreichen.jsx");
+const { default: MaEinreichen, EinreichenBlatt } = await import("../components/MaEinreichen.jsx");
 const { default: MaChatSchichten, ChatFil } = await import("../components/MaChatSchichten.jsx");
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -107,10 +107,11 @@ describe("T2-a · écran Team MA", () => {
     expect(liste).toContain("Einreichen");
     // 07.11 étape 3 (recalage nommé, Wilfrid v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
     const blatt = renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />);
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.schicht"');
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.weitere"');
-    expect(blatt).toContain('data-anker="ma-einreichen.krank"');
-    expect(blatt).toContain("→ Verwaltung");
+    // MA-C2 (8 nov.) : la feuille est celle de la maquette (team.html#ma, conversion automatique) : Häufig + deux groupes.
+    expect(blatt).toContain('data-anker="ma-einreichen.blatt"');
+    expect(blatt).toContain("Häufig");
+    expect(blatt).toContain('data-a="w-form" data-v="krank"');
+    expect(blatt).toContain('data-a="w-form" data-v="sonst"');
   });
 
   it("③ le fil ouvert par Einreichen est celui de l'Abteilung, avec son début de message", () => {
@@ -134,8 +135,11 @@ describe("T2-a · écran Team MA", () => {
 
   it("⑤ lecture seule : « Einreichen » est désarmé", () => {
     const html = renderToStaticMarkup(<MaEinreichen nurLesen offenAnfang onWahl={() => {}} />);
-    expect(html).toMatch(/data-anker="ma-einreichen"[^>]*disabled=""/);
-    expect(html).toMatch(/data-anker="ma-einreichen.krank"[^>]*disabled=""/);
+    // règle viewAs de A (08.11) : sous nurLesen, « ＋ Einreichen » est ABSENT (plus de bouton désarmé), la feuille aussi
+    expect(html).not.toMatch(/data-anker="ma-einreichen"/);
+    expect(renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />)).toMatch(/data-anker="ma-einreichen"/);   // mutant : sans nurLesen, il est là
+    expect(renderToStaticMarkup(<EinreichenBlatt nurLesen onWahl={() => {}} />)).not.toMatch(/chat-abt-karte/);   // EinreichenBlatt : aucune carte sous nurLesen
+    expect(html).not.toMatch(/data-v="krank"/);   // règle viewAs de A (08.11) : sous nurLesen, l'action est ABSENTE de la feuille
   });
 
   it("⑦ v20 : les demandes ouvrent le formulaire actuel quand App.jsx le confie", () => {
