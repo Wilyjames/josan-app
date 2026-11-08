@@ -13,6 +13,11 @@ La barre « Moment / Netz / Ansicht » du prototype ne servait qu'à piloter la 
 | `ma-app-komponenten-optional.css` | 4 dégradés fonctionnels : anneau de progression et masques de défilement horizontal. **N'entre pas sans l'accord de B** (plafond des dégradés). | voir « Points ouverts » |
 | `ma-app-tokens.json` | Tableau prototype → jeton maison (couleurs, typo, formes, couleurs posées en JS). | référence |
 | `img/*.jpg` | Le téléphone complet, écran par écran, de haut en bas. | référence visuelle |
+| `img/dk-*.jpg` | Le bureau complet (à partir de 1024 px), les 6 onglets, de haut en bas. | référence visuelle |
+
+Bureau : les règles se trouvent dans le bloc `@media (min-width:1024px)` de `ma-app-komponenten.css`. Elles couvrent la page en 2 colonnes (1,25fr / 1fr), les marges de 32 px, le titre en 26 px, le sheet devenu fenêtre centrée de 520 px et le toast en bas.
+
+Pour la colonne de menu (`.mx-side`) : l'app a déjà la sienne (charte du menu). Ne prendre `.mx-side` que si A le décide ; sinon, seuls le contenu et la grille comptent.
 
 Branchement, comme `MA_START_CSS` dans `src/styles/qualitaet.js` :
 
