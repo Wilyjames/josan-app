@@ -17,8 +17,10 @@
 //     fonction de trigger fermées ; la RPC à authenticated seulement
 //  Contre-preuves (KAN_MUTANT) : W trigger qui réécrit la valeur → ① ;
 //  M max()+1 au lieu de la séquence → ③ ; R rattrapage (demande d'avant
-//  numérotée) → ④ ; E filtre maId ôté → ⑤ ; T Testkonto admis → ⑤ ;
-//  0 trigger ôté → ①②③④.
+//  numérotée) → ④ ; E filtre maId ôté → ⑤ ; T Testkonto admis → ⑤ ; D la démo tire la séquence prod → ⑦ ;
+//  0 trigger ôté → ①②③⑤.
+//   ⑦ (écart validé par B) demo: a sa séquence : un numéro démo n'avance pas la
+//     séquence prod ; nummer unique PAR quelle (23505 dans la même quelle)
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -97,6 +99,7 @@ beforeAll(async () => {
   if (M === "M") await mutant(FN, "nextval('public.kraftstoff_anfrage_nummer')",
     "(select coalesce(max(k.nummer), 0) + 1 from public.kraftstoff_anfrage_nummern k where k.quelle = new.key)");
   if (M === "R") await mutant(FN, "and not exists (select 1 from jsonb_array_elements(case", "and true or not exists (select 1 from jsonb_array_elements(case");
+  if (M === "D") await mutant(FN, "nextval('public.kraftstoff_anfrage_nummer_demo')", "nextval('public.kraftstoff_anfrage_nummer')");
   if (M === "E") await mutant(LESEN, "\n                        and a.e ->> 'maId' = v_p.mitarbeiter_id", "");
   if (M === "T") await mutant(LESEN, " or public.ist_testkonto(v_p.email)", "");
 }, 300000);
@@ -182,5 +185,26 @@ describe("250900 · KA-<n> — attribué par le serveur, à côté de la valeur"
     expect({ rls, pol }).toEqual({ rls: true, pol: 0 });
     expect((await als(MA1, () => fang(() => q("select * from public.kraftstoff_anfrage_nummern")))) ?? "").toMatch(/permission denied/);
     expect((await q("select klasse from public.tabellen_klassen where tabelle = 'kraftstoff_anfrage_nummern'"))[0].klasse).toBe("betrieb");
+  });
+
+  it("⑦ (écart validé par B) le monde démo a sa séquence : il n'avance pas celle de la prod ; nummer unique PAR quelle", async () => {
+    const [{ last_value: prodVorher, is_called: aufgerufen }] = await q("select last_value, is_called from public.kraftstoff_anfrage_nummer");
+    await q("insert into public.app_state (key, value, version) values ('demo:state:fuelreq', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify(FUELREQ)]);
+    const [{ value }] = await q("select value from public.app_state where key = 'demo:state:fuelreq'");
+    const w = JSON.parse(value);
+    await als(DISPO, () => q("update public.app_state set value = $1 where key = 'demo:state:fuelreq'",
+      [JSON.stringify({ ...w, anfragen: [...w.anfragen, neu("ka-d1"), neu("ka-d2")] })]));
+    const demo = await q("select anfrage_id, nummer::int n from public.kraftstoff_anfrage_nummern where quelle = 'demo:state:fuelreq' and anfrage_id like 'ka-d%' order by 1");
+    expect(demo.map((x) => x.anfrage_id)).toEqual(["ka-d1", "ka-d2"]);
+    expect(demo[1].n).toBe(demo[0].n + 1);
+    const [{ last_value: prodNachher, is_called: aufgerufen2 }] = await q("select last_value, is_called from public.kraftstoff_anfrage_nummer");
+    expect([prodNachher, aufgerufen2], "la séquence prod n'a pas bougé").toEqual([prodVorher, aufgerufen]);
+    // le même nummer peut exister dans les deux quelle ; jamais deux fois dans la même
+    const [{ x }] = await q("select max(nummer)::int + 100 x from public.kraftstoff_anfrage_nummern");
+    await q("insert into public.kraftstoff_anfrage_nummern (quelle, anfrage_id, nummer) values ('demo:state:fuelreq', 'ka-dx', $1), ('state:fuelreq', 'ka-px', $1)", [x]);
+    let c = null; try { await q("insert into public.kraftstoff_anfrage_nummern (quelle, anfrage_id, nummer) values ('state:fuelreq', 'ka-py', $1)", [x]); } catch (e) { c = e.code; }
+    expect(c, "unique (quelle, nummer)").toBe("23505");
+    // la RPC ne sert que la prod
+    expect((await lesen(DISPO, ["ka-d1", "ka-d2"])).length).toBe(0);
   });
 });
