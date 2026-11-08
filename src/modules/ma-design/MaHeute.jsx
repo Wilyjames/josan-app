@@ -243,9 +243,10 @@ export function ZurUnterschriftKarte({ zu = null, onDokument = null }) {
 }
 
 // Kontakte : la rangée d'avatars de la palette (2, 14, 17) ; couleurs des canaux d'équipe par jetons
-// (ma-app-tokens.json, js_farbzuordnung) — le premier garde le nachtblau de .mx-av.
+// (ma-app-tokens.json, js_farbzuordnung) — le premier garde le nachtblau de .mx-av ; 2e et 3e : indigo et bleu-vert de
+// l'image (--mx-avatar-neu / -see, A 10:45Z : heute-vor.png et dk-heute.png n'ont aucun pixel --lila).
 // Fonds sémantiques : clairs en sombre (ce sont des couleurs de TEXTE de la maison) → l'initiale y passe en nuit (.mx-av-f, A 09:59Z).
-const AV_FARBE = [null, "var(--lila)", "var(--st-info)", "var(--st-ok)", "var(--st-warn)"];
+const AV_FARBE = [null, "var(--mx-avatar-neu)", "var(--mx-avatar-see)", "var(--st-ok)", "var(--st-warn)"];
 const kontaktZeile = (L) => {
   const gr = []; for (const k of L) { const lab = k.label || ""; const g = gr.find((x) => x.lab === lab); if (g) g.n.push(k.name); else gr.push({ lab, n: [k.name] }); }
   // « Ansprechpartner » ne se répète pas : le nom le dit déjà (« Einsatzleitung MA-2 », heute-*.png).
@@ -382,7 +383,7 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
-// en nachtblau pour l'Abteilung, en lila pour la Dispo et les fils de Schicht.
+// en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
 const berlinTagIso = (d) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 export function neuZeit(ts, jetzt = new Date()) {
   const d = ts ? new Date(ts) : null; if (!d || isNaN(d)) return "";
@@ -400,7 +401,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, j
         {onTeam ? <button type="button" className="mx-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button> : null}</div>
       {eintraege.length ? <div className="mx-msgs">{eintraege.map((m) => (
         <div key={m.id} className="mx-msg" data-anker="heute.neu-in-team.msg" data-art={m.art}>
-          <span className={m.art === "abteilung" ? "mx-av sm" : "mx-av sm mx-av-f"} style={m.art === "abteilung" ? undefined : { background: "var(--lila)" }} aria-hidden="true">{neuAvatar(m)}</span>
+          <span className={m.art === "abteilung" ? "mx-av sm" : "mx-av sm mx-av-f"} style={m.art === "abteilung" ? undefined : { background: "var(--mx-avatar-neu)" }} aria-hidden="true">{neuAvatar(m)}</span>
           <span className="mx-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.art === "baustelle" ? bsKurz(m.wo) : m.wo}` : ""}</b><span>{neuZeit(m.ts, j)}</span><p>{m.text}</p></span>
         </div>))}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>);
