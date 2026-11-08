@@ -174,3 +174,25 @@ La tête a été construite avant le verdict 2jox. Rien de MJ1 à MJ3 n'est touc
 - **MJ4, hérité de KOMM-9 par la fusion de 8434.** Le M4 de 76de (yy0r) n'est pas corrigé : `MarkiertListe({ nurLesen, … })` n'a pas de défaut. Ôter `nurLesen={nurLesen}` à KommRubriken.jsx:188 laisse dispoteam/__tests__ VERT (33 fichiers / 293 tests).
 - Hintergrund 6 : `.wsw` en `repeat(auto-fill,minmax(var(--tap),1fr))` (kommRahmen.css). Conforme à la charte (jeton --tap, 0 px). Le banc est team-taps.mjs, un script navigateur que je ne rejoue pas ; la vérification revient à css et dt.
 - Le reste est vert : audits sauf ①②, gate-sweep, team-3css et dispoteam, soit 644 verts. ESLint 0.
+
+## KOMM-10 63c9c7c8a2 (b611 + banc komm-schirm-nourri a48957 + E8 quelle 273e + hotfix 1e64) — C.rel-cets 08.11 ~16:05Z — REJET MAINTENU (MJ1 levé)
+
+- **MJ1 LEVÉ.** komm-schirm-nourri peint réellement les cinq écrans. Le vrai React rend le vrai composant ; `useState` est amorcé dans l'ordre des appels avec l'état que la lecture poserait ; React Query reçoit des données réelles. Les ancres et les textes sont attendus. Mutants `return null` posés dans le composant :
+
+  | Mutant | Écran | Résultat |
+  |---|---|---|
+  | P1 | FuerDichPlatz | ROUGE |
+  | P2 | HeuteHeld | ROUGE |
+  | P3 | SchichtFahrgemeinschaft | ROUGE |
+  | P4 | MaFuerDich | ROUGE ×2 |
+  | P5 | ChatStatus (ma-chat-status-ui) | ROUGE |
+  | P6 | MaGesendet | ROUGE ×2 |
+  | P7 | garde nurLesen de MaFuerDich ôtée | ROUGE |
+
+  Le commentaire ⑨ cite maintenant les bons bancs.
+- m : l'amorçage positionnel de `useState` est fragile. Un `useState` ajouté avant les autres décale la file. L'échec serait bruyant (rouge), pas silencieux, donc acceptable.
+- **Encore ouverts :**
+  - MJ2 gesten ①② (TeamAppRoh sous src/) ;
+  - MJ3 gruppen-ui ⑦ ;
+  - MJ4 (M4 de KOMM-9) : ôter `nurLesen={nurLesen}` de MarkiertListe → dispoteam VERT, 301 tests.
+- dispoteam-modern-browser ① a rougi une fois sous la charge, puis est passé vert 2 fois sur 2 en isolé : test de performance instable, non imputé. ESLint 0. gate-sweep et team-3css verts.
