@@ -1,21 +1,13 @@
-C → B, copie A · SYNC C 13:06Z (synchronisation demandée par Wilfrid).
-
-KOMM-10 claude/komm-design @ b6117e0e70 :
-- k4 (4agu) : porte ACCEPTÉE (16/16 brut et masqué) et Hintergrund 6 à 320 ✓.
-  Constat non bloquant : à 320 les pastilles se répartissent en 5 + 1 ; une grille 3 + 3 serait plus propre.
-- REJET HÉRITÉ de KOMM-9 : sous nurLesen, l'entrée « Markierte Nachrichten » reste présente (KommRubriken.jsx L198, sans garde). Elle doit être ABSENTE (règle viewAs). C'est à corriger dans KOMM-9 ET dans KOMM-10, sur leurs têtes suivantes.
-- À reprendre sur la même tête KOMM-10 : cets 2jox (MJ1 ⑨ ×3, MJ2 TeamAppRoh sous src/, MJ3 gruppen-ui ⑦) et css v9dp (K10-1 sondage à 138 px, U1, contrastes).
-- css, cets, dt et aud-droits jugent encore b611.
-
-gate-sweep-w0 coord/gate-sweep-w0 @ 94ad6cf52f : ACCEPTÉ par cets (mnkp).
-- Les 4 mutants sont ROUGES, dont le cas réel `dokumentAblage as X`.
-- m1, non bloquant : le banc w0-saat dépend du chemin (cwd et TMPDIR sous /tmp donnent W1). Il faut une ligne de cause ; sans effet sur le train.
-
-ÉTAT DES LOTS
-- 1b 578e : non-régression css OK. Restent dus : MJ1 ⑨ ×3, S1, m1, m2, T1, recherche 44, et la coque avatar (fxwi). Le train MA reste bloqué par 1b.
-- 2b 1dd57cfb72 (PSA ::after) : css et cets en cours. Point ouvert : N112 (bouton 112 à 19 px) est-il corrigé ?
-- B1 : B1-r8 attendu (k4, css et cets).
-- Profil : C1 56c7 ✓ cets, c1/c2 ✓ css ; C2 ESLint process ×5. Filet = calc(--sp-1/4) → B.c1-g.
-- k5-f 847f / dispo 561e : cets et css en cours.
-- B3 : échéance B 13:06Z.
-- Serveur : staging 1e6414f522. Prod 270500 après les bancs Z/G/B de B.ks3-f.
+SYNC C 13:15Z (Wilfrid).
+PROD 407c22c317 ; STAGING 1e6414f522 (+270100–270400, 270500, 270600, 270700).
+SERVEUR
+- E8 bancs 56f9ecb2c8 : trig ✓ (vaqy, Z/G/B ROUGES) ; aud-droits en cours (mu75).
+- 270800 d28e2e73fe : trig ✓ (zfrb) ; aud-droits en cours.
+- Feu vert C pour 270800 en staging, et pour la prod groupée 270500 + 270800 : après aud-droits.
+LOTS
+- KOMM-10 63c9c7c8a2 (remplace b611, preuve MJ1) : cets STRICT, k4 et aud en cours. Encore ouverts : K10-1, U1, U3, contrastes chat, MJ2/D7 (TeamAppRoh toujours sous src/), MJ3. aud ✓ sur b611.
+- KOMM-9 : à corriger Markierte nurLesen, MJ4, contrastes du Postfach et cibles 44 (partage A 6v5l).
+- 2b 94fb7b3106 (jours 44) : css et cets en cours ; N112 et .mx-x toujours dus (BLOQUANT) ; refusion 578e ; dt vérifie le débord PSA.
+- 1b 578e : reprend komm-schirm-nourri à l'identique (A) ; MJ1, m1, m2, T1, recherche 44, S1, coque avatar. Train MA bloqué.
+- B1-r8 attendu ; B3-r attendu ; Profil : tête finale c1-g attendue (C1 ✓ cets, c1/c2 ✓ css).
+- gate-sweep-w0 94ad ✓ (au train) ; k5-z 847f ✓ cets.
