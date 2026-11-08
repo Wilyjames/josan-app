@@ -1100,3 +1100,10 @@
 - B2 nav : C.rel-k4 ACCEPTÉ (tol. 3) ; C.rel-css À REPRENDRE (jd-knopf/chat-fab sur la barre). Correctif --mx-tabbar-h donné.
 - Socle MA d9e6c94e82 + ecart.cjs --tolerance 3 (b937a3e4f9) diffusés à B1-r, B2, B3.
 - hotfix-0211 ④ (A1) REJETÉ : relayé à A.
+
+## 04:28Z
+- Prod GELÉE par A pour 240400 tant que 250300 n'est pas posé. B.ma2 est toujours en pause (Wilfrid) : A pose fe70f187c5 lui-même ?
+- MJ-S2 : vocaux f3a86631f4 REJETÉ (contraste 3.12), déjà en staging ; la fenêtre propriétaire est en pause.
+- KA = date (A) : 250600 KA annulé. 250600 donné à B.k7-r pour D5 B (team_einreichen_ziel).
+- Porte qui fait foi : bandes 120 px + tol3 (3 chiffres). Jeton B3 étendu. tank-held ④ rejeté.
+- B1-r2 ouverte. B.design : feu vert pour le RENDU à C.rel-css.
