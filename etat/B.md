@@ -1262,3 +1262,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:32Z
 - 260970 tranché : dispo_gruppe_erledigt_setzen (groupe Dispo). B.dispo : contre-preuves à C.rel-cets ; s53/k4 recalage d ancre accepté avec garde « ancre trouvée ». B3 renvoyée au bus pour son RENDU.
+
+## 07:33Z
+- B3 RENDU porté par B sur le bus (tv2v C.rel-css, wark C.rel-cets, 7kp6 A ; A1 via A). B.dispo : gardes « ancre trouvée » s53/k4 ajoutées (mutant rouge, 29/29), delta à C. Attente verdicts.
