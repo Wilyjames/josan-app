@@ -1,0 +1,84 @@
+light 320x568 Chats {"hs":"","n":26,"nb":6,"bad":["Anträge & Bele←wtoast","Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 320x568 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 320x568 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 360x640 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 360x640 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 360x640 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 375x667 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 375x667 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 375x667 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 390x844 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 390x844 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 390x844 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 412x915 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 412x915 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 412x915 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 430x932 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 430x932 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 430x932 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 568x320 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 568x320 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 568x320 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 667x375 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-pv mx-team"],"cut":[],"deb":[]}
+light 667x375 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 667x375 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 844x390 Chats {"hs":"","n":26,"nb":3,"bad":["Für dich0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+light 844x390 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 844x390 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 768x1024 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+light 768x1024 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+light 768x1024 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+light 1024x768 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+light 1024x768 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+light 1024x768 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+light 1280x800 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+light 1280x800 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+light 1280x800 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+light 1440x900 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+light 1440x900 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+light 1440x900 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+light 1920x1080 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+light 1920x1080 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+light 1920x1080 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+dark 320x568 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 320x568 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 320x568 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 360x640 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 360x640 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 360x640 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 375x667 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 375x667 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 375x667 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 390x844 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 390x844 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 390x844 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 412x915 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 412x915 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 412x915 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 430x932 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 430x932 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 430x932 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 568x320 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←tabbar","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 568x320 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 568x320 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 667x375 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-pv mx-team"],"cut":[],"deb":[]}
+dark 667x375 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 667x375 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 844x390 Chats {"hs":"","n":26,"nb":3,"bad":["Für dich0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-body"],"cut":[],"deb":[]}
+dark 844x390 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 844x390 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 768x1024 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+dark 768x1024 FürDich ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 768x1024 Gesendet ERREUR locator.tap: Timeout 3000ms exceeded.
+dark 1024x768 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+dark 1024x768 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1024x768 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1280x800 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+dark 1280x800 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1280x800 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1440x900 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+dark 1440x900 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1440x900 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1920x1080 Chats {"hs":"","n":26,"nb":5,"bad":["Chats4←mahead","Für dich0←mahead","Mitteilungen0←mahead","Neue Nachricht←jd-knopf","Ein Antrag von←mx-team-nm mx-team"],"cut":[],"deb":[]}
+dark 1920x1080 FürDich ERREUR locator.click: Timeout 3000ms exceeded.
+dark 1920x1080 Gesendet ERREUR locator.click: Timeout 3000ms exceeded.
