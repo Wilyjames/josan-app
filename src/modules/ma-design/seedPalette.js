@@ -20,6 +20,7 @@
 import { emptyBlock } from "../../lib/woche.js";
 import { leereZeile } from "../einsatzsteuerung/logic.js";
 import { weekTagFor } from "../../lib/dates.js";
+import { wKey } from "../bestaetigung/logic.js";
 
 export const PALETTE_WELT = "palette";
 
@@ -77,6 +78,12 @@ export function paletteWelt(basis, fragmente) {
   }
   liste.sort((a, b) => a.n - b.n || a.pfad.localeCompare(b.pfad));
   for (const { f } of liste) f(welt);
+  // PLAN GESENDET (state:wa) : sans envoi, weltFuerMa cache toute case à l'homme (hotfix 07.11, comme
+  // demoData). Chaque semaine du monde, pour chaque personne, envoyée le Fr. 06.11.2026 — sauf ce qu'un
+  // fragment a déjà posé.
+  const wa = { ...(welt.demoStates.wa || {}) };
+  for (const w of welt.weeks) for (const m of welt.stammdaten.mitarbeiter) { const k = wKey(w.tag, m.name); if (!(k in wa)) wa[k] = "2026-11-06T08:00:00.000Z"; }
+  welt.demoStates.wa = wa;
   return welt;
 }
 

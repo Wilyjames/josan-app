@@ -10,6 +10,7 @@
 import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
+import MaKopfTor from "./MaKopfTor.jsx";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
 
@@ -31,7 +32,10 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const roh = lage && lage.naechste ? lage.naechste : null;
   const zu = L.zurUnterschrift || (S.mappe && S.mappe.zurUnterschrift) || null;
   const basis = heuteBasis({ lage, n, zurUnterschrift: zu, lnFehlt: L.lnFehlt, onPlan: L.onPlan, onDimension: L.onDimension, zeige });
-  const naechste = n && !n.heute ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null;
+  // Forme courte de la palette : « Mo., 07:00 · BS-014 » (jour court, Baustelle jusqu'au premier « · »).
+  const startTag = roh && roh.start ? new Date(roh.start) : null;
+  const naechste = n && !n.heute ? { wochentag: startTag && !isNaN(startTag) ? startTag.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".") : n.wochentag,
+    von: roh && roh.von, baustelle: String(n.baustelle || "").split(" · ")[0] } : null;
   const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
   const hMonat = hz.find((h) => h && h.id === "monat") || null;
   const nw = hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length ? hMonat.nachweise.liste[0] : null;
@@ -46,3 +50,6 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={oeffne('[data-anker="assistent.block"]', "textarea,input")}
       josanHinweis={josanHinweis} /></div>);
 }
+
+// L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.
+MaHeuteTor.Kopf = MaKopfTor;
