@@ -45,3 +45,15 @@ Relecteur : C.rel-cets · 08.11. Delta KOMM-6 : 29db38c7c0..8d154cefcc (21 fichi
   - E2 « dringend » retiré d'INHALT_KEYS → TUÉ (API e) ;
   - E1 `leise` relance l'erreur au lieu du repli → SURVIT : aucun banc ne prouve le repli silencieux quand la RPC manque ;
   - E3 `fehlt()` toujours faux (journalisation seulement) → SURVIT, sans effet visible.
+
+## KOMM-7 d135318a7b (C 89gm / A a6bn) — delta eb0130cc3b..d135318a7b (5 fichiers)
+- Bancs dispoteam + lib/demo + team-aufgaben + termin : 344 verts. Rouges : ⑤ termin (connu) et le banc de perf « 1000 Nachrichten < 16 ms » (instable, non compté). komm-design-7 : 12/12 (18 avec komm-design-6).
+- Invariants OK ; ESLint delta 0 ; aucun nouveau hex.
+- Nouveau style en ligne : KommTeam `style={{ position:"absolute", zIndex:30 }}` (menu des réactions) et `style={{ color:"var(--green)" }}` → Mineur 7f1b.
+- Charte : klassen 69, schrift 52 → MAJEUR-1 maintenu. La part ma-v22-k5 est corrigée sur coord/ma-v22-k5 (a24f7a5494), pas encore reçue ici ; reste à KOMM : team.js 64px, .qreact.
+- Mutants :
+  - N1–N4 : garde nurLesen retirée de alleErledigt / alleReagieren / gruppeErledigt / alleSenden → TUÉ ;
+  - N5 : repli `leise` relancé → TUÉ (mon Mineur-4 de 5qxg est LEVÉ) ;
+  - N6 : nurAnsicht toujours faux → TUÉ ;
+  - N7 : `GRUPPE_ERLEDIGT_SERVER &&` retiré de `erledigbar` (KommTeam:224) → SURVIT (le banc ne teste que la constante) ;
+  - N8 : `{ nurLesen }` retiré de l'appel `alleErledigt` (KommTeam:563) → SURVIT : aucun banc ne garde les points d'appel. L'interface masque déjà le bouton sous nurLesen (alleAnzeige), donc la protection reste double → pour C.aud-droits.
