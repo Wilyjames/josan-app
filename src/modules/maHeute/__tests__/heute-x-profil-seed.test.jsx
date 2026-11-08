@@ -20,8 +20,8 @@ const BILDER = { vor: new Date(2026, 10, 9, 6, 30), waehrend: new Date(2026, 10,
 const zeile = (verf, jetzt) => {
   const aus = {}; const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []); qc.setQueryData(["sonstige_antraege", "uebersicht"], { checkins: [] }); qc.setQueryData(["sonstige_antraege", "papierkorb"], []);
-  function Sonde() { aus.r = useHeuteAufgaben({ basis: [], me: { id: "ma-13", name: "MA-13" }, name: "MA-13", heute: [], mappe: { schichten: [] }, zusatzFuer: () => ({}), sd: null, jetzt, psaq: {}, anwesen: {}, verf }); return null; }
-  renderToStaticMarkup(<QueryClientProvider client={qc}><Sonde /></QueryClientProvider>);
+  function Sonde({ rendu }) { const r = useHeuteAufgaben({ basis: [], me: { id: "ma-13", name: "MA-13" }, name: "MA-13", heute: [], mappe: { schichten: [] }, zusatzFuer: () => ({}), sd: null, jetzt, psaq: {}, anwesen: {}, verf }); return rendu(r); }
+  renderToStaticMarkup(<QueryClientProvider client={qc}><Sonde rendu={(r) => { aus.r = r; return null; }} /></QueryClientProvider>);
   return aus.r.liste.find((z) => z.id === "verfuegbarkeit");
 };
 

@@ -2,6 +2,7 @@
 // TOUTES (même en compagnie d'une autre classe), à côté de design.klassen-existieren (qui lit la même feuille via STYLE_MA).
 // Mutant : une classe retirée de la feuille → ROUGE. (Fichier à part : la fusion avec B1/B2/B3 ne touche pas leur banc.)
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 

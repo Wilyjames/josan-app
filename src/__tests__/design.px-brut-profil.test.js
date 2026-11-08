@@ -4,6 +4,7 @@
 // n'y est pas permise) ; les commentaires. Mutant : un « gap:8px » glissé dans la feuille rend le banc ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 import { PROFIL_STIL } from "../modules/ma-profil/profilStil.js";
 
