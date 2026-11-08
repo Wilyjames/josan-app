@@ -5,7 +5,9 @@
 //          rouge si un autre élément le reçoit (josan-knopf) ou si ➤ sort de la fenêtre.
 //   MJ-K3  ← : un vrai clic au centre de la flèche retour du fil doit arriver sur elle (pas sur la barre du haut).
 //   MJ-K1  #komm-maquette ne déborde pas de la boîte de .content (overflow-x:clip y rognait 4 px de chaque côté).
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 retire la correction correspondante.
+//   MJ-K4  paysage bas (largeur > hauteur, hauteur < 430) : #msgs ≥ 150 px (deux bulles) ; bande des types ouverte par « + » :
+//          aucun de ses boutons sous le josan-knopf.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 | k4 | k4b retire la correction correspondante.
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -21,6 +23,9 @@ const MUT_CSS = {
   k1: "#komm-maquette.teamapp{margin-left:-26px!important;margin-right:-26px!important}",
   k2: "#komm-maquette.teamapp .comp .crow{padding-right:0!important}",
   k3: "#komm-maquette.teamapp{min-height:420px!important}",
+  // k4 : la bande des types, l'épinglé et l'en-tête reprennent leur hauteur ; k4b : la bande des types ne s'écarte plus du bouton Josan.
+  k4: "@media (max-height:430px){#komm-maquette.teamapp .comp #typeRow{display:flex!important}#komm-maquette.teamapp #pinned{display:block!important}#komm-maquette.teamapp .chead{min-height:56px!important}}",
+  k4b: "#komm-maquette.teamapp #typeRow{margin-right:0!important}",
 };
 const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
@@ -65,6 +70,27 @@ try {
     if (!(await pa.$('[data-anker="josan-knopf"]'))) rot.push({ g: `${w}x${h}`, was: "josan-knopf", art: "fehlt" });
     if (process.env.GEO) console.log(JSON.stringify(await pa.evaluate(() => { const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), getComputedStyle(e).position]; };
       return { sy: Math.round(scrollY), sh: document.documentElement.scrollHeight, top: r('[data-anker="menue-oeffnen"]'), kopf: r('.topbar') || r('header'), zt: r('.zentrale'), frame: r('#komm-maquette'), chead: r('#komm-maquette .chead'), comp: r('#komm-maquette .comp'), jk: r('[data-anker="josan-knopf"]'), tor: r('[data-anker="josan-tiroir.tor"]'), crow: r('#komm-maquette .crow'), pr: getComputedStyle(document.querySelector('#komm-maquette .crow')).paddingRight, jkx: (() => { const b = document.querySelector('[data-anker="josan-knopf"]').getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; })(), content: r('.content') }; })));
+    // MJ-K4 (C.rel-dt 6zrh) : en paysage bas, le fil garde ≥ 150 px de messages (deux bulles) ; le josan-knopf ne couvre ni la bande des types ni l'envoi.
+    const k4 = await pa.evaluate(() => { const r = (q) => { const e = document.querySelector(q); if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return { t: b.top, u: b.bottom, l: b.left, r: b.right, h: Math.round(b.height) }; };
+      return { msgs: r("#komm-maquette #msgs"), chead: r("#komm-maquette .chead"), pin: r("#komm-maquette .pinbar"), comp: r("#komm-maquette .comp"), types: r("#komm-maquette #typeRow"), crow: r("#komm-maquette .crow"),
+        frame: r("#komm-maquette"), jk: r('[data-anker="josan-knopf"]') }; });
+    if (process.env.GEO) console.log(w + "x" + h, "K4", JSON.stringify(Object.fromEntries(Object.entries(k4).map(([k, v]) => [k, v && [Math.round(v.t), v.h]]))));
+    if (w > h && h < 430) {
+      if (!k4.msgs || k4.msgs.h < 150) rot.push({ g: `${w}x${h}`, was: "msgs", art: "trop-bas", px: [k4.msgs ? k4.msgs.h : 0] });
+      const deckt = (a, b) => a && b && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.u - 1 && b.t < a.u - 1;
+      if (deckt(k4.jk, k4.types)) rot.push({ g: `${w}x${h}`, was: "typen", art: "josan-deckt" });
+      const tog = await pa.$('#komm-maquette [data-anker="team.typen.umschalten"]');
+      if (!tog || !(await tog.evaluate((e) => e.getClientRects().length > 0))) rot.push({ g: `${w}x${h}`, was: "typen+", art: "fehlt" });
+      else {
+        await tog.evaluate((e) => e.click()); await pa.waitForTimeout(400);
+        const unter = await pa.evaluate(() => { const j = document.querySelector('[data-anker="josan-knopf"]').getBoundingClientRect();
+          return [...document.querySelectorAll("#komm-maquette #typeRow > button")].filter((b) => { const r = b.getBoundingClientRect(), z = b.parentElement.getBoundingClientRect();
+            const l = Math.max(r.left, z.left), rr = Math.min(r.right, z.right);   // la partie visible dans la bande défilante
+            return r.width > 0 && rr > l && l < j.right - 1 && j.left < rr - 1 && r.top < j.bottom - 1 && j.top < r.bottom - 1; }).map((b) => b.textContent.trim()); });
+        if (unter.length) rot.push({ g: `${w}x${h}`, was: "typen", art: "josan-deckt", sur: unter.join("|") });
+        await tog.evaluate((e) => e.click()); await pa.waitForTimeout(300);
+      }
+    }
     const ta = await pa.$("#komm-maquette #text");
     if (ta) await ta.evaluate((e) => { const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set; set.call(e, "Test"); e.dispatchEvent(new Event("input", { bubbles: true })); });
     await pa.waitForTimeout(300);

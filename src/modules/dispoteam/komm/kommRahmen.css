@@ -68,3 +68,54 @@
   .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
   #komm-maquette.teamapp{height:calc(100dvh - 57px)}
 }
+
+/* 08.11 KOMM-DESIGN-7 · MJ-K4 (C.rel-dt 6zrh, DÉCIDÉ de A) : sous 430 px de haut (paysage bas : 568×320, 667×375, 844×390, 896×414),
+   le fil garde ≥ 150 px de messages. (1) La bande des types se replie derrière « + » (.typtog) ; le trombone passe dans la bande
+   (.typanh). (2) L'épinglé tient sur une ligne, repliable (×) ; repliée d'office sous 360 px, rouverte par l'épingle de l'en-tête.
+   (3) L'en-tête du fil sur une ligne, comme sous 390 px de large. Hors de ces hauteurs, rien ne change (16 vues de la porte). */
+#komm-maquette.teamapp .pinwer{color:var(--ink)}
+#komm-maquette.teamapp .typtog,
+#komm-maquette.teamapp .pintog,
+#komm-maquette.teamapp .pinzu,
+#komm-maquette.teamapp #typeRow .typanh{display:none}
+@media (max-height:430px){
+  #komm-maquette.teamapp .comp:not([data-typen="auf"]) #typeRow{display:none}
+  #komm-maquette.teamapp .comp .typtog{display:inline-flex}
+  #komm-maquette.teamapp .comp .typtog[aria-pressed="true"]{color:var(--akzent)}
+  #komm-maquette.teamapp .comp #attBtn{display:none}
+  #komm-maquette.teamapp #typeRow .typanh{display:inline-flex}
+  #komm-maquette.teamapp .chead{height:auto;min-height:0;padding-top:0;padding-bottom:0}
+  #komm-maquette.teamapp .chead .who small{display:none}
+  #komm-maquette.teamapp .chead .av{--s:32px}
+  #komm-maquette.teamapp .chead .pintog{display:inline-flex}
+  #komm-maquette.teamapp .comp .crow{min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1)}
+  #komm-maquette.teamapp .comp .crow>.ib{margin-bottom:0}
+  #komm-maquette.teamapp .comp .crow>.field{margin-top:0;margin-bottom:0}
+  #komm-maquette.teamapp .comp .field textarea{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+  #komm-maquette.teamapp #pinned{position:relative}
+  #komm-maquette.teamapp #pinned[data-zu="ja"]{display:none}
+  #komm-maquette.teamapp #pinned .pinbar{height:auto;min-height:0;padding-top:var(--sp-1);padding-bottom:var(--sp-1);padding-right:var(--sp-7);white-space:nowrap;overflow:hidden}
+  #komm-maquette.teamapp #pinned .pinbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #komm-maquette.teamapp #pinned .pinzu{display:inline-flex;position:absolute;right:var(--sp-1);top:50%;transform:translateY(-50%)}
+}
+@media (max-height:360px){
+  #komm-maquette.teamapp #pinned:not([data-zu="nein"]){display:none}
+}
+
+/* 08.11 KOMM-DESIGN-7 · C.rel-cets : plus de styles en ligne en px — des classes et des jetons (--sp-* de la charte ; ceux de KOMM
+   ci-dessous là où la palette a une autre mesure). Mêmes valeurs qu'avant : les 16 vues ne bougent pas. */
+#komm-maquette.teamapp{--km-unter:6px;--km-eng:10px;--km-kopf:14px;--km-luft:18px;--km-rand:20px;--km-weit:30px;--km-halb:500;--km-menu-z:30}
+#komm-maquette.teamapp .km-fuss{padding:var(--sp-3) var(--km-rand);border-top:1px solid var(--line)}
+#komm-maquette.teamapp .km-block{display:block}
+#komm-maquette.teamapp .km-einst{padding:var(--km-luft) var(--sp-5);display:flex;flex-direction:column;gap:var(--km-luft)}
+#komm-maquette.teamapp .km-einst-kopf{display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-3)}
+#komm-maquette.teamapp .km-oben{margin-top:var(--sp-2)}
+#komm-maquette.teamapp .km-ri{padding:var(--sp-2) 0}
+#komm-maquette.teamapp .km-eigen{display:flex;gap:var(--km-eng);margin-top:var(--km-eng)}
+#komm-maquette.teamapp .km-hinweis{padding:var(--km-eng) var(--km-weit)}
+#komm-maquette.teamapp .km-secl{padding:var(--km-kopf) var(--km-rand) var(--km-unter)}
+#komm-maquette.teamapp .km-min0{min-width:0}
+#komm-maquette.teamapp .km-fuell{flex:1}
+#komm-maquette.teamapp .km-halbfett{font-weight:var(--km-halb)}
+#komm-maquette.teamapp .km-willkommen{margin:var(--km-weit) auto}
+#komm-maquette.teamapp .km-menu{position:absolute;z-index:var(--km-menu-z)}

@@ -28,7 +28,7 @@ const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
 export function PushSchalter({ pushStatus, onAktivieren }) {
   const an = pushStatus === "aktiv";
   return (
-    <div style={{ padding: "12px 20px", borderTop: "1px solid var(--line)" }}>
+    <div className="km-fuss">
       <button type="button" className="tgl" onClick={an ? undefined : onAktivieren} data-anker="team.push.schalter">
         <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small style={{ color: "var(--muted)" }}>{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
         <span className="switch" role="switch" aria-checked={an} />
@@ -91,7 +91,7 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
     <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
-      {regeln.regeln.length > 0 && <span className="rq-hint" style={{ display: "block" }}>{regeln.regeln.join(" · ")}</span>}</p>
+      {regeln.regeln.length > 0 && <span className="rq-hint km-block">{regeln.regeln.join(" · ")}</span>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
     <div className="list">{liste.map((z) => (
       <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
@@ -142,9 +142,9 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onArchiv, onProfi
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
     <div className="list" style={{ background: "var(--panel)" }}>
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
-      <div style={{ padding: "18px 24px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <div className="km-einst">
         <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? undefined : onPush}><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
-        <div><div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 12 }}><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
+        <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w) => <button key={w} type="button" style={{ background: w }} aria-pressed={wand === w} aria-label={tt("Hintergrund")} onClick={() => setWand(w)} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>
         <button type="button" className="tgl" disabled title={tt("Bald verfügbar")}><Ic n="star" /><span className="grow">{tt("Markierte Nachrichten")}</span></button>
@@ -197,14 +197,14 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
       <div className="rs"><h4>{tt("Dein Name")}</h4><div>{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
-        <div className="rq-hint" style={{ marginTop: 8 }}>{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
+        <div className="rq-hint km-oben">{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4>
-        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri" style={{ padding: "8px 0" }} disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
+        {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
           <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span style={{ color: "var(--green)" }}><Ic n="check" /></span>}</button>)}
-        {darf && <form style={{ display: "flex", gap: 10, marginTop: 10 }} onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
+        {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
           <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />
           <button type="submit" className="btn pri">{tt("OK")}</button></form>}</div>
-      <div className="empty-l" style={{ padding: "10px 30px" }}>{tt("Dein Team sieht diese Info neben deinem Namen.")}</div>
+      <div className="empty-l km-hinweis">{tt("Dein Team sieht diese Info neben deinem Namen.")}</div>
     </div>
   </>;
 }
@@ -238,8 +238,8 @@ export function AnforderungenPanel({ lesung, ansicht, onErinnern, onVerwalten, b
     <p className="rq-lead">{tt("Was du von Mitarbeitern brauchst, sortiert nach Frist. Neu anlegen: im Chat über ＋ → „Anforderung an Mitarbeiter“.")}</p>
     <Chips liste={[["alle", "Alle"], ["ueberfaellig", "Überfällig"], ["bald", "Heute & morgen"]]} wert={f} setWert={setF} zahl={(k) => (k === "ueberfaellig" ? z.ueberfaellig || 0 : 0)} />
     {n > 0 && <button type="button" className="rq-all" disabled={busy} onClick={() => onErinnern(a.ueberfaelligIds)} data-anker="team.anf.erinnern"><Ic n="bell" />{tt("Alle Überfälligen erinnern")} ({n})</button>}
-    <div className="list">{a.offen.length ? <><div className="secl" style={{ padding: "14px 20px 6px" }}>{tt("Offen")} · {a.offen.length}</div>{a.offen.map((r) => zeile(r, false))}</>
+    <div className="list">{a.offen.length ? <><div className="secl km-secl">{tt("Offen")} · {a.offen.length}</div>{a.offen.map((r) => zeile(r, false))}</>
       : <div className="empty-l">{tt(lesung ? "Nichts offen in diesem Filter" : "Anforderungen gerade nicht lesbar")}</div>}
-      {a.erledigt.length > 0 && <><div className="secl" style={{ padding: "14px 20px 6px" }}>{tt("Erledigt")}</div>{a.erledigt.map((r) => zeile(r, true))}</>}</div>
+      {a.erledigt.length > 0 && <><div className="secl km-secl">{tt("Erledigt")}</div>{a.erledigt.map((r) => zeile(r, true))}</>}</div>
   </>;
 }

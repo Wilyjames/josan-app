@@ -68,6 +68,15 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const [pop, setPop] = useState("");   // "emoji" | "attach" | ""
   const [reakt, setReakt] = useState(null);
   const [datei, setDatei] = useState(null);
+  // MJ-K4 (C.rel-dt 6zrh, décision A) : sous 430 px de haut, la bande des types se replie derrière « + » et l'épinglé tient sur une
+  // ligne repliable (repliée d'office sous 360 px : `pinZu` null = la feuille décide, "ja"/"nein" = le choix fait au toucher).
+  const [typenAuf, setTypenAuf] = useState(false);
+  const [pinZu, setPinZu] = useState(null);
+  const pinUmschalten = () => setPinZu((x) => {
+    const zu = x ? x === "ja" : typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-height:360px)").matches;
+    return zu ? "nein" : "ja";
+  });
+  const typeRef = useRef(null);
   const msgsRef = useRef(null);
   const taRef = useRef(null);
   const dateiRef = useRef(null);
@@ -88,14 +97,19 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   useEffect(() => {
     const el = crowRef.current;
     if (!el || typeof window === "undefined") return undefined;
-    const setzen = () => { el.style.paddingRight = ""; const p = josanPlatzSetzen(el); if (p) el.style.paddingRight = p + "px"; };
+    const tr = typeRef.current;
+    const setzen = () => {
+      el.style.paddingRight = ""; const p = josanPlatzSetzen(el); if (p) el.style.paddingRight = p + "px";
+      // MJ-K4 : la bande des types (défilante) se raccourcit devant le bouton Josan — la marge, pas le padding, borne la zone de défilement.
+      if (tr) { tr.style.marginRight = ""; const q = josanPlatzSetzen(tr); if (q) tr.style.marginRight = q + "px"; }
+    };
     setzen();
     window.addEventListener("resize", setzen);
     window.addEventListener("scroll", setzen, { passive: true });   // le bouton est fixe : la page qui défile change le chevauchement
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
     if (ro) ro.observe(el.closest("#komm-maquette") || el);
     return () => { window.removeEventListener("resize", setzen); window.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
-  }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la rangée renaît avec le fil ou le verrou
+  }, [zeile.id, !!sperre, typenAuf]);   // eslint-disable-line react-hooks/exhaustive-deps -- la rangée renaît avec le fil, le verrou ou la bande des types
   // « 1 ungelesene Nachricht » (.unreadbar de la palette) : avant la première bulle d'autrui que le serveur dit non lue (`neu`).
   const erstNeu = eintraege.findIndex((e) => !e.tag && e.m && e.m.neu);
   const nNeu = eintraege.filter((e) => !e.tag && e.m && e.m.neu).length;
@@ -109,20 +123,23 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
     if (ok) { setText(""); setDatei(null); zuruecksetzen(); setPop(""); if (taRef.current) taRef.current.style.height = "auto"; }
   };
   const extra = typ !== "msg" || dringend || ref;
+  const anhaengen = () => { if (istGruppe && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (dateiRef.current) dateiRef.current.click(); };
   const modeAn = ["task", "rem", "ver"].includes(typ);
   return (
     <>
       <header className="chead" id="chead">
         <button className="ib back" type="button" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button>
-        <button type="button" className="who"><Av z={zeile} cls="sm" /><span style={{ minWidth: 0 }}><b>{tt(zeile.titel)}</b><small>{untertitel}</small></span></button>
+        <button type="button" className="who"><Av z={zeile} cls="sm" /><span className="km-min0"><b>{tt(zeile.titel)}</b><small>{untertitel}</small></span></button>
+        {pin && <button type="button" className="ib pintog" aria-label={tt("Angeheftete Nachricht")} title={tt("Angeheftete Nachricht")} onClick={pinUmschalten} data-anker="team.pin.umschalten"><Ic n="pin" /></button>}
         <button type="button" className="ib" aria-label={tt("Suchen")} title={tt("Suchen")}><Ic n="search" /></button>
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")}><Ic n="dots" /></button>
       </header>
-      <div id="pinned">{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
-        <Ic n="pin" /><span><b style={{ color: "var(--ink)", fontWeight: 500 }}>{pin.name}:</b> {pin.text}</span></button>}</div>
+      <div id="pinned" data-zu={pinZu || undefined}>{pin && <button type="button" className="pinbar" data-anker="team.pin" onClick={() => { const el = msgsRef.current && msgsRef.current.querySelector('[data-m="' + pin.id + '"]'); if (el) el.scrollIntoView({ block: "center" }); }}>
+        <Ic n="pin" /><span><b className="pinwer km-halbfett">{pin.name}:</b> {pin.text}</span></button>}
+        {pin && <button type="button" className="ib pinzu" aria-label={tt("Einklappen")} title={tt("Einklappen")} onClick={() => setPinZu("ja")} data-anker="team.pin.zu"><Ic n="x" /></button>}</div>
       <div className="msgs" id="msgs" aria-live="polite" ref={msgsRef} onScroll={(e) => { const b = e.currentTarget; setUnten(b.scrollHeight - b.scrollTop - b.clientHeight < 140); }}>
         <div className="sys"><Ic n="lock" />{sys}</div>
-        {!eintraege.length && <div className="welcome" style={{ margin: "30px auto" }}><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}
+        {!eintraege.length && <div className="welcome km-willkommen"><Av z={zeile} cls="lg" /><b>{tt(zeile.titel)}</b><span /></div>}
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
           : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id}
@@ -130,26 +147,29 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
       </div>
       <button className="down" id="down" aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
       {sperre ? <form className="comp" id="form" autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
-        : <form className="comp" id="form" autoComplete="off" onSubmit={(e) => { e.preventDefault(); senden(); }}>
-        <div className="types" id="typeRow" role="group" aria-label={tt("Art der Nachricht")}>
+        : <form className="comp" id="form" autoComplete="off" data-typen={typenAuf ? "auf" : undefined} onSubmit={(e) => { e.preventDefault(); senden(); }}>
+        <div className="types" id="typeRow" ref={typeRef} role="group" aria-label={tt("Art der Nachricht")}>
           {ORDER.map((k) => {
             const erlaubt = arten.includes(TY[k].art);
             return <button key={k} type="button" aria-pressed={typ === k} disabled={!erlaubt} title={erlaubt ? undefined : tt("In diesem Chat nicht möglich")}
               onClick={() => setTyp(k)}><Ic n={TY[k].i} />{tt(TY[k].l)}</button>;
           })}
           <button type="button" className="urgb" aria-pressed={dringend && dringendOk} disabled={!dringendOk} title={dringendOk ? undefined : tt("In diesem Chat nicht möglich")} onClick={() => setDringend((x) => !x)}><Ic n="warn" />{tt("Dringend")}</button>
+          <button type="button" className="typanh" onClick={() => anhaengen()} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>
         </div>
         <div className="cbar" id="replyBar" hidden />
-        <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span style={{ flex: 1, minWidth: 0 }}><b style={{ fontWeight: 500 }}>{datei.name}</b></span>
+        <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
           <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
         <div className="cbar mode" id="modeBar" hidden={!modeAn}>
           {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><select aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)}>{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</select></label>}
           {typ === "ver" && <label className="sel"><Ic n="site" /><select aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)}><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></label>}
-          {extra && <><span style={{ flex: 1 }} /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
+          {extra && <><span className="km-fuell" /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
         </div>
         <div className="crow" id="crow" ref={crowRef}>
+          <button type="button" className="ib typtog" aria-expanded={typenAuf} aria-pressed={!!extra} aria-label={tt("Art der Nachricht")} title={tt("Art der Nachricht")}
+            onClick={() => setTypenAuf((x) => !x)} data-anker="team.typen.umschalten"><Ic n="plus" /></button>
           <button type="button" className="ib" id="attBtn" aria-expanded={pop === "attach"} aria-label={tt("Anhängen")} title={tt("Anhängen")}
-            onClick={() => { if (istGruppe && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (dateiRef.current) dateiRef.current.click(); }} data-anker="team.anhang"><Ic n="plus" /></button>
+            onClick={anhaengen} data-anker="team.anhang"><Ic n="plus" /></button>
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
           <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben")} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
@@ -198,7 +218,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         {reacts.length > 0 && <div className="reacts">{reacts.map((r) => <button key={r.emoji} type="button" title={r.namen && r.namen.length ? r.namen.join(", ") : undefined} onClick={() => onReagieren && onReagieren(m.roh, r.emoji)}>{r.emoji}</button>)}{summe > 1 && <b>{summe}</b>}</div>}
       </div>
       {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
-      {reaktOffen && (onReagieren || (onAnheften && !m.event)) && <div className="menu" role="menu" style={{ position: "absolute", zIndex: 30 }}>
+      {reaktOffen && (onReagieren || (onAnheften && !m.event)) && <div className="menu km-menu" role="menu">
         {onReagieren && <div className="qreact">{QUICK.map((x) => <button key={x} type="button" onClick={() => { onReagieren(m.roh, x); onReaktMenu(); }}>{x}</button>)}</div>}
         {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}</div>}
     </div>);

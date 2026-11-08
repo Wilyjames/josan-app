@@ -562,3 +562,19 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
   rien à basculer à la pose. Signature vérifiée par le contrat : dispo_gruppe_erledigt_setzen(p_id text).
 - Mesures inchangées (16 sous le seuil, ph-chat-offen 8,39). Bancs : team-taps VERT 0 ; vitest dispoteam+demo+todo 530/530 (+1 skip) ;
   eslint dispoteam+demo 0 ; ma-chat-termin-ui 5/5. App.jsx 22520.
+
+## KOMM-DESIGN-7 · tête 3 — MJ-K4 (verdict C.rel-dt 6zrh, décision A) ; fusion coord/hotfix-accueil fe359b50aa (charte ma-v22-k5 = prod)
+- Fusion fe359b50aa (579fccad33) : conflit LIENS-LAUF-4.json pris --ours puis régénéré (liens.mjs, leser-anker-poser.mjs).
+- MJ-K4, sous 430 px de haut (kommRahmen.css + Gespraech) : bande des types repliée derrière « + » (.typtog, aria-pressed si un type ou
+  Dringend est choisi ; le trombone passe dans la bande, .typanh) ; épinglé sur une ligne avec × (repliée d'office sous 360 px, rouverte
+  par l'épingle de l'en-tête .pintog) ; en-tête sur une ligne (sans padding vertical, sous-titre masqué) ; rangée d'envoi sans marges
+  basses. Cibles tactiles gardées à 44 px. Josan-knopf : la bande des types ouverte prend une marge droite (josanPlatzSetzen), plus de
+  chevauchement. #msgs : 568×320 33 → 158 · 667×375 94 → 188 · 844×390 125 → 211 · 896×414 149 → 235.
+- team-taps : critère MJ-K4 (paysage, hauteur < 430 : #msgs ≥ 150 ; bande ouverte par « + » : aucun bouton visible sous le josan-knopf).
+  Banc ROUGE d'abord (8 défauts), puis VERT. MUTANT k4 → ROUGE (568×320 msgs 64) ; MUTANT k4b → ROUGE (josan-deckt Verweis/Anhang).
+- C.rel-cets : styles en ligne en px → classes km-* et jetons (--sp-* de la charte, --km-* sous #komm-maquette, mêmes valeurs) ;
+  0 style en ligne en px dans KommTeam/KommRubriken (restent les couleurs par personne, --ab/--c/--h). Repli silencieux de g gardé.
+- À LA POSE (A) : 260970 n'a plus de drapeau — le bouton suit `erledigt` de dispo_gruppe_lesen (tête 2). ✅ : quand B.k7-s l'ajoute à
+  260700, remettre ✅ à la place de ❤️ dans kommWelt.js (alleReaktionen, komm-a1).
+- Mesures inchangées (16 sous le seuil). Bancs : team-taps VERT 0 (13 tailles) ; vitest dispoteam+demo+todo 530/530 (+1 skip) ;
+  eslint dispoteam+demo+team-taps 0 ; ma-chat-termin-ui 5/5. App.jsx 22520.
