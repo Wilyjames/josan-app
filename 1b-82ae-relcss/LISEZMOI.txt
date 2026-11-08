@@ -1,0 +1,5 @@
+1b 82ae2c0030 — C.rel-css.
+nt5 : H1 avatars à 16 px (alignés sur le titre), 1280/1440/1920.
+rs (16 tailles clair, 5 sombre réel) : Menü 44 (aucune ligne Menü), aucune ::after chevauchante.
+tp5 : T1 inchangé (Gesendet prend le centre de Für dich à 320).
+sk2 (390, MutationObserver dès le chargement, onglet Heute tapé) : SKEL pendant 30 ms puis « 3 offen 0/3 » pendant environ 600 ms, puis « 4 offen 0/4 » (final, stable jusqu à 9 s). Clair et sombre.
