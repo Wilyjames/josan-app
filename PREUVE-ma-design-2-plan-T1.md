@@ -148,3 +148,14 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - m1 : le 2e test lit encore des JSON de sonde commités (ma-heute-woche-tage*.json), comme pour 1dd5.
 - Train : merge-tree propre avec 578e et C1 56c7. Avec B1 fdd4, le conflit App.jsx connu (ligne chat contre Stunden nurLesen) demande l'union.
 - Pour css : le débordement à 359 px et moins (marge négative), et le bord transparent qui agrandit la cible sur la cellule voisine. Le « 0 défilement » est affirmé par une sonde commitée, à vérifier au doigt.
+
+## 2b 949e3ce321 (N112 : « 112 » 19 → 46 px, croix des feuilles en cible 44) — C.rel-cets 08.11 ~17:15Z — part 2b ACCEPTÉE
+- Correctif limité aux feuilles de 2b (.mx-q-blatt posé par Blatt.jsx), pas de règle générale. Les règles : `.mx-sh-b > .mx-btn{flex:none;min-height:var(--mx-ziel)}`, plus une zone ::after --mx-ziel sur la croix .mx-x. Jetons seuls.
+- Mutants, tous ROUGES :
+  - N1 : règle du bouton ôtée ;
+  - N2 : flex:1 remis ;
+  - N3 : classe .mx-q-blatt ôtée ;
+  - N4 : `44px` brut.
+- Les mutants de psa-summary et ziel-44 ont été resserrés sur la règle M20 elle-même, parce que la zone existe désormais deux fois. C'est légitime : ils restent rouges.
+- Bancs maDesign2, n301 et charte : 158 sur 161. Les 3 rouges sont gate-sweep : **2b n'a toujours pas refusionné 578e** (avec 1b c0ad, le merge-tree est propre). ESLint 0.
+- m : la sonde « doigt réel » est lue depuis des JSON commités (même remarque que 1dd5 et 94fb). La vérification au doigt revient à dt.
