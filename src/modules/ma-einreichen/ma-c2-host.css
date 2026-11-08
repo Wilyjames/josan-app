@@ -21,3 +21,14 @@
 .maapp .ma-c2-hote .mx-info svg{flex:none;width:18px;height:18px;margin-top:2px}
 /* Feuille Suche : la ligne choisie au clavier (aria-selected) prend le survol de la palette. */
 .maapp .ma-c2-hote .mx-row[aria-selected="true"]{background:var(--mx-hover)}
+/* T1 M1/M2 (C.rel-css 1fch) : seul le formulaire défile ; le pied (Senden) reste
+   visible sous lui, et le champ actif garde sa place quand le clavier réduit la fenêtre. */
+.maapp .ma-c2-hote .mx-sheet>form.mx-sh-b{flex:1 1 auto;min-height:0}
+.maapp .ma-c2-hote .mx-sheet>.mx-info{margin:0 18px 8px;flex:none}
+/* Fenêtre basse (clavier ouvert, paysage) : toute la feuille défile, le pied reste
+   collé en bas, et le défilement vers le champ actif réserve sa place (scroll-padding). */
+@media (max-height:480px){
+  .maapp .ma-c2-hote .mx-sheet:has(>form.mx-sh-b){max-height:100%;overflow-y:auto;scroll-padding-bottom:104px;scroll-padding-top:8px}
+  .maapp .ma-c2-hote .mx-sheet>form.mx-sh-b{flex:none;overflow:visible}
+  .maapp .ma-c2-hote .mx-sheet>.mx-sh-f{position:sticky;bottom:0;background:var(--flaeche)}
+}

@@ -169,7 +169,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -207,8 +207,8 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
                   Krank von
                   <i>*</i>
                 </span>
-                <input id="wf-von" type="date" defaultValue="2026-11-09" />
-                <small data-for="wf-von">Montag</small>
+                <input id="wf-von" type="date" defaultValue="" />
+                <small data-for="wf-von" />
               </label>
               <span>
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -221,7 +221,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
                 <small data-for="wf-bis" />
               </label>
             </div>
-            <p className="mx-hint2" id="wf-sum">1 Tag · Arbeitstag</p>
+            <p className="mx-hint2" id="wf-sum" hidden />
             <label className="mx-file" id="wf-file-l" style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
               <input id="wf-file" type="file" accept="image/*,application/pdf" hidden />
               <span className="mx-tic">
@@ -251,16 +251,16 @@ export function C2Krank({ onAktion, onSenden, fehler = "", busy = false }) {
                 Nach Bestätigung im Plan als abwesend. Die AU kannst du auch später nachreichen.
               </span>
             </p>
-            <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
-              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
-                </svg>
-                Krankmeldung senden
-              </button>
-            </div>
           </form>
+          <div className="mx-sh-f">
+            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <button className="mx-btn gold" type="submit" form="wform" disabled={busy} style={{"--c": "var(--st-gefahr)", "--c-s": "var(--st-gefahr-fl)"}}>
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
+              </svg>
+              Krankmeldung senden
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -271,7 +271,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -329,16 +329,16 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", busy = false }) {
                 </svg>
               </span>
             </label>
-            <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
-              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
-                </svg>
-                Antrag senden
-              </button>
-            </div>
           </form>
+          <div className="mx-sh-f">
+            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <button className="mx-btn gold" type="submit" form="wform" disabled={busy} style={{"--c": "var(--tx-body)", "--c-s": "var(--grund)"}}>
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
+              </svg>
+              Antrag senden
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -349,7 +349,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -388,16 +388,16 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", busy = false }) {
               </span>
               <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" />
             </div>
-            <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
-              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
-                </svg>
-                Gespräch anfragen
-              </button>
-            </div>
           </form>
+          <div className="mx-sh-f">
+            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <button className="mx-btn gold" type="submit" form="wform" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
+              </svg>
+              Gespräch anfragen
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -408,7 +408,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", busy = false }) {
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true">
           <div />
           <div className="mx-sh-h" style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -479,16 +479,16 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", busy = false }) {
                 Genehmigt wird der Vorschuss am 15. vom Lohn abgezogen. Pro Tag ist ein offener Vorschuss-Antrag möglich.
               </span>
             </p>
-            <div className="mx-sh-f">
-              <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
-              <button className="mx-btn gold" type="submit" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
-                </svg>
-                Vorschuss beantragen
-              </button>
-            </div>
           </form>
+          <div className="mx-sh-f">
+            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <button className="mx-btn gold" type="submit" form="wform" disabled={busy} style={{"--c": "var(--lila)", "--c-s": "var(--lila-fl)"}}>
+              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
+              </svg>
+              Vorschuss beantragen
+            </button>
+          </div>
         </div>
       </div>
     </div>

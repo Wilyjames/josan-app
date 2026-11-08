@@ -88,4 +88,16 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     const mig = lies(join(ICI, "../../../../supabase/migrations/20261108202000_team_t2b_einreichen_ziel_bauleitung.sql"));
     for (const t of ["krank", "urlaub", "gespraech", "vorschuss", "sonstige", "tausch"]) expect(mig, t).toContain("('" + (EINGANG_ART[t] || t) + "'");
   });
+  it("⑨ T1 (C.rel-css 1fch) : aucune date figée ; Senden hors du formulaire qui défile", () => {
+    for (const t of C2_ANTRAG_TYPEN) {
+      const h = renderToStaticMarkup(<MaC2Antrag typ={t} onClose={() => {}} onSubmit={() => {}} />);
+      expect(h, t).not.toMatch(/value="\d{4}-\d{2}-\d{2}"/);                      // B1 : « von » vide, comme AntragModal
+      expect(h, t).not.toMatch(/>Montag<|1 Tag · Arbeitstag/);
+      const form = h.slice(h.indexOf("<form"), h.indexOf("</form>"));
+      expect(form, t).not.toContain('type="submit"');                                // M1 : le pied n'est plus dans le form
+      expect(h, t).toMatch(/<\/form><div class="mx-sh-f">[\s\S]*type="submit" form="wform"/);
+      expect(h, t).not.toContain("mx-sheet on mx-sh-b");                             // seule la form défile
+    }
+  });
 });
+
