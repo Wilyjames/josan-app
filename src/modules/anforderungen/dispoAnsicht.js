@@ -82,7 +82,7 @@ export function fristIso(lokal) {
 
 /** Bâtit la demande de `anforderungenRepository.stellen`. Ce qui manque est dit
  *  avant l'envoi (Frist, destinataire, points de la Checkliste) ; le reste, le serveur le juge. */
-export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte = "" }, id = neueAnforderungId()) {
+export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte = "", bezug = null }, id = neueAnforderungId()) {
   const fehler = [];
   if (!ANFORDERUNG_TYP[typ]) fehler.push("Typ wählen");
   const frist = fristIso(fristLokal);
@@ -96,5 +96,8 @@ export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte =
     if (!p.length) fehler.push("Checkliste : mindestens ein Punkt");
     details.punkte = p;
   }
+  // E8 (KOMM-10, serveur 270500) : la source d'une Anforderung posée depuis un fil — bezug.konv (alle | brett | dispo_gruppe | gruppe:<uuid>),
+  // et bezug.nachricht si elle vient d'un message. Le serveur vérifie que l'expéditeur PEUT lire la source, sinon refus.
+  if (bezug && typeof bezug.konv === "string" && bezug.konv) details.bezug = { konv: bezug.konv, ...(bezug.nachricht ? { nachricht: String(bezug.nachricht) } : {}) };
   return { fehler, anfrage: fehler.length ? null : { id, typ, frist, an, details } };
 }

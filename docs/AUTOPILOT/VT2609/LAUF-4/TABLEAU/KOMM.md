@@ -779,3 +779,22 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - BANCS : team-taps 13 géométries VERT ; porte (bandes tol. 3) = tête 2 ; vitest KOMM + team-3css : rouges hors de cette tête — klassen
   .mc-frist (hérité), modern-browser (charge, 8/8 seul), team-3css ①②③ (attend l'ancien montage Alle de TeamChat, remplacé par KommTeam
   depuis KOMM-2 ; même rouge avec le dispoTeam.js d'avant) ; eslint 0.
+
+## KOMM-DESIGN-10 · tête 4 (08.11) — liste prioritaire de A (1–8) + team-3css
+1) MJ-U1 : team.js .poll min-width:min(290px,100%) ; team-taps 320×568 (fil Dispo : scrollWidth ≤ clientWidth, compteurs dans la bulle), mutant u1.
+2) Titre du fil (390, masqué) : 🔍 au ⋮ sur toute la largeur téléphone (≤ 760) ; team-taps (Alle, bloc masqué, titre entier), mutant titel.
+3) Fil +32 px / carte Termin / chevron (C.rel-k4) : c'est B11 (carte « Als erledigt markieren ») — dk-profil 2,00 sans B11, 5,48 avec : toléré A.
+4) schirm-rendu : ChatTermin, MaTeamHeld, TabBadges = fichiers de composants NOMMÉS → SANS_DEFAUT (exports peints, FEHLER 83) ; ⑨ : six écrans
+   MA neufs nommés avec raison et banc qui les peint (MaFuerDich, ChatStatus, MaGesendet, FuerDichPlatz, HeuteHeld, SchichtFahrgemeinschaft).
+5) ladewache ⑦ : KommMenue sans écouteur global — un fond React (.km-pop-schirm) sous le menu le ferme ; team-taps : vrai clic dehors ferme.
+6) Contraste ≥ 4,5 (les chiffres de A sont ceux du SOMBRE) : liste, rail, fil, clair et sombre, par jetons de même teinte (--km-av-* = valeurs
+   de KOMM-9 ; AVC identique à KOMM-9) ; grands avatars (xl, lg) gardent la palette. Sonde scripts/maquette/team-kontrast.mjs dans team-taps
+   (390, 1440 × clair/sombre), mutant kontrast.
+7) css U1 (liseré de MA bulle en sombre), U2 (panneau Info : largeur en cqw — en % dans une colonne auto, le fil tombait à 2 px à 1024–1440 ;
+   ≤ 900 px de Team, panneau par-dessus le fil, container query), U3 (rangée d'envoi 44), U4 (type désactivé atténué) ; mutants u2 u3.
+8) E8 création : fusion coord/komm-e8-bezug e6a6778f52 ; ＋ de la saisie = menu (Dokument · Anforderung an Mitarbeiter) → formulaire Neu
+   ouvert, details.bezug.konv du fil (alle | brett | dispo_gruppe | gruppe:<uuid> ; DM : sans source) ; kommAnsicht anforderungBezug,
+   dispoAnsicht anforderungEntwurf({ bezug }). Bancs : komm-design-10 E8, team-taps 1440.
+team-3css ①②③ RÉÉCRITS sur le montage KommTeam (un montage, nurLesen explicite qui atteint l'écran, ligne Alle une fois) ; mutant nurLesen={false} → 2 rouges.
+BANCS : team-taps 13 géométries VERT ; vitest KOMM + anforderungen + e8 + schirm-rendu + ladewache + team-3css : 1 rouge, klassen .mc-frist (hérité) ;
+eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au contraste (sous seuils) : dk-mitteilungen 5,77, ph-antraege 8,09, ph-mitteilungen 6,98.

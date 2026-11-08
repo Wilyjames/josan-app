@@ -282,3 +282,6 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
 [data-theme=dark] #komm-maquette.teamapp .m.me .bub{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinte) 40%,var(--tm-nacht))}
 /* KOMM-10 · css U4 : un type de message impossible dans ce fil se voit désactivé (atténué, curseur interdit). */
 #komm-maquette.teamapp #typeRow button:disabled{opacity:.45;cursor:not-allowed}
+/* Les grands avatars (portrait du Profil, en-tête Info : initiales en GRAND texte, seuil 3:1) gardent la couleur de la palette, comme
+   KOMM-9 (.km-rubrik .pf-foto) : la variable assombrie est annulée sur l'élément lui-même. */
+#komm-maquette.teamapp :is(.av.xl,.av.lg){--km-av-0:initial;--km-av-1:initial;--km-av-2:initial;--km-av-3:initial;--km-av-4:initial;--km-av-5:initial;--km-av-6:initial;--km-av-7:initial;--km-av-8:initial;--km-av-9:initial;--km-av-10:initial;--km-av-11:initial}

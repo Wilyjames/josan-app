@@ -356,6 +356,16 @@ try {
       await pa.keyboard.press("Escape"); await klick(pa, "team.zeile.team");
       const zu = await pa.$('#komm-maquette [aria-label="Schließen"], #komm-maquette #right [data-anker$=".zu"]'); if (zu) await zu.evaluate((e) => e.click());
     }
+    // E8 (KOMM-10) : dans « Ganzes Team », ＋ → « Anforderung an Mitarbeiter » ouvre le formulaire (rail sur Anforderung).
+    if (w === 1440 && h === 900) {
+      await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.team");
+      const plus = await pa.$('#komm-maquette [data-anker="team.anhang"]'); const pb = plus && await plus.boundingBox();
+      if (pb) { await pa.mouse.click(pb.x + pb.width / 2, pb.y + pb.height / 2); await pa.waitForTimeout(300); }
+      await klick(pa, "team.menue.anforderung"); await pa.waitForTimeout(800);
+      const e8 = await pa.evaluate(() => [!!document.querySelector('#komm-maquette #left form, #komm-maquette #left .dt-anf-neu'), (document.querySelector('#komm-maquette #rail [aria-current="true"]') || {}).getAttribute?.("data-anker")]);
+      if (!e8[0]) rot.push({ g: `${w}x${h}`, was: "e8", art: "kein-formular", sur: String(e8[1]) });
+      await klick(pa, "team.rail.chats");
+    }
     // E16 (1440) : au bureau, « Danke! » et son heure sur une ligne (taille de la palette bureau) ; mutant e16.
     if (w === 1440 && h === 900) {
       await klick(pa, "team.zeile.team");

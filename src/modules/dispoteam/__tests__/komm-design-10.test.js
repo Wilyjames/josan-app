@@ -78,3 +78,31 @@ describe("E13 / E14 · aperçu des Eingänge, texte riche de la palette", () => 
     expect(chatZeilen({ eingaenge: e }).find((r) => r.titel === "Eingänge von Mitarbeitern").pv).toBe("Eingang: Urlaubsantrag · weiter in Anträge");
   });
 });
+
+const { anforderungBezug } = await import("../komm/kommAnsicht.js");
+const { anforderungEntwurf } = await import("../../anforderungen/dispoAnsicht.js");
+describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", () => {
+  it("la source du fil : Alle, Brett, Ganzes Team = dispo_gruppe, groupe Team ; DM et autres : aucune", () => {
+    expect(anforderungBezug("alle")).toEqual({ konv: "alle" });
+    expect(anforderungBezug("brett")).toEqual({ konv: "brett" });
+    expect(anforderungBezug("team")).toEqual({ konv: "dispo_gruppe" });
+    expect(anforderungBezug("g:6F1C2A3B-0000-4000-8000-00000000AB12")).toEqual({ konv: "gruppe:6f1c2a3b-0000-4000-8000-00000000ab12" });
+    expect(anforderungBezug("g:komm-dispo")).toBeNull();
+    expect(anforderungBezug("dm:x@y.de")).toBeNull();
+  });
+  it("le brouillon porte details.bezug (konv, nachricht si donnée) ; sans source, aucune clé bezug", () => {
+    const basis = { typ: "ln_anfordern", fristLokal: "2026-11-20T12:00", maIds: ["m1"] };
+    expect(anforderungEntwurf({ ...basis, bezug: { konv: "dispo_gruppe" } }, "a1").anfrage.details.bezug).toEqual({ konv: "dispo_gruppe" });
+    expect(anforderungEntwurf({ ...basis, bezug: { konv: "alle", nachricht: "komm-a3" } }, "a1").anfrage.details.bezug).toEqual({ konv: "alle", nachricht: "komm-a3" });
+    expect(anforderungEntwurf(basis, "a1").anfrage.details).not.toHaveProperty("bezug");
+    expect(anforderungEntwurf({ ...basis, bezug: {} }, "a1").anfrage.details).not.toHaveProperty("bezug");
+  });
+  it("DispoAnforderungen transmet la source au brouillon ; KommTeam ouvre le formulaire avec la source du fil", () => {
+    const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
+    expect(d).toContain("anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte, bezug }, id)");
+    expect(d).toMatch(/<Neu [^>]*bezug=\{bezug\}/);
+    const k = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/KommTeam.jsx"), "utf8");
+    expect(k).toContain("setAnfBezug(anforderungBezug(cur))");
+    expect(k).toMatch(/<DispoAnforderungen [^>]*bezug=\{anfBezug\} startNeu/);
+  });
+});

@@ -133,6 +133,16 @@ export function vorschau(m) {
 
 /** Les fils fixes de la liste, dans l'ordre de la maquette, épinglés. */
 export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom", brett: "brett", eingang: "eingaenge" });
+/** E8 (KOMM-10) : la source (bezug.konv, serveur 270500) d'une Anforderung posée depuis le fil `cur` — Alle, Schwarzes Brett, Ganzes Team
+ *  (= la Dispo-Gruppe) ou un groupe Team ; un DM ou un fil sans source connue du serveur : null (l'Anforderung part sans source). */
+export function anforderungBezug(cur) {
+  const c = String(cur || "");
+  if (c === FIX.alle) return { konv: "alle" };
+  if (c === FIX.brett) return { konv: "brett" };
+  if (c === FIX.team) return { konv: "dispo_gruppe" };
+  const m = /^g:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(c);
+  return m ? { konv: "gruppe:" + m[1].toLowerCase() } : null;
+}
 const EINGANG_TEXT = Object.freeze({ urlaub: "Urlaubsantrag", krank: "Krankmeldung", abwesend: "Abwesenheit", vorschuss: "Vorschuss", schicht_tausch: "Schicht-Tausch", gespraech: "Gespräch", ln: "Leistungsnachweis", tankbeleg: "Tankbeleg" });
 const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", abwesend: "Anträge", vorschuss: "Anträge", schicht_tausch: "Anträge", gespraech: "Anträge" });
 

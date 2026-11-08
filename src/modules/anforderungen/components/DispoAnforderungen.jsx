@@ -36,7 +36,7 @@ function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
     </li>);
 }
 
-function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast }) {
+function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
   const [typ, setTyp] = useState(ANFORDERUNG_TYPEN[0].typ);
   const [frist, setFrist] = useState("");
   const [suche, setSuche] = useState("");
@@ -49,7 +49,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast }) {
   const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche), [mitarbeiter, suche]);
   const umschalten = (mid) => setWahl((w) => (w.includes(mid) ? w.filter((x) => x !== mid) : [...w, mid]));
   const senden = async () => {
-    const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte }, id);
+    const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte, bezug }, id);
     setFehler(f);
     if (!anfrage) return;
     setLaeuft(true);
@@ -87,12 +87,12 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast }) {
     </form>);
 }
 
-export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository }) {
+export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
   const [lesung, setLesung] = useState(null);
   const [fehler, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
   const [auf, setAuf] = useState(null);
-  const [neu, setNeu] = useState(false);
+  const [neu, setNeu] = useState(!!startNeu && !nurLesen);
   const [laeuft, setLaeuft] = useState(false);
   const [nachlauf, setNachlauf] = useState(0);
 
@@ -118,7 +118,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         <h2>{tt("Anforderungen")}</h2>
         {!nurLesen && !neu && <button type="button" className="btn sm pri" onClick={() => setNeu(true)} data-anker="team.anforderung.neu.auf">{tt("Neue Anforderung")}</button>}
       </div>
-      {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
+      {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
       {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)}</p>}
       {!fehler && lesung === null && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
       {!fehler && lesung !== null && <>
