@@ -97,3 +97,5 @@ export function UmfrageErstellen({ tt = (s) => s, onErstellen, onAbbrechen, star
     </div>
   );
 }
+
+export default UmfrageErstellen;
