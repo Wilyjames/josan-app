@@ -15,7 +15,7 @@
 //  Bureau ≥ 1024 px : deux colonnes .mx-col dans .mx-page ; téléphone : une seule colonne,
 //  dans l'ordre de la maquette.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
@@ -173,14 +173,17 @@ export function AushaengeKarte({ offen = null, onLesen = null }) {
     </section>);
 }
 
-function AushaengeGelesen({ leser, onLesen }) {
-  const s = RQ.useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
-  const l = RQ.useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
+/** Les Aushänge à confirmer par ce lecteur (liste, ou null tant que rien n'est lu) — la carte ET le tri de « Für dich »
+ *  lisent cette même liste (m1 : la ligne « Unterweisung » ne s'efface que si la carte la montre). */
+function useAushaengeOffen(leser) {
+  const aktiv = !!(leser && (leser.id || leser.name));
+  const s = RQ.useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list(), enabled: aktiv });
+  const l = RQ.useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen(), enabled: aktiv });
+  if (!aktiv) return null;
   const roh = aushaengeZuBestaetigen(s.isSuccess ? s.data : null, l.isSuccess ? (l.data || {}) : null, leser);
   const alle = s.isSuccess ? alleAnschlaege(s.data) : [];
-  const offen = Array.isArray(roh) ? roh.map((o) => { const a = alle.find((x) => x && x.id === o.id) || {};
+  return Array.isArray(roh) ? roh.map((o) => { const a = alle.find((x) => x && x.id === o.id) || {};
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
-  return <AushaengeKarte offen={offen} onLesen={onLesen} />;
 }
 
 export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt" }) {
@@ -326,7 +329,9 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
       : z.k === "chat" ? { ...z, t: `${tt("Schicht-Chat")} ${bs}`.trim(), s: chatUngelesen > 0 ? `${tt("im Team")} · ${tt("neue Nachrichten")}` : tt("im Team") } : z));
   // Palette (heute-*.png « Einsatzleitung MA-2 · Kollegen MA-14, MA-17 », avatars 2 · 14 · 17) : les contacts de la
   // Mappe, puis les collègues de CETTE Schicht (l'équipe du héros), sans doublon de nom.
-  const ausMappe = (ms && ms.kontakte && Array.isArray(ms.kontakte.liste) ? ms.kontakte.liste : []).filter((k) => k && k.name);
+  // Le contact d'Einweisung (SAS, FLAPO) a sa ligne dans la liste à faire (« Einweisung SAS · 06:45 · MA-3 ») : la ligne
+  // Kontakte garde l'Ansprechpartner et les collègues (le volet les montre tous).
+  const ausMappe = (ms && ms.kontakte && Array.isArray(ms.kontakte.liste) ? ms.kontakte.liste : []).filter((k) => k && k.name && !/^einweisung_/.test(k.art || ""));
   const kontakte = [...ausMappe, ...(Array.isArray(kollegen) ? kollegen : []).filter((t) => t && t.name && !ausMappe.some((k) => k.name === t.name))
     .map((t) => ({ name: t.name, label: "Kollege" }))];
   if (!zeilen.length) return null;
@@ -407,14 +412,22 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
-  const quellen = { basis, me: q && q.me, name, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
+  // Le Zusatz brut d'un Einsatz (Einweisung : art, zeit, ort, akteur) et les stammdaten (PSA par fonction).
+  const zusatzFuer = useCallback((e) => (daten ? zusatzDerSchicht(daten, e) : null), [daten]);
+  const quellen = { basis, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
     jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, basisGelesen };
   const A = useHeuteAufgaben(quellen);
   const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
   // Jour libre (heute-frei.png, « Für dich » : 3 lignes) : ce qui a déjà SA carte sur l'écran n'est pas répété dans la
   // liste — les documents à signer (Zur Unterschrift) et les Aushänge à confirmer (Aushänge zu bestätigen). Un jour de
   // Schicht, la palette les garde dans « Dringend » (heute-vor.png) : ils pressent avant le début.
-  const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && (z.id === "unterschreiben" || z.id === "unterweisung")));
+  // m1 : chaque ligne ne s'efface que si SA carte est à l'écran, avec la condition même de son rendu.
+  const leser = q ? { id: meId || null, name, istSakra: !!q.istSakra } : null;
+  const aushaengeOffen = useAushaengeOffen(V.aushaenge ? null : leser);
+  const aushaengeListe = V.aushaenge || aushaengeOffen;
+  const zuKarte = !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste) && zurUnterschrift.liste.length);
+  const aushangKarte = Array.isArray(aushaengeListe) && aushaengeListe.length > 0;
+  const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
@@ -427,12 +440,8 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const schichtFaden = ms && ms.einsatz ? (baustellenFaeden || []).find((g) => g && g.weekTag === ms.einsatz.weekTag && [...(g.blocks || [])].map(Number).includes(Number(ms.einsatz.block))) || null : null;
   const fadenUngelesen = useSchichtUnread(schichtFaden ? [schichtFaden.id] : [], meId || null, { aktiv: !(q && q.nurLesen) });
   const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0;
-  // « ✓ 1 heute erledigt » (heute-waehrend/nach.png, anneau 1/10) : le check-in de la Schicht est le geste du jour déjà fait.
-  const saHeute = useSonstigeAntraege();
-  const eingecheckt = !!(s0 && s0.ref && (saHeute.checkins || []).some((c) => c && c.zuweisungRef === s0.ref));
   const zuZeigen = () => { try { const el = document.querySelector('[data-anker="sakra-mappe-zur-unterschrift"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
-  const leser = q ? { id: meId || null, name, istSakra: !!q.istSakra } : null;
   const nurLesen = !!(q && q.nurLesen);
 
   const held = s0
@@ -440,8 +449,8 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
-  const aushaenge = V.aushaenge ? <AushaengeKarte offen={V.aushaenge} onLesen={onAushaenge} /> : leser && (leser.id || leser.name) ? <AushaengeGelesen leser={leser} onLesen={onAushaenge} /> : null;
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt + (eingecheckt ? 1 : 0)} titel={titel}
+  const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
+  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} /> : null;

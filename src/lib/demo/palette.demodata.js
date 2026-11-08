@@ -20,6 +20,8 @@ import { lnwVorbereiten } from "../lnw.js";
 import { kundeEntscheidung } from "../kunden.js";
 import { dokumentEmpfaenger } from "../dokument/teilen.js";
 import { isoDay } from "../dates.js";
+import { sGet, sSet } from "../storage.js";
+import { VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { weekEinsaetze } from "../woche.js";
 import { qmFreigabeRepository, freigabeVon, QM_VORLAGEN } from "../../modules/projekte/qmFreigabe.js";
@@ -99,14 +101,34 @@ async function kontrolle014(l, sd) {
   return !r || r.refus || !r.dokument ? `Kontrolle nicht angelegt: ${(r && r.refus && r.refus.code) || "?"}` : `Kontrolle BS-014${freigabe ? "" : " (ohne QM-Freigabe)"}`;
 }
 
+// Le Josan-Hinweis de l'image (« Dein Führerschein-Nachweis läuft am 30.11. ab. ») : DÉCIDÉ A 06:48Z. Le dossier ne naît
+// que d'une pièce obligatoire expirée au jour d'une Schicht prévue : le type « Führerschein » est exigé pour 150 SA, et
+// le Führerschein de MA-13 vaut jusqu'au 30.11. (la Schicht du Di. 01.12, KW 49, est dans le fragment Heute).
+async function fuehrerscheinPalette() {
+  const vw = (await sGet(VERWALTUNG_KEY, null)) || {};
+  const typen = Array.isArray(vw.dokumentTypen) ? [...vw.dokumentTypen] : [];
+  const i = typen.findIndex((t) => t && (t.id === "dt-fs" || t.name === "Führerschein"));
+  const fs = i >= 0 ? { ...typen[i] } : { id: "dt-fs", name: "Führerschein", kategorie: "schein", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] };
+  fs.voraussetzungFuerFunktionen = [...new Set([...(fs.voraussetzungFuerFunktionen || []), "150 SA"])];
+  if (i >= 0) typen[i] = fs; else typen.push(fs);
+  const doks = Array.isArray(vw.maDokumente) ? vw.maDokumente.filter((d) => d && d.id !== "md-pal-fs-13") : [];
+  const jetzt = new Date().toISOString();
+  doks.push({ id: "md-pal-fs-13", mitarbeiterId: "ma-13", typId: fs.id, ausgestelltAm: isoDay(new Date(2016, 10, 30, 12)),
+    ablaufAm: isoDay(new Date(2026, 10, 30, 12)), notiz: null, deletedAt: null, createdAt: jetzt,
+    pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: jetzt, notiz: null } });
+  await sSet(VERWALTUNG_KEY, { ...vw, dokumentTypen: typen, maDokumente: doks });
+  return "Führerschein MA-13 bis 30.11.";
+}
+
 export async function seede(l) {
   if (!import.meta.env.DEV || !(l && l.data && l.data.paletteWelt)) return "kein Palette-Monde";
+  const fs = await fuehrerscheinPalette().catch((e) => `Führerschein: ${(e && e.message) || e}`);
   const da = await dokumentAblage.liste();
   if (da == null) return "Dokumentenablage nicht gelesen: nichts gesät";
-  if (da.length) return `${da.length} Dokument(e) schon vorhanden: nichts gesät`;
+  if (da.length) return `${fs} · ${da.length} Dokument(e) schon vorhanden: nichts gesät`;
   const sd = l.data.stammdaten || null;
   // Les quatre documents de heute-*.png : LN BS-021 (KW 45), Checkliste et Kontrolle BS-014, LN BS-014 (KW 46, Mo–Di,
   // qui attend « bis Uhrzeit Di. »).
-  return [await lnPalette(l, sd, KW45, "BS-021"), await checkliste014(l), await kontrolle014(l, sd),
+  return [fs, await lnPalette(l, sd, KW45, "BS-021"), await checkliste014(l), await kontrolle014(l, sd),
     await lnPalette(l, sd, KW46, "BS-014", zuErgaenzenEintrag({ feld: "bis_di", label: "bis Uhrzeit Di., 10.11.", pflicht: true }))].join(" · ");
 }
