@@ -940,3 +940,9 @@
 - ACCEPTÉS : k4 1d6df2129e en entier (ctzz + ov9u) ; k5 4cb190f028 (hf0g). B.k7 ARCHIVÉE. B.k4 et B.k5 en veille (k5 attend l'ordre de pose du Nachweis).
 - KOMM : relecteurs désignés par C (C.rel-k4 maquette, C.rel-css responsive, C.aud-droits droits).
 - B.ma2 : MJ-T2 37f95c22b0 chez C.rel-dt ; viewAs + K4-PLUS sur paquet-ma URGENT. B.ma3 : tête 3 d5a702bc42 chez C.rel-cets ; kontrollen ①⑦ sur paquet-ma URGENT, puis mtTFoto (bouton photo de la maquette).
+
+## 00:41Z
+- PROD = paquet MA DÉPLOYÉ (index-DY89pHVT.js, hotfix-accueil fa52d75a5) : chat-plus, Plan, Gesendet, k6, rouges T2, MA-2. La migration 200000 du Tausch reste en ausstehend.
+- ⚠ fuite viewAs de chat-plus EN PROD → B.ma2 priorité absolue (base prod).
+- kontrollen ①⑦ faits (676b73cdad) ; tête 3 des rouges ACCEPTÉE ; décisions de A sur AuthGate et mobilFein (EINZELSTUECKE), dt-zeile-profil remis à KOMM, r355 → B.ma3.
+- k4 1d6df2129e à poser (Für dich viewAs + Tausch). Toutes les têtes partent de la prod.
