@@ -252,3 +252,8 @@ TESTS
 - Code : ed3ae15da2. Bundle servi sur les 3 URL : index-CRq2VG6e.js.
 - Manifeste à 679. 030100 est la seule migration encore en attente (hors prod, voulu).
 - La tête de hotfix-accueil est 773e16f301 : c'est la base serveur.
+
+## 06:07Z (08.11) — ORDRE « tt doit etre corriger »
+- La liste des « écarts acceptés » est ANNULÉE. Voir docs/CONSIGNE-TOUT-CORRIGER.md.
+- Porte : mesure brute, sans masque.
+- Une seule exception : les cibles tactiles de 44 px.
