@@ -23,19 +23,24 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const sendetRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
+  // Refus d'UN champ précis (charte premium, B 15:25Z) : le champ reçoit aria-invalid (anneau --st-gefahr, ma-c2-host.css) en plus du message #wferr ;
+  // un refus global (envoi du fichier, serveur) garde #wferr seul. L'état s'efface dès qu'on retape le champ.
+  const [feld, setFeld] = useState([]);
+  const refuse = (msg, ...ids) => { setFeld(ids); return setFehler(msg); };
+  const onFeld = (id) => setFeld((f) => (f.includes(id) ? f.filter((x) => x !== id) : f));
   useEffect(() => { if (fehler && typeof document !== "undefined") fehlerInSicht(document.getElementById("wferr")); }, [fehler]);
   if (!Sicht) return null;
 
   const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); };
   const onSenden = async (form) => {
-    setFehler("");
+    setFehler(""); setFeld([]);
     const { von, bis, detail, betrag, datei } = antragWerte(typ, form);
-    if (typ === "krank" && !von) return setFehler(tt("Bitte Datum wählen."));
+    if (typ === "krank" && !von) return refuse(tt("Bitte Datum wählen."), "wf-von");
     const dFehler = abwesenheitDatumFehler({ typ, von, bis: bis || von });
-    if (dFehler) return setFehler(datumFehlerWort(dFehler));
-    if (von && bis && String(bis) < String(von)) return setFehler(tt("Bis-Datum liegt vor Von-Datum."));
-    if (typ === "vorschuss" && !(+betrag > 0)) return setFehler(tt("Bitte Betrag angeben."));
-    if (typ === "sonstige" && !String(detail || "").trim()) return setFehler(tt("Bitte dein Anliegen beschreiben."));
+    if (dFehler) return refuse(datumFehlerWort(dFehler), dFehler.feld === "bis" ? "wf-bis" : "wf-von");
+    if (von && bis && String(bis) < String(von)) return refuse(tt("Bis-Datum liegt vor Von-Datum."), "wf-bis");
+    if (typ === "vorschuss" && !(+betrag > 0)) return refuse(tt("Bitte Betrag angeben."), "wf-betrag");
+    if (typ === "sonstige" && !String(detail || "").trim()) return refuse(tt("Bitte dein Anliegen beschreiben."), "wf-anl");
     const erstellt = new Date().toISOString();
     if (sendetRef.current) return;
     sendetRef.current = true; setBusy(true);
@@ -55,6 +60,6 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     });
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} busy={busy} /></div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} /></div>;
   return blatt;
 }

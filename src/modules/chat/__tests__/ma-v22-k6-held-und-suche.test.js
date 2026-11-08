@@ -17,10 +17,13 @@ describe("ma-v22-k6 · héros et recherche", () => {
     expect(heutigeSchicht([{ id: "y", datum: new Date("2026-11-08T00:00:00") }], heute)).toBeNull();
     expect(heutigeSchicht([{ id: "z", datum: d, status: "" }], heute)?.id).toBe("z");
   });
-  it("lecture seule : « Ich bin da » est désarmé et ne réécrit rien (source)", async () => {
+  it("lecture seule (règle viewAs de A) : « Ich bin da » est ABSENT sous nurLesen, disabled seulement pour busy, et ne réécrit rien (source)", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../components/MaTeamHeld.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/disabled=\{nurLesen \|\| busy\}/);
+    // Règle viewAs de A (décision C, B1-r9 09.11) : une action impossible en Nur-Ansicht est ABSENTE, pas grisée.
+    // « Ich bin da » n'est donc rendu que hors nurLesen ; `disabled` ne sert plus qu'à l'état réel `busy`.
+    expect(src).toMatch(/: !nurLesen && <button type="button" className="mth-go" data-anker="ma-team\.held\.ich-bin-da" disabled=\{busy\}/);
+    expect(src).not.toMatch(/disabled=\{nurLesen/);
     expect(src).toMatch(/if \(nurLesen \|\| !ref \|\| busy\) return;/);
     expect(src).toMatch(/checkinAusfuehren\(\{ sa, me, nurLesen, toast,/);
     expect(src).toMatch(/tagFehler: checkinTagFehler\(s\.datum\)/);

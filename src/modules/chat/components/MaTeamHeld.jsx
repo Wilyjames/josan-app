@@ -16,7 +16,9 @@ import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../../antraege/logic.js";
 import { checkinAusfuehren } from "../../maHeute/checkin.js";
 import { heutigeSchicht, bsKurz } from "../teamHeld.js";
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { IC } from "../../ma-design/icons.jsx";
+// B1-r8 (charte premium A l34o) : les icônes du héros et de la recherche viennent du jeu de la palette (plus d'émoticônes), taille --mx-ic-m
+const Ik = ({ n }) => <svg className="mth-ic" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { fuerDichAnsicht } from "../../anforderungen/fuerDichAnsicht.js";
 
@@ -27,16 +29,17 @@ const CSS = `
 .maapp .mth-kopf small{display:block;font-size:var(--mx-fs-12-5);opacity:.85;letter-spacing:.02em}
 .maapp .mth-kopf b{display:block;font-size:var(--mx-fs-21);font-weight:700;margin:3px 0 2px;overflow-wrap:anywhere}
 .maapp .mth-gesten{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
-.maapp .mth-gesten button,.maapp .mth-da{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:var(--mx-fs-14);font-weight:600;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.maapp .mth-gesten button,.maapp .mth-da{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:var(--mx-fs-14);font-weight:600;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
 .maapp .mth-gesten .mth-go{background:#fff;color:#006e5a;border-color:#fff}
 .maapp .mth-gesten button:disabled{opacity:.6}
 .maapp .mth-punkte{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 18px;background:rgba(0,0,0,.14);border:0;border-top:1px solid rgba(255,255,255,.14);color:#fff;font-size:var(--mx-fs-14-5);font-weight:500;text-align:left}
 .maapp .mth-punkte span{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#fff;color:#006e5a;font-weight:700;font-size:var(--mx-fs-13);display:grid;place-items:center}
 .maapp .mth-punkte i{font-style:normal;margin-left:auto;font-size:var(--mx-fs-20);opacity:.8}
 .maapp .mth-punkte .mth-ue{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffdde3;color:#b0002b;font-size:var(--mx-fs-12);font-weight:700;opacity:1}
-.maapp .mth-suche{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp-3);min-height:44px;padding:0 var(--sp-3);border-radius:12px;background:var(--flaeche-tief,#eef1f0);border:1px solid var(--linie-weich,transparent)}
+.maapp .mth-suche{display:flex;align-items:center;gap:var(--sp-1);margin:0 0 var(--sp-3);min-height:44px;padding:0 var(--sp-3);border-radius:12px;background:var(--flaeche-tief,#eef1f0);border:1px solid var(--linie-weich,transparent)}
 .maapp .mth-suche:focus-within{box-shadow:var(--ring,0 0 0 2px #008069)}
 .maapp .mth-suche input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:var(--mx-fs-16);min-height:var(--mx-ziel)}
+.maapp .mth-ic{width:var(--mx-ic-m);height:var(--mx-ic-m);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .maapp .mth-suche button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:var(--mx-fs-18)}
 `;
 function stilEinsetzen() {
@@ -84,9 +87,9 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
         </button>
         <div className="mth-gesten">
           {da
-            ? <span className="mth-da" data-anker="ma-team.held.da">✓ {tt("Vor Ort gemeldet")}</span>
-            : <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={nurLesen || busy} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={ich}>📍 {tt("Ich bin da")}</button>}
-          <button type="button" data-anker="ma-team.held.chat" onClick={() => onChat && onChat(s)}>💬 {tt("Chat")}</button>
+            ? <span className="mth-da" data-anker="ma-team.held.da"><Ik n="check" />{tt("Vor Ort gemeldet")}</span>
+            : !nurLesen && <button type="button" className="mth-go" data-anker="ma-team.held.ich-bin-da" disabled={busy} title={busy ? tt("Die Meldung wird gerade gesendet …") : undefined} onClick={ich}><Ik n="pin" />{tt("Ich bin da")}</button>}
+          <button type="button" data-anker="ma-team.held.chat" onClick={() => onChat && onChat(s)}><Ik n="talk" />{tt("Chat")}</button>
         </div>
       </>}
       {offen.n > 0 && (
@@ -111,10 +114,10 @@ export function TeamSuche({ wert, onAendern, tt = (s) => s }) {
   useEffect(() => { stilEinsetzen(); }, []);
   return (
     <label className="mth-suche" data-anker="ma-team.suche">
-      <span aria-hidden="true">🔍</span>
+      <Ik n="search" />
       <input type="search" value={wert} placeholder={tt("Baustelle, Kolleg:in oder Abteilung suchen")}
         aria-label={tt("Suchen")} onChange={(e) => onAendern(e.target.value)} />
-      {wert && <button type="button" aria-label={tt("Suche leeren")} onClick={() => onAendern("")}>✕</button>}
+      {wert && <button type="button" aria-label={tt("Suche leeren")} onClick={() => onAendern("")}><Ik n="x" /></button>}
     </label>
   );
 }

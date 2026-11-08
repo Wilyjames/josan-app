@@ -373,7 +373,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2, Stunden, Plan } from "../modules/maDesign2/index.js"; // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx"; // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
@@ -20002,7 +20002,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
-      {tab==="plan"&&<MaPlan onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
@@ -21981,10 +21981,10 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
     // (chevauchement S25, vue empruntée n°303) l'homme doit pouvoir corriger
     // et renvoyer — un verrou qui ne se rouvre jamais est une seconde panne.
     sendetRef.current=false;setBusy(false);};
-  return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
-    <div className="modal">
-      <div className="modal-h"><span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
-        <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZiel(typ))}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZiel(typ))}
+  return(<div className={"modal-bg"+(typ==="urlaub"?" mx-q-ub-bg":"")} onClick={e=>e.target===e.currentTarget&&onClose()}>
+    <div className={"modal"+(typ==="urlaub"?" mx-q-ub":"")} role="dialog" aria-modal="true" aria-label={tt(M.label)}>
+      <div className={"modal-h"+(typ==="urlaub"?" mx-q-ub-h":"")}>{typ==="urlaub"?<span className="mx-tic mx-q-ub-ic" aria-hidden="true"><LinienIcon name="sonne" size={19}/></span>:<span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>}
+        <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZiel(typ))}</b><button className={"m-x"+(typ==="urlaub"?" mx-q-ub-x":"")} onClick={onClose} aria-label={tt("Schließen")}>{typ==="urlaub"?<LinienIcon name="kreuz" size={18}/>:tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZiel(typ))}
       {typ==="urlaub"&&<>
         {/* Bloc 10 (mission 48) : la VORLAGE officielle téléversée par la
             Verwaltung — le MA la télécharge (1), la remplit (2), la
@@ -22015,7 +22015,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
             +"<div class=\"sig\"><div>Unterschrift Mitarbeiter</div><div>Unterschrift Verwaltung</div></div>"
             +"<scr"+"ipt>window.print()</scr"+"ipt></body></html>";
           const w2=window.open("","_blank");if(w2){w2.document.write(html);w2.document.close();}
-        }}>📄 {tt("Urlaubsantrag-Formular herunterladen / drucken")}</button>
+        }}><LinienIcon name="doc" size={16}/> {tt("Urlaubsantrag-Formular herunterladen / drucken")}</button>
         <label className="lbl">{tt("Art")}</label>
         <JosanWahl className="inp" value={art} onChange={e=>setArt(e.target.value)}>
           {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</JosanWahl><div className="antrag-art" role="group" aria-label={tt("Art")}>{["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><button type="button" key={a} className={"antrag-art-b"+(art===a?" an":"")} aria-pressed={art===a} onClick={()=>setArt(a)}>{tt(a)}</button>)}</div>
@@ -22027,7 +22027,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="btn-ghost filebtn full antrag-datei">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span><small className="antrag-datei-sub">{tt("Optional")} · {tt("PDF oder Foto")}</small>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
+        {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}><LinienIcon name="kreuz" size={14}/> {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
         <div className="row2 antrag-spanne"><div><label className="lbl">{tt("Krank von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/>{antragWochentag(von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(von)])}</span>}</div>
           <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/>{antragWochentag(bis||von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(bis||von)])}</span>}</div></div>{(s=>s&&<div className="antrag-tage" data-anker="antrag.tage">{s.tage} {tt(s.tage===1?"Tag":"Tage")} · {tt("davon")} {s.arbeitstage} {tt(s.arbeitstage===1?"Arbeitstag":"Arbeitstage")}</div>)(antragSpanne(von,bis))}

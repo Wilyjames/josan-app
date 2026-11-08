@@ -45,6 +45,8 @@ describe("monde palette · le premier compte de Für dich est le compte final", 
     const q = readFileSync(new URL("../../../lib/demo/palette.demodata.js", import.meta.url), "utf8");
     expect(q).toContain("try { return await seedeDokumente(l); } finally {");
     expect(q).toContain("calme = queryClient.isFetching() ? 0 : calme + 1;");
-    expect(q).toMatch(/finally \{[\s\S]*?paletteSaatFertig\(\);\n {2}\}/);
+    // C (A 15:20Z) : en finally, sans l'attendre (la chaîne attend ce semis) ; prêt à la fin de la chaîne, après relecture.
+    expect(q).toContain("finally { nachDerSaat(); }");
+    expect(q).toMatch(/async function nachDerSaat\(\) \{[\s\S]*?invalidateQueries\(\)[\s\S]*?isFetching[\s\S]*?paletteSaatFertig\(\);\n\}/);
   });
 });

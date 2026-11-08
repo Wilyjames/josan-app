@@ -64,6 +64,7 @@ const Profil = (p) => { H.i = 0; return ProfilFn(p); };
 const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 const { UNTERWEISUNG_QUELLE } = await import("../../../lib/unterweisung-zeilen.js");
 const { isoDay } = await import("../../../lib/dates.js");
+const { sSet } = await import("../../../lib/storage.js");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
 const morgen = isoDay(new Date(Date.now() + 864e5));
@@ -106,16 +107,20 @@ describe("MA-C1 · Profil de la palette", () => {
   it("③ nurLesen : chaque geste d'écriture est fermé, un clic forcé n'écrit rien", async () => {
     const p = props({ viewAs: "Anna Muster", nurLesen: true });
     const tree = Profil(p);
-    const speichern = knopf(tree, /^Speichern$/);
-    expect(speichern.length).toBe(5);
-    for (const k of speichern) { expect(k.props.disabled).toBe(true); expect(k.props.title).toMatch(/Nur-Ansicht/); }
+    // règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE — plus de « Speichern » désarmé (normal : 5)
+    expect(knopf(tree, /^Speichern$/).length).toBe(0);
+    expect(knopf(Profil(props()), /^Speichern$/).length).toBe(5);
+    for (const re of [/Foto ändern|Foto entfernen/, /Rückgabe|Panne melden|Fahrzeug anfragen/, /Problem melden|Melden$/, /Ich komme|Kann nicht mitfahren|Doch nicht mitfahren/]) expect(knopf(tree, re).length, String(re)).toBe(0);
+    // les 21 cases de Verfügbarkeit restent VISIBLES, en affichage seul : ni <button>, ni onClick, ni tabIndex
+    expect(alle(tree, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || "")).length).toBe(0);
+    const zellen = alle(tree, (e) => e.type === "div" && /^mx-vd/.test(e.props.className || ""));
+    expect(zellen.length).toBe(21);
+    for (const z of zellen) { expect(z.props.onClick).toBeUndefined(); expect(z.props.tabIndex).toBeUndefined(); expect(z.props["aria-label"]).toMatch(/\d+\.\d+\.: /); }
     for (const id of ["pdA", "pdT", "pfGeb", "nfN", "nfT", "untTx"]) {
       const [f] = alle(tree, (e) => (e.type === "input" || e.type === "textarea" || typeof e.type === "function") && e.props.id === id);
       expect(f.props.readOnly).toBe(true);
     }
     spy.ref.value = "Neuer Weg 9";
-    for (const k of speichern) await k.props.onClick();
-    for (const k of alle(tree, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || ""))) k.props.onClick();
     expect(p.setStammdaten).not.toHaveBeenCalled();
     expect(p.setVerf).not.toHaveBeenCalled();
     expect(p.setQualis).not.toHaveBeenCalled();
@@ -223,11 +228,9 @@ describe("MA-C1 · Profil de la palette", () => {
     const p = props({ nurLesen: true });
     const tree = Profil(p);
     spy.ref.value = "Neuer Weg 9, 12345 Ort";
-    const [start] = knopf(tree, /^Speichern$/);
-    start.props.onClick();
+    expect(knopf(tree, /^Speichern$/).length).toBe(0);   // règle viewAs de A : le bouton est ABSENT, aucun geste n'atteint saveStart
     expect(p.setStammdaten).not.toHaveBeenCalled();
-    expect(p.toast).toHaveBeenCalledWith(expect.any(String), "warn");
-    // mutant : sans nurLesen, le même appel écrit (la garde est donc bien ce qui retient)
+    // mutant : sans nurLesen, le même appel écrit (le bouton absent est donc bien ce qui retient)
     const q = props();
     const [start2] = knopf(Profil(q), /^Speichern$/);
     spy.ref.value = "Neuer Weg 9, 12345 Ort"; start2.props.onClick();
@@ -240,9 +243,8 @@ describe("MA-C1 · Profil de la palette", () => {
       return Profil(p);
     };
     const gesperrt = props({ nurLesen: true });
-    await knopf(eintragen(gesperrt), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
+    expect(knopf(eintragen(gesperrt), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise")).toBeUndefined();   // règle viewAs de A : absent
     expect(gesperrt.setQualis).not.toHaveBeenCalled();
-    expect(gesperrt.toast).toHaveBeenCalledWith(expect.any(String), "warn");
     H.vals = [];
     const ungelesen = props({ qualis: undefined });
     await knopf(eintragen(ungelesen), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
@@ -253,6 +255,93 @@ describe("MA-C1 · Profil de la palette", () => {
     const frei = props();
     await knopf(eintragen(frei), /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise").props.onClick();
     expect(frei.setQualis).toHaveBeenCalledTimes(1);
+  });
+
+  // ── R1 (cets2 5m77/61ub, aud 5vs1, C xpfz/a7dz ; règle 27pw) : les gardes INTERNES éprouvées par appel DIRECT, sous nurLesen, sans l'attribut
+  //    disabled ni le bouton (ils sont absents). Les gestes sortent de l'arbre par le callback-ref de la racine (prop `aktionen`, naht der Bänke).
+  //    Chaque garde retirée doit rougir : updMe, speichern, cycVerf, addQuali, upFoto, fotoWeg, savePassword, panneMelden, fahrzeugAnfragen,
+  //    problemMelden, fgMelden, fgKomme, fgZurueck, fgAbsagen (table des mutants : scripts/mutanten/ma-profil-viewas.mjs).
+  const FZ = { id: "fz1", kennzeichen: "GG-1", name: "Caddy" };
+  const FG = () => [
+    { id: "f1", status: "Bestätigt", datum: morgen, baustelle: "BS-014", fahrer: { maId: "m-9", name: "MA-14" }, mitfahrer: [{ maId: "m-1", name: "Anna Muster" }] },
+    { id: "f2", status: "Bestätigt", datum: morgen, baustelle: "BS-021", fahrer: { maId: "m-9", name: "MA-14" }, mitfahrer: [{ maId: "m-1", name: "Anna Muster" }], empfangen: { "m-1": true } },
+    { id: "f3", status: "Bestätigt", datum: morgen, baustelle: "BS-030", fahrer: { maId: "m-1", name: "Anna Muster" }, mitfahrer: [{ maId: "m-9", name: "MA-14" }] },
+  ];
+  const FOTOS = () => ({ "m-1": "data:image/jpeg;base64,AAAA" });   // frisch bei jedem Aufruf : fotoWeg / upFoto verändern das Objekt
+  const geste = (p) => {   // rend les gestes du rendu COURANT (ils lisent l'état courant) par le callback-ref de la racine
+    let g = null; const baum = Profil({ ...p, aktionen: (x) => { g = x; } });
+    const wurzel = alle(baum, (e) => e.props && e.props.className === "mx-page mx-prof-page")[0];
+    (wurzel.ref || wurzel.props.ref)(wurzel);
+    return g;
+  };
+  const tippe = (p, id, wert, art = "input") => { alle(Profil(p), (e) => e.type === art && e.props.id === id)[0].props.onChange({ target: { value: wert } }); };
+  // [Name der Garde, Vorbereitung, Aufruf, Beobachtung (Anzahl der Schreibvorgänge)]
+  const GARDEN = [
+    ["updMe", () => {}, (a) => a.updMe({ tel: "+49 2" }), (p) => p.setStammdaten.mock.calls.length],
+    ["speichern", () => {}, (a) => a.speichern({ tel: "+49 2" }, "ok", () => {}), (p) => p.setStammdaten.mock.calls.length + p.toast.mock.calls.filter((a) => a[1] !== "warn").length],
+    ["cycVerf", () => {}, (a) => a.cycVerf("2026-11-18"), (p) => p.setVerf.mock.calls.length],
+    ["addQuali", (p) => tippe(p, "nwN", "Sehtest G25"), (a) => a.addQuali(), (p) => p.setQualis.mock.calls.length],
+    ["upFoto", () => {}, (a) => a.upFoto({ target: { files: [{ name: "x.jpg" }], value: "x" } }), () => sSet.mock.calls.length],
+    ["fotoWeg", () => {}, (a) => a.fotoWeg(), () => sSet.mock.calls.length],
+    ["savePassword", (p) => { tippe(p, "pw1", "geheim123"); tippe(p, "pw2", "geheim123"); }, (a) => a.savePassword(), () => spy.pw.mock.calls.length],
+    ["panneMelden", () => {}, (a) => a.panneMelden(FZ), () => spy.panne.mock.calls.length],
+    ["fahrzeugAnfragen", () => {}, (a) => a.fahrzeugAnfragen(), (p) => alle(Profil(p), (e) => e.type === "input" && e.props.id === "faG").length],
+    ["problemMelden", (p) => tippe(p, "untTx", "Heizung", "textarea"), (a) => a.problemMelden(), () => spy.ukMelden.mock.calls.length],
+    ["fgMelden", () => {}, (a) => a.fgMelden(FG()[0]), () => spy.fgProblem.mock.calls.length],
+    ["fgKomme", () => {}, (a) => a.fgKomme(FG()[0]), () => spy.fgKomme.mock.calls.length],
+    ["fgZurueck", () => {}, (a) => a.fgZurueck(FG()[1]), () => spy.fgZurueck.mock.calls.length],
+    ["fgAbsagen", () => {}, (a) => a.fgAbsagen(FG()[0]), () => spy.fgAbsage.mock.calls.length],
+  ];
+  const frisch = () => { H.vals = []; H.i = 0; spy.fp = { ...fpLeer(), fahrzeuge: [FZ], meins: FZ }; spy.fgListe = FG(); sSet.mockClear(); };
+  for (const [name, vor, ruf, beob] of GARDEN) {
+    it(`③ garde ${name} : appel DIRECT sous nurLesen → aucune écriture, un avertissement ; sans nurLesen → l'écriture part`, async () => {
+      // sous nurLesen (savePassword : sous viewAs) — l'état (champs saisis) est préparé par un rendu normal, puis le MÊME état est rendu en lecture seule
+      frisch(); vor(props({ fotos: FOTOS() }));
+      const p = props({ fotos: FOTOS(), nurLesen: true, ...(name === "savePassword" ? { viewAs: "Anna Muster" } : {}) });
+      const g = geste(p); const vorher = beob(p); p.toast.mockClear();
+      await ruf(g); await ruhe();
+      expect(beob(p) - vorher, `${name} : une écriture a eu lieu sous nurLesen`).toBe(0);
+      expect(p.toast.mock.calls.filter(([, t]) => t === "warn").length, `${name} : la garde doit dire pourquoi`).toBeGreaterThanOrEqual(1);
+      // contre-épreuve : le même appel SANS nurLesen écrit (l'assertion n'est donc pas vide)
+      frisch(); const norm = props({ fotos: FOTOS() }); vor(norm);
+      const g2 = geste(norm); const v2 = beob(norm);
+      await ruf(g2); await ruhe();
+      expect(beob(norm) - v2, `${name} : sans nurLesen, le geste doit écrire`).toBeGreaterThan(0);
+    });
+  }
+
+  // ── R2 : les 18 actions « présente en normal, ABSENTE sous nurLesen », avec une fixture COMPLÈTE (photo, véhicule, trois Fahrgemeinschaften dont
+  //    une conduite par MA, Unterkunft) — sinon `{!nurLesen && …}` → `{true && …}` resterait vert pour les actions qui n'existent pas dans la fixture.
+  const lab = (t, re) => alle(t, (e) => e.type === "label" && re.test(text(e)));
+  const eingabe = (t, f) => alle(t, (e) => e.type === "input" && f(e.props));
+  const AKTIONEN = [
+    ["Foto ändern (label)", 1, (t) => lab(t, /Foto ändern/)],
+    ["Foto entfernen", 1, (t) => knopf(t, /Foto entfernen/)],
+    ["Fichier photo caché (#pfFoto)", 1, (t) => eingabe(t, (q) => q.id === "pfFoto")],
+    ["Speichern Start", 1, (t) => knopf(t, /^Speichern$/).filter((k) => k.props.onClick && /saveStart/.test(String(k.props.onClick.name)) )],
+    ["Speichern ×4 + Nachweise", 5, (t) => knopf(t, /^Speichern$/)],
+    ["Nachweis-Datei (bouton .mx-file)", 1, (t) => alle(t, (e) => e.type === "button" && /^mx-file/.test(e.props.className || ""))],
+    ["Nachweis-Datei (input caché)", 1, (t) => eingabe(t, (q) => q.type === "file" && /pdf/.test(q.accept || ""))],
+    ["Rückgabe / Protokoll", 1, (t) => knopf(t, /Rückgabe/)],
+    ["Panne melden", 1, (t) => knopf(t, /Panne melden/)],
+    ["Melden (Unterkunft)", 1, (t) => knopf(t, /^Melden$/)],
+    ["Ich komme", 1, (t) => knopf(t, /Ich komme/)],
+    ["Kann nicht mitfahren", 1, (t) => knopf(t, /Kann nicht mitfahren/)],
+    ["Doch nicht mitfahren", 1, (t) => knopf(t, /Doch nicht mitfahren/)],
+    ["Problem melden (Fahrgemeinschaft ×3, dont binFahrer)", 3, (t) => knopf(t, /^Problem melden$/).filter((k) => k.props.className === "mx-lnk")],
+    ["Verfügbarkeit : 21 cases-boutons", 21, (t) => alle(t, (e) => e.type === "button" && /^mx-vd/.test(e.props.className || ""))],
+  ].filter(([n]) => n !== "Speichern Start");
+  it("③ R2 : chacune des actions est présente en normal (fixture complète) et ABSENTE sous nurLesen", () => {
+    frisch(); const norm = Profil(props({ fotos: FOTOS() })); const lese = Profil(props({ fotos: FOTOS(), nurLesen: true }));
+    for (const [name, n, f] of AKTIONEN) { expect(f(norm).length, `normal : ${name}`).toBe(n); expect(f(lese).length, `nurLesen : ${name} doit être absent`).toBe(0); }
+    // Fahrzeug anfragen : présent sans véhicule, absent sous nurLesen
+    spy.fp = fpLeer();
+    expect(knopf(Profil(props({ fotos: FOTOS() })), /^Fahrzeug anfragen$/).length, "normal : Fahrzeug anfragen").toBe(1);
+    expect(knopf(Profil(props({ fotos: FOTOS(), nurLesen: true })), /^Fahrzeug anfragen$/).length, "nurLesen : Fahrzeug anfragen").toBe(0);
+    // la Verfügbarkeit reste VISIBLE : 21 <div role="img"> sans onClick ni tabIndex
+    const zellen = alle(Profil(props({ fotos: FOTOS(), nurLesen: true })), (e) => e.type === "div" && /^mx-vd/.test(e.props.className || ""));
+    expect(zellen.length).toBe(21);
+    for (const z of zellen) { expect(z.props.onClick).toBeUndefined(); expect(z.props.tabIndex).toBeUndefined(); expect(z.props.role).toBe("img"); }
   });
 
   it("⑤ classes : palette mx- seulement, chacune définie par la palette ou par le complément", () => {

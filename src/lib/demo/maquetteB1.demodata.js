@@ -21,7 +21,15 @@
 export const MAQUETTE_B1_QUELLE = "coord/uebergabe:maquettes/team.html#ma @ 78c2eecb84";
 
 /** L'instant de la maquette (heure de Berlin) et la personne connectée. */
-export const MAQUETTE_B1_MOMENT = Object.freeze({ tag: "2026-11-09", uhr: "06:52", zustand: "vor" });
+// B1-r8 (Wortlaut 484 ④) : aucune date en dur — le jour de la maquette se dérive de l'horloge de la démo : le lundi qui vient
+// (ou aujourd'hui si c'est lundi). À l'heure de l'image (Mo. 09.11.2026 06:52, Berlin) il rend le même jour qu'avant.
+function maquetteB1Tag(jetzt = new Date()) {
+  const d = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate(), 12);
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7));
+  const z = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+}
+export const MAQUETTE_B1_MOMENT = Object.freeze({ get tag() { return maquetteB1Tag(); }, uhr: "06:52", zustand: "vor" });
 export const MAQUETTE_B1_ICH = Object.freeze({ id: "m13", name: "MA-13" });
 
 /** En-tête de Team et compteurs des onglets (lus, jamais posés : la porte

@@ -91,7 +91,7 @@ describe("SOURCE · le remede existe la ou le defaut vivait", () => {
     expect(css).toMatch(/\.jw-zeile\{[^}]*min-height:36px/);
     expect(css).not.toMatch(/\.jw-zeile\{display:flex[^}]*min-height:44px/);
     const bloc = css.slice(css.indexOf("WORTLAUT 512"), css.indexOf("fin WORTLAUT 512"));
-    expect(bloc).toMatch(/@media\(max-width:560px\)\{\s*\.jw-zeile\{min-height:44px\}/);
+    expect(bloc).toMatch(/@media \(max-width:560px\), \(hover:none\) and \(pointer:coarse\)\{\s*\.jw-zeile\{min-height:44px\}/);   // B1-r8 (66aa47c0bc, jeton A qh7r) : 44 px aussi au pointeur grossier
   });
   it("le tiroir du telephone garde sa pleine largeur : la regle 459 left:0;right:0 est intacte, et 512 n y touche pas", () => {
     expect(css).toMatch(/@media\(max-width:560px\)\{\s*\.jw-blatt\{position:fixed;top:auto;bottom:0;left:0;right:0/);

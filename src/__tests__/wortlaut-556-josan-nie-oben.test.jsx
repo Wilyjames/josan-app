@@ -172,11 +172,12 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     expect(MA_START_CSS).toContain(".maapp .btn-notif{background:var(--flaeche)}");
     expect(MA_START_CSS).toContain("/* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}");
   });
-  it("kein neuer Verlauf, kein neues !important (Plafonds 180 / 100), nur Jetons in den neuen Regeln", async () => {
+  it("kein neuer Verlauf, kein neues !important (Plafonds 175 / 100), nur Jetons in den neuen Regeln", async () => {
     const { css } = await import("../styles.js");
     const { MA_START_CSS } = await import("../styles/ma-start.js");
     const ohne = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "");
-    expect((ohne(css).match(/(linear|radial|conic)-gradient/g) || []).length).toBeLessThanOrEqual(180);
+    // 08.11.2026 · DE 180 A 175 (HEX-DIGUE, décision de A) : la feuille en porte 175 ; la borne descend pour voir le +1 seul.
+    expect((ohne(css).match(/(linear|radial|conic)-gradient/g) || []).length).toBeLessThanOrEqual(175);
     for (const z of MA_START_CSS.match(/\/\* r363\.8 (ROT|PREMIUM) \*\/[^\n]*/g) || []) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important|gradient/);
   });
 });

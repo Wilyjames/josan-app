@@ -6,8 +6,10 @@ import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
 
 export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false }) {
+  // B1-r8 (règle viewAs de A) : en Nur-Ansicht une action impossible est ABSENTE, jamais grisée
+  if (nurLesen) return null;
   const knopf = (
-    <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege} disabled={nurLesen}>
+    <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege}>
       <I d={P.plus} />{"Anträge & Belege"}
     </button>
   );
