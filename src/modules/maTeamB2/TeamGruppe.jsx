@@ -13,7 +13,7 @@ export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Dispositi
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
-  verlassenHinweis = null, onVerlassen = undefined }) {
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false }) {
   if (!a) return null;
   return (
     <div className="mx-chat mx-b2-team" data-anker="team.ma.gruppe">
@@ -39,7 +39,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
                     <b>{n.titel}</b>
                     {n.rest && <small>{n.rest}</small>}
                     <small>{a.name}</small>
-                    {n.knopf && (
+                    {n.knopf && !nurLesen && (
                       <button type="button" className="mx-btn pri" data-a="w-todo" data-v={n.id} disabled={laeuft === n.id}
                         onClick={() => onBestaetigen(n.id)}><I id="haken" />{"Gelesen & verstanden"}</button>
                     )}

@@ -29,16 +29,25 @@ export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen 
   try { await server.verlassen(gruppe.id); return { ok: true }; } catch { return { ok: false, grund: VERLASSEN_FEHLT }; }
 }
 
+/** viewAs (remarque 1 de C.aud-droits) : team_gruppe_lesen juge sur auth.uid et rendrait le groupe du
+ *  compte RÉEL. En Nur-Ansicht on ne lit donc rien : aucun appel, l'écran dit pourquoi. */
+export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
+export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false }) {
+  if (nurLesen || !gruppeId) return null;
+  return server.lesen(gruppeId);
+}
+
 export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false, jetzt = null } = {}) {
   // L'état est rattaché à l'id lu : un autre groupe ouvert ne montre jamais l'ancien.
   const [stand, setStand] = useState({ id: null, gruppe: null, fehler: null });
   useEffect(() => {
     let lebt = true;
-    if (!gruppeId) return undefined;
-    server.lesen(gruppeId).then((g) => { if (lebt) setStand({ id: gruppeId, gruppe: g, fehler: null }); },
+    const laden = ladeGruppe({ server, gruppeId, nurLesen });
+    if (!laden) return undefined;
+    laden.then((g) => { if (lebt) setStand({ id: gruppeId, gruppe: g, fehler: null }); },
       (e) => { if (lebt) setStand({ id: gruppeId, gruppe: null, fehler: e }); });
     return () => { lebt = false; };
-  }, [gruppeId, server]);
+  }, [gruppeId, server, nurLesen]);
   const roh = stand.id === gruppeId ? stand.gruppe : null;
   const bestaetigen = useCallback(async (nachrichtId) => {
     const r = await bestaetigenGeste({ server, gruppe: roh, nachrichtId, nurLesen });

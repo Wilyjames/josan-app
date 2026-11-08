@@ -7,7 +7,8 @@
 import { useEffect, useMemo, useState } from "react";
 import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
 import TeamGruppe from "./TeamGruppe.jsx";
-import { useMaGruppe } from "./useMaGruppe.js";
+import { TeamB2Icon } from "./teamB2Icons.jsx";
+import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
@@ -17,6 +18,18 @@ import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
+
+export function NichtInAnsicht({ onZurueck }) {
+  return (
+    <div className="mx-chat mx-b2-team" data-anker="team.ma.gruppe.ansicht">
+      <div className="mx-ch-h">
+        <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
+        <span className="mx-tx"><b>{"Gruppe"}</b><small>{NICHT_IN_ANSICHT}</small></span>
+      </div>
+      <div className="mx-msgs"><div className="mx-sysm" role="note"><TeamB2Icon id="schloss" />{NICHT_IN_ANSICHT}</div></div>
+    </div>
+  );
+}
 
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
@@ -36,7 +49,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     } finally { setLaeuft(null); }
   };
   return (
-    <TeamGruppe ansicht={ansicht} infoOffen={info} laeuft={laeuft} hinweis={grund}
+    <TeamGruppe ansicht={ansicht} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
         if (!ansicht) return;
@@ -100,6 +113,8 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
 }
 
 export default function MaTeamUnterSchirm({ art, id, me = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
+  // viewAs : le groupe ne s'ouvre pas (lecture sur auth.uid = le compte réel) ; le motif à la place.
+  if (art === "gruppe" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} />;
   if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "sakra") return <SakraSchirm me={me} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
