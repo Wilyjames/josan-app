@@ -19,6 +19,10 @@ import { heuteAlt } from "./heuteSchalter.js";
 // la porte y mène et ouvre le formulaire / pose le curseur, sans second chemin d'écriture.
 const oeffne = (sel, fokus = null) => () => { try { const el = document.querySelector(sel); if (!el) return; if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
   if (fokus) { const f = el.querySelector(fokus); if (f && f.focus) f.focus({ preventScroll: true }); } else if (el.click) el.click(); } catch { /* rien */ } };
+// « Frag Josan » : le champ de l'assistant (assistent.feld, hors Heute) reste caché sous la coque palette tant
+// qu'on ne le demande pas (palette : un seul geste « Frag Josan ») ; le geste le montre, l'amène et y met le curseur.
+const josan = () => { try { const el = document.querySelector('[data-anker="assistent.feld"]'); if (!el) return; el.setAttribute("data-mx-offen", "");
+  if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); const f = el.querySelector("textarea,input"); if (f && f.focus) f.focus({ preventScroll: true }); } catch { /* rien */ } };
 const zeige = (sel) => () => { try { const el = document.querySelector(sel); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
 
 export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteAlt() }) {
@@ -47,7 +51,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
-      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={oeffne('[data-anker="assistent.block"]', "textarea,input")}
+      onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josan}
       josanHinweis={josanHinweis} /></div>);
 }
 
