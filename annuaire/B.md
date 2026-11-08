@@ -70,6 +70,6 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 | B.ma3 (OUVERTE 19:58Z) | session_013TyqLGhxS34nVT3kiKWum1 | MA v22 : Material « Bitte abholen », photos des membres dans les fils | coord/ma-v22-material (depuis 6683a75aa) | C.rel-dt (+ A.t24) | aucune |
 | B.ma2 (OUVERTE 20:01Z) | session_013TyqLEaXsu26c5TAanCinP | MA : statut, sondages, messages vocaux (décisions Wilfrid 8ost) | coord/ma-chat-plus (depuis 6683a75aa) | C.aud-droits + C.rel-dt | 20261108220000-221999 |
 | B.k5 (OUVERTE 22:19Z, Opus) : MA v22 Team MA (Sakra, groupes, Unterweisung, Brett, cartes à faire) | session_013TyqLFvSEwmBQLTwmNKEBK | ma-v22-k5 | coord/ma-v22-k5 | C.rel-k4 + C.aud-droits | jetons A |
-| B.k6 (OUVERTE 22:24Z, Sonnet) : MA v22 Team MA, héros de la liste + recherche | session_013TyqLEVV2u7wAFaRtrXoFQ | ma-v22-k6 | coord/ma-v22-k6 | C.rel-k4 | — |
+| B.k6 (OUVERTE 22:24Z, Sonnet) : MA v22 Team MA, héros de la liste + recherche | session_013TyqLEVV2u7wAFaRtrXoFQ | ma-v22-k6 | coord/ma-v22-k6 | C.rel-k4 | — | — ARCHIVÉE 00:13Z (k6 accepté)
 | B.k7 (OUVERTE 22:36Z, Opus) : Tausch an mich, serveur (8e type tausch, plage 200000-201999) | session_013TyqLHQD7cVRepY4ooKwVq | ma-v22-tausch | coord/ma-v22-tausch | C.aud-droits | 200000-201999 |
 | B.k8 (ARCHIVÉE 23:05Z, inutile : P3 déjà fait par B.k5 bc7c15687f ; avant OUVERTE 23:02Z, Sonnet) : MA v22 cartes à faire du chat (P3 de B.k5) | session_013TyqLEaww99XKFNmE9pQ9k | ma-v22-k8 | coord/ma-v22-k8 | C.rel-k4 + C.aud-droits | — |
