@@ -259,3 +259,19 @@ TESTS
 - Une seule exception : les cibles tactiles de 44 px.
 
 ## 06:37Z — staging 9f5a2c069c / index-CVzVdbxl.js (design-css). rouges-t4 retenu (⑤ ma-chat-termin). KOMM-6 session_016ocQJbLNn5pMLfvCbLNeSv.
+
+## Veille 06:55Z (08.11)
+- PROD = ed3ae15da2 / index-CRq2VG6e.js.
+- STAGING = 9f5a2c069c / index-CVzVdbxl.js (design-css).
+- hotfix-accueil = d688057d78 (+ r3638, banc seul).
+- Heute 1b 471f0f9266, brut : vor 6,63 · läuft 6,67 · nach 9,19 · frei 10,28.
+- Stunden 2b 8eb8710914 : REJET charte (fontSize en px). Rien d'autre : moins de 5 % hors coque, « Geplant » signé A.
+- Plan : 6,17 % (coque).
+- KOMM-6 : avatars, Kopfleiste, seed ; API KOMM relayée.
+- Serveur :
+  - 250500 : bancs à compléter.
+  - 250600 : en revue.
+  - KOMM paquet 1 ACCEPTÉ, paquet 2 en revue.
+  - KopfZeile 6f13c44ce5 en revue.
+  - 250700 Inspektion, 250800 uk-bedarf et 250900 KA-Nummer chez B.k5.
+- Retenu : rouges-t4, à cause du banc ⑤ de ma-chat-termin.
