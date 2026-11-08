@@ -1368,3 +1368,4 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - B.perf ARCHIVÉE (perf 863089c7d2 + ✅ 260700 05354761be ACCEPTÉS kpwh). 250700 ACCEPTÉ 2/2 (amta) → prise k5 débloquée ; réserves D/P → B.k5 avec 250900 v3. KOMM b74046c7f4 ACCEPTÉ droits (y65l), ⑤ levée. B3 preuve en cours. Réponse A k3ye.
 - Ouvertes : B.k5, B1-r5, B3, B.dispo.
 - 09:01Z B1-r5 delta 4 24c65d2151 (coque fusionnée, .mx-team, FAB image 17 px) relayé k4/css/cets ; porte 13,88/11,99 ROUGE → diff des écarts restants, sépare B1 / 1b-A1.
+- 09:02Z B1-r5 RECYCLE tête 65143e8c32 (pilules héros, 390 13,28 %) → ARCHIVÉE ; B1-r6 session_013TyqLG2zNjBPehzzMrTuzZ ouverte (diff écarts, B1 vs 1b/A1, horloge vor).
