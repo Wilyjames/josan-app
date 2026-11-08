@@ -72,7 +72,7 @@ Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquett
 2. **`envoi sans effet`, et un refus qui laisse ➤ actif** (section « Envois » du tableau). Une saisie offerte qui n'aboutit pas est un refus silencieux.
 3. **console / exception.** Une erreur sur un écran neuf, c'est ce qu'on verra en premier dans M1 de la surveillance (`client_fehler`).
 4. **natif, débordement.** Défauts d'écran nets, souvent faciles à corriger.
-5. **`cibles <44`.** La raison dit ce qui manque : « <44 en hauteur / en largeur » (aucune boîte assez grande), ou « sondes ±21 hors de l'élément » (la boîte est assez grande, mais quelque chose la couvre ou elle est décalée).
+5. **`cibles <44`.** La raison dit ce qui manque : « <44 en hauteur / en largeur » (aucune boîte assez grande), ou « zone couverte : une sonde ±21 touche « X » » (la boîte est assez grande, mais X la recouvre en partie : la saisie, un voisin trop proche…). Au téléphone (plus petit côté < 600, portraits et paysages), le contexte est tactile (hasTouch + isMobile).
 
 Pour chaque rouge, la raison complète est dans `tableau.md`, section « Rouges », et la capture dans `png/<profil>__<écran>__<taille>.png`.
 
