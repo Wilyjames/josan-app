@@ -1515,3 +1515,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 13:37Z : Profil c1 74be / c2 766f relayé ; ESLint 0 vérifié ; Verfügbarkeit 320 → 4+3 demandé à c1-h.
 - 13:41Z : gate-sweep-w0 8918 ACCEPTÉ cets (kldl) ; m2 (auto-contrôle /tmp L193) → B.gs-m2. B3-r2 au travail. Attendus : B1-r8 (heute-frei px + tap complet), c1-h (Verfügbarkeit 4+3).
 - 13:43Z : B1-r8 preuves : tap 28/28 ; heute-frei 6,44 (résidu 1b, routé A) ; B1-r8 gardée ouverte jusqu'aux verdicts.
+- 13:44Z : gate-sweep 3bb2ab4bbc (m2) relayé cets/A ; gs-m2 ouverte jusqu'au verdict.
