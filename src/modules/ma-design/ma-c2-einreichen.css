@@ -1,4 +1,6 @@
-/* AUTO — conversion brute de maquettes/team.html#ma (origin/coord/uebergabe 78c2eecb84) par scripts/maquette/convertir.mjs scripts/maquette/ecrans/c2-einreichen.json. Portée .mac2, classes préfixées c2-. Ne pas éditer à la main : relancer le script. */
+/* AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json
+   Source : maquettes/team.html (origin/coord/uebergabe), conteneur #wsheet.
+   Règles recopiées à l'octet près, classes préfixées « c2- », portée « .mac2 ». Ne pas éditer à la main : relancer le script. */
 .mac2{
   --rail:#f0f2f5; --panel:#ffffff; --head:#f0f2f5; --hover:#f5f6f6; --sel:#f0f2f5; --line:#e9edef;
   --ink:#111b21; --muted:#667781; --icon:#54656f; --faint:#8696a0;
@@ -11,7 +13,7 @@
 }
 .mac2 *{box-sizing:border-box}
 .mac2 [hidden]{display:none!important}
-.mac2{height:100%}
+.mac2,.mac2{height:100%}
 .mac2{margin:0;background:#d1d7db;color:var(--ink);font:14px/1.42 var(--f);-webkit-font-smoothing:antialiased;overflow:hidden}
 .mac2 button,.mac2 input,.mac2 textarea,.mac2 select{font:inherit;color:inherit}
 .mac2 button{cursor:pointer;background:none;border:0;padding:0}
@@ -20,16 +22,15 @@
 .mac2 .c2-ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--icon);flex:none;position:relative}
 .mac2 .c2-ib:hover{background:rgba(11,20,26,.06)}
 .mac2 .c2-ph-sheet{position:absolute;inset:0;background:rgba(11,20,26,.42);display:flex;align-items:flex-end;z-index:10}
-.mac2 .c2-sh{background:var(--panel);width:100%;max-height:90%;overflow-y:auto;border-radius:20px 20px 0 0;padding:6px 0 18px;animation:shUp .18s ease-out}
+.mac2 .c2-sh{background:var(--panel);width:100%;max-height:90%;overflow-y:auto;border-radius:20px 20px 0 0;padding:6px 0 18px;animation:c2-shUp .18s ease-out}
 .mac2 .c2-sh-h{display:flex;align-items:center;gap:4px;padding:6px 6px 2px 18px;position:sticky;top:-6px;background:var(--panel);z-index:1}
 .mac2 .c2-sh-h b{flex:1;font-size:18px;font-weight:600;color:var(--ink)}
 .mac2 .c2-sh-lead{margin:0 18px 4px;font-size:13.5px;color:var(--muted);line-height:1.4}
 .mac2 .c2-sh-form{display:flex;flex-wrap:wrap;gap:12px 10px;padding:10px 16px 0}
-.mac2 .c2-sh-file.c2-has{border-style:solid;border-color:var(--green);background:var(--green-tint);color:var(--ink);font-weight:500}
 .mac2 .c2-sh-err{flex:1 1 100%;margin:0;padding:8px 12px;border-radius:8px;background:#fde6ea;color:var(--crit);font-size:13.5px}
 .mac2 .c2-sh-go{flex:1 1 100%;height:52px;border-radius:12px;background:var(--green);color:#fff;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){
-.mac2 *{animation:none!important;transition:none!important}
+.mac2 *{animation:c2-none!important;transition:none!important}
 }
 .mac2 .c2-sh{border-radius:24px 24px 0 0;padding:0 0 20px}
 .mac2 .c2-sh-grab{width:38px;height:5px;border-radius:3px;background:#d1d7db;margin:8px auto 0}
@@ -39,7 +40,7 @@
 .mac2 .c2-sh-form{padding:8px 20px 0;gap:14px 10px}
 .mac2 .c2-sh-go{border-radius:14px;height:54px;margin-top:4px}
 @media (prefers-reduced-motion:reduce){
-.mac2 .c2-sh{animation:none}
+.mac2 .c2-sh{animation:c2-none}
 }
 .mac2 button,.mac2 input,.mac2 select,.mac2 textarea{font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 .mac2,.mac2 button,.mac2 input,.mac2 textarea,.mac2 select{font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
@@ -58,10 +59,12 @@
 .mac2 .c2-ast.c2-or{background:#fff0d9;color:#a45a00}
 .mac2 .c2-ast.c2-bl{background:#e7f0fd;color:#1f5fbf}
 .mac2 .c2-ast.c2-rd{background:#fde6ea;color:var(--crit)}
-.mac2 .c2-btn.c2-bad{color:var(--crit);box-shadow:inset 0 0 0 1px #f3c2cc}
+.mac2.c2-embed{background:#fff;overflow:hidden}
 @media (min-width:761px){
 .mac2 .c2-ph-sheet{align-items:center;justify-content:center;padding:24px}
 .mac2 .c2-sh{max-width:560px;border-radius:24px;max-height:86%}
+}
+@media (min-width:761px){
 .mac2 .c2-sh-grab{display:none}
 .mac2 .c2-sh{padding-top:10px}
 }
@@ -84,7 +87,6 @@
 .mac2 .c2-ckx button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border-radius:999px;font-size:14px;color:var(--ink);box-shadow:inset 0 0 0 1px #d1d7db}
 .mac2 .c2-ckx button svg{width:16px;height:16px;opacity:.25}
 .mac2 .c2-fld-note{flex:1 1 100%;margin:-4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
-.mac2 .c2-fld>label.c2-sh-file.c2-has{color:var(--ink);font-weight:500}
 .mac2 .c2-sh-grp{margin:0 16px;border-radius:20px;background:var(--panel);box-shadow:0 1px 2px rgba(11,20,26,.05),inset 0 0 0 1px #e9edef;overflow:hidden}
 .mac2 .c2-ar{display:flex;align-items:center;gap:14px;width:100%;padding:12px 12px 12px 14px;text-align:left;position:relative;transition:background .12s}
 .mac2 .c2-ar+.c2-ar::before{content:'';position:absolute;left:68px;right:0;top:0;height:1px;background:#edf0f2}
@@ -132,7 +134,6 @@
 .mac2 .c2-fx-sep svg{width:16px;height:16px}
 .mac2 .c2-fx-d:focus-within{background:#f3fbf7}
 .mac2 .c2-fx-sum{margin:-4px 4px 0;font-size:12.5px;font-weight:600;color:var(--green-d)}
-.mac2 .c2-f2 .c2-fx-sum.c2-bad{color:var(--crit)}
 .mac2 .c2-seg2{display:grid;gap:6px}
 .mac2 .c2-seg2.c2-n4{grid-template-columns:1fr 1fr}
 .mac2 .c2-seg2 button{height:44px;padding:0 10px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #e3e8eb;font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:clip;transition:all .12s}
@@ -146,8 +147,6 @@
 .mac2 .c2-ff-t small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .mac2 .c2-ff-p{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f0f2f5;color:#54656f;flex:none}
 .mac2 .c2-ff-p svg{width:18px;height:18px}
-.mac2 .c2-f2 .c2-fx-file.c2-has{background:#f1fbf6;box-shadow:inset 0 0 0 1.5px var(--green)}
-.mac2 .c2-f2 .c2-fx-file.c2-has .c2-ff-ic{background:var(--green);color:#fff}
 .mac2 .c2-fx-tip{display:flex;gap:8px;align-items:flex-start;margin:0 4px;font-size:12.5px;color:var(--muted);line-height:1.45}
 .mac2 .c2-fx-tip svg{flex:none;width:16px;height:16px;margin-top:1px;color:#8696a0}
 .mac2 .c2-fld-note{margin:-6px 4px 0}
@@ -171,9 +170,8 @@
 .mac2 .c2-sh-form.c2-f2{flex-shrink:0}
 .mac2 .c2-fld-note.c2-warn{color:#8a5a00;background:#fff7e6;border-radius:8px;padding:7px 10px;font-size:13px}
 .mac2 .c2-fld-note.c2-uk{color:var(--green-d);font-weight:600}
-.mac2 .c2-fld-note.c2-uk.c2-bad{color:var(--crit)}
 .mac2 .c2-xs{overflow-x:auto!important;overflow-y:hidden!important;text-overflow:clip!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .mac2 .c2-xs::-webkit-scrollbar{display:none}
 .mac2 .c2-xs.c2-ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
 .mac2 b{hyphens:auto;-webkit-hyphens:auto}
-@keyframes shUp{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes c2-shUp{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
