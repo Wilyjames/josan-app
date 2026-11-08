@@ -375,3 +375,10 @@ Fait (aucun serveur touché, règle 389 intacte, App.jsx 22520) :
 Mesures en clair (bandes+tol3), toutes inchangées sauf ph-mitteilungen : dk chats 5,56 · mitteilungen 6,26 · postfach 5,83 ·
 aufgaben 5,45 · antraege 7,64 · anforderungen 5,75 · einstellungen 5,39 · profil 8,69 ; ph chats 5,92 · chat-offen 23,53 ·
 mitteilungen 6,46 · postfach 8,01 · aufgaben 4,07 · antraege 7,33 · anforderungen 4,94.
+KOMM-DESIGN-5 · verdict C.rel-dt qnxr sur b696dcdf02 (règle 389 ACCEPTÉE, fil REJETÉ) — défauts de fonctionnement corrigés :
+- MJ-K1 : la marge de #komm-maquette suit le padding MESURÉ de .content (useResthoehe), plus rien de rogné (avant −4 / −12 px).
+- MJ-K2 : le josan-knopf recouvrait ➤ (768 → 1440, paysage) ; la rangée d'envoi lui laisse sa largeur (josanPlatzSetzen, comme MJ-T3),
+  recalculée au défilement, au redimensionnement et à chaque fil.
+- MJ-K3 : paysage bas — le plancher de 420 px tient sous la barre collante, la page se cale sur le fil ouvert, le rail se retire
+  quand un fil est ouvert (hauteur ≤ 520, largeur ≤ 1000). La règle 389 n'est pas touchée.
+Banc de vrais taps scripts/maquette/team-taps.mjs (13 tailles, josan-knopf présent) : avant 19 défauts → 0 ; mutants k1 / k2 / k3 → rouge.

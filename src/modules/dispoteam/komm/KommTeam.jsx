@@ -40,6 +40,7 @@ import { useQueries } from "@tanstack/react-query";
 import { wochenFaeden, vonNameAnzeige } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js";
 import { kommWelt } from "../../../lib/demo/kommWelt.js";
+import { josanPlatzSetzen } from "../../chat/useTabbarHoehe.js";
 import { useMeineTodos } from "../../todo/hooks.js";
 import { teamAufgabenPastille } from "../../todo/teamAufgabenAnsicht.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
@@ -73,6 +74,20 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const [unten, setUnten] = useState(true);
   const anzahl = eintraege.length;
   useEffect(() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }, [anzahl, zeile.id]);
+  // MJ-K2 (C.rel-dt qnxr) : le bouton flottant Josan (fixe, en bas à droite) recouvrait ➤ — un tap ouvrait Josan.
+  // Comme MJ-T3 du chat MA : s'il chevauche la rangée d'envoi, elle lui laisse sa largeur à droite (+ 8 px).
+  const crowRef = useRef(null);
+  useEffect(() => {
+    const el = crowRef.current;
+    if (!el || typeof window === "undefined") return undefined;
+    const setzen = () => { el.style.paddingRight = ""; const p = josanPlatzSetzen(el); if (p) el.style.paddingRight = p + "px"; };
+    setzen();
+    window.addEventListener("resize", setzen);
+    window.addEventListener("scroll", setzen, { passive: true });   // le bouton est fixe : la page qui défile change le chevauchement
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+    if (ro) ro.observe(el.closest("#komm-maquette") || el);
+    return () => { window.removeEventListener("resize", setzen); window.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
+  }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la rangée renaît avec le fil ou le verrou
   // « 1 ungelesene Nachricht » (.unreadbar de la palette) : avant la première bulle d'autrui que le serveur dit non lue (`neu`).
   const erstNeu = eintraege.findIndex((e) => !e.tag && e.m && e.m.neu);
   const nNeu = eintraege.filter((e) => !e.tag && e.m && e.m.neu).length;
@@ -124,7 +139,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
           {typ === "ver" && <label className="sel"><Ic n="site" /><select aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)}><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></label>}
           {extra && <><span style={{ flex: 1 }} /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
         </div>
-        <div className="crow" id="crow">
+        <div className="crow" id="crow" ref={crowRef}>
           <button type="button" className="ib" id="attBtn" aria-expanded={pop === "attach"} aria-label={tt("Anhängen")} title={tt("Anhängen")}
             onClick={() => { if (istGruppe && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (dateiRef.current) dateiRef.current.click(); }} data-anker="team.anhang"><Ic n="plus" /></button>
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
@@ -214,6 +229,10 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` �
     const el = ref.current;
     if (!el || typeof window === "undefined") return undefined;
     const mess = () => {
+      // MJ-K1 (C.rel-dt qnxr) : Team déborde de .content d'autant que son padding (qui change avec la largeur : 26, 14, 10 px…) ;
+      // une marge fixe plus grande était rognée par l'overflow-x:clip de .content. La marge suit le padding mesuré.
+      const c = el.parentElement && el.closest(".content");
+      if (c) { const cs = getComputedStyle(c); el.style.marginLeft = -parseFloat(cs.paddingLeft || 0) + "px"; el.style.marginRight = -parseFloat(cs.paddingRight || 0) + "px"; }
       const top = el.getBoundingClientRect().top + window.scrollY;
       // Une barre fixe en bas de l'app (navigation du téléphone) ne doit pas recouvrir la saisie.
       let unten = window.innerHeight;
@@ -222,8 +241,22 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` �
         if (el.contains(e)) break;
         if (getComputedStyle(e).position === "fixed") { unten = Math.min(unten, e.getBoundingClientRect().top); break; }
       }
-      const h = Math.max(420, unten - top);
+      // MJ-K3 (C.rel-dt qnxr) : en paysage bas (667×375, 844×390), le plancher de 420 px dépassait la fenêtre ; la page défilait
+      // jusqu'à la saisie et l'en-tête du fil (←) passait sous la barre collante du haut. Le plancher tient sous cette barre.
+      let oben = 0;
+      const k = typeof document.elementFromPoint === "function" ? document.elementFromPoint(window.innerWidth / 2, 1) : null;
+      for (let e = k; e && e !== document.body; e = e.parentElement) {
+        if (el.contains(e)) break;
+        const p = getComputedStyle(e).position;
+        if (p === "fixed" || p === "sticky") { oben = Math.max(0, e.getBoundingClientRect().bottom); break; }
+      }
+      const h = Math.max(Math.min(420, unten - oben), unten - top);
       el.style.height = h + "px";
+      // un fil ouvert qui tient dans la fenêtre : la page se cale pour le montrer entier, sous la barre du haut
+      if (ansicht === "thread") {
+        const r = el.getBoundingClientRect();
+        if (h <= unten - oben + 1 && (r.top < oben - 1 || r.bottom > unten + 1)) window.scrollBy({ top: Math.round(r.top - oben), behavior: "instant" });
+      }
       const w = el.clientWidth;
       setMobil(w <= 720 || (h <= 520 && w <= 1000));
     };

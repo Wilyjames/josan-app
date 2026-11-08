@@ -43,3 +43,10 @@
   #komm-maquette.teamapp .app[data-view="thread"] .chead .who small{display:none}
   #komm-maquette.teamapp .app[data-view="thread"] .chead .av{--s:36px}
 }
+
+/* 08.11 KOMM-DESIGN-5 · MJ-K3 (C.rel-dt qnxr) : en paysage bas (hauteur ≤ 520, la requête `mq` de la palette), un fil ouvert
+   tient sous la barre collante du haut (useResthoehe) ; la bande des rubriques s'y retire pour laisser la place aux messages
+   et à la saisie (568×320 : sans cela, la rangée d'envoi sortait du cadre). Le retour passe par ← (ansicht « list »). */
+@media (max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+}

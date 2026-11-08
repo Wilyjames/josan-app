@@ -1,0 +1,80 @@
+// 08.11.2026 · KOMM-DESIGN-5 — BANC DE VRAIS TAPS de l'écran Team (C.rel-dt qnxr : MJ-K1, MJ-K2, MJ-K3).
+// App réelle sur le serveur de dev LOCAL (?dev=dispo&welt=komm) — jamais prod ni staging. Fil « Ganzes Team » ouvert
+// par son tap, AUCUN défilement de la sonde, le josan-knopf présent (il est exigé : sans lui le banc est rouge).
+//   MJ-K2  ➤ : texte saisi, un vrai clic souris au centre de #go doit arriver sur #go (écouteur en capture) ;
+//          rouge si un autre élément le reçoit (josan-knopf) ou si ➤ sort de la fenêtre.
+//   MJ-K3  ← : un vrai clic au centre de la flèche retour du fil doit arriver sur elle (pas sur la barre du haut).
+//   MJ-K1  #komm-maquette ne déborde pas de la boîte de .content (overflow-x:clip y rognait 4 px de chaque côté).
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k3 retire la correction correspondante.
+// Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const AUS = process.argv[2] || null;
+const MUTANT = process.env.MUTANT || "";
+const G = process.env.NUR ? process.env.NUR.split(",").map((g) => g.split("x").map(Number)) : [[320, 568], [360, 640], [390, 844], [568, 320], [667, 375], [844, 390], [768, 1024], [820, 1180], [896, 414], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
+// Les mutants : la correction retirée par une feuille injectée — k1 marge fixe (desktop), k2 sans réserve Josan, k3 plancher 420 px.
+const MUT_CSS = {
+  k1: "#komm-maquette.teamapp{margin-left:-26px!important;margin-right:-26px!important}",
+  k2: "#komm-maquette.teamapp .comp .crow{padding-right:0!important}",
+  k3: "#komm-maquette.teamapp{min-height:420px!important}",
+};
+const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
+const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
+const browser = await chromium.launch();
+const klick = async (pa, a) => { const t = await pa.$(`[data-anker="${a}"]`); if (t) { await t.evaluate((e) => e.click()); await pa.waitForTimeout(500); } };
+const rot = [];
+const tapAuf = async (pa, sel, w, h, was) => {
+  const b = await pa.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: r.top, u: r.bottom, l: r.left, r: r.right }; }).catch(() => null);
+  if (!b) { rot.push({ g: `${w}x${h}`, was, art: "fehlt" }); return; }
+  if (b.t < -1 || b.u > h + 1 || b.l < -1 || b.r > w + 1) { rot.push({ g: `${w}x${h}`, was, art: "hors-ecran", box: [b.l, b.t, b.r, b.u].map(Math.round) }); return; }
+  const wer = await pa.evaluate(([s, x, y]) => { window.__tap = 0; const e = document.querySelector(s); e.addEventListener("click", () => { window.__tap = 1; }, { capture: true, once: true });
+    const p = document.elementFromPoint(x, y); return p ? ((p.closest("[data-anker]") || p).getAttribute("data-anker") || "") + "~" + p.tagName + "." + String(p.className).slice(0, 40) : "rien"; }, [sel, b.x, b.y]);
+  await pa.mouse.click(b.x, b.y);
+  await pa.waitForTimeout(250);
+  if (!(await pa.evaluate(() => window.__tap))) rot.push({ g: `${w}x${h}`, was, art: "tap-ailleurs", sur: wer });
+};
+try {
+  for (const [w, h] of G) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: false });
+    const pa = await ctx.newPage();
+    await pa.clock.setFixedTime(new Date("2026-11-12T10:00:00+01:00"));
+    await pa.goto(BASE + "/?dev=dispo&welt=komm", { waitUntil: "domcontentloaded", timeout: 120000 });
+    await pa.waitForSelector(".pw-tile, .side-grp-items", { timeout: 120000 });
+    if (await pa.$(".pw-tile")) await pa.$eval(".pw-tile", (e) => e.click());
+    await pa.waitForSelector('[data-view="showroom"]', { state: "attached", timeout: 60000 });
+    await pa.$eval('[data-view="showroom"]', (e) => e.click());
+    await pa.waitForTimeout(600);
+    for (const a of ["zentrale.kommunikation.showroom", "zentrale.kommunikation.team.showroom"]) await klick(pa, a);
+    await pa.waitForSelector("#komm-maquette.teamapp", { state: "attached", timeout: 30000 });
+    if (MUT_CSS[MUTANT]) await pa.addStyleTag({ content: MUT_CSS[MUTANT] });
+    await pa.waitForTimeout(800);
+    // MJ-K1 : la boîte de Team dans celle de .content
+    const k1 = await pa.evaluate(() => { const t = document.getElementById("komm-maquette"), c = t && t.closest(".content"); if (!t || !c) return null;
+      const a = t.getBoundingClientRect(), b = c.getBoundingClientRect(); return { l: a.left - b.left, r: b.right - a.right }; });
+    if (!k1) rot.push({ g: `${w}x${h}`, was: "rahmen", art: "fehlt" });
+    else if (k1.l < -0.5 || k1.r < -0.5) rot.push({ g: `${w}x${h}`, was: "rahmen", art: "rogne", px: [Math.round(k1.l), Math.round(k1.r)] });
+    // le fil s'ouvre par son tap (comme un doigt : la ligne est d'abord amenée à l'écran par le navigateur)
+    const z = await pa.$('[data-anker="team.zeile.team"]');
+    if (z) { await z.scrollIntoViewIfNeeded(); await z.click(); }
+    await pa.waitForTimeout(900);
+    if (!(await pa.$('[data-anker="josan-knopf"]'))) rot.push({ g: `${w}x${h}`, was: "josan-knopf", art: "fehlt" });
+    if (process.env.GEO) console.log(JSON.stringify(await pa.evaluate(() => { const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), getComputedStyle(e).position]; };
+      return { sy: Math.round(scrollY), sh: document.documentElement.scrollHeight, top: r('[data-anker="menue-oeffnen"]'), kopf: r('.topbar') || r('header'), zt: r('.zentrale'), frame: r('#komm-maquette'), chead: r('#komm-maquette .chead'), comp: r('#komm-maquette .comp'), jk: r('[data-anker="josan-knopf"]'), tor: r('[data-anker="josan-tiroir.tor"]'), crow: r('#komm-maquette .crow'), pr: getComputedStyle(document.querySelector('#komm-maquette .crow')).paddingRight, jkx: (() => { const b = document.querySelector('[data-anker="josan-knopf"]').getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; })(), content: r('.content') }; })));
+    const ta = await pa.$("#komm-maquette #text");
+    if (ta) await ta.evaluate((e) => { const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set; set.call(e, "Test"); e.dispatchEvent(new Event("input", { bubbles: true })); });
+    await pa.waitForTimeout(300);
+    await tapAuf(pa, "#komm-maquette #go", w, h, "senden");
+    // la flèche n'existe qu'en une colonne (ansicht « thread ») : masquée (display:none) en deux colonnes, rien à taper
+    if (await pa.$eval("#komm-maquette .chead .back", (e) => e.getClientRects().length > 0).catch(() => false)) await tapAuf(pa, "#komm-maquette .chead .back", w, h, "zurueck");
+    await ctx.close();
+    console.log(w + "x" + h, rot.filter((r) => r.g === `${w}x${h}`).map((r) => r.was + ":" + r.art + (r.sur ? "@" + r.sur : "") + (r.px ? "[" + r.px + "]" : "") + (r.box ? "[" + r.box + "]" : "")).join(" ") || "ok");
+  }
+} finally { await browser.close(); vite.kill(); }
+if (AUS) fs.writeFileSync(AUS, JSON.stringify({ mutant: MUTANT || null, rot }, null, 1));
+console.log(`TEAM_TAPS ${rot.length ? "ROUGE" : "VERT"} ${rot.length} défaut(s)${MUTANT ? " · mutant " + MUTANT : ""}`);
+process.exit(rot.length ? 1 : 0);
