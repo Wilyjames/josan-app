@@ -1163,3 +1163,9 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 05:37Z
 - B.k7-r recyclé à 337 k, archivé. 260400 c3900ce51f prêt pour la pose de A. Nouvelle fenêtre B.k7-s (session_013TyqLEUE7woHzyBXx98AJC) pour y6dp.
+
+## 05:45Z
+- PROD (A tvw1, sur ordre de Wilfrid) : 9 migrations posées et client 01538b559b déployé. Staging = 9d16524786, avec 260400. Toute branche serveur part de 9d16524786.
+- MJ-S2 58c97240ed ACCEPTÉ par C.rel-dt (dpzc) et signalé à A pour le staging.
+- Coque f34eb327dd (fuite viewAs MaKopfTor chez A, REJET C) : diffusée à B1-r3 et B3.
+- B2 clos (sk5v, 1ieq).
