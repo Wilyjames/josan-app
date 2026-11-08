@@ -70,10 +70,16 @@ export async function seedMaterial() {
       await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: ok ? "akzeptiert" : "abgelehnt", wer: "MA-5", notiz: grund, rolle: "material" });
     });
   }
+  // material.png : « Absperrgitter · 8 Stück — Do., 03.11. 16:10 · BS-021 · Prüfer: MA-5 · Rückgabe akzeptiert » (eine andere Position als die 4 Stück auf BS-007)
+  await mitUhr("2026-11-03T14:10:00Z", async () => {
+    await raus(gitter, 8, "BS-021");
+    const rg = await materialRepository.rueckgabeEinreichen({ artikelId: gitter.id, baustelle: "BS-021", menge: 8, maId: MA, maName: NAME, fotoId: "foto-gitter8", fotoName: "g.jpg" });
+    await materialRepository.rueckgabeEntscheiden({ id: (rg.rueckgabe || rg).id, status: "akzeptiert", wer: "MA-5", notiz: "", rolle: "material" });
+  });
   { // l'image ne montre, pour la Kabeltrommel, que les deux lignes de Prüfung (pas les deux sorties qui les précèdent)
     const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
     const M = await lies(MATERIAL_KEY, null);
-    if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.filter((b) => !(b.artikelId === kabel.id && b.typ === "ausgabe")) });
+    if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.filter((b) => !((b.artikelId === kabel.id || (b.artikelId === gitter.id && b.baustelle === "BS-021")) && b.typ === "ausgabe")) });
   }
   { // « zurück bis Fr., 13.11. » : die Rückgabefrist legt die Materialwirtschaft auf die Ausgabe (MT-04) — im Demo-Magazin direkt gesetzt
     const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");

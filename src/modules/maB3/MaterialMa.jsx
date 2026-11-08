@@ -61,7 +61,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   // Maquette v22 : une Übergabe pas encore confirmée a sa carte, elle n'est pas (encore) une ligne du Verlauf.
   const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id))
     // une Rückgabe acceptée apparaît déjà comme ligne « Rückgabe akzeptiert » : sa ligne « zurückgebracht » (même article, même chantier) double l'événement
-    .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle))), [bewegungen, rueckgaben, maId, maName, uebergaben]);
+    .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle)))
+    // Prüfergebnisse (Rückgabe akzeptiert / abgelehnt) zuerst, dann die Bewegungen — jeweils neueste zuerst (material.png)
+    .map((x, i) => [x, i]).sort(([a, i], [b, j]) => (b.typ === "pruefung") - (a.typ === "pruefung") || i - j).map(([x]) => x), [bewegungen, rueckgaben, maId, maName, uebergaben]);
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>

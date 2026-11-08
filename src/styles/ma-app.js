@@ -1309,6 +1309,8 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 /* fx90 (C.rel-css) : « Meine Anfragen » 320–480 px — le titre passe sous la pastille d'état : il finit par « … » au lieu d'être coupé net.
    Une ligne comme l'image (heute-/tank.png) : la mise en page ne bouge pas. */
 .maapp .mx-tkc .mx-l1 b{text-overflow:ellipsis}
+/* Material au bureau (dk-material.png) : la carte « Noch bei mir » tient « Kommunikation · 1 Stück » et « BS-014 · seit 02.11. » sur une ligne. */
+@media (min-width:1024px){.maapp .mx-mtc{gap:10px}.maapp .mx-mtc-m{column-gap:8px}.maapp .mx-mtc .mx-tx small{letter-spacing:-.012em}}
 .maapp .mx-lead b[role=button]{position:relative;cursor:pointer}
 .maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 `;
