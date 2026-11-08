@@ -90,6 +90,9 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | Tausch an mich, RENDU 48oa | be3df89931 (= 5a35ecfd03 + docs ; migr. identique) | ACCEPTÉ (confirmé) | search_path public,pg_temp acceptable (pas de CREATE pour authenticated sur public) ; c15-e21 contre-prouvé (remettre sonder.antrag_tausch → rouge) ; c15 123/123 |
 | sonder.aufgabe_geben (objet d'accès neuf) | b4e9f1abfa (migr. 20261108210000) | ACCEPTÉ | garde seule dans dispo_nachricht_senden (corps 150400 + 5 lignes), hat_recht ; 105 envois légitimes OK ; sondes de contournement refusées (UPDATE direct 42501, setzen 22023, eigen 42501 ; feld ne change jamais l'art) ; semis au 1er passage (③) ; mutants garde/semis tués, « art brut » tué par ⑧ seulement → cas demandé ; remarques : AUFGABE_GEBER client en dur, périmètre todosall à confirmer par A |
 | ma-chat-plus t-4 Termin | 22595bea7 / 88a4a3ed5a (migr. 20261108220300 = blob 8c20a661 ; fusion prod 52cdafb160) | ACCEPTÉ | porte du fil (schreibbar / lesbar) + team_ma_konto ; absagen auteur seul ; quota 20/24 h ; bornes −1 j/+365 j ; oracle 98vh traité (anlegen « vergeben » résiduel) ; classes dans la migration de création ; mutants B 3 + miens 4 tués ; 2651/2653 (2 rouges hors lot) |
+| sonder.aufgabe_geben, delta nn0q | 513833dcf0 | ACCEPTÉ | +darfAufgabeGebenRecht (roles.js, 1901 lignes), standard = AUFGABE_GEBER ; supabase/ inchangé ; 38/38, rollen-inventar vert |
+| Tausch, delta gb70 | 0e46c2e942 | ACCEPTÉ | team_tausch_anzeige_name = team_anzeige_name à l'identique, service_role seul ; mutant role 'disposition' tué (26/26) ; ma-tausch + c15 149/149 |
+| t-4 Termin, delta xqc4 | 180468e62f (contenu dans 88a4a3ed5a, déjà jugé) | accusé | aucun objet SQL changé |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
