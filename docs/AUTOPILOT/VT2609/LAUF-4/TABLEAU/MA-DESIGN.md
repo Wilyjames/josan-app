@@ -114,3 +114,7 @@ Tankbeleg envoyé) et ⑦ « Verfügbarkeit en g 1 un jour sans Schicht », prod
 (mutants rouges). T6 inscrit. Brut 390 : vor 4,00 · läuft 6,52 · nach 10,89 (T1 4,61 ; T1 + T6 3,97) · frei 6,27 %.
 läuft et vor montent : la donnée met le Tankbeleg en Dringend à vor et läuft (l'image le met en Heute & morgen), la règle ⑥
 le passe alors devant les LN.
+
+État 08.11 · fusion 2b dca1d89a8d (seed nach, T7) : brut vor 3,97 · läuft 6,48 · nach 7,92 · frei 6,27 % ; masqué T1–T7 :
+vor 3,97 · läuft 6,50 · nach 8,22 · frei 3,36 %. Règle ⑥ coupée (essai, non livré) : vor 3,85 · läuft 4,53 · nach 3,65 (masqué)
+· frei 6,45 % — le Tankbeleg Dringend passe devant les LN à vor, läuft et nach (l'image l'y met après).
