@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { einreichenGruppen, einreichenZiel } from "../einreichen.js";
 import { einreichenAbteilungLabel } from "../einreichenZiel.js";
+import MaC2EinreichenBlatt from "../../ma-design/MaC2EinreichenBlatt.jsx";
 
 /** La feuille seule (étape 3) : les groupes, chaque ligne avec son icône de couleur, son titre,
  *  son destinataire (einreichenAbteilungLabel, table unique) et un chevron. */
@@ -47,7 +48,8 @@ export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, 
         <button type="button" className="btn-prim" data-anker="ma-einreichen" aria-expanded={offen}
           disabled={nurLesen} onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>
       </div>
-      {offen && <EinreichenBlatt tt={tt} nurLesen={nurLesen} onWahl={(e) => { setOffen(false); onWahl && onWahl(e); }} />}
+      {/* MA-C2 (8 nov.) : la feuille de la maquette (team.html#ma, conversion automatique), mêmes gestes. */}
+      {offen && <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setOffen(false)} onWahl={(e) => { setOffen(false); onWahl && onWahl(e); }} />}
     </div>
   );
 }

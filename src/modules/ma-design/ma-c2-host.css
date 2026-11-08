@@ -1,0 +1,8 @@
+/* Hôte des feuilles C2 dans l'app (écrit à la main, seul fichier non converti) :
+   la maquette pose sa feuille dans le cadre du téléphone (.phone, position
+   relative) ; l'app la pose sur la fenêtre. Le fond gris de body (devenu la
+   portée .mac2) ne vaut pas pour l'hôte. */
+.mac2.mac2-host{position:fixed;inset:0;z-index:1000;background:transparent;height:auto;overflow:visible}
+.mac2.mac2-host [data-a="w-form"]:disabled{opacity:.5;cursor:not-allowed}
+/* La règle globale de l'app (button{min-height:44px}, styles/) n'existe pas dans la maquette. */
+.mac2.mac2-host button{min-height:0}

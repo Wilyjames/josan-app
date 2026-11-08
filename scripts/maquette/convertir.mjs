@@ -186,5 +186,5 @@ const entete = (q) => `${q} AUTO — conversion brute de ${cfg.source.chemin}${c
 mkdirSync(dirname(join(racine, cfg.css)), { recursive: true });
 writeFileSync(join(racine, cfg.css), `/*${entete("").slice(0)} Portée ${SCOPE}, classes préfixées ${P}. Ne pas éditer à la main : relancer le script. */\n` + lignes.join("\n") + "\n");
 const imp = "./" + cfg.css.split("/").pop();
-writeFileSync(join(racine, cfg.jsx), `//${entete("")}\n/* eslint-disable */\nimport "${imp}";\n\n` + vues.map((v) => `export function ${v.nom}() {\n  return (\n${v.jsx}\n  );\n}\n`).join("\n"));
+writeFileSync(join(racine, cfg.jsx), `//${entete("")}\nimport "${imp}";\n\n` + vues.map((v) => `export function ${v.nom}() {\n  return (\n${v.jsx}\n  );\n}\n`).join("\n"));
 console.log(`OK ${vues.length} vue(s) → ${cfg.jsx} ; ${lignes.length} ligne(s) CSS → ${cfg.css} (maquette ${sha})`);

@@ -97,10 +97,11 @@ describe("T2-a · écran Team MA", () => {
     expect(liste).toContain("Einreichen");
     // 07.11 étape 3 (recalage nommé, Wilfrid v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
     const blatt = renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />);
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.schicht"');
-    expect(blatt).toContain('data-anker="ma-einreichen.gruppe.weitere"');
-    expect(blatt).toContain('data-anker="ma-einreichen.krank"');
-    expect(blatt).toContain("→ Verwaltung");
+    // MA-C2 (8 nov.) : la feuille est celle de la maquette (team.html#ma, conversion automatique) : Häufig + deux groupes.
+    expect(blatt).toContain('data-anker="ma-einreichen.blatt"');
+    expect(blatt).toContain("Häufig");
+    expect(blatt).toContain('data-a="w-form" data-v="krank"');
+    expect(blatt).toContain('data-a="w-form" data-v="sonst"');
   });
 
   it("③ le fil ouvert par Einreichen est celui de l'Abteilung, avec son début de message", () => {
@@ -125,7 +126,7 @@ describe("T2-a · écran Team MA", () => {
   it("⑤ lecture seule : « Einreichen » est désarmé", () => {
     const html = renderToStaticMarkup(<MaEinreichen nurLesen offenAnfang onWahl={() => {}} />);
     expect(html).toMatch(/data-anker="ma-einreichen"[^>]*disabled=""/);
-    expect(html).toMatch(/data-anker="ma-einreichen.krank"[^>]*disabled=""/);
+    expect(html).toMatch(/data-v="krank"[^>]*disabled=""/);
   });
 
   it("⑦ v20 : les demandes ouvrent le formulaire actuel quand App.jsx le confie", () => {
