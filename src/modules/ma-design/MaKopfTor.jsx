@@ -12,11 +12,12 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel, kopfOhneKw, kopfNurTitel } from "./kopfLogik.js";
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, kopfNurTitel, nichtStoerenAbfrage } from "./kopfLogik.js";
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
-import { glockePalette } from "./paletteKopf.js";
+import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
+import { kopfMenuSetzen } from "./kopfMenu.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -28,19 +29,36 @@ const rechtsVon = (el) => {
 // ouvert par l'avatar rond : MÊMES onClick, rien de supprimé.
 const istHaupt = (k) => isValidElement(k) && k.props && (k.props["data-anker"] === "ma-avatar" || (k.props.who && k.props.who.art === "ma"));
 
-export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", alt = kopfAlt() }) {
+export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", nurLesen = false, alt = kopfAlt() }) {
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
-  useEffect(() => { if (alt) return undefined; let lebt = true; nichtStoerenLesen().then((x) => { if (lebt) setNs(x); }, () => {}); return () => { lebt = false; }; }, [alt]);
+  const jetzt = new Date();
+  let phase, frei = false;
+  try { const alle = daten ? heuteSchichten(daten, name, meId, jetzt) : null; frei = !!alle && !alle.length;
+    const s0 = alle ? heuteHauptSchicht(alle, jetzt) : null; phase = s0 ? schichtPhase(s0, jetzt).phase : null; } catch { phase = null; }
+  // Sous « viewAs » (nurLesen : la Dispo regarde l'app d'un MA) : le réglage « Nicht stören » est celui de l'APPAREIL
+  // qui regarde, pas du MA → aucune lecture, rien d'affiché (C.rel-k4, M1).
+  useEffect(() => {
+    const p = nichtStoerenAbfrage({ alt, nurLesen, lesen: nichtStoerenPaletteLeser(nichtStoerenLesen, frei) });
+    if (!p) return undefined;
+    let lebt = true; p.then((x) => { if (lebt) setNs(x); }, () => {});
+    return () => { lebt = false; };
+  }, [alt, nurLesen, frei]);
   // Monde « palette » (DEV) : la cloche garde 5 non lues, comme les captures (vraies lectures, paletteKopf.js).
   const glockeWer = (rechtsVon(altEl).find((k) => isValidElement(k) && k.props && k.props.who && k.props.who.art === "ma") || { props: {} }).props.who || null;
   const werId = glockeWer ? glockeWer.id : null;
-  useEffect(() => { if (alt || !werId) return; glockePalette(glockeWer).catch(() => {}); }, [alt, werId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A 05:50Z : c'est MOI qui fixe le compte final, APRÈS tous les fragments (certains sèment plus tard, B3 à +2 s) :
+  // on règle tout de suite, puis encore à +4 s et +10 s.
+  useEffect(() => {
+    if (alt || nurLesen || !werId) return undefined;
+    const t = [0, 4000, 10000].map((ms) => setTimeout(() => { glockePalette(glockeWer).catch(() => {}); }, ms));
+    return () => t.forEach(clearTimeout);
+  }, [alt, nurLesen, werId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Au bureau, le panneau (« MA-13 · Profil ») ouvre ce menu : l'en-tête n'y montre plus l'avatar (dk-*.png).
+  useEffect(() => (alt ? undefined : kopfMenuSetzen(() => setMenu(true))), [alt]);
+  useEffect(() => { paletteWeltMarkieren(); }, []);
   if (alt) return altEl;
-  const jetzt = new Date();
-  let phase;
-  try { const s0 = daten ? heuteHauptSchicht(heuteSchichten(daten, name, meId, jetzt), jetzt) : null; phase = s0 ? schichtPhase(s0, jetzt).phase : null; } catch { phase = null; }
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
   const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
@@ -60,7 +78,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   return (<>
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined}>
       <span className="mx-hi">
-        {nurTitel ? null : <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>}
+        {nurTitel ? null : <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>}
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
       </span>
