@@ -77,7 +77,7 @@ La cloche et le push disent « Sprachnachricht von Tom ». Ils ne portent jamais
 ## 6. AudioBlase dans la bulle (Blase, DispoTeamPanel.jsx)
 ```js
 {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf">…}
-{art === "audio" && <div className="dt-audio"><AudioBlase audio={m.audio} tt={tt} /></div>}
+{art === "audio" && <div><AudioBlase audio={m.audio} tt={tt} /></div>}
 {m.text && art !== "audio" && !(art === "aufgabe" && …) && … <div className="dt-text">{m.text}</div>}
 ```
 - La bulle lit le fichier par `getFile` (mêmes droits que ChatAnhang).
