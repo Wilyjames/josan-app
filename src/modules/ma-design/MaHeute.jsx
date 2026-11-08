@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
+import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
@@ -51,14 +52,6 @@ const COL = {
   amber: { "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" },
   green: { "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" },
 };
-// Une ligne de la liste à faire → son icône et sa couleur (maquette).
-const ZEILE_BILD = [
-  [/^unterschreiben/, "pen", "red"], [/^ln$/, "doc", "red"], [/^(bestaetigen|weitere)/, "plan", "blue"],
-  [/^nachweise/, "doc", "amber"], [/^psa-/, "tool", "gold"], [/^praesenz-/, "users", "gold"],
-  [/^einweisung-/, "learn", "blue"], [/^unterweisung/, "learn", "blue"], [/^fg$/, "car", "gold"],
-  [/^tankbeleg/, "receipt", "amber"], [/^verfuegbarkeit/, "inbox", "blue"], [/^k-/, "list", "blue"],
-];
-const zeileBild = (id) => (ZEILE_BILD.find(([re]) => re.test(String(id || ""))) || [null, "list", "blue"]).slice(1);
 const SANFT = new Set(["diese Woche", "geplant", "offen"]);
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
@@ -128,7 +121,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       {ph.prozent > 0 ? <div className="mx-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div> : null}
       <div className="mx-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
-          ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} onClick={onUnterschrift || undefined}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button>
+          ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" disabled={!onUnterschrift} title={!onUnterschrift ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onUnterschrift || undefined}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button>
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
@@ -150,7 +143,7 @@ export function HeldFrei({ jetzt, naechste = null, fristHeute = null, onPlan = n
       <p className="mx-hp" data-anker="heute.frei.frist" data-n={fristHeute == null ? "" : fristHeute}>
         {tt("Erhol dich gut.")}{fristHeute === 0 ? ` ${tt("Nichts mit Frist heute.")}` : fristHeute > 0 ? ` ${fristHeute} ${tt("mit Frist heute")}.` : ""}</p>
       {naechste ? <div className="mx-acts">
-        <button type="button" className="mx-btn glass" data-anker="start.ma.naechste" disabled={!onPlan} onClick={onPlan || undefined}>
+        <button type="button" className="mx-btn glass" data-anker="start.ma.naechste" disabled={!onPlan} title={!onPlan ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onPlan || undefined}>
           <Ic n="plan" />{tt("Nächste Schicht")}: {text}</button></div> : null}
     </section>);
 }
@@ -164,7 +157,7 @@ export function AushaengeKarte({ offen = null, onLesen = null }) {
       <div className="mx-rows">
         {offen.map((a) => (
           <button type="button" key={a.id} className="mx-row" data-anker="sakra-mappe-aushang" data-aushang={a.id} data-grund={a.grund}
-            disabled={!onLesen} onClick={onLesen || undefined}>
+            disabled={!onLesen} title={!onLesen ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={onLesen || undefined}>
             <span className="mx-ri"><Ic n="mega" /></span>
             <span className="mx-tx"><b>{a.titel || tt("Aushang")}</b>
               <small>{[a.grund === "geaendert" ? tt("geändert seit deiner Bestätigung") : null, a.autor || null,
@@ -206,7 +199,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
           {G.liste.map((z) => {
             const [ic, col] = zeileBild(z.id);
             return (
-              <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} disabled={!z.tuer} onClick={z.tuer || undefined}>
+              <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} disabled={!z.tuer} title={!z.tuer ? tt("In dieser Ansicht nicht verfügbar") : ""} onClick={z.tuer || undefined}>
                 <span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>
                 <span className="mx-tx"><b>{z.zahl ? `${z.zahl} ` : ""}{tt(z.verb)}</b>{z.sub ? <small>{z.sub}</small> : null}</span>
                 {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}
