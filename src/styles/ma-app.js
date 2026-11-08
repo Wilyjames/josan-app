@@ -6,7 +6,7 @@
 // ============================================================
 export const MA_APP_CSS = `
 /* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
-.maapp{--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
+.maapp{--mx-fs-11:11px;--mx-fs-12:12px;--mx-fs-13:13px;--mx-fs-14:14px;--mx-fs-15:15px;--mx-fs-16:16px;--mx-fs-17:17px;--mx-fs-18:18px;--mx-fs-20:20px;--mx-fs-21:21px;--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
 @media (min-width:1024px){.maapp{--mx-fs-3xs:9px;--mx-fs-xxs:10px;--mx-fs-xs:11px;--mx-fs-sm:12px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px}}
 /* ---------- Base du prototype (absente de la palette) ---------- */
 .maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}

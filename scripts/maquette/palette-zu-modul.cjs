@@ -298,7 +298,10 @@ const kopf = `// ============================================================
 // (21 px pour le salut, 25 px pour l'heure) ne correspond pas à l'image (22 et 26). L'échelle du téléphone est celle que
 // la maison rendait sous 1024 px (bloc EXT-11) ; au bureau, celle de FS_SKALA. Définies UNE fois, sur .maapp.
 const MX_FS = { "3xs": 11, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
-  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26 };
+  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26,
+  // A 08:45Z (rouges hérités design.schrift-einheitlich) : les tailles FIXES de maHeute/stil.js et MaTeamHeld.jsx, mêmes px
+  // à toute largeur (aucun rendu ne bouge), en jetons au lieu de px bruts.
+  "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "16": 16, "17": 17, "18": 18, "20": 20, "21": 21 };
 const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), v]));
 // Les règles dont la taille mesurée n'est pas celle de leur palier.
 const GROESSE = [
