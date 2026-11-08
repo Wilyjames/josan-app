@@ -26,3 +26,13 @@ export async function andereUnterschreiben(dokId, paare) {
   }
   return aus.join(", ");
 }
+
+// FIX-HEUTE ⑤ : la Version 2 d'un document du monde palette, PAR LA PORTE (versionAnlegen), puis libérée
+// (freigeben) — ici et non dans palette.demodata.js, pour la même raison que les signatures (gate-sweep, en-tête).
+export async function version2Freigeben(dokId, { von, grund, freigabeGrund, gabarit, einsaetze, empfaenger }) {
+  const v2 = await dokumentAblage.versionAnlegen(dokId, { von, grund });
+  if (!v2 || v2.refus || !v2.dokument) return { refus: (v2 && v2.refus && v2.refus.code) || "?" };
+  const f2 = await dokumentAblage.freigeben(v2.dokument.id, { von, grund: freigabeGrund, gabarit, einsaetze, empfaenger, profile: null });
+  if (f2 && f2.refus) return { refus: f2.refus.code, dokument: v2.dokument };
+  return { dokument: v2.dokument };
+}
