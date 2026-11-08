@@ -1588,3 +1588,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 16:14Z : B.apres sans point 0 (A jbl8). B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (Sonnet) sur coord/css-mobile-b (A olt9).
 - 16:38Z : B.apres ARCHIVÉE (finale : 270900 6d9656ff10, portes 9099850f2e, texte 92dc2c6228). Seule active : B.css-mobile session_013TyqLFzy6T2UfVTPbS5phi (coord/css-mobile-b, rien poussé).
 - 16:59Z : css-mobile-b @ 79f1dd2572 (RENDU 1) ; décision B loupe→☰ <360. A x4nn : apres+r33 fusionnés, sondes/droits exclues.
+- 17:22Z : B.css-mobile ARCHIVÉE (finale d1743d00aa). AUCUNE fenêtre B active.
