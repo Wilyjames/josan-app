@@ -2624,6 +2624,22 @@ export function istMagasinKonstruiert(text, name) {
   return new RegExp("export\\s+const\\s+" + regexSicher(name)
     + "\\s*=\\s*(?:seriellesRepository|mitWache)\\s*\\(").test(text);
 }
+// ------------------------------------------------------------
+//  LES SEMIS QUI NE COMPTENT PAS COMME APPELANT « CODE » (tolérance W0).
+//
+//  08.11.2026 (lot gate-sweep-w0, décidé C bq72) — le filtre était écrit en
+//  ligne, sensible à la casse : `demoData` ne reconnaissait pas les fichiers
+//  `src/lib/demo/*.demodata.js`, et un semis ainsi nommé était compté comme
+//  un appelant de CODE, ce qui ouvre W0 à tort.
+//
+//  La liste reste FERMÉE : quatre suffixes nommés, aucun joker. Seule la
+//  casse est ignorée (`i`) : les fichiers reconnus sont exactement ceux
+//  d'avant, plus les variantes de casse de ces mêmes noms. Banc :
+//  `src/__tests__/gate-sweep.w0-saat.test.js`.
+// ------------------------------------------------------------
+export const SAAT_SUFFIXE = Object.freeze(["saat", "demoData", "demoWeltRest", "global"]);
+export const SAAT_DATEI = new RegExp("(" + SAAT_SUFFIXE.join("|") + ")\\.js$", "i");
+export function istSaatDatei(f) { return SAAT_DATEI.test(f); }
 export function ruferVon(wurzel = SRC) {
   const raus = new Map();
   const dateien = [...jsDateien(wurzel), ...jsxDateien(wurzel)];
@@ -2968,7 +2984,7 @@ function portenAusRepo(repo, ctx) {
         if (!w.ohneWache.has(m.name)) return null;
         const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])]
           .filter((f) => /\.js$/.test(f) && !/hooks\.js$/.test(f)
-            && !/(saat|demoData|demoWeltRest|global)\.js$/.test(f));
+            && !istSaatDatei(f));
         if (ruft.length) return "W0";
         return IDIOM.systemTor.test(m.name) ? "W2" : null;
       })(),
