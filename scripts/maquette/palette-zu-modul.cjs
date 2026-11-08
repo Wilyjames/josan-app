@@ -10,7 +10,11 @@
 //  · coquille « var(--bc)) » de la palette corrigée ;
 //  · la BASE du prototype, absente de la palette (sans elle les boutons gardent le gris du
 //    navigateur et les icônes se remplissent de noir) : box-sizing, police, boutons nus,
-//    focus, svg.mx-i — sous :where(), donc spécificité 0,1,0 : ne bat aucune règle mx-.
+//    focus, svg.mx-i — sous :where(), donc spécificité 0,1,0 : ne bat aucune règle mx- ;
+//  · les COQUILLES de préfixe (A, 08.11, constat de B) : dans un sélecteur composé qui ne porte
+//    aucune classe mx- (button.tkk, button.on, i.due…), une classe X dont la palette définit la
+//    base .mx-X est une coquille et devient .mx-X ; accolée à une classe mx- (.mx-btn.gold,
+//    .mx-sheet.on), X est un modificateur et reste court. Les corrections sont listées à l'écran.
 const fs = require("fs"), path = require("path");
 const [, , dir, out] = process.argv;
 let css = fs.readFileSync(path.join(dir, "ma-app-komponenten.css"), "utf8");
@@ -26,6 +30,21 @@ ersetze(".maapp .mx-toast{position:absolute;left:50%;bottom:104px;", ".maapp .mx
 ersetze("var(--bc))", "var(--bc)");
 ersetze("@media (max-width:1023px){\n", "@media (max-width:1023px){\n  .maapp .mx-side{display:none}\n");
 ersetze("@media (min-width:1024px){\n", "@media (min-width:1024px){\n  .maapp .mx-tabbar{display:none}\n");
+// Coquilles de préfixe : hors commentaires, sélecteur par sélecteur.
+const basen = new Set([...css.matchAll(/\.mx-([A-Za-z0-9_-]+)/g)].map((m) => m[1]));
+const korrigiert = new Map();
+css = css.split(/(\/\*[\s\S]*?\*\/)/).map((teil) => teil.startsWith("/*") ? teil : teil.replace(/([^{}]+)\{/g, (ganz, sel) => {
+  if (/^\s*@/.test(sel)) return ganz;
+  const neu = sel.replace(/[^\s,>+~()]+/g, (comp) => {
+    const cs = [...comp.matchAll(/\.([A-Za-z][A-Za-z0-9_-]*)/g)].map((m) => m[1]);
+    if (!cs.length || cs.some((c) => c.startsWith("mx-") || c === "maapp")) return comp;
+    return comp.replace(/\.([A-Za-z][A-Za-z0-9_-]*)/g, (m, c) => {
+      if (!basen.has(c)) return m;
+      korrigiert.set(comp, comp.replace("." + c, ".mx-" + c)); return ".mx-" + c;
+    });
+  });
+  return neu + "{";
+})).join("");
 const ring = `/* Anneau de progression en SVG (optional.css n'entre pas) :
    <span class="mx-ring"><svg viewBox="0 0 36 36"><circle class="mx-ring-f" cx="18" cy="18" r="16"/>
    <circle class="mx-ring-p" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="P 100"/></svg><b>…</b></span> */
@@ -55,4 +74,5 @@ const kopf = `// ============================================================
 // ============================================================
 `;
 fs.writeFileSync(out, kopf + "export const MA_APP_CSS = `\n" + css.trim() + "\n`;\n\n// Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).\nexport const MA_APP_DRUCK_CSS = `\n" + druck.trim() + "\n`;\n");
+console.log("coquilles corrigées :", [...korrigiert].map(([a, b]) => `${a} → ${b}`).join(" ; ") || "aucune");
 console.log("écrit", out, css.length + druck.length, "octets");
