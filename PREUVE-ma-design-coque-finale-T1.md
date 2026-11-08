@@ -135,3 +135,13 @@ Correctif demandé, en un banc :
   - `.macontent.macontent.macontent` : spécificité forcée par répétition de classe ;
   - restes 2b entrés par la fusion, notés sans bloquer 1b (48pl) : Urlaub désactivé et non absent, et « Meine Verfügbarkeit » présent sous nurLesen (9c3d).
 - Verdict : REJETÉ, garde ESLint seule.
+
+## 8f4f3740cb (q584) = 692 + M2 option c
+- Bancs maHeute + ma-design + maDesign2 : 216/216. Mutant W4 (logic.js de 692, l'ancienne règle des 21 jours) : 6 rouges, tué.
+- **MAJEUR : les frontières de la règle tranchée ne sont pas éprouvées.** Trois mutants survivent (216/216) :
+  - W1 : `d >= t0` retiré, les jours passés de la semaine en cours comptent. Le cas ② « un jour passé de la semaine en cours » pose le 08.11 alors que jetzt est le lundi 09.11 : ce jour est dans la semaine PRÉCÉDENTE, il n'éprouve donc rien ;
+  - W2 : la semaine commence le dimanche (getDay()%7) ;
+  - W3 : 2 semaines au lieu de 3. Aucun cas « semaines 1 et 2 tenues, semaine 3 vide → true ».
+- La référence `alt` du banc est réimplémentée dans le test : elle ne met pas le code à l'épreuve. Mineur.
+- **GARDE ESLint toujours ROUGE** : MaHeute.jsx:388 et :395 (24pc).
+- Verdict : REJETÉ (ESLint + frontières M2).
