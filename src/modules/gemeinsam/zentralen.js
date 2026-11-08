@@ -117,20 +117,20 @@ export const ZENTRALEN = Object.freeze([
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
     satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
-    // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom, Mitteilungen et Anträge.
-    // La bande montre 5 cartes ; `msgs` et `antr` restent des écrans de la Zentrale
-    // (menu, droits, liens profonds inchangés) mais se rangent SOUS Team (`team: true`) :
-    // la bande les montre comme onglets de Team (zentraleSicht → `team`).
-    // WhatsApp, Bestätigungen, Durchführung, Abwesenheiten : la version en ligne, intacte.
+    // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom et Mitteilungen.
+    // Anträge RESTE une carte avec son écran de prod (Wilfrid, 00:42Z : « Anträge peut rester »).
+    // `msgs` reste un écran de la Zentrale (menu, droits, liens profonds inchangés) mais se range
+    // SOUS Team (`team: true`) : la bande le montre comme onglet de Team (zentraleSicht → `team`).
+    // WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten : la version en ligne, intacte.
     glieder: [
-      // Ordre : Team, puis ses deux écrans, puis les autres — la tête du menu et le clic
-      // de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
-      { view: "showroom", unter: "Chats, Mitteilungen und Anträge." },
+      // Ordre : Team, puis son écran, puis les autres dans l'ordre de prod — la tête du menu et le
+      // clic de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
+      { view: "showroom", unter: "Chats und Mitteilungen." },
       { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett.", team: true },
-      { view: "antr", unter: "Anträge der Mitarbeiter.", team: true },
       { view: "wa", unter: "Der Wochenplan für WhatsApp." },
       { view: "unbest", unter: "Wer seinen Einsatz noch nicht bestätigt hat." },
       { view: "durchfuehrung", unter: "Durchführungs-Board und Zeiterfassung." },
+      { view: "antr", unter: "Anträge der Mitarbeiter." },
       { view: "abwesenheiten", unter: "Urlaub, Krankheit, Abwesenheiten." },
     ] },
   { id: "qualitaet", ic: "✅", linie: "schild", titel: "Qualitätsmanagement", eigner: "qm",
@@ -239,9 +239,10 @@ export function menueIkonen(nav) {
   return w;
 }
 
-/** KOMM 08.11 : la carte « Team » et les noms de ses onglets (Chats = le chat, ex-Showroom). */
+/** KOMM 08.11 : la carte « Team » et les noms de ses onglets (Chats = le chat, ex-Showroom).
+ *  Anträge n'en fait pas partie : sa propre carte (Wilfrid, 00:42Z). */
 export const TEAM_KOPF = "showroom";
-export const TEAM_WORT = Object.freeze({ showroom: "Chats", msgs: "Mitteilungen", antr: "Anträge" });
+export const TEAM_WORT = Object.freeze({ showroom: "Chats", msgs: "Mitteilungen" });
 
 /** Was die Bande zeigt : die Glieder, die der Profil sieht (im Menü steht).
  *  Unter zwei sichtbaren Gliedern gibt es nichts zu verbinden → null. */
