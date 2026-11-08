@@ -79,14 +79,16 @@ export function telefonZiel(css) {
 // LE TÉLÉPHONE COUCHÉ (568×320, 844×390…) : sa largeur dépasse 620/640/820 px, donc les règles de BUREAU
 // (min-width:621/641/821 px) s'y appliquent et posent 28–38 px aux gestes. La hauteur, elle, dit le
 // téléphone : sous 500 px de haut avec un doigt, la cible du pouce redevient le plancher. Un min-height
-// l'emporte sur un height fixe, donc il suffit ; le !important est la seule façon de passer au-dessus
-// des sélecteurs de bureau de la maison sans les réécrire un par un. Bureau (souris) et tablette debout
+// l'emporte sur un height fixe, donc il suffit. Pour passer au-dessus des sélecteurs de bureau de la maison
+// sans les réécrire un par un, la règle porte un « :not(#tel-quer) » (poids d'un identifiant, aucun élément
+// n'a cet id) au lieu d'un !important (A 08.11 : le plafond p2 des !important reste à 99 ; aucun sélecteur
+// de bureau n'utilise d'identifiant ni de !important sur min-height/min-width). Bureau (souris) et tablette debout
 // ne bougent pas. Les champs (input, select) aussi : on y pose le doigt. Le lien DANS une phrase d avertissement
 // (.warn-gross>.linkbtn, display:inline) garde sa ligne : c est l exception du lien dans le texte.
 // Hors champ : la messagerie (rf-komm*) et Dispo-Team (dt-*), que A corrige.
 const QUER_GESTE = "button,[role=button],.btn,.btn-ghost,.btn-prim,.btn-dark,.linkbtn:not(.warn-gross>.linkbtn),.iconbtn,.chip,.filebtn,summary,select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=color])";
 const HORS = ":not(:where([class*=rf-komm],[class*=dt-tab],.dispoteam) *)";
 export const TELEFON_QUER_CSS = `@media (pointer:coarse) and (max-height:500px){`
-  + `.shell .main :is(${QUER_GESTE})${HORS},.shell .side-nav :is(button),.shell .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
-  + `{min-height:var(--tap)!important}`
-  + `.shell .main>.mainbar :is(.mbt,.nbell){min-width:var(--tap)!important}}`;
+  + `.shell:not(#tel-quer) .main :is(${QUER_GESTE})${HORS},.shell:not(#tel-quer) .side-nav :is(button),.shell:not(#tel-quer) .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
+  + `{min-height:var(--tap)}`
+  + `.shell:not(#tel-quer) .main>.mainbar :is(.mbt,.nbell){min-width:var(--tap)}}`;
