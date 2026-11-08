@@ -284,3 +284,10 @@ MANQUE SERVEUR (écart restant, pas d'écriture de remplacement) :
   (team_reaktionen ne couvre que chat:konv), ni Erinnerung/Dringend → la palette est plus haute et défilée autrement.
 - Profil « Info » : pas de statut Dispo côté serveur (chat/status.js = statut MA d'un fil de chantier).
 - Groupes : préfixe « MA-4: » et pastille rouge (team_gruppen_meine sans `wer`, `offen` = confirmations).
+RENDU KOMM-DESIGN-4 — bandes+tol3 | strict (seuils sur bandes : dk < 6, ph < 11), avant (KOMM-DESIGN-3) → maintenant :
+dk-chats 7,83 → 5,56 ok | 10,53 · dk-postfach 8,20 → 5,83 ok | 10,86 · dk-einstellungen 7,10 → 5,39 ok | 7,35 · dk-aufgaben 5,68 → 5,45 ok | 8,39 ·
+dk-mitteilungen 7,75 → 6,26 | 10,10 · dk-anforderungen 8,59 → 7,51 | 9,82 · dk-antraege 18,59 → 7,72 | 13,13 · dk-profil 9,54 → 8,69 | 10,35 ·
+dk-cockpit 18,87 → 15,98 | 28,04 (coque) · ph-chats 5,98 → 5,92 ok | 19,84 · ph-chat-offen 21,86 → 23,53 (fil Alle, manque serveur) | 30,34 ·
+ph-mitteilungen 6,60 → 6,55 ok · ph-postfach 8,10 → 8,02 ok · ph-aufgaben 4,11 → 4,07 ok · ph-antraege 14,68 → 8,15 ok · ph-anforderungen 7,67 → 7,58 ok.
+Images app | palette : KOMM-DESIGN/palette-porte-4-*.png ; sombre : sombre-4-390-chats.png, sombre-4-1440-chats.png ; breite-4-*.png ; -resultats.json.
+Reste pour la suite : dk-mitteilungen / anforderungen / profil (tailles, couleurs d'avatar = jetons de la maison), contraste des puces non pressées en sombre.
