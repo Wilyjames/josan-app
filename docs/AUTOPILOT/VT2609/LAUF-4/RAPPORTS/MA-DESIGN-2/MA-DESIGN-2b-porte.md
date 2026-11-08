@@ -350,3 +350,10 @@ La rangée LN était dans la grille 3 colonnes de `.mx-sc-a` (pistes `minmax(0,1
 sur toute la largeur (`grid-column: 1 / -1` en ligne) ; libellé court « digital ✓ » sur la carte (texte complet en
 aria-label/title ; le panneau garde « digital erfasst ✓ »). Sonde au navigateur (bord de la carte + scrollWidth),
 320/360/375/390/1024/1150 : app (LN hochgeladen) et banc isolé (LN fehlt + 2 boutons) — tout « ok ».
+
+## Coque f34eb327dd (1024–1199 = une colonne ≤ 760 px ; deux dès 1200 ; sombre)
+
+`useBreit` (src/modules/maDesign2/breit.js) suit la coque : bureau à partir de 1200 px (avant : 1024). Sans cela,
+entre 1024 et 1199 le Plan rendait son panneau à droite dans une grille à une colonne (empilé sous la liste, plus
+de panneau ouvrant) et Stunden gardait l'ordre du bureau. Vérifié 1024/1100/1199 (une colonne : Plan liste + panneau
+ouvrant, Stunden dans l'ordre du téléphone), 1200 (deux colonnes), sombre 1100 et 1440 : rendu correct.

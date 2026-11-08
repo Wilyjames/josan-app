@@ -1,9 +1,9 @@
-// MA-DESIGN-2b · Bureau ≥ 1024 px (Palette : .mx-page in zwei Spalten .mx-col ; am Telefon
+// MA-DESIGN-2b · Bureau ≥ 1200 px (coque f34eb327dd : 1024–1199 = une colonne, max 760 px ; deux colonnes dès 1200) (Palette : .mx-page in zwei Spalten .mx-col ; am Telefon
 // ist .mx-col « display:contents »). Wo die Spalten die Reihenfolge ändern (Stunden : links
 // Held + Verlauf, rechts Kacheln + Balken + Urlaub), rendert der Schirm je nach Breite.
 import { useSyncExternalStore } from "react";
 
-const BREIT = "(min-width:1024px)";
+const BREIT = "(min-width:1200px)";
 const abo = (f) => {
   if (typeof window === "undefined" || !window.matchMedia) return () => {};
   const m = window.matchMedia(BREIT);
