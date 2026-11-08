@@ -466,3 +466,11 @@ elles REMPLACENT les questions 1 et 2 ci-dessus :
   mitteilungen 4,33 · postfach 8,06.
 - Bancs : vitest demo+dispoteam+todo+antraege+chat 1598 verts, 1 rouge PRÉEXISTANT (chat/ma-chat-termin-ui ⑤ : git diff contre
   d853e899c1, rouge pour des fichiers KOMM antérieurs) ; team-taps VERT.
+- Colonnes (bandes, tol 3, coupe x=470) : la colonne de gauche est à 2,3–3,3 % ; le FIL « Ganzes Team » de droite pèse 5,86 % de sa zone
+  dans les 9 vues dk et fait seul basculer antraege 7,46 / profil 6,88 / mitteilungen 6,23. Cause : le PDF du 1er message (MANQUE PDF
+  groupe) et la carte Erinnerung (MANQUE 5) manquent ; la maquette cale le fil EN BAS (renderMsgs : box.scrollTop=box.scrollHeight),
+  l'image coupe MA-7 de ≈ 70 px (artefact de capture). Défilement NON truqué. Images : KOMM-DESIGN/komm6-*.png.
+- Propositions à A (tolérer ?) : Alle Schirme (texte, coque) ; Frist « Morgen » (porte figée jeudi 12.11 : vendredi = demain) ;
+  Anträge « Du entscheidest » sans Schicht-Tausch (l'image se contredit : sa ligne des règles ne donne le Tausch qu'à l'Einsatzleitung) ;
+  Profil « Aufgaben zuweisen » = todosall réel (+ Einsatzleitung, QM). MANQUE serveur NOUVEAU : statut « Info » du Profil (Verfügbar,
+  Auf der Baustelle, In Besprechung, Pause, Nicht stören, texte libre ; « Dein Team sieht diese Info neben deinem Namen ») → B.k7-s.
