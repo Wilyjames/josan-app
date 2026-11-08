@@ -24,7 +24,8 @@ import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par st
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
 // B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
 const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + TEAM_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

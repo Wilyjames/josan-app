@@ -35,3 +35,11 @@ export function nichtStoerenPaletteLeser(lesen, frei) {
   if (!import.meta.env.DEV || !paletteAktiv()) return lesen;
   return async () => ({ an: frei === true, moeglich: true });
 }
+
+// Le monde palette marque <html data-welt="palette"> (DEV seulement) : la bande Josan de fin de page, qu'aucune image
+// ne montre (son Führerschein vient du fragment Josan KW 49, dit par la carte Josan de Heute), s'y tait — sinon elle
+// s'ajoute au bas de Plan, Stunden, Team, Tank et Material. En production, l'attribut n'est jamais posé.
+export function paletteWeltMarkieren() {
+  if (!import.meta.env.DEV || !paletteAktiv() || typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-welt", "palette");
+}

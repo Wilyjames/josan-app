@@ -17,6 +17,7 @@ import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/ind
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
+import { gruppenServer } from "../chat/gruppen.js";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
@@ -28,15 +29,36 @@ export function tagKurz(iso) {
   return `${d.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".")}, ${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".")}`;
 }
 
+/** L'Unterweisung ouverte de Team (heute-*.png « Unterweisung lesen und bestätigen » / « Arbeiten im Gleisbereich ·
+ *  im Team » / « bis Di., 10.11. ») : un groupe `unterweisung` de team_gruppen_meine (gruppenServer.meine, le store de
+ *  Team B1-r4, lu sans rien écrire) qui attend encore ma confirmation (offen > 0). Le thème : `thema`, sinon le dernier
+ *  message sans son préfixe « Unterweisung: », sinon le nom du groupe ; la Frist : `frist` (ISO), sinon « offen ».
+ *  Aucun groupe ouvert → null (la ligne retombe sur l'Aushang du Schwarzes Brett). */
+export function teamUnterweisung(antwort) {
+  const gs = antwort && Array.isArray(antwort.gruppen) ? antwort.gruppen : [];
+  const offen = gs.filter((g) => g && g.typ === "unterweisung" && Number(g.offen) > 0)
+    .sort((a, b) => String(a.frist || "9999").localeCompare(String(b.frist || "9999")));
+  const g = offen[0];
+  if (!g) return null;
+  const letzte = g.letzte && g.letzte.text ? String(g.letzte.text).replace(/^\s*Unterweisung:\s*/i, "") : "";
+  const thema = String(g.thema || letzte || g.name || "").trim();
+  return { id: "team-unterweisung", gruppeId: g.id, g: 1, ic: "lernen", ton: "info", verb: "Unterweisung lesen und bestätigen",
+    zahl: offen.length > 1 ? offen.length : null,
+    sub: [thema || null, tt("im Team")].filter(Boolean).join(" · "),
+    due: g.frist ? `${tt("bis")} ${tagKurz(g.frist)}` : "offen" };
+}
+
 /** Les lignes de la liste à faire, lues des sources de la maquette ; chaque `on…` est une porte de l'hôte.
  *  Un seul calcul, partagé par la liste (HeuteAufgabenQuellen) et par « Heute frei » (le compte des Fristen du jour). */
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
-  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null }) {
+  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null }) {
   const zeit = jetzt || new Date();
   const kf = useKraftstoff(me);
   const leser = useMemo(() => ({ istDispo: false, istSakra: !!istSakra, id: (me && me.id) || null, name: (me && me.name) || name || "" }), [me, istSakra, name]);
   const aushaengeOffen = useAnschlaege(leser).ungelesen || 0;
   const zumBrett = onAushaenge || (() => { try { const el = document.querySelector('[data-anker="mitarbeiter-schwarzes-brett"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* rien */ } });
+  // team_gruppen_meine lit auth.uid() : en vue empruntée (viewAs), AUCUN appel (comme Für dich).
+  const gruppenQ = useQuery({ queryKey: ["team-gruppen-meine", "heute"], queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   // « Lu » = toutes les sources datées sont là : Mappe + LN (basisGelesen, la règle de tunLeer chez l'hôte),
   // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
@@ -88,7 +110,9 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const iPraesenz = schicht.findIndex((z) => z.id.startsWith("praesenz-"));
     schicht.splice(iPraesenz < 0 ? schicht.length : iPraesenz, 0, ...einweisungen);
     L.push(...schicht);
-    if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
+    const tu = nurLesen ? null : teamUnterweisung(gruppenQ.data);
+    if (tu) L.push({ ...tu, tuer: onTeamGruppe ? () => onTeamGruppe(tu.gruppeId) : (onTab ? () => onTab("chat") : null) });
+    else if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
     const fg = fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) });
     // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ.

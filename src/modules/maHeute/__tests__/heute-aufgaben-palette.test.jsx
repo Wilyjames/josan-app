@@ -6,12 +6,15 @@
 //     contact einweisung_sas (mutant tué : le contact ignoré) ;
 //  ③ PSA « 8 Punkte · 150 SA » (psaFuer) ; FG « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 », jamais l'ISO
 //     (mutant tué : datum brut) ;
-//  ④ m1 (Heute frei) : « Unterweisung » ne quitte « Für dich » que si la carte Aushänge la montre.
+//  ④ m1 (Heute frei) : « Unterweisung » ne quitte « Für dich » que si la carte Aushänge la montre ;
+//  ⑤ Unterweisung de Team (DÉCIDÉ A 07:28Z) : « Arbeiten im Gleisbereich · im Team » / « bis Di., 10.11. », lue de
+//     team_gruppen_meine, jamais en viewAs (mutant tué : enabled sans !nurLesen) ; sans groupe ouvert : null.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useHeuteAufgaben, tagKurz } from "../aufgabenQuellen.js";
+import { useHeuteAufgaben, tagKurz, teamUnterweisung } from "../aufgabenQuellen.js";
+import { readFileSync } from "node:fs";
 import MaHeute from "../../ma-design/MaHeute.jsx";
 import { heuteSeed } from "../../ma-design/vorschau/heuteSeed.js";
 
@@ -80,5 +83,21 @@ describe("Heute · la liste à faire comme la palette", () => {
     const mit = rend([{ id: "au1", titel: "Sicherheitsunterweisung Winterbetrieb", grund: "neu", autor: "Geschäftsführung", gueltigBis: "31.12.2026" }]);
     expect(mit).toContain("Sicherheitsunterweisung Winterbetrieb");
     expect(mit).not.toContain("Unterweisung lesen und bestätigen");
+  });
+  it("⑤ Unterweisung de Team : thème, « im Team », Frist ; rien sans groupe ouvert ; jamais lue en viewAs", () => {
+    const z = teamUnterweisung({ gruppen: [
+      { id: "g1", typ: "gruppe", offen: 3 },
+      { id: "g-unt", typ: "unterweisung", name: "Unterweisung Gleisbereich", offen: 1, frist: "2026-11-10",
+        letzte: { text: "Unterweisung: Arbeiten im Gleisbereich" } }] });
+    expect(z.id).toBe("team-unterweisung");
+    expect(z.verb).toBe("Unterweisung lesen und bestätigen");
+    expect(z.sub).toBe("Arbeiten im Gleisbereich · im Team");
+    expect(z.due).toBe("bis Di., 10.11.");
+    expect(teamUnterweisung({ gruppen: [{ id: "g-unt", typ: "unterweisung", offen: 0 }] })).toBeNull();
+    expect(teamUnterweisung(null)).toBeNull();
+    expect(teamUnterweisung({ gruppen: [{ id: "u", typ: "unterweisung", name: "Gleis", offen: 2 }] }).due).toBe("offen");
+    const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
+    expect(q).toContain('queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen');
+    expect(q).toContain("const tu = nurLesen ? null : teamUnterweisung(gruppenQ.data);");
   });
 });

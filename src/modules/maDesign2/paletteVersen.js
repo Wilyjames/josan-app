@@ -19,11 +19,21 @@ export const VOM_LADER = Object.freeze(["antraege", "anwesen", "brett", "brettac
   "finanzen", "fuelwk", "hinweise", "ist", "ln", "msgs", "psaq", "qualis", "rechnreg", "showroom", "verf", "wa"]);
 /** Clés que le chargeur pose dans l'état React SEULEMENT, mais que des lecteurs relisent au magasin
  *  (state:antraege : Urlaub « verdrängt », Verwaltung) : versées aussi, valeur identique. */
-export const AUCH_MAGAZIN = Object.freeze(["antraege"]);
+export const AUCH_MAGAZIN = Object.freeze(["antraege", "ln"]);   // ln : le magasin state:ln (useMaLnOffen, lnRepository) — le chargeur ne pose que l'état React
 /** Clés du monde qui vivent dans les stammdaten (posées à l'assemblage), jamais dans un `state:`. */
 export const STAMMDATEN = Object.freeze(["vertragsWochenstunden"]);
 /** Clé du monde → (magasin, fusion). */
-const SONDER = { urlaubKonto: { key: VERWALTUNG_KEY, mit: (alt, v) => ({ ...(alt || {}), urlaubKonto: { ...((alt && alt.urlaubKonto) || {}), ...v } }) } };
+const SONDER = {
+  urlaubKonto: { key: VERWALTUNG_KEY, mit: (alt, v) => ({ ...(alt || {}), urlaubKonto: { ...((alt && alt.urlaubKonto) || {}), ...v } }) },
+  // state:fahrgemeinschaften (fahrgemeinschaftenRepository, lu par Heute, Plan, Profil) : FUSION par id — la Fahrt du
+  // lundi (MA-14 fährt, semis demoWeltRest de 1b) et celle du mercredi (MA-13 fährt, Plan) cohabitent.
+  fahrgemeinschaften: { key: "state:fahrgemeinschaften", mit: (alt, v) => {
+    const vorher = (alt && Array.isArray(alt.fahrgemeinschaften)) ? alt.fahrgemeinschaften : [];
+    const neu = (v && Array.isArray(v.fahrgemeinschaften)) ? v.fahrgemeinschaften : [];
+    const ids = new Set(neu.map((x) => x && x.id));
+    return { ...(alt || {}), ...(v || {}), fahrgemeinschaften: [...vorher.filter((x) => !(x && ids.has(x.id))), ...neu] };
+  } },
+};
 
 /** Le plan de versement, pur : [[clé du magasin, (ancien) => nouveau]]. */
 export function versenPlan(d) {

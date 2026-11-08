@@ -72,3 +72,37 @@ Reste, avec son propriétaire :
  · .acc déjà neutre sous .maapp (ma-start.js r363.8) ; boutons Bestätigen / Noch unsicher / Ablehnen : libellé entier (passe à la ligne) ;
  · reste : LN BS-021 « Version 2 · 2/5 » (5 zones : autre modèle ou feuilles), Unterweisung « Arbeiten im Gleisbereich · bis Di., 10.11. »
    (source = l'Unterweisung de Team, pas l'Aushang), « Profil · Sakra » du panneau (rolle non passé par App.jsx).
+
+## Écarts tolérés (A)
+| # | Écart | Image côte à côte | Décision |
+|---|---|---|---|
+| T1 | nach : « PSA & Kleidung bestätigen » et « Präsenz deines Teams melden » absents (heute-nach.png les garde après la Schicht) | `RAPPORTS/MA-DESIGN/nach-psa-praesenz-toleriert.png` (gauche image, droite app) | A 07:07Z : NON au changement, la règle et le banc ma-cablage-heute ④ restent ; une Schicht finie ne demande ni PSA ni Präsenz. Masque C.rel-k4 (A) sur ces deux lignes. Brut nach 13,18 % ; masqué (les deux lignes ôtées de l'image : `RAPPORTS/MA-DESIGN/nach-masque-image.png`) 5,00 %. |
+| T2 | Zur Unterschrift : LN BS-021 « Version 1 · 0/2 » au lieu de « Version 2 · 2/5 » — le modèle LNW-INFRAGO a 2 zones ; 2/5 serait inventé | `RAPPORTS/MA-DESIGN/ln021-zonen-toleriert.png` | A 07:28Z : l'app montre le vrai compte de zones. |
+| T3 | frei (dimanche 08.11) : Kontrolle BS-014 « 0/2 · Deine Unterschrift folgt … Feststellungen des Kontrolleurs » au lieu de « 1/2 » — les images se contredisent (heute-vor.png, lundi 06:40, plus tard, montre 0/2) | `RAPPORTS/MA-DESIGN/frei-kontrolle-toleriert.png` | A 07:59Z : le temps vrai est gardé (le Kontrolleur passe lundi 09:00). |
+| T4 | frei : héros « Erhol dich gut. 1 mit Frist heute. » au lieu de « Nichts mit Frist heute » — l'image montre AUSSI « 3 Leistungsnachweise offen · überfällig » (un retard compte « heute », règle stricte A 08.11) : elle se contredit | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
+
+État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
+ · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
+ · « Nur unbestätigte zeigen » : cible 44 px hors du flux (19 px sous le bandeau, comme l'image) ;
+ · bande Josan de fin de page masquée dans le monde palette seulement (DEV, html[data-welt=palette]) : le Führerschein de KW 49 l'allumait sous Plan, Stunden… ;
+ · .mx-mnav : pas touché (2b garde son 44×44, Stunden seul).
+
+État 08.11 · Unterweisung de Team (DÉCIDÉ A 07:28Z) : aufgabenQuellen lit team_gruppen_meine (gruppenServer.meine, store B1-r4, lecture
+seule, jamais en viewAs) → « Unterweisung lesen und bestätigen / <thème> · im Team / bis <Frist> » ; champs lus : typ « unterweisung »,
+offen > 0, thema (sinon dernier message sans « Unterweisung: », sinon name), frist (ISO). Repli : l'Aushang du Schwarzes Brett.
+Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (frist 10.11 pour MA-13) : B1-r4.
+
+État 08.11 · tête 92fd66bc17 : Plan 390 (2b fusionné) 5,15 % (barre du bas 36 % → 1,4 %) ; brut vor 5,51 · läuft 8,03 · nach 13,08 (masqué A 4,96) · frei 7,70 %.
+ · « n offen · eine davon geändert » : lageMitarbeiter.geaendert (wochenStatus sur conf/conf2 déjà chargés, aucun appel serveur) ; vu sur la fusion 2b ;
+ · cible « Nur unbestätigte zeigen » : hors flux au téléphone seulement ; feuille fermée sans ombre.
+
+État 08.11 · tête après fusion 2b 8384f4e767 (Tankbeleg) : brut vor 3,88 · läuft 4,56 · nach 11,02 (masqué T1 4,52) · frei 6,49
+(masqué T4 6,45 ; masqué T3 + T4 3,60) %. --mx-tabbar-h = 60 px (barre réelle 10 + 49 + 1), banc ma-tabbar-hoehe ; réserve de
+fin de page lue du jeton ; chat-fab à 72 px au-dessus de la barre (12 + J 48 + 12).
+
+État 08.11 · A 08:33Z : ① seedPalette en glob non eager, branche DEV seule — seed-prod-banc (citations du minifieur
+normalisées, + SEED_PALETTE_NAV / rolle:"Sakra") : 41b64f68ed exit 1, b2a76a1ed5 exit 0 ; ② thème Team (héros, Anträge &
+Belege, pastilles, pilule) sur --mx-team-*, crochet .mx-team pour B1, banc team-thema ; ③ bureau : plus de réserve de 120 px
+sous le contenu (Stunden 152 → 32 px sous la dernière carte, Team 27), banc bureau-fin ; ④ bande « Unterlagen abgelaufen ·
+Führerschein » = JosanBand (jd-band-ende, App.jsx L19573, Vorschau du Di. 01.12), masquée au monde palette depuis 2cc5c306a8 ;
+⑤ team-ma-t2a ① lit MaNav (MA_NAV_TABS, MA_NAV_NEU) et son repli, mêmes six onglets. Brut 390 inchangé : 3,88 · 4,56 · 11,02 · 6,49 %.

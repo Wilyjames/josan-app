@@ -1,0 +1,82 @@
+# MA-DESIGN-2 — Plan et Stunden de l'app Mitarbeiter, à l'identique de la maquette
+
+Fenêtre : `session_016ocQJY7YHEWzCRW2xWFYkG` · branche `claude/ma-design-2` (de `coord/hotfix-accueil` d74040e7a0).
+Coordinateur : A (`session_016ocQJaH35WqXWHrxctauHm`). Jeton App.jsx : L376, L20005 (Plan), L20011 (Stunden).
+
+Méthode (ordre de Wilfrid relayé par A) : `scripts/maquette/ma2-konvertieren.mjs <écran>` convertit la
+maquette (coord/uebergabe) en JSX et recopie son CSS (préfixe md-, portée .mad) ; commit « conversion
+brute » ; à la main ensuite, seulement les données et les boutons existants. Visuel seulement.
+
+## État
+- 08.11 · 88ffc4ed47 · Tank fait avant la réduction de périmètre, NON monté — à transmettre à B (ma-design-b1).
+- 08.11 · 2d9a55cf28 · Stunden : conversion brute.
+- 08.11 · 8606ce0923 · Stunden branché, monté derrière MQ2.stunden. RENDU envoyé. Suite : Plan.
+- 08.11 · 4ec9074c45 · Plan : conversion brute (7 états : semaine en cours / passée / vide ; panneau Schicht heute / à confirmer / passée / Ausfall).
+
+- 08.11 · MA-DESIGN-2b · Plan branché (Plan.jsx + planGesten.js, classes mx- de la palette, script scripts/maquette/md-zu-mx.mjs ; PlanBrut converti md→mx). App.jsx L20784/L21217/L376 (jeton A), 22520 lignes, repli MaPlan. Banc mq2-plan. En attente : palette de MA-DESIGN-1b (claude/ma-design) → fusion, Stunden/Blatt md→mx, porte < 5 % à 390/1440.
+- 08.11 · MA-DESIGN-2b · palette fusionnée, Stunden/Blatt en mx- (script corrigé : contexte bloc/modificateur), Stunden bureau en 2 .mx-col, fragments seedPalette.plan/.stunden, harnais vorschau-uhr + vergleich. Porte mesurée : Plan 17,3/17,9 %, Stunden 17,4/16,6 % — non atteinte (1 px de décalage = 6–7 %), voir RAPPORTS/MA-DESIGN-2/MA-DESIGN-2b-porte.md.
+- 08.11 · MA-DESIGN-2b · décisions A 04:08Z : ecart.cjs --tolerance (b937a3e4f9), avatars par jetons, seed Stunden (Ist KW40–44, Urlaub/Krank AU, Vertrag 40 h), Verlauf nowrap. Porte bandes+tol3 : Plan 6,58/10,00 %, Stunden 5,38/7,16 % — toujours > 5 %. Contrôles sombre/768/1024 OK.
+- 08.11 · MA-DESIGN-2b · claude/ma-design fusionnée (assembleur, .mx-sdt 50 px → nowrap en ligne retiré). Harnais coque entière `captures/app-uhr.cjs` (?dev=ma&welt=palette&mid=ma-13, horloge figée). Fragment `waPalette` (Plan senden KW 40–47). Bloqué : le chargeur démo d'App.jsx ne verse pas conf2 / zeitbefunde / urlaubKonto / vertragsWochenstunden du monde palette (et seedeDemoBestaetigung écrase state:conf2) → Plan tout « offen », Stunden 0 Einsätze. Demandé à A.
+- 08.11 · MA-DESIGN-2b · « Meine Fahrgemeinschaft » en palette (Plan.jsx + gestes planGesten, seed Mi. 11.11.), pastille auto masquée. Porte bandes120+tol3 : Plan 6,58/9,72 %, Stunden 5,61/7,02 %. Images app|palette.
+- 08.11 · MA-DESIGN-2b · jeton A : App.jsx L1458 → paletteVersen.js (générique, DEV + paletteWelt). conf2 Stunden fusionné. Bancs prod-bundle/contre-preuve verts. Coque entière tél. : Plan 16,97 %, Stunden 10,42 % (en-tête 1b, sakraTeil, zeitbefunde au démarrage).
+- 08.11 · MA-DESIGN-2b · Plan bureau : cadre .sel = Schicht ouverte, Funktion + Name, Sakra ⭐ + Chat (si k.onChat). Plan 1440 9,37 %.
+- 08.11 · MA-DESIGN-2b · Fahrzeug-Start (fiche MA-13 par le fragment), LN fehlt masqué, sakraTeil gardé. Coque tél. : Plan 12,34 %, Stunden 10,42 %. Chat : signature MaPlan L20494 hors jeton.
+- 08.11 · MA-DESIGN-2b · Chat du Sakra branché (jeton A : App.jsx L20005 prop onChat après lnZeile, L20494 signature onChat=null, L20784 k.onChat) → onglet Team. 22520. (liste « écarts acceptés » ANNULÉE 06:07Z — Wilfrid : tout se corrige).
+- 08.11 · MA-DESIGN-2b · banc rouge coquille-app-schichtkarte (A 04:50Z) → ligne LN par carte (jour même et passé) ; 3/3 vert. Plan 390 9,99 %.
+- 08.11 · MA-DESIGN-2b · fusion claude/ma-design 3869d1c000 (coque : titre d'écran, marges, menu avatar). Coque tél. bandes120+tol3 : Plan 5,74 %, Stunden 10,95 %. Attente : .mx-side (B2) pour la mesure finale + RENDU à C.
+- 08.11 · MA-DESIGN-2b · MESURE FINALE coque complète 70a027a442 : tél. Plan 5,74 % / Stunden 10,93 % ; bureau Plan 10,96 % / Stunden 10,38 %. Images coque-*-390/1440.jpg. RENDU → A (relecture C).
+- 08.11 · MA-DESIGN-2b · coque 0908ee339e (marges) ; Stunden : verplant, Stundenkonto 1 ligne, Baustelle « … ». Stunden tél. 12,11 % ; bureau liste 7,66 / panneau 9,39 %.
+- 08.11 · MA-DESIGN-2b · contrôle sombre 390/1440 + clair 768/1024 (casses = palette 1b : .mx-sc-a, .mx-mst, .mx-num) ; lignes App.jsx : L376, L1458, L20005, L20011, L20494, L20784, L21217.
+- 08.11 · MA-DESIGN-2b · 410d2a6bc3 · coque f34eb327dd fusionnée ; useBreit (breit.js) 1024 → 1200 px : une colonne de 1024 à 1199, deux dès 1200 ; sombre 1100/1440 vérifié. Bancs 59/59, ESLint 0, App.jsx 22520.
+- 08.11 · MA-DESIGN-2b · titres KPI Stunden : césure douce + solde à l'échelle (plus rien de rogné de 320 à 1440). Stunden 390 coque 9,57 %.
+- 08.11 · MA-DESIGN-2b · Genommen/2026 sur une rangée (palette) ; vide sous Urlaub : 20 px à moi retirés, 120 px = maPremium.js:41 (coque, non touché). Stunden 390 : 9,83 %.
+- 08.11 · MA-DESIGN-2b · Plan remesuré coque entière : 390 6,97 % ; bureau liste 4,43 / panneau 4,32 %. Icônes des liens du panneau + PSA (collision .acc). r3638 ③ = 2bbbc4ad4b (MA v22 P3).
+- 08.11 · MA-DESIGN-2b · « TOUT CORRIGER » (A 06:05Z) · porte BRUTE bandes120+tol3 : Stunden 390 4,70 % · bureau liste 4,95 / panneau 3,96 % ; Plan 390 6,17 % · bureau liste 4,13 / panneau 4,19 %.
+  Reste (propriétaire) : Plan/Stunden en-tête 10–15 px plus bas (.mx-top + .macontent pt 16 px) — 1b ; rangée Ablehnen/Noch unsicher/Bestätigen rognée (ma-app.js:1128–1129) — 1b ;
+  `.acc` legacy (styles.js:848) — 1b ; Fr 06.11 « abgerechnet » + Ist-Zeit fehlt 1 : App.jsx L1446 setZeitbefundeS (jeton demandé à A) ;
+  héros « Gesamt Okt.–Nov. 73:05 » et Stundenkonto « +3:30 » : incompatibles avec les barres de la même image (période prod maStundenZeitraum, 12 semaines) — A.
+- 08.11 · MA-DESIGN-2b · jeton L1445 zeitbefunde (banc + mutant) ; monde selon l'heure (frei/vor/Plan) ; « Genommen 2026 » sans <br> ni style en ligne (coque .mx-ur : 2 lignes à 390, 1 ligne au bureau).
+- 08.11 · MA-DESIGN-2b · coque 471f0f9266 fusionnée ; plus AUCUN style en ligne (sauf largeurs des barres) → src/modules/maDesign2/stil.js (mx-q-*, jetons --mx-fs-*/--sp-*/--st-*) ; Vormonat/Nächster 44 px ; banc mq2-keine-px (+ mutant) ; ébauches mortes retirées (PlanBrut, StundenBrut, Tank). Brut : Stunden 390 3,47 % · bureau 2,96/2,62 % ; Plan 390 5,41 % · bureau 3,55/3,28 %.
+- 08.11 · MA-DESIGN-2b · .mx-q-ziel rétabli ; mq2-keine-px resserré (kto8 : largeur seule, style={variable}, rem/em/pt/vw dans stil.js) + 3 mutants de source ; solde KPI en jeton seul (plus de vw).
+- 08.11 · MA-DESIGN-2b · coque 1b c73f71bfb1 fusionnée (sans réécriture ; KW 46/47 du seed intactes, seule la KW 49 s'ajoute). Brut : Plan 390 5,67 % · bureau 3,54/3,31 % ; Stunden 390 2,91 %. Contrôle sombre 16 tailles : aucun débordement ; sous-ligne Verlauf coupée comme la palette (DÉCIDÉ : gardée, le retour à la ligne porte Stunden 390 à 8,45 %). La rangée Ablehnen/Noch unsicher/Bestätigen n'est PAS dans c73f71bfb1 (ma-app.js:1173 inchangé) — 1b.
+- 08.11 · MA-DESIGN-2b · coque 1b 2cc5c306a8 fusionnée ; rangée KW : écart titre/date au pas de l'image (.mx-q-wk, line-height 1.2 — tél. et bureau à ±1 px). Brut : Plan 390 5,74 % · bureau 4,57/3,31 % ; Stunden 390 2,91 %. Reste 1b : rangée de réponse (≈10 % ×3 bandes à 390), lien « Nur unbestätigte zeigen » sorti du flux → bureau −20 px dès le bandeau (bande 240 : 12,4 %), en-tête tél. +1/2 px.
+- 08.11 · MA-DESIGN-2b · avatars Plan sur les jetons 1b : MA-15 → --mx-team-held-b, MA-17 → --mx-team-unterweisung ; MA-14 (#576CD7), MA-16 (#CA7ED8), MA-18 (#917067) sans jeton — liste remise à A pour 1b. Plan 390 brut 5,62 %.
+- 08.11 · MA-DESIGN-2b · base staging coord/hotfix-accueil fe359b50aa fusionnée (conflits App.jsx salutation+nurLesen et design.klassen-existieren réunis ; App.jsx 22520 ; build vert). Brut : Plan 390 5,62 % · Stunden 390 2,87 %.
+- 08.11 · MA-DESIGN-2b · 1b 694c7650dc fusionné ; avatars MA-14/16/18 sur jetons C.teamMa* (tokens.js, clair = image, sombre ≥ 4,5:1 : 5,84/5,70/6,10) → --mx-team-ma14/16/18 ; Tankbeleg du monde palette (seedPalette.tank.js → state:fuelreq, DEV seul, 0 trace dans dist ; banc mq2-tank-palette + mutant) : Heute frei « Für dich 3 offen » comme l'image. Brut : Plan 390 4,64 % ✓ · bureau 3,59/3,17 % · Stunden 390 2,87 %.
+
+## Décisions A
+- Stunden « Geplant » = Schichten planifiées confirmées OU en attente (`geplanteSchicht`), comme le Plan (« 5 Einsätze ») — option (a) SIGNÉE par A (06:46Z), vaut aussi en prod. Le Konto n'est pas touché : maStundenTeilen ne compte que le geleistet, une Schicht passée non confirmée est écartée.
+- Monde palette selon l'heure (avant lundi : tout confirmé ; dès lundi : Mi/Fr/Sa en attente) — A 06:35Z.
+- Jetons --mx-fs-* REDÉFINIS sous `@media (min-width:1024px)` (échelle bureau, ma-app.js:9–10, 1b) — DÉCIDÉ OK par A (07:11Z) : bonne méthode, à condition que les valeurs restent dans les définitions de jetons et qu'aucune règle n'ait de px.
+- Stunden : `.mx-q-ziel` (44×44, rond visible 32) rétabli tel que 844afa89d3 — A 07:11Z (1b ne touche plus .mx-mnav pour Stunden).
+
+## Écarts tolérés (A)
+- Plan 390 : rangées de réponse (bandes 960/1320/1680, ≈ 10 % chacune) — DÉCIDÉ A 07:59Z : l'image a des boutons plus larges et
+  « Bestätigen » rogné par la carte ; l'app tient tout dans la carte, sans rien rogner. Rogner serait un défaut de beauté.
+  Côte à côte (image | app) : `RAPPORTS/MA-DESIGN-2/plan-390-reponse-toleree.png`.
+- Plan tél. : rangée KW 1 px plus bas que l'image (suit l'en-tête 1b) — DÉCIDÉ A 07:59Z : pas de @media en px brut dans stil.js.
+- Stunden : heure coupée dans la sous-ligne du Verlauf (320–430), identique à la palette ; l'heure entière s'ouvre au toucher — DÉCIDÉ A 07:39Z.
+- Stunden : héros « Gesamt Okt.–Nov.: 73:05 h » et Stundenkonto « +3:30 h » de l'image — DÉCIDÉ A 06:24Z : la règle de prod
+  `maStundenZeitraum` (12 semaines closes, « seit … ») gagne ; l'image se contredit (barres ≈ 221 h, Soll 240 h).
+
+## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
+1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
+   fonctions (antworte, wocheOk, saveIst, upLn, sendProblem, askNotif, best = useBestaetigung, lnForm, prob/ptxt,
+   istOpen, mcAuf, sakraHeute + Zeiterfassung…). Seul son rendu bascule :
+   - L20784 `  return(<>` → `  return MQ2.plan?<Plan k={{…état et fonctions de MaPlan…}}/>:(<>`
+   - L21217 `  </>);` → `  </>));`
+   - L376 : ajouter `Plan` à l'import `{ MQ2, Stunden }` de ../modules/maDesign2/index.js.
+   L'appel L20005–L20010 n'a PAS besoin de changer. Jeton demandé à A pour L20784 + L21217 (L376 déjà accordé).
+2. `src/modules/maDesign2/plan/Plan.jsx` (à créer) : partir de PlanBrut.jsx — structure et classes de la conversion,
+   valeurs → données de MaPlan (`k`), répétitions → map(), boutons → fonctions de MaPlan. Aucun nouveau branchement
+   (A : « visuel seulement jusqu'à la carte des interactions »). Ce que la maquette montre sans source → case vide +
+   `MQ2_MANQUE_PLAN`. Inventaire A (maquettes/INVENTAIRE-MA.md) : Fahrgemeinschaft dans la Schicht = vit dans Profil,
+   bouton Verfügbarkeit de la semaine vide = nouveau branchement → inertes, listés.
+3. Panneau : `Blatt.jsx` (.scrim/.sheet en portail). CSS : `maquette-ruecksetzung.css` AVANT, `plan/maquette-plan.css`
+   (AUTO, ne pas éditer), `maquette-anpassung.css` APRÈS. Dark : jetons dans anpassung.
+4. Banc à calquer : `__tests__/mq2-stunden.test.js` (aucune classe md- hors de la conversion ; repli MaPlan dans App.jsx ;
+   pas d'auth). Bancs Plan existants : src/__tests__/r3637-ma-plan-schirm.test.jsx, r3638-ma-plan-blick.test.jsx,
+   hotfix-0311-ma-woche.test.jsx, design-0311/ma-plan-design.test.jsx, lib/__tests__/n303-…, n320-…
+5. Captures : `scripts/maquette/captures/` (app, maquette, viewAs, côte à côte) ; vite : `npx vite --port 5179`.
+   Résultats dans docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/MA-DESIGN-2/.
+6. Rouge préexistant sur la base : src/__tests__/r355-ma-schlank-einstieg.test.js ② (signalé à A).

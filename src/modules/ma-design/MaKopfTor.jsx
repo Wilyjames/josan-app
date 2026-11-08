@@ -16,7 +16,7 @@ import { kopfGruss, initialen, kopfTitel, kopfOhneKw, kopfNurTitel, nichtStoeren
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
-import { glockePalette, nichtStoerenPaletteLeser } from "./paletteKopf.js";
+import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
 
 const rechtsVon = (el) => {
@@ -57,6 +57,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   }, [alt, nurLesen, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Au bureau, le panneau (« MA-13 · Profil ») ouvre ce menu : l'en-tête n'y montre plus l'avatar (dk-*.png).
   useEffect(() => (alt ? undefined : kopfMenuSetzen(() => setMenu(true))), [alt]);
+  useEffect(() => { paletteWeltMarkieren(); }, []);
   if (alt) return altEl;
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
