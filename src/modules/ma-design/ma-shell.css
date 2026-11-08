@@ -207,3 +207,19 @@ body:has(.maapp) .frage-bg .m-actions .btn-prim:disabled{opacity:.45}
    EXT-11 ne connaît que .maapp>.tabbar, la barre palette est .maapp>.mx-tabbar (fixe, 60 px). Au-dessus d'elle, comme EXT-11 ;
    ≥ 1024 px la barre est cachée (colonne latérale) et la règle ne s'applique pas. Banc : src/__tests__/fix-tank/material-n17.test.js. */
 @media (max-width:1023px){.app-bg:has(.maapp>.mx-tabbar):not(:has(.modal))>.toasts{bottom:calc(60px + var(--sp-3) + env(safe-area-inset-bottom))}}
+
+/* FIX-TANK 08.11 (inventaire n°15) — la feuille « Rückgabe / Protokoll » (fuhrpark/components/FahrzeugProtokollSheet.jsx, et la fiche
+   d'article de MaterialMaBereich : .modal.ma-mat-sheet) gardait dans l'app MA l'ancienne modale (en-tête bleu nuit, halo et filet or).
+   Dans .maapp seulement, elle prend la feuille palette : en bas sur mobile, centrée ≥ 1024 px, en-tête clair, onglets segmentés palette.
+   La Dispo (FuhrparkBereich) ne change pas. Banc : src/__tests__/fix-tank/fz-protokoll-palette.test.js. */
+.maapp .modal-bg:has(>.ma-mat-sheet){background:color-mix(in srgb,var(--tinte) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.maapp .modal-bg>.modal.ma-mat-sheet{width:100%;max-width:none;margin:0;border:0;border-radius:var(--sp-5) var(--sp-5) 0 0;background:var(--flaeche);color:var(--tinte);max-height:92%;padding-bottom:env(safe-area-inset-bottom)}
+.maapp .ma-mat-sheet>.modal-h{background:none;color:var(--tinte);border:0;padding:var(--sp-4) var(--sp-4) var(--sp-2)}
+.maapp .ma-mat-sheet>.modal-h::before,.maapp .ma-mat-sheet>.modal-h::after{display:none}
+.maapp .ma-mat-sheet>.modal-h b{display:flex;align-items:center;gap:var(--sp-2);color:var(--tinte);font-size:var(--fs-lg);min-width:0}
+.maapp .ma-mat-sheet>.modal-h b .sec-ic{color:var(--mx-gold-tief)}
+.maapp .ma-mat-sheet>.modal-h .m-x{flex:none;width:var(--sp-7);height:var(--sp-7);border-radius:50%;border:0;background:var(--grund);color:var(--tinte)}
+.maapp .modal-bg .ma-mat-sheet .seg2.seg2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--sp-1);padding:var(--sp-1);border-radius:var(--sp-3);background:var(--grund);border:0}
+.maapp .modal-bg .ma-mat-sheet .seg2.seg2>button{min-height:var(--mx-ziel,44px);border:0;border-radius:calc(var(--sp-2) + var(--sp-1) / 2);background:none;color:var(--tx-muted);font-weight:600}
+.maapp .modal-bg .ma-mat-sheet .seg2.seg2>button.on{background:var(--flaeche);color:var(--tinte);box-shadow:0 1px var(--sp-1) color-mix(in srgb,var(--tinte) 12%,transparent)}
+@media (min-width:1024px){.maapp .modal-bg:has(>.ma-mat-sheet){align-items:center}.maapp .modal-bg>.modal.ma-mat-sheet{width:calc(var(--sp-7) * 10.8);border-radius:var(--sp-5);max-height:86%}}
