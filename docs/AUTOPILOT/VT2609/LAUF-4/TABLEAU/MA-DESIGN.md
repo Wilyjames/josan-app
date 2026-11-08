@@ -173,3 +173,10 @@ RESTE :
   demandent 3 lignes de Mitarbeiter (zeilenZonen) — donc le semis Plan de BS-021 KW45 (2c) doit en porter 3, et une
   Version 2 avec 2 signatures posées. heute-frei reste à 7,75 % (pm5).
 - cloche 1 px à 1440 pendant la bannière ; inventaire 10, 11, 12, 23, 26, 41, 43 (FINITIONS-PREMIUM.md, coord/uebergabe).
+AJOUTS d'A (16:11Z, pour la relève) :
+- viewAs sur Heute : en lecture seule les boutons sont ABSENTS (pas grisés « In dieser Ansicht nicht verfügbar », MaHeute.jsx / HeuteHeld.jsx) — même règle que Team et Profil ; banc + mutant (bouton présent → rouge).
+- n°19 : .mx-comp input à 42 px (ma-app.js ~566) → ≥ 44.
+- px bruts : n°10 (calc(… - 44px), .mx-hero .mx-meta .mx-hm) et n°41 (.mx-tkwk .mx-i top:11px / right:10px / 13px) → jetons.
+- Krank/frei (--mx-blass) : déjà FAIT (7868544d18, jeton clair) — L247/L250 lisent le jeton, Plan compris.
+- n°26 (MeineUnterschriften) part chez FIX-TANK : plus à MA-DESIGN.
+- 2c (82e5e0fba2, claude/ma-design-2) : ma-app.js L142, rayon .mx-day en var(--r-knopf) ; à garder si on régénère (générateur ZWEI_B déjà aligné chez 2c).
