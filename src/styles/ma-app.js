@@ -1122,6 +1122,10 @@ export const MA_APP_CSS = `
    ne tient même pas seul sur sa ligne finit par « … ». */
 .maapp .macontent.macontent .seg2.wide{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr));flex-wrap:wrap}
 .maapp .macontent.macontent .seg2.wide>button{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* css fxwi (A 13:22Z) : la ligne « Diese Seite erklären » du menu de l'avatar se tait si l'amorce du tutoriel ne rend
+   rien (bascule fermée), et « Kapitel gesehen » ne se dit que sous un compte « 0 / 1 ». */
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss)){display:none}
+.maapp [data-anker="ma-kopf-tutorial-anstoss"]:not(:has(.tut-anstoss-stand:not(.tut-anstoss-fortsetzen))) .mx-tx small{display:none}
 /* Bureau (A 08:33Z, point 3) : la barre est le menu de gauche (.mx-side), rien n'est à réserver en bas ; les 120 px de
    maPremium laissaient un vide sous le contenu (Plan 2004/1874, Stunden 1230/1121, Team 2698/2248). La dernière carte
    finit à --sp-6 (padding de .mx-page) du bas, comme dk-*.png ; un écran sans .mx-page (Team) garde --sp-6. */
