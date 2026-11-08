@@ -93,3 +93,15 @@ Relecteur : C.rel-cets · 08.11.
   - surcharge du dégradé 110deg remise → ⑤ rouge ;
   - borne bureau `height:100vh;overflow:hidden` retirée → ⑧ rouge.
 - Verdict, pour ma part : ACCEPTÉ. La porte (6,27 / 5,71 %) relève de k4.
+
+## B1-r6 · aedec79603 (tgih) : coque b587, M27/M28/M24/M16, jetons abt
+- Invariants 22520/1901/21440. klassen 0, schrift 0. ESLint 0 sur maTeamB1, maTeamB2 et chat/gruppen.js. Build 0. seed-prod-banc (12 marques) exit 0.
+- Bancs maTeamB1, B2, chat, ma-design, maDesign2, maHeute : 725/725.
+- Mutants :
+  - R1 : Mitteilungen ungelesen inversé → rouge, tué ;
+  - R2 : ohnePalette retiré de teamLeser → vitest vert, mais palette-kein-rpc EXIT 1 (4 appels), tué ;
+  - seed : garde DEV de paletteLaden retirée → seed-prod-banc dit « SEED EN PROD : paletteTeam-*.js « g-unt-gleisbereich » », tué ;
+  - R3 : garde palette retirée de chat/gruppen.js:58 → palette-kein-rpc EXIT 0, SURVIT. Le banc ne parcourt que Team, où teamLeser court-circuite déjà. Sur Heute (aufgabenQuellen gruppenQ → gruppenServer.meine), l'appel n'est pas couvert. Mineur.
+- M13, constaté chez 1b : aufgabenQuellen.js:157, le useMemo n'a ni gruppenQ.data ni nurLesen dans ses dépendances (gruppenQ L75, utilisé L127). Le défaut signalé par B est réel.
+- ESLint MaHeute.jsx : hérité de 1b (24pc).
+- Verdict, pour ma part : ACCEPTÉ. La porte (390 5,96 %) relève de k4.
