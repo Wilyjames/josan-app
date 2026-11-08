@@ -264,7 +264,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null }) {
           <div className="mx-ul">
             <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
             <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
-            <div className="mx-ur"><span style={{ minWidth: 0 }}>{tt("Genommen")}<br />{yr}</span><b style={{ flex: "none", flexWrap: "nowrap" }}>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
+            <div className="mx-ur"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : ""} style={saldo < 0 ? { color: "var(--st-gefahr)" } : undefined}>{saldoTx}</b></div>

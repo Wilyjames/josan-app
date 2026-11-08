@@ -35,6 +35,11 @@ brute » ; à la main ensuite, seulement les données et les boutons existants. 
   Reste (propriétaire) : Plan/Stunden en-tête 10–15 px plus bas (.mx-top + .macontent pt 16 px) — 1b ; rangée Ablehnen/Noch unsicher/Bestätigen rognée (ma-app.js:1128–1129) — 1b ;
   `.acc` legacy (styles.js:848) — 1b ; Fr 06.11 « abgerechnet » + Ist-Zeit fehlt 1 : App.jsx L1446 setZeitbefundeS (jeton demandé à A) ;
   héros « Gesamt Okt.–Nov. 73:05 » et Stundenkonto « +3:30 » : incompatibles avec les barres de la même image (période prod maStundenZeitraum, 12 semaines) — A.
+- 08.11 · MA-DESIGN-2b · jeton L1445 zeitbefunde (banc + mutant) ; monde selon l'heure (frei/vor/Plan) ; « Genommen 2026 » sans <br> ni style en ligne (coque .mx-ur : 2 lignes à 390, 1 ligne au bureau).
+
+## Écarts tolérés (A)
+- Stunden : héros « Gesamt Okt.–Nov.: 73:05 h » et Stundenkonto « +3:30 h » de l'image — DÉCIDÉ A 06:24Z : la règle de prod
+  `maStundenZeitraum` (12 semaines closes, « seit … ») gagne ; l'image se contredit (barres ≈ 221 h, Soll 240 h).
 
 ## PASSATION (RECYCLE après 4ec9074c45) — reprendre ici
 1. **Branchement du Plan, sans dupliquer la logique** : MaPlan (App.jsx L20492–L21218) garde TOUS ses hooks et
