@@ -944,3 +944,13 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   31 (avatars oklch : teinte gardée, 4,6:1). Chaque point : section team-taps + mutant ROUGE. audit-knopf déjà vert.
   PORTE (ma tête = train-ecrans-1 + KOMM) : dk 2,80–5,93 · ph 2,81–8,48. team-taps complet VERT, team-k9-ziele VERT, modern-browser ① VERT.
   SIGNALÉ : le mutant k10av de team-taps était VERT déjà avant moi (banc sans dents) ; le banc avatar de KOMM-11 le remplace pour les avatars.
+- KOMM-11 · tête A+B (08.11, Wilfrid 19:26Z + recette finale) — fusion train-ecrans-1 (75132ff4d8 et suite) :
+  (B) team.zeile.menue : .rowmenu 44 × 44 au téléphone (encombrement 24 gardé) ; team-taps rowmenu + mutant ROUGE.
+  (A) Team plein écran automatique au bureau (≥ 761 × 600, KommVollbild.jsx, <html data-komm-voll>) : barre latérale, Kopfleiste (tablette
+  comprise) et bande masquées ; « Zurück » + pastilles cloche / autres modules en tête de la colonne de gauche ; Échap sort sauf menu, fenêtre ou
+  bloc du haut ouverts (bloc du haut : preventDefault) ; « Vollbild » revient ; sessionStorage ; téléphone inchangé. team-taps vollbild (1440,
+  1280, 768, 390) + mutant ROUGE. Porte : dk-cockpit mesuré dans l'état « Zurück » (l'image dessine la coque) 4,39 ; dk-profil 6,09 (5,93
+  avant : la sortie et ses pastilles ne sont pas sur la palette) — SIGNALÉ, borne non touchée.
+  Wilfrid (fil) : renommer un groupe — ⋮ du fil → « Gruppe umbenennen » (Verwalter, absent en lecture seule), fenêtre existante de TeamGruppen
+  (team_gruppe_umbenennen) ; team-taps umbenennen + mutant ROUGE.
+  SIGNALÉ : team-k9-ziele ② « Markieren » au toucher instable (rouge aussi sur eeac3fd701 rejoué, vert 2/2 ensuite).
