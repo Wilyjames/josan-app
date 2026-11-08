@@ -95,3 +95,7 @@ Banc ⑤ heute-aufgaben-palette ; mutant (lecture en viewAs) : rouge. Le seed (f
 État 08.11 · tête 92fd66bc17 : Plan 390 (2b fusionné) 5,15 % (barre du bas 36 % → 1,4 %) ; brut vor 5,51 · läuft 8,03 · nach 13,08 (masqué A 4,96) · frei 7,70 %.
  · « n offen · eine davon geändert » : lageMitarbeiter.geaendert (wochenStatus sur conf/conf2 déjà chargés, aucun appel serveur) ; vu sur la fusion 2b ;
  · cible « Nur unbestätigte zeigen » : hors flux au téléphone seulement ; feuille fermée sans ombre.
+
+État 08.11 · tête après fusion 2b 8384f4e767 (Tankbeleg) : brut vor 3,88 · läuft 4,56 · nach 11,02 (masqué T1 4,52) · frei 6,49
+(masqué T4 6,45 ; masqué T3 + T4 3,60) %. --mx-tabbar-h = 60 px (barre réelle 10 + 49 + 1), banc ma-tabbar-hoehe ; réserve de
+fin de page lue du jeton ; chat-fab à 72 px au-dessus de la barre (12 + J 48 + 12).
