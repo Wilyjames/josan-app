@@ -1074,3 +1074,11 @@
 - B.ma3 : tête reds 9d708f04bb rendue ; ⑥ : référence déplacée vers la tête 3, avec contre-preuve ; rouges restants relayés à A (qua9).
 - B.dispo : 18 rouges, 0 dans son périmètre ; en attente du verdict W3b.
 - B.design : rejouer sur 9d708f04bb (tmu8).
+
+## 03:55Z
+- PROD = 1e070f0f67 (MJ-V4 posé par A). Toutes les branches fusionnent cette tête.
+- ACCEPTÉS : W3b 97f0c2e6f9 (C.rel-dt) ; 250300 fe70f187c5 (C.aud-droits). CONDITION : poser 250300 avec ou avant 240400. URGENT envoyé à A (0yyw).
+- 260100 b723ab0ec1 : RENDU transmis à C.aud-droits (l2vl) ; B.k7 archivé, reprise par B.k7-r.
+- Tête reds dc18127329 REJETÉE (M-1, Einzelstück 10 global) ; ⑥ accepté. B.ma3 : PRO_DATEI + ⑥ calqué sur KOMM.
+- Jetons accordés par A : B2 L19914-19919 ; B3 L20023/L20043/L21494.
+- Team MA = module propre de B1-r (mx-team-*, jetons MA), PAS TEAM_CSS : consignes de B1-r et B2 corrigées.
