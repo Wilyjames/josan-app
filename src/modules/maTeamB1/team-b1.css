@@ -9,6 +9,7 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
+@media (min-width:1024px){.maapp .macontent:has(.mx-team){max-width:none}}
 .maapp .mx-team{position:relative;padding-bottom:84px;background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » */
