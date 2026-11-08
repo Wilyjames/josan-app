@@ -3,7 +3,6 @@
 // L'app réelle (?dev=ma&welt=palette, DEV), horloge figée par page.clock, onglet Team par la barre ;
 // puis l'écran (.macontent) reçoit la vue B1 (composant __vorschau__) à la place de MaChat — App.jsx
 // n'est pas monté sans jeton : c'est la seule différence avec la ligne de montage du RENDU.
-// B1-r4 : RECTS=<fichier.json> écrit les zones .mx-hero / .mx-ub / .mx-tseg i (masque de ecart-bandes-maske.cjs).
 // Usage : node coque-team.cjs <sortie.png> [vue=/src/modules/maTeamB1/__vorschau__/VTeamChatsSeed.jsx]
 //         [largeur=390] [dpr=530/390] [thema=hell|dunkel] [port=5173] [uhr=2026-11-09T09:00:00Z] [hauteur=900]
 const { chromium } = require("playwright");
@@ -39,12 +38,6 @@ const [, , png, vue = "/src/modules/maTeamB1/__vorschau__/VTeamChatsSeed.jsx", w
   await p.setViewportSize({ width: +w, height: h }); await p.waitForTimeout(400);
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
   await p.screenshot({ path: png });
-  // B1-r4 : RECTS=<json> — les zones du MASQUE de la porte (héros et pastilles SEULEMENT), en px de l'image
-  if (process.env.RECTS) {
-    const r = await p.evaluate(() => { const d = window.devicePixelRatio; return [...document.querySelectorAll("#b1-vue .mx-hero, #b1-vue .mx-ub, #b1-vue .mx-tseg i")]
-      .map((e) => e.getBoundingClientRect()).filter((q) => q.width > 0).map((q) => [q.left * d, (q.top + window.scrollY) * d, q.right * d, (q.bottom + window.scrollY) * d].map(Math.round)); });
-    require("node:fs").writeFileSync(process.env.RECTS, JSON.stringify(r));
-  }
   console.log(png, w, h, errs.slice(0, 3).join(" | "));
   await b.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });
