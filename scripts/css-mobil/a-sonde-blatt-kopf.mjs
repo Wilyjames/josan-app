@@ -17,6 +17,9 @@ const FORMATE = arg("formate", "320x568,360x640,390x844,414x896,568x320,844x390"
 const THEMEN = arg("themen", "hell,dunkel").split(",");
 const ROLLEN = arg("rollen", "Administrator").split(",");
 const ZEIT = +arg("zeit", "350");
+const SOFORT = process.argv.includes("--sofort");   // mesurer chaque dialogue à l ouverture, au format demandé (un seul format et un seul thème par processus)
+const NUR_VUES = arg("vues", "") ? arg("vues", "").split(",") : null;   // une tranche des vues du menu
+const TRANCHE = arg("tranche", "") ? arg("tranche", "").split("/").map(Number) : null;   // k/n : la k-ième tranche sur n
 
 const DLG = "[role=dialog],[aria-modal=true],.modal,[class*=sheet],[class*=blatt]";
 async function oeffnen(b, w, h, thema, rolle) {
@@ -71,15 +74,33 @@ async function schliessen(p, v) {
   return !(await offenerDialog(p));
 }
 // les boutons de la vue, repérés par leur rang et leur texte
-const knoepfe = (p) => p.evaluate(() => [...document.querySelectorAll(".shell .main button, .shell .main [role=button]")].map((e, i) => {
+const knoepfe = (p) => p.evaluate(() => [...document.querySelectorAll(".shell .main button:not(.burger), .shell .main [role=button]:not(.burger)")].map((e, i) => {
   const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
   return { i, t: (e.getAttribute("aria-label") || e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40), ok: r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && !e.disabled };
-}).filter((k) => k.ok && !/abmelden|löschen|entfernen|storn|logout|drucken|export|pdf|csv|herunterladen|download|senden|speichern|bestätigen/i.test(k.t)));
-const druecke = (p, k) => p.evaluate(({ i, t }) => { const all = [...document.querySelectorAll(".shell .main button, .shell .main [role=button]")]; let e = all[i];
+}).filter((k) => k.ok && !/^(☰|menü|menu)$/i.test(k.t) && !/abmelden|löschen|entfernen|storn|logout|drucken|export|pdf|csv|herunterladen|download|senden|speichern|bestätigen/i.test(k.t)));
+const druecke = (p, k) => p.evaluate(({ i, t }) => { const all = [...document.querySelectorAll(".shell .main button:not(.burger), .shell .main [role=button]:not(.burger)")]; let e = all[i];
   const tt = (x) => (x.getAttribute("aria-label") || x.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
-  if (!e || tt(e) !== t) e = all.find((x) => tt(x) === t); if (!e) return false; e.scrollIntoView({ block: "center", behavior: "instant" }); e.click(); return true; }, k);
+  if (!e || tt(e) !== t) e = all.find((x) => tt(x) === t); if (!e) return false; e.scrollIntoView({ block: "center", behavior: "instant" });
+  // au doigt seulement : un bouton couvert (feuille déjà ouverte, voile, tiroir) ne se presse pas
+  const r = e.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  if (!o || !(o === e || e.contains(o))) return false;
+  e.click(); return true; }, k);
 
 const titel = (p) => p.evaluate(() => (document.querySelector(".mainbar-t") || {}).textContent || "");
+
+async function blattMessen(p, w, h, th, rolle, o, out) {
+  let rot = 0; const m = await basMessen(p);
+  if (m.fehlt || m.leer) return 0;
+  if (!m.drin || !m.frei) { out.blatt.push({ rolle, w, h, th, v: o.v, knopf: o.k.t, dialog: o.d.cls, titel: o.d.titel, fall: "offen", ...m }); rot++; }
+  const feld = await p.evaluate((DLG) => { const d = [...document.querySelectorAll(DLG)].reverse().find((e) => e.getBoundingClientRect().height > 60); const f = d && d.querySelector("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea"); if (f) { f.focus(); return true; } return false; }, DLG);
+  if (feld) {
+    await p.setViewportSize({ width: w, height: Math.round(h * (w > h ? 0.45 : 0.58)) }); await p.waitForTimeout(250);
+    const k = await basMessen(p);
+    if (!k.fehlt && !k.leer && (!k.drin || !k.frei)) { out.blatt.push({ rolle, w, h, th, v: o.v, knopf: o.k.t, dialog: o.d.cls, titel: o.d.titel, fall: "clavier", ...k }); rot++; }
+    await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150);
+  }
+  return rot;
+}
 
 // ---- KOPF ----
 const kopfMessen = (p) => p.evaluate(async () => {
@@ -115,21 +136,29 @@ try {
     // découverte des dialogues : une fois, à 360×640 clair
     let openers = [];
     if (NUR !== "kopf") {
-      const p = await oeffnen(b, 360, 640, "hell", rolle);
-      for (const v of await vuesDe(p)) {
-        await zu(p, v); const t0 = await titel(p); const ks = await knoepfe(p); const gesehen = new Set();
-        for (const k of ks.slice(0, 60)) {
+      const [dw, dh] = SOFORT ? FORMATE[0] : [360, 640]; const dth = SOFORT ? THEMEN[0] : "hell";
+      const p = await oeffnen(b, dw, dh, dth, rolle);
+      let alle = await vuesDe(p); if (NUR_VUES) alle = alle.filter((v) => NUR_VUES.includes(v));
+      if (TRANCHE) alle = alle.filter((_, i) => i % TRANCHE[1] === TRANCHE[0] - 1);
+      for (const v of alle) {
+        await zu(p, v); const t0 = await titel(p); const ks = await knoepfe(p); const gesehen = new Set(); const vor = openers.length;
+        // les boutons qui ouvrent une feuille d abord (verbes d ouverture, « + », « … »), puis les autres, 40 au plus par vue
+        const OEFFNET = /neu|anlegen|hinzuf|erfass|bearbeit|ändern|öffnen|details?|melden|eintrag|planen|zuordn|zuweis|auswahl|wählen|filter|mehr|^\+|\+$|…|antrag|beleg|vorschlag|prüf|frage|notiz|kommentar|hochladen|import/i;
+        const reihe = [...ks.filter((k) => OEFFNET.test(k.t)), ...ks.filter((k) => !OEFFNET.test(k.t))].slice(0, +arg("je-vue", "40"));
+        for (const k of reihe) {
           if (!(await druecke(p, k))) continue; await p.waitForTimeout(ZEIT);
           const d = await offenerDialog(p);
-          if (d && !gesehen.has(d.cls + d.titel)) { gesehen.add(d.cls + d.titel); openers.push({ v, k, d }); }
+          if (d && !gesehen.has(d.cls + d.titel)) { gesehen.add(d.cls + d.titel); openers.push({ v, k, d }); if (SOFORT) { await p.waitForTimeout(150); rot += await blattMessen(p, dw, dh, dth, rolle, { v, k, d }, out); } }
           if (d) { if (!(await schliessen(p, v))) { await p.reload({ waitUntil: "networkidle" }); await p.waitForTimeout(500); await p.getByText(rolle, { exact: true }).first().click().catch(() => {}); await p.waitForTimeout(1500); await zu(p, v); } }
           if ((await titel(p)) !== t0) await zu(p, v);
         }
+        console.log(`  ${v} : ${reihe.length} bouton(s), ${openers.length - vor} dialogue(s)`);
       }
       await p.context().close();
       out.gefunden.push(...openers.map((o) => ({ rolle, v: o.v, knopf: o.k.t, dialog: o.d.cls, titel: o.d.titel })));
       console.log(`${rolle} : ${openers.length} dialogue(s) découvert(s)`);
     }
+    if (SOFORT) continue;
     const formate = rolle === "Administrator" ? FORMATE : [[360, 640]];
     const themen = rolle === "Administrator" ? THEMEN : ["hell"];
     for (const [w, h] of formate) for (const th of themen) {

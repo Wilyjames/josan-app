@@ -20,6 +20,14 @@
 //    marges --sp-2, la hauteur de .mainbar au téléphone) ; ceux qui font plus d'un quart d'écran
 //    (Wirtschaft, Entscheidungen, Meine Aufgaben, Unterkunft, Stundenlöhne : 122 à 349 px) ne collent
 //    plus : ils défilent avec la page. Couché, aucun en-tête d'écran ne colle (320 à 390 px de haut).
+//  ③ BLATT (sonde --nur blatt --sofort) : la recherche de toute l'app (.suche-modal), téléphone couché et clavier
+//    sorti (568×144) : la boîte fait 118 px, son en-tête collé en garde 84 ; le champ finit sous le bord et
+//    les résultats défilent sous l'en-tête. Couché, l'en-tête de la recherche défile avec elle.
+//    Même chose pour les feuilles de la phase C (.phc-voile : Akte, DKA, Checkliste, KVB) : la Checkliste du
+//    Postfach, couchée et clavier sorti, colle son en-tête (69 px) ET son pied (69 px) dans 144 px : il reste
+//    6 px de contenu. Couché, en-tête et pied défilent avec la feuille (le pied reste le dernier, au bout).
+//    Et les tableaux de ces feuilles (max-height:62vh, soit 73 px clavier sorti) ne défilent plus en hauteur
+//    dans leur cadre : une ligne de 56 px sous leur en-tête collé de 31 px n'y tenait jamais entière.
 // Le bureau ne change pas. Aucune couleur, aucune taille écrite en dur : des jetons.
 const TELEFON = "@media (max-width:820px)";   // debout ; couché, le bloc QUER ci-dessous (deux blocs : une liste « , » de media ne se lit pas partout)
 const QUER = "@media (pointer:coarse) and (max-height:500px)";
@@ -39,5 +47,8 @@ ${TELEFON}{
 }
 ${QUER}{
  .shell .main .schirm-kopf,${GROSS}{position:static}
+ .modal-bg>.suche-modal>.modal-h{position:static}
+ .phc-voile>.phc-panel>.akt>.akt-kopf,.phc-voile>.phc-panel>.dka>.dka-kopf,.phc-voile>.phc-panel>.ckl>.ckl-kopf,.phc-voile>.phc-panel>.kvb>.kvb-kopf,.phc-voile>.phc-panel>.ckl>.ckl-akt{position:static}
+ .phc-voile .akt-tab-wrap,.phc-voile .dka-tab-wrap,.phc-voile .ckl-tab-wrap{max-height:none}
 }
 `;
