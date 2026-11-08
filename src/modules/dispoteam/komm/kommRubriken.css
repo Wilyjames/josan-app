@@ -28,7 +28,7 @@
 
 /* E18 · Profil : les tailles de profilePanel (h4 14, nom 16, bouton 14, aide 12,5, légende du portrait au cran « small ») */
 #komm-maquette.teamapp .rs h4{font-size:var(--km-fs-14)}
-#komm-maquette.teamapp .km-name{font-size:var(--km-fs-16)}
+#komm-maquette.teamapp .km-profilname{font-size:var(--km-fs-16)}
 #komm-maquette.teamapp .pf-foto .btn{font-size:var(--km-fs-14)}
 #komm-maquette.teamapp .pf-foto small{font-size:smaller}
 #komm-maquette.teamapp .rs .rq-hint{font-size:var(--km-fs-125)}
@@ -42,3 +42,16 @@
 [data-theme=dark] #komm-maquette.teamapp .av:not(.soft):not(.gimg){background:color-mix(in srgb,var(--ab,var(--linie)) 55%,var(--tm-nacht))}
 /* E20 · sombre : la pastille « offen / beantragt » (or sur or) remonte vers l'encre claire */
 [data-theme=dark] #komm-maquette.teamapp .ast.or{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
+
+/* Contraste ≥ 4,5:1 en clair (A 11:18Z, banc T5) : la teinte de la palette, assombrie vers la nuit juste assez — jamais une autre couleur.
+   Initiales blanches (avatars des rubriques), heures et compteurs dorés, pastilles « offen » et « in 4 Std. », bouton or du Profil. */
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik{--km-av-0:color-mix(in srgb,var(--tm-av-0) 78%,var(--tm-nacht));--km-av-1:color-mix(in srgb,var(--tm-av-1) 60%,var(--tm-nacht));--km-av-2:color-mix(in srgb,var(--tm-av-2) 81%,var(--tm-nacht));--km-av-3:color-mix(in srgb,var(--tm-av-3) 65%,var(--tm-nacht));--km-av-4:color-mix(in srgb,var(--tm-av-4) 56%,var(--tm-nacht));--km-av-5:color-mix(in srgb,var(--tm-av-5) 72%,var(--tm-nacht));--km-av-6:color-mix(in srgb,var(--tm-av-6) 68%,var(--tm-nacht));--km-av-7:color-mix(in srgb,var(--tm-av-7) 72%,var(--tm-nacht));--km-av-8:color-mix(in srgb,var(--tm-av-8) 78%,var(--tm-nacht));--km-av-9:color-mix(in srgb,var(--tm-av-9) 74%,var(--tm-nacht));--km-av-10:color-mix(in srgb,var(--tm-av-10) 67%,var(--tm-nacht));--km-av-11:color-mix(in srgb,var(--tm-av-11) 82%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row.unread .tm, html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .secl{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .badge:not(.dot), html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .ast.or{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux)) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 50%,var(--tm-bordeaux)) 90%,var(--tm-nacht))}
+/* E20 · sombre : le bouton or du Profil prend l'encre de nuit (le blanc sur or clair tombait à 2:1) ; « in 4 Std. » remonte vers l'encre */
+[data-theme=dark] #komm-maquette.teamapp .pf-foto .btn.pri{color:var(--tm-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
+/* Le portrait du Profil (initiales à 64 px = grand texte, seuil 3:1, tenu à 3,4) garde la couleur de la palette. */
+#komm-maquette.teamapp .km-rubrik .pf-foto{--km-av-0:initial}

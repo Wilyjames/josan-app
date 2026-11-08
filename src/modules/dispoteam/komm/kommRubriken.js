@@ -41,11 +41,11 @@ export const abteilungKuerzel = (label) => String(label || "").replace(/[^A-Za-z
 
 /** E4 (KOMM-DESIGN-9) · la couleur d'une Abteilung (ABTC de la palette), par jetons : einsatz bleu, LN indigo, Kraftstoff orange,
  *  Qualitätsstelle et Lohn violet, Verwaltung bordeaux, Material et Unterkunft brun, Fuhrpark teal, Fahrgemeinschaft bleu clair,
- *  Geschäftsführung ardoise ; une Abteilung inconnue prend l'ardoise des groupes. Le Posteingang des Mitarbeiter : la boîte, en or sombre. */
+ *  Geschäftsführung ardoise — chacune assombrie juste assez pour ≥ 4,5:1 sur son fond teinté (A 11:18Z) ; une Abteilung inconnue prend l'ardoise des groupes. Le Posteingang des Mitarbeiter : la boîte, en or sombre. */
 export const ABT_FARBE = Object.freeze({
-  einsatzleitung: "var(--tm-name-0)", ln: "color-mix(in srgb,var(--tm-name-9),var(--tm-av-9))", kraftstoff: "var(--tm-name-1)",
-  qm: "var(--lila)", lohn: "var(--lila)", verwaltung: "var(--tm-bordeaux)", material: "color-mix(in srgb,var(--tm-name-8),var(--tm-blass))",
-  unterkunft: "color-mix(in srgb,var(--tm-name-8) 60%,var(--tm-tinte2))", fuhrpark: "var(--tm-name-5)", fahrgemeinschaft: "var(--tm-name-10)",
+  einsatzleitung: "var(--tm-name-0)", ln: "color-mix(in srgb,color-mix(in srgb,var(--tm-name-9),var(--tm-av-9)) 80%,var(--tm-nacht))", kraftstoff: "color-mix(in srgb,var(--tm-name-1) 78%,var(--tm-nacht))",
+  qm: "var(--lila)", lohn: "var(--lila)", verwaltung: "var(--tm-bordeaux)", material: "color-mix(in srgb,color-mix(in srgb,var(--tm-name-8),var(--tm-blass)) 66%,var(--tm-nacht))",
+  unterkunft: "color-mix(in srgb,var(--tm-name-8) 60%,var(--tm-tinte2))", fuhrpark: "color-mix(in srgb,var(--tm-name-5) 64%,var(--tm-nacht))", fahrgemeinschaft: "color-mix(in srgb,var(--tm-name-10) 71%,var(--tm-nacht))",
   chefin: "var(--tm-tinte2)", posteingang: "color-mix(in srgb,var(--tm-gold-mitte) 70%,var(--tm-tinte2))",
 });
 export const abteilungFarbe = (id) => ABT_FARBE[id] || "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))";

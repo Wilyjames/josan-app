@@ -239,7 +239,9 @@ function bauen(jetzt) {
     T(4, "TÜV-Termine für die drei Transporter im Dezember planen.", { status: "zugewiesen", besitzerId: null, besitzerRolle: "fuhrpark", gesetztVon: "MA-1", prioritaet: "info" }),
   ];
   // Qui décide quel Antrag, DANS CE MONDE (la ligne des règles des images ; les droits réels, eux, restent ceux de l'écran Rechte).
-  const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter"], vorschuss: ["lohn", "chefin", "master"],
+  // KOMM-DESIGN-9 (A 11:18Z) : la Geschäftsführung décide aussi le Schicht-Tausch (standard réel sonder.antrag_tausch, antraege/logic.js:324 ;
+  // en-tête de dk-/ph-antraege « Du entscheidest: … Schicht-Tausch … »).
+  const antragRechte = { urlaub: ["chefin", "master"], krank: ["einsatzleiter", "chefin"], tausch: ["einsatzleiter", "chefin"], vorschuss: ["lohn", "chefin", "master"],
     gespraech: ["chefin", "master"], sonstige: ["chefin", "master"] };
   // KOMM-DESIGN-6 · API f de B.k7-s (team_gruppen_meine : letzte.wer/mein + ungelesen) : ce que le serveur ajoutera, pour les images.
   const gruppenListe = { "komm-dispo": { ungelesen: 4, wer: "MA-1" }, "komm-einsatz": { ungelesen: 1, wer: "MA-4", dringend_ungelesen: 1 }, "komm-unt": { ungelesen: 0, wer: "Du", mein: true } };

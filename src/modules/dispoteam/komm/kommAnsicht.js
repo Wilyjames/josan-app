@@ -12,7 +12,9 @@
 
 /** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Wilfrid,
  *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
-export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-av-${i})`));
+// KOMM-DESIGN-9 (A 11:18Z, contraste ≥ 4,5:1) : --km-av-* = la même teinte assombrie juste assez sous l'initiale blanche, posée dans les
+// rubriques seulement (kommRubriken.css, .km-rubrik) ; ailleurs, la couleur de la palette.
+export const AVC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--km-av-${i},var(--tm-av-${i}))`));
 export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--tm-name-${i})`));
 /** Les fonds des avatars de groupe (cav de la maquette). E20 (KOMM-DESIGN-9) : Alle, Eingänge et Brett sur des jetons FIXES
  *  (--tm-name-0 = le bleu de la palette, violet = --tm-name-3 assombri) : --st-info, --lila et --flaeche basculent en sombre et

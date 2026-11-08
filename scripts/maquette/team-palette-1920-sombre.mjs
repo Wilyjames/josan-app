@@ -21,6 +21,9 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const [dossier, sortie] = args;
 const NUR = opt("--nur", "") ? opt("--nur", "").split(",") : null;
+// --modes sombre-390,sombre-1440,sombre-1920,clair-1920 (défaut : tous) ; --ohne-breit : sauter ①.
+const MODES = opt("--modes", "") ? opt("--modes", "").split(",") : null;
+const OHNE_BREIT = args.includes("--ohne-breit");
 if (!dossier || !sortie) { console.error("usage : team-palette-1920-sombre.mjs <palette-team> <sortie>"); process.exit(2); }
 fs.mkdirSync(sortie, { recursive: true });
 
@@ -121,7 +124,8 @@ const KONTRAST = () => {
     const k = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
     const px = parseFloat(s.fontSize), gross = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
     const min = gross ? 3 : 4.5;
-    aus.push({ text: text.slice(0, 40), sel: el.className && typeof el.className === "string" ? el.className.slice(0, 40) : el.tagName, k: Number(k.toFixed(2)), min, ok: k >= min });
+    const zone = el.closest(".rail") ? "rail" : el.closest(".left") ? "gauche" : "fil";
+    aus.push({ zone, text: text.slice(0, 40), sel: el.className && typeof el.className === "string" ? el.className.slice(0, 40) : el.tagName, k: Number(k.toFixed(2)), min, ok: k >= min });
   }
   return aus;
 };
@@ -131,7 +135,7 @@ let schlecht = 0;
 try {
   // ① 1920 clair : la colonne de gauche contre l'image ; pas de défilement horizontal.
   for (const [vue, [rubrik, zeile]] of Object.entries(VUES)) {
-    if (NUR && !NUR.includes(vue)) continue;
+    if (OHNE_BREIT || (NUR && !NUR.includes(vue))) continue;
     const datei = path.join(dossier, "img", vue + ".jpg");
     if (!fs.existsSync(datei)) continue;
     const ref = await referenz(datei);
@@ -163,6 +167,7 @@ try {
   }
   // ② contraste : sombre 390 / 1440 / 1920, clair 1920.
   for (const [w, h, dunkel] of [[390, 844, true], [1440, 900, true], [1920, 1080, true], [1920, 1080, false]]) {
+    if (MODES && !MODES.includes(`${dunkel ? "sombre" : "clair"}-${w}`)) continue;
     for (const [vue, [rubrik, zeile]] of Object.entries(VUES)) {
       if (NUR && !NUR.includes(vue)) continue;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin", locale: "de-DE" });

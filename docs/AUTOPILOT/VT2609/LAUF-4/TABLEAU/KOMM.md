@@ -773,3 +773,17 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   einst 3,68 mitt 4,97 post 4,44 profil 6,50 ; ph anf 5,51 antr 6,73 aufg 2,64 chat-offen 8,37 chats 4,94 mitt 4,95 post 5,44.
   KOPF=zu (dessin de Wilfrid, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
   Bande du haut (y 0–120) auf/zu : ph-chats 6,9/8,4 % ; dk-chats 2,0/8,9 % ; ph-chat-offen 7,5/29,7 %.
+
+## KOMM-DESIGN-9 · tête 3 (08.11) — réponses de A 11:18Z : contraste corrigé, porte officielle, ph-antraege, fusion KOMM-10
+- Contraste ≥ 4,5:1 en clair (A : on corrige) : même teinte assombrie vers --tm-nacht juste assez, par jetons, dans les rubriques
+  (.km-rubrik) : --km-av-0…11 (AVC = var(--km-av-i, --tm-av-i) ; la liste des chats garde la palette, KOMM-10), heures et compteurs
+  dorés, « offen », « in 4 Std. », bouton or du Profil, ABT_FARBE du Postfach. Le portrait 64 px garde sa couleur (grand texte, 3,4 ≥ 3).
+  Banc T5 : 0 texte des rubriques sous le seuil, clair 1920 et sombre 390/1440/1920 (restent : chats, rail, fil = KOMM-10).
+- ph-antraege : le seed mentait (tausch : einsatzleiter seul) ; standard réel sonder.antrag_tausch inclut chefin → « Schicht-Tausch »
+  revient dans « Du entscheidest », la règle dit « Einsatzleitung oder Geschäftsführung ». En-tête aligné sur l'image.
+- .km-name → .km-profilname (une règle globale .km-name à 800 mettait le nom en gras). Banc km-* de KOMM-10 : lit toutes les .css de komm/.
+- Porte OFFICIELLE (KOPF=auf, bandes 120 + tol 3), base → ma tête 512b → après fusion KOMM-10 et contraste :
+  dk anf 1,99/1,99/5,46 · antr 3,54/1,96/5,28 · aufg 1,37/1,37/2,49 · chats 2,08/2,04/4,49 · cockpit 3,81/3,78/5,76 · einst 1,24/1,24/3,68
+  · mitt 2,29/1,96/5,72 · post 2,11/1,98/4,37 · profil 1,98/1,92/6,52 ROUGE ; ph anf 4,22/4,11/5,39 · antr 5,39/3,63/6,71 · aufg 2,40/2,62/3,17
+  · chat-offen 8,39/8,33/8,32 · chats 4,02/3,83/4,75 · mitt 4,33/4,45/7,78 · post 5,26/5,52/5,95.
+  dk-profil : fil de droite (KOMM-10) 32 px plus haut que l'image, carte Termin plus étroite, chevron (bandes y=240–840, dy +32 → −132).
