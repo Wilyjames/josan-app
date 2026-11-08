@@ -1,0 +1,28 @@
+light 320x568 {"hs":0,"fab":[248,439,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 360x640 {"hs":0,"fab":[288,511,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 375x667 {"hs":0,"fab":[303,538,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 390x844 {"hs":0,"fab":[318,715,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 412x915 {"hs":0,"fab":[340,786,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 430x932 {"hs":0,"fab":[358,803,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 568x320 {"hs":0,"fab":[496,191,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+light 667x375 {"hs":0,"fab":[595,246,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+43"]}
+light 844x390 {"hs":0,"fab":[772,261,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+131"]}
+light 768x1024 {"hs":0,"fab":[696,895,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+93"]}
+light 1024x768 {"hs":0,"fab":[609,696,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+light 1280x800 {"hs":0,"fab":[609,728,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+light 1440x900 {"hs":0,"fab":[609,828,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+light 1920x1080 {"hs":0,"fab":[609,1008,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+dark 320x568 {"hs":0,"fab":[248,439,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 360x640 {"hs":0,"fab":[288,511,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 375x667 {"hs":0,"fab":[303,538,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 390x844 {"hs":0,"fab":[318,715,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 412x915 {"hs":0,"fab":[340,786,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 430x932 {"hs":0,"fab":[358,803,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 568x320 {"hs":0,"fab":[496,191,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24}
+dark 667x375 {"hs":0,"fab":[595,246,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+43"]}
+dark 844x390 {"hs":0,"fab":[772,261,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+131"]}
+dark 768x1024 {"hs":0,"fab":[696,895,56],"fabBar":12,"fabBas":73,"fabHit":"ok","n":24,"deb":["[object SVGAnima+93"]}
+dark 1024x768 {"hs":0,"fab":[609,696,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+dark 1280x800 {"hs":0,"fab":[609,728,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+dark 1440x900 {"hs":0,"fab":[609,828,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
+dark 1920x1080 {"hs":0,"fab":[609,1008,56],"fabBar":"-","fabBas":16,"fabHit":"ok","n":25}
