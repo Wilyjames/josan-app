@@ -76,6 +76,9 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-push:${C.teamPush};
   --mx-team-rot:${C.teamRot};
   --mx-team-zeit:${C.teamZeit};
+  /* Avatars de Heute (A 10:45Z) : Neu in Team et Kontakte. */
+  --mx-avatar-neu:${C.avatarNeu};
+  --mx-avatar-see:${C.avatarSee};
   /* Avatars d'Abteilung (A 10:25Z) : fond et lettre, clair ; repris par B1. */
   --mx-team-abt-kr-bg:${C.teamAbtKrBg};
   --mx-team-abt-kr-fg:${C.teamAbtKrFg};
@@ -121,6 +124,8 @@ html:not([data-theme="dark"]) .maapp{
   --mx-team-neu:${C.teamNeuNacht};
   --mx-team-aktion-a:${C.teamAktionANacht};
   --mx-team-aktion-b:${C.teamAktionBNacht};
+  --mx-avatar-neu:${C.avatarNeuNacht};
+  --mx-avatar-see:${C.avatarSeeNacht};
   /* Avatars d'Abteilung en sombre : fond de nuit teinté, lettre claire (≥ 9,5:1). */
   --mx-team-abt-kr-bg:${C.teamAbtKrNacht};
   --mx-team-abt-kr-fg:${C.teamAbtKrBg};
