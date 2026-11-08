@@ -364,7 +364,7 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
               : z.k === "material" ? materialZeile(ms.material || {}, uebergaben) : "") || z.s}</small></span>
             {z.k === "kontakte" && kontakte.length ? <span className="mx-avs" aria-hidden="true">{kontakte.slice(0, 3).map((k, i) => (
               <span key={i} className={AV_FARBE[i] ? "mx-av sm mx-av-f" : "mx-av sm"} style={AV_FARBE[i] ? { background: AV_FARBE[i] } : undefined}>{initialen(k.name)}</span>))}</span>
-            : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
+            : z.n > 0 ? <span className={"mx-cnt" + (z.dringend ? " u" : "") + (z.k === "dokumente" && z.dringend ? " mx-cnt-w" : "")}>{z.k === "dokumente" && z.dringend ? `${z.n} ${tt("zu unterschreiben")}` : z.n}</span> : null}
             <Ic n="chev" />
           </button>))}
       </div>

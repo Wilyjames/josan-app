@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -27,6 +27,9 @@ const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingab
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
 // l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
 // exactement le point : là-bas, seul le conducteur courant signe sa restitution.
+// FIX-TANK 08.11 (n°15) : le permis (🪪) en icône au trait — secIkone ne connaît pas 🪪.
+const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle" }}><path d="M3 5h18v14H3zM7 10h4M7 14h6M15 10h3" /></svg>;
+
 export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
@@ -112,7 +115,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>🚗 {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
+        <div className="modal-h"><b>{secIkone("🚗")} {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center" }}>
@@ -152,7 +155,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               const g = fuehrerscheinSperrGrund(fsAkte);
               return (
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
-                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
+                  <FsIc /> <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
                     {g && g.datum ? " " + g.datum : ""}</b>
                     {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
               );

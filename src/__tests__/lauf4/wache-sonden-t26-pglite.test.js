@@ -55,9 +55,13 @@ const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/man
 // la prod du train 25, sans gf03, pj02 ni NEU) et ajoute ①bis, la vérité d'aujourd'hui (prod avec gf03, sans NEU : parité entière).
 const GF03 = "20261108209800_gf03_koordination_zuweisen_qm.sql";
 const PJ02 = "20261108209810_pj02_nachtraege_schreiben_nachtrag.sql";   // réaligne lui aussi la sonde, posé en prod
+// RECALAGE (suite 5, 08.11.2026) : d'autres migrations posées en prod APRÈS gf03 réalignent elles aussi la
+// sonde (250600, 250700, 250900, via dokumente_probe_wachen_angleichen()). « La prod d'avant gf03 » s'arrête
+// donc AVANT la version de gf03 : tout ce qui vient à partir d'elle en est exclu, pas seulement gf03 et pj02.
+const VOR_GF03 = (f) => f.split("_")[0] < GF03.split("_")[0];
 async function reiheProd({ mitNeu, ohneGf03 = false }) {
   const alle = (await migrationsReihenfolge(DIR))
-    .filter((f) => PROD_VERSIONEN.has(f.split("_")[0]) && f !== NEU && !GARDES.includes(f) && !(ohneGf03 && (f === GF03 || f === PJ02)));
+    .filter((f) => PROD_VERSIONEN.has(f.split("_")[0]) && f !== NEU && !GARDES.includes(f) && !(ohneGf03 && (f === GF03 || f === PJ02 || !VOR_GF03(f))));
   const i = alle.indexOf(SONDE_ALT);
   const prod = [...alle.slice(0, i + 1), ...GARDES, ...alle.slice(i + 1)];
   return mitNeu ? [...prod, NEU] : prod;

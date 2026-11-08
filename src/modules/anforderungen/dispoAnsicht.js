@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./index.js";
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js";
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([

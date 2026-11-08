@@ -87,6 +87,8 @@ export const MA_APP_TOKENS_CSS = `
   /* Taille d'icône moyenne (A 11:12Z, ma-v22-k5 : .brk-ic / .mtk-ic de B, 18 px sur l'image) ; la palette n'a pas de
      taille d'icône 18 → jeton de rôle ; clair = sombre (défini ici seulement). */
   --mx-ic-m:18px;
+  /* Petite icône (FIX-HEUTE ③, n°41) : le chevron des tuiles « Meine Woche » de Tank, 13 px sur tank.png ; clair = sombre. */
+  --mx-ic-xs:13px;
   /* Avatars de Heute (A 10:45Z) : Neu in Team et Kontakte. */
   --mx-avatar-neu:${C.avatarNeu};
   --mx-avatar-see:${C.avatarSee};
