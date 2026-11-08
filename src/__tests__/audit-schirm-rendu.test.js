@@ -284,7 +284,7 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+const SANS_DEFAUT = new Set(["chat/MaTeamHeld", "chat/ChatTermin", "maHeute/TabBadges", "koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
 //  Fall B ter (31.10.2026, K1-BAU-BANK6, r363.6, Zugkopf 48cba8f30) : `material/MaterialQrCodes`
 //  (34af460b2, QR je Material) porte TROIS composants nommés (QrDoppelte l.25,
 //  QrCodeAendern l.54, QrVerlauf l.89) et aucun défaut, rendus par MaterialBereich.
@@ -729,6 +729,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // Tous PEIGNENT nourris : modules/chat/__tests__/team-alle-offen, modules/chat/__tests__/team-reaktionen-ui,
       // __tests__/team-gruppen/gruppen-ui et modules/dispoteam/__tests__/team-chat-tab.
       "chat/AlleMitarbeiterKanal", "chat/Reaktionen", "chat/TeamGruppen", "dispoteam/TeamPushHinweis",
+      // 08.11.2026 · MA-DESIGN-B1 (rouges hérités, attribués à B1 par A) — six écrans MA qui rendent `null` quand le sac
+      // du banc ne les nourrit pas : `anforderungen/MaFuerDich` (nurLesen, ou rien d'offert), `chat/ChatStatus`
+      // (nurLesen, ou pas de compte Mitarbeiter), `chat/MaGesendet` (liste pas encore lue), `maHeute/FuerDichPlatz`
+      // (nurLesen), `maHeute/HeuteHeld` (pas de Schicht), `maHeute/SchichtFahrgemeinschaft` (pas de Fahrgemeinschaft).
+      // Aucun ne devine : ils PEIGNENT nourris (modules/chat/__tests__/ma-v22-k6-*, modules/maTeamB1/__tests__/*).
+      "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
