@@ -1505,3 +1505,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - Fenêtres ouvertes : B1-r8 (b1 7ccd6008a1, en cours), B3 (081e2bce4c), B.c1-h (c1 56c7 / c2 5a83), B.gs-m (m1 w0-saat).
 - Hors B : 2b N112, KOMM-10 MJ1–4.
 - SYNC envoyé à A (o2ka) et C (e5wt) ; 7 acks.
+- 13:16Z : B.gs-m échec setup (non récupérable) → archivée ; remplacée par B.gs-m2 session_013TyqLJNaf9yPAg6atwaqRE (consigne complète). Bus vide. Prochaine passe 13:24Z.
