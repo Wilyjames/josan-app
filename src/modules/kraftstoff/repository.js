@@ -3479,3 +3479,17 @@ async function doppelVersucheLesen() {
     .map((v) => ({ ...v, wartet: v.status !== "offen", gegen: S.belege.find((b) => b.id === v.gegenBelegId) || null }));
 }
 import "./schreibZeile.js";   // K1-UMZUG-U5 (31.10.2026) : fuelreq / tankbelegzuordnung / fuelwk schreiben je Zeile (Schalter schreib_zeile.<d>, Standard AUS) — en fin de fichier : les lignes citées restent
+
+/** KA-<n> : le numéro lisible d'une demande, servi par le serveur (migration 250900, RPC kraftstoff_anfrage_nummern_lesen).
+ *  Lecture seule, jamais d'écriture ; en mode démo / monde palette AUCUN appel serveur ; une demande sans numéro n'est pas dans le résultat. */
+export async function anfrageNummernLesen(ids) {
+  const liste = [...new Set((Array.isArray(ids) ? ids : []).filter((x) => typeof x === "string" && x))];
+  if (!liste.length || DEMO) return {};
+  try {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("kraftstoff_anfrage_nummern_lesen", { p_ids: liste });
+    if (error || !Array.isArray(data)) return {};
+    const out = {}; for (const r of data) if (r && r.anfrage_id && r.nummer) out[r.anfrage_id] = r.nummer;
+    return out;
+  } catch { return {}; }
+}

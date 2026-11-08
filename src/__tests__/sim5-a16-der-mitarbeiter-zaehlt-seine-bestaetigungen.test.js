@@ -26,6 +26,21 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const SRC = readFileSync("src/legacy/App.jsx", "utf8");
+const PLAN = readFileSync("src/modules/maDesign2/plan/Plan.jsx", "utf8");
+/** ⑦ — UNE passoire (n°636) : une seule définition ; chaque appel avec les MÊMES arguments ; exactement deux
+ *  consommateurs, l'ancien panneau (cartes du jour) et le Plan MQ2 (21b5e44373 : `karten` calculées ici, une fois) ;
+ *  le Plan n'y ajoute aucun tri que le jour. Rend la liste des écarts. */
+const passoire = (src, plan) => {
+  const R = [];
+  if ((src.match(/function maSichtbareKarten\(/g) || []).length !== 1) R.push("définition");
+  const appels = [...src.matchAll(/(?<!function )maSichtbareKarten\(([^)]*)\)/g)].map((m) => m[1]);
+  if (appels.length !== 2) R.push(`appels : ${appels.length}`);
+  if (appels.some((a) => a !== "eins,best,nurUnbest,week,name")) R.push("arguments");
+  if (!src.includes("karten:week?maSichtbareKarten(eins,best,nurUnbest,week,name):[]")) R.push("Plan MQ2 sans le filtre");
+  if (!plan.includes("const liste = karten.filter((e) => e.tag === d);")) R.push("Plan : cartes du jour re-triées");
+  if (/maUnbestaetigteKarten|unbestaetigteVon/.test(plan)) R.push("Plan : 2e passoire");
+  return R;
+};
 
 /** Le corps d'une fonction nommée, de sa signature à l'accolade qui la ferme.
  *  LA SEPTIEME FORME DE LA FAUTE DES FENETRES (22.10) : partir du premier `{`
@@ -106,7 +121,17 @@ describe("A16 · ce que l'écran montre", () => {
   it("⑦ les cartes du jour passent par le filtre, et lui seul", () => {
     expect(SRC).toMatch(/const list=maSichtbareKarten\(eins,best,nurUnbest,week,name\)\.filter\(e=>e\.tag===d\)/);
     // une seule écriture du filtre : deux passoires divergeraient (n°636).
-    expect(SRC.match(/maSichtbareKarten\(/g)).toHaveLength(2); // la définition + l'appel
+    expect(passoire(SRC, PLAN)).toEqual([]);
+  });
+  it("⑦ mutants : un 2e filtre, un consommateur qui contourne, Plan qui re-trie → rouge", () => {
+    // un appel aux arguments différents (une autre passoire)
+    expect(passoire(SRC.replace("karten:week?maSichtbareKarten(eins,best,nurUnbest,week,name):[]", "karten:week?maSichtbareKarten(eins,best,false,week,name):[]"), PLAN).length).toBeGreaterThan(0);
+    // Plan (MQ2) reçoit les cartes sans le filtre
+    expect(passoire(SRC.replace("karten:week?maSichtbareKarten(eins,best,nurUnbest,week,name):[]", "karten:week?eins:[]"), PLAN).length).toBeGreaterThan(0);
+    // un 3e consommateur
+    expect(passoire(SRC + "\nconst x=maSichtbareKarten(eins,best,nurUnbest,week,name);", PLAN).length).toBeGreaterThan(0);
+    // Plan refait sa propre passoire sur les cartes du jour
+    expect(passoire(SRC, PLAN.replace("const liste = karten.filter((e) => e.tag === d);", "const liste = karten.filter((e) => e.tag === d && bstVon(e).st === \"offen\");")).length).toBeGreaterThan(0);
   });
 
   it("⑧ le filtre ne referme jamais la semaine sur elle-même", () => {

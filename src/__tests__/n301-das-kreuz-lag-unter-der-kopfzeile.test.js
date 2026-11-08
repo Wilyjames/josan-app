@@ -368,7 +368,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
@@ -392,6 +392,16 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     expect((slot.match(/createPortal\(/g) || []).length, "MaKopfSlot.jsx : un seul appel").toBe(1);
     expect(slot, "MaKopfSlot.jsx : la cible est la place de l'en-tête").toMatch(/createPortal\(\s*children\s*,\s*ziel\s*\)/);
     expect(slot, "MaKopfSlot.jsx : jamais le corps").not.toMatch(/document\.body/);
+    //  08.11.2026 · MA-DESIGN-2b — LA FEUILLE DU PLAN ET DES STUNDEN : `modules/maDesign2/Blatt.jsx` (A, essai de train
+    //  de 1b). La feuille (.mx-sheet, fixe) s'ouvre depuis une carte au fond de .macontent et doit couvrir la fenêtre MA,
+    //  barre du bas comprise : elle se pose à la RACINE .maapp (ses styles `.maapp .mx-…` y valent), jamais dans le corps
+    //  — sans racine, elle reste en place. Vérifié ici : un seul appel, la cible est la racine, jamais le corps, la
+    //  raison écrite.
+    const feuille = readFileSync(join(RACINE, "modules", "maDesign2", "Blatt.jsx"), "utf8");
+    expect((feuille.match(/createPortal\(/g) || []).length, "Blatt.jsx : un seul appel").toBe(1);
+    expect(feuille, "Blatt.jsx : la cible est la racine .maapp").toMatch(/const wurzel = document\.querySelector\("\.maapp"\);\s*return wurzel \? createPortal\(blatt, wurzel\) : blatt;/);
+    expect(feuille, "Blatt.jsx : jamais le corps").not.toMatch(/document\.body/);
+    expect(feuille, "Blatt.jsx : et il dit pourquoi").toMatch(/n°301/);
     const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
     expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
     expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);

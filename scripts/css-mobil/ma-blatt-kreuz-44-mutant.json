@@ -1,0 +1,252 @@
+{
+ "mutant": true,
+ "tailles": {
+  "320x568": {
+   "blaetter": [
+    "heute",
+    "menu"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [
+      {
+       "dx": -21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "art": "nicht-zu"
+      }
+     ],
+     "zu": false
+    },
+    "menu": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [
+      {
+       "dx": -21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "art": "nicht-zu"
+      }
+     ],
+     "zu": false
+    }
+   }
+  },
+  "390x844": {
+   "blaetter": [
+    "heute",
+    "menu"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [
+      {
+       "dx": -21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "art": "nicht-zu"
+      }
+     ],
+     "zu": false
+    },
+    "menu": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [
+      {
+       "dx": -21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "art": "nicht-zu"
+      }
+     ],
+     "zu": false
+    }
+   }
+  },
+  "1440x900": {
+   "blaetter": [
+    "heute"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      38
+     ],
+     "R": [
+      {
+       "dx": -21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 0,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": -21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 0,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": -21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 0,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "dx": 21.5,
+       "dy": 21.5,
+       "trifft": "mx-sh-h"
+      },
+      {
+       "art": "nicht-zu"
+      }
+     ],
+     "zu": false
+    },
+    "menu": {
+     "desktop": "kein Menü ≥ 1024 (coque L1198)"
+    }
+   }
+  }
+ },
+ "rot": 37
+}

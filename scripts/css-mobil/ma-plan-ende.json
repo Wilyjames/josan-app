@@ -1,0 +1,18 @@
+{
+ "mutant": false,
+ "faelle": {
+  "Plan": {
+   "innen": 32,
+   "mcPB": "32px",
+   "letzter": "mx-pl-foot",
+   "ok": true
+  },
+  "Stunden": {
+   "innen": 32,
+   "mcPB": "32px",
+   "letzter": "mx-card",
+   "ok": true
+  }
+ },
+ "rot": 0
+}

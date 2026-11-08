@@ -31,16 +31,20 @@ export function Blatt({ offen, onClose, children, label = "Details" }) {
     return () => window.removeEventListener("keydown", k);
   }, [offen, onClose]);
   if (typeof document === "undefined") return null;
-  // Portal in die Wurzel .maapp der App (die Palette hängt an .maapp) — kein eigenes
-  // .maapp : die Wurzel trägt min-height 100vh, ein zweites wäre ein leerer Bildschirm.
-  const ziel = document.querySelector(".maapp") || document.body;
-  return createPortal(
+  // PORTAIL VERS LA RACINE .maapp, JAMAIS LE CORPS (n°301, « un portail de plus se justifie par écrit ») :
+  // la feuille (.mx-sheet, position:fixed, z-index 21) s'ouvre depuis une carte au fond de .macontent ; elle doit
+  // couvrir toute la fenêtre MA, barre du bas (.mx-tabbar, fixe, z-index 8) comprise. Posée à la racine .maapp,
+  // elle sort du contenu qui défile et passe au-dessus de la barre ; les styles `.maapp .mx-…` s'y appliquent
+  // encore. Pas d'autre .maapp (la racine porte min-height 100vh : un second serait un écran vide) et jamais
+  // le corps du document (hors .maapp, la feuille perdrait ses styles) : sans racine, la feuille reste en place.
+  const blatt = (
     <>
       <div className={"mx-scrim" + (offen ? " on" : "")} onClick={onClose} />
-      <div className={"mx-sheet" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
+      <div className={"mx-sheet mx-q-blatt" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
         {offen ? children : null}
       </div>
-    </>,
-    ziel,
+    </>
   );
+  const wurzel = document.querySelector(".maapp");
+  return wurzel ? createPortal(blatt, wurzel) : blatt;
 }

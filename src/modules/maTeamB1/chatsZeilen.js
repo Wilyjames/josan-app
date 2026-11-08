@@ -1,0 +1,132 @@
+// ============================================================
+//  08.11.2026 · LAUF 4 · B1 — Team MA · « Chats » : la liste de la maquette (team.html#ma),
+//  nourrie par les MAGASINS DE PROD, sans règle neuve (cmp/INTERACTIONS.md) :
+//   · Bau-Fäden     : maBaustellen (chat/logic.js) + useSchichtUnread + dernier message du fil ;
+//   · Alle Mitarbeiter (CH-04) : team_alle_* (teamServer.alleLesen) — pas de cloche (décision migration) ;
+//   · Gruppen (D8 / AU-05) : team_gruppen (gruppenServer.meine) ; un groupe `unterweisung` : le MA LIT
+//     et CONFIRME seulement (G7) — la pastille compte ses confirmations dues (`offen`) ;
+//   · Abteilungen (CH-03 / D1 / MT-06) : meineAbteilungsFaeden (fil par Abteilung, toujours montré) ;
+//   · Disposition : le fil msgs du MA (Dispo → MA : Mitteilungen ; non lu = from dispo && !rm) ;
+//   · Sakra-Kanal (B1-r2) : kanalSichtFuerLeser de ln (useSakraKanal) — passé seulement si le MA est membre Sakra ;
+//   · Schwarzes Brett (B1-r2) : useAnschlaege (liste visible du lecteur + ungelesen) ; Qualitätsstelle = fil d'Abteilung « qm ».
+//  Ordre : l'équipe d'abord (Bau, Alle, Gruppen : le plus récent en tête), puis les Stellen dans
+//  l'ordre de la maquette (DÉCIDÉ : la maquette ne trie pas les Stellen par heure).
+//  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
+// ============================================================
+import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
+
+export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
+  "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
+const ABT_LABEL = { einsatzleitung: "Einsatzleitung", lohn: "Lohnbuchhaltung", kraftstoff: "Kraftstoff", material: "Materialwirtschaft",
+  fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", ln: "LN-Management", disposition: "Disposition", qm: "Qualitätsstelle" };
+const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const zwei = (n) => String(n).padStart(2, "0");
+const tagAnfang = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+/** U2 (B1-r2, serveur 20261108260300) : la cloche « Unterweisung » (typ team_unterweisung, ziel {team:'gruppe', gruppe},
+ *  texte fixe, jamais le message) croisée avec ce que rend team_gruppen : une Unterweisung est « bestätigt » quand
+ *  la cloche a sonné pour ce groupe et qu'il ne reste aucune confirmation due (offen 0), ou que la cloche est accusée.
+ *  Rend Map gruppeId → { glocken, bestaetigt }. Une Gruppe sans cloche n'a pas d'état (rien d'inventé). */
+export function unterweisungGlocke(glocke = [], gruppen = []) {
+  const g = new Map((gruppen || []).filter((x) => x && x.id).map((x) => [String(x.id), x]));
+  const m = new Map();
+  for (const n of glocke || []) {
+    if (!n || n.typ !== "team_unterweisung") continue;
+    const id = n.ziel && n.ziel.gruppe != null ? String(n.ziel.gruppe) : null;
+    if (!id) continue;
+    const e = m.get(id) || { glocken: 0, quittiert: true };
+    e.glocken++; if (!n.bestaetigt_am) e.quittiert = false;
+    m.set(id, e);
+  }
+  for (const [id, e] of m) { const gr = g.get(id); e.bestaetigt = (!!gr && Number(gr.offen || 0) === 0) || e.quittiert; delete e.quittiert; }
+  return m;
+}
+
+/** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine sous 7 jours, sinon « 06.11. ». */
+export function zeitWort(ts, jetzt) {
+  const d = ts ? new Date(ts) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const tage = Math.round((tagAnfang(jetzt) - tagAnfang(d)) / 86400000);
+  if (tage <= 0) return `${zwei(d.getHours())}:${zwei(d.getMinutes())}`;
+  if (tage === 1) return "Gestern";
+  if (tage <= 7) return TAGE[d.getDay()];   // B1-r5 (zdou 2) : team.png montre « Montag » pour le lundi précédent (7 jours) quand l'horloge est au lundi 09.11.
+  return `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.`;
+}
+const mitVon = (von, text) => (text ? (von ? `${von}: ${text}` : text) : "");
+const zeit = (x) => (x ? new Date(x).getTime() || 0 : 0);
+
+/** Les lignes de la liste Chats. Chaque ligne : { id, art, titel, vorschau, ts, zeit, ungelesen, dringend,
+ *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | alle | gruppe | unterweisung | abt | dispo. */
+/** B1-r4 · coche BLEUE « lu par tous » (API B.k7-s, team_alle_lesen) : seulement MON message, et seulement si
+ *  leser >= dispo + baustelle − 1 (l'auteur exclu des lecteurs). Sans `leser` ou sans `zaehler` (serveur pas posé) : faux,
+ *  la coche reste simple. Sous viewAs rien n'est lu (teamLeser : alleLesen = nichts), il n'y a donc pas de ligne. */
+export function vonAllenGelesen(nachricht, zaehler) {
+  if (!nachricht || !nachricht.mein || typeof nachricht.leser !== "number" || !zaehler) return false;
+  const n = (Number(zaehler.dispo) || 0) + (Number(zaehler.baustelle) || 0) - 1;
+  return n > 0 && nachricht.leser >= n;
+}
+
+export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
+  const uGlocke = unterweisungGlocke(glocke, gruppen);
+  const team = [], stellen = [];
+  for (const b of baustellen || []) {
+    if (!b || !b.id) continue;
+    const l = letzte[b.id] || null;
+    team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
+      vorschau: l ? mitVon(l.von, l.text) : "", ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert });
+  }
+  if (alle && Array.isArray(alle.nachrichten)) {
+    const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;
+    team.push({ id: "alle", art: "alle", titel: "Alle Mitarbeiter", vorschau: l ? String(l.text || "") : "", ts: l ? l.am || l.ts : null,
+      ungelesen: ns.filter((n) => !n.gelesen && !n.mein).length, dringend: true, archiviert: false,
+      // B1-r4 : la coche de team.png = MON dernier message (team_alle_lesen rend `mein`) ; « lu par tous » n'existe pas au serveur
+      eigene: !!(l && l.mein), vonAllen: vonAllenGelesen(l, alle.zaehler) });
+  }
+  for (const g of gruppen || []) {
+    if (!g || !g.id) continue;
+    const unt = g.typ === "unterweisung";
+    team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
+      vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
+      ungelesen: Number(g.offen) || 0, archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
+  }
+  for (const a of abtFaeden || []) {
+    if (!a || !a.konvId) continue;
+    const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
+    const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
+    stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
+      farbe: gruppenFarbe(farbeLabel), bg: gruppenBg(farbeLabel), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
+      ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert });
+  }
+  if (dispo && Array.isArray(dispo.msgs)) {
+    const ns = dispo.msgs.filter((m) => m && m.maId === dispo.maId).sort((x, y) => String(x.ts).localeCompare(String(y.ts)));
+    const l = ns[ns.length - 1] || null;
+    stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", farbe: gruppenFarbe("Disposition"), bg: gruppenBg("Disposition"),
+      vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false });
+  }
+  if (sakra && Array.isArray(sakra.nachrichten)) {
+    const l = sakra.nachrichten.filter(Boolean).slice().sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))).pop() || null;
+    stellen.push({ id: "sakra", art: "sakra", schluessel: "sakra", titel: "Sakra-Kanal", vorschau: l ? mitVon(l.vonName, l.text) : "", ts: l ? l.ts : null,
+      ungelesen: Number(sakra.bilanz && sakra.bilanz.ungelesen) || 0, archiviert: false });
+  }
+  if (brett && Array.isArray(brett.liste) && brett.liste.length) {
+    const l = brett.liste.filter(Boolean).slice().sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))).pop() || null;
+    stellen.push({ id: "brett", art: "brett", schluessel: "brett", titel: "Schwarzes Brett", vorschau: l ? mitVon(l.von, "Aushang: " + String(l.titel || "")) : "",
+      ts: l ? l.ts : null, ungelesen: Number(brett.ungelesen) || 0, archiviert: false });
+  }
+  team.sort((x, y) => zeit(y.ts) - zeit(x.ts));
+  const rang = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i < 0 ? STELLEN_REIHE.length : i; };
+  stellen.sort((x, y) => rang(x) - rang(y) || x.titel.localeCompare(y.titel));
+  return [...team, ...stellen].map((z) => ({ ...z, dringend: !!z.dringend, zeit: zeitWort(z.ts, jetzt) }));
+}
+
+/** Les compteurs de l'en-tête : Chats = lignes non lues (non archivées), Archiviert = lignes archivées. */
+export function chatsZahlen(zeilen) {
+  const z = zeilen || [];
+  return { chats: z.filter((x) => !x.archiviert && x.ungelesen > 0).length, archiviert: z.filter((x) => x.archiviert).length };
+}
+
+/** B1-r6 (M27) : le segment « Mitteilungen » — les cloches du MA (même source que la pastille : useNotifications) en lignes de la palette. */
+export function mitteilungsZeilen(list = [], jetzt = new Date()) {
+  return (list || []).filter(Boolean).map((n, i) => ({ id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+    zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am }));
+}
