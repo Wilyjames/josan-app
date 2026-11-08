@@ -69,7 +69,10 @@ async function referenz(datei) {
   return png;
 }
 
+// Le jour des images : jeudi 12.11.2026, 10:00 (Montag/Dienstag/Gestern s'y rapportent).
+export const JOUR = "2026-11-12T10:00:00+01:00";
 async function teamOeffnen(pa) {
+  await pa.clock.setFixedTime(new Date(JOUR));
   await pa.goto(BASE + "/?dev=dispo&welt=komm", { waitUntil: "domcontentloaded", timeout: 120000 });
   await pa.waitForSelector(".pw-tile, .side-grp-items", { timeout: 120000 });
   if (await pa.$(".pw-tile")) await pa.$eval(".pw-tile", (e) => e.click());
@@ -92,7 +95,7 @@ try {
     const ref = await referenz(datei);
     const tel = vue.startsWith("ph-");
     const vw = tel ? 390 : ref.width, vh = tel ? 844 : ref.height;
-    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: tel ? ref.width / 390 : 1 });
+    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: tel ? ref.width / 390 : 1, timezoneId: "Europe/Berlin", locale: "de-DE" });
     const pa = await ctx.newPage();
     await teamOeffnen(pa);
     if (vue !== "dk-cockpit") {

@@ -9,6 +9,7 @@
 //  Liste « Gelesen von / Zugestellt an », die Zahl der Ungelesenen.
 // ============================================================
 import { DEMO, sGet, sSet } from "../../lib/storage.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
 import { personName } from "../../lib/roles.js";
 import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./logic.js";
 
@@ -145,7 +146,7 @@ export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio
 // ------------------------------------------------------------
 //  Das Magazin : Server (RPC) oder Demo (MEM) — dieselben fünf Gesten.
 // ------------------------------------------------------------
-const demoLesen = async () => { const d = await sGet(DEMO_KEY, null); return d && typeof d === "object" ? d : { nachrichten: [], vermerke: [], reaktionen: [], stumm: {} }; };
+const demoLesen = async () => { const d = await sGet(DEMO_KEY, null); const kw = kommWelt(); if (kw && !(d && typeof d === "object")) return kw.gruppe; return d && typeof d === "object" ? d : { nachrichten: [], vermerke: [], reaktionen: [], stumm: {} }; };
 const demo = {
   async lesen(ich, dispoProfiles) {
     const d = await demoLesen();

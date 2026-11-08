@@ -9,3 +9,6 @@
 .content:has(#komm-maquette.teamapp) .zentrale-team{display:none!important}
 .content:has(#komm-maquette.teamapp)>.jd-band-ende{display:none!important}
 @media (max-width:760px){#komm-maquette.teamapp{margin-left:-14px;margin-right:-14px}}
+/* Collision avec la règle globale `.av` (styles.js) : la palette pose .av en grille et l'icône de groupe à 56 % ;
+   sans piste explicite, le pourcentage se résout contre une piste « auto » (≈ 14 px). La piste prend toute la pastille. */
+#komm-maquette.teamapp .av{grid-template-columns:100%;grid-template-rows:100%}

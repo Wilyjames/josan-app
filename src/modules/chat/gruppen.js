@@ -7,6 +7,7 @@
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -79,9 +80,12 @@ const LEUTE = [
   { id: "demo-ben", name: "Ben Bauer", seite: "baustelle" },
   { id: "demo-cem", name: "Cem Cakir", seite: "baustelle" },
 ];
-const nameVon = (id) => (LEUTE.find((p) => p.id === id) || { name: "Kollege" }).name;
+const leute = () => { const kw = kommWelt(); return kw ? kw.gruppen.leute : LEUTE; };   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
+const nameVon = (id) => (leute().find((p) => p.id === id) || { name: "Kollege" }).name;
 let demoStand = null;
 function demoStart() {
+  const kw = kommWelt();
+  if (kw) return JSON.parse(JSON.stringify({ gruppen: kw.gruppen.gruppen, nachrichten: kw.gruppen.nachrichten, bestaetigungen: kw.gruppen.bestaetigungen }));
   const t = (h) => new Date(Date.now() - h * 3600e3).toISOString();
   return {
     gruppen: [
@@ -127,7 +131,7 @@ const demo = {
   },
   async kandidaten(id = null) {
     const g = id ? gruppe(id) : null; if (g && !verwalter(g)) throw verweigert();
-    return LEUTE.filter((p) => p.id !== ICH && !(g && mitglied(g, p.id))).map(({ id: pid, name, seite }) => ({ id: pid, name, seite }));
+    return leute().filter((p) => p.id !== ICH && !(g && mitglied(g, p.id))).map(({ id: pid, name, seite }) => ({ id: pid, name, seite }));
   },
   async anlegen(name, typ, mitglieder = []) {
     const id = "demo-g" + (st().gruppen.length + 1) + "-" + Date.now().toString(36);

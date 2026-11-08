@@ -10,9 +10,12 @@
 //  DispoTeamPanel / DispoGruppe / AlleMitarbeiterKanal (passation KOMM-3).
 // ============================================================
 
-/** Les palettes de la maquette (team-app.html : AVC = fond de l'avatar, NAMEC = couleur du nom). */
-export const AVC = Object.freeze(["#5B8FC7", "#ff8f6b", "#A8822F", "#a791f6", "#D9AE54", "#02a698", "#fd6c96", "#5f9ea0", "#B7832F", "#7b8cde", "#00a5f4", "#9A7BB0"]);
-export const NAMEC = Object.freeze(["#2C5F9E", "#d35400", "#A8822F", "#8e44ad", "#c8901c", "#029d8f", "#e91e63", "#3E6680", "#b5651d", "#4E5D94", "#0288d1", "#a854b5"]);
+/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom), en JETONS de la maison
+ *  (palette Team de Wilfrid, team-tokens.json → js_farbzuordnung) : aucun hex dans Team. */
+export const AVC = Object.freeze(["color-mix(in srgb,var(--st-info) 70%,var(--lila-fl))", "color-mix(in srgb,var(--akzent) 50%,var(--st-gefahr))", "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))", "var(--akzent)", "color-mix(in srgb,var(--st-ok) 75%,var(--st-info-fl))", "color-mix(in srgb,var(--st-gefahr) 75%,var(--tm-bordeaux-fl))", "color-mix(in srgb,var(--st-ok) 45%,var(--nacht-dunst))", "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))", "color-mix(in srgb,var(--st-info) 75%,var(--st-info-fl))", "color-mix(in srgb,var(--lila) 70%,var(--lila-fl))"]);
+export const NAMEC = Object.freeze(["color-mix(in srgb,var(--st-info) 80%,var(--lila))", "color-mix(in srgb,var(--akzent) 45%,var(--st-gefahr))", "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "var(--lila)", "var(--akzent)", "color-mix(in srgb,var(--st-ok) 75%,var(--st-info-fl))", "var(--st-gefahr)", "color-mix(in srgb,var(--akzent) 15%,var(--st-info))", "color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux))", "color-mix(in srgb,var(--st-info) 60%,var(--lila))", "color-mix(in srgb,var(--st-info) 90%,var(--lila-fl))", "var(--lila)"]);
+/** Les fonds des avatars de groupe (cav de la maquette). */
+export const GRP = Object.freeze({"alle": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "brett": "color-mix(in srgb,var(--flaeche) 5%,var(--lila))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "color-mix(in srgb,var(--st-info) 80%,var(--lila))", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
 
 /** Les genres de message de la maquette (TY / ORDER) et leur nom réel (dispoteam `art`). */
 export const TY = Object.freeze({
@@ -61,12 +64,23 @@ export function farbIndex(schluessel) {
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return h % AVC.length;
 }
-export const avatarFarbe = (k) => AVC[farbIndex(k)];
-export const nameFarbe = (k) => NAMEC[farbIndex(k)];
+// L'annuaire (l'ordre des dispoprofiles) : la couleur suit l'index, comme P[id].c de la maquette.
+let VERZ = null;
+/** KommTeam pose l'annuaire : une liste de { email, kontoId, name } dans l'ordre. */
+export function verzeichnisSetzen(liste) {
+  VERZ = new Map();
+  (Array.isArray(liste) ? liste : []).forEach((p, i) => { for (const k of [p && p.email, p && p.kontoId, p && p.id, p && p.name]) if (k) VERZ.set(String(k).trim().toLowerCase(), i); });
+}
+const verzIndex = (k) => (VERZ && VERZ.has(String(k || "").trim().toLowerCase()) ? VERZ.get(String(k).trim().toLowerCase()) % AVC.length : farbIndex(k));
+export const avatarFarbe = (k) => AVC[verzIndex(k)];
+export const nameFarbe = (k) => NAMEC[verzIndex(k)];
 /** Deux lettres, comme la maquette (« M3 », « DU ») : initiales du prénom et du nom. */
 export function initialen(name) {
   const w = String(name || "").trim().split(/\s+/).filter(Boolean);
   if (!w.length) return "?";
+  // Les personnes anonymes « MA-n » (palette Team) : « M3 », puis « 10 », « 17 » — les initiales de la maquette (PL).
+  const ma = /^MA-(\d+)$/i.exec(w.join(" "));
+  if (ma) return ma[1].length === 1 ? "M" + ma[1] : ma[1].slice(-2);
   return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
 }
 
@@ -90,13 +104,13 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
-  zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: "#2C5F9E", ikone: "mega", pin: true, ts: la ? la.ts : "",
+  zeilen.push({ id: FIX.alle, art: "grp", titel: "Alle Mitarbeiter", farbe: GRP.alle, ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
     mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: false, leer: !alle || !alle.mitglied });
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
   const lg = gm[gm.length - 1] || null;
   const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
-  zeilen.push({ id: FIX.team, art: "grp", titel: "Ganzes Team", farbe: "#A8822F", ikone: "group", pin: true, ts: lg ? lg.ts : "",
+  zeilen.push({ id: FIX.team, art: "grp", titel: "Ganzes Team", farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
     tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
     pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
   const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),
@@ -106,14 +120,14 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const g of Array.isArray(teamGruppen) ? teamGruppen : []) {
     if (!g || !g.id) continue;
     const l = g.letzte || null;
-    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: "#6b8fa3", ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
+    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: GRP.gruppe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       wer: "", mein: false, pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "", u: Number(g.offen) || 0, urg: false, pin: false });
   }
   dms.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
   zeilen.push(...dms);
   const sr = Array.isArray(showroom) ? showroom : [];
   const ls = sr.reduce((x, p) => (!x || String(p && p.ts) > String(x.ts) ? p : x), null);
-  zeilen.push({ id: FIX.archiv, art: "grp", titel: "Archiv Showroom", farbe: "#A8A396", ikone: "archive", pin: false, ts: "",
+  zeilen.push({ id: FIX.archiv, art: "grp", titel: "Archiv Showroom", farbe: GRP.archiv, ikone: "archive", pin: false, ts: "",
     tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
     mein: false, u: 0, urg: false, leer: !sr.length });
   const q = String(suche || "").trim().toLowerCase();

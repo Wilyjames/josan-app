@@ -22,7 +22,7 @@ import "./kommRahmen.css";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { IC, RIC } from "./kommIcons.js";
-import { TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, chatZeilen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel } from "./kommAnsicht.js";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, chatZeilen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel } from "./kommAnsicht.js";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, verweisKandidaten } from "../logic.js";
@@ -234,6 +234,8 @@ function useResthoehe(ref) {
 export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "" }) {
   const rahmen = useRef(null);
   const mobil = useResthoehe(rahmen);
+  // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
+  useMemo(() => verzeichnisSetzen(Object.values(dispoProfiles || {})), [dispoProfiles]);
   const jetzt = useMinute();
   const sichtbar = useSichtbar();
   const [panel, setPanel] = useState("chats");
@@ -494,7 +496,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, dispoMs
             {rb("outbox", "Anforderungen", null, "Anforderung")}
             <span className="sp" />
             <button className="rb sm" aria-label={tt("Einstellungen")} title={tt("Einstellungen")} aria-current="false" onClick={() => typeof go === "function" && go("konto")}><span className="rpill"><Ro n="gear" /></span></button>
-            <button className="rb sm me" aria-label={tt("Profil")} title={tt("Profil")} aria-current="false" onClick={() => typeof go === "function" && go("konto")}><span className="av xs" style={{ "--ab": "#5B8FC7" }}>DU</span></button>
+            <button className="rb sm me" aria-label={tt("Profil")} title={tt("Profil")} aria-current="false" onClick={() => typeof go === "function" && go("konto")}><span className="av xs" style={{ "--ab": AVC[0] }}>DU</span></button>
           </nav>
           <aside className="left" id="left" aria-label={tt("Chats")}>{links}</aside>
           <main className="chat" id="chat" aria-label={tt("Gespräch")}>
