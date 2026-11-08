@@ -257,8 +257,8 @@ export function Plan({ k }) {
         </div>
         {" "}
         <div className="mx-pl-foot">
-          <button onClick={ics}>{KAL}<Emo z="⏰" /> {tt("Wecker laden (.ics)")}</button>
-          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}<Emo z={notif === "aktiv" ? "🔔" : "🔕"} /> {tt("Push aufs Handy")}</button>
+          <button onClick={ics}>{KAL}<span><Emo z="⏰" /> {tt("Wecker laden (.ics)")}</span></button>
+          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}<span><Emo z={notif === "aktiv" ? "🔔" : "🔕"} /> {tt("Push aufs Handy")}</span></button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
@@ -682,8 +682,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {binSakra && heute && k.sakraTeil}
         <div className="mx-sd-links mx-q-links">
-          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<Emo z="⚠" /> {tt("Problem auf dieser Baustelle melden")}</button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<Emo z="✋" /> {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</button>}
+          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<span><Emo z="⚠" /> {tt("Problem auf dieser Baustelle melden")}</span></button>}
+          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span><Emo z="✋" /> {tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>

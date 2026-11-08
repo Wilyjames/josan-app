@@ -158,7 +158,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const mkNow = monthKey(new Date(jetztMin * 60000));
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
-  const monate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date)), ...teil.geplant.map((e) => monthKey(e.date))])].sort(), [teil, mkNow]);
+  const monate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date)), ...teil.geplant.map((e) => monthKey(e.date))])].filter((m) => m <= mkNow).sort(), [teil, mkNow]);   // 2c n°44 : pas d'avenir dans Stunden (stunden.png)
   const [mon, setMon] = useState(mkNow);
   const zu = useGeschlosseneMonate(monate);
   const mi = monate.indexOf(mon);
