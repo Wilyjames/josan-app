@@ -191,4 +191,20 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .mat-mod .kf-lt-betraege>.kf-lt-b:nth-child(2n),.shell .mat-verf .kpis>.kpi:nth-child(2n){border-left:1px solid var(--linie-weich)}
 }
 /* ---- fin ANKER-css-seite-material ---- */
+
+/* == ANKER-css-seite-kraftstoff == 08.11.2026, capture du propriétaire (carte d'une Anfrage : Vorschlag / Freigegeben).
+   ① Vorschlag et Freigegeben ne sont plus deux grandes cases dont l'une peinte en beige : une bande, un filet entre
+      les deux, le champ « Freigegeben » garde sa place et sa taille ;
+   ② les chiffres du mois (bisher, hochgerechnet, teuerstes Fahrzeug) : la même bande au lieu de trois pavés beiges ;
+   ③ le nom ne réserve plus 192 px : « eingereicht » suit le nom au lieu de flotter au milieu de la ligne. */
+.shell .rf-kraft .kf-lt-betraege,.shell .rf-kraft .kf-zahlen{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:none;overflow:hidden}
+.shell .rf-kraft .kf-lt-betraege>.kf-lt-b,.shell .rf-kraft .kf-zahlen>.kf-zahl{flex:1 1 180px;min-width:0;margin:0;padding:10px 16px;border:0;border-left:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
+.shell .rf-kraft .kf-lt-betraege>.kf-lt-b:first-child,.shell .rf-kraft .kf-zahlen>.kf-zahl:first-child{border-left:0}
+.shell .rf-kraft .kf-lt-betraege>.kf-lt-b.frei{background:transparent}
+.shell .rf-kraft .kf-item-h>.kf-item-t{min-width:0;flex:0 1 auto}
+@media (max-width:620px){
+.shell .rf-kraft .kf-lt-betraege>.kf-lt-b,.shell .rf-kraft .kf-zahlen>.kf-zahl{flex:1 1 100%;border-left:0;border-top:1px solid var(--linie-weich)}
+.shell .rf-kraft .kf-lt-betraege>.kf-lt-b:first-child,.shell .rf-kraft .kf-zahlen>.kf-zahl:first-child{border-top:0}
+}
+/* ---- fin ANKER-css-seite-kraftstoff ---- */
 `;
