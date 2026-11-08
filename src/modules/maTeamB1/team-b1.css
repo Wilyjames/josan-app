@@ -54,7 +54,7 @@
    83 px = --mx-tabbar-h de la coque (maquette-tabbar.css), écrit en clair : le banc des jetons n'admet que des jetons de couleur MA ;
    le banc du vrai tap (werkzeug/tap-team.cjs) rougit si la barre change de hauteur. */
 .maapp .mx-team-fab{position:fixed;right:var(--sp-4);bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom,calc(var(--sp-1)*0)) + var(--sp-4) + var(--sp-1)/4);z-index:9;width:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75);height:calc(var(--sp-6) + var(--sp-5) + var(--sp-1)*.75);border-radius:calc(var(--sp-4) + calc(var(--sp-1)/2));display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--auf-akzent);box-shadow:0 calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-4) + var(--sp-1)*1.5) calc(-1*calc(var(--sp-2) + calc(var(--sp-1)/2))) color-mix(in srgb,var(--akzent) 80%,transparent)}
+  background:linear-gradient(135deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));color:var(--mx-auf-nacht);/* B1-r8 : icône claire (team.png) */box-shadow:0 calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-4) + var(--sp-1)*1.5) calc(-1*calc(var(--sp-2) + calc(var(--sp-1)/2))) color-mix(in srgb,var(--akzent) 80%,transparent)}
 .maapp .mx-team-fab svg{width:var(--sp-5);height:var(--sp-5)}
 
 /* bureau (A sn0b, dk-team.png) : la tête et le panneau de droite restent fixes, SEULE la liste défile (.mx-tl de la palette : overflow-y:auto) ;

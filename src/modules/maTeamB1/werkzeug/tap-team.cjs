@@ -182,6 +182,18 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
         await zone('#b2-host [data-a="w-todo"]', "b2-gelesen-" + art);
       }
       await p.evaluate(() => { document.getElementById("b2-host")?.remove(); });
+      // B1-r8 (C cdvt) : à < 1024 px, Sakra et Gruppe sont en plein écran FIXE — après défilement de la page, position fixed et en-tête à y=0 (mutant : la règle .maapp .mx-team{position:relative} gagne → ROUGE)
+      if (w < 1024) for (const [vn, art] of [["VSakraB", "sakra"], ["VGruppeB", "gruppe"]]) {
+        await p.evaluate(() => { document.getElementById("b2-pos")?.remove(); });
+        await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
+          const d = document.createElement("div"); d.className = "maapp"; d.id = "b2-pos"; document.body.appendChild(d);
+          await monteIn(d, "${BASIS}/src/modules/maTeamB2/__vorschau__/${vn}.jsx?" + Date.now()); window.__b2Pos = "${vn}";` });
+        await p.waitForFunction((n) => window.__b2Pos === n && document.querySelector("#b2-pos .mx-ch-h"), vn, { timeout: 30000 });
+        const ps = await p.evaluate(() => { document.documentElement.style.minHeight = "3000px"; window.scrollTo(0, 1500); const c = document.querySelector("#b2-pos .mx-chat"), h = document.querySelector("#b2-pos .mx-ch-h");
+          const r = { pos: getComputedStyle(c).position, y: Math.round(h.getBoundingClientRect().top) }; window.scrollTo(0, 0); document.documentElement.style.minHeight = ""; return r; });
+        if (ps.pos !== "fixed" || ps.y !== 0) R.push({ art: "b2-fix-" + art, was: `position ${ps.pos}, en-tête à y=${ps.y} après défilement` });
+        await p.evaluate(() => { document.getElementById("b2-pos")?.remove(); });
+      }
       // B1-r5 : le bandeau push seul, au-dessus de tout (la zone de touche se prouve sans la coque autour)
       await p.addScriptTag({ type: "module", content: `import { monteIn } from "${BASIS}/src/modules/maTeamB1/__vorschau__/monteIn.jsx";
         const w = document.createElement("div"); w.style.cssText = "position:fixed;top:140px;left:0;width:min(100vw,390px);z-index:99999;background:var(--grund,#fff)";
