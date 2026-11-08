@@ -1,0 +1,16 @@
+    FRIST {"kids":["datum-feld leer:SPAN 142x46","INPUT:INPUT/date 116x44","jw-knopf:BUTTON/button 120x46"],"nativeVisible":["date "],"champsSous44":[],"fond":"rgb(255, 255, 255)"}
+320x568 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ Frist · Datum: reçoit focus=INPUT
+    FRIST {"kids":["datum-feld leer:SPAN 212x46","INPUT:INPUT/date 186x44","jw-knopf:BUTTON/button 120x46"],"nativeVisible":["date "],"champsSous44":[],"fond":"rgb(255, 255, 255)"}
+390x844 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ Frist · Datum: reçoit focus=INPUT
+    FRIST {"kids":["datum-feld leer:SPAN 666x46","INPUT:INPUT/date 640x44","jw-knopf:BUTTON/button 120x46"],"nativeVisible":["date "],"champsSous44":[],"fond":"rgb(255, 255, 255)"}
+844x390 (doigt)
+    B ⋮ligne invisible menu=NON
+    C ＋ (paysage: ＋types ok 44x44 puis 📎 ok 89x44) menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ Frist · Datum: reçoit focus=INPUT
+    FRIST {"kids":["datum-feld leer:SPAN 239x46","INPUT:INPUT/date 213x44","jw-knopf:BUTTON/button 120x46"],"nativeVisible":["date "],"champsSous44":[],"fond":"rgb(255, 255, 255)"}
+1440x900 (souris)
+    B ⋮ligne invisible menu=NON
+    C ＋ ok 44x44 menu=ok [Dokument | Anforderung an Mitarbeiter] → Anforderung (44px) : vue list, formulaire oui (9 champs, 0 hors écran, quer=false), bezug «—», 1er champ Frist · Datum: reçoit focus=INPUT

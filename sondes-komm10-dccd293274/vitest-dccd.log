@@ -1,0 +1,10 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/modules/dispoteam/__tests__/komm-aller-retour.test.js > KOMM · aller-retour Team (Dispo) ↔ app Mitarbeiter, sur les mêmes données > ⑥ Einreichen → Posteingang : quand la Dispo traite l'envoi, le MA voit l'étape changer dans « Gesendet »
+      Tests  1 failed | 471 passed (472)
+127482178d MA-DESIGN-B1 · Gesendet : 1re étape « Gesendet » ; Abgelehnt grisé, motif visible, sans bouton, statut --st-gefahr (banc rouge puis vert)
+
+ .../VT2609/LAUF-4/TABLEAU/MA-DESIGN-B1.md          |  1 +
+07d50cba5f MA-DESIGN · « seit » éprouvé sur les sources réelles (heuteBasis, cache Kraftstoff ; mutants D/E rouges), Tankbeleg seit = gesendetAm sinon createdAt ; kontrast-dunkel garde la cascad
+2b070acb6b MA-DESIGN-B2 · groupe côté MA : modèle (G7 lire + confirmer), hook useMaGruppe, seed, banc aller-retour ; note de montage des sous-écrans ; staging 3b406fa50c fusionné
+
+[exited with code 0]
