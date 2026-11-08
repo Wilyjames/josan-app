@@ -1,9 +1,54 @@
-// AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
-// onglet « material », moment « vor », 390×844, par scripts/maquette/html-zu-jsx.cjs.
-// NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-export default function MaterialMa() {
+// BRANCHEMENTS (commit séparé) : tout ce qui suit la copie de MaterialBrut ne touche ni structure ni classes ;
+// valeurs réelles (useMaterial, meinMaterial, meinVerlauf) et gestionnaires uniquement. Les dérivations
+// reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
+// Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
+// en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
+import { useMemo, useState } from "react";
+import "../ma-design/ma-stil.js";
+import { useMaterial } from "../material/hooks.js";
+import { kartenPuces } from "../material/maKartenPuces.js";
+import { meinMaterial, meinVerlauf, matArtikelCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../material/logic.js";
+import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../material/rueckgabeTuer.js";
+import { ausstandEintrag } from "../../lib/storage.js";
+import { clean } from "../../lib/format.js";
+import { berlinZeit } from "../../lib/dates.js";
+import { qrSvg, matDeepLink } from "../../lib/qr.js";
+import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
+
+const kurz = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) + "." : ""; };
+const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
+const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+
+export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false }) {
+  const mat = useMaterial();
+  const [alt, setAlt] = useState(null);   // { id } : l'écran existant, ouvert sur un article éventuel
+  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
+  const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
+  const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- comme MaterialMaBereich : la file se relit avec le magasin
+  const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
+  const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]);
+  const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartend()]), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
+  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
+  const mirZugeordnet = useMemo(() => {
+    const id = clean(maId); const name = clean(maName).toLowerCase();
+    return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
+  }, [maId, maName]);
+  const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
+  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }), [bewegungen, rueckgaben, maId, maName]);
+  const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
+  const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
+  if (alt) return (
+    <div className="mad">
+      <button type="button" className="linkbtn" onClick={() => setAlt(null)}>‹ Material</button>
+      <MaterialMaBereich maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} updateWeek={updateWeek}
+        openId={alt.id || undefined} onOpenConsumed={() => setAlt({ id: null })} />
+    </div>
+  );
   return (
     <div className="mad">
+      {mitKopf && (
       <header className="md-top">
         <span className="md-hi">
           <small>
@@ -28,6 +73,7 @@ export default function MaterialMa() {
           </span>
         </button>
       </header>
+      )}
       <div className="md-page">
         <section className="md-hero md-mth">
           <div className="md-k">
@@ -41,7 +87,7 @@ export default function MaterialMa() {
           <p className="md-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          <button className="md-btn md-gold md-mt-scan" data-a="mtScan">
+          <button className="md-btn md-gold md-mt-scan" data-a="mtScan" disabled={nurLesen} onClick={() => setAlt({ id: null })}>
             <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -56,9 +102,9 @@ export default function MaterialMa() {
             </span>
           </button>
           <div className="md-hst md-c4">
-            <button data-a="mtJump" data-v="bei">
+            <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {"4"}
+                {mein.length}
               </b>
               <small>
                 {"offene Positionen"}
@@ -67,9 +113,9 @@ export default function MaterialMa() {
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="mtJump" data-v="bei">
+            <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {"8"}
+                {gesamt}
               </b>
               <small>
                 {"Teile bei dir"}
@@ -80,7 +126,7 @@ export default function MaterialMa() {
             </button>
             <button data-a="mtBs" data-v="bs">
               <b>
-                {"2"}
+                {baustellenAnzahl}
               </b>
               <small>
                 {"Baustellen"}
@@ -89,9 +135,9 @@ export default function MaterialMa() {
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <button data-a="mtPr" data-v="pr">
+            <button data-a="mtPr" data-v="pr" onClick={() => setAlt({ id: null })}>
               <b>
-                {"0"}
+                {pruefung.length}
               </b>
               <small>
                 {"in Prüfung"}
@@ -102,596 +148,183 @@ export default function MaterialMa() {
             </button>
           </div>
         </section>
+        {uebergaben.length > 0 && (
         <section className="md-card md-mtu" id="mt-ueb">
           <div className="md-sec-h">
             <h3>
-              {"Übergabe am Einsatzort bestätigen (1)"}
+              {"Übergabe am Einsatzort bestätigen (" + uebergaben.length + ")"}
             </h3>
           </div>
           <p className="md-lead">
             {"Das Lager hat dir Material hingelegt. Prüfe es und bestätige die Übernahme."}
           </p>
-          <div className="md-mtu-c">
-            <div className="md-mtu-h">
-              <span className="md-ri">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
-                  <path d="M3 8l9 5 9-5M12 13v8" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Absperrbake · 6 Stück"}
-                </b>
-                <small>
-                  {"BS-014 · Vom Lager übermittelt: Lager Süd · MA-5"}
-                </small>
-              </span>
-            </div>
-            <div className="md-mtu-g">
-              <button data-a="mtFoto" data-v="u1">
-                <small>
-                  {"Zustand bei Ausgabe"}
-                </small>
-                <b>
-                  {"Einsatzbereit"}
-                </b>
-                <span>
+          {uebergaben.map((b) => { const a = artikelVon(b.artikelId); const draussen = uebergabeUnterwegsMenge(b, bewegungen); return (
+              <div key={b.id} className="md-mtu-c">
+                <div className="md-mtu-h">
+                  <span className="md-ri">
+                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
+                      <path d="M3 8l9 5 9-5M12 13v8" />
+                    </svg>
+                  </span>
+                  <span className="md-tx">
+                    <b>
+                      {(a ? a.name : b.artikelId) + " · " + draussen + " " + ((a && a.einheit) || "Stück")}
+                    </b>
+                    <small>
+                      {(b.baustelle || "—") + " · Vom Lager übermittelt" + (b.wer ? ": " + b.wer : "")}
+                    </small>
+                  </span>
+                </div>
+                <div className="md-mtu-g">
+                  <button data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
+                    <small>
+                      {"Zustand bei Ausgabe"}
+                    </small>
+                    <b>
+                      {grossAnfang(b.zustand || "einsatzbereit")}
+                    </b>
+                    <span>
+                      <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                        <circle cx="8.5" cy="8.5" r="1.8" />
+                        <path d="m21 15-5-5L5 21" />
+                      </svg>
+                      {"Foto ansehen"}
+                    </span>
+                  </button>
+                  <button data-a="chatOpen" data-v="mat" onClick={() => onTeam && onTeam("mat")}>
+                    <small>
+                      {"Nachricht vom Lager"}
+                    </small>
+                    <b>
+                      {b.notiz || "Keine Nachricht"}
+                    </b>
+                    <span>
+                      <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
+                        <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
+                      </svg>
+                      {"Antworten in Team"}
+                    </span>
+                  </button>
+                </div>
+                <button className="md-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setAlt({ id: null })}>
                   <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
                     <path d="m21 15-5-5L5 21" />
                   </svg>
-                  {"Foto ansehen"}
-                </span>
-              </button>
-              <button data-a="chatOpen" data-v="mat">
-                <small>
-                  {"Nachricht vom Lager"}
-                </small>
-                <b>
-                  {"Liegen auf LKW 7, Ladefläche hinten."}
-                </b>
-                <span>
-                  <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6z" />
-                    <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
-                  </svg>
-                  {"Antworten in Team"}
-                </span>
-              </button>
-            </div>
-            <button className="md-mtu-f" data-a="mtFoto" data-v="u1">
-              <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.8" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-              <span>
-                {"Foto des Ablageorts ansehen (zuerst öffnen)"}
-              </span>
-            </button>
-            <div className="md-mtu-a">
-              <button className="md-btn md-gold" data-a="mtUeb" data-v="u1|all" disabled>
-                {"✓ Alles annehmen"}
-              </button>
-              <button className="md-btn md-line" data-a="mtUeb" data-v="u1|teil" disabled>
-                {"◐ Nur teilweise …"}
-              </button>
-              <button className="md-btn md-line md-no" data-a="mtUeb" data-v="u1|ab" disabled>
-                {"✗ Ablehnen"}
-              </button>
-            </div>
-          </div>
+                  <span>
+                    {"Foto des Ablageorts ansehen (zuerst öffnen)"}
+                  </span>
+                </button>
+                <div className="md-mtu-a">
+                  <button className="md-btn md-gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                    {"✓ Alles annehmen"}
+                  </button>
+                  <button className="md-btn md-line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                    {"◐ Nur teilweise …"}
+                  </button>
+                  <button className="md-btn md-line md-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={nurLesen} onClick={() => setAlt({ id: null })}>
+                    {"✗ Ablehnen"}
+                  </button>
+                </div>
+              </div>
+          ); })}
         </section>
+        )}
         <section className="md-card" id="mt-bei">
           <div className="md-sec-h">
             <h3>
-              {"Noch bei mir (4)"}
+              {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
           <p className="md-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
           <div className="md-mtl">
-            <button className="md-mtc" data-a="mtArt" data-v="M-4F7K2Q|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
-                  <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
-                  <rect x="0" y="0" width="1" height="1" />
-                  <rect x="1" y="0" width="1" height="1" />
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="4" y="0" width="1" height="1" />
-                  <rect x="5" y="0" width="1" height="1" />
-                  <rect x="6" y="0" width="1" height="1" />
-                  <rect x="7" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="0" y="1" width="1" height="1" />
-                  <rect x="1" y="1" width="1" height="1" />
-                  <rect x="2" y="1" width="1" height="1" />
-                  <rect x="4" y="1" width="1" height="1" />
-                  <rect x="6" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="8" y="1" width="1" height="1" />
-                  <rect x="0" y="2" width="1" height="1" />
-                  <rect x="1" y="2" width="1" height="1" />
-                  <rect x="2" y="2" width="1" height="1" />
-                  <rect x="3" y="2" width="1" height="1" />
-                  <rect x="5" y="2" width="1" height="1" />
-                  <rect x="6" y="2" width="1" height="1" />
-                  <rect x="7" y="2" width="1" height="1" />
-                  <rect x="8" y="2" width="1" height="1" />
-                  <rect x="1" y="3" width="1" height="1" />
-                  <rect x="2" y="3" width="1" height="1" />
-                  <rect x="3" y="3" width="1" height="1" />
-                  <rect x="4" y="3" width="1" height="1" />
-                  <rect x="5" y="3" width="1" height="1" />
-                  <rect x="6" y="3" width="1" height="1" />
-                  <rect x="8" y="3" width="1" height="1" />
-                  <rect x="1" y="4" width="1" height="1" />
-                  <rect x="2" y="4" width="1" height="1" />
-                  <rect x="3" y="4" width="1" height="1" />
-                  <rect x="4" y="4" width="1" height="1" />
-                  <rect x="7" y="4" width="1" height="1" />
-                  <rect x="8" y="4" width="1" height="1" />
-                  <rect x="0" y="5" width="1" height="1" />
-                  <rect x="1" y="5" width="1" height="1" />
-                  <rect x="2" y="5" width="1" height="1" />
-                  <rect x="4" y="5" width="1" height="1" />
-                  <rect x="7" y="5" width="1" height="1" />
-                  <rect x="0" y="6" width="1" height="1" />
-                  <rect x="1" y="6" width="1" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="3" y="6" width="1" height="1" />
-                  <rect x="6" y="6" width="1" height="1" />
-                  <rect x="8" y="6" width="1" height="1" />
-                  <rect x="0" y="7" width="1" height="1" />
-                  <rect x="1" y="7" width="1" height="1" />
-                  <rect x="2" y="7" width="1" height="1" />
-                  <rect x="4" y="7" width="1" height="1" />
-                  <rect x="5" y="7" width="1" height="1" />
-                  <rect x="6" y="7" width="1" height="1" />
-                  <rect x="7" y="7" width="1" height="1" />
-                  <rect x="8" y="7" width="1" height="1" />
-                  <rect x="0" y="8" width="1" height="1" />
-                  <rect x="1" y="8" width="1" height="1" />
-                  <rect x="2" y="8" width="1" height="1" />
-                  <rect x="4" y="8" width="1" height="1" />
-                  <rect x="5" y="8" width="1" height="1" />
-                  <rect x="6" y="8" width="1" height="1" />
-                  <rect x="7" y="8" width="1" height="1" />
-                </svg>
-                <small>
-                  {"M-4F7K2Q"}
-                </small>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Handlampe"}
-                </b>
-                <small>
-                  {"Beleuchtung · 2 Stück"}
-                </small>
-                <span className="md-mtc-m">
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                      <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                    </svg>
-                    {"BS-014"}
-                  </i>
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M12 6.5V12l3.5 2" />
-                    </svg>
-                    {"seit 02.11."}
-                  </i>
-                </span>
-                <span className="md-mtc-b">
-                  {"↩ Ins Lager zurückbringen"}
-                </span>
-              </span>
-            </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-9P3W1X|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
-                  <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
-                  <rect x="0" y="0" width="1" height="1" />
-                  <rect x="1" y="0" width="1" height="1" />
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="5" y="0" width="1" height="1" />
-                  <rect x="6" y="0" width="1" height="1" />
-                  <rect x="7" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="0" y="1" width="1" height="1" />
-                  <rect x="1" y="1" width="1" height="1" />
-                  <rect x="2" y="1" width="1" height="1" />
-                  <rect x="3" y="1" width="1" height="1" />
-                  <rect x="5" y="1" width="1" height="1" />
-                  <rect x="6" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="8" y="1" width="1" height="1" />
-                  <rect x="0" y="2" width="1" height="1" />
-                  <rect x="1" y="2" width="1" height="1" />
-                  <rect x="2" y="2" width="1" height="1" />
-                  <rect x="3" y="2" width="1" height="1" />
-                  <rect x="6" y="2" width="1" height="1" />
-                  <rect x="7" y="2" width="1" height="1" />
-                  <rect x="8" y="2" width="1" height="1" />
-                  <rect x="1" y="3" width="1" height="1" />
-                  <rect x="2" y="3" width="1" height="1" />
-                  <rect x="3" y="3" width="1" height="1" />
-                  <rect x="4" y="3" width="1" height="1" />
-                  <rect x="5" y="3" width="1" height="1" />
-                  <rect x="8" y="3" width="1" height="1" />
-                  <rect x="1" y="4" width="1" height="1" />
-                  <rect x="2" y="4" width="1" height="1" />
-                  <rect x="5" y="4" width="1" height="1" />
-                  <rect x="8" y="4" width="1" height="1" />
-                  <rect x="1" y="5" width="1" height="1" />
-                  <rect x="2" y="5" width="1" height="1" />
-                  <rect x="3" y="5" width="1" height="1" />
-                  <rect x="6" y="5" width="1" height="1" />
-                  <rect x="8" y="5" width="1" height="1" />
-                  <rect x="0" y="6" width="1" height="1" />
-                  <rect x="1" y="6" width="1" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="4" y="6" width="1" height="1" />
-                  <rect x="5" y="6" width="1" height="1" />
-                  <rect x="6" y="6" width="1" height="1" />
-                  <rect x="0" y="7" width="1" height="1" />
-                  <rect x="1" y="7" width="1" height="1" />
-                  <rect x="2" y="7" width="1" height="1" />
-                  <rect x="4" y="7" width="1" height="1" />
-                  <rect x="5" y="7" width="1" height="1" />
-                  <rect x="6" y="7" width="1" height="1" />
-                  <rect x="7" y="7" width="1" height="1" />
-                  <rect x="8" y="7" width="1" height="1" />
-                  <rect x="0" y="8" width="1" height="1" />
-                  <rect x="1" y="8" width="1" height="1" />
-                  <rect x="2" y="8" width="1" height="1" />
-                  <rect x="4" y="8" width="1" height="1" />
-                  <rect x="5" y="8" width="1" height="1" />
-                  <rect x="8" y="8" width="1" height="1" />
-                </svg>
-                <small>
-                  {"M-9P3W1X"}
-                </small>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Signalhorn"}
-                </b>
-                <small>
-                  {"Warnmittel · 1 Stück"}
-                </small>
-                <span className="md-mtc-m">
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                      <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                    </svg>
-                    {"BS-014"}
-                  </i>
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M12 6.5V12l3.5 2" />
-                    </svg>
-                    {"seit 02.11."}
-                  </i>
-                </span>
-                <span className="md-mtc-b">
-                  {"↩ Ins Lager zurückbringen"}
-                </span>
-              </span>
-            </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-2R8T5Z|BS-014">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
-                  <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
-                  <rect x="0" y="0" width="1" height="1" />
-                  <rect x="1" y="0" width="1" height="1" />
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="4" y="0" width="1" height="1" />
-                  <rect x="5" y="0" width="1" height="1" />
-                  <rect x="6" y="0" width="1" height="1" />
-                  <rect x="7" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="0" y="1" width="1" height="1" />
-                  <rect x="1" y="1" width="1" height="1" />
-                  <rect x="2" y="1" width="1" height="1" />
-                  <rect x="6" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="8" y="1" width="1" height="1" />
-                  <rect x="0" y="2" width="1" height="1" />
-                  <rect x="1" y="2" width="1" height="1" />
-                  <rect x="2" y="2" width="1" height="1" />
-                  <rect x="3" y="2" width="1" height="1" />
-                  <rect x="5" y="2" width="1" height="1" />
-                  <rect x="6" y="2" width="1" height="1" />
-                  <rect x="7" y="2" width="1" height="1" />
-                  <rect x="8" y="2" width="1" height="1" />
-                  <rect x="0" y="3" width="1" height="1" />
-                  <rect x="1" y="3" width="1" height="1" />
-                  <rect x="2" y="3" width="1" height="1" />
-                  <rect x="4" y="3" width="1" height="1" />
-                  <rect x="6" y="3" width="1" height="1" />
-                  <rect x="3" y="4" width="1" height="1" />
-                  <rect x="5" y="4" width="1" height="1" />
-                  <rect x="7" y="4" width="1" height="1" />
-                  <rect x="8" y="4" width="1" height="1" />
-                  <rect x="0" y="5" width="1" height="1" />
-                  <rect x="1" y="5" width="1" height="1" />
-                  <rect x="3" y="5" width="1" height="1" />
-                  <rect x="4" y="5" width="1" height="1" />
-                  <rect x="5" y="5" width="1" height="1" />
-                  <rect x="0" y="6" width="1" height="1" />
-                  <rect x="1" y="6" width="1" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="4" y="6" width="1" height="1" />
-                  <rect x="6" y="6" width="1" height="1" />
-                  <rect x="8" y="6" width="1" height="1" />
-                  <rect x="0" y="7" width="1" height="1" />
-                  <rect x="1" y="7" width="1" height="1" />
-                  <rect x="2" y="7" width="1" height="1" />
-                  <rect x="3" y="7" width="1" height="1" />
-                  <rect x="4" y="7" width="1" height="1" />
-                  <rect x="5" y="7" width="1" height="1" />
-                  <rect x="7" y="7" width="1" height="1" />
-                  <rect x="0" y="8" width="1" height="1" />
-                  <rect x="1" y="8" width="1" height="1" />
-                  <rect x="2" y="8" width="1" height="1" />
-                  <rect x="6" y="8" width="1" height="1" />
-                  <rect x="8" y="8" width="1" height="1" />
-                </svg>
-                <small>
-                  {"M-2R8T5Z-007"}
-                </small>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Funkgerät"}
-                </b>
-                <small>
-                  {"Kommunikation · 1 Stück"}
-                </small>
-                <span className="md-mtc-m">
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                      <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                    </svg>
-                    {"BS-014"}
-                  </i>
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M12 6.5V12l3.5 2" />
-                    </svg>
-                    {"seit 06.11."}
-                  </i>
-                </span>
-                <span className="md-mtc-b">
-                  {"↩ Ins Lager zurückbringen"}
-                </span>
-              </span>
-            </button>
-            <button className="md-mtc" data-a="mtArt" data-v="M-3V6B9J|BS-007">
-              <span className="md-mtc-q">
-                <svg className="md-qr" viewBox="-1 -1 11 11" aria-hidden="true">
-                  <rect x="-1" y="-1" width="11" height="11" fill="#fff" />
-                  <rect x="0" y="0" width="1" height="1" />
-                  <rect x="1" y="0" width="1" height="1" />
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="6" y="0" width="1" height="1" />
-                  <rect x="7" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="0" y="1" width="1" height="1" />
-                  <rect x="1" y="1" width="1" height="1" />
-                  <rect x="2" y="1" width="1" height="1" />
-                  <rect x="5" y="1" width="1" height="1" />
-                  <rect x="6" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="8" y="1" width="1" height="1" />
-                  <rect x="0" y="2" width="1" height="1" />
-                  <rect x="1" y="2" width="1" height="1" />
-                  <rect x="2" y="2" width="1" height="1" />
-                  <rect x="3" y="2" width="1" height="1" />
-                  <rect x="4" y="2" width="1" height="1" />
-                  <rect x="5" y="2" width="1" height="1" />
-                  <rect x="6" y="2" width="1" height="1" />
-                  <rect x="7" y="2" width="1" height="1" />
-                  <rect x="8" y="2" width="1" height="1" />
-                  <rect x="3" y="3" width="1" height="1" />
-                  <rect x="4" y="3" width="1" height="1" />
-                  <rect x="5" y="3" width="1" height="1" />
-                  <rect x="6" y="3" width="1" height="1" />
-                  <rect x="5" y="4" width="1" height="1" />
-                  <rect x="5" y="5" width="1" height="1" />
-                  <rect x="8" y="5" width="1" height="1" />
-                  <rect x="0" y="6" width="1" height="1" />
-                  <rect x="1" y="6" width="1" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="6" y="6" width="1" height="1" />
-                  <rect x="7" y="6" width="1" height="1" />
-                  <rect x="8" y="6" width="1" height="1" />
-                  <rect x="0" y="7" width="1" height="1" />
-                  <rect x="1" y="7" width="1" height="1" />
-                  <rect x="2" y="7" width="1" height="1" />
-                  <rect x="6" y="7" width="1" height="1" />
-                  <rect x="7" y="7" width="1" height="1" />
-                  <rect x="8" y="7" width="1" height="1" />
-                  <rect x="0" y="8" width="1" height="1" />
-                  <rect x="1" y="8" width="1" height="1" />
-                  <rect x="2" y="8" width="1" height="1" />
-                  <rect x="8" y="8" width="1" height="1" />
-                </svg>
-                <small>
-                  {"M-3V6B9J"}
-                </small>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Absperrgitter"}
-                </b>
-                <small>
-                  {"Absperrung · 4 Stück"}
-                </small>
-                <span className="md-mtc-m">
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
-                      <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
-                    </svg>
-                    {"BS-007"}
-                  </i>
-                  <i>
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M12 6.5V12l3.5 2" />
-                    </svg>
-                    {"seit 28.10."}
-                  </i>
-                  <i className="md-due">
-                    <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
-                      <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
-                    </svg>
-                    {"zurück bis Fr., 13.11."}
-                  </i>
-                </span>
-                <span className="md-mtc-b">
-                  {"↩ Ins Lager zurückbringen"}
-                </span>
-              </span>
-            </button>
+            {mein.map((m) => { const a = artikelVon(m.artikelId); return (
+                <button key={m.artikelId + "|" + m.baustelle} className="md-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
+                  <span className="md-mtc-q">
+                    <span className="md-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
+                    <small>
+                      {a ? matArtikelCode(a) : ""}
+                    </small>
+                  </span>
+                  <span className="md-tx">
+                    <b>
+                      {m.name}
+                    </b>
+                    <small>
+                      {matKategorieLabel(m.kategorie) + " · " + m.menge + " " + ((a && a.einheit) || "Stück")}
+                    </small>
+                    <span className="md-mtc-m">
+                      <i>
+                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M3 21h18M5 21V8.5l7-4.5 7 4.5V21" />
+                          <path d="M9.5 21v-5h5v5M9 11h.01M15 11h.01" />
+                        </svg>
+                        {m.baustelle}
+                      </i>
+                      <i>
+                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9.5" />
+                          <path d="M12 6.5V12l3.5 2" />
+                        </svg>
+                        {"seit " + kurz(m.seit)}
+                      </i>
+                      {kartenPuces(m).map((pz) => <i key={pz.art} className={pz.art === "frist" ? "md-due" : "md-abh"}>
+                        <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
+                          <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
+                        </svg>
+                        {pz.text}
+                      </i>)}
+                    </span>
+                    <span className="md-mtc-b">
+                      {"↩ Ins Lager zurückbringen"}
+                    </span>
+                  </span>
+                </button>
+            ); })}
           </div>
         </section>
+        {verlauf.length > 0 && (
         <section className="md-card" id="mt-verl">
           <div className="md-sec-h">
             <h3>
-              {"Mein Verlauf (6)"}
+              {"Mein Verlauf (" + verlauf.length + ")"}
             </h3>
           </div>
           <div className="md-rows">
-            <button className="md-row" data-a="mtArt" data-v="M-8C4L7S">
-              <span className="md-ri md-g">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="4.5" rx="1" />
-                  <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Kabeltrommel 25 m · 1 Stück"}
-                </b>
-                <small>
-                  {"Do., 05.11. 09:10 · BS-021 · Prüfer: MA-5 · neues Foto"}
-                </small>
-              </span>
-              <span className="md-mst md-g">
-                {"Rückgabe akzeptiert"}
-              </span>
-            </button>
-            <button className="md-row" data-a="mtArt" data-v="M-8C4L7S">
-              <span className="md-ri md-r">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="4.5" rx="1" />
-                  <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Kabeltrommel 25 m · 1 Stück"}
-                </b>
-                <small>
-                  {"Mi., 04.11. 15:40 · BS-021 · Prüfer: MA-5 · Foto unscharf, bitte erneut senden"}
-                </small>
-              </span>
-              <span className="md-mst md-r">
-                {"Rückgabe abgelehnt"}
-              </span>
-            </button>
-            <button className="md-row" data-a="mtArt" data-v="M-3V6B9J">
-              <span className="md-ri md-g">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="4.5" rx="1" />
-                  <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Absperrgitter · 8 Stück"}
-                </b>
-                <small>
-                  {"Di., 03.11. 16:10 · BS-021 · Prüfer: MA-5"}
-                </small>
-              </span>
-              <span className="md-mst md-g">
-                {"Rückgabe akzeptiert"}
-              </span>
-            </button>
-            <button className="md-row" data-a="mtArt" data-v="M-2R8T5Z">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 3 10.5 13.5" />
-                  <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Funkgerät · 1 Stück"}
-                </b>
-                <small>
-                  {"Fr., 06.11. 06:40 · BS-014"}
-                </small>
-              </span>
-              <span className="md-mst">
-                {"mitgenommen"}
-              </span>
-            </button>
-            <button className="md-row" data-a="mtArt" data-v="M-4F7K2Q">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 3 10.5 13.5" />
-                  <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Handlampe · 2 Stück"}
-                </b>
-                <small>
-                  {"Mo., 02.11. 06:20 · BS-014"}
-                </small>
-              </span>
-              <span className="md-mst">
-                {"mitgenommen"}
-              </span>
-            </button>
-            <button className="md-row" data-a="mtArt" data-v="M-9P3W1X">
-              <span className="md-ri md-b">
-                <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 3 10.5 13.5" />
-                  <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
-                </svg>
-              </span>
-              <span className="md-tx">
-                <b>
-                  {"Signalhorn · 1 Stück"}
-                </b>
-                <small>
-                  {"Mo., 02.11. 06:20 · BS-014"}
-                </small>
-              </span>
-              <span className="md-mst">
-                {"mitgenommen"}
-              </span>
-            </button>
+            {verlauf.map((x) => { const a = artikelVon(x.artikelId); return (
+                <button key={x.id} className="md-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: x.artikelId })}>
+                  <span className={"md-ri " + (x.typ === "ausgabe" ? "md-b" : x.status === "abgelehnt" ? "md-r" : "md-g")}>
+                    {x.typ === "ausgabe" ? <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 3 10.5 13.5" />
+                      <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
+                    </svg> : <svg className="md-i" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="4.5" rx="1" />
+                      <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4" />
+                    </svg>}
+                  </span>
+                  <span className="md-tx">
+                    <b>
+                      {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
+                    </b>
+                    <small>
+                      {berlinZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
+                    </small>
+                  </span>
+                  <span className={"md-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "md-g" : x.status === "abgelehnt" ? "md-r" : "md-o") : x.typ === "rueckgabe" ? "md-g" : "")}>
+                    {x.typ === "rueckgabe" ? (x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht") : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "Rückgabe akzeptiert" : x.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung") : "mitgenommen"}
+                  </span>
+                </button>
+            ); })}
           </div>
         </section>
+        )}
         <div style={{ height: "6px" }} />
       </div>
     </div>

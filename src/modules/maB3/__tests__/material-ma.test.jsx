@@ -1,0 +1,46 @@
+// B3 · MaterialMa : l'écran converti lit les données réelles (useMaterial), pas la démo de la maquette.
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+
+let MAT = { laedt: false, inventar: [], bewegungen: [], rueckgaben: [] };
+vi.mock("../../material/hooks.js", () => ({ useMaterial: () => MAT }));
+vi.mock("../../material/components/MaterialMaBereich.jsx", () => ({ default: () => null }));
+vi.mock("../../ma-design/ma-stil.js", () => ({}));
+
+import MaterialMa from "../MaterialMa.jsx";
+
+const MANN = "Dorian Hellmann";
+const ts = new Date(Date.now() - 3 * 864e5).toISOString();
+const lampe = { id: "a1", name: "Handlampe", kategorie: "beleuchtung", einheit: "Stück", bestand: 10 };
+const html = () => renderToStaticMarkup(<MaterialMa maName={MANN} maId="ma1" weeks={[]} toast={() => {}} />);
+
+describe("MaterialMa", () => {
+  it("sans donnée : aucun texte de démo de la maquette, compteurs à 0", () => {
+    MAT = { laedt: false, inventar: [], bewegungen: [], rueckgaben: [] };
+    const h = html();
+    for (const demo of ["Absperrbake", "Handlampe", "M-4F7K2Q", "Kabeltrommel", "Lager Süd"]) expect(h).not.toContain(demo);
+    expect(h).toContain("Mein Material");
+    expect(h).toContain("Teile bei dir");
+  });
+  it("2 Handlampen mitgenommen : carte « Noch bei mir (1) », 2 Teile, 1 Baustelle, une ligne de Verlauf", () => {
+    MAT = { laedt: false, inventar: [lampe], rueckgaben: [],
+      bewegungen: [{ id: "b1", artikelId: "a1", typ: "ausgabe", menge: 2, baustelle: "BS-014", empfaenger: MANN, empfaengerId: "ma1", wer: MANN, ts }] };
+    const h = html();
+    expect(h).toContain("Noch bei mir (1)");
+    expect(h).toContain("Handlampe");
+    expect(h).toContain("2 Stück");
+    expect(h).toContain("BS-014");
+    expect(h).toContain("Mein Verlauf (1)");
+    expect(h).toContain("mitgenommen");
+    expect(h).not.toContain("Übergabe am Einsatzort");
+  });
+  it("une remise au dépôt non confirmée : carte « Übergabe am Einsatzort bestätigen (1) » avec la note du Lager", () => {
+    MAT = { laedt: false, inventar: [lampe], rueckgaben: [],
+      bewegungen: [{ id: "b2", artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BS-021", empfaenger: MANN, empfaengerId: "ma1", wer: "Lager", uebergabeArt: "depot", notiz: "Liegt am Tor", zustand: "einsatzbereit", ts }] };
+    const h = html();
+    expect(h).toContain("Übergabe am Einsatzort bestätigen (1)");
+    expect(h).toContain("Liegt am Tor");
+    expect(h).toContain("Handlampe · 4 Stück");
+    expect(h).not.toContain("Liegen auf LKW 7");
+  });
+});
