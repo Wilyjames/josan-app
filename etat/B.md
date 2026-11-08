@@ -1082,3 +1082,10 @@
 - Tête reds dc18127329 REJETÉE (M-1, Einzelstück 10 global) ; ⑥ accepté. B.ma3 : PRO_DATEI + ⑥ calqué sur KOMM.
 - Jetons accordés par A : B2 L19914-19919 ; B3 L20023/L20043/L21494.
 - Team MA = module propre de B1-r (mx-team-*, jetons MA), PAS TEAM_CSS : consignes de B1-r et B2 corrigées.
+
+## 04:05Z
+- STAGING 3b406fa50c (A) : 210000, 220300, 220400, 240000-240400 et Nachweis. Prod en attente de Wilfrid.
+- ⚠ 240400 est en staging SANS 250300 (condition de C.aud-droits). URGENT à A (3h4d) : pas de prod avant 250300. B.ma2 fusionne 3b406fa50c (conflit manifest seulement).
+- 260100 ACCEPTÉ (hr7h), pose après 250300. B.k7-r fusionne 3b406fa50c.
+- Style MA = 6f72c5f69e + c716bb694a (reset sous :where), diffusé à B1-r, B2, B3.
+- B2 RENDU 19e2fd863e → C.rel-css + A. B.dispo : jeton App.jsx + styles.js demandé, lignes vidées, invariants tenus.
