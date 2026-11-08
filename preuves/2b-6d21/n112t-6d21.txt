@@ -1,0 +1,3 @@
+320 112 284x46 hit ... tap bas→ 112 | croix 34x44 tap +20px → feuille fermée: true
+390 112 354x46 hit ... tap bas→ 112 | croix 34x44 tap +20px → feuille fermée: true
+768 112 732x46 hit ... tap bas→ 112 | croix 44x44 tap +20px → feuille fermée: true
