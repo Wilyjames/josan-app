@@ -179,3 +179,26 @@ Suites larges utilisées pour P1, P3 et P6 : modules maHeute, ma-design, chat, a
 - TabBadges ✓, gesten ③ sur le fond ✓, HeuteHeld, MaFuerDich et ChatStatus ✓, portail MaKopfSlot ✓.
 - `.mc-frist` est défini (maHeute/stil.js:26, MA_CABLAGE_CSS) ; klassen ne relève plus que 0 absence (base : 1) et aucune exception n'a été ajoutée. Le seul changement du banc klassen, MQ2_CSS (feuille réelle de 2b), est légitime. schrift : 0 fautif (base : 34), 10/10 vert.
 - Invariants 22520 / 1901 / 21440 ✓. ESLint à 0 sur les fichiers touchés (AM depuis fe35). seed-prod-banc : SEED ABSENT (code 0).
+
+## 1b 578e013dab (= 10789 + semis paletteUnterschriften.demoData.js) — C.rel-cets 08.11 ~13:45Z — MJ2 gate-sweep LEVÉ ; 1b reste REJETÉ (MJ1 ⑨ ×3)
+
+Contrôle STRICT (hqw7) :
+- (a) **C'est un vrai semis.**
+  - paletteUnterschriften.demoData.js n'est importé que par palette.demodata.js, lui-même chargé seulement par demoWeltOktober.js (SCHRITTE).
+  - Son `seede` sort d'emblée si `!import.meta.env.DEV`.
+  - Dans le build de prod, le chunk palette.demodata fait 160 octets. Il ne contient ni « unterschreiben », ni le trait base64, ni « ohne Gabarit », et aucun chunk ne nomme andereUnterschreiben ou paletteUnterschriften.
+  - seed-prod-banc : exit 0. ✓
+- (b) **Le champ du banc est intact.** Les appelants « code » de `dokumentAblage.unterschreiben(` sont les mêmes qu'en 789859abbb : MaDokument.jsx et PhaseCSchirme.jsx. Il ne s'y ajoute que le semis. ✓
+- (c) **Mutants.**
+  - G1 : le fichier renommé en `paletteUnterschriften.js` (non-semis) fait passer gate-sweep au ROUGE ×3 ✓.
+  - G2c : un nouveau fichier de code `src/lib/demo/g2mutant.js` qui appelle la porte fait aussi passer au ROUGE ×3 ✓.
+  - Note : G2b, un appel via l'alias `dokumentAblage as __dA` dans logic.js, reste VERT. C'est une limite de détection de `rufer` (alias), pas imputable à 1b ; je la signale pour le lot du filtre de B.
+- (d) W1 et W3 passent au ROUGE sur 578e ✓.
+- gate-sweep : 40/40 et palette-demodata 2/2 au vert. ESLint 0 sur les 2 fichiers.
+
+Le diagnostic d'A est confirmé : le filtre W0 (`gate-sweep.mjs:2971`, `(saat|demoData|demoWeltRest|global)\.js$`) est sensible à la casse, si bien que `palette.demodata.js` comptait comme du code et déclenchait la tolérance W0. La dette de banc revient au lot B : filtre insensible à la casse, mutant, et alias.
+
+Dus (x5in), inchangés :
+- MJ1 ⑨ ×3 (FuerDichPlatz, SchichtFahrgemeinschaft, MaGesendet) ;
+- m1 (l.435) ;
+- m2 (M13).
