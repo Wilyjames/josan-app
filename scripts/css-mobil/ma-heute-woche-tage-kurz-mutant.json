@@ -1,0 +1,435 @@
+{
+ "mutant": true,
+ "kurz": "raccourci background remis",
+ "tailles": {
+  "320x568": {
+   "R": [
+    {
+     "art": "clip",
+     "i": 0,
+     "clip": "border-box",
+     "heute": true
+    },
+    {
+     "art": "ueber-karte",
+     "i": 0,
+     "l": 6,
+     "r": 50,
+     "k": [
+      16,
+      304
+     ]
+    },
+    {
+     "art": "clip",
+     "i": 1,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 1,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 2,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 2,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 3,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 3,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 4,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 4,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 5,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 5,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 6,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 6,
+     "luecke": 0
+    },
+    {
+     "art": "ueber-karte",
+     "i": 6,
+     "l": 270,
+     "r": 314,
+     "k": [
+      16,
+      304
+     ]
+    }
+   ],
+   "luecken": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "zellen": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44
+   ],
+   "pillen": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ]
+  },
+  "360x740": {
+   "R": [
+    {
+     "art": "clip",
+     "i": 0,
+     "clip": "border-box",
+     "heute": true
+    },
+    {
+     "art": "clip",
+     "i": 1,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 1,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 2,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 2,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 3,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 3,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 4,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 4,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 5,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 5,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 6,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 6,
+     "luecke": 0
+    }
+   ],
+   "luecken": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "zellen": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44
+   ],
+   "pillen": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+   ]
+  },
+  "390x844": {
+   "R": [
+    {
+     "art": "clip",
+     "i": 0,
+     "clip": "border-box",
+     "heute": true
+    },
+    {
+     "art": "clip",
+     "i": 1,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 1,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 2,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 2,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 3,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 3,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 4,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 4,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 5,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 5,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 6,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 6,
+     "luecke": 0
+    }
+   ],
+   "luecken": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "zellen": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "pillen": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ]
+  },
+  "430x932": {
+   "R": [
+    {
+     "art": "clip",
+     "i": 0,
+     "clip": "border-box",
+     "heute": true
+    },
+    {
+     "art": "clip",
+     "i": 1,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 1,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 2,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 2,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 3,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 3,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 4,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 4,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 5,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 5,
+     "luecke": 0
+    },
+    {
+     "art": "clip",
+     "i": 6,
+     "clip": "border-box",
+     "heute": false
+    },
+    {
+     "art": "kleben",
+     "i": 6,
+     "luecke": 0
+    }
+   ],
+   "luecken": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "zellen": [
+    53.7,
+    53.7,
+    53.7,
+    53.7,
+    53.7,
+    53.7,
+    53.7
+   ],
+   "pillen": [
+    47.7,
+    47.7,
+    47.7,
+    47.7,
+    47.7,
+    47.7,
+    47.7
+   ]
+  }
+ },
+ "rot": 54
+}

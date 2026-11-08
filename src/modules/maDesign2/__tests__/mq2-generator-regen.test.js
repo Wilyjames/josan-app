@@ -57,9 +57,9 @@ describe("MA-DESIGN-2b · la coque régénérée porte les corrections 2b (gén�
     expect(GEN_SRC).toMatch(SCHLEIFE);
     expect(OHNE_BLOCK).not.toBe(GEN_SRC);
     const paare = new Function(`return ${/const ZWEI_B = (\[[\s\S]*?\]\]);/.exec(GEN_SRC)[1]}`)();
-    expect(paare).toHaveLength(4);
+    expect(paare).toHaveLength(5);
     for (const [, neu] of paare) expect(COQUE.split(neu).length).toBeGreaterThanOrEqual(2);
-    for (const [alt] of [paare[0], paare[2], paare[3]]) expect(COQUE).not.toContain(alt);
+    for (const [alt] of paare) expect(COQUE).not.toContain(alt);
     expect(zeile(COQUE, 141)).toContain("--mxw-e:max(");
     expect(zeile(COQUE, 184)).toContain(".maapp .mx-sh-h .mx-x::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel))");
     expect(zeile(COQUE, 531)).toContain(".maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel))");
