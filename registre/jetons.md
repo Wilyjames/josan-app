@@ -128,3 +128,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 13:25Z KOMM-10 (KommTeam.jsx) : L194 bouton Anhang de la bande des types → setAttMenue si onAnforderung, sur place, sans ligne ajoutée (MJ-E8L).
 - 13:27Z 2b : scripts/maquette/palette-zu-modul.cjs, AJOUT après L362 (L363-368 et suivantes du même bloc : jours 44 + croix .mx-x 44), arrêt si la palette change ; sortie ma-app.js L184 sur place (croix). 1b prévenu.
 - 13:38Z 1b App.jsx, remplacements purs sur place (22520 lignes inchangées) : L962 `const vor=grussVorname(name);` ; L71 import de MaHeuteTor + `import { grussVorname } from "../modules/ma-design/kopfLogik.js";` sur la même ligne. Vaut aussi pour le salut de la Dispo (même composant).
+- 13:44Z RATIFIÉ après coup : 2b ma-app.js L531 (.mx-ib0, vraie croix des feuilles de 1b) sur place, dans le bloc ZWEI_B du générateur (après L362, 8 lignes).
