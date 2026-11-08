@@ -17,6 +17,7 @@ import Blatt from "./Blatt.jsx";
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import MeineAnfragen from "../kraftstoff/components/MeineAnfragen.jsx";
+import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
 const tagKurz = (a) => {

@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { useBuero } from "./useBuero.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
-import { meinMaterial, meinVerlauf, matArtikelCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../material/logic.js";
+import { meinMaterial, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../material/logic.js";
 import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../material/rueckgabeTuer.js";
 import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
@@ -17,6 +17,7 @@ import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
+import "./ma-b3.css";
 
 // « Do., 05.11. 09:10 » (maquette) : jour abrégé + date + heure de Berlin.
 const wochenZeit = (iso) => { const d = iso ? new Date(iso) : null; if (!d || isNaN(d.getTime())) return "";
@@ -64,6 +65,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
     .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle)))
     // Prüfergebnisse (Rückgabe akzeptiert / abgelehnt) zuerst, dann die Bewegungen — jeweils neueste zuerst (material.png)
     .map((x, i) => [x, i]).sort(([a, i], [b, j]) => (b.typ === "pruefung") - (a.typ === "pruefung") || i - j).map(([x]) => x), [bewegungen, rueckgaben, maId, maName, uebergaben]);
+  // Einzel-QR : hält die Person genau EINE nummerierte Einheit dieser Position, trägt die Karte « M-XXXXXX-007 » (matEinheitCode, Autorität des Etiketts).
+  const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && b.baustelle === m.baustelle
+    && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase()).map((b) => Number(b.einheitNr))); return nrn.size === 1 ? [...nrn][0] : null; };
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>
@@ -251,7 +255,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   <span className="mx-mtc-q">
                     <span className="mx-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
                     <small>
-                      {a ? matArtikelCode(a) : ""}
+                      {a ? matEinheitCode(a, einheitVon(m)) : ""}
                     </small>
                   </span>
                   <span className="mx-tx">

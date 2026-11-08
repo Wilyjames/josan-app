@@ -9,3 +9,5 @@ Branche `claude/ma-design-b3`, base `coord/hotfix-accueil @ d74040e7a0`. Montage
 
 ## Manque serveur
 (à remplir après la carte)
+
+- B3-r2 (08.11) : CSS à la main déplacé de ma-app.js (identique à la coque 50680e65f6) vers maB3/ma-b3.css, jetons --sp/--mx-ziel ; m1 mutant sur la SOURCE ; semis : QR figés, Schätzung 1 Fahrt 152 km. OUVERT : Verlauf 7→6 (la ligne Absperrgitter 4 St. est aussi la source de la position « Noch bei mir »).

@@ -58,9 +58,15 @@ export async function seedMaterial() {
   const raus = (a, menge, baustelle, extra = {}) => materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", menge, baustelle, wer: NAME, empfaenger: NAME, empfaengerId: MA, ...extra });
   const lampe = await art("Handlampe", "werkzeug", "Beleuchtung"), horn = await art("Signalhorn", "signalmittel", "Warnmittel"), funk = await art("Funkgerät", "sonstiges", "Kommunikation");
   const gitter = await art("Absperrgitter", "absperrung", "Absperrung"), kabel = await art("Kabeltrommel 25 m", "werkzeug", "Werkzeug & Geräte"), bake = await art("Absperrbake", "absperrung", "Absperrung");
+  { // Les codes d'étiquette de l'image (material.png), FIGÉS : sans cela M-xxxxxx se tire de l'id (aléatoire) à chaque chargement.
+    const { sGet: lies, sSet: schreibe } = await import("../../lib/storage.js"); const { MATERIAL_KEY } = await import("../material/repository.js");
+    const FIX = { [lampe.id]: "4F7K2Q", [horn.id]: "9P3W1X", [funk.id]: "2R8T5Z", [gitter.id]: "3V6B9J", [bake.id]: "7C4D9E", [kabel.id]: "6N2M8S" };
+    const M = await lies(MATERIAL_KEY, null);
+    await schreibe(MATERIAL_KEY, { ...M, inventar: (M.inventar || []).map((a) => (FIX[a.id] ? { ...a, qrKennung: FIX[a.id] } : a)) });
+  }
   // Daten wie auf material.png : Handlampe / Signalhorn Mo. 02.11. 06:20, Funkgerät Fr. 06.11. 06:40, Absperrgitter seit 28.10. mit Rückgabe bis Fr. 13.11.
   await mitUhr("2026-11-02T05:20:00Z", async () => { await raus(lampe, 2, "BS-014"); await raus(horn, 1, "BS-014"); });
-  await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014"));
+  await mitUhr("2026-11-06T05:40:00Z", () => raus(funk, 1, "BS-014", { einheitNr: 7 }))   // « M-2R8T5Z-007 » : Einzel-QR Nr. 7;
   await mitUhr("2026-10-28T08:00:00Z", () => raus(gitter, 4, "BS-007", { rueckgabeBis: "2026-11-13T12:00:00Z" }));
   for (const [ok, grund] of [[true, "neues Foto"], [false, "Foto unscharf, bitte erneut senden"]]) {
     const wann = ok ? "2026-11-05T08:10:00Z" : "2026-11-04T14:40:00Z";   // Do. 05.11. 09:10 / Mi. 04.11. 15:40 (Berlin)
@@ -128,6 +134,8 @@ export async function seedWoche() {
 }
 
 
+// Les adresses telles que le plan KW 46 du monde palette les porte (maDesign2/seedPalette.plan.js).
+const WELT_START = "Depot Nord, Halle 2", WELT_BAU = "Hafenstraße 3";
 export const BAU_PALETTE = "Hafenblock 3, 67059 Ludwigshafen";
 export const MA_PALETTE = MA;
 
@@ -143,7 +151,8 @@ export async function seedAlles() {
   await seedTank(); await seedMaterial();
   const { matrixSchreiben, MATRIX_ART } = await import("../einsatzsteuerung/logic.js");
   const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
-  await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU_PALETTE }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
+  // La Fahrt de la semaine (Mi. 11.11., BS-021, plan.png « Du fährst ») : la paire du MONDE (départ de MA-13 → adresse du chantier du plan), 76 km aller.
+  await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: WELT_START, nach: WELT_BAU }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });
   const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
   const { FUHRPARK_KEY } = await import("../fuhrpark/repository.js");
   const fz = await fuhrparkRepository.speichern({ kennzeichen: "XX-JB 107", name: "VW Crafter", typ: "auto", verbrauch: 9.5, rolle: "master" });
