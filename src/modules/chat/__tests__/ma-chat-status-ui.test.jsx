@@ -71,7 +71,9 @@ describe("statut MA · écran", () => {
     expect(da).toContain("🚗 Unterwegs");
     expect(da).toContain("Ändern");
     const nur = renderToStaticMarkup(<MeinStatus tt={tt} nurLesen anfang={{ emoji: "🚗", text: "Unterwegs", bis: null }} />);
-    expect(nur).toContain("🚗 Unterwegs");
+    // 08.11.2026 · MJ-V1 (C.rel-dt is3x) : en vue empruntée, le statut serait celui du compte connecté —
+    // le bloc ne se rend plus (banc ma-chat-viewas-ui ①, repo espion).
+    expect(nur).toBe("");
     expect(nur).not.toContain("Ändern");
   });
 

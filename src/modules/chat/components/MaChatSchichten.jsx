@@ -381,7 +381,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
-  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name,
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [umfrageNeu, setUmfrageNeu] = useState(false);
   const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même

@@ -33,7 +33,11 @@ const messen = ({ vw, vh }) => {
   const gridZwei = vw >= 1100;   // ab 1100 px bleibt die Zwei-Spalten-Grid von maPlanFein : keine Reihenfolgeregel
   const ordnung = gridZwei || (kopf.compareDocumentPosition(a) & 4 && !!liste && getComputedStyle(a).order === "1" && getComputedStyle(kopf).order === "0");
   const hoeher = gridZwei || (kopf.getBoundingClientRect().top < r.top && r.top < liste.getBoundingClientRect().top + de.scrollTop + 1e6);
-  return { da: true, sombre, ueber: de.scrollWidth - de.clientWidth, rechts: r.right > vw + 1 || r.left < -1, verdeckt, abgeschnitten, ordnung: !!ordnung, hoeher: !!hoeher };
+  // Mutantentest (C.rel-cets 1luu) : die Regel des dunklen Bandes zeigt sich im Browser. --navy ist ein VERLAUF : backgroundImage lesen.
+  // Fehlt der Zustand im Demo-Konto, wird er künstlich gesetzt (Klasse « bestaetigen ») — nur um die Regel zu messen.
+  if (z && !sombre) z.classList.add("bestaetigen");
+  const fond = vw >= 1100 || (!!z && getComputedStyle(a).backgroundImage !== "none" && /gradient/.test(getComputedStyle(a).backgroundImage));
+  return { da: true, sombre, fond, ueber: de.scrollWidth - de.clientWidth, rechts: r.right > vw + 1 || r.left < -1, verdeckt, abgeschnitten, ordnung: !!ordnung, hoeher: !!hoeher };
 };
 
 const b = await chromium.launch(); const out = [];
@@ -54,6 +58,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = out.filter((r) => !r.da || !r.sombre || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.abgeschnitten > 0 || !r.ordnung);
+const schlecht = out.filter((r) => !r.da || !r.fond || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.abgeschnitten > 0 || !r.ordnung);
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
