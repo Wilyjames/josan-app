@@ -105,6 +105,20 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-fld :is(.mx-q-datum,.mx-q-zeit):has(input[readonly]){background:var(--grund);outline:calc(var(--sp-1) * 3 / 8) dashed var(--linie);outline-offset:calc(var(--sp-1) * -3 / 8)}
 /* 2c (inventaire n°24) : « Datei wählen & hochladen » tient sur une ligne à 390 (le libellé ne se replie pas)… */
 .maapp .mx-q-einzeilig{white-space:nowrap}
+/* 2c (A 17:41Z, porte bureau du Plan 7,43 % → < 5) : le Plan au bureau comme dk-plan.png. « .maapp:has(.mx-side) » = le bureau
+   (la barre latérale n'existe qu'à ≥ 1024 px) ; le téléphone ne bouge pas.
+   · colonnes 1,3 : 1 (dk-plan : 547 / 421 CSS ; la coque partagée garde 1,25 : 1 pour les autres écrans) ;
+   · Ablehnen / Noch unsicher / Bestätigen : la grille 1 : 1 : 1,35 de la maquette (la rangée flexible de 2b reste au téléphone) ;
+   · la colonne détail : 14 de marge comme la carte de la maquette (au lieu des 22 latéraux des feuilles), le pied y colle ;
+   · PSA : icône et marge plus serrées, les libellés tiennent sur trois lignes comme l'image. */
+.maapp:has(.mx-side) .mx-page.mx-q-plan{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sc-a{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:calc(var(--sp-1) * 1.5);padding:0 calc(var(--sp-2) + var(--sp-1) / 2) calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-4)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sc-a .mx-sa{min-width:0;padding:0 calc(var(--sp-1) * 1.5);gap:calc(var(--sp-1) * 1.5);font-size:var(--mx-fs-md)}
+.maapp:has(.mx-side) .mx-q-plan .mx-card>.mx-sd-in{padding:calc(var(--sp-3) + var(--sp-1) / 2) calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-1)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button{padding:calc(var(--sp-1) * 1.5);gap:var(--sp-1)}
+.maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
+/* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
+.maapp a.mx-mini{color:var(--tinte);text-decoration:none}
 /* 2c (recette APRÈS-A) : le nom d'un bouton-icône aussi en TEXTE, masqué à l'œil (flèches de semaine du Plan) — la
    recette et les lecteurs le trouvent ; le dessin ne bouge pas. */
 .maapp .mx-q-sr{position:absolute;inline-size:0;block-size:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
