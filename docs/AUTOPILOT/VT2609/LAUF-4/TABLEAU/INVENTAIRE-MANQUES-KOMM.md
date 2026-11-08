@@ -52,14 +52,13 @@ Propriétaire probable :
 - A = pose ou décision de A ;
 - C = relecture.
 
-### B — bloquants (16)
+### B — bloquants (15)
 | # | Rubrique | Manque | Preuve | Propriétaire |
 |---|---|---|---|---|
 | B1 | Tout Team (réel) | **Serveur KOMM pas en prod.** Les migrations 260500, 260600, 260700, 260800, 260900, 260950, 260960 et 260970 sont absentes de prod. En prod, le client se tait (repli `leise`) : pas de carte Erinnerung/Frage/Aufgabe dans Ganzes Team, pas d'Alle typé (Erinnerung, Dringend), pas de réactions sur Alle, ni rôle de l'auteur, ni coches de lecture, ni non-lus ni auteur des groupes, ni statut Info, ni « erledigt » de groupe. | manifest-abweichungen.json `ausstehend` ; kommServer.js:26-37 | A (pose) |
 | B2 | Tout Team (réel) | **Client KOMM pas en prod ni sur hotfix** : claude/komm-design n'est pas fusionnée dans coord/hotfix-accueil. Ordre : 260700 avant le client (sinon ✅ refusé par la CHECK à 6). | git merge-base ; C.aud-droits 6qqr | A (train) |
-| B3 | Staging | La file de staging d'A (etat/A.md) nomme 260500, 600, 950, 700 et 970, **mais pas 260800 (rôle), 260900 (leser) ni 260960 (statut)**. Le brief dit « 260500–260970 en staging ». À vérifier : sinon le rôle de l'auteur, les coches de lecture et Info restent vides en staging. | etat/A.md § File de staging | A |
-| B4 | Postfach | **Bouton « ⋮ Aktionen » absent** (en-tête MA-13). Dans la palette, il ouvre : Check-in-Protokoll + « Check-in korrigieren », « ☎ Abwesenheit erfassen », « 📨 Dokument anfordern », « ＋ Schulung ». **Aucune RPC** de correction de check-in, de saisie d'absence par le bureau ni de Schulung dans supabase/migrations. | dk/ph-postfach (zoom-dk-postfach.jpg) ; team-app.html:2000-2045 | K7 + SB |
-| B5 | Einstellungen | « Markierte Nachrichten » est **mort** (`disabled`, « Bald verfügbar »). Pas de table ni de RPC de messages marqués. | KommRubriken.jsx:153 | K7 + SB |
+| B4 | Postfach | (lot serveur B ouvert par A) **Bouton « ⋮ Aktionen » absent** (en-tête MA-13). Dans la palette, il ouvre : Check-in-Protokoll + « Check-in korrigieren », « ☎ Abwesenheit erfassen », « 📨 Dokument anfordern », « ＋ Schulung ». **Aucune RPC** de correction de check-in, de saisie d'absence par le bureau ni de Schulung dans supabase/migrations. | dk/ph-postfach (zoom-dk-postfach.jpg) ; team-app.html:2000-2045 | K7 + SB |
+| B5 | Einstellungen | (lot serveur B ouvert par A) « Markierte Nachrichten » est **mort** (`disabled`, « Bald verfügbar »). Pas de table ni de RPC de messages marqués. | KommRubriken.jsx:153 | K7 + SB |
 | B6 | Chat ouvert (dk+ph) | 🔍 « Suchen » de l'en-tête du fil : **mort**, aucun onClick. | KommTeam.jsx:147 | K7 |
 | B7 | Chat ouvert (dk+ph) | ⋮ « Menü » de l'en-tête du fil : **mort**, aucun onClick. La palette y met Stumm, Archiv, Gruppe… | KommTeam.jsx:148 ; team-app.html `headMenu` | K7 |
 | B8 | Chats | ⋮ « Menü » de la liste : **mort**, aucun onClick. Palette : `leftMenu`, dont « Alle gelesen ». | KommTeam.jsx:661 | K7 |
@@ -72,10 +71,9 @@ Propriétaire probable :
 | B15 | Charte | Verdict C.rel-cets rro8 sur la tête 4 : **REJETÉ** (MAJEUR-1). kommRahmen.css est hors du banc klassen (7 classes). `.qreact` n'est défini nulle part. `team.js:282 font-size:64px` sans jeton. La tête 5 n'est pas encore jugée (DEMANDE 10:11). `.qreact` est toujours sans définition dans l'assemblage. | bus rro8 ; team.js:282 | K7 (C juge) |
 | B16 | Prod (hors KOMM) | 13 autres migrations en attente de prod : voir § Migrations. | manifest | A |
 
-### E — beauté, écarts visibles contre l'image (20)
+### E — beauté, écarts visibles contre l'image (18)
 | # | Rubrique | Écart | Preuve | Propriétaire |
 |---|---|---|---|---|
-| E1 | Postfach | Le sélecteur « Angemeldet als » est un `<select>` avec chevron dans l'image ; dans l'app, une pastille sans chevron. **À décider (A)** : en réel, le rôle ne se change pas ici. | zoom-dk-postfach.jpg | K7 / A |
 | E2 | Postfach | Texte : il manque « Die Glocke läutet nur bei der zuständigen Abteilung (bei dir: Geschäftsführung). » | team-app.html:1731 | K7 |
 | E3 | Postfach | En-tête de la personne : l'image a « MA-13 / Sakra » (sa fonction), l'app « MA-13 / 3 ungelesen ». | zoom-dk-postfach.jpg | K7 |
 | E4 | Postfach | Lignes : l'image n'a ni pastille non lue ni heure dorée. L'app (seed) montre 1 / 1 / 1 et des heures dorées. Le Posteingang de l'image a une icône boîte, l'app « PO ». Couleurs des avatars d'Abteilung : l'image a bleu, orange, violet, bleu, brun, rouge et teal ; l'app des pastels rosés. Il manque 1 ligne sous Fuhrpark. | idem | K7 (seed + couleurs) |
@@ -94,7 +92,6 @@ Propriétaire probable :
 | E17 | Einstellungen | Pastilles de fond plus pâles que l'image, aucune cochée. | zoom-pe.jpg | K7 |
 | E18 | Profil | Taille des textes « Dein Name » et des droits un cran au-dessus de l'image. | zoom-pe.jpg | K7 |
 | E20 | Sombre | Avatars-icônes pâles en sombre : Alle Mitarbeiter et Eingänge (bleu lavé, icône blanche), badges de type des Anträge (rose sur rose) ; contraste faible. Pas d'image sombre de la palette : à juger à l'œil. | sombre-1440-chats_390-antraege.jpg | K7 |
-| E19 | Cloche | L'image dit 11 sur dk-anforderungen, dk-profil et ph-anforderungen, mais 10 ailleurs. L'app dit 10 partout. **La palette se contredit** : à trancher par A, la consigne disait « cloche 9 ». | porte-* | A |
 
 ### D — dette (8)
 | # | Lieu | Dette | Preuve | Propriétaire |
@@ -121,7 +118,7 @@ Propriétaire probable :
 
 ---
 
-## Fonctions du prototype hors images (à décider par A : sont-elles dans le périmètre ?)
+## Hors périmètre (décision A 09:27Z), à proposer à Wilfrid
 L'INTÉGRATION dit : « seule la palette est livrée, pas le prototype ». Le prototype team-app.html a pourtant des gestes absents du client KOMM :
 - Antworten (reply) et Bearbeiten ;
 - Löschen (`delAll`) ;
@@ -136,7 +133,7 @@ L'INTÉGRATION dit : « seule la palette est livrée, pas le prototype ». Le pr
 - `dokUnklar` ;
 - Verweis-Sprung `openRef`.
 
-Non comptés dans le tableau ; à confirmer par A.
+Non comptés dans le tableau.
 
 ## Écarts tolérés par A (cités à part, pas des manques)
 - « Alle Schirme » : bouton de recherche de la coque, icône seule.
@@ -147,6 +144,8 @@ Non comptés dans le tableau ; à confirmer par A.
 - Ordre du menu Dispo et navigation de la coque dk-cockpit : Lohn & Gehalt, onglet Anträge, compteurs réels, cloche 99+ / 10.
 - Compteur non lus du fil BS-014 = 3.
 - Cibles tactiles de 44 px.
+- E1 (décision A 09:27Z) : Postfach « Angemeldet als » en pastille sans chevron. En réel, le rôle ne se change pas ici ; un faux <select> serait un contrôle mort.
+- E19 (décision A 09:27Z) : la cloche montre le vrai compteur ; la palette se contredit (10 / 11).
 
 ## Sombre / largeurs
 - team-taps vert de 320 à 1920, portrait et paysage. Aucun rognage ni chevauchement mesuré.
@@ -160,16 +159,16 @@ Non comptés dans le tableau ; à confirmer par A.
 - **C.rel-css** : K1–K5 + sombre sur la tête 5 (DEMANDE 10:11).
 - **C.rel-dt** : MJ-K2b + fil sur la tête 5 (DEMANDE 10:11).
 - **C.aud-droits** : tête 5 ACCEPTÉE (6qqr, 10:13). Aucun droit changé ; ✅ = CHECK 260700.
-- **Condition uug7** (C.rel-k4) : le visuel dk n'est valable qu'avec B.k7-s e/f/c/b/a/d posés + le banc de contrat. Il dépend de B1/B3.
+- **Condition uug7** (C.rel-k4) : le visuel dk n'est valable qu'avec B.k7-s e/f/c/b/a/d posés + le banc de contrat. Il dépend de B1 (prod) ; staging fait.
 - **B.k7-s** : MANQUES a–g + xq1a livrés et acceptés (260500–260970). Restent à la pose (A).
 - **B.k5** : 250900 v3 (L-lesbar, L-aktiv), sur coord/ma-heute-srv-k5, hors hotfix.
 - **B** : jetons --mx-fs-* (A1). Concerne MA, pas KOMM.
 
-## Questions pour A
-1. B3 : 260800, 260900 et 260960 sont-ils en staging ? La file d'etat/A.md ne les nomme pas.
-2. B4/B5 : Postfach › Aktionen et Markierte Nachrichten demandent du serveur neu (B). Faut-il ouvrir un lot ?
-3. E1 (sélecteur de rôle du Postfach) et E19 (cloche 10/11) : quelle cible ?
-4. Les fonctions du prototype hors images : dans le périmètre ou non ?
+## Réponses de A (09:27Z)
+1. 260800, 260900 et 260960 sont posés en staging depuis 09:06Z (fcb152fd5a, les 8 migrations 2605–2609). L'ancien B3 est retiré : etat/A.md était en retard.
+2. B4 (Postfach › Aktionen) et B5 (Markierte Nachrichten) : A ouvre un lot serveur chez B. KOMM-7 câblera le client ensuite.
+3. E1 et E19 deviennent des écarts tolérés (voir la section « Écarts tolérés »).
+4. Les fonctions du prototype hors images sont hors du périmètre actuel.
 
 ---
 
@@ -191,9 +190,9 @@ Prod = ed3ae15da2 (etat/A.md). La prod suivante attend une phrase explicite de W
 | 9 | 20261108260600 | team_alle_typisiert (c) | B.k7-s | paquet 1 ACCEPTÉ | staging | AVANT le client KOMM |
 | 10 | 20261108260950 | team_gruppen_liste (f) | B.k7-s | paquet 2 ACCEPTÉ (conditions g-liste-ma, f-table-grant levées) | staging | AVANT le client KOMM |
 | 11 | 20261108260700 | team_reaktion_alle (b) + ✅ (05354761be) | B.k7-s | ACCEPTÉ ; re-revue ✅ ACCEPTÉE (kpwh) | staging | **avant le client** (sinon ✅ → 22023) ; remplace la CHECK emoji |
-| 12 | 20261108260800 | team_alle_rolle (a) | B.k7-s | paquet 2 ACCEPTÉ | **absente de la file de staging d'A** (B3) | exige 260600 |
-| 13 | 20261108260900 | team_alle_leser (d) | B.k7-s | paquet 2 ACCEPTÉ | **absente de la file d'A** (B3) | exige 260800 |
-| 14 | 20261108260960 | dispo_status_lesen (g) | B.k7-s | ACCEPTÉ ; ⑤ ProfilPanel levée (b74046c7f4) | **absente de la file d'A** (B3) | après 150050 (en prod) |
+| 12 | 20261108260800 | team_alle_rolle (a) | B.k7-s | paquet 2 ACCEPTÉ | staging depuis 09:06Z (A) | exige 260600 |
+| 13 | 20261108260900 | team_alle_leser (d) | B.k7-s | paquet 2 ACCEPTÉ | staging depuis 09:06Z (A) | exige 260800 |
+| 14 | 20261108260960 | dispo_status_lesen (g) | B.k7-s | ACCEPTÉ ; ⑤ ProfilPanel levée (b74046c7f4) | staging depuis 09:06Z (A) | après 150050 (en prod) |
 | 15 | 20261108260970 | dispo_gruppe_erledigt (xq1a) | B.k7-s | ACCEPTÉ (« 260970 à numéroter », numéro gardé) | staging | après 260500 ; le bouton suit `erledigt` (pas de drapeau) |
 | — | client | claude/komm-design a9d52981cd | KOMM-7 | droits ACCEPTÉ ; k4/css/cets/dt en attente | pas sur hotfix | APRÈS 260700 (et 260500/600/950) |
 
