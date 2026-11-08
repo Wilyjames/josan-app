@@ -28,7 +28,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
-import { useTabbarHoehe } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
+import { useTabbarHoehe, fadenEndeZeigen } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
@@ -418,7 +418,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     el.click();
   };
   const endRef = useRef(null);
-  const eingabeRef = useTabbarHoehe();   // MJ-T2 : la saisie colle au-dessus de la barre fixe
+  const eingabeEl = useRef(null); const tabbarRef = useTabbarHoehe();   // MJ-T2 : la saisie se montre au-dessus de la barre fixe
+  const eingabeRef = useCallback((el) => { eingabeEl.current = el; tabbarRef(el); }, [tabbarRef]);
   const anzahl = konv.list.length;
 
   // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
@@ -426,7 +427,11 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   // serveur refuse la quittance (hors ligne, 401) — cet effet n'attend rien,
   // il doit donc absorber le rejet plutôt que de le laisser filer.
   useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[chat] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen]);
-  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
+  // 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : `endRef.scrollIntoView` défilait AUSSI la page,
+  // jusqu'à poser la fin du fil au ras du bas de l'écran — la rangée 🎤 📎 ➤ tombait alors sous la barre
+  // d'onglets fixe (1280×800) ou sous le bord. On défile la liste des bulles en elle-même, puis la page
+  // juste assez pour que la saisie entière tienne AU-DESSUS de la barre (scroll-margin = sa hauteur).
+  useEffect(() => { fadenEndeZeigen(endRef.current, eingabeEl.current); }, [anzahl, aktiv.konvId]);
 
   // 04.09.2026 — R6 · LES DEUX GESTES QUE LA PHRASE PROMETTAIT.
   // Le verdict du repository est LU (R16 ② : « ce retour n'était lu par

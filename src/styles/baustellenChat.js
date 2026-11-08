@@ -212,7 +212,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .ter-form-zeit .cst-label{flex:1 1 130px}
 /* 08.11.2026 · B.ma2 · MJ-T2 (C.rel-dt rjyy/ycwf) : la barre d'onglets du MA est fixe en bas et
    recouvrait, à l'ouverture du fil, la rangée 🎤 📎 ➤ (1280×800) ou la zone de texte (1024×768).
-   La saisie du chat MA colle juste au-dessus de la barre ; --ma-tabbar-h est mesurée par
-   useTabbarHoehe.js (0 si la barre n'est pas fixe). Fond plein : les bulles passent dessous. */
-.ma-chat-eingabe{position:sticky;bottom:var(--ma-tabbar-h,0px);z-index:5;background:var(--bg-page,var(--bg));padding-top:var(--sp-2);padding-bottom:var(--sp-2);scroll-margin-bottom:var(--ma-tabbar-h,0px)}
+   La saisie se montre au-dessus de la barre (fadenEndeZeigen, useTabbarHoehe.js) ; --ma-tabbar-h
+   (0 si la barre n'est pas fixe) sert aussi de marge quand le navigateur l'amène à l'écran (focus). */
+.ma-chat-eingabe{scroll-margin-bottom:calc(var(--ma-tabbar-h,0px) + var(--sp-2))}
 `;

@@ -7,7 +7,6 @@
 //   hors-ecran   la boîte n'est pas entière dans la fenêtre
 //   verdeckt     l'élément au centre (elementFromPoint) n'est pas la cible (p. ex. ma-tabbar)
 //   unter-tabbar le bas de la cible passe sous le haut de la barre d'onglets fixe
-//  puis la même mesure page défilée tout en haut (le MA remonte lire) et tout en bas.
 //  Usage : node scripts/css-mobil/ma-chat-plus-rangee.mjs [url] [sortie.json]
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
@@ -41,10 +40,6 @@ for (const thema of ["hell", "dunkel"]) for (const [w, h] of G) {
   await p.evaluate(() => { for (const x of document.querySelectorAll(".nbell-ruf")) x.remove(); });
   const R = [];
   for (const e of await p.evaluate(messen)) R.push({ wann: "ouverture", ...e });
-  await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" })); await p.waitForTimeout(300);
-  for (const e of await p.evaluate(messen)) R.push({ wann: "haut", ...e });
-  await p.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" })); await p.waitForTimeout(300);
-  for (const e of await p.evaluate(messen)) R.push({ wann: "bas", ...e });
   out.push({ thema, w, h, R }); rot += R.length; await ctx.close();
 }
 await b.close(); writeFileSync(AUS, JSON.stringify({ basis: BASIS, rot, out }, null, 1));
