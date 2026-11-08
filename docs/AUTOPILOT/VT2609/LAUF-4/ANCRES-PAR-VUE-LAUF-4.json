@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-08T02:35:19.564Z",
+ "erzeugtAm": "2026-11-08T05:49:20.911Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3243,
+  "ancresDansLeCode": 3253,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -21512,77 +21512,87 @@
    {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 237
+    "zeile": 240
    },
    {
     "anker": "ma-chat.anhaengen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 776
+    "zeile": 808
    },
    {
     "anker": "ma-chat.anhaengen.dokument",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 780
+    "zeile": 812
    },
    {
     "anker": "ma-chat.anhaengen.galerie",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 781
+    "zeile": 813
    },
    {
     "anker": "ma-chat.anhaengen.kamera",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 778
+    "zeile": 810
+   },
+   {
+    "anker": "ma-chat.anhaengen.termin",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 815
    },
    {
     "anker": "ma-chat.anhaengen.umfrage",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 782
+    "zeile": 814
    },
    {
     "anker": "ma-chat.antraege",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 618
+    "zeile": 646
    },
    {
     "anker": "ma-chat.fil.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 262
+    "zeile": 265
    },
    {
     "anker": "ma-chat.lesung-zuruecknehmen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 626
+    "zeile": 654
    },
    {
     "anker": "ma-chat.nachricht-bearbeiten.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 701
+    "zeile": 732
    },
    {
     "anker": "ma-chat.nachricht-speichern.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 721
+    "zeile": 752
    },
    {
     "anker": "ma-chat.nachricht-text.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 717
+    "zeile": 748
    },
    {
     "anker": "ma-chat.nachricht-zurueckziehen.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 703
+    "zeile": 734
    },
    {
     "anker": "ma-chat.nachricht.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 679
+    "zeile": 707
    },
    {
     "anker": "ma-chat.sprache",
     "datei": "src/modules/chat/components/ChatSprache.jsx",
     "zeile": 65
+   },
+   {
+    "anker": "ma-chat.sprache.abgelaufen",
+    "datei": "src/modules/chat/components/ChatSprache.jsx",
+    "zeile": 126
    },
    {
     "anker": "ma-chat.sprache.aufnahme",
@@ -21592,7 +21602,7 @@
    {
     "anker": "ma-chat.sprache.blase",
     "datei": "src/modules/chat/components/ChatSprache.jsx",
-    "zeile": 146
+    "zeile": 148
    },
    {
     "anker": "ma-chat.status",
@@ -21623,6 +21633,36 @@
     "anker": "ma-chat.status.text",
     "datei": "src/modules/chat/components/ChatStatus.jsx",
     "zeile": 87
+   },
+   {
+    "anker": "ma-chat.termin",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "ma-chat.termin.absagen",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "ma-chat.termin.neu",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "ma-chat.termin.senden",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "ma-chat.termin.titel",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "ma-chat.termin.zusagen",
+    "datei": "src/modules/chat/components/ChatTermin.jsx",
+    "zeile": 33
    },
    {
     "anker": "ma-chat.umfrage",
@@ -21657,7 +21697,7 @@
    {
     "anker": "ma-chat.vollbild",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 620
+    "zeile": 648
    },
    {
     "anker": "ma-einreichen",
@@ -21717,22 +21757,22 @@
    {
     "anker": "ma-team.neu",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 345
+    "zeile": 348
    },
    {
     "anker": "ma-team.neu.abt.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 362
+    "zeile": 365
    },
    {
     "anker": "ma-team.neu.blatt",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 348
+    "zeile": 351
    },
    {
     "anker": "ma-team.neu.bst.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 352
+    "zeile": 355
    },
    {
     "anker": "ma-team.suche",
@@ -23696,32 +23736,42 @@
    {
     "anker": "ma-material-scan",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 202
+    "zeile": 203
+   },
+   {
+    "anker": "material-ma-foto-anhang",
+    "datei": "src/modules/material/components/MaterialFotoAnhang.jsx",
+    "zeile": 17
+   },
+   {
+    "anker": "material-ma-foto-entfernen",
+    "datei": "src/modules/material/components/MaterialFotoAnhang.jsx",
+    "zeile": 32
    },
    {
     "anker": "material-ma-mein-verlauf",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 450
+    "zeile": 451
    },
    {
     "anker": "material-ma-mitnehmen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 597
+    "zeile": 598
    },
    {
     "anker": "material-ma-puce-",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 426
+    "zeile": 427
    },
    {
     "anker": "material-ma-rueckgabe-einreichen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 434
+    "zeile": 435
    },
    {
     "anker": "material-ma-uebergabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 309
+    "zeile": 310
    },
    {
     "anker": "material.baustellen-ausgabe",
@@ -23746,12 +23796,12 @@
    {
     "anker": "mitarbeiter-material-uebergabe",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 215
+    "zeile": 216
    },
    {
     "anker": "mitarbeiter-material-zurueck",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 664
+    "zeile": 665
    },
    {
     "anker": "pdf-seiten",
@@ -40603,7 +40653,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 75,
+    "ancresDeLaVue": 83,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40628,22 +40678,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 237
+      "zeile": 240
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 776
+      "zeile": 808
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 780
+      "zeile": 812
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 781
+      "zeile": 813
      }
     ]
    },
@@ -40691,7 +40741,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 75,
+    "ancresDeLaVue": 83,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40716,22 +40766,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 237
+      "zeile": 240
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 776
+      "zeile": 808
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 780
+      "zeile": 812
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 781
+      "zeile": 813
      }
     ]
    }
