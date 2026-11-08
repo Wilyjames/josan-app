@@ -1369,3 +1369,6 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - Ouvertes : B.k5, B1-r5, B3, B.dispo.
 - 09:01Z B1-r5 delta 4 24c65d2151 (coque fusionnée, .mx-team, FAB image 17 px) relayé k4/css/cets ; porte 13,88/11,99 ROUGE → diff des écarts restants, sépare B1 / 1b-A1.
 - 09:02Z B1-r5 RECYCLE tête 65143e8c32 (pilules héros, 390 13,28 %) → ARCHIVÉE ; B1-r6 session_013TyqLG2zNjBPehzzMrTuzZ ouverte (diff écarts, B1 vs 1b/A1, horloge vor).
+
+## 09:10Z
+- STAGING fcb152fd5a (k5 700/800, 251000, k7-s 2605–2609) → nouvelle base diffusée. 250900 609e500405 ACCEPTÉ 2/2 → A. B1 : verdict k4 8t82 (13,03/11,06 ; réserve, typo, bureau) + sombre jbnn → B1-r6. B3 : or sombre 3,2:1 → A1. Points A1 envoyés à A. Fenêtres INVENTAIRE A notées.
