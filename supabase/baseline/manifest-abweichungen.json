@@ -40,6 +40,10 @@
       "koerper:app_state_antraege_ma_garde()",
       "trigger:app_state.trg_15v_app_state_antraege_ma",
       "trigger:dokumente_wache_probe.probe_trg_15v_app_state_antraege_ma"
+    ],
+    "20261108251000": [
+      "koerper:app_state_ma_wkarte_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_team boolean)",
+      "koerper:app_state_ma_wochen_kurz(p_praefix text, p_tags text[], p_id text, p_name text)"
     ]
   }
 }
