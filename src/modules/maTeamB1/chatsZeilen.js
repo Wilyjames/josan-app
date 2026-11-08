@@ -57,6 +57,15 @@ const zeit = (x) => (x ? new Date(x).getTime() || 0 : 0);
 
 /** Les lignes de la liste Chats. Chaque ligne : { id, art, titel, vorschau, ts, zeit, ungelesen, dringend,
  *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | alle | gruppe | unterweisung | abt | dispo. */
+/** B1-r4 · coche BLEUE « lu par tous » (API B.k7-s, team_alle_lesen) : seulement MON message, et seulement si
+ *  leser >= dispo + baustelle − 1 (l'auteur exclu des lecteurs). Sans `leser` ou sans `zaehler` (serveur pas posé) : faux,
+ *  la coche reste simple. Sous viewAs rien n'est lu (teamLeser : alleLesen = nichts), il n'y a donc pas de ligne. */
+export function vonAllenGelesen(nachricht, zaehler) {
+  if (!nachricht || !nachricht.mein || typeof nachricht.leser !== "number" || !zaehler) return false;
+  const n = (Number(zaehler.dispo) || 0) + (Number(zaehler.baustelle) || 0) - 1;
+  return n > 0 && nachricht.leser >= n;
+}
+
 export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
   const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
@@ -71,7 +80,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     team.push({ id: "alle", art: "alle", titel: "Alle Mitarbeiter", vorschau: l ? String(l.text || "") : "", ts: l ? l.am || l.ts : null,
       ungelesen: ns.filter((n) => !n.gelesen && !n.mein).length, dringend: true, archiviert: false,
       // B1-r4 : la coche de team.png = MON dernier message (team_alle_lesen rend `mein`) ; « lu par tous » n'existe pas au serveur
-      eigene: !!(l && l.mein) });
+      eigene: !!(l && l.mein), vonAllen: vonAllenGelesen(l, alle.zaehler) });
   }
   for (const g of gruppen || []) {
     if (!g || !g.id) continue;

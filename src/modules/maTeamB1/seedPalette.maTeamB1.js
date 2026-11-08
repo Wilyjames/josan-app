@@ -26,7 +26,8 @@ export const SEED_MA_TEAM_B1 = Object.freeze({
   // team.png : une non lue (rouge 1) et, en dernier, MON message avec la coche (B1-r4, ordre de Wilfrid : seed comme l'image)
   alle: { nachrichten: [
     { id: "alle-0", text: "Ab 7 Uhr Sperrpause Gleis 3, bitte Kolonnen informieren.", am: "2026-11-09T06:10:00", gelesen: false, mein: false },
-    { id: "alle-1", text: "Verstanden, gebe ich an meine Kolonne weiter.", am: "2026-11-09T06:24:00", gelesen: true, mein: true }] },
+    { id: "alle-1", text: "Verstanden, gebe ich an meine Kolonne weiter.", am: "2026-11-09T06:24:00", gelesen: true, mein: true, leser: 11 }],
+    zaehler: { dispo: 3, baustelle: 9 } },   // team.png : coche BLEUE, lu par tous (11 ≥ 3 + 9 − 1)
   gruppen: [
     { id: "g-unt", name: "Unterweisung Gleisbereich", typ: "unterweisung", verwalter: false, mitglieder: 14,
       letzte: { von: "Disposition", text: "Unterweisung: Arbeiten im Gleisbereich", am: "2026-11-08T16:00:00" }, offen: 2 },

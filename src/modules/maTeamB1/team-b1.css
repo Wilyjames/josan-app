@@ -36,7 +36,9 @@
 /* lignes : heure et pastille d'un fil non lu, coche « lu par tous » */
 .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--st-ok);font-weight:var(--fw-text)}
 .maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr)}
-.maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--st-info)}
+.maapp .mx-team .mx-team-haken{width:15px;height:15px;margin-right:3px;vertical-align:-2px;color:var(--tx-muted)}
+/* coche bleue « lu par tous » (team_alle_lesen.leser, B1-r4) ; simple = gris */
+.maapp .mx-team .mx-team-haken.mx-team-allegelesen{color:var(--st-info)}
 /* « Archiviert » comme team.png : libellé en graisse normale, le compte juste après (pas au bord droit) */
 .maapp .mx-team .mx-trow.arch b{font-weight:var(--fw-text)}
 .maapp .mx-team .mx-trow.arch .mx-tx{flex:none}
