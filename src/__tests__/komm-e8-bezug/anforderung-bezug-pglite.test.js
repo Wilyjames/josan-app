@@ -133,6 +133,60 @@ describe("⑤ contrat et portes", () => {
   });
 });
 
+// ⑥ règle n / m (A 8g45), depuis le seed du banc : m = destinataires ACTIFS (compte MA actif),
+//    n = réponse faite au sens de la source ; m = 0 → pas de « n von m ».
+const S = (i) => `00000000-0000-4000-8000-0000000e8${String(i).padStart(3, "0")}`;
+const alsSub = async (sub, sql, p = []) => {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return (await db.query(sql, p)).rows[0]?.r; } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+};
+const nm = (a) => (a.quelle.m == null ? null : `${a.quelle.n} von ${a.quelle.m}`);
+let gU;
+
+describe("⑥ n von m depuis le seed (règle A 8g45)", () => {
+  beforeAll(async () => {
+    for (let i = 1; i <= 15; i++) {
+      await db.query("insert into auth.users (id, email) values ($1, $2)", [S(i), `s${i}.e8@t2k.test`]);
+      await db.query("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', $3, $4, true)",
+        [S(i), `s${i}.e8@t2k.test`, `e8-s${i}`, `Seed ${i}`]);
+    }
+    // Brett : 10 destinataires (anna, ben, s1…s8) ; lu & confirmé : anna, s1, s2, s3, s8 ; puis s7 et s8 désactivés (ausgetreten).
+    expect((await stellen("eva", "e8-brett48", [id("anna"), id("ben"), ...[1, 2, 3, 4, 5, 6, 7, 8].map(S)], { bezug: { konv: "brett" } })).neu).toBe(true);
+    await als(db, "anna", () => db.query("select public.team_anforderung_antworten('e8-brett48', '{}'::jsonb)"));
+    for (const i of [1, 2, 3, 8]) await alsSub(S(i), "select public.team_anforderung_antworten('e8-brett48', '{}'::jsonb) r");
+    // Unterweisung : Tom (Verwalter) + s9…s14 ; message à confirmer tg_e8_u1, un autre tg_e8_u2.
+    gU = await als(db, "tom", () => db.query("select public.team_gruppe_anlegen('Unterweisung Gleisbereich', 'unterweisung', $1) r", [[9, 10, 11, 12, 13, 14].map(S)])).then((x) => x.rows[0].r);
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_u1', 'Bitte lesen', true)", [gU]));
+    await als(db, "tom", () => db.query("select public.team_gruppe_senden($1, 'tg_e8_u2', 'Anderes', true)", [gU]));
+    expect((await stellen("tom", "e8-unt25", [9, 10, 11, 12, 13, 14].map(S), { punkte: ["Unterwiesen"], bezug: { konv: `gruppe:${gU}`, nachricht: "tg_e8_u1" } }, "checkliste")).neu).toBe(true);
+    await alsSub(S(9), "select public.team_anforderung_antworten('e8-unt25', '{\"punkte\":[0]}'::jsonb) r");   // signée
+    await alsSub(S(10), "select public.team_gruppe_bestaetigen('tg_e8_u1') r");                                    // unterwiesen
+    await alsSub(S(11), "select public.team_gruppe_bestaetigen('tg_e8_u2') r");                                    // autre message : ne compte pas
+    await alsSub(S(14), "select public.team_gruppe_bestaetigen('tg_e8_u1') r");                                    // puis désactivé
+    // Sans destinataire actif : un seul destinataire, s15, désactivé ensuite.
+    expect((await stellen("eva", "e8-leer", [S(15)], { bezug: { konv: "alle" } })).neu).toBe(true);
+    await db.query("update public.profiles set aktiv = false where id = any($1::uuid[])", [[S(7), S(8), S(14), S(15)]]);
+  });
+  it("Schwarzes Brett · 4 von 8 (lecture confirmée ; les deux comptes désactivés ne comptent pas)", async () => {
+    const a = await dispo("eva", "e8-brett48");
+    expect(`${a.quelle.name} · ${nm(a)}`).toBe("Schwarzes Brett · 4 von 8");
+    expect([a.erledigt, a.gesamt]).toEqual([5, 10]);   // le panneau ancien ne change pas
+  });
+  it("Unterweisung Gleisbereich · 2 von 5 (signée OU unterwiesen sur le message source)", async () => {
+    const a = await dispo("tom", "e8-unt25");
+    expect(`${a.quelle.name} · ${nm(a)}`).toBe("Unterweisung Gleisbereich · 2 von 5");
+  });
+  it("sans destinataire actif : pas de « n von m », la ligne d'avant (n = m = null)", async () => {
+    const a = await dispo("eva", "e8-leer");
+    expect(a.quelle).toEqual({ konv: "alle", art: "alle", name: "Alle", gruppe_typ: null, nachricht: null, n: null, m: null });
+  });
+  it("chez le MA : toujours n = m = null", async () => {
+    const q = (await alsSub(S(12), "select public.team_fuer_dich_lesen() r")).offen.find((x) => x.id === "e8-unt25").quelle;
+    expect([q.n, q.m]).toEqual([null, null]);
+  });
+});
+
 const mutant = async (fn, alt, neu, wer, sql, p) => {
   const def = (await eins(db, `select pg_get_functiondef('${fn}'::regprocedure) as d`)).d;
   expect(def).toContain(alt);
@@ -151,6 +205,7 @@ const mutant = async (fn, alt, neu, wer, sql, p) => {
 const QUELLE = "public.team_anforderung_quelle(jsonb, uuid)";
 const STELLEN = "public.team_anforderung_stellen(text, text, timestamp with time zone, text[], jsonb)";
 const LESBAR = "public.team_anforderung_details_lesbar(jsonb, uuid)";
+const LESEN = "public.team_anforderungen_lesen(boolean)";
 const D_SQL = "select public.team_anforderungen_lesen() r";
 const zeile = (r, aid) => r.anforderungen.find((a) => a.id === aid);
 
@@ -173,5 +228,17 @@ describe("mutants (chacun tué)", () => {
     const r = await mutant(QUELLE, "if not public.dispo_gruppe_mitglied(p_profil) then return null; end if;", "", "anna",
       "select public.team_fuer_dich_lesen() r");
     expect(r.offen.find((a) => a.id === "e8-dg").quelle).not.toBeNull();
+  });
+  it("M5 m compte les retirés : Brett n'est plus « 4 von 8 »", async () => {
+    const r = await mutant(LESEN, "and public.team_ma_konto(e.profil)) z", ") z", "eva", D_SQL);
+    expect(nm(zeile(r, "e8-brett48"))).not.toBe("4 von 8");
+  });
+  it("M6 sans « unterwiesen » : Unterweisung n'est plus « 2 von 5 »", async () => {
+    const r = await mutant(LESEN, "or (s.q ->> 'gruppe_typ' = 'unterweisung'", "or (false and s.q ->> 'gruppe_typ' = 'unterweisung'", "tom", D_SQL);
+    expect(nm(zeile(r, "e8-unt25"))).not.toBe("2 von 5");
+  });
+  it("M7 sans la garde m = 0 : « 0 von 0 » inventé", async () => {
+    const r = await mutant(LESEN, "case when z.m > 0 then", "case when true then", "eva", D_SQL);
+    expect(zeile(r, "e8-leer").quelle.m).toBe(0);
   });
 });
