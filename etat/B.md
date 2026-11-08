@@ -1259,3 +1259,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:31Z
 - B3 RENDU a1c8c75621 : porte brute 10–19 % (pas < 5), vitest 46 rouges (34 coque), eslint 201 hérité ; App 6 lignes à confirmer → A (46t7). B3 reste ouverte jusqu aux jetons A1 et à la coque.
+
+## 07:32Z
+- 260970 tranché : dispo_gruppe_erledigt_setzen (groupe Dispo). B.dispo : contre-preuves à C.rel-cets ; s53/k4 recalage d ancre accepté avec garde « ancre trouvée ». B3 renvoyée au bus pour son RENDU.
