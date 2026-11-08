@@ -1442,3 +1442,8 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - SYNC à A (+C).
 - 11:41Z : A jd6e (essai de train coord/essai-train-ma 140a246be8, 7 lots, 0). k4 usk7 : C1/C2 ACCEPTÉS + beauté → B.c1 DÉSARCHIVÉE (colonnes C1 1440, DatumFeld/flèche/voile C2).
 - 11:43Z : E8 e6a6778f52 ACCEPTÉ rel-trig (merge 7898 propre) ; attend aud-droits. ks2 condition rel-trig remplie. rel-trig revoit 270600 au RENDU de B.ks2-r.
+
+## 11:48Z — SYNCHRONISATION
+- STAGING : 270100–270400 posés (A 11:45Z) ; NOUVELLE BASE hotfix 0b072c4552 ; coque 10789cc699. Prod 407c22c317.
+- 270600 DÉFINITIF (B.ks2-r). E8 n/m TRANCHÉ A → B.ks3 DÉSARCHIVÉE (banc 4/8, 2/5 + mutant). k5 36px → jetons → B.k5-r DÉSARCHIVÉE.
+- Ouvertes : B1-r7, B3, B.ks2-r, B.ks3, B.k5-r, B.c1.
