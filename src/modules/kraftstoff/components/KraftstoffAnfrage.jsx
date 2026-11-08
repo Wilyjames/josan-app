@@ -121,7 +121,7 @@ export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
   return (
     <button type="button" className="linkbtn mt" data-anker="kraftstoff.treffpunkt-uebernehmen"
       onClick={() => onUebernehmen(vorschlag.adresse)}>
-      ↩ {tt("Treffpunkt der Baustelle übernehmen")}
+      <KfIc n="back" />{tt("Treffpunkt der Baustelle übernehmen")}
     </button>
   );
 }
@@ -133,7 +133,7 @@ export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
   if (quelle === ZIEL_QUELLE.treffpunkt)
     return (
       <div className="hint" data-anker="kraftstoff.ziel-aus-treffpunkt">
-        📍 <b>{tt("aus dem Wochenplan (Treffpunkt)")}</b> — {tt("du kannst die Adresse jederzeit ändern.")}
+        <KfIc n="pin" /><b>{tt("aus dem Wochenplan (Treffpunkt)")}</b> — {tt("du kannst die Adresse jederzeit ändern.")}
       </div>);
   if (quelle === ZIEL_QUELLE.manuell) return null;
   // Zusatz 01.11. : Karten-Link/Koordinate — die Adresse wird gesucht, oder
@@ -145,7 +145,7 @@ export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
       <div className="hint" data-anker="kraftstoff.treffpunkt-link-fehler">
         {tt("Treffpunkt-Link konnte nicht in eine Adresse umgewandelt werden")}
         {lauf.url && <div><a className="linkbtn" href={lauf.url} target="_blank" rel="noopener noreferrer"
-          data-anker="kraftstoff.treffpunkt-link-oeffnen">🗺 {tt("Link öffnen")}</a></div>}
+          data-anker="kraftstoff.treffpunkt-link-oeffnen"><KfIc n="route" />{tt("Link öffnen")}</a></div>}
       </div>);
   const r = treffpunktAdresse(tpRoh);
   if (!r || treffpunktZiel(tpRoh)) return null;
@@ -164,11 +164,11 @@ export function ZielBehaltenHinweis({ entwurf, schicht, onUebernehmen }) {
   if (!v) return null;
   return (
     <div className="hint" data-anker="kraftstoff.ziel-aus-eingabe">
-      ✎ {tt("Ziel stammt aus deiner Eingabe, nicht aus der neuen Schicht.")}
+      <KfIc n="pen" />{tt("Ziel stammt aus deiner Eingabe, nicht aus der neuen Schicht.")}
       <div>
         <button type="button" className="linkbtn" data-anker="kraftstoff.ziel-schicht-uebernehmen"
           style={{ textAlign: "left" }} onClick={() => onUebernehmen(v)}>
-          ↩ {v.zielQuelle === ZIEL_QUELLE.treffpunkt ? tt("Treffpunkt der Schicht übernehmen")
+          <KfIc n="back" />{v.zielQuelle === ZIEL_QUELLE.treffpunkt ? tt("Treffpunkt der Schicht übernehmen")
             : tt("Adresse der Baustelle übernehmen")}: {v.zielAdresse}
         </button>
       </div>
@@ -280,9 +280,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // Simple fonction de rendu (pas un composant : l'état vit au parent).
   const adrChip = (k) => {
     const st = adressStatus[k];
-    if (st === "prueft") return <span className="kf-ocr laeuft"> 🔍 {tt("wird geprüft …")}</span>;
+    if (st === "prueft") return <span className="kf-ocr laeuft"> <KfIc n="search" />{tt("wird geprüft …")}</span>;
     if (st === "geprueft") return <span className="kf-chip gruen"> ✓ {tt("Adresse geprüft")}</span>;
-    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>; if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>; // AUDIT 10-H1 : source muette, rien ne bloque
+    if (st === "unbekannt") return <span className="kf-chip rot"> <KfIc n="warn" />{tt("nicht gefunden — bitte echte deutsche Adresse")}</span>; if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>; // AUDIT 10-H1 : source muette, rien ne bloque
     return null;
   };
 
@@ -766,7 +766,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 return (
                   <button className="btn-ghost sm no-print" style={{ marginTop: 6 }}
                     onClick={() => onZurBestaetigung({ weekTag: ziel.weekTag, block: ziel.block, tag: ziel.tag })}>
-                    ✅ {tt("Zur Bestätigung — Meine Schichten")}</button>
+                    <KfIc n="check" />{tt("Zur Bestätigung — Meine Schichten")}</button>
                 );
               })()}
             </div>
@@ -836,7 +836,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             suchen={adresseSuchen} onUebernehmen={(a) => patch({ startAdresse: a })} />
           {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
-              ↩ {tt("Adresse aus dem Profil übernehmen")}
+              <KfIc n="back" />{tt("Adresse aus dem Profil übernehmen")}
             </button>}
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
                complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
@@ -919,16 +919,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               MÊME CLASSE que la ligne du FahrzeugProtokollSheet (S44) : ⛔, le
               mot, la date — aucune classe neuve, aucune couleur neuve. */}
           {tuevSperre && (
-            <div className="okrow warte">⛔ <span>
+            <div className="okrow warte"><KfIc n="warn" /><span>
               <b>{tuevSperre.kennzeichen ? tuevSperre.kennzeichen + " · " : ""}
                 {tt(tuevSperre.wort)} {tuevSperre.datum}</b>
               {" — " + tt(tuevSperre.hinweis)}</span></div>
           )}
           <div className="kfs-opts">
-            {[["auto", "🚗", "Auto"], ["bus", "🚐", "Bus"]].map(([typ, ic, lbl]) => (
+            {[["auto", "car", "Auto"], ["bus", "car", "Bus"]].map(([typ, ic, lbl]) => (
               <button key={typ} className={"kfs-opt" + (entwurf.fahrzeugTyp === typ ? " on" : "")}
                 onClick={() => patch({ fahrzeugTyp: typ, fahrzeugId: null })}>
-                {ic} <b>{tt(lbl)}</b>
+                <KfIc n={ic} /><b>{tt(lbl)}</b>
               </button>
             ))}
           </div>
@@ -959,10 +959,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                     title={fSperre ? `${tt(fSperre.wort)} ${fSperre.datum} — ${tt(fSperre.hinweis)}` : ""}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
                     <span className="kfs-sm">
-                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{fSperre ? tt("· ⛔ TÜV") : ""}</b>
+                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{fSperre ? <> · <KfIc n="warn" />{tt("TÜV")}</> : ""}</b>
                       <span>
                         {f.verbrauch ? `${String(f.verbrauch).replace(".", ",")} l/100 km` : tt("Standard-Verbrauch")}
-                        {f.mitarbeiterId === (me && me.id) ? " · ⭐ " + tt("Dir zugeordnet") : ""}
+                        {f.mitarbeiterId === (me && me.id) ? <> · <KfIc n="spark" />{tt("Dir zugeordnet")}</> : ""}
                         {fSperre ? " · " + tt(fSperre.wort) + " " + fSperre.datum + " — " + tt(fSperre.hinweis) : ""}
                       </span>
                     </span>
@@ -971,7 +971,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   );
                 })}
                 {meinFahrzeug &&
-                  <div className="hint">{tt("⭐ ist dein zugeordnetes Fahrzeug — du kannst aber frei ein anderes wählen (Auto oder Bus).")}</div>}
+                  <div className="hint"><KfIc n="spark" />{tt("ist dein zugeordnetes Fahrzeug — du kannst aber frei ein anderes wählen (Auto oder Bus).")}</div>}
               </div>
             );
           })()}
@@ -999,7 +999,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kfs-t">{tt("Alles prüfen & senden")}</div>
           <div className="kfs-recap">
             <div className="kf-row">
-              <span className="kf-k">{entwurf.besonderheit ? "⭐ " + tt("Besonderheit") : <><KfIc n="tool" />{tt("Schicht")}</>}</span>
+              <span className="kf-k">{entwurf.besonderheit ? <><KfIc n="spark" />{tt("Besonderheit")}</> : <><KfIc n="tool" />{tt("Schicht")}</>}</span>
               <span className="kf-v">
                 {entwurf.besonderheit
                   ? (() => {
@@ -1020,7 +1020,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {entwurf.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
             </div>
             <div className="kf-row">
-              <span className="kf-k">🚗 {tt("Fahrzeug")}</span>
+              <span className="kf-k"><KfIc n="car" />{tt("Fahrzeug")}</span>
               <span className="kf-v">
                 {tt(entwurf.fahrzeugTyp === "bus" ? "Bus" : "Auto")}
                 {fahrzeug ? ` · ${fahrzeug.kennzeichen}` : ""}
@@ -1034,12 +1034,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                    c'est un REFUS — il dit donc AUSSI depuis quand, comme les
                    trois autres portes du TÜV et du permis. */}
                 {tuevSperre
-                  ? <b className="kf-tuev-weg"> · ⛔ {tt(tuevSperre.wort)} {tuevSperre.datum}</b>
+                  ? <b className="kf-tuev-weg"> · <KfIc n="warn" />{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
                   : null}
               </span>
             </div>
             <div className="kf-row">
-              <span className="kf-k">{tt("📏 km")}</span>
+              <span className="kf-k"><KfIc n="route" />{tt("km")}</span>
               <span className="kf-v">
                 {routeLaedt ? tt("wird berechnet …")
                   : route && route.kmGesamt != null ? `≈ ${String(route.kmGesamt).replace(".", ",")} km`
@@ -1050,7 +1050,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh">💡 {tt("Vorschlag — wird von der Disposition geprüft")}</div>
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}
@@ -1059,13 +1059,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               disparition qui rendait le second document impossible. */}
           <div className="kfs-upl">
             {dateien.map((d, i) => (
-              <span className="kfs-upok" key={`${d.name}|${i}`}>📎 {d.name}
+              <span className="kfs-upok" key={`${d.name}|${i}`}><KfIc n="clip" />{d.name}
                 <button className="linkbtn del" title={tt("Dokument entfernen")}
                   onClick={() => setDateien((alt) => alt.filter((_, k) => k !== i))}>✕</button></span>
             ))}
             {dateien.length < DATEIEN_MAX &&
               <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
-                📎 {dateien.length ? tt("Weiteres Dokument anhängen") : tt("Dokument anhängen (optional)")}
+                <KfIc n="clip" />{dateien.length ? tt("Weiteres Dokument anhängen") : tt("Dokument anhängen (optional)")}
               </button>}
             <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
           </div>
@@ -1074,11 +1074,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               un homme ne doit pas apprendre par un toast ce que l'écran
               pouvait lui dire avant son clic (même geste que le bouton
               « Übernahme verbindlich unterschreiben » du sheet S44). */}
-          {tuevSperre && <div className="okrow warte">⛔ <span>{tuevSperrZeile}</span></div>}
+          {tuevSperre && <div className="okrow warte"><KfIc n="warn" /><span>{tuevSperrZeile}</span></div>}
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
           <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
-            {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
+            {busy ? tt("Wird gesendet …") : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
           </button>
         </div>
       )}
