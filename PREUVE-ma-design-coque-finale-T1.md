@@ -107,3 +107,18 @@ Correctif demandé, en un banc :
   - comme annoncé : 1px (×13), rayon 3px, 232px (A), --mx-tabbar-h (60px), @media 640/721/1023/1024, max-width:360px en @media ;
   - non annoncé, hors du champ du banc (qui ne lit que les marges et rayons) : `flex:1 1 140px` dans stil.js. Mineur.
 - Verdict : ACCEPTÉ, avec 5635 (v8ub).
+
+## b5874232f3 (4qty) · seed Neu in Team, jetons abt, colonne 421
+- Invariants 22520/1901/21440. Bancs ma-design + maHeute + maDesign2 + charte : 205/205. Build 0. seed-prod-banc exit 0.
+- Contrastes recalculés : clair kr 4,79 · qu 9,95 · ei 5,75 · ma 5,05 · ve 7,96 ; sombre kr 10,08 · qu 11,92 · ei 9,92 · ma 9,50 · ve 11,73. C'est conforme à l'annonce (≥ 4,79 et ≥ 9,5).
+- Hex neufs seulement dans tokens.js (C.teamAbt*).
+- Mutants, 5 tués sur 6 :
+  - tués : A1 (KrFg éclairci), A2 (fg sombre non inversé), A3 (colonne 450), N2 (« gestern » retiré, 2 rouges) ;
+  - N1 SURVIT : la branche « aujourd'hui » de neuZeit, jugée en UTC au lieu de Berlin, reste verte (Mineur, près de minuit seulement).
+- **GARDE ESLint ROUGE** : MaHeute.jsx:387 et :394, deux erreurs `react-refresh/only-export-components` (exports neuZeit et neuAvatar). Elles sont nouvelles : la base 5ac88a4d5e est à 0 sur ce fichier.
+- Mineurs :
+  - 421px brut dans .mx-tdk et .mx-top (« jeton de A », mais pas de jeton CSS) ;
+  - « gestern » calculé par jetzt − 86 400 000, ce qui est fragile au changement d'heure ;
+  - le bouton Urlaub désactivé, et non absent (REJET 2b rzzw), est entré dans la coque par la fusion de fe4a0833f2.
+- Merge-tree contre B1 93e6861387 : CONFLIT App.jsx L20011–20016. B1 enveloppe Chat par teamAlt(), 2b ajoute onUrlaub à Stunden. Il faut une union à la main.
+- Verdict : REJETÉ, garde ESLint.
