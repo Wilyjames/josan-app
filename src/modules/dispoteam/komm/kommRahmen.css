@@ -214,10 +214,10 @@
 }
 /* N2 (C.rel-css) : la ligne de chat suit la largeur de sa liste — la palette la pose à 100 % PLUS sa marge de 8 px (déborde de 8). */
 #komm-maquette.teamapp .row{width:calc(100% - 2 * var(--sp-2))}
-/* KOMM-DESIGN-10 : sous 390 px, l'en-tête du fil garde la place du nom — 🔍 passe au menu ⋮ (« Suchen » y est déjà) ; nom et
+/* KOMM-DESIGN-10 : au téléphone, l'en-tête du fil garde la place du nom — 🔍 passe au menu ⋮ (« Suchen » y est déjà) ; nom et
    sous-titre (liste des membres) se coupent proprement (… ; ti4p : plus de coupe au milieu d'un caractère). */
 #komm-maquette.teamapp .chead .who .km-min0>:is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:389px){
+@media (max-width:760px){   /* KOMM-10 (A) : à 390 masqué, le titre restait rogné — 🔍 au ⋮ sur toute la largeur téléphone */
   #komm-maquette.teamapp .chead [data-anker="team.kopf.suchen"]{display:none}
 }
 /* ti4p (C) : l'avatar de groupe de l'en-tête du fil garde l'icône claire de la liste (la couleur des boutons de l'en-tête la grisait). */
@@ -241,3 +241,50 @@
 #komm-maquette.teamapp .km-ok{color:var(--green)}
 #komm-maquette.teamapp .km-tick{color:var(--faint)}
 #komm-maquette.teamapp .km-tick.km-gelesen{color:var(--tick)}
+/* KOMM-10 (ladewache ⑦) : le fond qui ferme un menu (.menu de la palette : fixe, z-index 90) au geste hors du menu — juste dessous. */
+#komm-maquette.teamapp{--km-schirm-z:89}
+#komm-maquette.teamapp .km-pop-schirm{position:fixed;inset:0;z-index:var(--km-schirm-z);background:transparent}
+/* KOMM-10 · contraste ≥ 4,5:1 en clair (A, liste prioritaire 6) — LISTE, RAIL et FIL, comme KOMM-9 dans les rubriques : la teinte de la
+   palette assombrie vers la nuit juste assez, jamais une autre couleur. Mêmes valeurs --km-av-* que kommRubriken.css (.km-rubrik). */
+html:not([data-theme=dark]) #komm-maquette.teamapp{--km-av-0:color-mix(in srgb,var(--tm-av-0) 78%,var(--tm-nacht));--km-av-1:color-mix(in srgb,var(--tm-av-1) 60%,var(--tm-nacht));--km-av-2:color-mix(in srgb,var(--tm-av-2) 81%,var(--tm-nacht));--km-av-3:color-mix(in srgb,var(--tm-av-3) 65%,var(--tm-nacht));--km-av-4:color-mix(in srgb,var(--tm-av-4) 56%,var(--tm-nacht));--km-av-5:color-mix(in srgb,var(--tm-av-5) 72%,var(--tm-nacht));--km-av-6:color-mix(in srgb,var(--tm-av-6) 68%,var(--tm-nacht));--km-av-7:color-mix(in srgb,var(--tm-av-7) 72%,var(--tm-nacht));--km-av-8:color-mix(in srgb,var(--tm-av-8) 78%,var(--tm-nacht));--km-av-9:color-mix(in srgb,var(--tm-av-9) 74%,var(--tm-nacht));--km-av-10:color-mix(in srgb,var(--tm-av-10) 67%,var(--tm-nacht));--km-av-11:color-mix(in srgb,var(--tm-av-11) 82%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .row.unread .tm{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .badge:not(.dot):not(.urg){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .bub .due{color:color-mix(in srgb,var(--badge) 75%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 60%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--ink)) 70%,var(--tm-nacht))}
+/* « Dringend » sur MA bulle (bleu nuit) : le rouge de la palette éclairci vers l'encre claire, même teinte (1,84 → ≥ 4,5). */
+#komm-maquette.teamapp .m.me .bub .label .urg{color:color-mix(in srgb,var(--crit) 45%,var(--tm-auf-nacht))}
+/* KOMM-10 · contraste en SOMBRE (les chiffres de la liste de A : 2,05 / 3,44 / NOV 2,25 / 4,23 / initiales) — même teinte, vers la nuit
+   pour un fond sous texte blanc, vers l'encre claire pour un texte sur fond sombre. Avatars : la règle E20 de KOMM-9, à l'identique. */
+[data-theme=dark] #komm-maquette.teamapp .av:not(.soft):not(.gimg){background:color-mix(in srgb,var(--ab,var(--linie)) 55%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette.teamapp :is(.badge.urg,.rail .rb .c[data-r],.event .cal b){background:color-mix(in srgb,var(--crit) 45%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette.teamapp .badge:not(.dot):not(.urg){color:var(--tm-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c:not(.k){color:color-mix(in srgb,var(--akzent) 55%,var(--tinte))}
+[data-theme=dark] #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--tinte)) 50%,var(--tinte))}
+[data-theme=dark] #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 50%,var(--tinte))}
+/* KOMM-10 · css U2 : sous 900 px de LARGEUR DE TEAM (la palette : @media (max-width:900px) sur son cadre), le panneau de droite
+   (Info / Suche / Umfrage) se pose PAR-DESSUS le fil au lieu de le réduire à rien (1024 : fil à 2 px). Requête de conteneur :
+   Team est plus étroit que la fenêtre (barre latérale). Au téléphone (une colonne), rien ne change. */
+#komm-maquette.teamapp{container-type:inline-size;container-name:komm}
+/* La largeur du panneau en unités de TEAM (cqw) : en % dans une colonne « auto », elle était cyclique — la colonne prenait la largeur
+   max-content du texte (689 px à 1440) et le fil tombait à 2 px. Même règle que la palette (30 %, entre 320 et 420). */
+#komm-maquette.teamapp{--km-rechts-min:320px;--km-rechts-max:420px}
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp #right{width:clamp(var(--km-rechts-min),30cqw,var(--km-rechts-max))}
+}
+@container komm (min-width:721px) and (max-width:900px){
+  #komm-maquette.teamapp .app{position:relative}
+  #komm-maquette.teamapp #right{position:absolute;grid-column:auto;grid-row:auto;inset:0 var(--sp-4) var(--sp-4) auto;width:min(var(--km-rechts-max),100%);z-index:var(--km-menu-z);box-shadow:var(--pop)}
+}
+/* KOMM-10 · css U3 : Senden (et les boutons de la rangée d'envoi) à la cible du pouce, 44 px. */
+#komm-maquette.teamapp .comp .crow>.ib{width:var(--tap);height:var(--tap)}
+/* KOMM-10 · css U1 : en sombre, MA bulle (bleu nuit) se détachait à 1,0:1 du fond du fil — un liseré de la même nuit éclaircie (≥ 3:1). */
+[data-theme=dark] #komm-maquette.teamapp .m.me .bub{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinte) 40%,var(--tm-nacht))}
+/* KOMM-10 · css U4 : un type de message impossible dans ce fil se voit désactivé (atténué, curseur interdit). */
+#komm-maquette.teamapp #typeRow button:disabled{opacity:.45;cursor:not-allowed}
+/* Les grands avatars (portrait du Profil, en-tête Info : initiales en GRAND texte, seuil 3:1) gardent la couleur de la palette, comme
+   KOMM-9 (.km-rubrik .pf-foto) : la variable assombrie est annulée sur l'élément lui-même. */
+#komm-maquette.teamapp :is(.av.xl,.av.lg){--km-av-0:initial;--km-av-1:initial;--km-av-2:initial;--km-av-3:initial;--km-av-4:initial;--km-av-5:initial;--km-av-6:initial;--km-av-7:initial;--km-av-8:initial;--km-av-9:initial;--km-av-10:initial;--km-av-11:initial}
+/* KOMM-10 · verdict dt 9bqz : à 320, la 6e pastille de fond (Chat-Hintergrund) sortait de la liste — six colonnes de 44 px ne tiennent pas.
+   Les pastilles gardent la cible de 44 et passent à la ligne quand la place manque. */
+#komm-maquette.teamapp .wsw{grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr))}

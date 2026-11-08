@@ -383,7 +383,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .me .wave i.on{background:var(--tick)}
 .teamapp .vdur{position:absolute;left:107px;bottom:7px;font-size:var(--fs-xs);color:var(--tx-muted)}
 .teamapp .me .vdur{left:58px}
-.teamapp .poll{min-width:290px}
+.teamapp .poll{min-width:min(290px,100%)}
 .teamapp .poll .q{font-weight:var(--fw-text);font-size:var(--fs-lg);margin-bottom:2px}
 .teamapp .poll .h{font-size:var(--fs-sm);color:var(--tx-muted);display:flex;gap:6px;align-items:center;margin-bottom:var(--sp-2)}
 .teamapp .poll .h svg{width:15px;height:15px}

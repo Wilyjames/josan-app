@@ -774,6 +774,50 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   KOPF=zu (dessin de Wilfrid, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
   Bande du haut (y 0–120) auf/zu : ph-chats 6,9/8,4 % ; dk-chats 2,0/8,9 % ; ph-chat-offen 7,5/29,7 %.
 
+## KOMM-DESIGN-10 · tête 2 (08.11) — E9, E10, E13–E16 ; QUICK 7 rendu (fusion locale 8af76ac805, non poussée)
+- E9 : le rail défile (lui seul) jusqu'à l'onglet actif à chaque rubrique / bloc montré. E10 : au téléphone, pastille de 34 px (image) dans une
+  cible de 44 (bord transparent haut/bas, fond au rembourrage) ; libellé actif --fs-sm.
+- E13 : aperçu « Eingänge » + « · <Abteilung> » (team_eingaenge_lesen rend `abteilung` ; libellés CHAT_ABTEILUNGEN passés par KommTeam,
+  kommAnsicht reste pure). E14 : texte riche de la palette (fmt : *gras* _ital_ ~barré~ `code` lien @mention) en éléments React
+  (kommAnsicht textTeile, KommTeam Reich), aperçus/épinglé sans marques (ohneZeichen) ; seed « *8 Uhr* », « *14 Uhr* » comme la palette.
+- E15 : Alle ouvert → lecture posée PUIS fil relu (compteur Chats 5 → 4) ; barre « ungelesen » figée à l'ouverture (S.unreadFrom) ;
+  monde komm : teamRechte alleGelesen marque, alleLesen rend une copie. Défilement initial : même règle que la palette (barre en haut,
+  bornée par la fin) ; l'image montre la dernière bulle SOUS la saisie (artefact de la palette) — non recopié.
+- E16 : au bureau .bub --fs-md / 1.45 (palette bureau team.js l.119 ; la règle téléphone l.197 sans requête l'écrasait) → « Danke! » sur une ligne.
+- BANCS : team-taps 13 géométries VERT (E9 E10 E14 E15 E16 ajoutés) ; mutants e9 e10 e16 ROUGE ; E15 sans relecture → ROUGE [5,5] ;
+  komm-design-10 10/10 ; vitest KOMM : 2 rouges hors KOMM (klassen .mc-frist hérité ; modern-browser sous charge, 8/8 seul) ; eslint 0.
+
+## KOMM-DESIGN-10 · tête 3 (08.11) — dette D2, D3, D4, D6 ; D7 gardé
+- D2 : KommTeam.jsx sans couleur en ligne — expéditeur par jeton --nc, « erledigt »/« Bestätigt » .km-ok, coche de ligne .km-tick(.km-gelesen).
+  Restent en ligne des jetons seuls (--ab, --w, --nc), comme D1/B14.
+- D3 : kommRahmen.css 5 → 1 !important (.content padding-bottom : les .content du téléphone sont en !important dans styles.js) ;
+  44 → --tap, 32 → --sp-6, 4/5 → --sp-1, 999 → --sp-7, 14 → --sp-3. Restent : géométrie de la coque (113/57/22/26) et requêtes @media.
+- D4 : dispoTeam.js .dt-rail*/.dt-anf* : 4/8/12/16/44 px → jetons (valeurs identiques), repli #fff retiré (--akzent-tinte défini).
+- D6 : team.js 2353 → 1699 px : 654 valeurs à jeton EXACT (4 8 12 16 24 32 48 → --sp-*, 44 → --tap), hors conditions @media et
+  commentaires ; porte identique au centième sur les 16 vues (rendu inchangé). Les autres px (6, 10, 14, 18…) n'ont pas de jeton.
+- D7 : TeamAppRoh.jsx GARDÉ — à retirer « à la fin » (passation), Team pas fini (KOMM-9 sur les rubriques).
+- BANCS : team-taps 13 géométries VERT ; porte (bandes tol. 3) = tête 2 ; vitest KOMM + team-3css : rouges hors de cette tête — klassen
+  .mc-frist (hérité), modern-browser (charge, 8/8 seul), team-3css ①②③ (attend l'ancien montage Alle de TeamChat, remplacé par KommTeam
+  depuis KOMM-2 ; même rouge avec le dispoTeam.js d'avant) ; eslint 0.
+
+## KOMM-DESIGN-10 · tête 4 (08.11) — liste prioritaire de A (1–8) + team-3css
+1) MJ-U1 : team.js .poll min-width:min(290px,100%) ; team-taps 320×568 (fil Dispo : scrollWidth ≤ clientWidth, compteurs dans la bulle), mutant u1.
+2) Titre du fil (390, masqué) : 🔍 au ⋮ sur toute la largeur téléphone (≤ 760) ; team-taps (Alle, bloc masqué, titre entier), mutant titel.
+3) Fil +32 px / carte Termin / chevron (C.rel-k4) : c'est B11 (carte « Als erledigt markieren ») — dk-profil 2,00 sans B11, 5,48 avec : toléré A.
+4) schirm-rendu : ChatTermin, MaTeamHeld, TabBadges = fichiers de composants NOMMÉS → SANS_DEFAUT (exports peints, FEHLER 83) ; ⑨ : six écrans
+   MA neufs nommés avec raison et banc qui les peint (MaFuerDich, ChatStatus, MaGesendet, FuerDichPlatz, HeuteHeld, SchichtFahrgemeinschaft).
+5) ladewache ⑦ : KommMenue sans écouteur global — un fond React (.km-pop-schirm) sous le menu le ferme ; team-taps : vrai clic dehors ferme.
+6) Contraste ≥ 4,5 (les chiffres de A sont ceux du SOMBRE) : liste, rail, fil, clair et sombre, par jetons de même teinte (--km-av-* = valeurs
+   de KOMM-9 ; AVC identique à KOMM-9) ; grands avatars (xl, lg) gardent la palette. Sonde scripts/maquette/team-kontrast.mjs dans team-taps
+   (390, 1440 × clair/sombre), mutant kontrast.
+7) css U1 (liseré de MA bulle en sombre), U2 (panneau Info : largeur en cqw — en % dans une colonne auto, le fil tombait à 2 px à 1024–1440 ;
+   ≤ 900 px de Team, panneau par-dessus le fil, container query), U3 (rangée d'envoi 44), U4 (type désactivé atténué) ; mutants u2 u3.
+8) E8 création : fusion coord/komm-e8-bezug e6a6778f52 ; ＋ de la saisie = menu (Dokument · Anforderung an Mitarbeiter) → formulaire Neu
+   ouvert, details.bezug.konv du fil (alle | brett | dispo_gruppe | gruppe:<uuid> ; DM : sans source) ; kommAnsicht anforderungBezug,
+   dispoAnsicht anforderungEntwurf({ bezug }). Bancs : komm-design-10 E8, team-taps 1440.
+team-3css ①②③ RÉÉCRITS sur le montage KommTeam (un montage, nurLesen explicite qui atteint l'écran, ligne Alle une fois) ; mutant nurLesen={false} → 2 rouges.
+BANCS : team-taps 13 géométries VERT ; vitest KOMM + anforderungen + e8 + schirm-rendu + ladewache + team-3css : 1 rouge, klassen .mc-frist (hérité) ;
+eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au contraste (sous seuils) : dk-mitteilungen 5,77, ph-antraege 8,09, ph-mitteilungen 6,98.
 ## KOMM-DESIGN-9 · tête 3 (08.11) — réponses de A 11:18Z : contraste corrigé, porte officielle, ph-antraege, fusion KOMM-10
 - Contraste ≥ 4,5:1 en clair (A : on corrige) : même teinte assombrie vers --tm-nacht juste assez, par jetons, dans les rubriques
   (.km-rubrik) : --km-av-0…11 (AVC = var(--km-av-i, --tm-av-i) ; la liste des chats garde la palette, KOMM-10), heures et compteurs
@@ -833,3 +877,12 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
   6) Échap ferme le menu (sans masquer le bloc du haut) ; l'état connu est oublié à la déconnexion / au changement de compte (onAuthStateChange).
   Contraste (repris de KOMM-10) : K9-C1/C2 — les avatars assombris de mes rubriques valent pour tout Team en clair (Chats M3, rail DU, fil M1/M9/11), heures et pastilles or ; noms et fonctions du fil, « Morgen » ; K9-C3 sombre — encre de nuit sur or et sur le rouge clair (pastilles, « 4 », 29, NOV), compteurs or du rail éclaircis (kommKontrast.css). Cibles 44 : puces de filtre (::after + air de la rangée), Einstellungen/Profil du rail 44 × 44, réactions 44 de large + ::after.
   Bancs : komm-markiert 10/10, komm-markiert-gerendert 5/5, komm-blasen-menue 5/5 ; T5 (8 modes, clair/sombre 390/768/1440/1920) 0 texte sous le seuil ; team-k9-ziele.mjs (cibles 390/768/1440, menu toucher 390×844 et 568×320 + souris 1440) VERT ; mutants rouges : ziele, hoch, sans appui long, sans Échap, sans ⌄ (hover:none), entrée Einstellungen, défaut MarkiertListe, Entfernen par markiertServer, oubli à la déconnexion.
+## KOMM-DESIGN-10 · tête 5 (08.11) — Hintergrund 6 à 320 ; fusion claude/komm-design-9 8434f19639 (base 0b072c4552)
+- dt 9bqz : pastilles de fond en grille auto-fill (cible 44, à la ligne) ; team-taps 320, mutant wand.
+- Fusion KOMM-9 : conflits LIENS (--ours, régénéré) et KOMM.md (union) seulement ; contraste : mes jetons (liste/rail/fil) et ceux de KOMM-9
+  (.km-rubrik) cohabitent, mêmes valeurs ; A m'avait retiré le point contraste après que je l'aie livré (32e3) — à KOMM-9 de ne pas le doubler.
+- BANCS : team-taps 13 géométries VERT ; vitest KOMM (+ komm-design-9, anforderungen, e8, schirm-rendu, ladewache, team-3css) : klassen .mc-frist
+  (hérité) seul, modern-browser 8/8 seul ; eslint 0 ; portes liens 0 / refus-motif-leer 0 ; gate-sweep + lauf4 : 3 rouges au train —
+  kontrollen ①⑦ (drehbuch, A recale) et leser-anker-poser ⑬ (ANKER-APP-A-POSER.md à régénérer : vert une fois régénéré, non posé par le lot).
+- Porte (bandes tol. 3, KOPF=auf) : dk anf 4,29 antr 5,33 aufg 2,62 chats 4,37 cockpit 4,02 einst 3,00 mitt 5,45 post 3,82 profil 5,64 ;
+  ph anf 5,90 antr 6,32 aufg 2,66 chat-offen 8,40 chats 4,71 mitt 6,16 post 5,42.

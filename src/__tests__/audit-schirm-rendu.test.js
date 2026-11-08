@@ -284,7 +284,11 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+// 08.11.2026 · KOMM-10 (ordre A) : trois fichiers de composants NOMMÉS, sans défaut, comme les quatre premiers — chat/ChatTermin
+// (TerminKarte, TerminErstellen : la carte et le formulaire d'un Termin du fil), chat/MaTeamHeld (MaTeamHeld, TeamSuche) et
+// maHeute/TabBadges (Pastille, TankPastille, TeamPastille, PlanPastille : les pastilles des onglets). Leurs exports sont PEINTS
+// et mesurés comme tout écran (FEHLER 83) : la tolérance ne dispense pas du rendu.
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage", "material/MaterialQrCodes", "chat/ChatTermin", "chat/MaTeamHeld", "maHeute/TabBadges"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
 //  Fall B ter (31.10.2026, K1-BAU-BANK6, r363.6, Zugkopf 48cba8f30) : `material/MaterialQrCodes`
 //  (34af460b2, QR je Material) porte TROIS composants nommés (QrDoppelte l.25,
 //  QrCodeAendern l.54, QrVerlauf l.89) et aucun défaut, rendus par MaterialBereich.
@@ -729,6 +733,15 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // Tous PEIGNENT nourris : modules/chat/__tests__/team-alle-offen, modules/chat/__tests__/team-reaktionen-ui,
       // __tests__/team-gruppen/gruppen-ui et modules/dispoteam/__tests__/team-chat-tab.
       "chat/AlleMitarbeiterKanal", "chat/Reaktionen", "chat/TeamGruppen", "dispoteam/TeamPushHinweis",
+      // 08.11.2026 · KOMM-10 (ordre A : les rouges hérités de ce banc se corrigent) — six écrans MA NEUFS que le sac ne nourrit pas :
+      // `anforderungen/MaFuerDich` (`if (nurLesen || (offenAnf === 0 && tausch.length === 0)) return null` — rien d'ouvert pour lui),
+      // `chat/ChatStatus` (`if (!geladen) return null` — pas un compte Mitarbeiter lu, l'écran ne devine pas), `chat/MaGesendet`
+      // (`if (liste === null) return null` — la liste pas encore lue), `maHeute/FuerDichPlatz` (son seul enfant, MaFuerDich, se tait
+      // comme lui), `maHeute/HeuteHeld` (`if (!schicht) return null` — pas de Schicht aujourd'hui) et `maHeute/SchichtFahrgemeinschaft`
+      // (`if (!f) return null` — pas de Fahrgemeinschaft). Tous PEIGNENT nourris : modules/anforderungen/__tests__/tausch-ansicht,
+      // modules/chat/__tests__/ma-chat-status-ui, modules/chat/__tests__/gesendet-ansicht, modules/maHeute/__tests__/ma2-heute-frei-frist,
+      // modules/maHeute/__tests__/ma-cablage-checkin et modules/maHeute/__tests__/ma-cablage-barre-schicht.
+      "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
