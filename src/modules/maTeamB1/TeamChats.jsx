@@ -27,7 +27,7 @@ function Zeile({ r, onOeffne }) {
   const soft = r.art === "abt" || r.art === "dispo";
   return (
     <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} onClick={() => onOeffne(r)}>
-      <span className={soft ? "mx-cav t" : "mx-cav"} style={{ "--c": soft ? r.farbe : AB[r.art] || AB.gruppe }}>
+      <span className={soft ? "mx-cav t" : "mx-cav"} style={{ "--c": soft ? r.farbe : AB[r.art] || AB.gruppe, "--av-bg": soft ? r.bg : undefined }}>
         {soft ? r.kurz : <I d={IKONE[r.art] || IKONE.gruppe} />}
       </span>
       <span className="mx-tx">

@@ -94,6 +94,10 @@
 .maapp .mx-team .mx-team-zurueck::after{top:0;transform:translateX(-50%)}
 
 /* B1-r5 : les teintes d'avatar et le champ fichier caché, en classes (plus de style en ligne qui ne porte pas une donnée) */
+/* B1-r7 : heures de ligne du bureau à 13 px (--mx-fs-md ; l'échelle bureau met --mx-fs-xs à 11 px, trop petit contre dk-team.png) */
+@media (min-width:64em){.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-md)}}
+/* B1-r7 : le vrai fond --mx-team-abt-*-bg (posé en --av-bg par la ligne) ; sans lui, la teinte 14 % de --c */
+.maapp .mx-team .mx-cav.t{background:var(--av-bg,color-mix(in srgb,var(--c) 14%,var(--flaeche)))}
 .maapp .mx-team .mx-cav.mx-team-c-ok{--c:var(--st-ok)}
 .maapp .mx-team .mx-cav.mx-team-c-info{--c:var(--st-info)}
 .maapp .mx-team .mx-cav.mx-team-c-gold{--c:var(--mx-gold-tief)}

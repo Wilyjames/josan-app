@@ -18,6 +18,9 @@ const JETON = Object.freeze({
   Kraftstoff: "--mx-team-abt-kr-fg", Materialwirtschaft: "--mx-team-abt-ma-fg", Qualitätsstelle: "--mx-team-abt-qu-fg", Fuhrpark: "--mx-avatar-see", Disposition: "--st-ok",
 });
 export const gruppenFarbe = (label) => `var(${JETON[label] || "--tx-muted"})`;
+// Le vrai fond de l'avatar (-bg de l'image) ; sans jeton -bg (LN, Lohn, Fuhrpark, Disposition) : rien, la règle .mx-cav.t teinte --c à 14 %.
+const BG = Object.freeze({ Verwaltung: "ve", Einsatzleitung: "ei", Kraftstoff: "kr", Materialwirtschaft: "ma", Qualitätsstelle: "qu" });
+export const gruppenBg = (label) => (BG[label] ? `var(--mx-team-abt-${BG[label]}-bg)` : undefined);
 export const gruppenKurz = (label) => String(label || "").slice(0, 2).toUpperCase();
 
 /** Les envois du Mitarbeiter, groupés par destinataire, dans l'ordre de
@@ -29,7 +32,7 @@ export function gesendetGruppen(antraege, istEigener) {
   for (const k of gesendetAnsicht(antraege, istEigener)) {
     const ziel = antragZiel(typOf.get(k.id)).kommtAn || "";
     let g = gruppen.find((x) => x.label === ziel);
-    if (!g) { g = { label: ziel, kurz: gruppenKurz(ziel), farbe: gruppenFarbe(ziel), eintraege: [] }; gruppen.push(g); }
+    if (!g) { g = { label: ziel, kurz: gruppenKurz(ziel), farbe: gruppenFarbe(ziel), bg: gruppenBg(ziel), eintraege: [] }; gruppen.push(g); }
     g.eintraege.push({ ...k, an: ziel ? `An ${ziel}` : "" });
   }
   return gruppen;

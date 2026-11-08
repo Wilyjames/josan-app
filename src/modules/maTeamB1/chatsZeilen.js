@@ -13,7 +13,7 @@
 //  l'ordre de la maquette (DÉCIDÉ : la maquette ne trie pas les Stellen par heure).
 //  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
 // ============================================================
-import { gruppenFarbe, gruppenKurz } from "./gesendetGruppen.js";
+import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -94,13 +94,13 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
     const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
-      farbe: gruppenFarbe(farbeLabel), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
+      farbe: gruppenFarbe(farbeLabel), bg: gruppenBg(farbeLabel), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert });
   }
   if (dispo && Array.isArray(dispo.msgs)) {
     const ns = dispo.msgs.filter((m) => m && m.maId === dispo.maId).sort((x, y) => String(x.ts).localeCompare(String(y.ts)));
     const l = ns[ns.length - 1] || null;
-    stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", farbe: gruppenFarbe("Disposition"),
+    stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", farbe: gruppenFarbe("Disposition"), bg: gruppenBg("Disposition"),
       vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false });
   }
   if (sakra && Array.isArray(sakra.nachrichten)) {
