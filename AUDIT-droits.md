@@ -136,6 +136,9 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-heute-srv 250500 R8 nbto | 0f906169e4 | rien pour les droits | SQL identique à la prod 162c6977e6 (250500/250600 posées) ; banc seul ; R8 chez rel-trig |
 | ma-heute-srv 250700 werkstattTermin as1s | 0f906169e4 | ACCEPTÉ | Trigger de forme seul (22023), Dispo jugée aussi, retrait permis, revoke à tous ; 45/45 ; 6/6 mutants tués |
 | ma-heute-srv 250800 uk-bedarf gfp1 (ma part) | 0f906169e4 | ACCEPTÉ | CHECK : + uk-bedarf seul ; fonctions fermées ; destinataires = UK_BEDARF_LESER, texte sans nom ; mutants CHECK, leser et grant tués ; remarque : retrait par quelle seule survit (pendant de R8) |
+| team-dispo-server-k7 paquet 2 delta + 260970 nsnf | 0167b28ad0 | ACCEPTÉ | Conditions 9p9o levées ; 579/580 sur l'arbre fusionné avec la prod 362843df9b ; 11/11 mutants tués (g-liste-ma, f-table-grant, bis, funktion, greatest, 6 sur 260970) ; dispo_gruppe_lesen = 260400 + erledigt (le mien) ; ⑤ rouge contre KOMM 7912c3b818 |
+| komm-7 KOMM r8ys (vaut pour 7uc9) | 7912c3b818 | ACCEPTÉ sous condition | Bouton erledigt gardé (champ présent, hors nurLesen) ; 7 entrées kommServer gardées, mutants tués ; dist propre ; M-gelesen-welt et M-leise-faux tués ; RESTE M-info-rpc qui survit, et ⑤ k7-s rouge (if (nurLesen) return dans l'effet de ProfilPanel) ; C attend la tête 4 |
+| perf-b1-kosten b2fy/evfi (251000) | 247abb614f | ACCEPTÉ sous condition | Corps équivalents (piège NULL de lpt vérifié), ACL inchangées ; 227/227 ; wkarte join et tz eigen tués ; P-lpt-null et P-id-tous (fuites entre MA) vus seulement par le banc de temps → cas absolu requis dans perf-b1-identite |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
