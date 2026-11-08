@@ -24,7 +24,9 @@ export const C={
   amber:"#7A5A12", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFD8", blue:"#2E5C8A", lilac:"#5B3E7A", lilacSoft:"#F0EBF7",
   // 08.11.2026 · MA-DESIGN-2b (A) : avatars du Plan relevés sur ecrans/plan.png (MA-14, MA-16, MA-18). Clair = l'image ;
   // sombre = la même teinte éclaircie, initiale foncée (--flaeche #1B222D) ≥ 4,5:1 : 5,84 / 5,70 / 6,10.
-  teamMa14:"#576CD7", teamMa14Nacht:"#8998E3", teamMa16:"#CA7ED8", teamMa16Nacht:"#CA7ED8", teamMa18:"#917067", teamMa18Nacht:"#B29B95"
+  teamMa14:"#576CD7", teamMa14Nacht:"#8998E3", teamMa16:"#CA7ED8", teamMa16Nacht:"#CA7ED8", teamMa18:"#917067", teamMa18Nacht:"#B29B95",
+  // 08.11.2026 · MA-DESIGN (A 09:46Z, C.rel-css jbnn) : les verts Team en SOMBRE, sous du texte blanc ≥ 5:1 (ma-app-tokens.js).
+  teamHeldBNacht:"#087A60", teamZahlNacht:"#15803D", teamNeuNacht:"#137A3A", teamAktionANacht:"#0E7A5A", teamAktionBNacht:"#0B6B50"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle

@@ -146,7 +146,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         sub: [a0.nummer || null, [betrag, t0.gesendetAm ? `${tt("gesendet am")} ${tagKurz(t0.gesendetAm)}` : null].filter(Boolean).join(" ") || null,
           tank.fehlt.length > 1 ? `+${tank.fehlt.length - 1} ${tt(tank.fehlt.length === 2 ? "weiterer" : "weitere")}` : null].filter(Boolean).join(" · ") || [anfrageTitel(a0), tt(f0.stufe.titel)].join(" · "),
         due: tage != null ? `${tt("seit")} ${tage} ${tt(tage === 1 ? "Tag" : "Tagen")}` : (f0.stufe.dringend ? "überfällig" : "offen"),
-        seit: t0.gesendetAm || a0.erstelltAm || null, tuer: onTab ? () => onTab("tank") : null });
+        seit: t0.gesendetAm || a0.createdAt || null, tuer: onTab ? () => onTab("tank") : null });
     }
     L.push(...hinten.filter((z) => (z.g ?? 1) !== 0));
     // DÉCIDÉ A 08:54Z (prod aussi) : un jour sans Schicht, c'est le jour pour la pflegen → HEUTE & MORGEN ; sinon SPÄTER.
