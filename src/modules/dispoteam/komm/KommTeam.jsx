@@ -54,7 +54,7 @@ import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
-const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
+const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx")); import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
 // E13 : le nom de l'Abteilung d'un Eingang (team_eingaenge_lesen rend son id) — les Abteilungen du chat (Posteingang).
@@ -197,12 +197,12 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
           <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
         <div className="cbar mode" id="modeBar" hidden={!modeAn}>
-          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><select aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)}>{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</select></label>}
+          {(typ === "task" || typ === "rem") && <label className="sel"><Ic n="clockt" /><JosanWahl aria-label={tt("Fällig")} value={due} onChange={(e) => setDue(e.target.value)} data-anker="team.modus.faellig">{DUES.map((d) => <option key={d} value={d}>{tt(d)}</option>)}</JosanWahl></label>}
           {typ === "q" && <><span className="mt"><Ic n="q" />{tt("Antworten")}</span>
             {antw.map((a, i) => <label key={i} className="sel km-antw"><input value={a} maxLength={40} placeholder={tt("Antwort") + " " + (i + 1)} aria-label={tt("Antwort") + " " + (i + 1)} onChange={(e) => antwSetzen(i, e.target.value)} data-anker={"team.frage.antwort." + i} />
               {antw.length > 2 && <button type="button" className="ib" aria-label={tt("Antwort entfernen")} onClick={() => setAntw((l) => l.filter((_, j) => j !== i))} data-anker={"team.frage.weg." + i}><Ic n="x" /></button>}</label>)}
             {antw.length < ANTWORTEN_MAX && <button type="button" className="sel" onClick={() => setAntw((l) => [...l, ""])} data-anker="team.frage.mehr"><Ic n="plus" />{tt("Antwort")}</button>}</>}
-          {typ === "ver" && <label className="sel"><Ic n="site" /><select aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)}><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></label>}
+          {typ === "ver" && <label className="sel"><Ic n="site" /><JosanWahl aria-label={tt("Baustelle")} value={ref} onChange={(e) => setRef(e.target.value)} data-anker="team.modus.baustelle"><option value="">{tt("Baustelle wählen")}</option>{kandidaten.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</JosanWahl></label>}
           {extra && <><span className="km-fuell" /><button type="button" className="ib" aria-label={tt("Zurücksetzen")} onClick={zuruecksetzen}><Ic n="x" /></button></>}
         </div>
         <div className="crow" id="crow" ref={crowRef}>

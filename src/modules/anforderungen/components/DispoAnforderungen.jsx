@@ -10,7 +10,7 @@
 //  team_dispo_konto décide au serveur.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // n°124 · Wortlaut 459
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl } from "../dispoAnsicht.js";
 
@@ -65,8 +65,8 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
     <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
       <h3>{tt("Anforderung an Mitarbeiter")}</h3>
       <label className="dt-feld"><span>{tt("Typ")}</span>
-        <select value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ">
-          {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</select></label>
+        <JosanWahl value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ" aria-label={tt("Typ")}>
+          {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</JosanWahl></label>
       <label className="dt-feld"><span>{tt("Frist")} *</span>
         <input type="datetime-local" required value={frist} onChange={(e) => setFrist(e.target.value)} data-anker="team.anforderung.neu.frist" /></label>
       {typ === "checkliste"
@@ -111,7 +111,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
     catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
   }, [toast]);
   const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => tt("Erinnerung gesendet") + (Number(n) ? " · " + n : ""));
-  const zurueck = (id) => { if (typeof window !== "undefined" && window.confirm && !window.confirm(tt("Anforderung zurückziehen?"))) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
+  const zurueck = async (id) => { if (!await frage({ titel: tt("Anforderung zurückziehen?"), text: tt("Die Empfänger sehen sie danach nicht mehr als offen."), okLabel: tt("Zurückziehen"), gefahr: true })) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
 
   return (
     <section className="dt-anforderungen" aria-label={tt("Anforderungen")} data-anker="team.anforderungen">

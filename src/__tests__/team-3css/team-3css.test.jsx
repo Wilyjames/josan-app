@@ -76,7 +76,7 @@ describe("team-3css · Team v39 : la vue mobile est celle de l'app MA", () => {
   });
   it("⑤ rien n'est plus coupé par « … » (v37) : aucun text-overflow:ellipsis, les longs textes passent à la ligne", () => {
     expect(DISPO_TEAM_CSS).not.toMatch(/text-overflow\s*:\s*ellipsis/);
-    expect(DISPO_TEAM_CSS).toMatch(/\.dt-zeile-profil\{[^}]*white-space:normal;overflow-wrap:anywhere;hyphens:auto/);
+    expect(DISPO_TEAM_CSS).toMatch(/\.dt-zeile-profil\{[^}]*white-space:normal;overflow-wrap:break-word;hyphens:auto/);   // v10 (A 15:00Z) : passe à la ligne sans couper un mot en deux
   });
   it("⑥ écran bas (≤ 520 px) : bandeau push masqué, en-tête du fil à 40 px ; règle de la maison tenue (ni fixed, ni sticky, ni z-index)", () => {
     const flach = DISPO_TEAM_CSS.split("@media " + MA_FLACH_QUERY.replace(/\s+/g, ""))[1] || DISPO_TEAM_CSS.split("@media (max-height:520px) and (max-width:1000px)")[1] || "";
