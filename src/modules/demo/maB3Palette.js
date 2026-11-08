@@ -108,7 +108,14 @@ export const MA_PALETTE = MA;
 
 /** Alles, was das Fragment nach dem Hochfahren der App sät (die App schaltet den Demo-Modus erst bei ihrem ersten Render, und setDemo löscht, was die Demo vorher schrieb). */
 export async function seedAlles() {
-  setDemo(true); await seedTank(); await seedMaterial();
+  setDemo(true);
+  { // Le fragment Heute (ma-design) pose AUSSI state:material (6 postes, 1 Übergabe) : un seul magasin pour deux images différentes.
+    // L'écran Material doit montrer SON image (4 positions, 8 pièces, 2 chantiers, Absperrbake 6) : on repart d'un magasin vide.
+    const { MATERIAL_KEY } = await import("../material/repository.js");
+    const M = (await sGet(MATERIAL_KEY, null)) || {};
+    await sSet(MATERIAL_KEY, { ...M, inventar: [], bewegungen: [], rueckgaben: [] });
+  }
+  await seedTank(); await seedMaterial();
   const { matrixSchreiben, MATRIX_ART } = await import("../einsatzsteuerung/logic.js");
   const { DISTANZ_KEY } = await import("../einsatzsteuerung/repository.js");
   await sSet(DISTANZ_KEY, { eintraege: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: DEMO_START, nach: BAU_PALETTE }, { km: 76, lage: "berechnet", quelle: "demo", am: "2026-11-09" }) });

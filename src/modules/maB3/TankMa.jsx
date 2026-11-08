@@ -225,13 +225,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         {a.betragVorschlag != null && a.betragFreigegeben == null && <i>
                           {"Vorschlag " + euro(a.betragVorschlag)}
                         </i>}
-                        {a.betragFreigegeben != null && <i className="g">
+                        {a.betragFreigegeben != null && <i className="mx-g">
                           {"✓ Freigegeben " + euro(a.betragFreigegeben)}
                         </i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
                           {"Beleg " + euro(a.beleg.belegBetrag)}
                         </i>}
-                        {fehlt && <i className="r">
+                        {fehlt && <i className="mx-r">
                           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
                             <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
