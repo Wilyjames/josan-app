@@ -1428,3 +1428,7 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - B.dispo E2+E3 2c6e70127c RENDU à C.rel-css → ARCHIVÉE (à rouvrir si refus).
 - B.ks3 : 270500 DÉFINITIF (A vg6i) transmis. B.ks2 : rel-trig ACCEPTÉ (bwst) ; attend aud-droits.
 - Rouges hérités (A vg6i/pf1t) : 1b = todoKarten:59, TabBadges, portée ⑨, .mc-frist ; B1 = MaTeamHeld+schrift 34 ; KOMM-10 = ChatTermin. Tous VERTS avant train MA.
+- 11:30Z (suite) : B.ks2 gardes 6c7bfa72ae EXIT 0 (6124 tests) relayées aud-droits/rel-trig/A → RECYCLE, ARCHIVÉE ; attend aud-droits puis staging 270100–270400 (A).
+- B.c1 RENDU c1 3d917726b0 / c2 55d0292753 relayé k4/css/cets/A (essai de train) → ARCHIVÉE.
+- B.dispo : total ESLint . encore en route (archivée avant ; aucun rouge de code, wache-sonden-t26-pglite ① hérité, reproduit sur 789859).
+- Fenêtres ouvertes : B1-r7, B3, B.ks3, B.k5-r.
