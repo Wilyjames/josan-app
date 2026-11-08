@@ -171,6 +171,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | komm-design-9 KOMM-9 3c1z/x48t | 0701234290 | ACCEPTÉ | = be84 + fusions 63c9 (accepté) et hotfix 98f6 (270800 accepté) ; fichiers B4/B5 identiques à be84 ; 361/362 |
 | komm-design KOMM-10 igvs | 88b7690e47 | ACCEPTÉ | E8L absent sous nurLesen (lockbar + onAnforderung null + formulaire fermé) ; E8L-nurLesen équivalent ; 22023 affiché sans fuite ; D7 roh supprimé ; 367/368 ; ROUGES : 0 (team-3css redevenu vert) |
 | komm-design-9 KOMM UNIE b1wc (train) | 5ae53de06c | ACCEPTÉ | Fichiers de droits = 0701 ; E8L de 88b7 ; 377/378 ; 16/18 tués, E-entfernen et B-schulungen équivalents. CORRECTION be84 : B-schulungen survit (16/18, pas 17/18), faux rouge intermittent. ROUGES : 0 stable ; 1 intermittent (probablement dispoteam-modern-browser ①) → KOMM-9 |
+| b-droits-chat-gruppen B.droits ylqo | 7e3ee10379 | ACCEPTÉ | Bancs seuls ; chat_gruppen = [master, chefin, teamleiter, einsatzleiter] = roles.js = 203200 ; R-sans-teamleiter, R-plus-qm et R-sans-master rouges 5/5 ; tête 123 + 1 xfail ; arbre b407 : 8 rouges (5 fichiers) → verts avec 7e3e (fusion locale non poussée) ; ROUGE restant : it.fails R3.3 lohnkosten_ablage sans écran lohn → A |
 
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
