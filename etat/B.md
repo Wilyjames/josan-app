@@ -1489,3 +1489,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 5 fenêtres relancées : B1-r8, B3 (échéance 13:06Z), B.ks3-f, B.c1-g, B.gs.
 - 12:55Z : B.gs RENDU 94ad6cf52f (casse + alias, 4 mutants, gate-sweep identique sur 1c0e) relayé cets/A → ARCHIVÉE. Ouvertes : B3, B1-r8, B.ks3-f, B.c1-g.
 - 12:56Z : css fxwi ACCEPTE le Profil ; mineurs C2-1/2/3 et c1 (Schrift 44, cases 320) → B.c1-g. Coque avatar (1b).
+- 12:59Z : B.ks3-f RENDU E8 56f9ecb2c8 (1c0e fusionnée, Z/G/B tués, SQL inchangé, 31/31) relayé trig/aud-droits/A. DÉCIDÉ B : stellen refuse bezug.nachricht hors groupe (22023) → B.ks3-f prépare ; A : 270500 au staging ? (dans 270500 ou delta). B.c1-g : ESLint fait (c1 56c78143bb / c2 5a836cc1d8), 1 px + mineurs css renvoyés (elle avait pris mon ajout pour suspect).
