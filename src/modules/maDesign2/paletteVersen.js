@@ -32,7 +32,7 @@ export function versenPlan(d) {
   for (const [k, v] of Object.entries(d.demoStates)) {
     if ((VOM_LADER.includes(k) && !AUCH_MAGAZIN.includes(k)) || STAMMDATEN.includes(k) || v == null) continue;
     const s = SONDER[k];
-    plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : [k.includes(":") ? k : "state:" + k, () => v]);   // B1-r5 : une clé qui porte déjà son espace (chat:konv:…, state:…) est la clé du magasin telle quelle
+    plan.push(s ? [s.key, (alt) => s.mit(alt, v)] : [k.startsWith("chat:") ? k : "state:" + k, () => v]);   // B1-r5 : les clés « chat:… » (chat:konv:<id>, lues telles quelles par chatRepository) sont la clé du magasin ; toute autre clé reste state:<clé>
   }
   return plan;
 }

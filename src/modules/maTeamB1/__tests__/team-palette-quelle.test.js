@@ -7,7 +7,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { paletteTeam, paletteGruppenMeine } from "../paletteTeam.js";
 import { chatsZeilen } from "../chatsZeilen.js";
-import { versenPlan } from "../../maDesign2/paletteVersen.js";
+import { versenPlan, VOM_LADER, AUCH_MAGAZIN } from "../../maDesign2/paletteVersen.js";
+import { paletteWelt } from "../../ma-design/seedPalette.js";
 const R = join(dirname(fileURLToPath(import.meta.url)), "../..");
 describe("Team MA · source palette gardée", () => {
   it("hors monde palette : null (la prod est inchangée)", () => { expect(paletteTeam(false)).toBe(null); expect(paletteGruppenMeine(false)).toBe(null); });
@@ -26,8 +27,18 @@ describe("Team MA · source palette gardée", () => {
   it("gruppen.js : la source palette passe AVANT le magasin de démo, et seulement si elle rend quelque chose", () => {
     expect(readFileSync(join(R, "chat/gruppen.js"), "utf8")).toMatch(/async meine\(\) \{\n\s+const pal = paletteGruppenMeine\(\); if \(pal\) return pal;/);
   });
-  it("paletteVersen : « chat:konv:… » et « state:… » sont les clés du magasin ; « conf2 » reste state:conf2", () => {
-    const k = versenPlan({ paletteWelt: true, demoStates: { "chat:konv:b_x": { messages: [] }, "state:team-unterweisungen": { items: [] }, conf2: { a: 1 } } }).map((p) => p[0]);
+  it("paletteVersen : « chat:… » = clé du magasin telle quelle ; toute autre clé reste state:<clé> (« conf2 » → state:conf2)", () => {
+    const k = versenPlan({ paletteWelt: true, demoStates: { "chat:konv:b_x": { messages: [] }, "team-unterweisungen": { items: [] }, conf2: { a: 1 } } }).map((p) => p[0]);
     expect(k).toEqual(["chat:konv:b_x", "state:team-unterweisungen", "state:conf2"]);
+  });
+  it("TOUT LE MONDE PALETTE (tous les fragments seedPalette.*.js) : seules les clés chat:konv:… changent de clé de magasin (avant : state:<clé>)", () => {
+    const w = paletteWelt({ stammdaten: {} }, import.meta.glob("../../**/seedPalette.*.js", { eager: true }));
+    const avant = (k) => "state:" + k;
+    const geaendert = versenPlan(w).map((p, i) => [Object.keys(w.demoStates).filter((k) => !VOM_LADER.includes(k) || AUCH_MAGAZIN.includes(k))[i], p[0]])
+      .filter(([k, neu]) => k && neu !== avant(k) && !(k === "urlaubKonto")).map(([k, neu]) => k + " : " + avant(k) + " → " + neu);
+    expect(geaendert.length).toBeGreaterThan(0);   // la règle agit (au moins le fil Schicht-Chat BS-014)
+    expect(geaendert.every((z) => /^chat:konv:/.test(z))).toBe(true);
+    // les clés qui portent « : » dans le monde : listées, aucune autre que chat:konv:
+    expect(Object.keys(w.demoStates).filter((k) => k.includes(":")).every((k) => /^chat:konv:/.test(k))).toBe(true);
   });
 });

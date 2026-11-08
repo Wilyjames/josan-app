@@ -87,7 +87,7 @@ export function schichtChatBs014(welt) {
 
 /** B1-r5 · une Unterweisung de Team OUVERTE pour MA-13 (heute-*.png : « Arbeiten im Gleisbereich · im Team », due Di., 10.11.).
  *  Magasin Team `state:team-unterweisungen` ; Heute le LIT en lecture seule (il n'y écrit jamais). Un magasin déjà posé est gardé. */
-export const TEAM_UNTERWEISUNGEN_KEY = "state:team-unterweisungen";
+export const TEAM_UNTERWEISUNGEN_KEY = "team-unterweisungen";   // clé du monde → magasin state:team-unterweisungen (paletteVersen)
 export const UNTERWEISUNG_MA13 = Object.freeze({ id: "unt-gleisbereich-ma13", maId: "ma-13", ma: "MA-13", titel: "Arbeiten im Gleisbereich",
   ort: "im Team", frist: "2026-11-10", status: "offen", bestaetigt_am: null });
 
