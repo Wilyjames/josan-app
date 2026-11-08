@@ -12,3 +12,7 @@ défaut signalé par C.rel-k4 (7t4n).
 - RESTE : App.jsx 19795 `<MaCab.KopfZeile/>` → `<MaCab.KopfZeile nurLesen={nurLesen}/>`
   (jeton demandé à B ; tant qu'il n'est pas posé, le défaut PROD subsiste).
 - 08.11 · après fusion 773e16f301 : banc EXIT 0, mutant garde lecture EXIT 1. App.jsx:19795 inchangée (jeton toujours en attente).
+
+**08.11 · RENDU delta (jeton A cbsy)** · App.jsx L19795 modifiée sur place (`<MaCab.KopfZeile nurLesen={nurLesen}/>`),
+22520 lignes avant comme après, ESLint App.jsx 0. Banc +1 cas (câblage App) ; `ma-cablage-barre-schicht` aligné
+sur le nouveau câblage. Mutants : prop retirée EXIT 1, garde lecture EXIT 1, garde affichage EXIT 1 ; vert EXIT 0.

@@ -28,4 +28,9 @@ describe("KopfZeile · viewAs", () => {
     expect(src).not.toMatch(/\bnichtStoerenLesen\(\)/);
     expect(renderToStaticMarkup(<KopfZeile nurLesen jetzt={new Date(2026, 10, 9)} />)).not.toContain("🌙");
   });
+  it("App.jsx transmet nurLesen à la KopfZeile (jeton A cbsy, L19795)", async () => {
+    const app = (await import("node:fs")).readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect((app.match(/<MaCab\.KopfZeile nurLesen=\{nurLesen\}\/>/g) || []).length).toBe(1);
+    expect(app).not.toMatch(/<MaCab\.KopfZeile\s*\/>/);
+  });
 });
