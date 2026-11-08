@@ -796,3 +796,4 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - kommRubriken.css : plus aucun px (trait = thin, media 40em). Banc komm-design-9.test.js (E3/E4/E8/D1/contraste/seed), 6/6.
 - Porte officielle : dk-anf 5,45 · ph-anf 5,33 · ph-antr 6,71 · dk-mitt 5,72 (inchangés). vitest 964/965 (.mc-frist) ; eslint 0.
 - Tête 5 : fusion coord/komm-e8-bezug e6a6778f52 (B.ks3, 270500 définitif ; amène aussi komm-serveur-2 de B). Conflit LIENS-LAUF-4.json --ours puis liens.mjs + leser-anker-poser.mjs. Banc E8 + mutants (M1 code muté → rouge, vérifié).
+- Tête 6 : fusion base 0b072c4552 ; verdict k4 — pied Benachrichtigungen : la ligne Vorschau prenait 44 px (cible tactile en hauteur de ligne) → 18 px, cible 44 gardée par ::after (team-taps vert) ; officiel ph-mitt 7,78 → 6,95, dk-mitt 5,72.

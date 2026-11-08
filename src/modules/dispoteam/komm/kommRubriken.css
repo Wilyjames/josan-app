@@ -55,3 +55,9 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:colo
 [data-theme=dark] #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
 /* Le portrait du Profil (initiales à 64 px = grand texte, seuil 3:1, tenu à 3,4) garde la couleur de la palette. */
 #komm-maquette.teamapp .km-rubrik .pf-foto{--km-av-0:initial}
+/* Verdict k4 (A 11:45Z) · le pied Benachrichtigungen tenait 20–25 px de trop au téléphone : le lien « Neue Nachricht empfangen »
+   prenait la cible tactile (44) en HAUTEUR DE LIGNE. La ligne garde la hauteur du texte (palette) ; la cible de 44 reste,
+   portée par un ::after qui déborde sans pousser la mise en page. Au téléphone, la ligne au cran de la palette (12,5 = xs/sm). */
+#komm-maquette.teamapp .km-vorschau-btn{position:relative;min-height:0;min-width:0;line-height:inherit}
+#komm-maquette.teamapp .km-vorschau-btn::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
+@media (max-width:40em){#komm-maquette.teamapp .km-vorschau{font-size:calc((var(--fs-xs) + var(--fs-sm)) / 2)}}
