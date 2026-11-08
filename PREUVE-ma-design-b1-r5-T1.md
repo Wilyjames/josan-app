@@ -47,3 +47,9 @@ Relecteur : C.rel-cets · 08.11.
   - et les données de src/modules/maTeamB2/seedPalette.maTeamB2.js (michId "ma-13", fil x44/x47 « Unterweisung: Arbeiten im Gleisbereich »).
   La cause est le glob EAGER de la coque (seedPalette.js:93), corrigé sur claude/ma-design b2a76a1ed5 mais pas encore fusionné ici. seed-prod-banc (9 marques B1) ne voit ni rolle:`Sakra` ni le seed B2.
 - merge-tree avec claude/ma-design : CONFLIT dans scripts/maquette/seed-prod-banc.mjs (MARKEN) → union à faire (8 marques coque + 3 B1, avec la normalisation des citations).
+
+## Delta 3 · d3fc85c811 (sp02)
+- 5 fichiers : team-b1.css (+3 règles, 0 px), chatsZeilen.js `< 7` → `<= 7`, seed, 2 bancs. maTeamB1 83/83.
+- Mutant : `<= 7` remis à `< 7` → team-chats-zeilen ROUGE → TUÉ.
+- chatsZeilen.js est une règle de PROD (TeamMaB1 monté à App L20012). Avec `<= 7`, une date vieille d'exactement 7 jours s'affiche avec le jour de la semaine d'aujourd'hui (« Montag » un lundi) → ambiguïté possible avec « aujourd'hui ». À valider par A.
+- coque b2a76a1ed5 toujours NON fusionnée → la réserve dist de 2110f3dec9 tient.
