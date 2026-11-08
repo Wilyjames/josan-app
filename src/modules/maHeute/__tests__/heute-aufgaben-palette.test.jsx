@@ -8,12 +8,16 @@
 //     (mutant tué : datum brut) ;
 //  ④ m1 (Heute frei) : « Unterweisung » ne quitte « Für dich » que si la carte Aushänge la montre ;
 //  ⑤ Unterweisung de Team (DÉCIDÉ A 07:28Z) : « Arbeiten im Gleisbereich · im Team » / « bis Di., 10.11. », lue de
-//     team_gruppen_meine, jamais en viewAs (mutant tué : enabled sans !nurLesen) ; sans groupe ouvert : null.
+//     team_gruppen_meine, jamais en viewAs (mutant tué : enabled sans !nurLesen) ; sans groupe ouvert : null ;
+//  ⑥ DÉCIDÉ A 08:54Z (prod aussi) : dans un groupe, à urgence égale (retards datés `seit`), le plus ancien d'abord
+//     (heute-frei.png : Tankbeleg gesendet 02.11 avant LN 06.11) (mutant tué : aeltesteZuerst retiré de la liste) ;
+//  ⑦ DÉCIDÉ A 08:54Z : « Verfügbarkeit pflegen » en HEUTE & MORGEN (g 1) un jour sans Schicht, en SPÄTER (g 2) un jour
+//     de Schicht (mutant tué : g 2 fixe).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useHeuteAufgaben, tagKurz, teamUnterweisung } from "../aufgabenQuellen.js";
+import { useHeuteAufgaben, tagKurz, teamUnterweisung, aeltesteZuerst } from "../aufgabenQuellen.js";
 import { readFileSync } from "node:fs";
 import MaHeute from "../../ma-design/MaHeute.jsx";
 import { heuteSeed } from "../../ma-design/vorschau/heuteSeed.js";
@@ -99,5 +103,20 @@ describe("Heute · la liste à faire comme la palette", () => {
     const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
     expect(q).toContain('queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen');
     expect(q).toContain("const tu = nurLesen ? null : teamUnterweisung(gruppenQ.data);");
+  });
+  it("⑥ à urgence égale, le plus ancien d'abord, entre leurs seules places", () => {
+    const L = aeltesteZuerst([{ id: "a", g: 0 }, { id: "ln", g: 0, seit: "2026-11-06" }, { id: "b", g: 0 },
+      { id: "tank", g: 0, seit: "2026-11-02T08:00:00.000Z" }, { id: "fg", g: 1, seit: "2026-11-01" }]);
+    expect(L.map((z) => z.id)).toEqual(["a", "tank", "b", "ln", "fg"]);
+    // dans la liste de Heute : deux retards datés du groupe Dringend, le plus ancien passe devant
+    const mitSeit = [...basis.map((z) => (z.id === "ln" ? { ...z, seit: "2026-11-06" } : z)), { id: "alt", g: 0, verb: "Alt", seit: "2026-11-02" }];
+    const g0 = liste({ ...props, basis: mitSeit }, fg).filter((z) => (z.g ?? 1) === 0).map((z) => z.id);
+    expect(g0.indexOf("alt")).toBeLessThan(g0.indexOf("ln"));
+    expect(g0.slice(0, 4)).toEqual(["unterschreiben", "psa-s5", "einweisung-s5", "praesenz-s5"]);
+  });
+  it("⑦ Verfügbarkeit : HEUTE & MORGEN un jour sans Schicht, SPÄTER un jour de Schicht", () => {
+    const v = (heute) => liste({ ...props, heute, mappe: { schichten: [] }, verf: undefined }, fg).find((z) => z.id === "verfuegbarkeit");
+    expect(v([]).g).toBe(1);
+    expect(v([schicht]).g).toBe(2);
   });
 });

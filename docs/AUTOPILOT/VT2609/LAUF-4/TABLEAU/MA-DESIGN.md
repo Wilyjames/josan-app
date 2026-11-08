@@ -81,6 +81,7 @@ Reste, avec son propriétaire :
 | T3 | frei (dimanche 08.11) : Kontrolle BS-014 « 0/2 · Deine Unterschrift folgt … Feststellungen des Kontrolleurs » au lieu de « 1/2 » — les images se contredisent (heute-vor.png, lundi 06:40, plus tard, montre 0/2) | `RAPPORTS/MA-DESIGN/frei-kontrolle-toleriert.png` | A 07:59Z : le temps vrai est gardé (le Kontrolleur passe lundi 09:00). |
 | T4 | frei : héros « Erhol dich gut. 2 mit Frist heute. » (n mit Frist heute, éléments überfällig) au lieu de « Nichts mit Frist heute » — les 2 sont les deux lignes DRINGEND que l'image montre aussi : « 3 Leistungsnachweise offen · überfällig » et « Tankbeleg seit einer Woche offen · seit 7 Tagen » (un retard compte « heute », règle stricte A 08.11 ; fristHeuteZahl compte le groupe g 0) : elle se contredit (mis à jour 08.11, A 08:45Z) | `RAPPORTS/MA-DESIGN/frei-frist-toleriert.png` | A 08:20Z : règle et donnée gardées ; masque sur la seule zone du compteur du héros. frei masqué T4 : 7,39 %. |
 | T5 | läuft : Tankbeleg « seit 8 Tagen » au lieu de « seit 7 Tagen » — aucune heure de versement ne donne 7 à la fois à vor, läuft et frei | `RAPPORTS/MA-DESIGN/laeuft-tankbeleg-tage-toleriert.png` (gauche image, droite app) | A 08:34Z : toléré ; masque sur le SEUL chiffre (image x 410–426, y 1696–1717 ; app x 410–426, y 1342–1362, échelle 530). läuft masqué T5 : 4,55 % (brut 4,56). |
+| T6 | vor / läuft / nach : Treffpunkt « Parkplatz an der Ladestraße, Bf Nordring » sur 2 lignes propres au lieu de « Parkplatz an der Ladestraße » sur 1 — le texte complet est celui de plan.png (seed de 2b), il sert aussi au Plan ; 335 px pour 302 disponibles à 390 | `RAPPORTS/MA-DESIGN/nach-treffpunkt-toleriert.png` (gauche image, droite app) | A 08:54Z : toléré ; ni coupe, ni police réduite, ni donnée raccourcie. Masque : la ligne du Treffpunkt peinte dans les deux (échelle 530, y 265–294, x 42–496) et la 2e ligne ôtée de l'app (y 294–321). nach masqué T1 : 4,61 % ; T1 + T6 : 3,97 %. |
 
 État 08.11 · Plan (2b fusionné sur cette tête, app-uhr.cjs KW 46, bandes 120 + tol 3) : 7,69 % → 6,17 %.
  · Ablehnen / Noch unsicher / Bestätigen : libellés entiers sur une rangée à 390 (12,5 px, jeu serré), passe à la ligne plus étroit ;
@@ -107,3 +108,9 @@ Belege, pastilles, pilule) sur --mx-team-*, crochet .mx-team pour B1, banc team-
 sous le contenu (Stunden 152 → 32 px sous la dernière carte, Team 27), banc bureau-fin ; ④ bande « Unterlagen abgelaufen ·
 Führerschein » = JosanBand (jd-band-ende, App.jsx L19573, Vorschau du Di. 01.12), masquée au monde palette depuis 2cc5c306a8 ;
 ⑤ team-ma-t2a ① lit MaNav (MA_NAV_TABS, MA_NAV_NEU) et son repli, mêmes six onglets. Brut 390 inchangé : 3,88 · 4,56 · 11,02 · 6,49 %.
+
+État 08.11 · A 08:54Z : ⑥ « le plus ancien d'abord à urgence égale » (aeltesteZuerst, lignes datées `seit` : LN montré,
+Tankbeleg envoyé) et ⑦ « Verfügbarkeit en g 1 un jour sans Schicht », prod aussi, bancs heute-aufgaben-palette ⑥ ⑦
+(mutants rouges). T6 inscrit. Brut 390 : vor 4,00 · läuft 6,52 · nach 10,89 (T1 4,61 ; T1 + T6 3,97) · frei 6,27 %.
+läuft et vor montent : la donnée met le Tankbeleg en Dringend à vor et läuft (l'image le met en Heute & morgen), la règle ⑥
+le passe alors devant les LN.
