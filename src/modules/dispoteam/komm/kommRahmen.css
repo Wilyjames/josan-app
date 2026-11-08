@@ -330,3 +330,52 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
    <select> natif ; la pastille porte déjà le cadre — le bouton de la liste s'y fond (pas de double contour). */
 #komm-maquette.teamapp .sel .jw-knopf{border:0;background:transparent;box-shadow:none;padding-left:0;min-height:var(--tap)}
 #komm-maquette.teamapp .dt-feld .jw-knopf{padding:0 var(--sp-3);min-height:var(--tap)}
+
+/* KOMM-10 · charte premium (A 15:05Z, ordre de Wilfrid) : le formulaire « Anforderung an Mitarbeiter » prend le champ de la palette
+   (team-komponenten.css .fld : 46 de haut, rayon 12, liseré --linie-stark, fond --flaeche, focus vert), jamais l'aspect natif ; les cases
+   à cocher sont celles de la palette (.pk : carrées, vert coché, coche dessinée). */
+#komm-maquette.teamapp .dt-anf-neu{gap:var(--sp-3)}
+#komm-maquette.teamapp .dt-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;border:0;margin:0;padding:0}
+#komm-maquette.teamapp .dt-feld>span,#komm-maquette.teamapp .dt-feld>legend{font-size:var(--fs-sm);font-weight:var(--fw-stark,600);color:var(--tx-muted);padding:0}
+#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea),#komm-maquette.teamapp .dt-feld .jw-knopf,#komm-maquette.teamapp .dt-frist .datum-feld{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink);font:inherit;font-size:var(--fs-lg);padding:0 var(--sp-3);box-sizing:border-box}
+#komm-maquette.teamapp .dt-feld textarea{padding:var(--sp-2) var(--sp-3);resize:vertical;line-height:1.4}
+#komm-maquette.teamapp .dt-feld :is(input,textarea)::placeholder{color:var(--tx-muted);opacity:1}
+#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea):focus,#komm-maquette.teamapp .dt-feld .jw-knopf:focus-visible,#komm-maquette.teamapp .dt-frist .datum-feld:focus-within{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+#komm-maquette.teamapp .dt-feld .jw{width:100%}
+#komm-maquette.teamapp .dt-frist{display:grid;grid-template-columns:minmax(0,1fr) minmax(7.5rem,auto);gap:var(--sp-2)}
+#komm-maquette.teamapp .dt-feld .jw-knopf:disabled{opacity:.5;cursor:not-allowed}
+#komm-maquette.teamapp .dt-anf-ma{gap:var(--sp-3);padding:0 var(--sp-1);border-radius:var(--sp-2);cursor:pointer}
+#komm-maquette.teamapp .dt-anf-ma:hover{background:var(--hover)}
+#komm-maquette.teamapp .dt-anf-ma input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border-radius:4px;border:2px solid var(--faint);background:var(--flaeche);display:grid;place-items:center;cursor:pointer}
+#komm-maquette.teamapp .dt-anf-ma input:checked{background:var(--green);border-color:var(--green)}
+#komm-maquette.teamapp .dt-anf-ma input:checked::after{content:"";width:5px;height:10px;border:solid var(--flaeche);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#komm-maquette.teamapp .dt-anf-ma input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#komm-maquette.teamapp .dt-anf-fehler{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2);background:color-mix(in srgb,var(--st-gefahr) 10%,var(--flaeche));color:color-mix(in srgb,var(--st-gefahr) 80%,var(--ink));font-size:var(--fs-sm)}
+#komm-maquette.teamapp .dt-anf-aktionen .btn{min-height:var(--tap);padding:0 var(--sp-4)}
+#komm-maquette.teamapp .dt-frist .datum-feld.leer .datum-anzeige{color:var(--tx-muted)}
+/* … même champ de palette pour l'Umfrage (Frage, Optionen) : rembourrage --sp, rayon 12, 46 de haut, focus vert ; « Mehrere Antworten » en
+   case de palette ; le bouton or aligne son icône sur son texte. */
+#komm-maquette.teamapp .km-umfrage .inp{min-height:46px;height:auto;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink);padding:0 var(--sp-3);font-size:var(--fs-lg)}
+#komm-maquette.teamapp .km-umfrage .inp::placeholder{color:var(--tx-muted);opacity:1}
+#komm-maquette.teamapp .km-umfrage .inp:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+#komm-maquette.teamapp .km-mehr{min-height:var(--tap);cursor:pointer}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border-radius:4px;border:2px solid var(--faint);background:var(--flaeche);display:grid;place-items:center;cursor:pointer}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid var(--flaeche);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#komm-maquette.teamapp :is(.km-mehr,.km-eigen) input[type=checkbox]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#komm-maquette.teamapp .btn:has(>svg){display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+#komm-maquette.teamapp .btn>svg{width:18px;height:18px;flex:none}
+/* KOMM-10 · charte premium · émoticônes : neuf colonnes de 44 ne tiennent pas sous 420 — la 9e était rognée (390 : 8 coupées, 320 : 12).
+   La grille passe à la ligne (cases de 44, même taille, même centrage), la feuille reste dans l'écran et défile au-delà. */
+#komm-maquette.teamapp .emojis{grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr));max-height:min(320px,calc(100dvh - 160px));overflow-y:auto;box-sizing:border-box}
+#komm-maquette.teamapp .emojis button{display:grid;place-items:center;line-height:1;padding:0;min-width:0}
+/* KOMM-10 · charte premium · saisie : à 320, « Nachricht eingeben » passait sur deux lignes et sa 2e ligne était rognée (texte 141 px
+   pour 126 de place). Sous 360 px, la rangée resserre ses marges (jetons) : le placeholder tient sur une ligne. */
+@media (max-width:360px){
+  #komm-maquette.teamapp .comp .crow{gap:var(--sp-1);padding-left:var(--sp-1);padding-right:var(--sp-1)}
+  #komm-maquette.teamapp .comp .field textarea{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+}
+/* … et la réponse rapide d'une bulle (« Gelesen und verstanden — bestätigen ») : sur deux lignes, l'icône restait seule à gauche.
+   Icône et texte forment une seule ligne centrée qui passe à la ligne ensemble. */
+#komm-maquette.teamapp .qr button{display:block;height:auto;min-height:42px;padding:var(--sp-2) var(--sp-3);text-align:center;line-height:1.35}
+#komm-maquette.teamapp .qr button>svg{display:inline-block;vertical-align:-0.2em;margin-right:var(--sp-2)}

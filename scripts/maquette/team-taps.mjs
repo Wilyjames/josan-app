@@ -30,7 +30,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -457,6 +457,64 @@ try {
         if (a.titel !== 1) rot.push({ g: `${w}x${h}`, was: "anf-titel", art: "anzahl", px: [a.titel] });
         if (a.aus !== 0 || a.sw > 0) rot.push({ g: `${w}x${h}`, was: "anf-filter", art: "abgeschnitten", px: [a.aus, a.sw] });
       }
+      await klick(pa, "team.rail.chats");
+    }
+    // CHARTE PREMIUM (A 15:05Z, ordre de Wilfrid) à 320/390, clair puis sombre : (a) formulaire Anforderung — aucun champ natif de date,
+    // champs ≥ 44, cases de palette (appearance none), placeholder ≥ 4,5:1 ; (b) Umfrage — rembourrage ≥ 8, case de palette ; (c) émoticônes
+    // — aucune rognée, toutes de même taille ; (d) saisie — le placeholder tient sur une ligne ; (e) réponse rapide — l'icône sur la 1re ligne
+    // du texte. Mutants prem1 (cases natives), prem2 (placeholder pâle), prem3 (9 colonnes), prem4 (saisie large), prem5 (icône seule).
+    if ((w === 320 && h === 568) || (w === 390 && h === 844)) {
+      const M = { prem1: "#komm-maquette.teamapp :is(.dt-anf-ma,.km-mehr) input{appearance:auto!important;-webkit-appearance:auto!important}",
+        prem2: "#komm-maquette.teamapp .dt-feld :is(input,textarea)::placeholder{color:var(--linie)!important}",
+        prem3: "#komm-maquette.teamapp .emojis{grid-template-columns:repeat(9,1fr)!important}",
+        prem4: "#komm-maquette.teamapp .comp .field textarea{padding-left:var(--sp-3)!important;padding-right:var(--sp-3)!important}#komm-maquette.teamapp .comp .crow{gap:6px!important}",
+        prem5: "#komm-maquette.teamapp .qr button{display:flex!important}" };
+      if (M[MUTANT]) await pa.addStyleTag({ content: M[MUTANT] });
+      const ph = () => pa.evaluate(() => { const cv = document.createElement("canvas").getContext("2d");
+        const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+        const L = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const k = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        return [...document.querySelectorAll("#komm-maquette :is(.dt-feld,.km-umfrage) [placeholder]")].filter((e) => e.getClientRects().length)
+          .map((e) => { const bg = rgb(getComputedStyle(e).backgroundColor); return [e.dataset.anker || e.placeholder, Math.round(k(rgb(getComputedStyle(e, "::placeholder").color), bg[3] > 200 ? bg : [255, 255, 255]) * 100) / 100]; })
+          .filter(([, v]) => v < 4.5); });
+      for (const th of ["", "dark"]) {
+        await pa.evaluate((t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }, th); await pa.waitForTimeout(300);
+        const g = `${w}x${h}${th ? "-dunkel" : ""}`;
+        await klick(pa, "team.rail.outbox"); await klick(pa, "team.anf.komm-r1"); await pa.waitForTimeout(700); await klick(pa, "team.anforderung.neu.auf");
+        const fa = await pa.evaluate(() => { const f = document.querySelector("#komm-maquette .dt-anf-neu"); if (!f) return null;
+          const sicht = (e) => e.getClientRects().length && getComputedStyle(e).color !== "rgba(0, 0, 0, 0)";
+          return { nativ: [...f.querySelectorAll('input[type="date"],input[type="datetime-local"],input[type="time"],select')].filter((e) => sicht(e) && !e.closest(".datum-feld")).length,
+            klein: [...f.querySelectorAll("input:not([type=checkbox]),textarea,button,.jw-knopf")].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 44 - 0.5).map((e) => e.dataset.anker || e.className).slice(0, 4),
+            box: [...f.querySelectorAll("input[type=checkbox]")].filter((e) => getComputedStyle(e).appearance !== "none").length }; });
+        if (!fa) rot.push({ g, was: "prem-formular", art: "fehlt" });
+        else { if (fa.nativ) rot.push({ g, was: "prem-formular", art: "nativ", px: [fa.nativ] }); if (fa.klein.length) rot.push({ g, was: "prem-formular", art: "unter-44", sur: fa.klein.join("|") });
+          if (fa.box) rot.push({ g, was: "prem-formular", art: "case-native", px: [fa.box] }); }
+        for (const [a, v] of await ph()) rot.push({ g, was: "prem-placeholder", art: String(v), sur: a });
+        await klick(pa, "team.rail.chats"); await klick(pa, "team.zeile.g:komm-dispo");
+        const mk = await pa.$('#komm-maquette .chead [aria-label="Menü"]'); if (mk) { await mk.evaluate((e) => e.click()); await pa.waitForTimeout(300); }
+        await klick(pa, "team.menue.umfrage");
+        const uf = await pa.evaluate(() => { const f = document.querySelector("#komm-maquette .km-umfrage"); if (!f) return null;
+          return { rand: Math.min(...[...f.querySelectorAll(".inp")].map((e) => parseFloat(getComputedStyle(e).paddingLeft))), box: [...f.querySelectorAll("input[type=checkbox]")].filter((e) => getComputedStyle(e).appearance !== "none").length }; });
+        if (!uf) rot.push({ g, was: "prem-umfrage", art: "fehlt" });
+        else { if (uf.rand < 8) rot.push({ g, was: "prem-umfrage", art: "rand", px: [uf.rand] }); if (uf.box) rot.push({ g, was: "prem-umfrage", art: "case-native" }); }
+        for (const [a, v] of await ph()) rot.push({ g, was: "prem-placeholder", art: String(v), sur: a });
+        const zu = await pa.$('#komm-maquette [data-anker="team.rechts.zu"]'); if (zu) await zu.evaluate((e) => e.click()); await pa.waitForTimeout(300);
+        const qr = await pa.evaluate(() => { const b = [...document.querySelectorAll("#komm-maquette .qr button")].find((x) => /bestätigen/.test(x.textContent)); if (!b) return null;
+          const i = b.querySelector("svg"), t = [...b.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!i || !t) return null;
+          const r = document.createRange(); r.selectNodeContents(t); const z = r.getClientRects()[0], ib = i.getBoundingClientRect(), m = (ib.top + ib.bottom) / 2;
+          return m >= z.top - 1 && m <= z.bottom + 1; });
+        if (qr === false) rot.push({ g, was: "prem-qr", art: "icone-seule" });
+        await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #emoBtn"); if (e) e.click(); }); await pa.waitForTimeout(400);
+        const em = await pa.evaluate(() => { const p = document.querySelector("#komm-maquette #emojiPop"); if (!p || p.hidden) return null; const pb = p.getBoundingClientRect();
+          const bs = [...p.querySelectorAll("button")].map((b) => b.getBoundingClientRect());
+          return { aus: bs.filter((b) => b.right > pb.right + 0.5 || b.left < pb.left - 0.5).length, groessen: new Set(bs.map((b) => Math.round(b.width) + "x" + Math.round(b.height))).size, klein: bs.filter((b) => b.height < 44 - 0.5).length }; });
+        if (!em) rot.push({ g, was: "prem-emoji", art: "fehlt" }); else if (em.aus || em.groessen !== 1 || em.klein) rot.push({ g, was: "prem-emoji", art: "rogne", px: [em.aus, em.groessen, em.klein] });
+        await pa.evaluate(() => { const e = document.querySelector("#komm-maquette #emoBtn"); if (e) e.click(); }); await pa.waitForTimeout(200);
+        const sz = await pa.evaluate(() => { const t = document.querySelector("#komm-maquette .comp textarea"); if (!t) return null; const cs = getComputedStyle(t);
+          const c = document.createElement("canvas").getContext("2d"); c.font = cs.fontSize + " " + cs.fontFamily; return [Math.round(t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), Math.ceil(c.measureText(t.placeholder).width)]; });
+        if (sz && sz[0] < sz[1]) rot.push({ g, was: "prem-saisie", art: "placeholder-2-lignes", px: sz });
+      }
+      await pa.evaluate(() => document.documentElement.removeAttribute("data-theme"));
       await klick(pa, "team.rail.chats");
     }
     // E16 (1440) : au bureau, « Danke! » et son heure sur une ligne (taille de la palette bureau) ; mutant e16.

@@ -140,4 +140,13 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     expect(k).toContain('const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach, { nurLesen }); await uLaden(); setRechts(""); }');
     expect(k).toMatch(/busy=\{busy\}/);
   });
+  it("charte 15:05Z : la Frist n'est plus un datetime-local natif — champ de date de la maison + heure (liste), même valeur « YYYY-MM-DDTHH:MM »", async () => {
+    const { FRIST_ZEITEN } = await import("../../anforderungen/dispoAnsicht.js");
+    expect(FRIST_ZEITEN[0]).toBe("06:00"); expect(FRIST_ZEITEN.at(-1)).toBe("20:00"); expect(FRIST_ZEITEN).toContain("12:00"); expect(FRIST_ZEITEN).toHaveLength(29);
+    const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
+    expect(d).not.toMatch(/type="(datetime-local|date|time)"/);
+    expect(d).toMatch(/<DatumFeld required value=\{frist\.slice\(0, 10\)\} onChange=\{\(e\) => setFrist\(e\.target\.value \? e\.target\.value \+ "T" \+ \(frist\.slice\(11, 16\) \|\| "12:00"\) : ""\)\}/);
+    expect(d).toMatch(/<JosanWahl value=\{frist\.slice\(11, 16\) \|\| "12:00"\} disabled=\{!frist\}/);
+    expect(anforderungEntwurf({ typ: "ln_anfordern", fristLokal: "2026-11-20" + "T" + "14:30", maIds: ["m1"] }, "a1").anfrage.frist).toBe(new Date("2026-11-20T14:30").toISOString());
+  });
 });
