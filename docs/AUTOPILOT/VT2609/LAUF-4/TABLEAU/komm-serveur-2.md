@@ -63,4 +63,12 @@ team-gruppen, team-ma-dispo-k7, team-t2k, team-reaktionen, w4, w2/m02, wache1, m
   (DELETE d'un profil corrigé → 23001). B10 : dringend_ungelesen integer ≥ 0 (contrat A 98kp, vérifié au banc).
   Bancs 48/48, 14/14, 11/11, 13/13 ; KS2_ROT=1 : 46/48, 14/14, 11/11, 11/13 rouges. Gardes EXIT 0 (584 fichiers, 6113 tests,
   bugs947 compris). Manifeste vergleich EXIT 0. ESLint 0. RENDU à B.
-- REPRENDRE ICI : attente des relectures C.rel-trig / C.aud-droits sur la tête de ce RENDU.
+- (fait) attente des relectures sur 6c282838db : rel-trig ACCEPTE (jmyo), aud-droits ACCEPTE SOUS CONDITION (3sig).
+- 08.11 : conditions 3sig / wo0e traitées (M-entm-autre, DM-test, E1, ordre revérifié à « übernommen ») ; A 1g2b :
+  zuweisen / archivieren = team_dispo_konto OU schulungen.write (jamais un Testkonto, écart validé par B). Bases ca77b2a1fa,
+  407c22c317, 789859abbb fusionnées (manifeste : base + 270100…270400, koerper team_gruppen_meine → 270300). Bancs 55/55,
+  16/16, 11/11, 15/15 ; KS2_ROT=1 : 53/55, 16/16, 11/11, 13/15. vergleich EXIT 0. ESLint 0. RENDU 6c7bfa72ae à B (gardes en cours).
+- REPRENDRE ICI : (1) lire l'EXIT des bancs-gardes sur 6c7bfa72ae (liste du RENDU) et l'envoyer à B en un message court ;
+  (2) attendre les verdicts aud-droits / rel-trig sur 6c7bfa72ae ; A pose 270100…270400 au staging après les deux ACCEPTÉ.
+  Fenêtre RECYCLE (contexte > 300k) : la fenêtre neuve reprend ici.
+
