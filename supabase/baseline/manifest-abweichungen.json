@@ -76,6 +76,27 @@
       "koerper:_uk_js_zahl(p jsonb)",
       "koerper:_uk_js_zahl_text(p double precision)",
       "koerper:uk_bedarf_fuehren()"
+    ],
+    "20261108250900": [
+      "constraint:kraftstoff_anfrage_nummern.kraftstoff_anfrage_nummern_anfrage_id_check",
+      "constraint:kraftstoff_anfrage_nummern.kraftstoff_anfrage_nummern_pkey",
+      "constraint:kraftstoff_anfrage_nummern.kraftstoff_anfrage_nummern_quelle_check",
+      "constraint:kraftstoff_anfrage_nummern.kraftstoff_anfrage_nummern_quelle_nummer_key",
+      "funktion:kraftstoff_anfrage_nummer_vergeben()",
+      "funktion:kraftstoff_anfrage_nummern_lesen(p_ids text[])",
+      "index:kraftstoff_anfrage_nummern_pkey",
+      "index:kraftstoff_anfrage_nummern_quelle_nummer_key",
+      "koerper:kraftstoff_anfrage_nummer_vergeben()",
+      "koerper:kraftstoff_anfrage_nummern_lesen(p_ids text[])",
+      "recht:kraftstoff_anfrage_nummern anon",
+      "recht:kraftstoff_anfrage_nummern authenticated",
+      "recht:kraftstoff_anfrage_nummern service_role",
+      "spalte:kraftstoff_anfrage_nummern.anfrage_id",
+      "spalte:kraftstoff_anfrage_nummern.angelegt",
+      "spalte:kraftstoff_anfrage_nummern.nummer",
+      "spalte:kraftstoff_anfrage_nummern.quelle",
+      "tabelle:kraftstoff_anfrage_nummern",
+      "trigger:app_state.trg_95k_kraftstoff_anfrage_nummer"
     ]
   }
 }
