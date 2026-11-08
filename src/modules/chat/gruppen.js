@@ -7,6 +7,7 @@
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
+import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -53,7 +54,8 @@ const rpc = async (name, args) => {
   return data;
 };
 const server = {
-  meine: () => rpc("team_gruppen_meine", {}),
+  // B1-r6 (M13, M24) : monde palette (DEV, ?dev=ma&welt=palette, DEMO faux) : la ligne de team.png, AUCUN appel serveur ; ailleurs le RPC
+  meine: async () => { const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); return pal || rpc("team_gruppen_meine", {}); },
   lesen: (g) => rpc("team_gruppe_lesen", { p_gruppe: g }),
   kandidaten: (g = null) => rpc("team_gruppe_kandidaten", { p_gruppe: g }),
   anlegen: (name, typ, mitglieder) => rpc("team_gruppe_anlegen", { p_name: name, p_typ: typ, p_mitglieder: mitglieder }),
@@ -106,6 +108,7 @@ const verwalter = (g, p = ICH) => g.mitglieder.some((m) => m.id === p && m.verwa
 const gruppe = (id) => { const g = st().gruppen.find((x) => x.id === id); if (!g || !mitglied(g)) throw verweigert(); return g; };
 const demo = {
   async meine() {
+    const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); if (pal) return pal;   // B1-r5 : monde palette seulement (DEV, ?welt=palette) — team.png ligne pour ligne
     const s = st();
     return { darf_anlegen: true, gruppen: s.gruppen.filter((g) => mitglied(g)).map((g) => {
       const ns = s.nachrichten.filter((n) => n.gruppe === g.id);
