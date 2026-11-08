@@ -91,7 +91,7 @@ describe("Team · l'onglet (modus tab)", () => {
     const html = mal(<TeamChat account={{ email: P.eva.email, id: "k-eva" }} drole="einsatzleiter" dispoProfiles={P} dispoMsgs={[]} toast={() => {}} />);
     expect(html).toMatch(/data-anker="team\.chat(\.laedt)?"/);
     expect(html).not.toContain(P.eva.email);
-    expect(readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamChat.jsx"), "utf8")).toMatch(/lazy\(\(\) => import\("\.\/DispoTeamPanel\.jsx"\)\)/);
+    expect(readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamChat.jsx"), "utf8")).toMatch(/import KommTeam from "\.\.\/komm\/KommTeam\.jsx";/);   // KOMM-DESIGN : l'écran Team = la maquette
   });
 });
 

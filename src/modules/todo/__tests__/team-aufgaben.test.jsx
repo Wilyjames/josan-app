@@ -72,6 +72,7 @@ describe("KOMM-2 · Aufgaben — le panneau", () => {
     // le porteur est l'adresse en minuscules, comme la vue `todos` d'App.jsx (kontoId = emLow(email))
     expect(chat).toContain("({ kontoId: email, drole: drole || \"\", name: ichName })");
     expect(readFileSync("src/legacy/App.jsx", "utf8")).toMatch(/view==="todos"&&<AufgabeSchirm drole=\{drole\} kontoId=\{emLow\(props\.account\?\.email\)/);
-    expect(chat).toContain('rail === "aufgaben" ?');
+    // KOMM-DESIGN : le panneau « Aufgaben » du rail de la maquette (aufg) monte TeamAufgaben avec ce porteur.
+    expect(readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8")).toMatch(/panel === "aufg"\) links = [\s\S]*<TeamAufgaben ich=\{aufgabenIch\}/);
   });
 });

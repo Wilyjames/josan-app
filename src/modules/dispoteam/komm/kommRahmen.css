@@ -1,0 +1,28 @@
+/* 08.11.2026 · KOMM-DESIGN — le cadre de l'écran Team, d'après la maquette 10-Team.html
+   (coord/uebergabe, maquettes/kommunikation/p/10-Team.html). Ses règles de coque n'agissent
+   QUE lorsque l'écran Team est ouvert (:has(.komm-maquette)) : aucun autre écran ne change.
+   - le contenu de team-app.html (l'iframe .k-team) devient .komm-maquette, conteneur `komm`
+     (ses @media d'iframe sont devenues des @container komm, kommMaquette.css) ;
+   - .nav-faden masqué ; en ≥1020 px, la Kopfleiste se range dans la bande (k-bandtools :
+     cloche et Abmelden), comme la maquette ;
+   - la barre d'onglets « Chats · Mitteilungen » sous la bande n'existe pas dans la maquette :
+     Mitteilungen est dans le rail de Team. */
+#komm-maquette.komm-maquette{container:komm/size;display:block;position:relative;width:auto;height:calc(100dvh - 113px);margin:-22px -26px 0;overflow:hidden;background:#F3F0E8}
+.content:has(.komm-maquette){padding-bottom:0!important;overflow:hidden}
+.main:has(.komm-maquette) .nav-faden{display:none!important}
+.content:has(.komm-maquette) .zentrale-team{display:none!important}
+.content:has(.komm-maquette)>.jd-band-ende{display:none!important}
+@media (max-width:760px){#komm-maquette.komm-maquette{margin-left:-14px;margin-right:-14px}}
+@media (min-width:1020px){
+  .main:has(.komm-maquette){position:relative}
+  .main:has(.komm-maquette) header.mainbar{position:absolute!important;top:0;right:0;left:auto;width:auto;height:60px;background:transparent!important;border:0!important;box-shadow:none!important;z-index:20;padding:0 26px 0 0!important}
+  .main:has(.komm-maquette) header.mainbar .mainbar-t,
+  .main:has(.komm-maquette) header.mainbar .burger{display:none!important}
+  .main:has(.komm-maquette) header.mainbar .mainbar-tools>:not(.nbell-wrap):not(.mbt[title="Abmelden"]){display:none!important}
+  .main:has(.komm-maquette) header.mainbar .mainbar-tools{display:flex!important;align-items:center;gap:6px;height:60px}
+  .main:has(.komm-maquette) header.mainbar .mainbar-tools :is(.nbell,.mbt){width:38px!important;height:38px!important;border-radius:11px!important;background:rgba(255,255,255,.04)!important;
+    border:1px solid rgba(255,255,255,.14)!important;color:#DCE3EB!important;box-shadow:none!important}
+  .main:has(.komm-maquette) header.mainbar .mainbar-tools :is(.nbell,.mbt):hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+  .main:has(.komm-maquette) header.mainbar .mainbar-tools :is(.nbell,.mbt) svg{color:inherit!important;stroke:currentColor}
+  .main:has(.komm-maquette) section.zentrale{padding-right:140px!important;min-height:60px;box-sizing:border-box}
+}

@@ -83,10 +83,12 @@ describe("KOMM-2 · le panneau et le rail", () => {
     expect(TEAM_RAIL.some((r) => /antr/i.test(r.k))).toBe(false);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain("DispoAnforderungen");
-    // K1 : le rail et le panneau vivent DANS la colonne liste du chat, jamais au-dessus.
-    const chat = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
-    expect(chat).toMatch(/seiteKopf=\{<>\s*<nav className="dt-rail"/);
-    expect(chat).toContain('seiteInhalt={rail === "anforderungen" ?');
-    expect(readFileSync("src/modules/dispoteam/components/DispoTeamPanel.jsx", "utf8")).toContain("{tab && seiteInhalt ? seiteInhalt");
+    // K1 → KOMM-DESIGN (maquette de Wilfrid, 08.11) : le rail est celui de la maquette (nav.rail de team-app.html),
+    // le panneau « Anforderung » prend la place de la liste (colonne .left), jamais au-dessus du chat.
+    const chat = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    expect(chat).toContain('<nav className="rail" id="rail"');
+    expect(chat).toContain('{rb("outbox", "Anforderungen", null, "Anforderung")}');
+    expect(chat).toMatch(/panel === "outbox"\) links = [\s\S]*<DispoAnforderungen /);
+    expect(chat).toContain('<aside className="left" id="left" aria-label={tt("Chats")}>{links}</aside>');
   });
 });

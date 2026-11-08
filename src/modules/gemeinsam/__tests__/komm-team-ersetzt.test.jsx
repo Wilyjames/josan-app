@@ -125,15 +125,15 @@ describe("KOMM · K1 — rien au-dessus du chat Team", () => {
     expect(src).toContain("view === TEAM_KOPF) return null;");
   });
   it("TeamChat ne pose plus ni bandeau ni Gruppen au-dessus du chat : ils vont dans la liste", () => {
+    // KOMM-DESIGN (maquette de Wilfrid, 08.11) : TeamChat ne rend que l'écran de la maquette ; le bandeau
+    // des notifications est le .banner de la colonne liste, les groupes sont des lignes de la liste.
     const src = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
-    const rahmen = src.slice(src.indexOf('<div className="dt-tab-rahmen">'));
-    expect(rahmen.indexOf("<DispoTeamPanel")).toBeGreaterThan(-1);
-    expect(rahmen.slice(0, rahmen.indexOf("<DispoTeamPanel"))).not.toMatch(/<TeamPushHinweis|<TeamGruppen/);
-    const kopf = src.slice(src.indexOf("seiteKopf={"), src.indexOf("seiteInhalt=") > -1 ? src.indexOf("seiteInhalt=") : src.indexOf("seiteFuss="));
-    expect(kopf).toContain("<TeamPushHinweis");
-    expect(src).toMatch(/seiteFuss=\{[^}]*<Suspense fallback=\{null\}><TeamGruppen/);
-    const panel = readFileSync("src/modules/dispoteam/components/DispoTeamPanel.jsx", "utf8");
-    expect(panel).toContain("{tab && seiteKopf}");
-    expect(panel).toContain("{tab && seiteFuss}");
+    expect(src).toMatch(/return \(\s*<KommTeam /);
+    expect(src).not.toMatch(/<TeamPushHinweis|<TeamGruppen|<AlleMitarbeiterKanal/);
+    const k = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    const liste = k.slice(k.indexOf("else links = <>"), k.indexOf("// --- le rail"));
+    expect(liste).toContain('<div className="banner" data-anker="team.push">');
+    expect(liste.indexOf('className="banner"')).toBeLessThan(liste.indexOf('<div className="list" id="clist">'));
+    expect(k).toContain("teamGruppen: tGruppen");
   });
 });

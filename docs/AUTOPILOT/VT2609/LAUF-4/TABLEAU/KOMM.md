@@ -122,3 +122,14 @@ claude/komm-cablage-2 (t1 Anforderungen, t2 Aufgaben ; cette passation par-dessu
 - Mode dev `?dev=dispo` : pas de session Supabase → les RPC échouent ; le panneau doit le DIRE (« gerade nicht lesbar »).
 - Bancs : komm-team-ersetzt (règles de la bande), komm-team-groessen (15 tailles, lignes par onglet, chat au premier écran) — à refaire selon la maquette si elle diffère (la maquette gagne).
 - vitest sur tout `src` : > 30 min (4875 fichiers) ; 12 rouges préexistants sur la prod (audit-schirm-rendu, charte4b.sweep-29-09, lauf4/kontrollen).
+
+## KOMM-DESIGN — écran Team = maquette 10-Team/team-app (08.11, ~03:05Z)
+État : écran Team transposé tel quel (src/modules/dispoteam/komm/ : KommTeam.jsx, kommMaquette.css généré par
+scripts/v10/komm-maquette-css.mjs depuis team-app.html, kommRahmen.css = coque de 10-Team), monté par TeamChat (aucune ligne d'App.jsx).
+Branché : Ganzes Team (gruppe:dispo), Dispo-Team dispomsgs (senden/gelesen/reagieren/antworten/aufgabeErledigt), Alle Mitarbeiter (team_alle_*),
+Gruppen (team_gruppen, bestätigen ; « Neue Gruppe » dans « Neuer Chat »), Aufgaben, Anforderung ; Anträge / Mitteilungen / Postfach → leurs écrans (go).
+Archiv Showroom lecture seule (attend le jeton App.jsx L6136 `showroom={props.showroom}`).
+Captures : docs/AUTOPILOT/VT2609/LAUF-4/KOMM-DESIGN/team-cote-{1440,390}.png (maquette | app), team-fil-390.png, team-senden-1440.png.
+Bancs : vitest ciblé 93 fichiers verts ; komm-aller-retour (6 cas) ; 4 bancs d'ancienne mise en page réécrits sur la nouvelle structure (signalés à A).
+Reste : pastilles du rail (Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) ; Mitteilungen/Postfach dans le rail (aujourd'hui → écran) ;
+panneau droit (info/recherche), menus ⋮, épinglé, vocal, pièce jointe en groupe ; scripts/v10/komm-team-groessen.mjs (attend 2 onglets sous la bande) à refaire.
