@@ -105,7 +105,7 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.ks2-f (ARCHIVÉE 12:39Z, d87177b967) | session_013TyqLEfEfDuS7c4jrSEYCx | 270700 résolveur filtré team_postfach_ma (doublon mitarbeiter_id) | coord/komm-serveur-2 depuis a9d592ece7 | ouverte 12:25Z |
 | B.c1-f (ARCHIVÉE 12:41Z, c1 90bf3d58db / c2 be386cf3a0) | session_013TyqLGmP3oQy7kfahALfXY | Profil 1px bruts → calc(--sp-1*.375) | c1 4604 / c2 261d | ouverte 12:25Z |
 | B1-r8 | session_013TyqLGnCB9wq5FZinHF9LA | B1 : n0→x44 (cets 3l3i) + css r1ic | claude/ma-design-b1 depuis fdd44550ee | ouverte 12:35Z |
-| B.gs | session_013TyqLJ8WaM8cQtqNXfQEaM | gate-sweep W0 casse (*.demodata.js), C.rel-cets | coord/gate-sweep-w0 depuis 0b072c4552 | ouverte 12:35Z |
+| B.gs (ARCHIVÉE 12:55Z, 94ad6cf52f) | session_013TyqLJ8WaM8cQtqNXfQEaM | gate-sweep W0 casse (*.demodata.js), C.rel-cets | coord/gate-sweep-w0 depuis 0b072c4552 | ouverte 12:35Z |
 | B.ks3-f | session_013TyqLJsELmYtyPP1TVZjEp | E8 fusion 1c0e + bancs Z/G/B | coord/komm-e8-bezug depuis a86030933e | ouverte 12:45Z |
 | B.c1-g | session_013TyqLFLtcxMVP8ftJbqbLi | Profil ESLint bancs + mutant surface sombre | c1 90bf / c2 be38 | ouverte 12:45Z |
 | B.k5-f (ARCHIVÉE 12:51Z, k5 847f9c7744 / dispo 561e628e7f) | session_013TyqLHcrNavvaNswh7msZF | .brk-zeile/.mtk-zeile → jetons ; note E3 dispo | ma-heute-srv-k5 f8d5 / dispo 2c6e | ouverte 12:45Z |
