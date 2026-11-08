@@ -170,10 +170,17 @@ async function maGestes(pa, ecran) {
   const g = [];
   if (ecran === "heute") {
     await versuche(g, "Abweichung melden ouvre", async () => { const b = await knopf(pa, /Abweichung melden/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
+    // Le champ de l'assistant n'apparaît qu'après le clic sur « Frag Josan » (ma-design/josanOeffnen.js).
+    await versuche(g, "Frag Josan : ouvrir", async () => { if (!(await klickAnker(pa, "heute.josan"))) return false; await pa.waitForTimeout(600); });
     await versuche(g, "Frag Josan : saisir", async () => { const f = pa.locator('[data-anker="assistent.eingabe"] textarea, [data-anker="assistent.eingabe"] input, textarea[data-anker="assistent.eingabe"], input[data-anker="assistent.eingabe"]').first(); if (!(await f.count())) return false; await f.fill("Recette : wann ist meine nächste Schicht?"); });
   } else if (ecran === "plan") {
-    await versuche(g, "Nächste Woche", async () => { const b = await knopf(pa, /Nächste Woche/); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
-    await versuche(g, "Vorherige Woche", async () => { const b = await knopf(pa, /Vorherige Woche/); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
+    // Les flèches se trouvent par leur nom accessible (aria-label + texte masqué). Une flèche désactivée au bord du plan
+    // (title « Keine spätere/frühere Woche im Plan ») est un état voulu, pas un échec.
+    for (const nom of ["Nächste Woche", "Vorherige Woche"]) await versuche(g, nom, async () => {
+      const b = pa.getByRole("button", { name: nom }).filter({ visible: true }).first(); if (!(await b.count())) return false;
+      if (!(await b.isEnabled())) return `désactivé : ${(await b.getAttribute("title")) || "sans title"}`;
+      await b.click(); await pa.waitForTimeout(600);
+    });
   } else if (ecran === "stunden") {
     for (const t of ["Woche", "Monat", "Tag"]) await versuche(g, `vue ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}\\s*$`)); if (!b) return false; await b.click(); await pa.waitForTimeout(500); });
     await versuche(g, "Urlaub beantragen ouvre", async () => { const b = await knopf(pa, /Urlaub beantragen/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
