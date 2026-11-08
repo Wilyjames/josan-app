@@ -108,4 +108,4 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 | B.gs | session_013TyqLJ8WaM8cQtqNXfQEaM | gate-sweep W0 casse (*.demodata.js), C.rel-cets | coord/gate-sweep-w0 depuis 0b072c4552 | ouverte 12:35Z |
 | B.ks3-f | session_013TyqLJsELmYtyPP1TVZjEp | E8 fusion 1c0e + bancs Z/G/B | coord/komm-e8-bezug depuis a86030933e | ouverte 12:45Z |
 | B.c1-g | session_013TyqLFLtcxMVP8ftJbqbLi | Profil ESLint bancs + mutant surface sombre | c1 90bf / c2 be38 | ouverte 12:45Z |
-| B.k5-f | session_013TyqLHcrNavvaNswh7msZF | .brk-zeile/.mtk-zeile → jetons ; note E3 dispo | ma-heute-srv-k5 f8d5 / dispo 2c6e | ouverte 12:45Z |
+| B.k5-f (ARCHIVÉE 12:51Z, k5 847f9c7744 / dispo 561e628e7f) | session_013TyqLHcrNavvaNswh7msZF | .brk-zeile/.mtk-zeile → jetons ; note E3 dispo | ma-heute-srv-k5 f8d5 / dispo 2c6e | ouverte 12:45Z |
