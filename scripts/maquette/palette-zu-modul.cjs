@@ -344,9 +344,25 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    recouvrait l'écart) et l'avis de notification (carte qui rogne) passent à --mx-ziel ; la rangée de pilules défile
    (overflow-x : elle rogne la zone) → 2 px de marge intérieure de chaque côté, repris par la marge : le dessin ne bouge pas. */
 .maapp .mx-side nav button{min-height:var(--mx-ziel)}
+/* 2c (A 16:37Z) : barre latérale à la taille de dk-plan.png — libellé 14 (maquette ≈ 14), aucun écart entre rangées :
+   le pas tombe de 46 à 44 (maquette ≈ 42 ; la cible --mx-ziel reste le plancher). Sonde ma-seitenleiste. */
+.maapp .mx-side nav{gap:0}
+.maapp .mx-side nav button{font-size:var(--mx-fs-14)}
+/* 2c (Wilfrid 08.11) : en haut de la barre, le logo au trait blanc et or (LinienLogo weissgold) et « JOSAN COCKPIT » :
+   JOSAN blanc, COCKPIT or, espacés comme la barre de l'admin. */
+.maapp .mx-brand{padding:var(--sp-1) var(--sp-2) var(--sp-5);letter-spacing:0}
+.maapp .mx-brand .linien-schrift b{color:var(--mx-auf-nacht);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-17);letter-spacing:.24em}
+.maapp .mx-brand .linien-schrift i{width:auto;height:auto;display:inline;background:none;border-radius:0;color:var(--ma-gold-hell);font-style:normal;font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-11);letter-spacing:.32em}
 .maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}
 .maapp .nbell-ruf-x{min-width:var(--mx-ziel)}
-.maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}
+/* FIX-TEAM (refus de C, pilules ≥ 44 ; option (b) de A 16:42Z, (a) écartée : défilée, la rangée en z 6 couvrait l\'en-tête) :
+   margin-top -2px → 0, la rangée ne passe plus sous l\'en-tête collant qui prenait le haut de la zone 44 des onglets à 390 ;
+   margin-bottom 8 → 6 : ce qui suit ne bouge pas, seules les pilules descendent de 2 px. Sonde maTeamB1/werkzeug/pillen-44.cjs. */
+.maapp .mx-tseg{padding-block:2px;margin-top:0;margin-bottom:6px}
+/* FIX-TEAM (pilules ≥ 44, bureau) : « Anträge & Belege » (.mx-einr, dans l\'en-tête) a sa zone 44 centrée qui finit pile au
+   bord bas de l\'en-tête ; au bureau, la colonne .mx-tl prend la dernière demi-ligne (cible réelle ≈ 43 px). La zone monte de
+   2 px (--sp-1/2), entière dans l\'en-tête ; le bouton visible ne bouge pas. (0,3,1) > zone commune (0,2,3). */
+@media (min-width:1024px){.maapp .mx-top .mx-einr::after{transform:translate(-50%,calc(-50% - var(--sp-1)/2))}}   /* au téléphone le bouton fait déjà 44 */
 /* Sombre (A 09:59Z) : avatars des Kontakte de Heute (MaHeute.jsx AV_FARBE : --lila, --st-info, --st-ok, --st-warn) — en sombre
    ces jetons sont clairs, l'initiale blanche y tombait à 1,9:1 ; elle prend la nuit. En clair, rien ne change. */
 .maapp .mx-av.mx-av-f{color:var(--mx-auf-nacht)}
@@ -357,7 +373,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* La lueur dorée du héros (::before) n'est pas celle de Team : avant, son background: effaçait le radial ; le ::before
    ne s'efface pas avec lui (k4 ki34, Team 390 5,23 → 6,50 %). */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero::before,.maapp .mx-team .mx-hero::before{content:none}
-.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}

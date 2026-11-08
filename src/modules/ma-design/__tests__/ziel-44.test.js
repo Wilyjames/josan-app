@@ -28,6 +28,9 @@ describe("Cible 44 px partout (M20)", () => {
   it("③ cibles vraies là où la zone ne suffit pas ; la rangée de pilules ne bouge pas", () => {
     expect(MA_APP_CSS).toContain(".maapp .mx-side nav button{min-height:var(--mx-ziel)}");
     expect(MA_APP_CSS).toContain(".maapp .nbell-ruf-b,.maapp .nbell-ruf-x{min-height:var(--mx-ziel)}");
-    expect(MA_APP_CSS).toContain(".maapp .mx-tseg{padding-block:2px;margin-top:-2px;margin-bottom:8px}");
+    // FIX-TEAM (accord de A 16:42Z, option (b)) : cible EXACTE déplacée — la rangée ne passe plus 2 px sous l'en-tête collant
+    // (margin-top -2px → 0) ; margin-bottom 8 → 6 garde la suite en place. Mutant « -2px remis » : ROUGE.
+    expect(MA_APP_CSS).toContain(".maapp .mx-tseg{padding-block:2px;margin-top:0;margin-bottom:6px}");
+    expect(MA_APP_CSS).not.toContain("margin-top:-2px;margin-bottom:8px}");
   });
 });

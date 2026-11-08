@@ -49,7 +49,10 @@ const geprueft = (css) => {
 
 describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de la palette", () => {
   it("① aucune émoticône nue dans Plan.jsx ni Stunden.jsx", () => {
-    expect(PLAN.split("<Emo z=").length - 1).toBeGreaterThanOrEqual(25);
+    // le jeu exact des émoticônes de la maquette dans Plan (⚠ et ✋ des boutons PSA : icône au trait seule, C/A 16:11Z)
+    const jeu = new Set([...PLAN.matchAll(/<Emo z=(?:"([^"]+)"|\{[^}]*"([^"]+)" : "([^"]+)"\})/g)].flatMap((m) => m.slice(1).filter(Boolean)));
+    expect([...jeu].sort()).toEqual(["⏰", "⏳", "⭐", "🏁", "🔒", "🔔", "🔕", "🔴", "🕒", "🕓", "📍", "📝", "🚗", "🟢"].sort());
+    expect(PLAN.split("<Emo z=").length - 1).toBe(24);   // compte exact (était ≥ 25 avant ⚠ / ✋, retirés sur décision)
     expect(nackt(PLAN)).toEqual([]);
     expect(nackt(STUNDEN)).toEqual([]);
   });
@@ -60,7 +63,9 @@ describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de l
     expect(renderToStaticMarkup(createElement(Emo, { z: "⚠", text: true }))).toBe('<span class="mx-emo mx-emo-t" aria-hidden="true">⚠\uFE0E</span>');
     expect(MQ2_CSS).toContain(".maapp .mx-emo.mx-emo-t{font-family:inherit;font-size:inherit;color:currentColor}");
     expect(MQ2_CSS.indexOf(".maapp .mx-emo.mx-emo-t{")).toBeGreaterThan(MQ2_CSS.indexOf(".maapp .mx-emo{"));   // après la règle de base : elle gagne
-    expect(PLAN).toContain('<Emo z="⚠" text />');
+    // C (css2 pdan, A 16:11Z) : au bureau, « Problem … melden » et « Kann nicht … » n'ont que l'icône au trait de la palette
+    expect(PLAN).toContain('{FAHNE}<span>{tt("Problem auf dieser Baustelle melden")}</span></button>');
+    expect(PLAN).toMatch(/\{KREUZ\}<span>\{tt\("Kann nicht — Einsatzleitung informieren"\)/);
   });
   it("③ sonde navigateur : 0 rouge en clair et en sombre ; le mutant rouge", () => {
     const ok = json("ma-plan-ikonen.json"); const mu = json("ma-plan-ikonen-mutant.json");
@@ -72,7 +77,7 @@ describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de l
     expect(mu.rot).toBeGreaterThan(0);
   });
   it("④ mutants de source → rouge", () => {
-    expect(PLAN.replace('<Emo z="⚠" text />', '<Emo z="⚠" />')).not.toContain('<Emo z="⚠" text />');
+    expect(PLAN.replace('{FAHNE}<span>{tt("Problem', '{FAHNE}<span><Emo z="⚠" /> {tt("Problem')).not.toContain('{FAHNE}<span>{tt("Problem');
     expect(nackt(PLAN.replace('<Emo z="⏳" />', "⏳")).length).toBeGreaterThan(0);
     const m1 = MQ2_CSS.replace(/(\.maapp \.mx-emo\{[^}]*)flex:none;?/, "$1"); expect(m1).not.toBe(MQ2_CSS); expect(geprueft(m1)).toBe(false);
     const m2 = MQ2_CSS.replace(/(\.maapp \.mx-emo\{[^}]*)font-family:[^;}]*;?/, "$1"); expect(m2).not.toBe(MQ2_CSS); expect(geprueft(m2)).toBe(false);
