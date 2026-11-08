@@ -7,8 +7,9 @@
 #komm-maquette.teamapp .chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
 /* Einstellungen / Profil du rail (32 × 34, côte à côte à 2 d'écart dans un rail qui défile) : 44 × 44 pour de vrai, comme au téléphone. */
 #komm-maquette.teamapp .rail .rb.sm{min-width:var(--tap);min-height:var(--tap)}
-/* Réactions sous la bulle : 44 × 44 autour du centre. Elles se touchent (2 d'écart) :
-   elles prennent la largeur 44 pour de vrai, sinon leurs cibles se recouvriraient ; la hauteur passe par le ::after. */
-#komm-maquette.teamapp .reacts button{min-width:var(--tap);justify-content:center}
-#komm-maquette.teamapp .reacts button{position:relative}
-#komm-maquette.teamapp .reacts button::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+/* Réactions sous la bulle (k4 ti4p) : à la souris, la pastille reste COMPACTE comme l'image (« 👍✅ 4 ») ; au toucher, chaque réaction
+   prend 44 de large pour de vrai (2 d'écart : des ::after se recouvriraient) et 44 de haut par un ::after. */
+@media (hover:none),(pointer:coarse){
+  #komm-maquette.teamapp .reacts button{position:relative;min-width:var(--tap);justify-content:center}
+  #komm-maquette.teamapp .reacts button::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}

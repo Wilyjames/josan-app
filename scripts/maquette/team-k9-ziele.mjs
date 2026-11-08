@@ -5,7 +5,7 @@
 // ② MENU (MJ-B5a) : toucher (hasTouch) à 390×844, 320×568, 667×375, 568×320 et 844×390, sans souris : un appui long (≥ 450 ms) sur une bulle ouvre le menu,
 //    « Markieren » y est, il marque (toast), et ⌄ est visible avec une cible 44. MJ-B5b (souris, 1440×900) : le menu de la DERNIÈRE
 //    bulle reste entier dans #msgs (retourné vers le haut). Échap ferme le menu.
-// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|menu] ; MUTANT=ziele | hoch (CSS) → le banc doit être rouge ;
+// Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|menu] ; MUTANT=ziele | hoch | breit (CSS) → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import { chromium } from "playwright";
@@ -18,6 +18,7 @@ const args = process.argv.slice(2);
 const NUR = args.includes("--nur") ? args[args.indexOf("--nur") + 1] : null;
 const MUTANT = process.env.MUTANT || "";
 const MUT_CSS = {
+  breit: "#komm-maquette.teamapp .reacts button{min-width:var(--tap)!important}",
   ziele: "#komm-maquette.teamapp .chip::after,#komm-maquette.teamapp .rail .rb.sm::after,#komm-maquette.teamapp .reacts button::after{content:none!important}#komm-maquette.teamapp .reacts button,#komm-maquette.teamapp .rail .rb.sm{min-width:0!important;min-height:0!important}",
   hoch: "#komm-maquette.teamapp .km-menu.km-menu-hoch{top:auto!important;bottom:auto!important}#komm-maquette.teamapp .km-menu{max-height:none!important}",
 };
@@ -85,8 +86,11 @@ try {
     await pa.waitForTimeout(800);
     const rx = await pa.evaluate(CIBLE, ["#komm-maquette .reacts button", PUNKTE]);
     if (!rx.length) rot.push({ g, was: "reacts", art: "fehlt" });
-    for (const z of [...liste, ...rx]) if (z.daneben.length) rot.push({ g, was: z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 3) });
-    console.log(`① ${g} : ${liste.length + rx.length} cibles, ${[...liste, ...rx].filter((z) => z.daneben.length).length} sous 44`);
+    // k4 ti4p : à la souris, les réactions restent COMPACTES (la largeur suit le contenu, comme l'image) ; au toucher, cible ≥ 44.
+    const zuPruefen = touch ? [...liste, ...rx] : liste;
+    if (!touch) for (const z of rx) if (z.box[0] >= 40) rot.push({ g, was: "réaction " + z.was, art: "étirée-à-la-souris", box: z.box });
+    for (const z of zuPruefen) if (z.daneben.length) rot.push({ g, was: z.was, art: "cible<44", box: z.box, daneben: z.daneben.slice(0, 3) });
+    console.log(`① ${g} : ${zuPruefen.length} cibles, ${zuPruefen.filter((z) => z.daneben.length).length} sous 44${touch ? "" : `, réactions ${rx.map((z) => z.box[0]).join("/")} de large (compactes)`}`);
     await ctx.close();
   }
   if (!NUR || NUR === "menu") {
