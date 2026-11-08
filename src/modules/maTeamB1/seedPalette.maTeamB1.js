@@ -43,7 +43,7 @@ export const SEED_MA_TEAM_B1 = /* @__PURE__ */ Object.freeze({
       letzterText: "Stellungnahme erbeten: Fr., 06.11. · BS-014 Nordring · Verspätung", letzterVon: "Einsatzleitung", vomBuero: true, archiviert: false },
     { konvId: "abt:material:ma-13", abteilungId: "material", abteilung: { id: "material", label: "Materialwirtschaft" }, anzahl: 2, ungelesen: 2, letzteTs: "2026-11-09T07:20:00",
       letzterText: "Material-Rückgabe: 4 Absperrgitter von BS-007 bitte bis Fr., 13.11. zurückgeben", letzterVon: "Materialwirtschaft", vomBuero: true, archiviert: false },
-    { konvId: "abt:verwaltung:ma-13", abteilungId: "verwaltung", abteilung: { id: "verwaltung", label: "Verwaltung" }, anzahl: 1, ungelesen: 0, letzteTs: "2026-11-03T10:00:00",
+    { konvId: "abt:verwaltung:ma-13", abteilungId: "verwaltung", abteilung: { id: "verwaltung", label: "Verwaltung" }, anzahl: 1, ungelesen: 0, letzteTs: "2026-11-02T10:00:00",
       letzterText: "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht, Rest 11 Tage.", letzterVon: "Verwaltung", vomBuero: true, archiviert: false },
   ],
   dispo: { maId: "m13", msgs: [

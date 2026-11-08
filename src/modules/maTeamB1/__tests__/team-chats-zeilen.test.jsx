@@ -39,6 +39,8 @@ describe("Team MA · Chats branché", () => {
     expect(zeitWort("2026-11-09T06:58:00", JETZT)).toBe("06:58");
     expect(zeitWort("2026-11-08T06:58:00", JETZT)).toBe("Gestern");
     expect(zeitWort("2026-11-03T06:58:00", JETZT)).toBe("Dienstag");
+    expect(zeitWort("2026-11-02T10:00:00", JETZT)).toBe("Montag");   // B1-r5 : Verwaltung de team.png, 7 jours avant le lundi 09.11.
+    expect(zeitWort("2026-11-01T10:00:00", JETZT)).toBe("01.11.");
     expect(zeitWort("2026-10-20T06:58:00", JETZT)).toBe("20.10.");
     expect(zeitWort(null, JETZT)).toBe("");
   });

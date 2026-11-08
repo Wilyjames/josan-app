@@ -49,7 +49,7 @@ export function zeitWort(ts, jetzt) {
   const tage = Math.round((tagAnfang(jetzt) - tagAnfang(d)) / 86400000);
   if (tage <= 0) return `${zwei(d.getHours())}:${zwei(d.getMinutes())}`;
   if (tage === 1) return "Gestern";
-  if (tage < 7) return TAGE[d.getDay()];
+  if (tage <= 7) return TAGE[d.getDay()];   // B1-r5 (zdou 2) : team.png montre « Montag » pour le lundi précédent (7 jours) quand l'horloge est au lundi 09.11.
   return `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.`;
 }
 const mitVon = (von, text) => (text ? (von ? `${von}: ${text}` : text) : "");

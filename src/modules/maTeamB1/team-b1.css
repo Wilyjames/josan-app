@@ -108,3 +108,8 @@
 /* B1-r5 : les enveloppes de TeamMaB1 (Alle, Gruppen, Sakra, Brett : Zurück + composant de prod) et le message d'erreur (C.rel-cets qsk6 : classes non définies) */
 .maapp .mx-team-huelle{padding:0 var(--sp-4) var(--sp-4)}
 .maapp .mx-team-fehler{margin:0 var(--sp-4) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--mx-fs-sm)}
+
+/* B1-r5 (B/zdou 1) : « Ich bin da » (ou « Vor Ort gemeldet ») et « Chat » dans la MÊME rangée, quel que soit le libellé */
+.maapp .mx-team-held .mx-acts{flex-wrap:nowrap}
+.maapp .mx-team-held .mx-acts>.mx-btn:first-child{flex:1 1 auto;min-width:0;white-space:nowrap}
+.maapp .mx-team-held .mx-acts>.mx-btn:last-child{flex:none}

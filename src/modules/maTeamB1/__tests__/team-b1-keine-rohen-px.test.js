@@ -44,4 +44,9 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/width:max\(100%,var\(--tap\)\);height:max\(100%,var\(--tap\)\)/);
     expect(c).toMatch(/\.mx-team-zurueck,[^{]*\{position:relative\}/);
   });
+  it("④ héros : « Ich bin da » / « Vor Ort gemeldet » et « Chat » dans la même rangée (flex nowrap, Chat ne rétrécit pas)", () => {
+    const c = ohneKommentar(lies("team-b1.css"));
+    expect(c).toMatch(/\.mx-team-held \.mx-acts\{flex-wrap:nowrap\}/);
+    expect(c).toMatch(/\.mx-team-held \.mx-acts>\.mx-btn:last-child\{flex:none\}/);
+  });
 });
