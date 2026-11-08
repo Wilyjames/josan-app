@@ -136,3 +136,15 @@ Relecteur : C.rel-cets · 08.11. Base : coord/hotfix-accueil fe359b50aa (contien
 - Mutants : Q1 (zone ôtée) ROUGE ; Q2 (`44px` brut au lieu de --mx-ziel) ROUGE (3). Les mutants internes « 100 % » et « hauteur fixe » sont relus.
 - m1 : le 2e test lit des JSON de sonde COMMITÉS (scripts/css-mobil/ma-plan-psa-summary*.json). C'est une mesure enregistrée, pas rejouée par vitest ; elle peut vieillir. Les mutants de source, eux, sont vivants.
 - Question pour css et dt : la zone déborde d'environ 11 px au-dessus et au-dessous de la rangée de 22 px. Elle est positionnée, donc peinte au-dessus des voisins en flux. Vérifier au doigt qu'elle ne vole pas un tap au contrôle voisin (dernier bouton du bloc précédent, première ligne du détail ouvert).
+
+## 2b 94fb7b3106 (Heute « Diese Woche » : cellules ≥ 44, jeton CSS A dans ma-app.js L141-142) — C.rel-cets 08.11 ~16:15Z — part 2b ACCEPTÉE
+
+- La cellule `.mx-day` mesure au moins --mx-ziel (44) dans les deux sens. gap passe à 0 ; la pastille garde sa taille par un bord transparent avec background-clip. À 359 px et moins, la rangée déborde de la marge. Les parties changées n'utilisent que des jetons (--sp, --mx-ziel).
+- Banc mq2-woche-tage-44 : 3/3. maDesign2, ma-design et charte : 217 sur 220. Les 3 rouges sont gate-sweep, hérité de 1b (refusion de 578e due). ESLint 0.
+- Mutants, tous ROUGES :
+  - D1 : min-height ôtée ;
+  - D2 : `44px` brut dans le calcul ;
+  - D3 : gap remis à --sp-1.
+- m1 : le 2e test lit encore des JSON de sonde commités (ma-heute-woche-tage*.json), comme pour 1dd5.
+- Train : merge-tree propre avec 578e et C1 56c7. Avec B1 fdd4, le conflit App.jsx connu (ligne chat contre Stunden nurLesen) demande l'union.
+- Pour css : le débordement à 359 px et moins (marge négative), et le bord transparent qui agrandit la cible sur la cellule voisine. Le « 0 défilement » est affirmé par une sonde commitée, à vérifier au doigt.
