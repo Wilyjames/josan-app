@@ -33,3 +33,16 @@ describe("B.r33 · R3.3 — le Lohn-Monat dépose l agregat", () => {
     expect(rendre({ drole: "disponent" })).not.toContain(KNOPF);
   });
 });
+
+describe("B.r33 · charte premium — l état désactivé dit son motif", () => {
+  it("sans Einsatz dans la période : bouton disabled, motif dit (title + texte), jamais muet", () => {
+    const html = rendre({ drole: "lohn" });
+    expect(html).toMatch(/data-anker="lohn\.lohnkosten-ablegen"[^>]*disabled=""|disabled=""[^>]*data-anker="lohn\.lohnkosten-ablegen"/);
+    expect(html).toContain('data-anker="lohn.lohnkosten-ablage.motiv"');
+    expect(html).toContain("nichts abzulegen");
+    expect(html).toMatch(/\.lka-knopf:focus-visible\{outline:2px solid var\(--fokus\)/);
+    expect(html).toMatch(/\.lka-knopf:disabled\{/);
+    expect(html).toMatch(/\[data-theme=dark\] \.lka/);
+    expect(html).toMatch(/\.lka-knopf\[aria-invalid=true\]\{[^}]*var\(--st-gefahr\)/);
+  });
+});

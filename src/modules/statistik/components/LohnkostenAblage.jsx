@@ -59,6 +59,10 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
     periode, anker, sortBy: "gewinn", befund, ablegen: !nurLesen && ablegen });
   const satz = ablegen ? ablageSatz(rentab.ablageStand, rentab.ablageFehler) : null;
   const leer = !rentab.res || !(rentab.res.zeilen || []).length || rentab.lohnDatenFehlen;
+  // Ein gesperrter Knopf sagt, WARUM (Charte premium : désactivé avec motif).
+  const motiv = rentab.lohnDatenFehlen ? tt("Ohne Lohnsätze kein Aggregat — nichts abzulegen.")
+    : leer ? tt("Keine Einsätze in dieser Periode — nichts abzulegen.")
+    : (ablegen && !satz) ? tt("Wird abgelegt …") : null;
   return (
     <section className="lka" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
       <style>{STIL}</style>
@@ -66,7 +70,7 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
         <b>{tt("Lohnkosten für die Statistik")}</b>
         {!nurLesen && (
           <button type="button" className="lka-knopf" data-anker="lohn.lohnkosten-ablegen"
-            disabled={leer || (ablegen && !satz)} aria-invalid={satz && satz.art === "fehler" ? true : undefined}
+            disabled={!!motiv} title={motiv || undefined} aria-describedby={motiv ? "lka-motiv" : undefined} aria-invalid={satz && satz.art === "fehler" ? true : undefined}
             onClick={() => setAblegen(true)}>
             <StartIcon name="dokument" groesse={18} />{tt("Aggregat ablegen")}
           </button>
@@ -74,6 +78,7 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
       </div>
       <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
       <small>{tt("Je Baustelle die Summe der Lohnkosten — ohne Einzellöhne. Die Statistik liest sie, ohne die Sätze zu sehen.")}</small>
+      {!nurLesen && motiv && <small id="lka-motiv" data-anker="lohn.lohnkosten-ablage.motiv">{motiv}</small>}
       {satz && <small className={satz.art === "fehler" ? "lka-fehler" : satz.art === "ok" ? "lka-ok" : ""} role={satz.art === "fehler" ? "alert" : "status"}>{satz.text}</small>}
     </section>
   );

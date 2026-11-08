@@ -688,7 +688,7 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 // pour LohnBereich (rapport E2, « ce qui reste ouvert » n°6).
 const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
-const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));const LohnkostenAblage=faul(()=>import("../modules/statistik/components/LohnkostenAblage.jsx"));   // B.r33 (R3.3) : le dépôt de l agregat au Lohn-Monat
 // 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
 // ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
 const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
@@ -5875,7 +5875,7 @@ function Dispo(props){
             lieu d'en recopier une seconde dans LohnMonatView : deux
             navigations divergeraient au premier deep-link ajouté d'un seul
             côté — la leçon écrite en tête de `oeffneZiel`. */}
-        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
+        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
           onKlaerung={zbKlaerungOeffnen}/></>}
         {view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
