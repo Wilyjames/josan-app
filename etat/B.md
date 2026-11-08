@@ -1378,3 +1378,6 @@ Fermées depuis 07:00Z : B2-fix, B.tg, B.ma3, B.kz, B1-r4, B.k7-s. Synchro envoy
 - 09:28Z A jin9 nouveau lot komm-serveur-2 → B.ks2 session_013TyqLFrniXQoMkyJgFrzpF (Opus), plage 270000-270999.
 - 09:38Z B.ks2 inventaire → décisions B (korrekturen en ajout seul + « zu prüfen » Verwaltung, pas de pont paie ; Abwesenheit antraege ; typ dokument_anfordern ; schulung_zuweisen + lecture Verwaltung ; GF si helper existe) → A + C.aud-droits.
 - 09:52Z B1-r6 RENDU e52ce1643f : porte 7,06/7,06 (ROUGE) ; (a) corrigé ; (b) A1/1b → A (DEMANDE) ; relayé k4/css/cets.
+
+## 09:56Z
+- STAGING 8af76ac805 (250900 posé, ② posé) → nouvelle base diffusée. komm-serveur-2 : décisions B ACCEPTÉES par A. B1-r6 : fusion coque f1147cd749 (jetons sombres, or sombre) + MaTeamHeld étiquette/filigrane + remesure sombre. B.dispo : M1 saut citation (banc + mutant). B3 : fusion coque + base, remesure or sombre, RENDU.
