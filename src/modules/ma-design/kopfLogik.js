@@ -19,7 +19,7 @@ export function initialen(name = "") {
 
 // Hors Heute, la palette dit le TITRE de l'écran sous « date · KW » (dk-plan.png « Mo., 09.11.2026 / Plan ») ;
 // le salut ne vit que sur Heute (A 04:38Z). Un onglet inconnu garde le salut.
-const TITEL = { plan: "Plan", stunden: "Stunden", team: "Team", tank: "Tank", material: "Material", profil: "Profil" };
+const TITEL = { plan: "Plan", stunden: "Stunden", chat: "Team", team: "Team", tank: "Tank", material: "Material", profil: "Profil" };   // l'onglet Team s'appelle « chat » dans l'app
 export function kopfTitel(tab) { return tab && tab !== "heute" ? TITEL[tab] || null : null; }
 
 // Material (Alles zur Schicht) : la pastille dit ce qui demande un geste — les Übergaben am Einsatzort
@@ -31,3 +31,8 @@ export function offeneUebergaben(bewegungen, meId = "", name = "") {
   const mir = (b) => (!!id && String(b.empfaengerId || "").trim() === id) || (!!nm && String(b.empfaenger || "").trim().toLowerCase() === nm);
   return bewegungen.filter((b) => b && mir(b) && uebergabeNochUnterwegs(b, bewegungen)).length;
 }
+
+// Les images : hors Heute, la date SANS « · KW » (plan.png « Mo., 09.11.2026 ») ; Team, ni date ni cloche ni avatar,
+// seulement le titre et son geste à droite (team.png, dk-team.png).
+export const kopfOhneKw = (datum) => String(datum || "").replace(/\s*·\s*KW\s*\d+.*$/, "");
+export const kopfNurTitel = (tab) => tab === "chat" || tab === "team";
