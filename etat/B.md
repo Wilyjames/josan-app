@@ -1294,3 +1294,6 @@ Les questions « à Wilfrid » (par exemple Mein Konto, deux bandeaux) sont tran
 
 ## 07:52Z
 - B.tg delta 3830480c17 (clone superficiel → rouge clair) porté à C.rel-cets (prre) et A (tspq) ; B.tg archivée.
+
+## 07:54Z
+- B.k5 charte a24f7a5494 (schrift 49, klassen 62, delta r7qd à C.rel-cets). B demande : 18px→17 = écart image ? (jeton --mx-fs-* à 18) ; .brk-* dans le jsx = pas de contournement (mutant). Puis 250800, puis 250900.
