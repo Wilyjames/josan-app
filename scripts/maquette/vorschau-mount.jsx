@@ -1,11 +1,14 @@
-// Monte un composant de src/modules/ma-design/ seul, sur une page vide, avec le style commun.
+// Monte un composant seul, sur une page vide, avec LA feuille réelle de l'app (styles.js,
+// donc QUALITAET_CSS avec la palette MA) sous la racine .maapp. Plus de ma-shell.css :
+// le prototype MA est retiré, la palette (src/styles/ma-app*.js) est la seule source.
+// 08.11.2026 (B1, ajout) : `stil` facultatif — un module de style de plus (ex. le CSS converti d'un écran).
 import { createRoot } from "react-dom/client";
-import "../../src/modules/ma-design/ma-stil.js";
-// 08.11.2026 (B1, ajout) : `stil` facultatif — un module de style de plus (ex. le CSS de team.html#ma).
-export async function monte(chemin, stil = null) {
+import { css } from "../../src/styles.js";
+export async function monte(chemin, stil = null, props = {}) {
   if (stil) await import(/* @vite-ignore */ stil);
   const m = await import(/* @vite-ignore */ chemin);
-  document.body.innerHTML = '<div id="vorschau"></div>';
+  const st = document.createElement("style"); st.textContent = css + "html,body{margin:0;font-family:var(--jf)}"; /* comme index.html */ document.head.appendChild(st);
+  document.body.innerHTML = '<div id="vorschau" class="maapp"></div>';
   document.body.style.margin = "0";
-  createRoot(document.getElementById("vorschau")).render(<m.default />);
+  createRoot(document.getElementById("vorschau")).render(<m.default {...props} />);
 }
