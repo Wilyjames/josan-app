@@ -156,6 +156,15 @@
       "constraint:team_markierungen.team_markierungen_quelle_check",
       "koerper:team_markierung_lesbar(p_quelle text, p_id text, p_profil uuid)",
       "koerper:team_nachricht_markieren(p_quelle text, p_id text)"
+    ],
+    "20261108270500": [
+      "funktion:team_anforderung_details_lesbar(p_details jsonb, p_profil uuid)",
+      "funktion:team_anforderung_quelle(p_bezug jsonb, p_profil uuid)",
+      "koerper:team_anforderung_details_lesbar(p_details jsonb, p_profil uuid)",
+      "koerper:team_anforderung_quelle(p_bezug jsonb, p_profil uuid)",
+      "koerper:team_anforderung_stellen(p_id text, p_typ text, p_frist timestamp with time zone, p_an text[], p_details jsonb)",
+      "koerper:team_anforderungen_lesen(p_mit_zurueckgezogenen boolean)",
+      "koerper:team_fuer_dich_lesen()"
     ]
   }
 }
