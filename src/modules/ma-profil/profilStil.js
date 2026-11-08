@@ -33,8 +33,16 @@ export const PROFIL_STIL = `
 /* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
    sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
 .maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
-/* 320 px : 7 cases sur ~33 px — la date passe au palier inférieur pour tenir. */
-@media (max-width:359px){.maapp .mx-prof-page .mx-vgrid{gap:3px}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
+/* Verfügbarkeit (C.rel-css M1, fyz4) : 7 colonnes qui peuvent rétrécir sous leur contenu (minmax(0,1fr)),
+   et la taille suit la LARGEUR DE LA CARTE (container query), pas celle de l'écran : avec .mx-side,
+   la colonne du bureau entre 1024 et ~1150 px est aussi étroite qu'un téléphone. */
+.maapp .mx-prof-page .mx-vgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* La règle maison de cible tactile du bureau (:is(…,.maapp,…) :is(button…){min-width:var(--tap)}) tiendrait
+   chaque case à 44 px : 7 × 44 + 6 gaps > la carte entre 1024 et ~1150 px. Son :is() pèse (0,5,1) (input:not()…),
+   d où le poids (0,6,0) ici. La case garde sa hauteur ≥ 44 px. */
+.maapp.maapp .mx-prof-page .mx-vgrid > .mx-vd.mx-vd{min-width:0}
+.maapp .mx-prof-page .mx-pfs-b:has(> .mx-vgrid){container-type:inline-size}
+@container (max-width:340px){.maapp .mx-prof-page .mx-vgrid{gap:3px}.maapp .mx-prof-page .mx-vd b{font-size:var(--fs-3xs);letter-spacing:-.02em}}
 
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld : la boîte de la
    palette passe sur l'enveloppe, le natif (format du navigateur) reste transparent sous le calque. */
